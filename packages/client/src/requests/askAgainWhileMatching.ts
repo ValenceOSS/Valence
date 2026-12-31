@@ -1,4 +1,4 @@
-import type { MissingAlbums } from '@ValenceContracts/schemas/MissingAlbums';
+import type { MissingAlbums } from "@ValenceContracts/schemas/MissingAlbums";
 
 const WHILE_MATCHING_MS = 1500;
 

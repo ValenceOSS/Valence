@@ -1,7 +1,7 @@
-import type { BadgeTone } from '@ValenceUI/Badge.types';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
+import type { BadgeTone } from "@ValenceUI/Badge.types";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
 
-type ToneMarkSize = 'sm' | 'md';
+type ToneMarkSize = "sm" | "md";
 
 type ToneMarkProps = {
   tone: BadgeTone;

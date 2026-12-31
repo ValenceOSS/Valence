@@ -1,17 +1,17 @@
-import { StyleSheet, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { AGlow } from '@ValenceMobile/components/AGlow/AGlow';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ACardGlowProps } from './ACardGlow.types';
+import { StyleSheet, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { AGlow } from "@ValenceMobile/components/AGlow/AGlow";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ACardGlowProps } from "./ACardGlow.types";
 
 const GLOW_HIGH = 520;
 
 const GLOW_ABOVE = 140;
 
 const styles = StyleSheet.create({
-  glow: { height: GLOW_HIGH, left: -SCREEN_EDGE, position: 'absolute', right: -SCREEN_EDGE },
+  glow: { height: GLOW_HIGH, left: -SCREEN_EDGE, position: "absolute", right: -SCREEN_EDGE },
 });
 
 /**
@@ -40,6 +40,6 @@ const ACardGlow = ({ lit, headAt = 0, startsLit = false }: ACardGlowProps) => {
   );
 };
 
-ACardGlow.displayName = 'ACardGlow';
+ACardGlow.displayName = "ACardGlow";
 
 export { ACardGlow };

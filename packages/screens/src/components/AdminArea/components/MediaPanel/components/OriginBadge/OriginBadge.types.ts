@@ -1,4 +1,4 @@
-import type { MediaOrigin } from '@ValenceContracts/schemas/MediaOrigin';
+import type { MediaOrigin } from "@ValenceContracts/schemas/MediaOrigin";
 
 type OriginBadgeProps = {
   origin: MediaOrigin;

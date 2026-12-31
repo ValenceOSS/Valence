@@ -1,7 +1,7 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { UpNext } from '@ValenceContracts/schemas/Show';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import { isOnContinueWatching } from '@ValenceContracts/schemas/WatchProgress';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { UpNext } from "@ValenceContracts/schemas/Show";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
+import { isOnContinueWatching } from "@ValenceContracts/schemas/WatchProgress";
 
 /**
  * Puts together what somebody is in the middle of: the things they stopped part way through, and
@@ -18,7 +18,7 @@ import { isOnContinueWatching } from '@ValenceContracts/schemas/WatchProgress';
 const carryingOn = (
   resuming: readonly MediaSummary[],
   progress: Map<string, WatchProgress>,
-  upNext: UpNext['episodes'],
+  upNext: UpNext["episodes"],
 ): MediaSummary[] => {
   const seen = new Set<string>();
 
@@ -31,7 +31,7 @@ const carryingOn = (
       })
       .map((item) => ({
         item,
-        atMs: Date.parse(progress.get(item.id)?.updatedAt ?? '') || 0,
+        atMs: Date.parse(progress.get(item.id)?.updatedAt ?? "") || 0,
       })),
     ...upNext.map(({ episode, lastWatchedAt }) => ({
       item: episode,

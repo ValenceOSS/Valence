@@ -1,15 +1,15 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { t } from '@ValenceI18n/t';
-import { readFile } from 'node:fs/promises';
-import { ColorSpace, Document, Matrix } from 'mupdf';
-import { pdfPartsOf } from './pdfPartsOf';
-import { readPdfPageText } from './readPdfPageText';
-import { reflowPdfText } from './reflowPdfText';
-import { renderScaleFor } from './renderScaleFor';
-import type { FixedBook, ReflowBook } from './BookFile';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { t } from "@ValenceI18n/t";
+import { readFile } from "node:fs/promises";
+import { ColorSpace, Document, Matrix } from "mupdf";
+import { pdfPartsOf } from "./pdfPartsOf";
+import { readPdfPageText } from "./readPdfPageText";
+import { reflowPdfText } from "./reflowPdfText";
+import { renderScaleFor } from "./renderScaleFor";
+import type { FixedBook, ReflowBook } from "./BookFile";
 
-type OutlineItem = NonNullable<ReturnType<Document['loadOutline']>>[number];
+type OutlineItem = NonNullable<ReturnType<Document["loadOutline"]>>[number];
 
 const RENDER_AT = 2;
 
@@ -49,10 +49,10 @@ const openPortableDocument = async (
 
   const opened = ((): Document | null => {
     try {
-      return Document.openDocument(data, 'application/pdf');
+      return Document.openDocument(data, "application/pdf");
     } catch (error) {
       onProblem?.(
-        toMessage('server.library.unreadable.damaged', {
+        toMessage("server.library.unreadable.damaged", {
           detail: error instanceof Error ? error.message : String(error),
         }),
       );
@@ -66,7 +66,7 @@ const openPortableDocument = async (
   }
 
   if (opened.needsPassword()) {
-    onProblem?.(toMessage('server.books.unreadable.pdfIsLocked'));
+    onProblem?.(toMessage("server.books.unreadable.pdfIsLocked"));
 
     return null;
   }
@@ -83,14 +83,14 @@ const openPortableDocument = async (
     try {
       const found = opened.getMetaData(key)?.trim();
 
-      return found === undefined || found === '' ? null : found;
+      return found === undefined || found === "" ? null : found;
     } catch {
       return null;
     }
   };
 
   if (pageCount === 0) {
-    onProblem?.(toMessage('server.books.unreadable.pdfHasNoPages'));
+    onProblem?.(toMessage("server.books.unreadable.pdfHasNoPages"));
 
     return null;
   }
@@ -109,7 +109,7 @@ const openPortableDocument = async (
 
       const picture = page.toPixmap(Matrix.scale(scale, scale), ColorSpace.DeviceRGB, false);
 
-      return Promise.resolve({ bytes: picture.asPNG(), contentType: 'image/png' });
+      return Promise.resolve({ bytes: picture.asPNG(), contentType: "image/png" });
     } catch {
       return Promise.resolve(null);
     }
@@ -119,9 +119,9 @@ const openPortableDocument = async (
     try {
       return opened
         .loadPage(at)
-        .toStructuredText('preserve-whitespace')
+        .toStructuredText("preserve-whitespace")
         .asText()
-        .replace(/\s/gu, '').length;
+        .replace(/\s/gu, "").length;
     } catch {
       return 0;
     }
@@ -167,7 +167,7 @@ const openPortableDocument = async (
       pageCount,
       chapters.filter((one) => one.depth === 0),
       (from, to) =>
-        t('server.books.pagesFromTo', { from: (from + 1).toString(), to: to.toString() }),
+        t("server.books.pagesFromTo", { from: (from + 1).toString(), to: to.toString() }),
     );
     const partOf = (page: number) =>
       Math.max(
@@ -176,7 +176,7 @@ const openPortableDocument = async (
       );
 
     return {
-      layout: 'reflow',
+      layout: "reflow",
       ...about,
       spine: parts.map((part, at) => ({
         href: `part-${at.toString()}`,
@@ -217,7 +217,7 @@ const openPortableDocument = async (
   }
 
   return {
-    layout: 'fixed',
+    layout: "fixed",
     pageCount,
     ...about,
     readPage: (at) => (at < 0 || at >= pageCount ? Promise.resolve(null) : drawn(at)),

@@ -1,4 +1,4 @@
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Which profiles on each account asked, for telling only them; an account that asked before

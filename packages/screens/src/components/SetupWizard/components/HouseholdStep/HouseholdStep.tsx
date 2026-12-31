@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { createProfile } from '@ValenceClient/profiles/fetchProfiles';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { t } from '@ValenceI18n/t';
-import { ForgetProfileButton } from '@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton';
-import { PasskeyOffer } from '@ValenceScreens/components/PasskeyOffer/PasskeyOffer';
-import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import type { HouseholdStepProps } from '@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep.types';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { createProfile } from "@ValenceClient/profiles/fetchProfiles";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { t } from "@ValenceI18n/t";
+import { ForgetProfileButton } from "@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton";
+import { PasskeyOffer } from "@ValenceScreens/components/PasskeyOffer/PasskeyOffer";
+import { ProfileRoster } from "@ValenceScreens/components/ProfileRoster/ProfileRoster";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import type { ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import type { HouseholdStepProps } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep.types";
 
 /**
  * The people who watch on this account, each with a profile of their own, and a passkey for
@@ -40,7 +40,7 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
     const isAdded = await createProfile(name, colour);
 
     if (!isAdded) {
-      setProblem(t('screens.setupWizard.householdStep.thatPersonCouldNotBeAdded'));
+      setProblem(t("screens.setupWizard.householdStep.thatPersonCouldNotBeAdded"));
 
       return false;
     }
@@ -52,17 +52,17 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
 
   return (
     <SetupStepFrame
-      title={t('screens.setupWizard.householdStep.whoWatchesHereHeading')}
-      lead={t('screens.setupWizard.householdStep.eachPersonGetsAProfile')}
+      title={t("screens.setupWizard.householdStep.whoWatchesHereHeading")}
+      lead={t("screens.setupWizard.householdStep.eachPersonGetsAProfile")}
       onBack={onBack}
       actions={
         <Button variant="primary" morph={false} disabled={people.isPending} onClick={onContinue}>
-          {t('common.continue')}
+          {t("common.continue")}
         </Button>
       }
     >
       {people.isPending ? (
-        <Spinner label={t('screens.profileGate.readingWhoIsHere')} />
+        <Spinner label={t("screens.profileGate.readingWhoIsHere")} />
       ) : (
         <>
           <div className="flex flex-col gap-3">
@@ -82,9 +82,9 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
             {problem === null ? null : <Alert tone="error" title={problem} />}
           </div>
 
-          <Section title={t('screens.householdOnboarding.passkey')}>
+          <Section title={t("screens.householdOnboarding.passkey")}>
             <p className="text-sm text-muted">
-              {t('screens.householdOnboarding.aPasskeyIsOptional')}
+              {t("screens.householdOnboarding.aPasskeyIsOptional")}
             </p>
 
             <PasskeyOffer />
@@ -95,6 +95,6 @@ const HouseholdStep = ({ onBack, onContinue }: HouseholdStepProps) => {
   );
 };
 
-HouseholdStep.displayName = 'HouseholdStep';
+HouseholdStep.displayName = "HouseholdStep";
 
 export { HouseholdStep };

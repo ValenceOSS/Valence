@@ -1,6 +1,6 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
+import { nameKey } from "@ValenceServer/music/nameKey";
 
-type RecommendationMode = 'safer' | 'balanced' | 'deeper';
+type RecommendationMode = "safer" | "balanced" | "deeper";
 
 type RecommendationSeed = {
   name: string;
@@ -68,7 +68,7 @@ const rankRecommendations = (
   seeds: readonly RecommendationSeed[],
   options: RankingOptions = {},
 ): Recommendation[] => {
-  const mode = MODES[options.mode ?? 'balanced'];
+  const mode = MODES[options.mode ?? "balanced"];
   const tasteTags = options.tasteTags ?? new Map<string, number>();
   const found = new Map<
     string,
@@ -157,7 +157,7 @@ const rankRecommendations = (
     chosen.push({
       name: pick.name,
       score: pick.score,
-      because: pick.seeds[0] ?? '',
+      because: pick.seeds[0] ?? "",
       seeds: pick.seeds,
     });
   }

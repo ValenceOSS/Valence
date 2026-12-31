@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useState } from 'react';
-import { z } from 'zod';
+import { useCallback, useMemo, useState } from "react";
+import { z } from "zod";
 
-const KEY = 'valence.pinnedJobRuns';
+const KEY = "valence.pinnedJobRuns";
 
 const MOST_KEPT = 20;
 
@@ -9,7 +9,7 @@ const PinnedSchema = z.array(z.string());
 
 const readPinned = (): string[] => {
   try {
-    const read = PinnedSchema.safeParse(JSON.parse(window.localStorage.getItem(KEY) ?? '[]'));
+    const read = PinnedSchema.safeParse(JSON.parse(window.localStorage.getItem(KEY) ?? "[]"));
 
     return read.success ? read.data : [];
   } catch {

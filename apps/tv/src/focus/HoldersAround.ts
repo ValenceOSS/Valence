@@ -1,7 +1,7 @@
-import { createContext } from 'react';
+import { createContext } from "react";
 
 const HoldersAround = createContext<readonly string[]>([]);
 
-HoldersAround.displayName = 'HoldersAround';
+HoldersAround.displayName = "HoldersAround";
 
 export { HoldersAround };

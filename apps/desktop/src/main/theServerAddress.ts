@@ -1,6 +1,6 @@
-import { thePreferenceFile } from '@ValenceDesktop/main/thePreferenceFile';
+import { thePreferenceFile } from "@ValenceDesktop/main/thePreferenceFile";
 
-const THE_SERVER_ADDRESS = 'valence.server.address';
+const THE_SERVER_ADDRESS = "valence.server.address";
 
 /**
  * Where this client has been told its Valence is, read from the same file the window writes it to.
@@ -11,7 +11,7 @@ const THE_SERVER_ADDRESS = 'valence.server.address';
  *
  * @returns The address, or nothing before anybody has said.
  */
-const theServerAddress = (): string => thePreferenceFile().all()[THE_SERVER_ADDRESS] ?? '';
+const theServerAddress = (): string => thePreferenceFile().all()[THE_SERVER_ADDRESS] ?? "";
 
 /**
  * Forgets it, so this client asks again.

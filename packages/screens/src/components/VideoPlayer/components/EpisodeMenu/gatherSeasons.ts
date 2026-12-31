@@ -1,5 +1,5 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { EpisodeSeason } from './EpisodeMenu.types';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { EpisodeSeason } from "./EpisodeMenu.types";
 
 /**
  * Says where a season sits in the list: numbered seasons in order, then the specials, then anything

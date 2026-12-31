@@ -1,9 +1,9 @@
-import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { sql } from 'drizzle-orm';
-import { z } from 'zod';
-import { applyMissedMigrations } from '@ValenceServer/db/applyMissedMigrations';
-import type { AnyValenceDatabase } from '@ValenceServer/db/mysql/AnyValenceDatabase';
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { sql } from "drizzle-orm";
+import { z } from "zod";
+import { applyMissedMigrations } from "@ValenceServer/db/applyMissedMigrations";
+import type { AnyValenceDatabase } from "@ValenceServer/db/mysql/AnyValenceDatabase";
 
 const AppliedMigrationsSchema = z.tuple([
   z.array(z.object({ created_at: z.union([z.string(), z.number()]) })),
@@ -26,7 +26,7 @@ const AppliedMigrationsSchema = z.tuple([
 const createMissedMigrationApplier =
   (db: AnyValenceDatabase, folder: string) => (): Promise<readonly string[]> =>
     applyMissedMigrations({
-      readJournal: () => readFile(join(folder, 'meta', '_journal.json'), 'utf8'),
+      readJournal: () => readFile(join(folder, "meta", "_journal.json"), "utf8"),
       readAppliedAt: async () => {
         const [applied] = AppliedMigrationsSchema.parse(
           await db.execute(sql`select created_at from __drizzle_migrations`),
@@ -34,7 +34,7 @@ const createMissedMigrationApplier =
 
         return applied.map((row) => Number(row.created_at));
       },
-      readSql: (tag) => readFile(join(folder, `${tag}.sql`), 'utf8'),
+      readSql: (tag) => readFile(join(folder, `${tag}.sql`), "utf8"),
       applyOne: async (migration) => {
         for (const statement of migration.statements) {
           await db.execute(sql.raw(statement));

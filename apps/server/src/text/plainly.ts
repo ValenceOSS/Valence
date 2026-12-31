@@ -7,10 +7,10 @@
  */
 const plainly = (name: string): string =>
   name
-    .normalize('NFKC')
+    .normalize("NFKC")
     .toLowerCase()
-    .replace(/\([^)]*\)|\[[^\]]*\]/g, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 export { plainly };

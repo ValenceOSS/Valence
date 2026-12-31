@@ -1,15 +1,15 @@
-import { describe, expect, it, vi } from 'vitest';
-import { aFakeMusicPlayer } from '@ValenceClient/testing/aFakeMusicPlayer';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { musicMenuFor } from './musicMenuFor';
+import { describe, expect, it, vi } from "vitest";
+import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { musicMenuFor } from "./musicMenuFor";
 
 const found = vi.hoisted(() => ({ tracksFor: vi.fn() }));
 
-vi.mock('@ValenceClient/music/tracksFor', () => found);
+vi.mock("@ValenceClient/music/tracksFor", () => found);
 
 const SONGS = [aTrack(1), aTrack(2)];
 
-const SOURCE = { kind: 'album', id: 'a1', name: 'Arcadia' } as const;
+const SOURCE = { kind: "album", id: "a1", name: "Arcadia" } as const;
 
 /**
  * Chooses an item from the menu by its id.
@@ -24,13 +24,13 @@ const choose = (groups: ReturnType<typeof musicMenuFor>, id: string) => {
     ?.onChoose();
 };
 
-describe('musicMenuFor', () => {
-  it('plays it', async () => {
+describe("musicMenuFor", () => {
+  it("plays it", async () => {
     found.tracksFor.mockResolvedValue({ tracks: SONGS, source: SOURCE, isOrdered: false });
 
     const { player } = aFakeMusicPlayer();
 
-    choose(musicMenuFor({ kind: 'album', id: 'a1' }, 'Arcadia', player, vi.fn()), 'play');
+    choose(musicMenuFor({ kind: "album", id: "a1" }, "Arcadia", player, vi.fn()), "play");
 
     await vi.waitFor(
       () => {
@@ -40,14 +40,14 @@ describe('musicMenuFor', () => {
     );
   });
 
-  it('puts it next, or at the end of the queue', async () => {
+  it("puts it next, or at the end of the queue", async () => {
     found.tracksFor.mockResolvedValue({ tracks: SONGS, source: SOURCE, isOrdered: false });
 
     const { player } = aFakeMusicPlayer();
-    const menu = musicMenuFor({ kind: 'album', id: 'a1' }, 'Arcadia', player, vi.fn());
+    const menu = musicMenuFor({ kind: "album", id: "a1" }, "Arcadia", player, vi.fn());
 
-    choose(menu, 'next');
-    choose(menu, 'queue');
+    choose(menu, "next");
+    choose(menu, "queue");
 
     await vi.waitFor(
       () => {
@@ -58,23 +58,23 @@ describe('musicMenuFor', () => {
     );
   });
 
-  it('opens it', () => {
+  it("opens it", () => {
     const open = vi.fn();
 
     choose(
-      musicMenuFor({ kind: 'album', id: 'a1' }, 'Arcadia', aFakeMusicPlayer().player, open),
-      'open',
+      musicMenuFor({ kind: "album", id: "a1" }, "Arcadia", aFakeMusicPlayer().player, open),
+      "open",
     );
 
-    expect(open).toHaveBeenCalledWith({ kind: 'album', id: 'a1' });
+    expect(open).toHaveBeenCalledWith({ kind: "album", id: "a1" });
   });
 
-  it('plays nothing where there is nothing to play', async () => {
+  it("plays nothing where there is nothing to play", async () => {
     found.tracksFor.mockResolvedValue({ tracks: [], source: SOURCE, isOrdered: false });
 
     const { player } = aFakeMusicPlayer();
 
-    choose(musicMenuFor({ kind: 'album', id: 'a1' }, 'Arcadia', player, vi.fn()), 'play');
+    choose(musicMenuFor({ kind: "album", id: "a1" }, "Arcadia", player, vi.fn()), "play");
 
     await Promise.resolve();
 

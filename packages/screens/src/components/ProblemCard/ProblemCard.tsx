@@ -1,9 +1,9 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import type { ProblemCardProps } from './ProblemCard.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import type { ProblemCardProps } from "./ProblemCard.types";
 
 /**
  * A page that could not be shown, said in the middle of the screen as one card: what went wrong in
@@ -43,7 +43,7 @@ const ProblemCard = ({ icon, headline, reason, said, actions }: ProblemCardProps
               <p className="font-body text-sm leading-relaxed text-muted">{reason}</p>
             </div>
 
-            {said === undefined || said === null || said === '' ? null : (
+            {said === undefined || said === null || said === "" ? null : (
               <pre className="w-full max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-[calc(10px*var(--round))] border border-line bg-wash px-3 py-2.5 text-start font-mono text-xs leading-relaxed text-muted">
                 {said}
               </pre>
@@ -59,6 +59,6 @@ const ProblemCard = ({ icon, headline, reason, said, actions }: ProblemCardProps
   );
 };
 
-ProblemCard.displayName = 'ProblemCard';
+ProblemCard.displayName = "ProblemCard";
 
 export { ProblemCard };

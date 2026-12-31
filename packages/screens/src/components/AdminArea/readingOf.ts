@@ -1,11 +1,11 @@
-import type { ScanEntry } from '@ValenceScreens/components/AdminArea/scanCoordinator';
+import type { ScanEntry } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 
 const READING_KINDS = new Set([
-  'scan',
-  'rescan',
-  'library.scan',
-  'library.readAgain',
-  'library.reset',
+  "scan",
+  "rescan",
+  "library.scan",
+  "library.readAgain",
+  "library.reset",
 ]);
 
 /**

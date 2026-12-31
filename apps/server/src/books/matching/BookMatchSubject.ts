@@ -1,5 +1,5 @@
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { MatchedChapter } from './MatchedChapter';
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { MatchedChapter } from "./MatchedChapter";
 
 type BookMatchSubject = {
   book: Book;

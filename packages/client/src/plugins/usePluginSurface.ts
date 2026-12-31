@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { actOnPluginSurface } from '@ValenceClient/plugins/actOnPluginSurface';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import type { PluginPlace } from '@ValenceClient/plugins/PluginPlace';
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
-import type { SurfaceAction } from '@ValenceSDK/surface/SurfaceActionSchema';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { actOnPluginSurface } from "@ValenceClient/plugins/actOnPluginSurface";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import type { PluginPlace } from "@ValenceClient/plugins/PluginPlace";
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
+import type { SurfaceAction } from "@ValenceSDK/surface/SurfaceActionSchema";
+import { t } from "@ValenceI18n/t";
 
 type PluginSurfaceHost = {
   askToConfirm: (question: string) => Promise<boolean>;
@@ -77,10 +77,10 @@ const usePluginSurface = (place: PluginPlace, host: PluginSurfaceHost): PluginSu
     try {
       const answer = await actOnPluginSurface(place, { action, fields });
 
-      if (answer.kind === 'surface') {
+      if (answer.kind === "surface") {
         cache.setQueryData(query.queryKey, answer.surface);
       } else {
-        if (answer.kind === 'navigate') {
+        if (answer.kind === "navigate") {
           await host.openOnServer(answer.to);
         }
 
@@ -90,9 +90,9 @@ const usePluginSurface = (place: PluginPlace, host: PluginSurfaceHost): PluginSu
       return true;
     } catch (failure) {
       setProblem(
-        failure instanceof Error && failure.message !== ''
+        failure instanceof Error && failure.message !== ""
           ? failure.message
-          : t('client.plugins.usePluginSurface.thatDidNotWorkTryAgain'),
+          : t("client.plugins.usePluginSurface.thatDidNotWorkTryAgain"),
       );
 
       return false;

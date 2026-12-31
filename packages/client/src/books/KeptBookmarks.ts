@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { BookmarkSchema } from '@ValenceContracts/schemas/Book';
+import { z } from "zod";
+import { BookmarkSchema } from "@ValenceContracts/schemas/Book";
 
-const BookmarkChangeSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('add'), bookmark: BookmarkSchema }),
-  z.object({ kind: z.literal('remove'), bookmarkId: z.string().uuid() }),
+const BookmarkChangeSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("add"), bookmark: BookmarkSchema }),
+  z.object({ kind: z.literal("remove"), bookmarkId: z.string().uuid() }),
 ]);
 
 const KeptBookmarksSchema = z.object({

@@ -2,19 +2,19 @@ import {
   Pen as PenFilledIcon,
   RefreshCw as RefreshCwFilledIcon,
   Search as SearchFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useLayoutEffect, useMemo, useRef } from 'react';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { FolderLink } from '@ValenceScreens/components/FolderLink/FolderLink';
-import { RowFoldButton } from '@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton';
-import { MediaPoster } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { ShelfItem } from '@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types';
-import type { ShelfTableProps } from './ShelfTable.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { useLayoutEffect, useMemo, useRef } from "react";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { FolderLink } from "@ValenceScreens/components/FolderLink/FolderLink";
+import { RowFoldButton } from "@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton";
+import { MediaPoster } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { ShelfItem } from "@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types";
+import type { ShelfTableProps } from "./ShelfTable.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A library of albums or books as the media panel lists it: each with its cover, its name and year,
@@ -53,9 +53,9 @@ const ShelfTable = ({
   const columns = useMemo<DataTableColumn<ShelfItem>[]>(
     () => [
       {
-        id: 'title',
+        id: "title",
         meta: { fills: true },
-        header: t('common.title'),
+        header: t("common.title"),
         accessorFn: (item) => item.name,
         cell: ({ row }) =>
           row.depth > 0 ? (
@@ -69,8 +69,8 @@ const ShelfTable = ({
                 <span
                   className={
                     row.original.unreadable === undefined
-                      ? 'truncate text-sm text-text'
-                      : 'truncate text-sm text-muted'
+                      ? "truncate text-sm text-text"
+                      : "truncate text-sm text-muted"
                   }
                 >
                   {row.original.name}
@@ -85,17 +85,17 @@ const ShelfTable = ({
               {row.getCanExpand() ? (
                 <RowFoldButton
                   label={
-                    row.original.childrenAre === 'tracks'
+                    row.original.childrenAre === "tracks"
                       ? t(
                           row.getIsExpanded()
-                            ? 'screens.adminArea.mediaPanel.hideTheTracksOfName'
-                            : 'screens.adminArea.mediaPanel.showTheTracksOfName',
+                            ? "screens.adminArea.mediaPanel.hideTheTracksOfName"
+                            : "screens.adminArea.mediaPanel.showTheTracksOfName",
                           { name: row.original.name },
                         )
                       : t(
                           row.getIsExpanded()
-                            ? 'screens.adminArea.mediaPanel.hideTheFilesInName'
-                            : 'screens.adminArea.mediaPanel.showTheFilesInName',
+                            ? "screens.adminArea.mediaPanel.hideTheFilesInName"
+                            : "screens.adminArea.mediaPanel.showTheFilesInName",
                           { name: row.original.name },
                         )
                   }
@@ -116,8 +116,8 @@ const ShelfTable = ({
                   <span
                     className={
                       row.original.unreadable === undefined
-                        ? 'truncate font-medium text-text'
-                        : 'truncate font-medium text-muted'
+                        ? "truncate font-medium text-text"
+                        : "truncate font-medium text-muted"
                     }
                   >
                     {row.original.name}
@@ -166,61 +166,61 @@ const ShelfTable = ({
           ),
       },
       {
-        id: 'status',
-        header: t('common.status'),
+        id: "status",
+        header: t("common.status"),
         enableSorting: false,
         meta: { hidesOnPhones: true },
         cell: ({ row }) =>
           row.depth > 0 ? null : row.original.unreadable !== undefined ? (
             <Badge size="sm" tone="error">
-              {t('screens.adminArea.mediaPanel.couldNotBeRead')}
+              {t("screens.adminArea.mediaPanel.couldNotBeRead")}
             </Badge>
-          ) : row.original.match === undefined ? null : row.original.match === 'matched' ? (
+          ) : row.original.match === undefined ? null : row.original.match === "matched" ? (
             <Badge size="sm" tone="success">
-              {t('screens.importWizard.importReportView.matched')}
+              {t("screens.importWizard.importReportView.matched")}
             </Badge>
-          ) : row.original.match === 'review' ? (
+          ) : row.original.match === "review" ? (
             <Badge size="sm" tone="warning">
-              {t('screens.adminArea.quickMatch.needsALook')}
+              {t("screens.adminArea.quickMatch.needsALook")}
             </Badge>
           ) : (
             <Badge size="sm" tone="quiet">
-              {t('screens.adminArea.mediaPanel.unmatched')}
+              {t("screens.adminArea.mediaPanel.unmatched")}
             </Badge>
           ),
       },
       {
-        id: 'size',
-        header: t('common.size'),
+        id: "size",
+        header: t("common.size"),
         accessorFn: (item) => item.sizeBytes ?? 0,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
-            {row.original.sizeBytes === null ? '—' : formatBytes(row.original.sizeBytes)}
+            {row.original.sizeBytes === null ? "—" : formatBytes(row.original.sizeBytes)}
           </span>
         ),
       },
       {
-        id: 'added',
+        id: "added",
         meta: { hidesOnPhones: true },
-        header: t('common.added'),
+        header: t("common.added"),
         accessorFn: (item) => item.addedAt,
         cell: ({ row }) => (
           <span className="whitespace-nowrap tabular-nums text-muted">
             {row.original.unreadable === undefined
               ? new Date(row.original.addedAt).toLocaleDateString(undefined, {
-                  dateStyle: 'medium',
+                  dateStyle: "medium",
                 })
-              : t('screens.adminArea.mediaPanel.failedWhen', {
+              : t("screens.adminArea.mediaPanel.failedWhen", {
                   when: new Date(row.original.addedAt).toLocaleDateString(undefined, {
-                    dateStyle: 'medium',
+                    dateStyle: "medium",
                   }),
                 })}
           </span>
         ),
       },
       {
-        id: 'act',
-        header: '',
+        id: "act",
+        header: "",
         enableSorting: false,
         cell: ({ row }) => {
           const correct = row.original.onCorrect;
@@ -230,8 +230,8 @@ const ShelfTable = ({
               ? []
               : [
                   {
-                    id: 'wrong-match',
-                    label: t('common.wrongMatch'),
+                    id: "wrong-match",
+                    label: t("common.wrongMatch"),
                     icon: SearchFilledIcon,
                     onChoose: correct,
                   },
@@ -240,8 +240,8 @@ const ShelfTable = ({
               ? []
               : [
                   {
-                    id: 'chapter-titles',
-                    label: t('screens.adminArea.chapterTitles.editTitles'),
+                    id: "chapter-titles",
+                    label: t("screens.adminArea.chapterTitles.editTitles"),
                     icon: PenFilledIcon,
                     onChoose: row.original.onEditChapters,
                   },
@@ -250,8 +250,8 @@ const ShelfTable = ({
               ? []
               : [
                   {
-                    id: 'read-again',
-                    label: t('common.readAgain'),
+                    id: "read-again",
+                    label: t("common.readAgain"),
                     icon: RefreshCwFilledIcon,
                     onChoose: () => {
                       latest.current.onReadAgain?.(again);
@@ -263,7 +263,7 @@ const ShelfTable = ({
           return items.length === 0 ? null : (
             <span className="flex justify-end">
               <GroupedMenu
-                label={t('common.actionsForName', { name: row.original.name })}
+                label={t("common.actionsForName", { name: row.original.name })}
                 groups={[{ items }]}
               />
             </span>
@@ -291,6 +291,6 @@ const ShelfTable = ({
   );
 };
 
-ShelfTable.displayName = 'ShelfTable';
+ShelfTable.displayName = "ShelfTable";
 
 export { ShelfTable };

@@ -1,7 +1,7 @@
-import { searchMusicCatalogue } from '@ValenceServer/requests/musicBrainz/searchMusicCatalogue';
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
-import type { ArtistMergingStore } from './ArtistMergingStore';
-import type { MusicWeb } from './web/createMusicWeb';
+import { searchMusicCatalogue } from "@ValenceServer/requests/musicBrainz/searchMusicCatalogue";
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
+import type { ArtistMergingStore } from "./ArtistMergingStore";
+import type { MusicWeb } from "./web/createMusicWeb";
 
 type ArtistMerges = {
   aliasesOf: (artistId: string) => Promise<string[] | null>;
@@ -37,7 +37,7 @@ const createArtistMerges = ({
 }): ArtistMerges => ({
   aliasesOf: (artistId) => store.listArtistAliases(artistId),
   merge: (artistId, otherIds) => store.mergeArtists(artistId, otherIds),
-  search: (query) => searchMusicCatalogue(web, query, 'artist'),
+  search: (query) => searchMusicCatalogue(web, query, "artist"),
   match: (artistId, musicbrainzId) => store.matchArtist(artistId, musicbrainzId),
   separate: async (artistId, name) => {
     const separated = await store.separateArtistAlias(artistId, name);

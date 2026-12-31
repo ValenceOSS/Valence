@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.sidebarFolds';
+const STORAGE_KEY = "valence.sidebarFolds";
 
 const FoldsSchema = z.record(z.string(), z.boolean());
 

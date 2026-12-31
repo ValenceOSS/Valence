@@ -1,6 +1,6 @@
-import { holdsEveryWord } from '@ValenceCore/functions/holdsEveryWord';
-import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
-import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
+import { holdsEveryWord } from "@ValenceCore/functions/holdsEveryWord";
+import { holdsSearch } from "@ValenceCore/functions/holdsSearch";
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
 
 const EXACT = 0;
 
@@ -47,10 +47,10 @@ const searchRankOf = (names: readonly (string | null | undefined)[], search: str
   const said = names.filter((name) => name !== null && name !== undefined);
   const wanted = searchFormsOf(search);
 
-  if (wanted.joined === '') {
+  if (wanted.joined === "") {
     const typed = search.trim();
 
-    return typed === '' || !said.some((name) => holdsSearch(name, search))
+    return typed === "" || !said.some((name) => holdsSearch(name, search))
       ? ELSEWHERE
       : said.some((name) => name.trim() === typed)
         ? EXACT

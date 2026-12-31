@@ -1,15 +1,15 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Heart as HeartFilledIcon,
   ListMusic as ListMusicFilledIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { MusicBackdrop } from '@ValenceScreens/components/MusicBackdrop/MusicBackdrop';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import type { QuickPick, QuickPicksProps } from './QuickPicks.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { MusicBackdrop } from "@ValenceScreens/components/MusicBackdrop/MusicBackdrop";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import type { QuickPick, QuickPicksProps } from "./QuickPicks.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What kind of thing a quick pick is, said above its name.
@@ -20,10 +20,10 @@ import { t } from '@ValenceI18n/t';
 const kindOf = (pick: QuickPick): string =>
   pick.kind ??
   (pick.isLiked === true
-    ? t('common.likedSongs2')
-    : pick.to.kind === 'playlist'
-      ? t('common.playlist')
-      : t('common.album'));
+    ? t("common.likedSongs2")
+    : pick.to.kind === "playlist"
+      ? t("common.playlist")
+      : t("common.album"));
 
 const PER_COLUMN = 3;
 
@@ -52,14 +52,14 @@ const QuickPicks = ({ picks }: QuickPicksProps) => {
 
   return picks.length === 0 ? null : (
     <Rail
-      title={t('screens.musicHome.section.quickPicks')}
+      title={t("screens.musicHome.section.quickPicks")}
       titleHidden
       turns="dots"
       cards="banner"
       className="[--rail-lane:var(--music-lane)] sm:[--rail-lane:var(--music-lane)]"
     >
       {columnsOf(picks).map((column) => (
-        <div key={column.map((pick) => pick.key).join('|')} className="flex flex-col gap-3">
+        <div key={column.map((pick) => pick.key).join("|")} className="flex flex-col gap-3">
           {column.map((pick) => (
             <span
               key={pick.key}
@@ -117,6 +117,6 @@ const QuickPicks = ({ picks }: QuickPicksProps) => {
   );
 };
 
-QuickPicks.displayName = 'QuickPicks';
+QuickPicks.displayName = "QuickPicks";
 
 export { QuickPicks };

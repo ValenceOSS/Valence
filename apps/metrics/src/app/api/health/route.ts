@@ -1,4 +1,4 @@
-import { serveHealth } from '@ValenceMetrics/health/serveHealth';
+import { serveHealth } from "@ValenceMetrics/health/serveHealth";
 
 const GET = serveHealth;
 

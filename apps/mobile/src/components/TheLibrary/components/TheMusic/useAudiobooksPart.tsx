@@ -1,25 +1,25 @@
-import { BookOpen } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { isToHear } from '@ValenceClient/books/isToHear';
-import { placeInSeries } from '@ValenceClient/books/placeInSeries';
-import { stillListening } from '@ValenceClient/books/stillListening';
-import { useEveryBook } from '@ValenceClient/books/useEveryBook';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
+import { BookOpen } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { isToHear } from "@ValenceClient/books/isToHear";
+import { placeInSeries } from "@ValenceClient/books/placeInSeries";
+import { stillListening } from "@ValenceClient/books/stillListening";
+import { useEveryBook } from "@ValenceClient/books/useEveryBook";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type {
   AudiobookShelf,
   DiscoveredAudiobook,
-} from '@ValenceContracts/schemas/AudiobookDiscovery';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/AudiobookDiscovery";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { PartOfAudio } from "@ValenceMobile/music/PartOfAudio";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What a shelf of discovered audiobooks is headed: what it holds, and for one about a book, a
@@ -29,21 +29,21 @@ import { t } from '@ValenceI18n/t';
  * @returns The heading.
  */
 const headingOf = ({ kind, about }: AudiobookShelf): string => {
-  const name = about ?? '';
+  const name = about ?? "";
 
-  return kind === 'nextInSeries'
-    ? t('common.nextInYourSeries')
-    : kind === 'upcoming'
-      ? t('server.catalogue.discoverShelves.comingSoon')
-      : kind === 'becauseYouFinished'
-        ? t('common.becauseYouFinishedName', { name })
-        : kind === 'narrator'
-          ? t('common.readByName', { name })
-          : kind === 'author'
-            ? t('common.moreFromName', { name })
-            : kind === 'similarSeries'
-              ? t('common.seriesLikeYours')
-              : t('common.popularAudiobooks');
+  return kind === "nextInSeries"
+    ? t("common.nextInYourSeries")
+    : kind === "upcoming"
+      ? t("server.catalogue.discoverShelves.comingSoon")
+      : kind === "becauseYouFinished"
+        ? t("common.becauseYouFinishedName", { name })
+        : kind === "narrator"
+          ? t("common.readByName", { name })
+          : kind === "author"
+            ? t("common.moreFromName", { name })
+            : kind === "similarSeries"
+              ? t("common.seriesLikeYours")
+              : t("common.popularAudiobooks");
 };
 
 /**
@@ -61,7 +61,7 @@ const headingOf = ({ kind, about }: AudiobookShelf): string => {
  */
 const useAudiobooksPart = (
   onBook: (bookId: string) => void,
-  onAsk: (about: 'album' | 'book', id: string) => void,
+  onAsk: (about: "album" | "book", id: string) => void,
   isWanted: boolean,
 ): PartOfAudio => {
   const colours = useTheColours();
@@ -70,7 +70,7 @@ const useAudiobooksPart = (
   const every = useEveryBook();
   const books = stillListening(listening.data ?? []);
   const heard = every.books.filter(isToHear);
-  const isTall = useAudiobookCoverShape(heard) === 'poster';
+  const isTall = useAudiobookCoverShape(heard) === "poster";
 
   const aBook = (book: Book, detail: string | null, side?: number) => (
     <AMusicTile
@@ -101,7 +101,7 @@ const useAudiobooksPart = (
           if (bookId !== null) {
             onBook(bookId);
           } else if (openLibraryId !== null) {
-            onAsk('book', openLibraryId.toString());
+            onAsk("book", openLibraryId.toString());
           }
         }}
       />
@@ -113,7 +113,7 @@ const useAudiobooksPart = (
       <>
         {books.length === 0 ? null : (
           <AShelf
-            title={t('common.continueListening')}
+            title={t("common.continueListening")}
             items={books}
             keyOf={({ book }) => book.id}
             drawn={({ book, detail }) => aBook(book, detail)}
@@ -124,7 +124,7 @@ const useAudiobooksPart = (
 
         {(discovered.data?.shelves ?? []).map((shelf) => (
           <AShelf
-            key={`${shelf.kind}:${shelf.about ?? ''}`}
+            key={`${shelf.kind}:${shelf.about ?? ""}`}
             title={headingOf(shelf)}
             items={shelf.books}
             keyOf={(book) => book.key}
@@ -133,13 +133,13 @@ const useAudiobooksPart = (
         ))}
 
         {heard.length === 0 ? null : (
-          <Words size="heading">{t('phone.audio.everyAudiobook')}</Words>
+          <Words size="heading">{t("phone.audio.everyAudiobook")}</Words>
         )}
       </>
     ),
     tiles: heard.map((book) => ({
       key: book.id,
-      draw: (side) => aBook(book, book.authors?.join(', ') ?? null, side),
+      draw: (side) => aBook(book, book.authors?.join(", ") ?? null, side),
     })),
   };
 };

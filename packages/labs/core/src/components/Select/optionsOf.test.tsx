@@ -1,14 +1,14 @@
-import { describe, expect, it } from 'vitest';
-import { optionsOf } from './optionsOf';
+import { describe, expect, it } from "vitest";
+import { optionsOf } from "./optionsOf";
 
 const Option = (props: { value: string; children: string }) => <span>{props.children}</span>;
-Option.displayName = 'Option';
+Option.displayName = "Option";
 
 const Group = ({ children }: { children: React.ReactNode }) => <div>{children}</div>;
-Group.displayName = 'Group';
+Group.displayName = "Group";
 
-describe('optionsOf', () => {
-  it('finds options however deeply grouped', () => {
+describe("optionsOf", () => {
+  it("finds options however deeply grouped", () => {
     const found = optionsOf(
       <>
         <Option value="hd">HD</Option>
@@ -18,6 +18,6 @@ describe('optionsOf', () => {
         nothing
       </>,
     );
-    expect(found.map((o) => o.value)).toEqual(['hd', '4k']);
+    expect(found.map((o) => o.value)).toEqual(["hd", "4k"]);
   });
 });

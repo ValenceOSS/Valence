@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import type { PointerEvent } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { InfoHeading } from '@ValenceUI/InfoHeading';
-import type { TimeBarsProps } from './TimeBars.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import type { PointerEvent } from "react";
+import { cn } from "@ValenceUI/cn";
+import { InfoHeading } from "@ValenceUI/InfoHeading";
+import type { TimeBarsProps } from "./TimeBars.types";
+import { t } from "@ValenceI18n/t";
 
 const TICKS = 5;
 
@@ -83,8 +83,8 @@ const TimeBars = ({
 
   if (first === undefined || last === undefined) {
     return (
-      <div className={cn('flex h-24 items-center justify-center', className)}>
-        <p className="font-body text-xs text-text-muted">{t('ui.timeBars.nothingInThisTime')}</p>
+      <div className={cn("flex h-24 items-center justify-center", className)}>
+        <p className="font-body text-xs text-text-muted">{t("ui.timeBars.nothingInThisTime")}</p>
       </div>
     );
   }
@@ -106,16 +106,16 @@ const TimeBars = ({
   };
 
   return (
-    <figure className={cn('flex flex-col gap-2', className)}>
+    <figure className={cn("flex flex-col gap-2", className)}>
       <div className="relative">
         <div
           role="img"
           aria-label={label}
           className={cn(
-            'relative flex w-full items-end',
-            bars.length <= FEW_BARS ? 'gap-1.5' : 'gap-px',
-            isCompact ? 'h-12' : 'h-32 sm:h-40',
-            isPicking && 'cursor-crosshair touch-pan-y select-none',
+            "relative flex w-full items-end",
+            bars.length <= FEW_BARS ? "gap-1.5" : "gap-px",
+            isCompact ? "h-12" : "h-32 sm:h-40",
+            isPicking && "cursor-crosshair touch-pan-y select-none",
           )}
           onPointerMove={(event) => {
             setOver(barUnder(event, bars.length));
@@ -138,11 +138,11 @@ const TimeBars = ({
             return (
               <span
                 key={bar.atMs}
-                data-selected={isSelected ? 'true' : undefined}
+                data-selected={isSelected ? "true" : undefined}
                 className={cn(
-                  'flex h-full min-w-px flex-1 flex-col-reverse rounded-[1px]',
-                  isSelected && 'bg-[var(--surface-active)]',
-                  over === at && !isSelected && 'bg-[var(--surface-hover)]',
+                  "flex h-full min-w-px flex-1 flex-col-reverse rounded-[1px]",
+                  isSelected && "bg-[var(--surface-active)]",
+                  over === at && !isSelected && "bg-[var(--surface-hover)]",
                 )}
               >
                 {series.map((one) => {
@@ -153,8 +153,8 @@ const TimeBars = ({
                       key={one.key}
                       data-series={one.key}
                       className={cn(
-                        'block min-h-px w-full',
-                        bars.length <= FEW_BARS ? 'last:rounded-t-[3px]' : '',
+                        "block min-h-px w-full",
+                        bars.length <= FEW_BARS ? "last:rounded-t-[3px]" : "",
                       )}
                       style={{
                         height: `${((amount / tallest) * 100).toFixed(2)}%`,
@@ -179,8 +179,8 @@ const TimeBars = ({
               left: `${(((over + 0.5) / bars.length) * 100).toFixed(2)}%`,
               transform:
                 (over + 0.5) / bars.length > 0.5
-                  ? 'translateX(calc(-100% - 0.75rem))'
-                  : 'translateX(0.75rem)',
+                  ? "translateX(calc(-100% - 0.75rem))"
+                  : "translateX(0.75rem)",
             }}
           >
             <InfoHeading>
@@ -215,8 +215,8 @@ const TimeBars = ({
               aria-hidden
               data-slot="every-tick"
               className={cn(
-                'flex h-4 w-full text-[0.6875rem] tabular-nums text-text-muted',
-                bars.length <= FEW_BARS ? 'gap-1.5' : 'gap-px',
+                "flex h-4 w-full text-[0.6875rem] tabular-nums text-text-muted",
+                bars.length <= FEW_BARS ? "gap-1.5" : "gap-px",
               )}
             >
               {bars.map((bar) => (
@@ -234,9 +234,9 @@ const TimeBars = ({
                   <span
                     key={at}
                     className={cn(
-                      'absolute top-0 whitespace-nowrap',
-                      place > 0 && place < ticks.length - 1 && '-translate-x-1/2',
-                      place % 2 === 1 && place < ticks.length - 1 && 'max-sm:hidden',
+                      "absolute top-0 whitespace-nowrap",
+                      place > 0 && place < ticks.length - 1 && "-translate-x-1/2",
+                      place % 2 === 1 && place < ticks.length - 1 && "max-sm:hidden",
                     )}
                     style={
                       place === 0
@@ -267,7 +267,7 @@ const TimeBars = ({
                 ))
               : null}
             {isPicking ? (
-              <span className="ms-auto">{t('ui.timeBars.dragAcrossTheBarsToZoom')}</span>
+              <span className="ms-auto">{t("ui.timeBars.dragAcrossTheBarsToZoom")}</span>
             ) : null}
           </figcaption>
         </>
@@ -276,6 +276,6 @@ const TimeBars = ({
   );
 };
 
-TimeBars.displayName = 'TimeBars';
+TimeBars.displayName = "TimeBars";
 
 export { TimeBars };

@@ -1,11 +1,11 @@
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { eq, inArray } from 'drizzle-orm';
-import { requestItem } from '#dialect/Schema';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { eq, inArray } from "drizzle-orm";
+import { requestItem } from "#dialect/Schema";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
 import type {
   RequestItemRecord,
   RequestItemStore,
-} from '@ValenceRequests/mediaRequests/RequestItemRecord';
+} from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 type RequestItemRow = typeof requestItem.$inferSelect;
 
@@ -46,7 +46,7 @@ const asRowChanges = ({
   lastSearchedAt,
   updatedAt,
   ...rest
-}: Partial<Omit<RequestItemRecord, 'id'>>): Partial<typeof requestItem.$inferInsert> => ({
+}: Partial<Omit<RequestItemRecord, "id">>): Partial<typeof requestItem.$inferInsert> => ({
   ...rest,
   ...(lastSearchedAt === undefined
     ? {}
@@ -112,7 +112,7 @@ const createDatabaseRequestItemStore = (db: RequestsDatabase): RequestItemStore 
       return;
     }
 
-    const idsByChanges = new Map<(typeof updates)[number]['changes'], string[]>();
+    const idsByChanges = new Map<(typeof updates)[number]["changes"], string[]>();
 
     for (const { id, changes } of updates) {
       const alike = idsByChanges.get(changes);
@@ -135,7 +135,7 @@ const createDatabaseRequestItemStore = (db: RequestsDatabase): RequestItemStore 
           ),
         )
         .orderBy(requestItem.id)
-        .for('update');
+        .for("update");
 
       for (const [changes, ids] of idsByChanges) {
         await within
@@ -157,7 +157,7 @@ const createDatabaseRequestItemStore = (db: RequestsDatabase): RequestItemStore 
         .from(requestItem)
         .where(inArray(requestItem.id, [...ids]))
         .orderBy(requestItem.id)
-        .for('update');
+        .for("update");
       await within.delete(requestItem).where(inArray(requestItem.id, [...ids]));
     });
   },

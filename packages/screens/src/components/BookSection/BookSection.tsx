@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useNavigate } from '@tanstack/react-router';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
-import { Rise } from '@ValenceLabs/core/components/Rise/Rise';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { BookShelf } from '@ValenceScreens/components/BookShelf/BookShelf';
-import { ContinueListening } from '@ValenceScreens/components/ContinueListening/ContinueListening';
-import { ContinueReading } from '@ValenceScreens/components/ContinueReading/ContinueReading';
-import { PageCard } from '@ValenceScreens/components/PageCard/PageCard';
-import { BookArrangeBar } from '@ValenceScreens/components/BookSection/components/BookArrangeBar/BookArrangeBar';
-import { useShelvedBooks } from '@ValenceScreens/books/useShelvedBooks';
-import { readGridSize } from '@ValenceScreens/library/gridSizePreference';
-import type { BookArrangement } from '@ValenceScreens/books/BookArrangement';
-import type { BookSectionProps } from './BookSection.types';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import { t } from '@ValenceI18n/t';
-import { PageTitle } from '@ValenceScreens/components/PageTitle/PageTitle';
+import { useState } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useNavigate } from "@tanstack/react-router";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { Rise } from "@ValenceLabs/core/components/Rise/Rise";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { BookShelf } from "@ValenceScreens/components/BookShelf/BookShelf";
+import { ContinueListening } from "@ValenceScreens/components/ContinueListening/ContinueListening";
+import { ContinueReading } from "@ValenceScreens/components/ContinueReading/ContinueReading";
+import { PageCard } from "@ValenceScreens/components/PageCard/PageCard";
+import { BookArrangeBar } from "@ValenceScreens/components/BookSection/components/BookArrangeBar/BookArrangeBar";
+import { useShelvedBooks } from "@ValenceScreens/books/useShelvedBooks";
+import { readGridSize } from "@ValenceScreens/library/gridSizePreference";
+import type { BookArrangement } from "@ValenceScreens/books/BookArrangement";
+import type { BookSectionProps } from "./BookSection.types";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
+import { PageTitle } from "@ValenceScreens/components/PageTitle/PageTitle";
 
 /**
  * Every book there is to read, or every one there is to hear, from all the libraries of books and
@@ -45,7 +45,7 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
   const { place, go: goTo } = usePlace();
   const { mayAdminister } = useWhatIMayDo();
   const [arrangement, setArrangement] = useState<BookArrangement>(() => ({
-    sort: 'title',
+    sort: "title",
     chosen: new Set(),
     status: null,
     size: readGridSize(),
@@ -56,7 +56,7 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
   };
   const prefersReducedMotion = useReducedMotionConfig();
   const name =
-    keeps === 'heard' ? t('screens.adminArea.cataloguePanel.audiobooks') : t('common.books');
+    keeps === "heard" ? t("screens.adminArea.cataloguePanel.audiobooks") : t("common.books");
 
   const bar =
     books.length === 0 ? null : (
@@ -78,7 +78,7 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
       {...(mayAdminister
         ? {
             onAddLibrary: () => {
-              void go({ to: '/admin/$panel', params: { panel: 'libraries' } });
+              void go({ to: "/admin/$panel", params: { panel: "libraries" } });
             },
           }
         : {})}
@@ -99,7 +99,7 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
         }
       >
         <div className="flex flex-col gap-8 px-(--rail-lane)">
-          {keeps === 'heard' ? (
+          {keeps === "heard" ? (
             <div className="-mx-[var(--rail-lane)] empty:hidden">
               <ContinueListening onOpen={open} />
             </div>
@@ -123,7 +123,7 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
       initial="hidden"
       animate="shown"
       exit="gone"
-      className={cn('flex flex-col gap-6 pt-6 pb-16', lanes)}
+      className={cn("flex flex-col gap-6 pt-6 pb-16", lanes)}
     >
       <motion.section
         variants={revealVariants(prefersReducedMotion)}
@@ -131,7 +131,7 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
         aria-label={name}
         className="flex flex-col gap-5"
       >
-        {keeps === 'heard' ? (
+        {keeps === "heard" ? (
           <div className="-mx-[var(--music-lane)] empty:hidden">
             <ContinueListening onOpen={open} />
           </div>
@@ -151,6 +151,6 @@ const BookSection = ({ keeps, lanes, discover }: BookSectionProps) => {
   );
 };
 
-BookSection.displayName = 'BookSection';
+BookSection.displayName = "BookSection";
 
 export { BookSection };

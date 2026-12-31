@@ -1,12 +1,12 @@
-import { fetchFoundSubtitle } from '@ValenceClient/library/fetchFoundSubtitle';
-import { fetchSubtitleTracks } from '@ValenceClient/playback/fetchSubtitles';
-import { languageName } from '@ValenceClient/playback/languageName';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
-import type { SubtitleChoice } from '@ValenceContracts/schemas/SubtitleFinding';
+import { fetchFoundSubtitle } from "@ValenceClient/library/fetchFoundSubtitle";
+import { fetchSubtitleTracks } from "@ValenceClient/playback/fetchSubtitles";
+import { languageName } from "@ValenceClient/playback/languageName";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
+import type { SubtitleChoice } from "@ValenceContracts/schemas/SubtitleFinding";
 
 type Kept =
-  | { kind: 'kept'; tracks: SubtitleTrack[]; fresh: SubtitleTrack | null }
-  | { kind: 'refused'; problem: string };
+  | { kind: "kept"; tracks: SubtitleTrack[]; fresh: SubtitleTrack | null }
+  | { kind: "refused"; problem: string };
 
 /**
  * Has the server fetch a subtitle found on a subtitle site and keep it beside the video, then reads
@@ -28,22 +28,22 @@ const keepFoundSubtitle = async (
   const before = known ?? (await fetchSubtitleTracks(mediaId));
   const saved = await fetchFoundSubtitle(mediaId, choice);
 
-  if ('problem' in saved) {
-    return { kind: 'refused', problem: saved.problem };
+  if ("problem" in saved) {
+    return { kind: "refused", problem: saved.problem };
   }
 
   const held = new Set(before.map((track) => track.id));
   const named = languageName(choice.language).toLowerCase();
   const tracks = await fetchSubtitleTracks(mediaId);
   const isInTheLanguage = (track: SubtitleTrack) =>
-    languageName(track.language ?? '').toLowerCase() === named;
+    languageName(track.language ?? "").toLowerCase() === named;
   const fresh =
     tracks.find((track) => !held.has(track.id) && isInTheLanguage(track)) ??
     tracks.find(isInTheLanguage) ??
     tracks.find((track) => !held.has(track.id)) ??
     null;
 
-  return { kind: 'kept', tracks, fresh };
+  return { kind: "kept", tracks, fresh };
 };
 
 export type { Kept };

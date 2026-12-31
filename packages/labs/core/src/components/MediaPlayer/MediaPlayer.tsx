@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { EmbeddedVideo } from '@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
-import { assignRef } from '@ValenceLabs/core/functions/assignRef';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { MediaPlayerControls } from '@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls';
-import { MediaPlayerHeading } from '@ValenceLabs/core/components/MediaPlayerHeading/MediaPlayerHeading';
-import { MEDIA_PLAYER_TIMES } from './MEDIA_PLAYER_TIMES';
-import { playTime } from './playTime';
-import type { MediaPlayerProps } from './MediaPlayer.types';
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { EmbeddedVideo } from "@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { VideoSurface } from "@ValenceLabs/core/components/VideoSurface/VideoSurface";
+import { assignRef } from "@ValenceLabs/core/functions/assignRef";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MediaPlayerControls } from "@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls";
+import { MediaPlayerHeading } from "@ValenceLabs/core/components/MediaPlayerHeading/MediaPlayerHeading";
+import { MEDIA_PLAYER_TIMES } from "./MEDIA_PLAYER_TIMES";
+import { playTime } from "./playTime";
+import type { MediaPlayerProps } from "./MediaPlayer.types";
 
 /**
  * A player for anything that plays, films and episodes as well as live television: the picture,
@@ -62,7 +62,7 @@ const MediaPlayer = ({
   topActions,
   fills = false,
   onClose,
-  closeLabel = 'Back',
+  closeLabel = "Back",
   notice,
   chapters = [],
   stretches = [],
@@ -73,21 +73,21 @@ const MediaPlayer = ({
   panel,
   holdsControls = false,
   onEnded,
-  playLabel = 'Play',
-  pauseLabel = 'Pause',
-  muteLabel = 'Mute',
-  unmuteLabel = 'Unmute',
-  volumeLabel = 'Volume',
-  seekLabel = 'Position',
+  playLabel = "Play",
+  pauseLabel = "Pause",
+  muteLabel = "Mute",
+  unmuteLabel = "Unmute",
+  volumeLabel = "Volume",
+  seekLabel = "Position",
   backLabel = `Back ${MEDIA_PLAYER_TIMES.jump.toString()} seconds`,
   aheadLabel = `Ahead ${MEDIA_PLAYER_TIMES.jump.toString()} seconds`,
-  fullScreenLabel = 'Full screen',
-  leaveFullScreenLabel = 'Leave full screen',
-  liveLabel = 'Live',
-  loadingLabel = 'Loading',
-  programmeLabel = 'Programme',
-  showRemainingLabel = 'Show the time left',
-  showPlayedLabel = 'Show the time played',
+  fullScreenLabel = "Full screen",
+  leaveFullScreenLabel = "Leave full screen",
+  liveLabel = "Live",
+  loadingLabel = "Loading",
+  programmeLabel = "Programme",
+  showRemainingLabel = "Show the time left",
+  showPlayedLabel = "Show the time played",
   timeLeftLabel = (minutes) => `${minutes.toString()} min left`,
   timeOf = playTime,
   className,
@@ -177,7 +177,7 @@ const MediaPlayer = ({
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const keys: Record<string, () => void> = {
-      ' ': togglePlay,
+      " ": togglePlay,
       k: togglePlay,
       m: toggleMute,
       f: toggleFullScreen,
@@ -212,10 +212,10 @@ const MediaPlayer = ({
       );
     };
 
-    document.addEventListener('fullscreenchange', settle);
+    document.addEventListener("fullscreenchange", settle);
 
     return () => {
-      document.removeEventListener('fullscreenchange', settle);
+      document.removeEventListener("fullscreenchange", settle);
 
       if (resting.current !== null) {
         clearTimeout(resting.current);
@@ -251,10 +251,10 @@ const MediaPlayer = ({
       setIsMuted(element.muted);
     };
 
-    element.addEventListener('volumechange', follow);
+    element.addEventListener("volumechange", follow);
 
     return () => {
-      element.removeEventListener('volumechange', follow);
+      element.removeEventListener("volumechange", follow);
     };
   }, []);
 
@@ -273,10 +273,10 @@ const MediaPlayer = ({
       onKeyDown={onKeyDown}
       onPointerMove={wake}
       onPointerDown={wake}
-      data-resting={isShowingControls ? undefined : ''}
-      data-fills={fills ? '' : undefined}
+      data-resting={isShowingControls ? undefined : ""}
+      data-fills={fills ? "" : undefined}
       className={cn(
-        'group/player relative isolate flex aspect-video w-full overflow-hidden rounded-xl data-fills:aspect-auto data-fills:size-full data-fills:rounded-none bg-void text-(--player-ink) outline-none [--color-primary:var(--player-ink)] [--color-ring:var(--player-ink-soft)] [--color-text:var(--player-ink)] [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring data-resting:cursor-none',
+        "group/player relative isolate flex aspect-video w-full overflow-hidden rounded-xl data-fills:aspect-auto data-fills:size-full data-fills:rounded-none bg-void text-(--player-ink) outline-none [--color-primary:var(--player-ink)] [--color-ring:var(--player-ink-soft)] [--color-text:var(--player-ink)] [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-ring data-resting:cursor-none",
         className,
       )}
     >
@@ -285,7 +285,7 @@ const MediaPlayer = ({
         {...(src === undefined ? {} : { src })}
         {...(poster === undefined ? {} : { poster })}
         videoRef={video}
-        className={cn('absolute inset-0 h-full object-contain', isEmbedded ? 'hidden' : '')}
+        className={cn("absolute inset-0 h-full object-contain", isEmbedded ? "hidden" : "")}
         onTimeUpdate={setPosition}
         onDurationChange={setDuration}
         onPlayingChange={(playing) => {
@@ -305,7 +305,7 @@ const MediaPlayer = ({
 
       {isCovered ? (
         <div
-          data-over-picture={hasPicture ? '' : undefined}
+          data-over-picture={hasPicture ? "" : undefined}
           className="absolute inset-0 z-20 flex items-center justify-center p-6 text-center data-over-picture:[background:var(--player-cover)]"
         >
           {cover}
@@ -403,6 +403,6 @@ const MediaPlayer = ({
     </div>
   );
 };
-MediaPlayer.displayName = 'MediaPlayer';
+MediaPlayer.displayName = "MediaPlayer";
 
 export { MediaPlayer };

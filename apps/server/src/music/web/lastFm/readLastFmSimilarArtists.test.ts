@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { readLastFmSimilarArtists } from './readLastFmSimilarArtists';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { describe, expect, it } from "vitest";
+import { readLastFmSimilarArtists } from "./readLastFmSimilarArtists";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const webOf = (answers: Readonly<Record<string, JsonValue>>): MusicWeb => ({
   json: (url) =>
@@ -10,18 +10,18 @@ const webOf = (answers: Readonly<Record<string, JsonValue>>): MusicWeb => ({
   text: () => Promise.resolve(null),
 });
 
-describe('readLastFmSimilarArtists', () => {
-  it('reads the names Last.fm gives of artists like one', async () => {
+describe("readLastFmSimilarArtists", () => {
+  it("reads the names Last.fm gives of artists like one", async () => {
     const web = webOf({
-      'method=artist.getsimilar&artist=Muse&api_key=k': {
-        similarartists: { artist: [{ name: 'Radiohead' }, { name: 'Placebo' }] },
+      "method=artist.getsimilar&artist=Muse&api_key=k": {
+        similarartists: { artist: [{ name: "Radiohead" }, { name: "Placebo" }] },
       },
     });
 
-    await expect(readLastFmSimilarArtists(web, 'k', 'Muse', 2)).resolves.toEqual([
-      'Radiohead',
-      'Placebo',
+    await expect(readLastFmSimilarArtists(web, "k", "Muse", 2)).resolves.toEqual([
+      "Radiohead",
+      "Placebo",
     ]);
-    await expect(readLastFmSimilarArtists(webOf({}), 'k', 'Muse', 2)).resolves.toEqual([]);
+    await expect(readLastFmSimilarArtists(webOf({}), "k", "Muse", 2)).resolves.toEqual([]);
   });
 });

@@ -1,8 +1,8 @@
-import { motion } from 'motion/react';
-import type { Variants } from 'motion/react';
-import { IsInDialogSections } from './IsInDialogSections';
-import { AreSectionsOpen } from './AreSectionsOpen';
-import type { DialogSectionsProps } from './DialogSections.types';
+import { motion } from "motion/react";
+import type { Variants } from "motion/react";
+import { IsInDialogSections } from "./IsInDialogSections";
+import { AreSectionsOpen } from "./AreSectionsOpen";
+import type { DialogSectionsProps } from "./DialogSections.types";
 
 const SECTIONS_ARRIVE: Variants = {
   hidden: {},
@@ -29,6 +29,6 @@ const DialogSections = ({ children, isOpen = false, className }: DialogSectionsP
   </IsInDialogSections.Provider>
 );
 
-DialogSections.displayName = 'DialogSections';
+DialogSections.displayName = "DialogSections";
 
 export { DialogSections };

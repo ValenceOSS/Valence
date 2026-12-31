@@ -1,25 +1,25 @@
-import { boundedAnswer } from '@ValenceServer/linking/boundedAnswer';
+import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
 import {
   ExplainResponse,
   StartResponse,
   TrickplayResponse,
-} from '@ValenceServer/routes/PlaybackRoute';
-import { LINKED_SESSION } from './LINKED_SESSION';
-import { saidOfRefusal } from './saidOfRefusal';
-import { rehomedAddress } from './rehomedAddress';
-import { PeerAsksSchema } from './PeerAskSchema';
-import type { PeerAsk } from './PeerAskSchema';
-import { FEDERATION_PATH } from '@ValenceServer/linking/FEDERATION_PATH';
-import { z } from 'zod';
-import type { PlaybackService } from '@ValenceServer/playback/PlaybackService';
-import type { PresencePlaybackHealth } from '@ValenceServer/presence/PresenceService';
-import type { LinkedAsker } from './createLinkedAsker';
-import { audioStreamInLanguage } from '@ValenceCore/functions/audioStreamInLanguage';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+} from "@ValenceServer/routes/PlaybackRoute";
+import { LINKED_SESSION } from "./LINKED_SESSION";
+import { saidOfRefusal } from "./saidOfRefusal";
+import { rehomedAddress } from "./rehomedAddress";
+import { PeerAsksSchema } from "./PeerAskSchema";
+import type { PeerAsk } from "./PeerAskSchema";
+import { FEDERATION_PATH } from "@ValenceServer/linking/FEDERATION_PATH";
+import { z } from "zod";
+import type { PlaybackService } from "@ValenceServer/playback/PlaybackService";
+import type { PresencePlaybackHealth } from "@ValenceServer/presence/PresenceService";
+import type { LinkedAsker } from "./createLinkedAsker";
+import { audioStreamInLanguage } from "@ValenceCore/functions/audioStreamInLanguage";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 type LinkedTitle = { serverId: string; remoteId: string };
 
-const JSON_SENT = { 'content-type': 'application/json' };
+const JSON_SENT = { "content-type": "application/json" };
 
 const TicketSchema = z.object({ ticket: z.string().regex(/^[A-Za-z0-9_-]{32,64}$/u) });
 
@@ -45,11 +45,11 @@ const readLinkedName = (name: string): LinkedTitle | null => {
     return null;
   }
 
-  const [serverId, ...rest] = name.slice(LINKED_SESSION.length).split('~');
+  const [serverId, ...rest] = name.slice(LINKED_SESSION.length).split("~");
 
   return serverId === undefined || rest.length === 0
     ? null
-    : { serverId, remoteId: rest.join('~') };
+    : { serverId, remoteId: rest.join("~") };
 };
 
 /**
@@ -59,7 +59,7 @@ const readLinkedName = (name: string): LinkedTitle | null => {
  * @returns The request's method, headers and body.
  */
 const sendingJson = (body: object) => ({
-  method: 'POST',
+  method: "POST",
   headers: new Headers(JSON_SENT),
   body: new TextEncoder().encode(JSON.stringify(body)).buffer,
 });
@@ -72,9 +72,9 @@ const sendingJson = (body: object) => ({
  */
 const streamedOf = (answered: Response & { body: ReadableStream<Uint8Array> }) => ({
   body: answered.body,
-  contentType: answered.headers.get('content-type') ?? 'application/octet-stream',
-  contentRange: answered.headers.get('content-range'),
-  contentLength: answered.headers.get('content-length'),
+  contentType: answered.headers.get("content-type") ?? "application/octet-stream",
+  contentRange: answered.headers.get("content-range"),
+  contentLength: answered.headers.get("content-length"),
 });
 
 /**
@@ -121,7 +121,7 @@ const createLinkedPlayback = (
     serverId: string,
     asked: { sessionId: string } | { mediaId: string },
   ) => {
-    const answered = await asker.ask(serverId, '/direct', sendingJson(asked));
+    const answered = await asker.ask(serverId, "/direct", sendingJson(asked));
     const read =
       answered?.ok === true ? TicketSchema.safeParse(await boundedAnswer(answered).json()) : null;
 
@@ -257,20 +257,20 @@ const createLinkedPlayback = (
 
       if (answered === null || !answered.ok) {
         if (answered?.status === 404) {
-          return { kind: 'notFound' };
+          return { kind: "notFound" };
         }
 
         const reason = await saidOfRefusal(answered);
 
         return answered?.status === 422 || answered?.status === 429
-          ? { kind: 'unsupported', reason }
-          : { kind: 'failed', reason, problem: 'unknown' };
+          ? { kind: "unsupported", reason }
+          : { kind: "failed", reason, problem: "unknown" };
       }
 
       const read = StartResponse.safeParse(await boundedAnswer(answered).json());
 
       if (!read.success) {
-        return { kind: 'failed', reason: await saidOfRefusal(null), problem: 'unknown' };
+        return { kind: "failed", reason: await saidOfRefusal(null), problem: "unknown" };
       }
 
       const started = read.data;
@@ -294,7 +294,7 @@ const createLinkedPlayback = (
           ? null
           : await ticketFor(
               linked.serverId,
-              started.delivery.kind === 'hls'
+              started.delivery.kind === "hls"
                 ? { sessionId: started.sessionId }
                 : { mediaId: linked.remoteId },
             );
@@ -303,7 +303,7 @@ const createLinkedPlayback = (
       const directly =
         direct !== null && ticket !== null ? `${direct}${FEDERATION_PATH}/direct/${ticket}/` : null;
       const address =
-        started.delivery.kind === 'hls'
+        started.delivery.kind === "hls"
           ? rehomedAddress(
               started.delivery.manifestUrl,
               theirSession,
@@ -316,19 +316,19 @@ const createLinkedPlayback = (
             );
 
       if (address === null) {
-        return { kind: 'failed', reason: await saidOfRefusal(null), problem: 'unknown' };
+        return { kind: "failed", reason: await saidOfRefusal(null), problem: "unknown" };
       }
 
       return {
-        kind: 'started',
+        kind: "started",
         session: {
           ...started,
           plan: { ...started.plan, mediaId },
           sessionId: here,
           delivery:
-            started.delivery.kind === 'hls'
-              ? { kind: 'hls', manifestUrl: address, dashUrl: null }
-              : { kind: 'direct', url: address },
+            started.delivery.kind === "hls"
+              ? { kind: "hls", manifestUrl: address, dashUrl: null }
+              : { kind: "direct", url: address },
         },
       };
     },
@@ -364,12 +364,12 @@ const createLinkedPlayback = (
       const headers = new Headers();
 
       if (range !== null) {
-        headers.set('range', range);
+        headers.set("range", range);
       }
 
       const answered = await asker.ask(
         linked.serverId,
-        `/api/playback/${linked.remoteId}/file${renditionId === null || renditionId === undefined ? '' : `?rendition=${encodeURIComponent(renditionId)}`}`,
+        `/api/playback/${linked.remoteId}/file${renditionId === null || renditionId === undefined ? "" : `?rendition=${encodeURIComponent(renditionId)}`}`,
         { headers },
       );
 
@@ -386,7 +386,7 @@ const createLinkedPlayback = (
       const answered = await asker.ask(
         linked.serverId,
         `/api/playback/${linked.remoteId}/trickplay`,
-        { method: 'POST' },
+        { method: "POST" },
       );
       const read =
         answered?.ok === true
@@ -432,7 +432,7 @@ const createLinkedPlayback = (
       const headers = new Headers();
 
       if (range !== null) {
-        headers.set('range', range);
+        headers.set("range", range);
       }
 
       const answered = await asker.ask(linked.serverId, `/api/media/${linked.remoteId}/preview`, {
@@ -440,12 +440,12 @@ const createLinkedPlayback = (
       });
 
       if (answered?.status === 202) {
-        return { kind: 'pending' };
+        return { kind: "pending" };
       }
 
       return hasBody(answered)
-        ? { kind: 'ready', file: { ...streamedOf(answered), status: answered.status } }
-        : { kind: 'absent' };
+        ? { kind: "ready", file: { ...streamedOf(answered), status: answered.status } }
+        : { kind: "absent" };
     },
 
     readTrickplayFile: async (trickplayId, name) => {
@@ -463,7 +463,7 @@ const createLinkedPlayback = (
       return answered?.ok === true
         ? {
             body: await boundedAnswer(answered).arrayBuffer(),
-            contentType: answered.headers.get('content-type') ?? 'application/octet-stream',
+            contentType: answered.headers.get("content-type") ?? "application/octet-stream",
           }
         : null;
     },
@@ -478,7 +478,7 @@ const createLinkedPlayback = (
       const answered = await asker.ask(
         linked.serverId,
         `/api/playback/session/${encodeURIComponent(linked.remoteId)}`,
-        { method: 'DELETE' },
+        { method: "DELETE" },
       );
 
       devices.delete(sessionId);

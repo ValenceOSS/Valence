@@ -1,8 +1,8 @@
-import { and, eq, exists, isNull, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { mediaItem, seasonSource } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
+import { and, eq, exists, isNull, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { mediaItem, seasonSource } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 
 /**
  * Whether a season read from another catalogue entry still has a file in its library. What a season

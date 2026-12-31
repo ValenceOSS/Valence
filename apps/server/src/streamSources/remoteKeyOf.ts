@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash } from "node:crypto";
 
 type Chosen = { path: string; pluginId: string; sourceId: string; streamKey: string };
 
@@ -11,9 +11,9 @@ type Chosen = { path: string; pluginId: string; sourceId: string; streamKey: str
  * @returns The key, in the letters, digits and dashes the media service accepts.
  */
 const remoteKeyOf = ({ path, pluginId, sourceId, streamKey }: Chosen): string =>
-  `streamed-${createHash('sha256')
-    .update([path, pluginId, sourceId, streamKey].join('\u0000'))
-    .digest('hex')
+  `streamed-${createHash("sha256")
+    .update([path, pluginId, sourceId, streamKey].join("\u0000"))
+    .digest("hex")
     .slice(0, 32)}`;
 
 export { remoteKeyOf };

@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import type { CSSProperties } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { DitherGradient } from '@ValenceLabs/core/components/DitherGradient/DitherGradient';
-import { DITHER_STOPS } from '@ValenceLabs/core/components/DitherGradient/DITHER_STOPS';
-import { useSiteTheme } from '@ValenceLabs/core/functions/useSiteTheme';
-import { glowOfLights } from '@ValenceCore/functions/glowOfLights';
-import { ditherStopsOf } from '@ValenceScreens/components/WayInBackground/ditherStopsOf';
-import { useUnderTheWindowBar } from '@ValenceScreens/desktop/useUnderTheWindowBar';
-import type { WayInBackgroundProps } from '@ValenceScreens/components/WayInBackground/WayInBackground.types';
+import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { DitherGradient } from "@ValenceLabs/core/components/DitherGradient/DitherGradient";
+import { DITHER_STOPS } from "@ValenceLabs/core/components/DitherGradient/DITHER_STOPS";
+import { useSiteTheme } from "@ValenceLabs/core/functions/useSiteTheme";
+import { glowOfLights } from "@ValenceCore/functions/glowOfLights";
+import { ditherStopsOf } from "@ValenceScreens/components/WayInBackground/ditherStopsOf";
+import { useUnderTheWindowBar } from "@ValenceScreens/desktop/useUnderTheWindowBar";
+import type { WayInBackgroundProps } from "@ValenceScreens/components/WayInBackground/WayInBackground.types";
 
-const VALENCE_BLUE = 'var(--color-accent)';
+const VALENCE_BLUE = "var(--color-accent)";
 
 const LIGHT_FIRST = DITHER_STOPS.toReversed();
 
@@ -39,10 +39,10 @@ const WayInBackground = ({
   splashscreen = null,
   lights = [],
   isAlwaysDark = false,
-  look = 'title',
+  look = "title",
 }: WayInBackgroundProps) => {
   const [hasGround, setHasGround] = useState(false);
-  const isLight = useSiteTheme() === 'light' && !isAlwaysDark;
+  const isLight = useSiteTheme() === "light" && !isAlwaysDark;
   const isStill = useReducedMotionConfig() === true;
   const glow =
     glowOfLights(
@@ -51,14 +51,14 @@ const WayInBackground = ({
         ...(light.weight === undefined ? {} : { weight: light.weight }),
       })),
     ) ?? VALENCE_BLUE;
-  const strong = '90%';
-  const soft = '45%';
-  const ground: CSSProperties & Record<'--way-in-glow', string> = {
-    '--way-in-glow': glow,
+  const strong = "90%";
+  const soft = "45%";
+  const ground: CSSProperties & Record<"--way-in-glow", string> = {
+    "--way-in-glow": glow,
     backgroundImage: [
       `radial-gradient(circle at 82% 0%, color-mix(in oklab, var(--way-in-glow) ${strong}, transparent) 0%, color-mix(in oklab, var(--way-in-glow) ${soft}, transparent) 32%, transparent 70%)`,
       `radial-gradient(circle at 8% 30%, color-mix(in oklab, var(--way-in-glow) 22%, transparent) 0%, transparent 55%)`,
-    ].join(', '),
+    ].join(", "),
   };
 
   useUnderTheWindowBar();
@@ -74,18 +74,18 @@ const WayInBackground = ({
   }, []);
 
   const frame = cn(
-    'pointer-events-none absolute inset-0 -z-10 overflow-hidden',
-    isAlwaysDark ? 'bg-void' : 'bg-surface',
-    'transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none',
-    hasGround ? 'opacity-100' : 'opacity-0',
+    "pointer-events-none absolute inset-0 -z-10 overflow-hidden",
+    isAlwaysDark ? "bg-void" : "bg-surface",
+    "transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none",
+    hasGround ? "opacity-100" : "opacity-0",
   );
 
-  if (look === 'spotlight') {
+  if (look === "spotlight") {
     const beamOf = (colour: string, strength: string, floor: string) => ({
       backgroundImage: [
         `radial-gradient(42% 75% at 50% -12%, color-mix(in oklab, ${colour} ${strength}, transparent) 0%, transparent 100%)`,
         `radial-gradient(38% 14% at 50% 80%, color-mix(in oklab, ${colour} ${floor}, transparent) 0%, transparent 100%)`,
-      ].join(', '),
+      ].join(", "),
     });
 
     const tinted =
@@ -99,21 +99,21 @@ const WayInBackground = ({
             <div className="absolute inset-0 bg-surface/70" />
           </>
         )}
-        <div className="absolute inset-0" style={beamOf('var(--color-text)', '13%', '6%')} />
+        <div className="absolute inset-0" style={beamOf("var(--color-text)", "13%", "6%")} />
         <AnimatePresence initial={false}>
           <motion.div
-            key={tinted === null ? 'blue' : glow}
+            key={tinted === null ? "blue" : glow}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: isStill ? 0 : 0.7, ease: 'easeInOut' }}
+            transition={{ duration: isStill ? 0 : 0.7, ease: "easeInOut" }}
             className="absolute inset-0"
           >
             <DitherGradient
               isShown={hasGround}
               isFromTop
               stops={tinted ?? WITHOUT_THE_DARK}
-              className={cn('absolute inset-0', isLight ? 'opacity-60' : 'opacity-75')}
+              className={cn("absolute inset-0", isLight ? "opacity-60" : "opacity-75")}
             />
           </motion.div>
         </AnimatePresence>
@@ -125,10 +125,10 @@ const WayInBackground = ({
     <div
       aria-hidden
       className={cn(
-        'pointer-events-none absolute inset-0 -z-10 overflow-hidden',
-        isAlwaysDark ? 'bg-void' : 'bg-surface',
-        'transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none',
-        hasGround ? 'opacity-100' : 'opacity-0',
+        "pointer-events-none absolute inset-0 -z-10 overflow-hidden",
+        isAlwaysDark ? "bg-void" : "bg-surface",
+        "transition-opacity duration-[1200ms] ease-out motion-reduce:transition-none",
+        hasGround ? "opacity-100" : "opacity-0",
       )}
     >
       {splashscreen === null ? null : (
@@ -136,16 +136,16 @@ const WayInBackground = ({
           <motion.img
             src={splashscreen}
             alt=""
-            initial={{ scale: 1.08, x: '-1.5%' }}
+            initial={{ scale: 1.08, x: "-1.5%" }}
             {...(isStill
               ? {}
               : {
-                  animate: { scale: 1.16, x: '1.5%' },
+                  animate: { scale: 1.16, x: "1.5%" },
                   transition: {
                     duration: 48,
-                    ease: 'easeInOut',
+                    ease: "easeInOut",
                     repeat: Infinity,
-                    repeatType: 'mirror',
+                    repeatType: "mirror",
                   },
                 })}
             className="absolute inset-0 size-full object-cover"
@@ -156,8 +156,8 @@ const WayInBackground = ({
 
       <div
         className={cn(
-          'absolute inset-0 transition-[--way-in-glow] duration-700 ease-out motion-reduce:transition-none',
-          splashscreen === null ? '' : 'opacity-60',
+          "absolute inset-0 transition-[--way-in-glow] duration-700 ease-out motion-reduce:transition-none",
+          splashscreen === null ? "" : "opacity-60",
         )}
         style={ground}
       />
@@ -166,7 +166,7 @@ const WayInBackground = ({
         <DitherGradient
           isShown={hasGround}
           stops={WITHOUT_THE_DARK}
-          className={cn('absolute inset-0', isLight ? 'opacity-60' : 'opacity-75')}
+          className={cn("absolute inset-0", isLight ? "opacity-60" : "opacity-75")}
         />
       )}
 
@@ -181,6 +181,6 @@ const WayInBackground = ({
   );
 };
 
-WayInBackground.displayName = 'WayInBackground';
+WayInBackground.displayName = "WayInBackground";
 
 export { WayInBackground };

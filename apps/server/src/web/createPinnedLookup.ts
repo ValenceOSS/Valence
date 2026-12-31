@@ -1,7 +1,7 @@
-import { lookup } from 'node:dns';
-import { isIP } from 'node:net';
-import type { LookupAddress, LookupOptions } from 'node:dns';
-import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
+import { lookup } from "node:dns";
+import { isIP } from "node:net";
+import type { LookupAddress, LookupOptions } from "node:dns";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 
 type LookupAnswer = (
   error: NodeJS.ErrnoException | null,

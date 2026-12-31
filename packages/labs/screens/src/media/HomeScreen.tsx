@@ -1,21 +1,21 @@
-import { Info } from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { t } from '@ValenceI18n/t';
-import { formatList } from '@ValenceI18n/formatList';
-import { AgeRating } from '@ValenceLabs/core/components/AgeRating/AgeRating';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/MoodBackground';
-import { useArtworkLights } from '@ValenceLabs/core/components/MoodBackground/useArtworkLights';
-import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { AppHeader } from '@ValenceLabs/screens/media/AppHeader';
-import { FilmCard } from '@ValenceLabs/screens/media/FilmCard';
-import type { HomeScreenProps } from '@ValenceLabs/screens/media/HomeScreen.types';
-import { PlayButton } from '@ValenceLabs/screens/media/PlayButton';
-import { runtimeText } from '@ValenceLabs/screens/media/runtimeText';
-import './media.css';
+import { Info } from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { t } from "@ValenceI18n/t";
+import { formatList } from "@ValenceI18n/formatList";
+import { AgeRating } from "@ValenceLabs/core/components/AgeRating/AgeRating";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { MoodBackground } from "@ValenceLabs/core/components/MoodBackground/MoodBackground";
+import { useArtworkLights } from "@ValenceLabs/core/components/MoodBackground/useArtworkLights";
+import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { AppHeader } from "@ValenceLabs/screens/media/AppHeader";
+import { FilmCard } from "@ValenceLabs/screens/media/FilmCard";
+import type { HomeScreenProps } from "@ValenceLabs/screens/media/HomeScreen.types";
+import { PlayButton } from "@ValenceLabs/screens/media/PlayButton";
+import { runtimeText } from "@ValenceLabs/screens/media/runtimeText";
+import "./media.css";
 
 const HomeScreen = ({
   featured,
@@ -36,7 +36,7 @@ const HomeScreen = ({
   const { lights } = useArtworkLights(film.backdrop);
   const seeAll = (
     <Link href={href} look="muted">
-      {t('common.seeAll')}
+      {t("common.seeAll")}
     </Link>
   );
   return (
@@ -52,8 +52,8 @@ const HomeScreen = ({
       <main className="mx-main">
         <section
           className="mx-hero"
-          aria-roledescription={t('screens.musicHome.musicFeature.carousel')}
-          aria-label={t('screens.hero.featured')}
+          aria-roledescription={t("screens.musicHome.musicFeature.carousel")}
+          aria-label={t("screens.hero.featured")}
         >
           <img key={film.id} className="mx-hero-image" src={film.backdrop} alt="" />
           <div className="mx-hero-body">
@@ -80,13 +80,13 @@ const HomeScreen = ({
                 icon={Info}
                 onClick={onOpen === undefined ? undefined : () => onOpen(film)}
               >
-                {t('common.moreInfo')}
+                {t("common.moreInfo")}
               </Button>
             </div>
           </div>
           <div className="mx-hero-dots">
             <Pagination
-              label={t('screens.hero.featured')}
+              label={t("screens.hero.featured")}
               count={featured.length}
               page={page}
               onPageChange={setPage}
@@ -96,19 +96,19 @@ const HomeScreen = ({
           </div>
         </section>
         <div className="mx-shelves">
-          <Rail title={t('common.continueWatching')} action={seeAll} cards="wide">
+          <Rail title={t("common.continueWatching")} action={seeAll} cards="wide">
             {watching.map((f) => (
               <FilmCard key={f.id} film={f} shape="wide" onOpen={onOpen} />
             ))}
           </Rail>
-          <Rail title={t('common.recentlyAdded')} action={seeAll} cards="poster" href={href}>
+          <Rail title={t("common.recentlyAdded")} action={seeAll} cards="poster" href={href}>
             {added.map((f) => (
               <FilmCard key={f.id} film={f} onOpen={onOpen} />
             ))}
           </Rail>
           <Rail
-            title={t('labsScreens.directedByName', { name: director.name })}
-            about={t('labsScreens.count.filmsInYourLibrary', { count: director.films.length })}
+            title={t("labsScreens.directedByName", { name: director.name })}
+            about={t("labsScreens.count.filmsInYourLibrary", { count: director.films.length })}
             cards="poster"
             count={director.films.length}
           >
@@ -122,6 +122,6 @@ const HomeScreen = ({
     </div>
   );
 };
-HomeScreen.displayName = 'HomeScreen';
+HomeScreen.displayName = "HomeScreen";
 
 export { HomeScreen };

@@ -1,5 +1,5 @@
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { IN_LIBRARY_BADGE } from '@ValenceScreens/library/IN_LIBRARY_BADGE';
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { IN_LIBRARY_BADGE } from "@ValenceScreens/library/IN_LIBRARY_BADGE";
 
 /**
  * What a card says of something the libraries hold, beside things to ask for: that it is in the

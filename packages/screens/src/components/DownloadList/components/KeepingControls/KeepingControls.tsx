@@ -1,12 +1,12 @@
-import { RotateCw as RotateCwIcon, Smartphone as SmartphoneIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { useNavigate } from '@tanstack/react-router';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { keptFraction } from '@ValenceCore/functions/describeKeeping';
-import { keepAFile, pauseAFile } from '@ValenceClient/downloads/keepingFiles';
-import type { KeepingControlsProps } from './KeepingControls.types';
-import { t } from '@ValenceI18n/t';
+import { RotateCw as RotateCwIcon, Smartphone as SmartphoneIcon } from "@keyline-icons/react";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { useNavigate } from "@tanstack/react-router";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { keptFraction } from "@ValenceCore/functions/describeKeeping";
+import { keepAFile, pauseAFile } from "@ValenceClient/downloads/keepingFiles";
+import type { KeepingControlsProps } from "./KeepingControls.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What can be done about the copy of a prepared download on this machine.
@@ -31,12 +31,12 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
           void keepAFile(download);
         }}
       >
-        {t('screens.downloadList.keepingControls.keepOnThisDevice')}
+        {t("screens.downloadList.keepingControls.keepOnThisDevice")}
       </Button>
     );
   }
 
-  if (held.state === 'here') {
+  if (held.state === "here") {
     return (
       <Button
         variant="primary"
@@ -44,15 +44,15 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
         shape="pill"
         icon={PlayFilledIcon}
         onClick={() => {
-          void go({ to: '/kept/$downloadId', params: { downloadId: download.id } });
+          void go({ to: "/kept/$downloadId", params: { downloadId: download.id } });
         }}
       >
-        {t('common.play')}
+        {t("common.play")}
       </Button>
     );
   }
 
-  if (held.state === 'failed') {
+  if (held.state === "failed") {
     return (
       <Button
         variant="secondary"
@@ -63,19 +63,19 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
           void pauseAFile(download.id, false);
         }}
       >
-        {t('common.tryAgain')}
+        {t("common.tryAgain")}
       </Button>
     );
   }
 
   return (
     <>
-      {held.state !== 'fetching' ? null : (
+      {held.state !== "fetching" ? null : (
         <Progress
           thin
           value={keptFraction(held) ?? 0}
           max={1}
-          label={t('screens.downloadList.keepingControls.fetchingTitleToThisDevice', {
+          label={t("screens.downloadList.keepingControls.fetchingTitleToThisDevice", {
             title: download.title,
           })}
           className="w-28"
@@ -86,22 +86,22 @@ const KeepingControls = ({ download, held }: KeepingControlsProps) => {
         variant="ghost"
         size="sm"
         shape="pill"
-        icon={held.state === 'paused' ? PlayFilledIcon : PauseFilledIcon}
+        icon={held.state === "paused" ? PlayFilledIcon : PauseFilledIcon}
         label={
-          held.state === 'paused'
-            ? t('common.carryOnFetchingTitle', { title: download.title })
-            : t('screens.downloadList.keepingControls.stopFetchingTitleForNow', {
+          held.state === "paused"
+            ? t("common.carryOnFetchingTitle", { title: download.title })
+            : t("screens.downloadList.keepingControls.stopFetchingTitleForNow", {
                 title: download.title,
               })
         }
         onClick={() => {
-          void pauseAFile(download.id, held.state !== 'paused');
+          void pauseAFile(download.id, held.state !== "paused");
         }}
       />
     </>
   );
 };
 
-KeepingControls.displayName = 'KeepingControls';
+KeepingControls.displayName = "KeepingControls";
 
 export { KeepingControls };

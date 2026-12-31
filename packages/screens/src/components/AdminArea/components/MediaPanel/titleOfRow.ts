@@ -1,5 +1,5 @@
-import type { TitleRow } from '@ValenceContracts/schemas/TitleList';
-import type { MediaTitle } from './MediaTitle.types';
+import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
+import type { MediaTitle } from "./MediaTitle.types";
 
 /**
  * A row the server listed, as the list draws a title before its files are read: its lead file and
@@ -11,7 +11,7 @@ import type { MediaTitle } from './MediaTitle.types';
 const titleOfRow = (row: TitleRow): MediaTitle => ({
   id: row.id,
   libraryId: row.libraryId,
-  kind: row.kind === 'show' ? 'series' : 'film',
+  kind: row.kind === "show" ? "series" : "film",
   name: row.name,
   order: row.order,
   year: row.year,

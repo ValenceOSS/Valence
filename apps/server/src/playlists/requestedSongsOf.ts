@@ -1,7 +1,7 @@
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
-const CLOSED = new Set<MediaRequest['state']>(['refused', 'failed', 'available']);
+const CLOSED = new Set<MediaRequest["state"]>(["refused", "failed", "available"]);
 
 /**
  * The key a song is known by across the requests and wherever it is shown missing, however its
@@ -22,11 +22,11 @@ const keyOf = (artist: string, title: string): string =>
  * @returns Whether a song by that artist and title is asked for.
  */
 const requestedSongsOf = (
-  requests: readonly Pick<MediaRequest, 'kind' | 'state' | 'title' | 'artistName'>[],
+  requests: readonly Pick<MediaRequest, "kind" | "state" | "title" | "artistName">[],
 ): ((artist: string, title: string) => boolean) => {
   const requested = new Set(
     requests.flatMap((request) =>
-      request.kind !== 'song' || CLOSED.has(request.state) || request.artistName === null
+      request.kind !== "song" || CLOSED.has(request.state) || request.artistName === null
         ? []
         : [keyOf(request.artistName, request.title)],
     ),

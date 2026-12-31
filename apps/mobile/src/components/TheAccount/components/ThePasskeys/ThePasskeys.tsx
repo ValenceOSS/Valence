@@ -1,20 +1,20 @@
-import { Bin, PenLine } from '@keyline-icons/react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, StyleSheet, View } from 'react-native';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { deletePasskey, listPasskeys, renamePasskey } from '@ValenceClient/session/auth';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { PASSKEYS } from '@ValenceMobile/components/TheAccount/PASSKEYS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { t } from '@ValenceI18n/t';
+import { Bin, PenLine } from "@keyline-icons/react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert, StyleSheet, View } from "react-native";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { deletePasskey, listPasskeys, renamePasskey } from "@ValenceClient/session/auth";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { PASSKEYS } from "@ValenceMobile/components/TheAccount/PASSKEYS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   act: { padding: 10 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 6 },
+  row: { alignItems: "center", flexDirection: "row", gap: 6 },
   section: { gap: 10, padding: 16 },
   words: { flex: 1, gap: 2 },
 });
@@ -35,11 +35,11 @@ const ThePasskeys = () => {
         {passkeys.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
         {(passkeys.data ?? []).length === 0 && !passkeys.isPending ? (
-          <Words tone="muted">{t('phone.theAccount.theSecurity.noPasskeysYetAddOneFrom')}</Words>
+          <Words tone="muted">{t("phone.theAccount.theSecurity.noPasskeysYetAddOneFrom")}</Words>
         ) : null}
 
         {(passkeys.data ?? []).map((passkey) => {
-          const name = passkey.name ?? t('phone.theAccount.theSecurity.aPasskey');
+          const name = passkey.name ?? t("phone.theAccount.theSecurity.aPasskey");
           const added =
             passkey.createdAt === null || passkey.createdAt === undefined
               ? null
@@ -51,26 +51,26 @@ const ThePasskeys = () => {
                 <Words>{name}</Words>
                 {added === null ? null : (
                   <Words size="small" tone="muted">
-                    {t('phone.theAccount.theSecurity.addedCreatedAt', { createdAt: added })}
+                    {t("phone.theAccount.theSecurity.addedCreatedAt", { createdAt: added })}
                   </Words>
                 )}
               </View>
 
               <Button
                 tone="bare"
-                label={t('common.renameName', { name })}
+                label={t("common.renameName", { name })}
                 onPress={() => {
                   Alert.prompt(
-                    t('phone.theAccount.theSecurity.renamePasskey'),
+                    t("phone.theAccount.theSecurity.renamePasskey"),
                     undefined,
                     (next) => {
-                      if (next.trim() !== '') {
+                      if (next.trim() !== "") {
                         void renamePasskey(passkey.id, next.trim()).then(async () =>
                           cache.invalidateQueries({ queryKey: PASSKEYS }),
                         );
                       }
                     },
-                    'plain-text',
+                    "plain-text",
                     name,
                   );
                 }}
@@ -82,16 +82,16 @@ const ThePasskeys = () => {
 
               <Button
                 tone="bare"
-                label={t('common.forgetName', { name })}
+                label={t("common.forgetName", { name })}
                 onPress={() => {
                   Alert.alert(
-                    t('common.removeName', { name }),
-                    t('phone.theAccount.theSecurity.itWillNoLongerSignYou'),
+                    t("common.removeName", { name }),
+                    t("phone.theAccount.theSecurity.itWillNoLongerSignYou"),
                     [
-                      { text: t('common.keepIt'), style: 'cancel' },
+                      { text: t("common.keepIt"), style: "cancel" },
                       {
-                        text: t('common.removeIt'),
-                        style: 'destructive',
+                        text: t("common.removeIt"),
+                        style: "destructive",
                         onPress: () => {
                           void deletePasskey(passkey.id).then(async () =>
                             cache.invalidateQueries({ queryKey: PASSKEYS }),
@@ -114,6 +114,6 @@ const ThePasskeys = () => {
   );
 };
 
-ThePasskeys.displayName = 'ThePasskeys';
+ThePasskeys.displayName = "ThePasskeys";
 
 export { ThePasskeys };

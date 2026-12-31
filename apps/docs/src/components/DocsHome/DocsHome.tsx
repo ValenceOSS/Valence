@@ -1,25 +1,25 @@
-import { Link, useNavigate } from '@tanstack/react-router';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { useRef } from 'react';
-import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react/fill';
-import { groupVariants, revealItemVariants } from '@ValenceUI/animations/reveal';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { useReached } from '@ValenceUI/useReached';
-import { DitherGradient } from '@ValenceUI/DitherGradient';
-import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
-import { NAVIGATION } from '@ValenceDocs/content/NAVIGATION';
-import type { NavSection } from '@ValenceDocs/content/DocPage.types';
+import { Link, useNavigate } from "@tanstack/react-router";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { useRef } from "react";
+import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react/fill";
+import { groupVariants, revealItemVariants } from "@ValenceUI/animations/reveal";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { useReached } from "@ValenceUI/useReached";
+import { DitherGradient } from "@ValenceUI/DitherGradient";
+import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { NAVIGATION } from "@ValenceDocs/content/NAVIGATION";
+import type { NavSection } from "@ValenceDocs/content/DocPage.types";
 
 const BLURBS: Readonly<Record<string, string>> = {
-  start: 'What Valence is, what it needs to run, and a path from nothing to your first film.',
+  start: "What Valence is, what it needs to run, and a path from nothing to your first film.",
   install:
-    'Docker Compose, the proxy in front, storage, hardware transcoding, updates and rollback.',
-  use: 'Libraries, playback, accounts, requests, jobs and every setting in the admin area.',
-  develop: 'Architecture, local setup, the coding standard, testing, plugins and releases.',
+    "Docker Compose, the proxy in front, storage, hardware transcoding, updates and rollback.",
+  use: "Libraries, playback, accounts, requests, jobs and every setting in the admin area.",
+  develop: "Architecture, local setup, the coding standard, testing, plugins and releases.",
   plugins:
-    'Write a plugin: the manifest, permissions, the host API, building blocks, themes and signing.',
-  reference: 'Environment variables, ports, command line tools, the API and troubleshooting.',
+    "Write a plugin: the manifest, permissions, the host API, building blocks, themes and signing.",
+  reference: "Environment variables, ports, command line tools, the API and troubleshooting.",
 };
 
 const LISTED = 4;
@@ -39,7 +39,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
   const navigate = useNavigate();
   const prefersReducedMotion = useReducedMotionConfig();
   const gridRef = useRef<HTMLUListElement>(null);
-  const isGridReached = useReached(gridRef, { margin: '-80px' });
+  const isGridReached = useReached(gridRef, { margin: "-80px" });
 
   return (
     <>
@@ -61,7 +61,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
               variant="confirm"
               size="lg"
               onClick={() => {
-                void navigate({ to: '/$', params: { _splat: 'start/quick-start' } });
+                void navigate({ to: "/$", params: { _splat: "start/quick-start" } });
               }}
             >
               Read the quick start
@@ -70,7 +70,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
               variant="overlay"
               size="lg"
               onClick={() => {
-                void navigate({ to: '/api' });
+                void navigate({ to: "/api" });
               }}
             >
               Browse the API
@@ -95,7 +95,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
         <motion.ul
           ref={gridRef}
           initial="hidden"
-          animate={isGridReached ? 'shown' : 'hidden'}
+          animate={isGridReached ? "shown" : "hidden"}
           variants={groupVariants}
           className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3"
         >
@@ -116,7 +116,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
                     </Link>
                   </h3>
                   <p className="text-[0.9375rem] leading-relaxed text-text-muted">
-                    {BLURBS[section.id] ?? ''}
+                    {BLURBS[section.id] ?? ""}
                   </p>
                   <ul className="mt-auto flex flex-col gap-1.5 pt-2">
                     {section.items.slice(0, LISTED).map((item) => (
@@ -146,7 +146,7 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
   );
 };
 
-DocsHome.displayName = 'DocsHome';
+DocsHome.displayName = "DocsHome";
 
 export type { DocsHomeProps };
 

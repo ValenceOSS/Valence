@@ -1,10 +1,10 @@
-import { isProfileAbove } from '@ValenceContracts/functions/isProfileAbove';
-import { isSameAsker } from '@ValenceContracts/functions/isSameAsker';
-import { chooseProfile } from '@ValenceRequests/mediaRequests/chooseProfile';
-import type { z } from 'zod';
-import type { MediaRequestDraftSchema } from '@ValenceContracts/schemas/MediaRequest';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { isProfileAbove } from "@ValenceContracts/functions/isProfileAbove";
+import { isSameAsker } from "@ValenceContracts/functions/isSameAsker";
+import { chooseProfile } from "@ValenceRequests/mediaRequests/chooseProfile";
+import type { z } from "zod";
+import type { MediaRequestDraftSchema } from "@ValenceContracts/schemas/MediaRequest";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * What a later ask at a quality profile does to the request already kept for the same title.
@@ -31,13 +31,13 @@ const profileChangeOf = (
   if (
     draft.profileId === null ||
     draft.profileId === kept.profileId ||
-    draft.origin === 'monitored'
+    draft.origin === "monitored"
   ) {
     return {};
   }
 
   if (
-    kept.origin === 'monitored' ||
+    kept.origin === "monitored" ||
     (isSameAsker(
       { id: kept.requestedById, askingProfile: kept.requestedByProfile ?? null },
       draft.requestedBy,
@@ -55,12 +55,12 @@ const profileChangeOf = (
   }
 
   switch (draft.higherProfileAsks) {
-    case 'upgrade':
+    case "upgrade":
       return { profileId: asked.id, profileAsk: null };
-    case 'keep':
+    case "keep":
       return {};
-    case 'both':
-      if (kept.kind === 'film') {
+    case "both":
+      if (kept.kind === "film") {
         return (kept.versions ?? []).includes(asked.id)
           ? {}
           : { versions: [...(kept.versions ?? []), asked.id] };
@@ -73,7 +73,7 @@ const profileChangeOf = (
           profileName: asked.name,
         },
       };
-    case 'ask':
+    case "ask":
       return {
         profileAsk: {
           asker: { id: draft.requestedBy.id, name: draft.requestedBy.name },

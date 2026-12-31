@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { User } from '@keyline-icons/react-native';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CastPortraitProps } from './CastPortrait.types';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { User } from "@keyline-icons/react-native";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CastPortraitProps } from "./CastPortrait.types";
 
 const FIGURE = 72;
 
@@ -45,15 +45,15 @@ const CastPortrait = ({ imageUrl, size }: CastPortraitProps) => {
   );
 };
 
-CastPortrait.displayName = 'CastPortrait';
+CastPortrait.displayName = "CastPortrait";
 
 const styles = StyleSheet.create({
   portrait: {
     borderRadius: tokens.radii.lg,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
-  figure: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  figure: { flex: 1, alignItems: "center", justifyContent: "center" },
 });
 
 export { CastPortrait };

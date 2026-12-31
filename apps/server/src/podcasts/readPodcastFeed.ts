@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { createHash } from "node:crypto";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 type FeedEpisode = {
   key: string;
@@ -26,12 +26,12 @@ const SUMMARY_LENGTH = 600;
 const DESCRIPTION_LENGTH = 1_000;
 
 const ENTITIES: Readonly<Record<string, string>> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
+  amp: "&",
+  lt: "<",
+  gt: ">",
   quot: '"',
   apos: "'",
-  nbsp: ' ',
+  nbsp: " ",
 };
 
 /**
@@ -42,11 +42,11 @@ const ENTITIES: Readonly<Record<string, string>> = {
  */
 const decoded = (text: string): string =>
   text.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/giu, (whole, name: string) => {
-    if (name.startsWith('#x') || name.startsWith('#X')) {
+    if (name.startsWith("#x") || name.startsWith("#X")) {
       return String.fromCodePoint(Number.parseInt(name.slice(2), 16));
     }
 
-    if (name.startsWith('#')) {
+    if (name.startsWith("#")) {
       return String.fromCodePoint(Number.parseInt(name.slice(1), 10));
     }
 
@@ -65,7 +65,7 @@ const MARKUP = /<!--[\s\S]*?-->|<\/?[a-z][a-z0-9:-]*\b[^<>]*>/giu;
  * @param text - The text.
  * @returns It, without its markup.
  */
-const unmarked = (text: string): string => text.replace(BLOCKS, ' ').replace(MARKUP, '');
+const unmarked = (text: string): string => text.replace(BLOCKS, " ").replace(MARKUP, "");
 
 /**
  * The text of the first element of a name in a piece of a feed, without its markup. A feed often
@@ -78,7 +78,7 @@ const unmarked = (text: string): string => text.replace(BLOCKS, ' ').replace(MAR
  * @returns Its text, or null where there is none.
  */
 const textOf = (xml: string, name: string): string | null => {
-  const found = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, 'iu').exec(xml)?.[1];
+  const found = new RegExp(`<${name}(?:\\s[^>]*)?>([\\s\\S]*?)</${name}>`, "iu").exec(xml)?.[1];
 
   if (found === undefined) {
     return null;
@@ -86,10 +86,10 @@ const textOf = (xml: string, name: string): string | null => {
 
   const inner = /^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/u.exec(found)?.[1] ?? found;
   const plain = decoded(unmarked(decoded(unmarked(inner))))
-    .replace(/\s+/gu, ' ')
+    .replace(/\s+/gu, " ")
     .trim();
 
-  return plain === '' ? null : plain;
+  return plain === "" ? null : plain;
 };
 
 /**
@@ -101,13 +101,13 @@ const textOf = (xml: string, name: string): string | null => {
  * @returns Its value, or null where there is none.
  */
 const attributeOf = (xml: string, name: string, attribute: string): string | null => {
-  const element = new RegExp(`<${name}\\s[^>]*>`, 'iu').exec(xml)?.[0];
+  const element = new RegExp(`<${name}\\s[^>]*>`, "iu").exec(xml)?.[0];
   const value =
     element === undefined
       ? undefined
-      : new RegExp(`\\s${attribute}\\s*=\\s*("([^"]*)"|'([^']*)')`, 'iu').exec(element);
+      : new RegExp(`\\s${attribute}\\s*=\\s*("([^"]*)"|'([^']*)')`, "iu").exec(element);
 
-  return value === undefined || value === null ? null : decoded(value[2] ?? value[3] ?? '');
+  return value === undefined || value === null ? null : decoded(value[2] ?? value[3] ?? "");
 };
 
 /**
@@ -122,7 +122,7 @@ const secondsOf = (written: string | null): number | null => {
     return null;
   }
 
-  const parts = written.split(':').map((part) => Number(part.trim()));
+  const parts = written.split(":").map((part) => Number(part.trim()));
 
   if (parts.some((part) => !Number.isFinite(part))) {
     return null;
@@ -150,7 +150,7 @@ const readPodcastFeed = async (web: MusicWeb, feedUrl: string): Promise<PodcastF
 
   const firstItem = xml.search(/<item[\s>]/iu);
   const channel = firstItem === -1 ? xml : xml.slice(0, firstItem);
-  const showArtwork = attributeOf(channel, 'itunes:image', 'href') ?? textOf(channel, 'url');
+  const showArtwork = attributeOf(channel, "itunes:image", "href") ?? textOf(channel, "url");
   const items: string[] = [];
 
   for (const [item] of xml.matchAll(/<item[\s>][\s\S]*?<\/item>/giu)) {
@@ -162,34 +162,34 @@ const readPodcastFeed = async (web: MusicWeb, feedUrl: string): Promise<PodcastF
   }
 
   return {
-    title: textOf(channel, 'title') ?? feedUrl,
-    author: textOf(channel, 'itunes:author'),
+    title: textOf(channel, "title") ?? feedUrl,
+    author: textOf(channel, "itunes:author"),
     description:
-      (textOf(channel, 'itunes:summary') ?? textOf(channel, 'description'))?.slice(
+      (textOf(channel, "itunes:summary") ?? textOf(channel, "description"))?.slice(
         0,
         DESCRIPTION_LENGTH,
       ) ?? null,
     artworkUrl: showArtwork,
     episodes: items.flatMap((item) => {
-      const audioUrl = attributeOf(item, 'enclosure', 'url');
+      const audioUrl = attributeOf(item, "enclosure", "url");
 
       if (audioUrl === null) {
         return [];
       }
 
-      const id = textOf(item, 'guid') ?? audioUrl;
-      const published = textOf(item, 'pubDate');
+      const id = textOf(item, "guid") ?? audioUrl;
+      const published = textOf(item, "pubDate");
       const at = published === null ? Number.NaN : Date.parse(published);
-      const summary = textOf(item, 'itunes:summary') ?? textOf(item, 'description');
+      const summary = textOf(item, "itunes:summary") ?? textOf(item, "description");
 
       return [
         {
-          key: createHash('sha256').update(`${feedUrl}\n${id}`).digest('hex').slice(0, 40),
-          title: textOf(item, 'title') ?? id,
+          key: createHash("sha256").update(`${feedUrl}\n${id}`).digest("hex").slice(0, 40),
+          title: textOf(item, "title") ?? id,
           publishedAt: Number.isNaN(at) ? null : new Date(at).toISOString(),
-          durationSeconds: secondsOf(textOf(item, 'itunes:duration')),
+          durationSeconds: secondsOf(textOf(item, "itunes:duration")),
           audioUrl,
-          artworkUrl: attributeOf(item, 'itunes:image', 'href') ?? showArtwork,
+          artworkUrl: attributeOf(item, "itunes:image", "href") ?? showArtwork,
           summary: summary === null ? null : summary.slice(0, SUMMARY_LENGTH),
         },
       ];

@@ -1,9 +1,9 @@
-import { queryOptions } from '@tanstack/react-query';
-import { fetchScreenTime } from '@ValenceClient/screenTime/fetchScreenTime';
-import { fetchProfileScreenTime } from '@ValenceClient/screenTime/fetchProfileScreenTime';
-import { readAgainAfterMs } from '@ValenceClient/screenTime/readAgainAfterMs';
+import { queryOptions } from "@tanstack/react-query";
+import { fetchScreenTime } from "@ValenceClient/screenTime/fetchScreenTime";
+import { fetchProfileScreenTime } from "@ValenceClient/screenTime/fetchProfileScreenTime";
+import { readAgainAfterMs } from "@ValenceClient/screenTime/readAgainAfterMs";
 
-const SCREEN_TIME = ['screenTime'] as const;
+const SCREEN_TIME = ["screenTime"] as const;
 
 /**
  * Where the profile watching on this device stands with its screen time, kept fresh by the socket
@@ -14,7 +14,7 @@ const SCREEN_TIME = ['screenTime'] as const;
  */
 const mine = () =>
   queryOptions({
-    queryKey: [...SCREEN_TIME, 'mine'],
+    queryKey: [...SCREEN_TIME, "mine"],
     queryFn: () => fetchScreenTime(),
     refetchInterval: (query) => readAgainAfterMs(query.state.data),
   });
@@ -28,7 +28,7 @@ const mine = () =>
  */
 const ofProfile = (profileId: string, accountId?: string) =>
   queryOptions({
-    queryKey: [...SCREEN_TIME, 'profile', profileId, accountId ?? 'mine'],
+    queryKey: [...SCREEN_TIME, "profile", profileId, accountId ?? "mine"],
     queryFn: () => fetchProfileScreenTime(profileId, accountId),
   });
 

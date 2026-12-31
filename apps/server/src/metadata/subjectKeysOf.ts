@@ -9,9 +9,9 @@ type KeyedFile = {
 };
 
 type SubjectKeys =
-  | { kind: 'film'; film: string }
-  | { kind: 'episode'; show: string; season: string | null; episode: string | null }
-  | { kind: 'none' };
+  | { kind: "film"; film: string }
+  | { kind: "episode"; show: string; season: string | null; episode: string | null }
+  | { kind: "none" };
 
 /**
  * Works out which titles a file's metadata belongs to, as the keys an administrator's edits are
@@ -25,13 +25,13 @@ type SubjectKeys =
  */
 const subjectKeysOf = (file: KeyedFile): SubjectKeys => {
   if (file.extraKind !== null) {
-    return { kind: 'none' };
+    return { kind: "none" };
   }
 
-  const matched = file.externalId !== null && file.externalId !== '' ? file.externalId : null;
+  const matched = file.externalId !== null && file.externalId !== "" ? file.externalId : null;
 
   if (file.seriesKey === null) {
-    return { kind: 'film', film: matched === null ? `file:${file.path}` : `movie:${matched}` };
+    return { kind: "film", film: matched === null ? `file:${file.path}` : `movie:${matched}` };
   }
 
   const show = matched === null ? `series:${file.seriesKey}` : `tv:${matched}`;
@@ -43,7 +43,7 @@ const subjectKeysOf = (file: KeyedFile): SubjectKeys => {
         ? `${season}e${file.episodeNumber.toString()}`
         : null;
 
-  return { kind: 'episode', show, season, episode };
+  return { kind: "episode", show, season, episode };
 };
 
 export type { KeyedFile, SubjectKeys };

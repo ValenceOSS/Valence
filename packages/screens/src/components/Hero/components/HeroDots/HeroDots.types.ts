@@ -1,4 +1,4 @@
-import type { MotionValue } from 'motion/react';
+import type { MotionValue } from "motion/react";
 
 type HeroDotsProps = {
   count: number;

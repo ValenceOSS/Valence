@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { PreRollPlaysBeforeSchema } from './PreRollSettings';
+import { z } from "zod";
+import { PreRollPlaysBeforeSchema } from "./PreRollSettings";
 
 const PreRollChangeSchema = z.object({
   isOn: z.boolean(),
@@ -18,10 +18,10 @@ const PreRollSetupSchema = z.object({
   playsBefore: PreRollPlaysBeforeSchema,
   clips: z
     .array(PreRollClipSchema)
-    .describe('The clips found in the folder, which one is chosen from at random each time.'),
+    .describe("The clips found in the folder, which one is chosen from at random each time."),
   isFolderReadable: z
     .boolean()
-    .describe('Whether the server could read the folder at all, where one is named.'),
+    .describe("Whether the server could read the folder at all, where one is named."),
 });
 
 const PreRollChoiceSchema = z.object({
@@ -31,7 +31,7 @@ const PreRollChoiceSchema = z.object({
       address: z.string().min(1),
     })
     .nullable()
-    .describe('The clip to play before this title, or nothing where none should play.'),
+    .describe("The clip to play before this title, or nothing where none should play."),
 });
 
 type PreRollChange = z.infer<typeof PreRollChangeSchema>;

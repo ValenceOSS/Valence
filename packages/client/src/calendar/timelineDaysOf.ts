@@ -1,5 +1,5 @@
-import { addDays } from '@ValenceCore/functions/addDays';
-import { startOfWeek } from '@ValenceCore/functions/startOfWeek';
+import { addDays } from "@ValenceCore/functions/addDays";
+import { startOfWeek } from "@ValenceCore/functions/startOfWeek";
 
 const WEEKS_SHOWN = 5;
 

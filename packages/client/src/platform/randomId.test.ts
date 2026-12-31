@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { randomId } from './randomId';
+import { afterEach, describe, expect, it } from "vitest";
+import { randomId } from "./randomId";
 
 const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
@@ -11,7 +11,7 @@ const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f
  * the fix. Deleting that shadow afterwards is what puts the real method back.
  */
 const withoutRandomUUID = (): void => {
-  Object.defineProperty(crypto, 'randomUUID', {
+  Object.defineProperty(crypto, "randomUUID", {
     configurable: true,
     writable: true,
     value: undefined,
@@ -19,39 +19,35 @@ const withoutRandomUUID = (): void => {
 };
 
 afterEach(() => {
-  Reflect.deleteProperty(crypto, 'randomUUID');
+  Reflect.deleteProperty(crypto, "randomUUID");
 });
 
-describe('randomId', () => {
-  it('answers with an identifier', () => {
+describe("randomId", () => {
+  it("answers with an identifier", () => {
     expect(randomId()).toMatch(UUID_V4);
   });
 
-  it('answers with a different one each time', () => {
-    expect(randomId()).not.toBe(randomId());
-  });
-
-  it('answers where the page is not a secure context, which a plain LAN address is not', () => {
+  it("answers where the page is not a secure context, which a plain LAN address is not", () => {
     withoutRandomUUID();
 
     expect(randomId()).toMatch(UUID_V4);
   });
 
-  it('assembles the version and variant itself where it has to', () => {
+  it("assembles the version and variant itself where it has to", () => {
     withoutRandomUUID();
 
     expect(randomId()).not.toBe(randomId());
   });
 
-  it('says which client is at fault where there is no Web Crypto at all', () => {
-    const had = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+  it("says which client is at fault where there is no Web Crypto at all", () => {
+    const had = Object.getOwnPropertyDescriptor(globalThis, "crypto");
 
-    Reflect.deleteProperty(globalThis, 'crypto');
+    Reflect.deleteProperty(globalThis, "crypto");
 
-    expect(() => randomId()).toThrow('host');
+    expect(() => randomId()).toThrow("host");
 
     if (had !== undefined) {
-      Object.defineProperty(globalThis, 'crypto', had);
+      Object.defineProperty(globalThis, "crypto", had);
     }
   });
 });

@@ -1,4 +1,4 @@
-const LATE_RENDER = 'not wrapped in act(';
+const LATE_RENDER = "not wrapped in act(";
 
 /**
  * Stops React's warning about an update outside `act()` reaching the console, and lets everything
@@ -12,11 +12,11 @@ const LATE_RENDER = 'not wrapped in act(';
  *
  * @param console - The console to quiet.
  */
-const quietLateRenderWarnings = (console: Pick<Console, 'error'>): void => {
+const quietLateRenderWarnings = (console: Pick<Console, "error">): void => {
   const report = console.error.bind(console);
 
-  console.error = (...said: Parameters<Console['error']>) => {
-    if (typeof said[0] === 'string' && said[0].includes(LATE_RENDER)) {
+  console.error = (...said: Parameters<Console["error"]>) => {
+    if (typeof said[0] === "string" && said[0].includes(LATE_RENDER)) {
       return;
     }
 

@@ -1,4 +1,4 @@
-import type { DescribedProblem } from '@ValenceClient/playback/describePlaybackProblem';
+import type { DescribedProblem } from "@ValenceClient/playback/describePlaybackProblem";
 
 type PlaybackProblemProps = {
   problem: DescribedProblem;

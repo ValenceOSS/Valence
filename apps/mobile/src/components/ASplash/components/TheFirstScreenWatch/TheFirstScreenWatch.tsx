@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import type { TheFirstScreenWatchProps } from './TheFirstScreenWatch.types';
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import type { TheFirstScreenWatchProps } from "./TheFirstScreenWatch.types";
 
 const LINGERS_FOR = 700;
 
@@ -44,6 +44,6 @@ const TheFirstScreenWatch = ({ hasServer, isHomeReady, onReady }: TheFirstScreen
   return null;
 };
 
-TheFirstScreenWatch.displayName = 'TheFirstScreenWatch';
+TheFirstScreenWatch.displayName = "TheFirstScreenWatch";
 
 export { TheFirstScreenWatch };

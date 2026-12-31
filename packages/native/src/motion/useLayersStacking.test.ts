@@ -1,6 +1,6 @@
-import { AccessibilityInfo, Animated } from 'react-native';
-import { act, renderHook } from '@testing-library/react-native';
-import { useLayersStacking } from './useLayersStacking';
+import { AccessibilityInfo, Animated } from "react-native";
+import { act, renderHook } from "@testing-library/react-native";
+import { useLayersStacking } from "./useLayersStacking";
 
 const springsInJavaScript = Animated.spring;
 
@@ -12,17 +12,17 @@ const timesInJavaScript = Animated.timing;
 const placesOf = (layers: readonly Animated.Value[]): number[] =>
   layers.map((layer) => Number(JSON.stringify(layer)));
 
-describe('useLayersStacking', () => {
+describe("useLayersStacking", () => {
   beforeEach(() => {
     jest.useFakeTimers();
-    jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled').mockResolvedValue(false);
+    jest.spyOn(AccessibilityInfo, "isReduceMotionEnabled").mockResolvedValue(false);
     jest
-      .spyOn(Animated, 'spring')
+      .spyOn(Animated, "spring")
       .mockImplementation((value, config) =>
         springsInJavaScript(value, { ...config, useNativeDriver: false }),
       );
     jest
-      .spyOn(Animated, 'timing')
+      .spyOn(Animated, "timing")
       .mockImplementation((value, config) =>
         timesInJavaScript(value, { ...config, useNativeDriver: false }),
       );
@@ -33,13 +33,13 @@ describe('useLayersStacking', () => {
     jest.restoreAllMocks();
   });
 
-  it('is stacked at once where it neither arrives nor loops', async () => {
+  it("is stacked at once where it neither arrives nor loops", async () => {
     const { result } = await renderHook(() => useLayersStacking({}));
 
     expect(placesOf(result.current)).toEqual([1, 1, 1]);
   });
 
-  it('arrives lifted away and drops every layer into place', async () => {
+  it("arrives lifted away and drops every layer into place", async () => {
     const { result } = await renderHook(() => useLayersStacking({ arrives: true }));
 
     expect(placesOf(result.current)).toEqual([0, 0, 0]);
@@ -53,7 +53,7 @@ describe('useLayersStacking', () => {
     });
   });
 
-  it('lifts the top layer away first while it loops', async () => {
+  it("lifts the top layer away first while it loops", async () => {
     const { result } = await renderHook(() => useLayersStacking({ loops: true }));
     let liftedFirst: number | null = null;
 
@@ -72,7 +72,7 @@ describe('useLayersStacking', () => {
     expect(liftedFirst).toBe(2);
   });
 
-  it('settles every layer into place once it stops looping', async () => {
+  it("settles every layer into place once it stops looping", async () => {
     const { result, rerender } = await renderHook(
       ({ loops }: { loops: boolean }) => useLayersStacking({ loops }),
       { initialProps: { loops: true } },

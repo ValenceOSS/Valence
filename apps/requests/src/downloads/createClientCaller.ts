@@ -1,7 +1,7 @@
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
-import type { ClientFetch } from '@ValenceRequests/downloads/DownloadClientAdapter';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
+import type { ClientFetch } from "@ValenceRequests/downloads/DownloadClientAdapter";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { describeNetworkFailure } from "@ValenceRequests/network/describeNetworkFailure";
 
 type ClientCall = {
   method?: string;
@@ -26,26 +26,26 @@ const WAIT_SECONDS = 15;
  */
 const createClientCaller =
   (fetch: ClientFetch, name: string, waitSeconds = WAIT_SECONDS) =>
-  async (url: string, { method = 'GET', headers = {}, body }: ClientCall = {}) => {
+  async (url: string, { method = "GET", headers = {}, body }: ClientCall = {}) => {
     try {
       return await fetch(url, {
         method,
-        headers: { ...headers, connection: 'close' },
+        headers: { ...headers, connection: "close" },
         ...(body === undefined ? {} : { body }),
         signal: AbortSignal.timeout(waitSeconds * 1000),
       });
     } catch (error) {
       throw new DownloadClientFailure(
-        error instanceof Error && error.name === 'TimeoutError'
-          ? toMessage('requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds', {
+        error instanceof Error && error.name === "TimeoutError"
+          ? toMessage("requests.downloads.clientCaller.nameDidNotAnswerWithinWaitSeconds", {
               name,
               waitSeconds: waitSeconds.toString(),
             })
-          : toMessage('requests.downloads.clientCaller.nameCouldNotBeReachedBecause', {
+          : toMessage("requests.downloads.clientCaller.nameCouldNotBeReachedBecause", {
               name,
               detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
             }),
-        'DownloadClientUnreachable',
+        "DownloadClientUnreachable",
       );
     }
   };

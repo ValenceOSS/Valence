@@ -1,55 +1,55 @@
-import { OnColour } from '@ValenceLabs/core/components/OnColour/OnColour';
-import { lightsOfAColour } from '@ValenceScreens/library/lightsOfAColour';
-import { profileAvatarUrl } from '@ValenceContracts/schemas/ViewerProfile';
-import { useArtworkLights } from '@ValenceScreens/music/useArtworkLights';
-import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
-import { WayInThemeButton } from '@ValenceScreens/components/WayInThemeButton/WayInThemeButton';
-import { TelevisionHandoff } from '@ValenceScreens/components/TelevisionHandoff/TelevisionHandoff';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import { ForgotPassword } from '@ValenceScreens/components/ForgotPassword/ForgotPassword';
+import { OnColour } from "@ValenceLabs/core/components/OnColour/OnColour";
+import { lightsOfAColour } from "@ValenceScreens/library/lightsOfAColour";
+import { profileAvatarUrl } from "@ValenceContracts/schemas/ViewerProfile";
+import { useArtworkLights } from "@ValenceScreens/music/useArtworkLights";
+import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
+import { WayInThemeButton } from "@ValenceScreens/components/WayInThemeButton/WayInThemeButton";
+import { TelevisionHandoff } from "@ValenceScreens/components/TelevisionHandoff/TelevisionHandoff";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import { ForgotPassword } from "@ValenceScreens/components/ForgotPassword/ForgotPassword";
 import {
   ArrowRight as ArrowRightIcon,
   ChevronLeft as ChevronLeftIcon,
   Key as KeyIcon,
   Smartphone as SmartphoneIcon,
-} from '@keyline-icons/react';
-import { useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent as ReactKeyboardEvent, WheelEvent as ReactWheelEvent } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import type { Variants } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { CARD_PRESS } from '@ValenceLabs/core/animations/CARD_PRESS';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { TILE_CORNERS } from '@ValenceScreens/components/FaceCircle/TILE_CORNERS';
-import { FaceTileRing } from '@ValenceScreens/components/FaceTileRing/FaceTileRing';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { signInAsProfile } from '@ValenceClient/profiles/fetchEveryone';
+} from "@keyline-icons/react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent, WheelEvent as ReactWheelEvent } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import type { Variants } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { CARD_PRESS } from "@ValenceLabs/core/animations/CARD_PRESS";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { TILE_CORNERS } from "@ValenceScreens/components/FaceCircle/TILE_CORNERS";
+import { FaceTileRing } from "@ValenceScreens/components/FaceTileRing/FaceTileRing";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { signInAsProfile } from "@ValenceClient/profiles/fetchEveryone";
 import {
   askForADifferentServer,
   isTheDesktopClient,
-} from '@ValenceScreens/desktop/theDesktopShell';
-import { useQuery } from '@tanstack/react-query';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import { TwoFactorChallenge } from '@ValenceScreens/components/TwoFactorChallenge/TwoFactorChallenge';
-import { isPasskeySupported } from '@ValenceScreens/passkeys/isPasskeySupported';
-import { authenticateWithPasskey, signInWithUsernameOrEmail } from '@ValenceClient/session/auth';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { PasskeyFirst } from '@ValenceScreens/components/ProfileGate/components/PasskeyFirst/PasskeyFirst';
-import type { ProfileGateProps } from '@ValenceScreens/components/ProfileGate/ProfileGate.types';
-import { useIsDemoServer } from '@ValenceClient/about/useIsDemoServer';
-import { useCanResetPassword } from '@ValenceClient/about/useCanResetPassword';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceScreens/desktop/theDesktopShell";
+import { useQuery } from "@tanstack/react-query";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import { TwoFactorChallenge } from "@ValenceScreens/components/TwoFactorChallenge/TwoFactorChallenge";
+import { isPasskeySupported } from "@ValenceScreens/passkeys/isPasskeySupported";
+import { authenticateWithPasskey, signInWithUsernameOrEmail } from "@ValenceClient/session/auth";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { PasskeyFirst } from "@ValenceScreens/components/ProfileGate/components/PasskeyFirst/PasskeyFirst";
+import type { ProfileGateProps } from "@ValenceScreens/components/ProfileGate/ProfileGate.types";
+import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
+import { useCanResetPassword } from "@ValenceClient/about/useCanResetPassword";
+import { t } from "@ValenceI18n/t";
 
 const TITLE_MILLISECONDS = 1100;
 
@@ -93,18 +93,18 @@ const Portrait = ({
   isLarge?: boolean;
   isLit?: boolean;
 }) => (
-  <FaceTileRing isLit={isLit} className={isLarge ? 'w-28 sm:w-32' : 'w-full'}>
-    <span className={cn('block overflow-hidden', TILE_CORNERS)}>
+  <FaceTileRing isLit={isLit} className={isLarge ? "w-28 sm:w-32" : "w-full"}>
+    <span className={cn("block overflow-hidden", TILE_CORNERS)}>
       <ProfileFace
         profile={profile}
         shape="tile"
-        className={cn('aspect-square w-full', isLarge ? 'text-4xl sm:text-5xl' : 'text-5xl')}
+        className={cn("aspect-square w-full", isLarge ? "text-4xl sm:text-5xl" : "text-5xl")}
       />
     </span>
   </FaceTileRing>
 );
 
-Portrait.displayName = 'Portrait';
+Portrait.displayName = "Portrait";
 
 /**
  * The way in to Valence: who is watching, and then the password if the household asks for one. Kept
@@ -133,7 +133,7 @@ Portrait.displayName = 'Portrait';
  */
 const ProfileGate = ({
   onSignedIn,
-  name = t('common.valence'),
+  name = t("common.valence"),
   isTelevision = false,
   leadsWithPasskey = false,
   startsAs = null,
@@ -165,12 +165,12 @@ const ProfileGate = ({
   const [pointed, setPointed] = useState<ViewerProfile | null>(null);
   const lit = chosen ?? pointed;
   const pictureLights = useArtworkLights(
-    lit !== null && lit.avatar.kind === 'photo' ? profileAvatarUrl(lit) : null,
+    lit !== null && lit.avatar.kind === "photo" ? profileAvatarUrl(lit) : null,
   );
-  const [identifier, setIdentifier] = useState('');
-  const [password, setPassword] = useState('');
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
-  const [missing, setMissing] = useState<'identifier' | 'password' | null>(null);
+  const [missing, setMissing] = useState<"identifier" | "password" | null>(null);
   const identifierField = useRef<HTMLInputElement>(null);
   const passwordInput = useRef<HTMLInputElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -224,7 +224,7 @@ const ProfileGate = ({
   useEffect(() => {
     const root = document.documentElement;
     const before = root.style.overscrollBehaviorX;
-    root.style.overscrollBehaviorX = 'none';
+    root.style.overscrollBehaviorX = "none";
 
     return () => {
       root.style.overscrollBehaviorX = before;
@@ -251,20 +251,20 @@ const ProfileGate = ({
     }
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         setIsReturning(true);
         setChosen(null);
-        setPassword('');
+        setPassword("");
         setProblem(null);
         setMissing(null);
         setNeedsCode(false);
       }
     };
 
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
 
     return () => {
-      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [chosen]);
 
@@ -273,7 +273,7 @@ const ProfileGate = ({
       return;
     }
 
-    facesRef.current.get(everyone?.[at]?.id ?? '')?.focus();
+    facesRef.current.get(everyone?.[at]?.id ?? "")?.focus();
   }, [at, chosen, everyone]);
 
   /**
@@ -282,25 +282,25 @@ const ProfileGate = ({
    * @param outcome - What the server said.
    */
   const settle = (
-    outcome: { kind: 'signedIn' } | { kind: 'needsCode' } | { kind: 'refused'; reason: string },
+    outcome: { kind: "signedIn" } | { kind: "needsCode" } | { kind: "refused"; reason: string },
   ) => {
     setIsSubmitting(false);
 
-    if (outcome.kind === 'signedIn') {
+    if (outcome.kind === "signedIn") {
       through();
 
       return;
     }
 
-    if (outcome.kind === 'needsCode') {
+    if (outcome.kind === "needsCode") {
       setNeedsCode(true);
-      setPassword('');
+      setPassword("");
 
       return;
     }
 
     setProblem(outcome.reason);
-    setPassword('');
+    setPassword("");
   };
 
   /**
@@ -333,7 +333,7 @@ const ProfileGate = ({
 
     if (isDemoServer) {
       setIsSubmitting(true);
-      void signInAsProfile(profile.id, '').then(settle);
+      void signInAsProfile(profile.id, "").then(settle);
     }
   };
 
@@ -342,10 +342,10 @@ const ProfileGate = ({
    *
    * @param field - The field nothing was typed in.
    */
-  const askFor = (field: 'identifier' | 'password') => {
+  const askFor = (field: "identifier" | "password") => {
     setMissing(field);
     setProblem(null);
-    (field === 'identifier' ? identifierField : passwordInput).current?.focus();
+    (field === "identifier" ? identifierField : passwordInput).current?.focus();
   };
 
   const submit = async () => {
@@ -353,8 +353,8 @@ const ProfileGate = ({
       return;
     }
 
-    if (password === '') {
-      askFor('password');
+    if (password === "") {
+      askFor("password");
 
       return;
     }
@@ -366,14 +366,14 @@ const ProfileGate = ({
   };
 
   const submitAddress = async () => {
-    if (identifier.trim() === '') {
-      askFor('identifier');
+    if (identifier.trim() === "") {
+      askFor("identifier");
 
       return;
     }
 
-    if (password === '') {
-      askFor('password');
+    if (password === "") {
+      askFor("password");
 
       return;
     }
@@ -407,13 +407,13 @@ const ProfileGate = ({
 
     setIsUsingPasskey(false);
 
-    if (outcome.kind === 'signedIn') {
+    if (outcome.kind === "signedIn") {
       through();
 
       return;
     }
 
-    if (outcome.kind === 'failed' && !isQuiet && attempt === passkeyAttempt.current) {
+    if (outcome.kind === "failed" && !isQuiet && attempt === passkeyAttempt.current) {
       setProblem(outcome.reason);
     }
   };
@@ -447,7 +447,7 @@ const ProfileGate = ({
   const backToEveryone = () => {
     setIsReturning(true);
     setChosen(null);
-    setPassword('');
+    setPassword("");
     setProblem(null);
     setMissing(null);
     setNeedsCode(false);
@@ -470,7 +470,7 @@ const ProfileGate = ({
         void signInWithPasskey();
       }}
     >
-      {t('common.useAPasskeyInstead')}
+      {t("common.useAPasskeyInstead")}
     </Button>
   );
 
@@ -480,7 +480,7 @@ const ProfileGate = ({
       variant="primary"
       size="sm"
       icon={ArrowRightIcon}
-      label={t('screens.profileGate.signIn')}
+      label={t("screens.profileGate.signIn")}
       tooltip={false}
       morph={false}
       loading={isSubmitting}
@@ -489,10 +489,10 @@ const ProfileGate = ({
 
   const passwordField = (isAlone: boolean) => (
     <Field
-      label={t('common.password')}
+      label={t("common.password")}
       hideLabel
-      {...(missing === 'password'
-        ? { error: t('screens.profileGate.enterYourPassword') }
+      {...(missing === "password"
+        ? { error: t("screens.profileGate.enterYourPassword") }
         : problem === null
           ? {}
           : { error: problem })}
@@ -500,7 +500,7 @@ const ProfileGate = ({
       <Input
         ref={passwordInput}
         type="password"
-        placeholder={t('common.password')}
+        placeholder={t("common.password")}
         autoFocus={isAlone}
         value={password}
         onValueChange={(typed) => {
@@ -520,8 +520,8 @@ const ProfileGate = ({
         animate={{ opacity: isTitleOver ? 1 : 0 }}
         transition={{ duration: 0.4 }}
         className={cn(
-          'absolute end-[clamp(1rem,3vw,2rem)] top-[calc(1rem+var(--valence-window-bar))] z-10',
-          isTitleOver ? '' : 'pointer-events-none',
+          "absolute end-[clamp(1rem,3vw,2rem)] top-[calc(1rem+var(--valence-window-bar))] z-10",
+          isTitleOver ? "" : "pointer-events-none",
         )}
       >
         <WayInThemeButton />
@@ -563,13 +563,13 @@ const ProfileGate = ({
                       setMissing(null);
                     }}
                   >
-                    {t('common.somebodyElse')}
+                    {t("common.somebodyElse")}
                   </Button>
                 </motion.div>
               ) : null}
 
               <motion.h1 {...rise(0.05)} className="text-4xl font-semibold text-text sm:text-5xl">
-                {t('screens.profileGate.signIn')}
+                {t("screens.profileGate.signIn")}
               </motion.h1>
 
               {needsCode ? (
@@ -587,16 +587,16 @@ const ProfileGate = ({
                   }}
                 >
                   <Field
-                    label={t('screens.forgotPassword.usernameOrEmail')}
+                    label={t("screens.forgotPassword.usernameOrEmail")}
                     hideLabel
-                    {...(missing === 'identifier'
-                      ? { error: t('screens.profileGate.enterYourUsernameOrEmail') }
+                    {...(missing === "identifier"
+                      ? { error: t("screens.profileGate.enterYourUsernameOrEmail") }
                       : {})}
                   >
                     <Input
                       ref={identifierField}
                       type="text"
-                      placeholder={t('screens.forgotPassword.usernameOrEmail')}
+                      placeholder={t("screens.forgotPassword.usernameOrEmail")}
                       autoFocus
                       value={identifier}
                       onValueChange={(typed) => {
@@ -619,12 +619,12 @@ const ProfileGate = ({
               )}
             </div>
           ) : everyone === null ? (
-            <Spinner label={t('screens.profileGate.readingWhoIsHere')} size="lg" />
+            <Spinner label={t("screens.profileGate.readingWhoIsHere")} size="lg" />
           ) : chosen === null ? (
             <motion.div
               key="wall"
               variants={staggerVariants}
-              initial={hasLeftWall ? false : 'hidden'}
+              initial={hasLeftWall ? false : "hidden"}
               animate="shown"
               className="flex w-full flex-col items-center gap-10"
             >
@@ -639,10 +639,10 @@ const ProfileGate = ({
 
                 <motion.h1
                   variants={revealVariants(prefersReducedMotion)}
-                  transition={revealTransition(prefersReducedMotion, 'heavy')}
+                  transition={revealTransition(prefersReducedMotion, "heavy")}
                   className="text-4xl font-semibold text-text"
                 >
-                  {t('common.whoIsWatching')}
+                  {t("common.whoIsWatching")}
                 </motion.h1>
 
                 {message === null ? null : (
@@ -650,8 +650,8 @@ const ProfileGate = ({
                     variants={revealVariants(prefersReducedMotion)}
                     transition={revealTransition(prefersReducedMotion)}
                     className={cn(
-                      'max-w-xl text-base text-pretty whitespace-pre-line sm:text-lg',
-                      message.colour === null ? 'text-muted' : '',
+                      "max-w-xl text-base text-pretty whitespace-pre-line sm:text-lg",
+                      message.colour === null ? "text-muted" : "",
                     )}
                     {...(message.colour === null ? {} : { style: { color: message.colour } })}
                   >
@@ -661,22 +661,22 @@ const ProfileGate = ({
 
                 {isDemoServer ? (
                   <Badge size="sm" tone="overlay">
-                    {t('common.demoMode')}
+                    {t("common.demoMode")}
                   </Badge>
                 ) : null}
               </div>
 
               <motion.ul
                 key={page}
-                aria-label={t('screens.profileGate.pagesOfPeople')}
+                aria-label={t("screens.profileGate.pagesOfPeople")}
                 onKeyDown={stepThroughFaces}
                 variants={FACES}
-                initial={isReturning ? false : 'hidden'}
+                initial={isReturning ? false : "hidden"}
                 animate="shown"
                 {...(pages < 2
                   ? {}
                   : {
-                      drag: 'x' as const,
+                      drag: "x" as const,
                       dragConstraints: { left: 0, right: 0 },
                       dragElastic: 0.2,
                       dragSnapToOrigin: true,
@@ -764,8 +764,8 @@ const ProfileGate = ({
                       <span className="flex w-full flex-col gap-3">
                         <motion.span
                           {...(prefersReducedMotion === true ? {} : { whileTap: CARD_PRESS })}
-                          transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }}
-                          className={cn('block w-full')}
+                          transition={{ type: "spring", duration: 0.35, bounce: 0.15 }}
+                          className={cn("block w-full")}
                         >
                           <motion.span
                             layoutId={`profile-${profile.id}`}
@@ -778,8 +778,8 @@ const ProfileGate = ({
 
                         <span
                           className={cn(
-                            'w-full truncate text-center text-sm font-medium transition-colors duration-200 sm:text-base',
-                            pointed?.id === profile.id ? 'text-text' : 'text-muted',
+                            "w-full truncate text-center text-sm font-medium transition-colors duration-200 sm:text-base",
+                            pointed?.id === profile.id ? "text-text" : "text-muted",
                           )}
                         >
                           {profile.name}
@@ -792,7 +792,7 @@ const ProfileGate = ({
 
               {pages < 2 ? null : (
                 <Pagination
-                  label={t('screens.profileGate.pagesOfPeople')}
+                  label={t("screens.profileGate.pagesOfPeople")}
                   look="dots"
                   count={pages}
                   page={page}
@@ -813,7 +813,7 @@ const ProfileGate = ({
                       setIsNaming(true);
                     }}
                   >
-                    {t('screens.profileGate.signInWithAUsername')}
+                    {t("screens.profileGate.signInWithAUsername")}
                   </Button>
                 </motion.div>
               )}
@@ -824,7 +824,7 @@ const ProfileGate = ({
                   transition={revealTransition(prefersReducedMotion)}
                   className="max-w-sm text-sm text-muted"
                 >
-                  {t('common.nobodyHasAnAccountOnThis')}
+                  {t("common.nobodyHasAnAccountOnThis")}
                 </motion.p>
               )}
             </motion.div>
@@ -871,7 +871,7 @@ const ProfileGate = ({
 
               <motion.div {...rise(0.22)} className="flex flex-col items-center gap-5">
                 <ButtonGroup
-                  label={t('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
+                  label={t("screens.profileGate.passkeyFirst.otherWaysToSignIn")}
                   variant="secondary"
                 >
                   <Button
@@ -881,7 +881,7 @@ const ProfileGate = ({
                     morph={false}
                     onClick={backToEveryone}
                   >
-                    {t('common.changeProfile')}
+                    {t("common.changeProfile")}
                   </Button>
 
                   {needsCode || !isPasskeySupported() ? null : (
@@ -895,7 +895,7 @@ const ProfileGate = ({
                         void signInWithPasskey();
                       }}
                     >
-                      {t('screens.householdOnboarding.passkey')}
+                      {t("screens.householdOnboarding.passkey")}
                     </Button>
                   )}
                 </ButtonGroup>
@@ -915,8 +915,8 @@ const ProfileGate = ({
           animate={{ opacity: isTitleOver ? 1 : 0 }}
           transition={{ duration: 0.4 }}
           className={cn(
-            'mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-3',
-            isTitleOver ? '' : 'pointer-events-none',
+            "mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-3",
+            isTitleOver ? "" : "pointer-events-none",
           )}
         >
           <div className="contents">
@@ -930,7 +930,7 @@ const ProfileGate = ({
                   setIsHandingOver(true);
                 }}
               >
-                {t('common.signInWithYourPhone')}
+                {t("common.signInWithYourPhone")}
               </Button>
             )}
 
@@ -943,7 +943,7 @@ const ProfileGate = ({
                   void askForADifferentServer();
                 }}
               >
-                {t('common.changeServerButton')}
+                {t("common.changeServerButton")}
               </Button>
             )}
           </div>
@@ -953,6 +953,6 @@ const ProfileGate = ({
   );
 };
 
-ProfileGate.displayName = 'ProfileGate';
+ProfileGate.displayName = "ProfileGate";
 
 export { ProfileGate };

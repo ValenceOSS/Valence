@@ -1,10 +1,10 @@
-import { toMessage } from '@ValenceI18n/toMessage';
-import { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
-import { languageToHear } from '@ValenceCore/functions/languageToHear';
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import { describePlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { PlaybackService } from './PlaybackService';
+import { toMessage } from "@ValenceI18n/toMessage";
+import { negotiatePlayback } from "@ValenceCore/functions/negotiatePlayback";
+import { languageToHear } from "@ValenceCore/functions/languageToHear";
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { PlaybackService } from "./PlaybackService";
 
 type MemoryPlaybackState = {
   media: Record<string, MediaItem>;
@@ -46,7 +46,7 @@ const createMemoryPlaybackService = (
       return Promise.resolve(null);
     }
 
-    const qualityClamp = resolveQualityStep(item, requestedQuality ?? 'original');
+    const qualityClamp = resolveQualityStep(item, requestedQuality ?? "original");
     const plan = negotiatePlayback(
       item,
       profile,
@@ -76,17 +76,17 @@ const createMemoryPlaybackService = (
     const item = state.media[mediaId];
 
     if (item === undefined) {
-      return Promise.resolve({ kind: 'notFound' as const });
+      return Promise.resolve({ kind: "notFound" as const });
     }
 
     if (state.unsupported === true) {
       return Promise.resolve({
-        kind: 'unsupported' as const,
-        reason: toMessage('server.playback.memoryPlaybackService.thisServerHasNoWorkingEncoder'),
+        kind: "unsupported" as const,
+        reason: toMessage("server.playback.memoryPlaybackService.thisServerHasNoWorkingEncoder"),
       });
     }
 
-    const qualityClamp = resolveQualityStep(item, requestedQuality ?? 'original');
+    const qualityClamp = resolveQualityStep(item, requestedQuality ?? "original");
     const plan = negotiatePlayback(
       item,
       profile,
@@ -106,14 +106,14 @@ const createMemoryPlaybackService = (
         ? `session-${mediaId}`
         : `session-${mediaId}-audio-${audioStreamIndex.toString()}`;
 
-    state.sessions[sessionId] = { 'index.m3u8': '#EXTM3U\n#EXT-X-VERSION:7\n' };
+    state.sessions[sessionId] = { "index.m3u8": "#EXTM3U\n#EXT-X-VERSION:7\n" };
 
     return Promise.resolve({
-      kind: 'started' as const,
+      kind: "started" as const,
       session: {
         sessionId,
         delivery: {
-          kind: 'hls' as const,
+          kind: "hls" as const,
           manifestUrl: `/api/playback/session/${sessionId}/index.m3u8`,
           dashUrl: null,
         },
@@ -137,9 +137,9 @@ const createMemoryPlaybackService = (
 
     return Promise.resolve({
       body: new Blob([bytes]).stream(),
-      contentType: name.endsWith('.m3u8')
-        ? 'application/vnd.apple.mpegurl'
-        : 'application/octet-stream',
+      contentType: name.endsWith(".m3u8")
+        ? "application/vnd.apple.mpegurl"
+        : "application/octet-stream",
       contentRange: null,
       contentLength: bytes.byteLength.toString(),
     });
@@ -150,8 +150,8 @@ const createMemoryPlaybackService = (
       state.media[mediaId] === undefined
         ? null
         : {
-            id: 'thumbs',
-            url: '/api/playback/trickplay/thumbs/thumbnails.vtt',
+            id: "thumbs",
+            url: "/api/playback/trickplay/thumbs/thumbnails.vtt",
             intervalSeconds: 10,
             tileWidth: 320,
             tileHeight: 180,
@@ -160,29 +160,29 @@ const createMemoryPlaybackService = (
 
   readFrame: (mediaId) =>
     Promise.resolve(
-      state.media[mediaId] === undefined ? null : new TextEncoder().encode('jpeg').buffer,
+      state.media[mediaId] === undefined ? null : new TextEncoder().encode("jpeg").buffer,
     ),
 
   readPreview: (mediaId, range) =>
     Promise.resolve(
       state.media[mediaId] === undefined
-        ? { kind: 'absent' }
+        ? { kind: "absent" }
         : {
-            kind: 'ready',
+            kind: "ready",
             file: {
-              body: streamOf('clip'),
-              contentType: 'video/mp4',
+              body: streamOf("clip"),
+              contentType: "video/mp4",
               status: range === null ? 200 : 206,
-              contentRange: range === null ? null : 'bytes 0-3/4',
-              contentLength: '4',
+              contentRange: range === null ? null : "bytes 0-3/4",
+              contentLength: "4",
             },
           },
     ),
 
   readTrickplayFile: (_, name) =>
     Promise.resolve(
-      name.endsWith('.vtt')
-        ? { body: new TextEncoder().encode('WEBVTT\n\n').buffer, contentType: 'text/vtt' }
+      name.endsWith(".vtt")
+        ? { body: new TextEncoder().encode("WEBVTT\n\n").buffer, contentType: "text/vtt" }
         : null,
     ),
 
@@ -193,11 +193,11 @@ const createMemoryPlaybackService = (
       state.media[mediaId] === undefined
         ? null
         : {
-            body: streamOf('film'),
-            contentType: 'video/mp4',
+            body: streamOf("film"),
+            contentType: "video/mp4",
             status: range === null ? 200 : 206,
-            contentRange: range === null ? null : 'bytes 0-3/4',
-            contentLength: '4',
+            contentRange: range === null ? null : "bytes 0-3/4",
+            contentLength: "4",
           },
     ),
 

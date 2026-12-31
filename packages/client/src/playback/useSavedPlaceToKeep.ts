@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { isWorthResuming } from '@ValenceContracts/schemas/WatchProgress';
+import { useCallback, useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { isWorthResuming } from "@ValenceContracts/schemas/WatchProgress";
 
 /**
  * Says where a viewer had got to in something a player started at the top before it knew, so the

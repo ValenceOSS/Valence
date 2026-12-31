@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
-import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { ReactNode } from "react";
+import type { MenuChoice } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { LibraryEntry } from "@ValenceContracts/schemas/LibraryFiles";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 type FolderColumn = {
   id: string;

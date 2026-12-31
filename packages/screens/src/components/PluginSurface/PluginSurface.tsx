@@ -1,10 +1,10 @@
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { piecesOfAPage } from '@ValenceClient/plugins/piecesOfAPage';
-import { usePluginFields } from '@ValenceClient/plugins/usePluginFields';
-import { PluginBlockList } from '@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList';
-import type { PluginSurfaceProps } from './PluginSurface.types';
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { piecesOfAPage } from "@ValenceClient/plugins/piecesOfAPage";
+import { usePluginFields } from "@ValenceClient/plugins/usePluginFields";
+import { PluginBlockList } from "@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList";
+import type { PluginSurfaceProps } from "./PluginSurface.types";
 
 /**
  * A plugin's page or panel, drawn from the building blocks it described. The plugin never draws
@@ -41,17 +41,17 @@ const PluginSurface = ({
 
   if (isPage) {
     return (
-      <div className={cn('flex flex-col gap-4', className)}>
+      <div className={cn("flex flex-col gap-4", className)}>
         {piecesOfAPage(surface.blocks).map((piece, at) =>
-          piece.kind === 'section' && piece.section.title !== undefined ? (
+          piece.kind === "section" && piece.section.title !== undefined ? (
             <Section key={`piece-${at.toString()}`} title={piece.section.title}>
               <PluginBlockList blocks={piece.section.children} {...shared} />
             </Section>
-          ) : piece.kind === 'section' ? (
+          ) : piece.kind === "section" ? (
             <Card key={`piece-${at.toString()}`} look="well" padding="sm">
               <PluginBlockList blocks={piece.section.children} {...shared} />
             </Card>
-          ) : piece.blocks.every((block) => block.type === 'text') ? (
+          ) : piece.blocks.every((block) => block.type === "text") ? (
             <PluginBlockList key={`piece-${at.toString()}`} blocks={piece.blocks} {...shared} />
           ) : (
             <Card key={`piece-${at.toString()}`} look="well" padding="sm">
@@ -64,7 +64,7 @@ const PluginSurface = ({
   }
 
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
+    <div className={cn("flex flex-col gap-4", className)}>
       {surface.title === undefined ? null : (
         <h2 className="text-lg font-semibold tracking-tight text-text">{surface.title}</h2>
       )}
@@ -74,6 +74,6 @@ const PluginSurface = ({
   );
 };
 
-PluginSurface.displayName = 'PluginSurface';
+PluginSurface.displayName = "PluginSurface";
 
 export { PluginSurface };

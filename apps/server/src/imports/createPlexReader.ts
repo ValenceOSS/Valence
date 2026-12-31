@@ -1,21 +1,21 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the source's own item types, fields, modes and element names, sent and matched rather than shown */
-import { MOST_SOURCE_ITEMS } from './MOST_SOURCE_ITEMS';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import { MOST_SOURCE_ITEMS } from "./MOST_SOURCE_ITEMS";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 import {
   PlexAccountsSchema,
   PlexIdentitySchema,
   PlexMetadataPageSchema,
   PlexRootSchema,
   PlexSectionsSchema,
-} from './PlexSchemas';
-import type { PlexMetadata } from './PlexSchemas';
-import { dateOf } from './dateOf';
-import { plexCeilingOf } from './plexCeilingOf';
-import { plexIdsOf } from './plexIdsOf';
-import { readPlexPeople } from './readPlexPeople';
-import type { PlexPerson } from './readPlexPeople';
-import { resolvePlexHomeToken } from './resolvePlexHomeToken';
-import type { SourceCaller } from './createSourceCaller';
+} from "./PlexSchemas";
+import type { PlexMetadata } from "./PlexSchemas";
+import { dateOf } from "./dateOf";
+import { plexCeilingOf } from "./plexCeilingOf";
+import { plexIdsOf } from "./plexIdsOf";
+import { readPlexPeople } from "./readPlexPeople";
+import type { PlexPerson } from "./readPlexPeople";
+import { resolvePlexHomeToken } from "./resolvePlexHomeToken";
+import type { SourceCaller } from "./createSourceCaller";
 import type {
   SourceCollection,
   SourceIdentity,
@@ -29,7 +29,7 @@ import type {
   SourceReader,
   SourceUser,
   SourceUserState,
-} from './SourceReader';
+} from "./SourceReader";
 
 type PlexReaderOptions = {
   server: SourceCaller;
@@ -42,12 +42,12 @@ type PlexReaderOptions = {
 
 const PAGE_SIZE = 500;
 
-const OWNER_ACCOUNT = '1';
+const OWNER_ACCOUNT = "1";
 
 const LIBRARY_KINDS: Readonly<Record<string, LibraryKind>> = {
-  movie: 'movies',
-  show: 'shows',
-  artist: 'music',
+  movie: "movies",
+  show: "shows",
+  artist: "music",
 };
 
 const CATALOGUE_TYPES: Readonly<Record<LibraryKind, readonly number[]>> = {
@@ -69,18 +69,18 @@ const STATE_TYPES: Readonly<Record<LibraryKind, readonly number[]>> = {
 };
 
 const ITEM_KINDS: Readonly<Record<string, SourceItemKind>> = {
-  movie: 'movie',
-  show: 'series',
-  episode: 'episode',
-  artist: 'artist',
-  album: 'album',
-  track: 'track',
+  movie: "movie",
+  show: "series",
+  episode: "episode",
+  artist: "artist",
+  album: "album",
+  track: "track",
 };
 
 const MUSIC_ID_FIELDS: Readonly<Record<string, keyof SourceIds>> = {
-  album: 'musicBrainzAlbum',
-  track: 'musicBrainzTrack',
-  artist: 'musicBrainzArtist',
+  album: "musicBrainzAlbum",
+  track: "musicBrainzTrack",
+  artist: "musicBrainzArtist",
 };
 
 /**
@@ -110,14 +110,14 @@ const createPlexReader = ({
       return identity;
     }
 
-    const found = await server.json('/identity', PlexIdentitySchema);
-    const root = await server.json('/', PlexRootSchema);
+    const found = await server.json("/identity", PlexIdentitySchema);
+    const root = await server.json("/", PlexRootSchema);
 
     identity = {
-      kind: 'plex',
+      kind: "plex",
       serverId: found.MediaContainer.machineIdentifier,
-      name: root.MediaContainer.friendlyName ?? 'Plex',
-      version: found.MediaContainer.version ?? '0',
+      name: root.MediaContainer.friendlyName ?? "Plex",
+      version: found.MediaContainer.version ?? "0",
     };
 
     return identity;
@@ -131,7 +131,7 @@ const createPlexReader = ({
     const { serverId } = await identify();
 
     people = await readPlexPeople(plexTv, serverId).catch(async () => {
-      const accounts = await server.jsonOrNothing('/accounts', PlexAccountsSchema);
+      const accounts = await server.jsonOrNothing("/accounts", PlexAccountsSchema);
 
       return (accounts?.MediaContainer.Account ?? [])
         .filter((account) => account.id > 0)
@@ -148,7 +148,7 @@ const createPlexReader = ({
           filterMovies: null,
           filterTelevision: null,
           sharedToken: null,
-          libraryKeys: 'all' as const,
+          libraryKeys: "all" as const,
         }));
     });
 
@@ -201,13 +201,13 @@ const createPlexReader = ({
       const page = await server.json(path, PlexMetadataPageSchema, {
         query: {
           ...query,
-          'X-Plex-Container-Start': start.toString(),
-          'X-Plex-Container-Size': pageSize.toString(),
+          "X-Plex-Container-Start": start.toString(),
+          "X-Plex-Container-Size": pageSize.toString(),
         },
         headers: {
-          'X-Plex-Token': token,
-          'X-Plex-Container-Start': start.toString(),
-          'X-Plex-Container-Size': pageSize.toString(),
+          "X-Plex-Token": token,
+          "X-Plex-Container-Start": start.toString(),
+          "X-Plex-Container-Size": pageSize.toString(),
         },
       });
       const metadata = page.MediaContainer.Metadata ?? [];
@@ -228,7 +228,7 @@ const createPlexReader = ({
       return sections;
     }
 
-    const read = await server.json('/library/sections', PlexSectionsSchema);
+    const read = await server.json("/library/sections", PlexSectionsSchema);
 
     sections = (read.MediaContainer.Directory ?? []).map((directory) => ({
       id: directory.key,
@@ -241,26 +241,26 @@ const createPlexReader = ({
   };
 
   const itemOf = (metadata: PlexMetadata, libraryId: string | null): SourceItem => {
-    const type = metadata.type ?? '';
-    const kind = ITEM_KINDS[type] ?? 'other';
+    const type = metadata.type ?? "";
+    const kind = ITEM_KINDS[type] ?? "other";
 
     return {
       id: metadata.ratingKey,
       kind,
       libraryId,
-      title: metadata.title ?? '',
+      title: metadata.title ?? "",
       year: metadata.year ?? null,
       path: metadata.Media?.[0]?.Part?.[0]?.file ?? null,
       ids: plexIdsOf(
         { guid: metadata.guid ?? undefined, Guid: metadata.Guid ?? undefined },
         MUSIC_ID_FIELDS[type] ?? null,
       ),
-      seriesId: kind === 'episode' ? (metadata.grandparentRatingKey ?? null) : null,
-      seasonNumber: kind === 'episode' ? (metadata.parentIndex ?? null) : null,
-      episodeNumber: kind === 'episode' ? (metadata.index ?? null) : null,
-      albumId: kind === 'track' ? (metadata.parentRatingKey ?? null) : null,
-      discNumber: kind === 'track' ? (metadata.parentIndex ?? null) : null,
-      trackNumber: kind === 'track' ? (metadata.index ?? null) : null,
+      seriesId: kind === "episode" ? (metadata.grandparentRatingKey ?? null) : null,
+      seasonNumber: kind === "episode" ? (metadata.parentIndex ?? null) : null,
+      episodeNumber: kind === "episode" ? (metadata.index ?? null) : null,
+      albumId: kind === "track" ? (metadata.parentRatingKey ?? null) : null,
+      discNumber: kind === "track" ? (metadata.parentIndex ?? null) : null,
+      trackNumber: kind === "track" ? (metadata.index ?? null) : null,
       durationSeconds:
         metadata.duration === null || metadata.duration === undefined
           ? null
@@ -278,14 +278,14 @@ const createPlexReader = ({
     isDisabled: false,
     access:
       token !== null || person.isOwner || (person.isHome && !person.isProtected)
-        ? 'readable'
+        ? "readable"
         : person.isHome && person.isProtected
-          ? 'needsPin'
-          : 'unreadable',
+          ? "needsPin"
+          : "unreadable",
     libraryAccess:
-      person.isOwner || person.libraryKeys === 'all'
-        ? { kind: 'all' }
-        : { kind: 'only', libraryIds: person.libraryKeys },
+      person.isOwner || person.libraryKeys === "all"
+        ? { kind: "all" }
+        : { kind: "only", libraryIds: person.libraryKeys },
     ceiling: person.isOwner
       ? null
       : plexCeilingOf(
@@ -315,7 +315,7 @@ const createPlexReader = ({
       for (const type of library.kind === null ? [] : CATALOGUE_TYPES[library.kind]) {
         const metadata = await readAll(
           `/library/sections/${encodeURIComponent(library.id)}/all`,
-          { type: type.toString(), includeGuids: '1' },
+          { type: type.toString(), includeGuids: "1" },
           ownerToken,
         );
 
@@ -353,8 +353,8 @@ const createPlexReader = ({
 
             states.push({
               itemId: one.ratingKey,
-              isPlayed: one.type !== 'show' && viewCount > 0,
-              playCount: one.type === 'show' ? 0 : viewCount,
+              isPlayed: one.type !== "show" && viewCount > 0,
+              playCount: one.type === "show" ? 0 : viewCount,
               lastPlayedAt: dateOf(one.lastViewedAt),
               positionSeconds: offset / 1000,
               isFavourite: false,
@@ -371,8 +371,8 @@ const createPlexReader = ({
       const person = (await readPeople()).find((one) => one.id === user.id);
       const accountId = person?.isOwner === true ? OWNER_ACCOUNT : user.id;
       const history = await readAll(
-        '/status/sessions/history/all',
-        { accountID: accountId, sort: 'viewedAt:desc' },
+        "/status/sessions/history/all",
+        { accountID: accountId, sort: "viewedAt:desc" },
         ownerToken,
       ).catch(() => []);
 
@@ -437,11 +437,11 @@ const createPlexReader = ({
           continue;
         }
 
-        const lists = await readAll('/playlists', {}, token);
+        const lists = await readAll("/playlists", {}, token);
         const theirs: SourcePlaylist[] = [];
 
         for (const list of lists) {
-          if (list.playlistType === 'photo') {
+          if (list.playlistType === "photo") {
             continue;
           }
 
@@ -468,24 +468,24 @@ const createPlexReader = ({
     },
 
     markers: async (item: SourceItem) => {
-      if (item.kind !== 'movie' && item.kind !== 'episode') {
+      if (item.kind !== "movie" && item.kind !== "episode") {
         return [];
       }
 
       const read = await server.jsonOrNothing(
         `/library/metadata/${encodeURIComponent(item.id)}`,
         PlexMetadataPageSchema,
-        { query: { includeMarkers: '1' } },
+        { query: { includeMarkers: "1" } },
       );
       const metadata = read?.MediaContainer.Metadata?.[0];
       const end = (metadata?.duration ?? (item.durationSeconds ?? 0) * 1000) / 1000;
 
       return (metadata?.Marker ?? []).flatMap((marker): SourceMarker[] => {
         const type = marker.type.toLowerCase();
-        const kind = type === 'intro' ? 'intro' : type.startsWith('credit') ? 'credits' : null;
+        const kind = type === "intro" ? "intro" : type.startsWith("credit") ? "credits" : null;
         const startSeconds = marker.startTimeOffset / 1000;
         const endSeconds =
-          marker.final === true && kind === 'credits' && end > 0
+          marker.final === true && kind === "credits" && end > 0
             ? end
             : marker.endTimeOffset / 1000;
 

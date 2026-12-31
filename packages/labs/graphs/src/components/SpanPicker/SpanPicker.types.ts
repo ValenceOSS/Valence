@@ -1,4 +1,4 @@
-import type { ChosenSpan } from '@ValenceLabs/graphs/components/Chart/Chart.types';
+import type { ChosenSpan } from "@ValenceLabs/graphs/components/Chart/Chart.types";
 
 type SpanPickerProps = {
   label: string;

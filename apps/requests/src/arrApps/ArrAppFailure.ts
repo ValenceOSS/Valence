@@ -1,6 +1,6 @@
-import type { ProblemCode } from '@ValenceContracts/schemas/ProblemCode';
-import { MessageError } from '@ValenceI18n/MessageError';
-import type { Message } from '@ValenceI18n/MessageSchema';
+import type { ProblemCode } from "@ValenceContracts/schemas/ProblemCode";
+import { MessageError } from "@ValenceI18n/MessageError";
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 class ArrAppFailure extends MessageError {
   public readonly problemCode: ProblemCode | null;
@@ -13,7 +13,7 @@ class ArrAppFailure extends MessageError {
     status: number | null = null,
   ) {
     super(said);
-    this.name = 'ArrAppFailure';
+    this.name = "ArrAppFailure";
     this.problemCode = problemCode;
     this.status = status;
   }

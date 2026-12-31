@@ -1,5 +1,5 @@
-import { headersFor } from './headersFor';
-import type { LiveHealth } from '@ValenceContracts/schemas/LiveTv';
+import { headersFor } from "./headersFor";
+import type { LiveHealth } from "@ValenceContracts/schemas/LiveTv";
 
 const WAITS_MS = 12_000;
 
@@ -11,14 +11,14 @@ const WAITS_MS = 12_000;
  * @returns Whether it may be framed.
  */
 const isFramable = (headers: Headers): boolean => {
-  const frameOptions = (headers.get('x-frame-options') ?? '').trim().toLowerCase();
-  const ancestors = /frame-ancestors([^;]*)/iu.exec(headers.get('content-security-policy') ?? '');
+  const frameOptions = (headers.get("x-frame-options") ?? "").trim().toLowerCase();
+  const ancestors = /frame-ancestors([^;]*)/iu.exec(headers.get("content-security-policy") ?? "");
 
-  if (frameOptions === 'deny' || frameOptions === 'sameorigin') {
+  if (frameOptions === "deny" || frameOptions === "sameorigin") {
     return false;
   }
 
-  return ancestors === null || ancestors[1]?.trim().split(/\s+/u).includes('*') === true;
+  return ancestors === null || ancestors[1]?.trim().split(/\s+/u).includes("*") === true;
 };
 
 /**
@@ -43,24 +43,24 @@ const checkEmbed = async (
   void response?.body?.cancel().catch(() => undefined);
 
   if (response === null) {
-    return { health: 'unreachable', isFramable: true };
+    return { health: "unreachable", isFramable: true };
   }
 
   if (response.status === 404 || response.status === 410) {
-    return { health: 'gone', isFramable: true };
+    return { health: "gone", isFramable: true };
   }
 
   if (response.status === 401 || response.status === 403 || response.status === 451) {
-    return { health: 'refused', isFramable: true };
+    return { health: "refused", isFramable: true };
   }
 
   if (!response.ok) {
-    return { health: 'unreachable', isFramable: true };
+    return { health: "unreachable", isFramable: true };
   }
 
   return isFramable(response.headers)
-    ? { health: 'onAir', isFramable: true }
-    : { health: 'refused', isFramable: false };
+    ? { health: "onAir", isFramable: true }
+    : { health: "refused", isFramable: false };
 };
 
 export { checkEmbed };

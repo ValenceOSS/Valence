@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const LISTED = 100;
 
@@ -37,7 +37,7 @@ const readListenBrainzPlaylists = async (
 
     return answer.success
       ? answer.data.playlists.flatMap((one) => {
-          const id = one?.playlist.identifier.split('/').filter(Boolean).at(-1);
+          const id = one?.playlist.identifier.split("/").filter(Boolean).at(-1);
 
           return one === null || id === undefined
             ? []
@@ -47,8 +47,8 @@ const readListenBrainzPlaylists = async (
   };
 
   const [made, madeFor] = await Promise.all([
-    read('playlists', false),
-    read('playlists/createdfor', true),
+    read("playlists", false),
+    read("playlists/createdfor", true),
   ]);
 
   return [...made, ...madeFor];

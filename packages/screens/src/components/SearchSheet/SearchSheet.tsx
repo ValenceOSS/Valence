@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { SearchArea } from '@ValenceScreens/components/SearchArea/SearchArea';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { useShell } from '@ValenceClient/shell/useShell';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { ConfirmHiding } from '@ValenceScreens/components/ConfirmHiding/ConfirmHiding';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { showSlug } from '@ValenceCore/functions/showSlug';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { t } from '@ValenceI18n/t';
-import { viewOfDiscoverFound } from '@ValenceScreens/requests/viewOfDiscoverFound';
-import { filtersOf } from '@ValenceScreens/navigation/filtersOf';
+import { useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { SearchArea } from "@ValenceScreens/components/SearchArea/SearchArea";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { useShell } from "@ValenceClient/shell/useShell";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { ConfirmHiding } from "@ValenceScreens/components/ConfirmHiding/ConfirmHiding";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { showSlug } from "@ValenceCore/functions/showSlug";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { t } from "@ValenceI18n/t";
+import { viewOfDiscoverFound } from "@ValenceScreens/requests/viewOfDiscoverFound";
+import { filtersOf } from "@ValenceScreens/navigation/filtersOf";
 
 /**
  * Searching the whole server, as a sheet risen over whatever page it was opened from. What is typed
@@ -43,21 +43,21 @@ const SearchSheet = () => {
       <ConfirmHiding hiding={hiding} />
 
       <Dialog
-        label={t('common.search')}
+        label={t("common.search")}
         open={isOpen}
         onOpenChange={(open) => {
           if (!open) {
             go({
               finding: null,
-              ...(place.section === 'home' ? { genre: null, filters: null } : {}),
+              ...(place.section === "home" ? { genre: null, filters: null } : {}),
             });
           }
         }}
         size="sheet"
-        closeLabel={t('common.close')}
+        closeLabel={t("common.close")}
       >
         <SearchArea
-          search={place.finding ?? ''}
+          search={place.finding ?? ""}
           onSearchChange={(next) => {
             replace({ finding: next });
           }}
@@ -76,15 +76,15 @@ const SearchSheet = () => {
           onSeeAllRequestable={(searching) => {
             go({
               finding: null,
-              section: 'requests',
+              section: "requests",
               requestsView: viewOfDiscoverFound(searching),
             });
           }}
           onItemsLoaded={rememberItems}
           onOpenShow={(media) => {
-            const series = media.seriesId ?? showSlug(media.seriesTitle ?? '');
+            const series = media.seriesId ?? showSlug(media.seriesTitle ?? "");
 
-            if (series !== '') {
+            if (series !== "") {
               go({ show: series });
             }
           }}
@@ -113,6 +113,6 @@ const SearchSheet = () => {
   );
 };
 
-SearchSheet.displayName = 'SearchSheet';
+SearchSheet.displayName = "SearchSheet";
 
 export { SearchSheet };

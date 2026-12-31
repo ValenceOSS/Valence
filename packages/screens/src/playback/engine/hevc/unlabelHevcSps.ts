@@ -1,7 +1,7 @@
-import { escapeNal } from './escapeNal';
-import { readHevcColour } from './readHevcColour';
-import { unescapeNal } from './unescapeNal';
-import type { HevcColour } from './readHevcColour';
+import { escapeNal } from "./escapeNal";
+import { readHevcColour } from "./readHevcColour";
+import { unescapeNal } from "./unescapeNal";
+import type { HevcColour } from "./readHevcColour";
 
 const UNSPECIFIED = 2;
 

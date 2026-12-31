@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { KEPT_PLUGIN_THEME_KEY } from '@ValenceClient/plugins/KEPT_PLUGIN_THEME_KEY';
-import type { PluginTheme } from '@ValenceSDK/theme/PluginThemeSchema';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { KEPT_PLUGIN_THEME_KEY } from "@ValenceClient/plugins/KEPT_PLUGIN_THEME_KEY";
+import type { PluginTheme } from "@ValenceSDK/theme/PluginThemeSchema";
 
 /**
  * Keeps a chosen plugin theme's colours on this device, beside the choice itself, for a client that

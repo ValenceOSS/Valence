@@ -1,12 +1,12 @@
-import { afterEach, describe, expect, it } from 'vitest';
-import { coverPage } from './coverPage';
-import { forgetPageCovers } from './forgetPageCovers';
-import { isPageCovered } from './isPageCovered';
+import { afterEach, describe, expect, it } from "vitest";
+import { coverPage } from "./coverPage";
+import { forgetPageCovers } from "./forgetPageCovers";
+import { isPageCovered } from "./isPageCovered";
 
 afterEach(forgetPageCovers);
 
-describe('coverPage', () => {
-  it('covers the page until told it has gone', () => {
+describe("coverPage", () => {
+  it("covers the page until told it has gone", () => {
     const standDown = coverPage();
     expect(isPageCovered()).toBe(true);
 
@@ -14,7 +14,7 @@ describe('coverPage', () => {
     expect(isPageCovered()).toBe(false);
   });
 
-  it('keeps the page covered while a second cover still stands', () => {
+  it("keeps the page covered while a second cover still stands", () => {
     const first = coverPage();
     const second = coverPage();
 
@@ -25,7 +25,7 @@ describe('coverPage', () => {
     expect(isPageCovered()).toBe(false);
   });
 
-  it('stands down only once however often it is told', () => {
+  it("stands down only once however often it is told", () => {
     const first = coverPage();
     coverPage();
 

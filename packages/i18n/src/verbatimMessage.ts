@@ -1,4 +1,4 @@
-import type { Message } from './MessageSchema';
+import type { Message } from "./MessageSchema";
 
 /**
  * Holds text that came from elsewhere, such as a download client or a plugin, as a message that is

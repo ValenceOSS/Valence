@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cropLogo } from '@ValenceLabs/core/components/ProgrammeGuide/cropLogo';
-import { readLogo } from '@ValenceLabs/core/components/ProgrammeGuide/readLogo';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cropLogo } from "@ValenceLabs/core/components/ProgrammeGuide/cropLogo";
+import { readLogo } from "@ValenceLabs/core/components/ProgrammeGuide/readLogo";
 import type {
   GuideChannelCellProps,
   LogoReading,
-} from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types';
+} from "@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types";
 
 /**
  * A channel at the start of a guide's row, as an entry in a list rather than a tile: its logo, or
@@ -23,19 +23,19 @@ import type {
 const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCellProps) => {
   const [read, setRead] = useState<{
     logo: string;
-    reading: LogoReading | 'missing' | null;
+    reading: LogoReading | "missing" | null;
     cropped: string | null;
   } | null>(null);
   const given = channel.logo === null || channel.logo === undefined ? null : channel.logo;
   const reading = read !== null && read.logo === given ? read.reading : null;
-  const logo = reading === 'missing' ? null : given;
-  const tone = reading === null || reading === 'missing' ? null : reading.tone;
+  const logo = reading === "missing" ? null : given;
+  const tone = reading === null || reading === "missing" ? null : reading.tone;
   const shown = read !== null && read.logo === given ? read.cropped : null;
 
   return (
     <div
-      data-playing={isPlaying ? '' : undefined}
-      data-unavailable={channel.isUnavailable === true ? '' : undefined}
+      data-playing={isPlaying ? "" : undefined}
+      data-unavailable={channel.isUnavailable === true ? "" : undefined}
       className="group/channel relative flex h-full items-center rounded-[calc(28px*var(--round))] text-text [transition:background-color_0.2s_ease] has-[button:hover]:bg-wash motion-reduce:transition-none"
     >
       <span
@@ -79,7 +79,7 @@ const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCe
                 });
               }}
               onError={() => {
-                setRead({ logo, reading: 'missing', cropped: null });
+                setRead({ logo, reading: "missing", cropped: null });
               }}
             />
           </span>
@@ -88,6 +88,6 @@ const GuideChannelCell = ({ channel, isPlaying, label, onPress }: GuideChannelCe
     </div>
   );
 };
-GuideChannelCell.displayName = 'GuideChannelCell';
+GuideChannelCell.displayName = "GuideChannelCell";
 
 export { GuideChannelCell };

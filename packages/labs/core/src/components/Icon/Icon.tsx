@@ -1,15 +1,15 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { IconProps, IconTone } from './Icon.types';
-import { SIDEWAYS_GLYPHS } from './SIDEWAYS_GLYPHS';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { IconProps, IconTone } from "./Icon.types";
+import { SIDEWAYS_GLYPHS } from "./SIDEWAYS_GLYPHS";
 
 const TONES: Readonly<Record<IconTone, string>> = {
-  inherit: '',
-  strong: 'text-text',
-  muted: 'text-muted',
-  faint: 'text-muted/60',
-  danger: 'text-error',
-  success: 'text-success',
-  scrim: 'text-mist',
+  inherit: "",
+  strong: "text-text",
+  muted: "text-muted",
+  faint: "text-muted/60",
+  danger: "text-error",
+  success: "text-success",
+  scrim: "text-mist",
 };
 
 const BASE_TEXT_PX = 16;
@@ -49,7 +49,7 @@ const Icon = ({
   isActive = false,
   size = 18,
   weight,
-  tone = 'inherit',
+  tone = "inherit",
   className,
   label,
 }: IconProps) => {
@@ -60,18 +60,18 @@ const Icon = ({
       size={`${(size / BASE_TEXT_PX).toString()}rem`}
       {...(weight === undefined ? {} : { strokeWidth: (weight * GRID) / size })}
       className={cn(
-        'valence-icon',
+        "valence-icon",
         TONES[tone],
-        SIDEWAYS_GLYPHS.has(Glyph) && 'rtl:-scale-x-100',
+        SIDEWAYS_GLYPHS.has(Glyph) && "rtl:-scale-x-100",
         className,
       )}
       {...(label === undefined
-        ? { 'aria-hidden': true }
-        : { 'aria-hidden': false, role: 'img', 'aria-label': label })}
+        ? { "aria-hidden": true }
+        : { "aria-hidden": false, role: "img", "aria-label": label })}
     />
   );
 };
 
-Icon.displayName = 'Icon';
+Icon.displayName = "Icon";
 
 export { Icon };

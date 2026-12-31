@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
 
 /**
  * A column named with its table, for SQL written by hand where a bare name could mean another table.

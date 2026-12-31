@@ -1,11 +1,11 @@
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { STATUS_LABEL } from './STATUS_LABEL';
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { STATUS_LABEL } from "./STATUS_LABEL";
 
 type Item = { group: string; name: string; slug: string; replaces: string; status: string };
 
 const Tracker = ({ items }: { items: readonly Item[] }) => {
   const groups = [...new Set(items.map((i) => i.group))];
-  const done = items.filter((i) => i.status === 'complete' || i.status === 'in-repo').length;
+  const done = items.filter((i) => i.status === "complete" || i.status === "in-repo").length;
   return (
     <div className="tracker">
       <div className="tracker-bar" role="img" aria-label={`${done} of ${items.length} complete`}>
@@ -48,6 +48,6 @@ const Tracker = ({ items }: { items: readonly Item[] }) => {
     </div>
   );
 };
-Tracker.displayName = 'Tracker';
+Tracker.displayName = "Tracker";
 
 export { Tracker };

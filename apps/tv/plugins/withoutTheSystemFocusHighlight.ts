@@ -1,5 +1,5 @@
-import { AndroidConfig, withAndroidStyles } from 'expo/config-plugins.js';
-import type { ConfigPlugin } from 'expo/config-plugins.js';
+import { AndroidConfig, withAndroidStyles } from "expo/config-plugins.js";
+import type { ConfigPlugin } from "expo/config-plugins.js";
 
 /**
  * Stops Android TV laying its own grey highlight over whatever has focus.
@@ -17,8 +17,8 @@ const withoutTheSystemFocusHighlight: ConfigPlugin = (config) =>
     asked.modResults = AndroidConfig.Styles.assignStylesValue(asked.modResults, {
       add: true,
       parent: AndroidConfig.Styles.getAppThemeGroup(),
-      name: 'android:defaultFocusHighlightEnabled',
-      value: 'false',
+      name: "android:defaultFocusHighlightEnabled",
+      value: "false",
     });
 
     return asked;

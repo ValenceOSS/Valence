@@ -1,7 +1,7 @@
-import { useCallback, useSyncExternalStore } from 'react';
-import { chosenOf } from './chosenOf';
-import { whenChosen } from './whenChosen';
-import type { StoredChoice } from './StoredChoice';
+import { useCallback, useSyncExternalStore } from "react";
+import { chosenOf } from "./chosenOf";
+import { whenChosen } from "./whenChosen";
+import type { StoredChoice } from "./StoredChoice";
 
 /**
  * What this device has chosen for one of its choices, drawn again whenever it is answered anew.

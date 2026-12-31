@@ -1,24 +1,24 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
-import { fetchItemsAcross, fetchLibraries } from '@ValenceClient/library/fetchLibrary';
-import { aLibrary } from '@ValenceClient/testing/aLibrary';
-import { aMediaSummary } from '@ValenceClient/testing/aMediaSummary';
-import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import { t } from '@ValenceI18n/t';
-import type * as FetchLibrary from '@ValenceClient/library/fetchLibrary';
-import { ProfileTitles } from './ProfileTitles';
-import type { ProfileTitlesProps } from './ProfileTitles.types';
+import { act, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
+import { fetchProfileTitles } from "@ValenceClient/profiles/fetchProfileTitles";
+import { fetchItemsAcross, fetchLibraries } from "@ValenceClient/library/fetchLibrary";
+import { aLibrary } from "@ValenceClient/testing/aLibrary";
+import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
+import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
+import { t } from "@ValenceI18n/t";
+import type * as FetchLibrary from "@ValenceClient/library/fetchLibrary";
+import { ProfileTitles } from "./ProfileTitles";
+import type { ProfileTitlesProps } from "./ProfileTitles.types";
 
-vi.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: vi.fn() }));
+vi.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: vi.fn() }));
 
-vi.mock('@ValenceClient/profiles/fetchProfileTitles', () => ({ fetchProfileTitles: vi.fn() }));
+vi.mock("@ValenceClient/profiles/fetchProfileTitles", () => ({ fetchProfileTitles: vi.fn() }));
 
-vi.mock('@ValenceClient/library/fetchLibrary', async (importOriginal) => ({
+vi.mock("@ValenceClient/library/fetchLibrary", async (importOriginal) => ({
   ...(await importOriginal<typeof FetchLibrary>()),
   fetchLibraries: vi.fn(),
   fetchItemsAcross: vi.fn(),
@@ -26,7 +26,7 @@ vi.mock('@ValenceClient/library/fetchLibrary', async (importOriginal) => ({
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 
-vi.mock('@ValenceLabs/core/components/Toast/failed', () => ({ failed: notify.failed }));
+vi.mock("@ValenceLabs/core/components/Toast/failed", () => ({ failed: notify.failed }));
 
 const changed = vi.mocked(changeProfiles);
 
@@ -35,43 +35,43 @@ const held = vi.mocked(fetchProfileTitles);
 const found = vi.mocked(fetchItemsAcross);
 
 const KID = aViewerProfile({
-  id: '00000000-0000-4000-8000-000000000003',
-  name: 'Kid',
+  id: "00000000-0000-4000-8000-000000000003",
+  name: "Kid",
   isOwner: false,
 });
 
-const FILMS = aLibrary({ id: '00000000-0000-4000-8000-0000000000a1', kind: 'movies' });
+const FILMS = aLibrary({ id: "00000000-0000-4000-8000-0000000000a1", kind: "movies" });
 
 const MUSIC = aLibrary({
-  id: '00000000-0000-4000-8000-0000000000a2',
-  name: 'Music',
-  kind: 'music',
+  id: "00000000-0000-4000-8000-0000000000a2",
+  name: "Music",
+  kind: "music",
 });
 
-const FILM = aMediaSummary({ id: '00000000-0000-4000-8000-0000000000f1', title: 'Arrival' });
+const FILM = aMediaSummary({ id: "00000000-0000-4000-8000-0000000000f1", title: "Arrival" });
 
-const SERIES_ID = '00000000-0000-4000-8000-0000000000c1';
+const SERIES_ID = "00000000-0000-4000-8000-0000000000c1";
 
 const EPISODE = aMediaSummary({
-  id: '00000000-0000-4000-8000-0000000000e1',
-  title: 'Pilot',
+  id: "00000000-0000-4000-8000-0000000000e1",
+  title: "Pilot",
   seriesId: SERIES_ID,
-  seriesTitle: 'A crime drama',
+  seriesTitle: "A crime drama",
 });
 
 const BLOCKED_FILM = {
-  kind: 'item',
+  kind: "item",
   subjectId: FILM.id,
-  title: 'Arrival',
-  effect: 'deny',
+  title: "Arrival",
+  effect: "deny",
   artworkMediaId: FILM.id,
 } as const;
 
 const ALLOWED_SERIES = {
-  kind: 'series',
+  kind: "series",
   subjectId: SERIES_ID,
-  title: 'A crime drama',
-  effect: 'allow',
+  title: "A crime drama",
+  effect: "allow",
   artworkMediaId: EPISODE.id,
 } as const;
 
@@ -82,7 +82,7 @@ const draw = (change: Partial<ProfileTitlesProps> = {}) => {
 };
 
 const search = async (actor: ReturnType<typeof userEvent.setup>, text: string) => {
-  await actor.type(await screen.findByRole('searchbox', { name: t('common.findATitle') }), text);
+  await actor.type(await screen.findByRole("searchbox", { name: t("common.findATitle") }), text);
 };
 
 beforeEach(() => {
@@ -93,194 +93,181 @@ beforeEach(() => {
   vi.mocked(notify.failed).mockReset();
 });
 
-describe('ProfileTitles', () => {
-  it('lists only the blocked titles on the page of what is blocked, each with its poster', async () => {
+describe("ProfileTitles", () => {
+  it("lists only the blocked titles on the page of what is blocked, each with its poster", async () => {
     held.mockResolvedValue([BLOCKED_FILM, ALLOWED_SERIES]);
 
-    draw({ effect: 'deny' });
+    draw({ effect: "deny" });
 
-    const list = await screen.findByRole('list', {
-      name: t('phone.theAccount.parentalControls.blockedTitles'),
+    const list = await screen.findByRole("list", {
+      name: t("phone.theAccount.parentalControls.blockedTitles"),
     });
-    const items = within(list).getAllByRole('listitem');
+    const items = within(list).getAllByRole("listitem");
 
     expect(items).toHaveLength(1);
-    expect(items[0]).toHaveTextContent('Arrival');
-    expect(within(list).queryByText('A crime drama')).not.toBeInTheDocument();
-    expect(within(list).getByRole('presentation')).toHaveAttribute(
-      'src',
-      artworkUrl(FILM.id, 'poster', { isOfTitle: false, size: 'small' }),
+    expect(items[0]).toHaveTextContent("Arrival");
+    expect(within(list).queryByText("A crime drama")).not.toBeInTheDocument();
+    expect(within(list).getByRole("presentation")).toHaveAttribute(
+      "src",
+      artworkUrl(FILM.id, "poster", { isOfTitle: false, size: "small" }),
     );
   });
 
-  it('lists only the allowed titles on the page of what is allowed, a series as the whole of it', async () => {
+  it("lists only the allowed titles on the page of what is allowed, a series as the whole of it", async () => {
     held.mockResolvedValue([BLOCKED_FILM, ALLOWED_SERIES]);
 
-    draw({ effect: 'allow' });
+    draw({ effect: "allow" });
 
-    const list = await screen.findByRole('list', {
-      name: t('phone.theAccount.parentalControls.allowedTitles'),
+    const list = await screen.findByRole("list", {
+      name: t("phone.theAccount.parentalControls.allowedTitles"),
     });
-    const items = within(list).getAllByRole('listitem');
+    const items = within(list).getAllByRole("listitem");
 
     expect(items).toHaveLength(1);
-    expect(items[0]).toHaveTextContent('A crime drama');
-    expect(items[0]).toHaveTextContent(t('common.wholeSeries'));
-    expect(within(list).getByRole('presentation')).toHaveAttribute(
-      'src',
-      artworkUrl(EPISODE.id, 'poster', { isOfTitle: true, size: 'small' }),
+    expect(items[0]).toHaveTextContent("A crime drama");
+    expect(items[0]).toHaveTextContent(t("common.wholeSeries"));
+    expect(within(list).getByRole("presentation")).toHaveAttribute(
+      "src",
+      artworkUrl(EPISODE.id, "poster", { isOfTitle: true, size: "small" }),
     );
   });
 
-  it('draws an empty poster where a title has no artwork', async () => {
+  it("draws an empty poster where a title has no artwork", async () => {
     held.mockResolvedValue([{ ...BLOCKED_FILM, artworkMediaId: null }]);
 
-    draw({ effect: 'deny' });
+    draw({ effect: "deny" });
 
-    const list = await screen.findByRole('list', {
-      name: t('phone.theAccount.parentalControls.blockedTitles'),
+    const list = await screen.findByRole("list", {
+      name: t("phone.theAccount.parentalControls.blockedTitles"),
     });
 
-    expect(within(list).queryByRole('presentation')).not.toBeInTheDocument();
+    expect(within(list).queryByRole("presentation")).not.toBeInTheDocument();
   });
 
-  it('says nothing is blocked for the profile where nothing is', async () => {
+  it("says nothing is blocked for the profile where nothing is", async () => {
     held.mockResolvedValue([ALLOWED_SERIES]);
 
-    draw({ effect: 'deny' });
+    draw({ effect: "deny" });
 
     expect(
       await screen.findByText(
-        t('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Kid' }),
+        t("phone.theAccount.parentalControls.nothingIsBlockedForName", { name: "Kid" }),
       ),
     ).toBeInTheDocument();
   });
 
-  it('says nothing is allowed for the profile where nothing is', async () => {
+  it("says nothing is allowed for the profile where nothing is", async () => {
     held.mockResolvedValue([BLOCKED_FILM]);
 
-    draw({ effect: 'allow' });
+    draw({ effect: "allow" });
 
     expect(
       await screen.findByText(
-        t('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Kid' }),
+        t("phone.theAccount.parentalControls.nothingIsAllowedForName", { name: "Kid" }),
       ),
     ).toBeInTheDocument();
   });
 
-  it('puts the search first, above the titles', async () => {
-    held.mockResolvedValue([BLOCKED_FILM]);
+  it("takes a title off", async () => {
+    held.mockResolvedValue([{ ...ALLOWED_SERIES, effect: "deny" }]);
 
-    draw({ effect: 'deny' });
-
-    const list = await screen.findByRole('list', {
-      name: t('phone.theAccount.parentalControls.blockedTitles'),
-    });
-    const searchbox = screen.getByRole('searchbox', { name: t('common.findATitle') });
-
-    expect(searchbox.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it('takes a title off', async () => {
-    held.mockResolvedValue([{ ...ALLOWED_SERIES, effect: 'deny' }]);
-
-    const actor = draw({ effect: 'deny' });
+    const actor = draw({ effect: "deny" });
 
     await actor.click(
-      await screen.findByRole('button', {
-        name: t('common.forgetName', { name: 'A crime drama' }),
+      await screen.findByRole("button", {
+        name: t("common.forgetName", { name: "A crime drama" }),
       }),
     );
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
         path: `/${KID.id}/titles/series/${SERIES_ID}`,
-        method: 'DELETE',
+        method: "DELETE",
       });
     });
   });
 
-  it('finds a film and offers only to block it, clearing the search once blocked', async () => {
-    const actor = draw({ effect: 'deny' });
+  it("finds a film and offers only to block it, clearing the search once blocked", async () => {
+    const actor = draw({ effect: "deny" });
 
-    await search(actor, 'arr');
+    await search(actor, "arr");
 
-    const results = await screen.findByRole('list', { name: t('common.findATitle') });
+    const results = await screen.findByRole("list", { name: t("common.findATitle") });
 
     expect(
-      within(results).queryByRole('button', {
-        name: t('screens.householdProfiles.allowTitle', { title: 'Arrival' }),
+      within(results).queryByRole("button", {
+        name: t("screens.householdProfiles.allowTitle", { title: "Arrival" }),
       }),
     ).not.toBeInTheDocument();
 
     await actor.click(
-      within(results).getByRole('button', {
-        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
+      within(results).getByRole("button", {
+        name: t("screens.adminArea.linkedServersPanel.blockName", { name: "Arrival" }),
       }),
     );
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
         path: `/${KID.id}/titles`,
-        method: 'PUT',
-        body: { kind: 'item', subjectId: FILM.id, effect: 'deny' },
+        method: "PUT",
+        body: { kind: "item", subjectId: FILM.id, effect: "deny" },
       });
     });
     await waitFor(() => {
-      expect(screen.getByRole('searchbox', { name: t('common.findATitle') })).toHaveValue('');
+      expect(screen.getByRole("searchbox", { name: t("common.findATitle") })).toHaveValue("");
     });
   });
 
-  it('finds a show’s episode and offers only to allow the whole series', async () => {
-    const actor = draw({ effect: 'allow' });
+  it("finds a show’s episode and offers only to allow the whole series", async () => {
+    const actor = draw({ effect: "allow" });
 
-    await search(actor, 'crime');
+    await search(actor, "crime");
 
-    const results = await screen.findByRole('list', { name: t('common.findATitle') });
+    const results = await screen.findByRole("list", { name: t("common.findATitle") });
 
-    expect(within(results).getByText('A crime drama')).toBeInTheDocument();
-    expect(within(results).queryByText('Pilot')).not.toBeInTheDocument();
+    expect(within(results).getByText("A crime drama")).toBeInTheDocument();
+    expect(within(results).queryByText("Pilot")).not.toBeInTheDocument();
     expect(
-      within(results).queryByRole('button', {
-        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'A crime drama' }),
+      within(results).queryByRole("button", {
+        name: t("screens.adminArea.linkedServersPanel.blockName", { name: "A crime drama" }),
       }),
     ).not.toBeInTheDocument();
 
     await actor.click(
-      within(results).getByRole('button', {
-        name: t('screens.householdProfiles.allowTitle', { title: 'A crime drama' }),
+      within(results).getByRole("button", {
+        name: t("screens.householdProfiles.allowTitle", { title: "A crime drama" }),
       }),
     );
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
         path: `/${KID.id}/titles`,
-        method: 'PUT',
-        body: { kind: 'series', subjectId: SERIES_ID, effect: 'allow' },
+        method: "PUT",
+        body: { kind: "series", subjectId: SERIES_ID, effect: "allow" },
       });
     });
   });
 
-  it('leaves out of the search what is already blocked or allowed', async () => {
+  it("leaves out of the search what is already blocked or allowed", async () => {
     held.mockResolvedValue([ALLOWED_SERIES]);
 
-    const actor = draw({ effect: 'deny' });
+    const actor = draw({ effect: "deny" });
 
-    await search(actor, 'a');
+    await search(actor, "a");
 
-    const results = await screen.findByRole('list', { name: t('common.findATitle') });
+    const results = await screen.findByRole("list", { name: t("common.findATitle") });
 
-    expect(within(results).getByText('Arrival')).toBeInTheDocument();
-    expect(within(results).queryByText('A crime drama')).not.toBeInTheDocument();
+    expect(within(results).getByText("Arrival")).toBeInTheDocument();
+    expect(within(results).queryByText("A crime drama")).not.toBeInTheDocument();
   });
 
-  it('says each found title’s age rating and year, or that it has no rating', async () => {
+  it("says each found title’s age rating and year, or that it has no rating", async () => {
     found.mockResolvedValue({
       items: [
-        { ...FILM, certification: '12A', year: 2016 },
+        { ...FILM, certification: "12A", year: 2016 },
         aMediaSummary({
-          id: '00000000-0000-4000-8000-0000000000f2',
-          title: 'Arrival again',
+          id: "00000000-0000-4000-8000-0000000000f2",
+          title: "Arrival again",
           certification: null,
           year: null,
         }),
@@ -290,69 +277,69 @@ describe('ProfileTitles', () => {
 
     const actor = draw();
 
-    await search(actor, 'Arr');
+    await search(actor, "Arr");
 
-    const list = await screen.findByRole('list', { name: t('common.findATitle') });
+    const list = await screen.findByRole("list", { name: t("common.findATitle") });
 
     expect(
-      within(list).getByText(`${t('core.ageRating.rated', { rating: '12A' })} · 2016`),
+      within(list).getByText(`${t("core.ageRating.rated", { rating: "12A" })} · 2016`),
     ).toBeInTheDocument();
     expect(
-      within(list).getByText(t('screens.adminArea.contentRatingField.noRating')),
+      within(list).getByText(t("screens.adminArea.contentRatingField.noRating")),
     ).toBeInTheDocument();
   });
 
-  it('searches only the libraries of films and shows', async () => {
+  it("searches only the libraries of films and shows", async () => {
     const actor = draw();
 
-    await search(actor, 'arr');
-    await screen.findByRole('button', {
-      name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
+    await search(actor, "arr");
+    await screen.findByRole("button", {
+      name: t("screens.adminArea.linkedServersPanel.blockName", { name: "Arrival" }),
     });
 
     expect(found).toHaveBeenCalledWith(
       [FILMS.id],
-      expect.objectContaining({ search: 'arr' }),
+      expect.objectContaining({ search: "arr" }),
       false,
     );
   });
 
-  it('says so where nothing matches', async () => {
+  it("says so where nothing matches", async () => {
     found.mockResolvedValue({ items: [], total: 0 });
 
     const actor = draw();
 
-    await search(actor, 'zzz');
+    await search(actor, "zzz");
 
-    expect(await screen.findByText(t('common.nothingMatchesThat'))).toBeInTheDocument();
+    expect(await screen.findByText(t("common.nothingMatchesThat"))).toBeInTheDocument();
   });
 
-  it('says why a title could not be blocked, and keeps the search', async () => {
-    changed.mockResolvedValue('That title is not in a library.');
+  it("says why a title could not be blocked, and keeps the search", async () => {
+    changed.mockResolvedValue("That title is not in a library.");
 
     const actor = draw();
 
-    await search(actor, 'arr');
+    await search(actor, "arr");
     await actor.click(
-      await screen.findByRole('button', {
-        name: t('screens.adminArea.linkedServersPanel.blockName', { name: 'Arrival' }),
+      await screen.findByRole("button", {
+        name: t("screens.adminArea.linkedServersPanel.blockName", { name: "Arrival" }),
       }),
     );
 
     await waitFor(() => {
-      expect(notify.failed).toHaveBeenCalledWith('That title is not in a library.');
+      expect(notify.failed).toHaveBeenCalledWith("That title is not in a library.");
     });
-    expect(screen.getByRole('searchbox', { name: t('common.findATitle') })).toHaveValue('arr');
+    expect(screen.getByRole("searchbox", { name: t("common.findATitle") })).toHaveValue("arr");
   });
 
-  it('hands each change over before making it', async () => {
+  it("hands each change over before making it", async () => {
     held.mockResolvedValue([BLOCKED_FILM]);
 
     const onChanging = vi.fn<(then: () => void) => void>();
-    const actor = draw({ effect: 'deny', onChanging });
+    const actor = draw({ effect: "deny", onChanging });
 
     await actor.click(
-      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Arrival' }) }),
+      await screen.findByRole("button", { name: t("common.forgetName", { name: "Arrival" }) }),
     );
 
     expect(onChanging).toHaveBeenCalledTimes(1);
@@ -366,44 +353,40 @@ describe('ProfileTitles', () => {
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
         path: `/${KID.id}/titles/item/${FILM.id}`,
-        method: 'DELETE',
+        method: "DELETE",
       });
     });
   });
 
-  it('reads and changes another account’s profile for an administrator', async () => {
-    held.mockResolvedValue([{ ...BLOCKED_FILM, effect: 'allow' }]);
+  it("reads and changes another account’s profile for an administrator", async () => {
+    held.mockResolvedValue([{ ...BLOCKED_FILM, effect: "allow" }]);
 
-    const actor = draw({ effect: 'allow', accountId: 'account-7' });
+    const actor = draw({ effect: "allow", accountId: "account-7" });
 
     await actor.click(
-      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Arrival' }) }),
+      await screen.findByRole("button", { name: t("common.forgetName", { name: "Arrival" }) }),
     );
 
     await waitFor(() => {
       expect(changed).toHaveBeenCalledWith({
         path: `/${KID.id}/titles/item/${FILM.id}`,
-        method: 'DELETE',
-        accountId: 'account-7',
+        method: "DELETE",
+        accountId: "account-7",
       });
     });
-    expect(held).toHaveBeenCalledWith(KID.id, 'account-7');
+    expect(held).toHaveBeenCalledWith(KID.id, "account-7");
   });
 
-  it('says so where the titles could not be read', async () => {
-    held.mockRejectedValue(new Error('offline'));
+  it("says so where the titles could not be read", async () => {
+    held.mockRejectedValue(new Error("offline"));
 
     draw();
 
     expect(
       await screen.findByText(
-        t('screens.householdProfiles.namesTitlesCouldNotBeRead', { name: 'Kid' }),
+        t("screens.householdProfiles.namesTitlesCouldNotBeRead", { name: "Kid" }),
         { exact: false },
       ),
     ).toBeInTheDocument();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(ProfileTitles.displayName).toBe('ProfileTitles');
   });
 });

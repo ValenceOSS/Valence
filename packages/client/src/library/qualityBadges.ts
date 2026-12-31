@@ -1,8 +1,8 @@
-import { describeRange } from '@ValenceClient/library/describeRange';
-import { sharpnessOf } from '@ValenceClient/library/sharpnessOf';
-import { soundOf } from '@ValenceClient/library/soundOf';
-import type { AudioStreamFacts } from '@ValenceClient/library/soundOf.types';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
+import { describeRange } from "@ValenceClient/library/describeRange";
+import { sharpnessOf } from "@ValenceClient/library/sharpnessOf";
+import { soundOf } from "@ValenceClient/library/soundOf";
+import type { AudioStreamFacts } from "@ValenceClient/library/soundOf.types";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 
 /**
  * The badges a title earns for how it looks and sounds, as a streaming service shows them beside
@@ -20,7 +20,7 @@ import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
  * @returns The badges, in the order they read.
  */
 const qualityBadges = (
-  item: Pick<MediaItem, 'width' | 'height'> & {
+  item: Pick<MediaItem, "width" | "height"> & {
     videoRange: string;
     audioStreams?: readonly AudioStreamFacts[] | undefined;
   },

@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { QualityStepIdSchema } from '@ValenceContracts/schemas/QualityStep';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import { qualityUnderCeiling } from '@ValenceContracts/functions/qualityUnderCeiling';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import { qualityUnderCeiling } from "@ValenceContracts/functions/qualityUnderCeiling";
 
 const AskedToStartSchema = z.object({}).catchall(JsonValueSchema);
 

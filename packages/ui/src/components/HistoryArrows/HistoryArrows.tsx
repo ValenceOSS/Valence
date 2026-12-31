@@ -1,8 +1,8 @@
-import { MoveLeft as MoveLeftIcon, MoveRight as MoveRightIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import type { HistoryArrowsProps } from './HistoryArrows.types';
+import { MoveLeft as MoveLeftIcon, MoveRight as MoveRightIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import type { HistoryArrowsProps } from "./HistoryArrows.types";
 
 /**
  * Back and forward as one control split down the middle, the way a browser's pair sits at the top
@@ -31,7 +31,7 @@ const HistoryArrows = ({
   forwardKeys,
   className,
 }: HistoryArrowsProps) => (
-  <div className={cn('inline-flex rounded-md', className)}>
+  <div className={cn("inline-flex rounded-md", className)}>
     <Button
       variant="ghost"
       size="none"
@@ -60,6 +60,6 @@ const HistoryArrows = ({
   </div>
 );
 
-HistoryArrows.displayName = 'HistoryArrows';
+HistoryArrows.displayName = "HistoryArrows";
 
 export { HistoryArrows };

@@ -1,30 +1,30 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   ArrowDownWideNarrow as SortIcon,
   Record as RecordIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { MusicMenuButton } from '@ValenceScreens/components/MusicMenuButton/MusicMenuButton';
-import { t } from '@ValenceI18n/t';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AlbumShelf } from '@ValenceScreens/components/AlbumShelf/AlbumShelf';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
-import type { AlbumOrder } from '@ValenceClient/music/fetchMusic';
-import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import type { AlbumsViewProps } from './AlbumsView.types';
+} from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { MusicMenuButton } from "@ValenceScreens/components/MusicMenuButton/MusicMenuButton";
+import { t } from "@ValenceI18n/t";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AlbumShelf } from "@ValenceScreens/components/AlbumShelf/AlbumShelf";
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
+import type { AlbumOrder } from "@ValenceClient/music/fetchMusic";
+import { MusicTopBar } from "@ValenceScreens/components/MusicTopBar/MusicTopBar";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import type { AlbumsViewProps } from "./AlbumsView.types";
 
 const ORDERS = [
-  { id: 'recent', label: t('common.recentlyAdded') },
-  { id: 'title', label: t('common.aZ') },
-  { id: 'year', label: t('common.year') },
+  { id: "recent", label: t("common.recentlyAdded") },
+  { id: "title", label: t("common.aZ") },
+  { id: "year", label: t("common.year") },
 ] as const;
 
 /**
@@ -42,8 +42,8 @@ const isOrder = (id: string): id is AlbumOrder => ORDERS.some((order) => order.i
  * @param onlyCompilations - Whether only compilations are shown, the albums of many artists.
  */
 const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
-  const [order, setOrder] = useState<AlbumOrder>('recent');
-  const [typed, setTyped] = useState('');
+  const [order, setOrder] = useState<AlbumOrder>("recent");
+  const [typed, setTyped] = useState("");
   const albums = useQuery(musicQueries.albums(order, onlyCompilations));
 
   useLightTheMusic(null);
@@ -52,7 +52,7 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
     return (
       <div className={`py-8 ${MUSIC_LANES.page}`}>
         <Skeleton
-          label={t('screens.musicPage.albumsView.readingYourAlbums')}
+          label={t("screens.musicPage.albumsView.readingYourAlbums")}
           className="h-64 w-full"
         />
       </div>
@@ -62,7 +62,7 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
   if (albums.isError) {
     return (
       <ErrorState
-        title={t('common.yourAlbumsCouldNotBeRead')}
+        title={t("common.yourAlbumsCouldNotBeRead")}
         tryingAgain={albums.isFetching}
         onTryAgain={() => {
           void albums.refetch();
@@ -79,13 +79,13 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
         icon={RecordIcon}
         title={
           onlyCompilations
-            ? t('screens.musicPage.albumsView.noCompilationsYet')
-            : t('common.noAlbumsYet')
+            ? t("screens.musicPage.albumsView.noCompilationsYet")
+            : t("common.noAlbumsYet")
         }
         detail={
           onlyCompilations
-            ? t('screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists')
-            : t('common.onceAMusicLibraryHasBeen')
+            ? t("screens.musicPage.albumsView.compilationsAreAlbumsOfManyArtists")
+            : t("common.onceAMusicLibraryHasBeen")
         }
         size="page"
       />
@@ -95,16 +95,16 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
   const wanted = typed.trim().toLocaleLowerCase();
   const shown = found.filter(
     (album) =>
-      wanted === '' ||
+      wanted === "" ||
       album.title.toLocaleLowerCase().includes(wanted) ||
       album.artist.name.toLocaleLowerCase().includes(wanted),
   );
 
   return (
     <div className="flex flex-col gap-6 pb-12">
-      <MusicTopBar count={t('common.count.albums', { count: shown.length })}>
+      <MusicTopBar count={t("common.count.albums", { count: shown.length })}>
         <Field
-          label={t('screens.musicPage.albumsView.searchTheAlbums')}
+          label={t("screens.musicPage.albumsView.searchTheAlbums")}
           hideLabel
           className="w-full sm:w-64 sm:flex-none"
         >
@@ -113,21 +113,21 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
             size="sm"
             icon={SearchIcon}
             value={typed}
-            placeholder={t('screens.musicPage.albumsView.titleOrArtist')}
+            placeholder={t("screens.musicPage.albumsView.titleOrArtist")}
             onValueChange={setTyped}
           />
         </Field>
         <ButtonGroup
-          label={t('screens.musicPage.albumsView.howTheAlbumsAreShown')}
+          label={t("screens.musicPage.albumsView.howTheAlbumsAreShown")}
           variant="secondary"
         >
           <MusicMenuButton
-            label={t('common.putTheAlbumsInOrderBy')}
+            label={t("common.putTheAlbumsInOrderBy")}
             icon={SortIcon}
-            shows={ORDERS.find((one) => one.id === order)?.label ?? ''}
+            shows={ORDERS.find((one) => one.id === order)?.label ?? ""}
             choices={[
               {
-                label: t('common.order'),
+                label: t("common.order"),
                 value: order,
                 options: ORDERS,
                 onChange: (id) => {
@@ -141,13 +141,13 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
         </ButtonGroup>
       </MusicTopBar>
       {shown.length === 0 ? (
-        <EmptyState icon={SearchIcon} title={t('common.nothingMatchesThat')} />
+        <EmptyState icon={SearchIcon} title={t("common.nothingMatchesThat")} />
       ) : (
         <AlbumShelf
           heading={
             onlyCompilations
-              ? t('client.requests.releaseTypeNames.compilations')
-              : t('common.albums')
+              ? t("client.requests.releaseTypeNames.compilations")
+              : t("common.albums")
           }
           layout="page"
           albums={shown}
@@ -157,6 +157,6 @@ const AlbumsView = ({ onlyCompilations = false }: AlbumsViewProps) => {
   );
 };
 
-AlbumsView.displayName = 'AlbumsView';
+AlbumsView.displayName = "AlbumsView";
 
 export { AlbumsView };

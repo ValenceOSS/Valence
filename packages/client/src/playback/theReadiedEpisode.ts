@@ -1,10 +1,10 @@
-import { createReadiedEpisode } from '@ValenceClient/playback/createReadiedEpisode';
-import type { ReadiedEpisode } from '@ValenceClient/playback/createReadiedEpisode';
+import { createReadiedEpisode } from "@ValenceClient/playback/createReadiedEpisode";
+import type { ReadiedEpisode } from "@ValenceClient/playback/createReadiedEpisode";
 import {
   heartbeatPlaybackSession,
   stopPlaybackSession,
-} from '@ValenceClient/playback/startPlaybackSession';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+} from "@ValenceClient/playback/startPlaybackSession";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 let made: ReadiedEpisode | null = null;
 

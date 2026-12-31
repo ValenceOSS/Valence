@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { HoverHighlight } from '@ValenceUI/HoverHighlight';
-import { useSlidingHighlight } from '@ValenceUI/useSlidingHighlight';
-import type { RowHighlightProps } from './RowHighlight.types';
+import { useEffect } from "react";
+import { HoverHighlight } from "@ValenceUI/HoverHighlight";
+import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
+import type { RowHighlightProps } from "./RowHighlight.types";
 
 /**
  * The background that follows the pointer down a table's rows, listening to the table's scrolling
@@ -19,18 +19,18 @@ const RowHighlight = ({ containerRef }: RowHighlightProps) => {
       return undefined;
     }
 
-    box.addEventListener('pointermove', follow);
-    box.addEventListener('pointerleave', clear);
+    box.addEventListener("pointermove", follow);
+    box.addEventListener("pointerleave", clear);
 
     return () => {
-      box.removeEventListener('pointermove', follow);
-      box.removeEventListener('pointerleave', clear);
+      box.removeEventListener("pointermove", follow);
+      box.removeEventListener("pointerleave", clear);
     };
   }, [containerRef, follow, clear]);
 
   return <HoverHighlight rect={rect} radius="none" />;
 };
 
-RowHighlight.displayName = 'RowHighlight';
+RowHighlight.displayName = "RowHighlight";
 
 export { RowHighlight };

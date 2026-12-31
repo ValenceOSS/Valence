@@ -1,7 +1,7 @@
-import type { Book } from '@ValenceContracts/schemas/Book';
-import { formatOf } from '@ValenceScreens/components/BookLibrary/formatOf';
-import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
-import { t } from '@ValenceI18n/t';
+import type { Book } from "@ValenceContracts/schemas/Book";
+import { formatOf } from "@ValenceScreens/components/BookLibrary/formatOf";
+import type { FilterGroup } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The filters a library of books can be narrowed by, each offering only what its books have: their
@@ -28,45 +28,45 @@ const bookFilterGroups = (books: readonly Book[]): FilterGroup[] => {
     ),
   ].sort((one, other) => other - one);
   const formats = [...new Set(books.map(formatOf))];
-  const series = new Set<string>(books.map((book) => (book.series ? 'series' : 'standalone')));
+  const series = new Set<string>(books.map((book) => (book.series ? "series" : "standalone")));
   const formatNames = {
-    ebook: t('common.ebook'),
-    audiobook: t('common.audiobook'),
-    comic: t('screens.bookLibrary.comic'),
+    ebook: t("common.ebook"),
+    audiobook: t("common.audiobook"),
+    comic: t("screens.bookLibrary.comic"),
   };
   const groups: FilterGroup[] = [
     {
-      name: t('common.genre'),
+      name: t("common.genre"),
       options: counted(books.flatMap((book) => book.genres ?? [])).map(([genre]) => ({
         id: `genre:${genre}`,
         label: genre,
       })),
     },
     {
-      name: t('screens.bookLibrary.author'),
+      name: t("screens.bookLibrary.author"),
       options: counted(books.flatMap((book) => book.authors ?? [])).map(([author]) => ({
         id: `author:${author}`,
         label: author,
       })),
     },
     {
-      name: t('common.decade'),
+      name: t("common.decade"),
       options: decades.map((decade) => ({
         id: `decade:${decade.toString()}`,
-        label: t('client.library.buildFilterOptions.decadeS', { decade: decade.toString() }),
+        label: t("client.library.buildFilterOptions.decadeS", { decade: decade.toString() }),
       })),
     },
     {
-      name: t('screens.adminArea.webhookFields.shape'),
+      name: t("screens.adminArea.webhookFields.shape"),
       options: formats.map((format) => ({ id: `format:${format}`, label: formatNames[format] })),
     },
     {
-      name: t('common.series'),
+      name: t("common.series"),
       isSingle: true,
       options: [
-        { id: 'series:series', label: t('screens.bookLibrary.inASeries') },
-        { id: 'series:standalone', label: t('screens.bookLibrary.standalone') },
-      ].filter((option) => series.has(option.id.slice('series:'.length))),
+        { id: "series:series", label: t("screens.bookLibrary.inASeries") },
+        { id: "series:standalone", label: t("screens.bookLibrary.standalone") },
+      ].filter((option) => series.has(option.id.slice("series:".length))),
     },
   ];
 

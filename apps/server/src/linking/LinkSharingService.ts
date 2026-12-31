@@ -7,10 +7,10 @@ import type {
   SharedLibrary,
   TheirActivity,
   TheirLibraries,
-} from '@ValenceContracts/schemas/LinkSharing';
-import type { ClaimedTitle } from './createPeerClaims';
-import type { LinkPerson } from './LinkPerson';
-import type { PeerItem } from './PeerItem';
+} from "@ValenceContracts/schemas/LinkSharing";
+import type { ClaimedTitle } from "./createPeerClaims";
+import type { LinkPerson } from "./LinkPerson";
+import type { PeerItem } from "./PeerItem";
 
 type FederationRequest = {
   method: string;
@@ -19,17 +19,17 @@ type FederationRequest = {
 };
 
 type FederationRefusalCode =
-  | 'error.linking.notSignedByALinkedServer'
-  | 'error.linking.thatIsNotSharedWithYourServer'
-  | 'error.linking.thatServerDoesNotShowItsRecord'
-  | 'error.linking.thisPersonMayNotWatchFromHere'
-  | 'error.linking.yourServerIsAskingTooOften'
-  | 'error.linking.yourServerMayNotFindSubtitlesHere';
+  | "error.linking.notSignedByALinkedServer"
+  | "error.linking.thatIsNotSharedWithYourServer"
+  | "error.linking.thatServerDoesNotShowItsRecord"
+  | "error.linking.thisPersonMayNotWatchFromHere"
+  | "error.linking.yourServerIsAskingTooOften"
+  | "error.linking.yourServerMayNotFindSubtitlesHere";
 
 type Admission =
-  | { kind: 'pairing' }
+  | { kind: "pairing" }
   | {
-      kind: 'admitted';
+      kind: "admitted";
       serverId: string;
       personId: string | null;
       action: FederationAction;
@@ -40,12 +40,12 @@ type Admission =
       personName: string | null;
       sharing: LinkSharing | null;
     }
-  | { kind: 'refused'; status: 401 | 403 | 429; code: FederationRefusalCode };
+  | { kind: "refused"; status: 401 | 403 | 429; code: FederationRefusalCode };
 
 type SharingChange =
-  | { kind: 'changed'; sharing: LinkSharing }
-  | { kind: 'noSuchServer' }
-  | { kind: 'noSuchLibrary' };
+  | { kind: "changed"; sharing: LinkSharing }
+  | { kind: "noSuchServer" }
+  | { kind: "noSuchLibrary" };
 
 type LinkSharingService = {
   admit: (request: FederationRequest) => Promise<Admission>;

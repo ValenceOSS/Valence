@@ -1,9 +1,9 @@
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { AvatarBorder } from '@ValenceLabs/core/components/AvatarBorder/AvatarBorder';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { AvatarBorder } from "@ValenceLabs/core/components/AvatarBorder/AvatarBorder";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
-const KINDS = ['ring', 'gradient', 'glow', 'dashed', 'double'] as const;
+const KINDS = ["ring", "gradient", "glow", "dashed", "double"] as const;
 
 const AvatarBorderPage = () => (
   <Section
@@ -35,6 +35,6 @@ const AvatarBorderPage = () => (
     </Demo>
   </Section>
 );
-AvatarBorderPage.displayName = 'AvatarBorderPage';
+AvatarBorderPage.displayName = "AvatarBorderPage";
 
 export { AvatarBorderPage };

@@ -8,9 +8,9 @@ import {
   Folder,
   Image,
   MusicNote,
-} from '@keyline-icons/react/fill';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { FileKind } from './FileManager.types';
+} from "@keyline-icons/react/fill";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { FileKind } from "./FileManager.types";
 
 const GLYPHS: Readonly<Record<FileKind, Glyph>> = {
   folder: Folder,

@@ -1,4 +1,4 @@
-import { useLayoutEffect, type RefObject } from 'react';
+import { useLayoutEffect, type RefObject } from "react";
 
 /** Slides one pill under whichever item of a menu is highlighted, hiding it a moment after nothing is. An item that lights itself, such as a profile tile, is left to do so. */
 const useHighlightPill = (el: HTMLElement | null, pill: RefObject<HTMLElement | null>) => {
@@ -7,27 +7,27 @@ const useHighlightPill = (el: HTMLElement | null, pill: RefObject<HTMLElement | 
     if (!el || !hl) return undefined;
     let hide = 0;
     const place = () => {
-      const found = [...el.querySelectorAll<HTMLElement>('[data-highlighted]')].find(
+      const found = [...el.querySelectorAll<HTMLElement>("[data-highlighted]")].find(
         (x) =>
-          x.closest('.dd-popup') === el &&
-          !x.hasAttribute('data-disabled') &&
-          !x.hasAttribute('data-own-highlight'),
+          x.closest(".dd-popup") === el &&
+          !x.hasAttribute("data-disabled") &&
+          !x.hasAttribute("data-own-highlight"),
       );
       const away =
         document.activeElement instanceof HTMLElement &&
         !el.contains(document.activeElement) &&
-        document.activeElement.closest('.dd-popup') !== null;
-      const waiting = el.hasAttribute('data-pointer-open');
+        document.activeElement.closest(".dd-popup") !== null;
+      const waiting = el.hasAttribute("data-pointer-open");
       const item =
-        found && !waiting && !(away && found.hasAttribute('data-popup-open')) ? found : undefined;
+        found && !waiting && !(away && found.hasAttribute("data-popup-open")) ? found : undefined;
       if (!item) {
         window.clearTimeout(hide);
-        hide = window.setTimeout(() => hl.removeAttribute('data-on'), 90);
+        hide = window.setTimeout(() => hl.removeAttribute("data-on"), 90);
         return;
       }
       window.clearTimeout(hide);
-      const fresh = !hl.hasAttribute('data-on');
-      if (fresh) hl.style.setProperty('transition', 'none');
+      const fresh = !hl.hasAttribute("data-on");
+      if (fresh) hl.style.setProperty("transition", "none");
       let x = 0;
       let y = 0;
       for (
@@ -38,40 +38,40 @@ const useHighlightPill = (el: HTMLElement | null, pill: RefObject<HTMLElement | 
         x += n.offsetLeft;
         y += n.offsetTop;
       }
-      hl.style.setProperty('width', `${item.offsetWidth}px`);
-      hl.style.setProperty('height', `${item.offsetHeight}px`);
-      hl.style.setProperty('transform', `translate(${x}px, ${y}px)`);
-      hl.dataset.tone = item.dataset.tone ?? '';
-      hl.setAttribute('data-on', '');
+      hl.style.setProperty("width", `${item.offsetWidth}px`);
+      hl.style.setProperty("height", `${item.offsetHeight}px`);
+      hl.style.setProperty("transform", `translate(${x}px, ${y}px)`);
+      hl.dataset.tone = item.dataset.tone ?? "";
+      hl.setAttribute("data-on", "");
       if (fresh) {
         void hl.offsetWidth;
-        hl.style.removeProperty('transition');
+        hl.style.removeProperty("transition");
       }
     };
     const intent = () => {
-      if (!el.hasAttribute('data-pointer-open')) return;
-      el.removeAttribute('data-pointer-open');
+      if (!el.hasAttribute("data-pointer-open")) return;
+      el.removeAttribute("data-pointer-open");
       place();
     };
-    el.addEventListener('pointermove', intent);
-    el.addEventListener('keydown', intent);
+    el.addEventListener("pointermove", intent);
+    el.addEventListener("keydown", intent);
     const resize = new ResizeObserver(() => {
-      if (hl.hasAttribute('data-on')) place();
+      if (hl.hasAttribute("data-on")) place();
     });
     resize.observe(el);
     const watch = new MutationObserver(place);
     watch.observe(el, {
       attributes: true,
       subtree: true,
-      attributeFilter: ['data-highlighted', 'data-popup-open'],
+      attributeFilter: ["data-highlighted", "data-popup-open"],
     });
-    document.addEventListener('focusin', place);
+    document.addEventListener("focusin", place);
     return () => {
       watch.disconnect();
       resize.disconnect();
-      document.removeEventListener('focusin', place);
-      el.removeEventListener('pointermove', intent);
-      el.removeEventListener('keydown', intent);
+      document.removeEventListener("focusin", place);
+      el.removeEventListener("pointermove", intent);
+      el.removeEventListener("keydown", intent);
       window.clearTimeout(hide);
     };
   }, [el, pill]);

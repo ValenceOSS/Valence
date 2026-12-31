@@ -1,28 +1,28 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { ALayersMark } from '@ValenceMobile/components/ALayersMark/ALayersMark';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import { readRememberedAppearance } from '@ValenceClient/appearance/readRememberedAppearance';
-import { NO_BRAND } from '@ValenceContracts/schemas/Brand';
-import { ALoadingBar } from '@ValenceMobile/components/ALoadingBar/ALoadingBar';
-import { ACarried } from '@ValenceMobile/components/ACarried/ACarried';
-import { TheMark } from '@ValenceMobile/components/TheMark/TheMark';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
-import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
-import { AWordOpening } from '@ValenceMobile/components/ASplash/components/AWordOpening/AWordOpening';
-import { THE_SPLASH_LANDS } from '@ValenceMobile/components/ASplash/THE_SPLASH_LANDS';
-import { THE_SPLASH_HOLDS_THE_MARK } from '@ValenceMobile/components/ASplash/THE_SPLASH_HOLDS_THE_MARK';
-import { LOCKUP } from '@ValenceMobile/theme/LOCKUP';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import type { ARectOnScreen } from '@ValenceMobile/carrying/makeTheCarried.types';
-import type { ASplashProps } from './ASplash.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Animated, Platform, StyleSheet, View, useWindowDimensions } from "react-native";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { ALayersMark } from "@ValenceMobile/components/ALayersMark/ALayersMark";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import { readRememberedAppearance } from "@ValenceClient/appearance/readRememberedAppearance";
+import { NO_BRAND } from "@ValenceContracts/schemas/Brand";
+import { ALoadingBar } from "@ValenceMobile/components/ALoadingBar/ALoadingBar";
+import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
+import { TheMark } from "@ValenceMobile/components/TheMark/TheMark";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
+import { AWordOpening } from "@ValenceMobile/components/ASplash/components/AWordOpening/AWordOpening";
+import { THE_SPLASH_LANDS } from "@ValenceMobile/components/ASplash/THE_SPLASH_LANDS";
+import { THE_SPLASH_HOLDS_THE_MARK } from "@ValenceMobile/components/ASplash/THE_SPLASH_HOLDS_THE_MARK";
+import { LOCKUP } from "@ValenceMobile/theme/LOCKUP";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
+import type { ASplashProps } from "./ASplash.types";
+import { t } from "@ValenceI18n/t";
 
-const GROUND = { dark: '#1c1c1c', light: '#ffffff' } as const;
+const GROUND = { dark: "#1c1c1c", light: "#ffffff" } as const;
 
 const MARK_HIGH = 36;
 
@@ -36,7 +36,7 @@ const CARD_OPENS_MS = 1200;
 
 const INSET = 12;
 
-const SCREEN_ROUND = Platform.OS === 'ios' && Platform.isPad ? 30 : 62;
+const SCREEN_ROUND = Platform.OS === "ios" && Platform.isPad ? 30 : 62;
 
 const CARD_ROUND = SCREEN_ROUND - INSET;
 
@@ -56,25 +56,25 @@ const styles = StyleSheet.create({
   card: {
     bottom: 0,
     left: 0,
-    overflow: 'hidden',
-    position: 'absolute',
+    overflow: "hidden",
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  clip: { overflow: 'hidden', position: 'absolute' },
+  clip: { overflow: "hidden", position: "absolute" },
   face: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  fixed: { position: 'absolute' },
+  fixed: { position: "absolute" },
   logo: { borderRadius: 8, height: MARK_HIGH, width: MARK_HIGH },
-  bar: { alignItems: 'center', left: 0, position: 'absolute', right: 0 },
-  row: { alignItems: 'center', flexDirection: 'row' },
+  bar: { alignItems: "center", left: 0, position: "absolute", right: 0 },
+  row: { alignItems: "center", flexDirection: "row" },
 });
 
 /**
@@ -101,9 +101,9 @@ const styles = StyleSheet.create({
 const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   const { width, height } = useWindowDimensions();
   const isStill = usePrefersStillness();
-  const colours = theColours[isDark ? 'dark' : 'light'];
+  const colours = theColours[isDark ? "dark" : "light"];
   const [brand] = useState(() => readRememberedAppearance()?.brand ?? NO_BRAND);
-  const name = brand.name ?? t('common.valence');
+  const name = brand.name ?? t("common.valence");
   const [hasLanded, setHasLanded] = useState(false);
   const [hasArrived, setHasArrived] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
@@ -326,14 +326,14 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   return (
     <View
       style={StyleSheet.absoluteFill}
-      pointerEvents={isLeaving ? 'none' : 'auto'}
+      pointerEvents={isLeaving ? "none" : "auto"}
       accessibilityRole="progressbar"
-      accessibilityLabel={t('common.loading')}
+      accessibilityLabel={t("common.loading")}
     >
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
-          { backgroundColor: GROUND[isDark ? 'dark' : 'light'], opacity: ground },
+          { backgroundColor: GROUND[isDark ? "dark" : "light"], opacity: ground },
         ]}
       />
 
@@ -376,7 +376,7 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
                           ink={colours.text}
                           isAnimated
                           loops={!isReady}
-                          label={t('common.valence')}
+                          label={t("common.valence")}
                         />
                       ) : (
                         <ARemotePicture
@@ -421,6 +421,6 @@ const ASplash = ({ isReady, isDark, onGone }: ASplashProps) => {
   );
 };
 
-ASplash.displayName = 'ASplash';
+ASplash.displayName = "ASplash";
 
 export { ASplash };

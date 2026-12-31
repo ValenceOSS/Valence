@@ -1,11 +1,11 @@
-import { Animated, View } from 'react-native';
-import { layersStylesOf } from '@ValenceNative/brand/layersStylesOf';
-import { useLayersStacking } from '@ValenceNative/motion/useLayersStacking';
-import { tokens } from '@ValenceTv/theme/tokens';
-import base from '@ValenceTv/assets/valence-layer-base.png';
-import middle from '@ValenceTv/assets/valence-layer-middle.png';
-import top from '@ValenceTv/assets/valence-layer-top.png';
-import type { LayersMarkProps } from './LayersMark.types';
+import { Animated, View } from "react-native";
+import { layersStylesOf } from "@ValenceNative/brand/layersStylesOf";
+import { useLayersStacking } from "@ValenceNative/motion/useLayersStacking";
+import { tokens } from "@ValenceTv/theme/tokens";
+import base from "@ValenceTv/assets/valence-layer-base.png";
+import middle from "@ValenceTv/assets/valence-layer-middle.png";
+import top from "@ValenceTv/assets/valence-layer-top.png";
+import type { LayersMarkProps } from "./LayersMark.types";
 
 const PICTURES = [base, middle, top] as const;
 
@@ -42,9 +42,9 @@ const LayersMark = ({
       {...(label === undefined
         ? {
             accessibilityElementsHidden: true,
-            importantForAccessibility: 'no-hide-descendants' as const,
+            importantForAccessibility: "no-hide-descendants" as const,
           }
-        : { accessible: true, accessibilityRole: 'image' as const, accessibilityLabel: label })}
+        : { accessible: true, accessibilityRole: "image" as const, accessibilityLabel: label })}
     >
       <View style={styles.frame}>
         {PICTURES.map((picture, at) => (
@@ -60,6 +60,6 @@ const LayersMark = ({
   );
 };
 
-LayersMark.displayName = 'LayersMark';
+LayersMark.displayName = "LayersMark";
 
 export { LayersMark };

@@ -1,6 +1,6 @@
-import type { WebhookEvent, WebhookPayload } from '@ValenceContracts/schemas/Webhook';
+import type { WebhookEvent, WebhookPayload } from "@ValenceContracts/schemas/Webhook";
 
-const MENTIONED_ON: ReadonlySet<WebhookEvent> = new Set(['requests.available', 'requests.refused']);
+const MENTIONED_ON: ReadonlySet<WebhookEvent> = new Set(["requests.available", "requests.refused"]);
 
 /**
  * Who a Discord message should mention: everybody who asked for something, where their account
@@ -12,7 +12,7 @@ const MENTIONED_ON: ReadonlySet<WebhookEvent> = new Set(['requests.available', '
  * @returns Their Discord IDs, each once, or none.
  */
 const discordMentionsOf = (payload: WebhookPayload): string[] => {
-  if (!MENTIONED_ON.has(payload.event) || !('request' in payload.data)) {
+  if (!MENTIONED_ON.has(payload.event) || !("request" in payload.data)) {
     return [];
   }
 
@@ -25,7 +25,7 @@ const discordMentionsOf = (payload: WebhookPayload): string[] => {
   return [
     ...new Set(
       [request.requestedByDiscordId, ...request.askers.map((asker) => asker.discordId)].filter(
-        (id): id is string => typeof id === 'string',
+        (id): id is string => typeof id === "string",
       ),
     ),
   ];

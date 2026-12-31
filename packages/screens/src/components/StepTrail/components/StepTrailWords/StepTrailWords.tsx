@@ -1,7 +1,7 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { settleTween } from '@ValenceScreens/components/StepTrail/settleTween';
-import type { StepTrailWordsProps } from './StepTrailWords.types';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { settleTween } from "@ValenceScreens/components/StepTrail/settleTween";
+import type { StepTrailWordsProps } from "./StepTrailWords.types";
 
 /**
  * A few words in a step of a trail that change in place: when they become other words the old ones
@@ -18,11 +18,11 @@ const StepTrailWords = ({ children, className }: StepTrailWordsProps) => {
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={children}
-          initial={{ y: isStill ? 0 : '100%', opacity: 0 }}
+          initial={{ y: isStill ? 0 : "100%", opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: isStill ? 0 : '-100%', opacity: 0 }}
+          exit={{ y: isStill ? 0 : "-100%", opacity: 0 }}
           transition={isStill ? { duration: 0 } : settleTween}
-          className={cn('col-start-1 row-start-1 truncate', className)}
+          className={cn("col-start-1 row-start-1 truncate", className)}
         >
           {children}
         </motion.span>
@@ -31,6 +31,6 @@ const StepTrailWords = ({ children, className }: StepTrailWordsProps) => {
   );
 };
 
-StepTrailWords.displayName = 'StepTrailWords';
+StepTrailWords.displayName = "StepTrailWords";
 
 export { StepTrailWords };

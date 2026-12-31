@@ -1,6 +1,6 @@
 type TheProfileTitlesProps = {
   profileId: string;
-  effect: 'allow' | 'deny';
+  effect: "allow" | "deny";
 };
 
 export type { TheProfileTitlesProps };

@@ -4,9 +4,9 @@ import {
   fieldShader,
   haloShader,
   vertexShader,
-} from './gradientAsciiShaders';
-import { toOklab } from './toOklab';
-import type { GradientAsciiLook } from './GradientAscii.types';
+} from "./gradientAsciiShaders";
+import { toOklab } from "./toOklab";
+import type { GradientAsciiLook } from "./GradientAscii.types";
 
 type Program = { program: WebGLProgram; uniforms: Map<string, WebGLUniformLocation | null> };
 
@@ -116,7 +116,7 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
     const info = gl.getActiveUniform(program, at);
 
     if (info !== null) {
-      const name = info.name.replace(/\[0\]$/u, '');
+      const name = info.name.replace(/\[0\]$/u, "");
 
       uniforms.set(name, gl.getUniformLocation(program, name));
     }
@@ -164,22 +164,22 @@ const sizeTarget = (
 };
 
 const buildAtlas = (gl: WebGL2RenderingContext, characters: string, fontFamily: string): Atlas => {
-  const glyphs = [...new Set([...characters].filter((one) => one !== '\n' && one !== '\r'))];
-  const list = glyphs.length === 0 ? [' '] : glyphs;
+  const glyphs = [...new Set([...characters].filter((one) => one !== "\n" && one !== "\r"))];
+  const list = glyphs.length === 0 ? [" "] : glyphs;
   const columns = Math.min(ATLAS_COLUMNS, list.length);
   const rows = Math.ceil(list.length / columns);
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
 
   canvas.width = ATLAS_CELL_W * columns;
   canvas.height = ATLAS_CELL_H * rows;
 
-  const context = canvas.getContext('2d');
+  const context = canvas.getContext("2d");
 
   if (context !== null) {
     context.font = `300 ${Math.round(ATLAS_CELL_H * FONT_SCALE).toString()}px ${fontFamily}`;
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    context.fillStyle = '#fff';
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillStyle = "#fff";
     list.forEach((glyph, at) => {
       context.fillText(
         glyph,
@@ -230,7 +230,7 @@ const startGradientAscii = (
   canvas: HTMLCanvasElement,
   readLook: () => GradientAsciiLook,
 ): Running | null => {
-  const gl = canvas.getContext('webgl2', {
+  const gl = canvas.getContext("webgl2", {
     alpha: true,
     premultipliedAlpha: true,
     antialias: false,
@@ -264,8 +264,8 @@ const startGradientAscii = (
   const pointer = { x: 0, y: 0, isInside: false };
   const state: Clock = {
     atlas: null,
-    atlasKey: '',
-    paletteKey: '',
+    atlasKey: "",
+    paletteKey: "",
     time: 0,
     glyphTime: 0,
     intro: readLook().isStill ? 1 : 0,
@@ -314,13 +314,13 @@ const startGradientAscii = (
 
   const paletteOf = (look: GradientAsciiLook): readonly string[] => {
     const colours = look.colours.slice(0, MAX_COLOURS);
-    const first = colours[0] ?? '#ffffff';
+    const first = colours[0] ?? "#ffffff";
 
     return colours.length > 1 ? colours : [first, first];
   };
 
   const syncPalette = (colours: readonly string[]): void => {
-    const key = colours.join(',');
+    const key = colours.join(",");
 
     if (key === state.paletteKey) {
       return;
@@ -339,26 +339,26 @@ const startGradientAscii = (
 
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, fieldTarget.textures[0] ?? null);
-    gl.uniform1i(uniform(program, 'uField'), 0);
+    gl.uniform1i(uniform(program, "uField"), 0);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, fieldTarget.textures[1] ?? null);
-    gl.uniform1i(uniform(program, 'uAux'), 1);
+    gl.uniform1i(uniform(program, "uAux"), 1);
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, atlas.texture);
-    gl.uniform1i(uniform(program, 'uAtlas'), 2);
-    gl.uniform2f(uniform(program, 'uResolution'), width, height);
-    gl.uniform2f(uniform(program, 'uCell'), cellW, cellH);
+    gl.uniform1i(uniform(program, "uAtlas"), 2);
+    gl.uniform2f(uniform(program, "uResolution"), width, height);
+    gl.uniform2f(uniform(program, "uCell"), cellW, cellH);
     gl.uniform2f(
-      uniform(program, 'uOffset'),
+      uniform(program, "uOffset"),
       (width - Math.ceil(width / cellW) * cellW) / 2,
       (height - Math.ceil(height / cellH) * cellH) / 2,
     );
-    gl.uniform2f(uniform(program, 'uAtlasGrid'), atlas.columns, atlas.rows);
-    gl.uniform1f(uniform(program, 'uCount'), atlas.count);
-    gl.uniform1f(uniform(program, 'uDensity'), clamp(look.density, 0, 1));
-    gl.uniform1f(uniform(program, 'uOpacity'), clamp(look.glyphOpacity, 0, 1));
-    gl.uniform1f(uniform(program, 'uFlicker'), look.isStill ? 0 : clamp(look.flicker, 0, 1));
-    gl.uniform1f(uniform(program, 'uGlyphTime'), state.glyphTime);
+    gl.uniform2f(uniform(program, "uAtlasGrid"), atlas.columns, atlas.rows);
+    gl.uniform1f(uniform(program, "uCount"), atlas.count);
+    gl.uniform1f(uniform(program, "uDensity"), clamp(look.density, 0, 1));
+    gl.uniform1f(uniform(program, "uOpacity"), clamp(look.glyphOpacity, 0, 1));
+    gl.uniform1f(uniform(program, "uFlicker"), look.isStill ? 0 : clamp(look.flicker, 0, 1));
+    gl.uniform1f(uniform(program, "uGlyphTime"), state.glyphTime);
   };
 
   const draw = (): void => {
@@ -381,18 +381,18 @@ const startGradientAscii = (
     gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
     gl.viewport(0, 0, fieldTarget.width, fieldTarget.height);
     gl.useProgram(field.program);
-    gl.uniform1f(uniform(field, 'uAspect'), view.width / view.height);
-    gl.uniform1f(uniform(field, 'uTime'), state.time);
-    gl.uniform1i(uniform(field, 'uShape'), SHAPES[look.shape]);
-    gl.uniform3fv(uniform(field, 'uRamp'), ramp);
-    gl.uniform1i(uniform(field, 'uCount'), colours.length);
-    gl.uniform1f(uniform(field, 'uSoftness'), clamp(look.softness, 0, 1));
-    gl.uniform1f(uniform(field, 'uFlow'), clamp(look.flow, 0, 2));
-    gl.uniform4fv(uniform(field, 'uTrail'), trailData);
-    gl.uniform1f(uniform(field, 'uRadius'), SCRAMBLE_RADIUS);
-    gl.uniform4fv(uniform(field, 'uClicks'), clickData);
-    gl.uniform1f(uniform(field, 'uIntro'), state.intro);
-    gl.uniform1f(uniform(field, 'uFrame'), state.frameSeed);
+    gl.uniform1f(uniform(field, "uAspect"), view.width / view.height);
+    gl.uniform1f(uniform(field, "uTime"), state.time);
+    gl.uniform1i(uniform(field, "uShape"), SHAPES[look.shape]);
+    gl.uniform3fv(uniform(field, "uRamp"), ramp);
+    gl.uniform1i(uniform(field, "uCount"), colours.length);
+    gl.uniform1f(uniform(field, "uSoftness"), clamp(look.softness, 0, 1));
+    gl.uniform1f(uniform(field, "uFlow"), clamp(look.flow, 0, 2));
+    gl.uniform4fv(uniform(field, "uTrail"), trailData);
+    gl.uniform1f(uniform(field, "uRadius"), SCRAMBLE_RADIUS);
+    gl.uniform4fv(uniform(field, "uClicks"), clickData);
+    gl.uniform1f(uniform(field, "uIntro"), state.intro);
+    gl.uniform1f(uniform(field, "uFrame"), state.frameSeed);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     const glow = clamp(look.glow, 0, 2);
@@ -404,19 +404,19 @@ const startGradientAscii = (
       gl.viewport(0, 0, haloA.width, haloA.height);
       gl.useProgram(halo.program);
       bindGlyphs(halo, look, atlas);
-      gl.uniform1f(uniform(halo, 'uDownscale'), canvas.width / haloA.width);
+      gl.uniform1f(uniform(halo, "uDownscale"), canvas.width / haloA.width);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
 
       gl.useProgram(blur.program);
       gl.activeTexture(gl.TEXTURE0);
-      gl.uniform1i(uniform(blur, 'uSource'), 0);
+      gl.uniform1i(uniform(blur, "uSource"), 0);
       gl.bindFramebuffer(gl.FRAMEBUFFER, haloB.framebuffer);
       gl.bindTexture(gl.TEXTURE_2D, haloA.textures[0] ?? null);
-      gl.uniform2f(uniform(blur, 'uStep'), 1 / haloA.width, 0);
+      gl.uniform2f(uniform(blur, "uStep"), 1 / haloA.width, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, haloA.framebuffer);
       gl.bindTexture(gl.TEXTURE_2D, haloB.textures[0] ?? null);
-      gl.uniform2f(uniform(blur, 'uStep'), 0, 1 / haloA.height);
+      gl.uniform2f(uniform(blur, "uStep"), 0, 1 / haloA.height);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
 
@@ -426,11 +426,11 @@ const startGradientAscii = (
     bindGlyphs(composite, look, atlas);
     gl.activeTexture(gl.TEXTURE3);
     gl.bindTexture(gl.TEXTURE_2D, haloA.textures[0] ?? null);
-    gl.uniform1i(uniform(composite, 'uHalo'), 3);
-    gl.uniform1f(uniform(composite, 'uGlow'), isGlowing ? glow : 0);
-    gl.uniform1f(uniform(composite, 'uGradient'), clamp(look.gradientOpacity, 0, 1));
-    gl.uniform1f(uniform(composite, 'uGrain'), clamp(look.grain, 0, 0.4));
-    gl.uniform1f(uniform(composite, 'uFrame'), state.frameSeed);
+    gl.uniform1i(uniform(composite, "uHalo"), 3);
+    gl.uniform1f(uniform(composite, "uGlow"), isGlowing ? glow : 0);
+    gl.uniform1f(uniform(composite, "uGradient"), clamp(look.gradientOpacity, 0, 1));
+    gl.uniform1f(uniform(composite, "uGrain"), clamp(look.grain, 0, 0.4));
+    gl.uniform1f(uniform(composite, "uFrame"), state.frameSeed);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -612,9 +612,9 @@ const startGradientAscii = (
 
   resizing.observe(container);
   watching.observe(container);
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerdown', onPointerDown, { passive: true });
-  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  window.addEventListener("pointerdown", onPointerDown, { passive: true });
+  document.addEventListener("visibilitychange", onVisibility);
   resize();
 
   return {
@@ -624,9 +624,9 @@ const startGradientAscii = (
       cancelAnimationFrame(state.raf);
       resizing.disconnect();
       watching.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("visibilitychange", onVisibility);
       [fieldTarget, haloA, haloB].forEach((target) => {
         target.textures.forEach((texture) => {
           gl.deleteTexture(texture);

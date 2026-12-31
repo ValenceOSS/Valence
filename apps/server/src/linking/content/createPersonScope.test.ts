@@ -1,10 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createPersonScope } from './createPersonScope';
+import { describe, expect, it, vi } from "vitest";
+import { createPersonScope } from "./createPersonScope";
 
-const SAM = { profileId: 'sam', name: 'Sam' };
+const SAM = { profileId: "sam", name: "Sam" };
 
-describe('createPersonScope', () => {
-  it('says who a request is for, anywhere inside it, finding them only once', async () => {
+describe("createPersonScope", () => {
+  it("says who a request is for, anywhere inside it, finding them only once", async () => {
     const scope = createPersonScope();
     const find = vi.fn(() => Promise.resolve(SAM));
 
@@ -16,7 +16,7 @@ describe('createPersonScope', () => {
     expect(find).toHaveBeenCalledOnce();
   });
 
-  it('finds nobody for a request that never asks who it is for', async () => {
+  it("finds nobody for a request that never asks who it is for", async () => {
     const scope = createPersonScope();
     const find = vi.fn(() => Promise.resolve(SAM));
 
@@ -25,7 +25,7 @@ describe('createPersonScope', () => {
     expect(find).not.toHaveBeenCalled();
   });
 
-  it('says nobody outside a request', async () => {
+  it("says nobody outside a request", async () => {
     expect(await createPersonScope().current()).toBeNull();
   });
 });

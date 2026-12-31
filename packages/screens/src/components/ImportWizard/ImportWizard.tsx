@@ -1,36 +1,36 @@
-import { useCallback, useEffect, useState } from 'react';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { fetchImportLibraries } from '@ValenceClient/imports/fetchImportLibraries';
-import { fetchImportStatus } from '@ValenceClient/imports/fetchImportStatus';
+import { useCallback, useEffect, useState } from "react";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { fetchImportLibraries } from "@ValenceClient/imports/fetchImportLibraries";
+import { fetchImportStatus } from "@ValenceClient/imports/fetchImportStatus";
 import type {
   MediaImportRun,
   MediaImportSource,
   MediaImportStatus,
   PathMapping,
-} from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { ImportStep } from '@ValenceScreens/components/ImportWizard/components/ImportStep/ImportStep';
-import { LibrariesStep } from '@ValenceScreens/components/ImportWizard/components/LibrariesStep/LibrariesStep';
-import { PeopleStep } from '@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep';
-import type { PeopleChoice } from '@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep.types';
-import { PlanStep } from '@ValenceScreens/components/ImportWizard/components/PlanStep/PlanStep';
-import { ArrImportStep } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep';
-import { SetupLinksStep } from '@ValenceScreens/components/ImportWizard/components/SetupLinksStep/SetupLinksStep';
-import { SourceStep } from '@ValenceScreens/components/ImportWizard/components/SourceStep/SourceStep';
+} from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { ImportStep } from "@ValenceScreens/components/ImportWizard/components/ImportStep/ImportStep";
+import { LibrariesStep } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/LibrariesStep";
+import { PeopleStep } from "@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep";
+import type { PeopleChoice } from "@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep.types";
+import { PlanStep } from "@ValenceScreens/components/ImportWizard/components/PlanStep/PlanStep";
+import { ArrImportStep } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep";
+import { SetupLinksStep } from "@ValenceScreens/components/ImportWizard/components/SetupLinksStep/SetupLinksStep";
+import { SourceStep } from "@ValenceScreens/components/ImportWizard/components/SourceStep/SourceStep";
 import type {
   ImportStepId,
   ImportWizardProps,
-} from '@ValenceScreens/components/ImportWizard/ImportWizard.types';
+} from "@ValenceScreens/components/ImportWizard/ImportWizard.types";
 
 const STEPS: readonly ImportStepId[] = [
-  'source',
-  'people',
-  'libraries',
-  'plan',
-  'importing',
-  'requests',
-  'links',
+  "source",
+  "people",
+  "libraries",
+  "plan",
+  "importing",
+  "requests",
+  "links",
 ];
 
 /**
@@ -41,13 +41,13 @@ const STEPS: readonly ImportStepId[] = [
  */
 const titleOf = (step: ImportStepId): string =>
   ({
-    source: t('screens.importWizard.whereIsEverythingComingFrom'),
-    people: t('screens.importWizard.whoComesAcross'),
-    libraries: t('common.libraries'),
-    plan: t('screens.importWizard.whatWillComeAcross'),
-    importing: t('common.filing'),
-    requests: t('common.requests'),
-    links: t('screens.importWizard.handOutTheLinks'),
+    source: t("screens.importWizard.whereIsEverythingComingFrom"),
+    people: t("screens.importWizard.whoComesAcross"),
+    libraries: t("common.libraries"),
+    plan: t("screens.importWizard.whatWillComeAcross"),
+    importing: t("common.filing"),
+    requests: t("common.requests"),
+    links: t("screens.importWizard.handOutTheLinks"),
   })[step];
 
 /**
@@ -60,7 +60,7 @@ const titleOf = (step: ImportStepId): string =>
 const ImportWizard = ({ onFinished }: ImportWizardProps) => {
   const [status, setStatus] = useState<MediaImportStatus | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
-  const [step, setStep] = useState<ImportStepId>('source');
+  const [step, setStep] = useState<ImportStepId>("source");
   const [source, setSource] = useState<MediaImportSource | null>(null);
   const [choice, setChoice] = useState<PeopleChoice>({ skipUserIds: [], meUserId: null });
   const [run, setRun] = useState<MediaImportRun | null>(null);
@@ -71,8 +71,8 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
 
     const answer = await fetchImportStatus();
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -86,16 +86,16 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
 
   const finished = useCallback((done: MediaImportRun) => {
     setRun(done);
-    setStep('requests');
+    setStep("requests");
   }, []);
 
   useEffect(() => {
-    if (step !== 'requests' || source === null) {
+    if (step !== "requests" || source === null) {
       return;
     }
 
     void fetchImportLibraries(source.id).then((answer) => {
-      if (answer.kind === 'answered') {
+      if (answer.kind === "answered") {
         setMappings(answer.value.mappings);
       }
     });
@@ -105,7 +105,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
     return (
       <ErrorState
         size="section"
-        title={t('error.common.thatCouldNotBeDone')}
+        title={t("error.common.thatCouldNotBeDone")}
         detail={problem}
         onTryAgain={() => {
           void read();
@@ -115,7 +115,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
   }
 
   if (status === null) {
-    return <Spinner center="area" label={t('screens.importWizard.readingWhatIsConnected')} />;
+    return <Spinner center="area" label={t("screens.importWizard.readingWhatIsConnected")} />;
   }
 
   const chooseSource = (chosen: MediaImportSource) => {
@@ -123,24 +123,24 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
 
     setSource(chosen);
 
-    if (latest?.state === 'importing') {
+    if (latest?.state === "importing") {
       setRun(latest);
-      setStep('importing');
+      setStep("importing");
 
       return;
     }
 
-    setStep('people');
+    setStep("people");
   };
 
   return (
     <section
       className="flex flex-col gap-6"
-      aria-label={t('screens.adminArea.adminSections.import')}
+      aria-label={t("screens.adminArea.adminSections.import")}
     >
       <header className="flex flex-col gap-1">
         <span className="text-xs font-medium text-muted">
-          {t('common.stepNumberOfTotal', {
+          {t("common.stepNumberOfTotal", {
             number: (STEPS.indexOf(step) + 1).toString(),
             total: STEPS.length.toString(),
           })}
@@ -148,7 +148,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
         <h2 className="text-xl font-semibold text-text">{titleOf(step)}</h2>
       </header>
 
-      {step === 'source' ? (
+      {step === "source" ? (
         <SourceStep
           sources={status.sources}
           onConnected={chooseSource}
@@ -158,66 +158,66 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
         />
       ) : null}
 
-      {step === 'people' && source !== null ? (
+      {step === "people" && source !== null ? (
         <PeopleStep
           source={source}
           onBack={() => {
-            setStep('source');
+            setStep("source");
           }}
           onContinue={(chosen) => {
             setChoice(chosen);
-            setStep('libraries');
+            setStep("libraries");
           }}
         />
       ) : null}
 
-      {step === 'libraries' && source !== null ? (
+      {step === "libraries" && source !== null ? (
         <LibrariesStep
           source={source}
           onBack={() => {
-            setStep('people');
+            setStep("people");
           }}
           onContinue={() => {
-            setStep('plan');
+            setStep("plan");
           }}
         />
       ) : null}
 
-      {step === 'plan' && source !== null ? (
+      {step === "plan" && source !== null ? (
         <PlanStep
           source={source}
           choice={choice}
           onBack={() => {
-            setStep('libraries');
+            setStep("libraries");
           }}
           onStarted={(started) => {
             setRun(started);
-            setStep('importing');
+            setStep("importing");
           }}
         />
       ) : null}
 
-      {step === 'importing' && run !== null ? (
+      {step === "importing" && run !== null ? (
         <ImportStep started={run} onFinished={finished} />
       ) : null}
 
-      {step === 'requests' ? (
+      {step === "requests" ? (
         <ArrImportStep
           pathMappings={mappings}
           onDone={() => {
-            setStep('links');
+            setStep("links");
           }}
           onSkip={() => {
-            setStep('links');
+            setStep("links");
           }}
         />
       ) : null}
 
-      {step === 'links' && run !== null ? (
+      {step === "links" && run !== null ? (
         <SetupLinksStep
           run={run}
           onFinish={() => {
-            setStep('source');
+            setStep("source");
             setSource(null);
             setRun(null);
             void read();
@@ -229,6 +229,6 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
   );
 };
 
-ImportWizard.displayName = 'ImportWizard';
+ImportWizard.displayName = "ImportWizard";
 
 export { ImportWizard };

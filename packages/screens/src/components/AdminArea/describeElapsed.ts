@@ -1,4 +1,4 @@
-import type { Job } from '@ValenceClient/admin/fetchAdmin';
+import type { Job } from "@ValenceClient/admin/fetchAdmin";
 
 /**
  * Says how long a job took, or how long it has been taking so far, in milliseconds while it is quick
@@ -10,7 +10,7 @@ import type { Job } from '@ValenceClient/admin/fetchAdmin';
  */
 const describeElapsed = (job: Job, now: number): string => {
   if (job.startedAtMs === null) {
-    return '—';
+    return "—";
   }
 
   const elapsed = (job.finishedAtMs ?? now) - job.startedAtMs;

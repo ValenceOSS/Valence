@@ -1,4 +1,4 @@
-import type { EmojiPickerListCategoryHeaderProps } from 'frimousse';
+import type { EmojiPickerListCategoryHeaderProps } from "frimousse";
 
 /** The name of a group of icons or emoji, held at the top of the grid while its group scrolls past. */
 const PickerGroupName = ({ category, ...rest }: EmojiPickerListCategoryHeaderProps) => (
@@ -9,6 +9,6 @@ const PickerGroupName = ({ category, ...rest }: EmojiPickerListCategoryHeaderPro
     {category.label}
   </div>
 );
-PickerGroupName.displayName = 'PickerGroupName';
+PickerGroupName.displayName = "PickerGroupName";
 
 export { PickerGroupName };

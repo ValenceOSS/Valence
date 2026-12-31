@@ -10,9 +10,9 @@ const listening = { isOn: false };
  * @returns The refused origins.
  */
 const refusedByPolicy = (): ReadonlySet<string> => {
-  if (!listening.isOn && typeof document !== 'undefined') {
+  if (!listening.isOn && typeof document !== "undefined") {
     listening.isOn = true;
-    document.addEventListener('securitypolicyviolation', (event) => {
+    document.addEventListener("securitypolicyviolation", (event) => {
       if (URL.canParse(event.blockedURI)) {
         refused.add(new URL(event.blockedURI).origin);
       }

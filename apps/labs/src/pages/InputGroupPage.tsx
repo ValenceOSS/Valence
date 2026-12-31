@@ -1,21 +1,21 @@
-import { ArrowRight, Copy, Link, Mail, Minus, Plus, Search, UserPlus } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonContainer } from '@ValenceLabs/core/components/ButtonContainer/ButtonContainer';
-import { ButtonSplit } from '@ValenceLabs/core/components/ButtonSplit/ButtonSplit';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { InputGroupText } from '@ValenceLabs/core/components/InputGroupText/InputGroupText';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { ArrowRight, Copy, Link, Mail, Minus, Plus, Search, UserPlus } from "@keyline-icons/react";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
+import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { InputGroupText } from "@ValenceLabs/core/components/InputGroupText/InputGroupText";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 const Stepper = () => {
-  const [n, setN] = useState('2');
+  const [n, setN] = useState("2");
   const step = (by: number) => setN(String(Math.min(10, Math.max(0, Number(n || 0) + by))));
   return (
     <InputGroup aria-label="Copies">
@@ -34,10 +34,10 @@ const Stepper = () => {
     </InputGroup>
   );
 };
-Stepper.displayName = 'Stepper';
+Stepper.displayName = "Stepper";
 
 const InputGroupPage = () => {
-  const [role, setRole] = useState('viewer');
+  const [role, setRole] = useState("viewer");
   return (
     <>
       <Section
@@ -135,6 +135,6 @@ const InputGroupPage = () => {
     </>
   );
 };
-InputGroupPage.displayName = 'InputGroupPage';
+InputGroupPage.displayName = "InputGroupPage";
 
 export { InputGroupPage };

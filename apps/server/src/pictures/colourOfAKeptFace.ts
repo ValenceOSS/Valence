@@ -1,5 +1,5 @@
-import { colourOfAFace } from './colourOfAFace';
-import { readFace } from './readFace';
+import { colourOfAFace } from "./colourOfAFace";
+import { readFace } from "./readFace";
 
 /**
  * Works out a colour from a face the server keeps, as it is shown framed.

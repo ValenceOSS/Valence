@@ -1,8 +1,8 @@
-import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { GroupedMenuItems } from '@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems';
-import type { GroupedMenuProps } from './GroupedMenu.types';
+import { MoreHorizontal as MoreHorizontalIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { GroupedMenuItems } from "@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems";
+import type { GroupedMenuProps } from "./GroupedMenu.types";
 
 /**
  * A button that opens a menu of choices in named groups, which cannot be pressed while it has none.
@@ -17,9 +17,9 @@ const GroupedMenu = ({
   label,
   groups,
   icon,
-  align = 'end',
-  variant = 'ghost',
-  size = 'sm',
+  align = "end",
+  variant = "ghost",
+  size = "sm",
   shape,
   shadow,
   disabled,
@@ -38,7 +38,7 @@ const GroupedMenu = ({
       icon={icon ?? (children === undefined ? MoreHorizontalIcon : undefined)}
       disabled={disabled === true || shown.length === 0}
       className={className}
-      {...(children === undefined ? { label } : { 'aria-label': label })}
+      {...(children === undefined ? { label } : { "aria-label": label })}
     >
       {children}
       <ButtonMenu align={align} {...(onOpenChange === undefined ? {} : { onOpenChange })}>
@@ -48,6 +48,6 @@ const GroupedMenu = ({
   );
 };
 
-GroupedMenu.displayName = 'GroupedMenu';
+GroupedMenu.displayName = "GroupedMenu";
 
 export { GroupedMenu };

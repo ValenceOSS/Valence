@@ -1,10 +1,10 @@
-import { requireOptionalNativeModule } from 'expo';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { RemoteCommandSchema } from '@ValenceMobile/audio/RemoteCommandSchema';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
-import type { NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
+import { requireOptionalNativeModule } from "expo";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { RemoteCommandSchema } from "@ValenceMobile/audio/RemoteCommandSchema";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
+import type { NativeMusic } from "@ValenceMobile/music/NativeMusic.types";
 
 let made: MusicPlayer | null = null;
 
@@ -32,10 +32,10 @@ const thePhonesMusicPlayer = (): MusicPlayer => {
 
   unwire?.();
 
-  const speaker = requireOptionalNativeModule<NativeMusic>('ValenceMusic');
+  const speaker = requireOptionalNativeModule<NativeMusic>("ValenceMusic");
 
   if (speaker === null) {
-    throw new Error('This build of Valence cannot play music.');
+    throw new Error("This build of Valence cannot play music.");
   }
 
   let described: string | null = null;
@@ -44,14 +44,14 @@ const thePhonesMusicPlayer = (): MusicPlayer => {
     const { current, episode, live } = player.read();
 
     if (current === null && (episode !== null || live !== null)) {
-      const key = episode === null ? `live:${live?.key ?? ''}` : `episode:${episode.key}`;
+      const key = episode === null ? `live:${live?.key ?? ""}` : `episode:${episode.key}`;
 
       if (key !== described) {
         described = key;
-        speaker.describe('music', {
-          title: episode?.title ?? live?.name ?? '',
-          artist: episode?.showTitle ?? live?.name ?? '',
-          album: episode?.showTitle ?? '',
+        speaker.describe("music", {
+          title: episode?.title ?? live?.name ?? "",
+          artist: episode?.showTitle ?? live?.name ?? "",
+          album: episode?.showTitle ?? "",
           artwork: episode?.artworkUrl ?? live?.logoUrl ?? null,
           from: null,
           lasts: episode?.durationSeconds ?? null,
@@ -68,9 +68,9 @@ const thePhonesMusicPlayer = (): MusicPlayer => {
     }
 
     described = current.id;
-    speaker.describe('music', {
+    speaker.describe("music", {
       title: current.title,
-      artist: current.artists.map((artist) => artist.name).join(', '),
+      artist: current.artists.map((artist) => artist.name).join(", "),
       album: current.album.title,
       artwork: current.album.hasArtwork ? onThisServer(albumArtworkUrl(current.album.id)) : null,
       from: null,
@@ -78,35 +78,35 @@ const thePhonesMusicPlayer = (): MusicPlayer => {
     });
   });
 
-  const listening = speaker.addListener('onRemote', (said) => {
+  const listening = speaker.addListener("onRemote", (said) => {
     const read = RemoteCommandSchema.safeParse(said);
 
-    if (!read.success || read.data.channel !== 'music') {
+    if (!read.success || read.data.channel !== "music") {
       return;
     }
 
     switch (read.data.command) {
-      case 'play':
+      case "play":
         player.resume();
         break;
-      case 'pause':
+      case "pause":
         player.pause();
         break;
-      case 'toggle':
+      case "toggle":
         player.toggle();
         break;
-      case 'next':
+      case "next":
         player.next();
         break;
-      case 'previous':
+      case "previous":
         player.previous();
         break;
-      case 'seek':
+      case "seek":
         player.seek(read.data.seconds ?? 0);
         break;
-      case 'back':
-      case 'forward':
-      case 'rate':
+      case "back":
+      case "forward":
+      case "rate":
         break;
     }
   });

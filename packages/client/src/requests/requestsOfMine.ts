@@ -1,9 +1,9 @@
-import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
-import { isAskedFor } from '@ValenceContracts/functions/isAskedFor';
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { isAskedByMe } from "@ValenceContracts/functions/isAskedByMe";
+import { isAskedFor } from "@ValenceContracts/functions/isAskedFor";
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
-const HERE = new Set<MediaRequest['state']>(['available', 'filed']);
+const HERE = new Set<MediaRequest["state"]>(["available", "filed"]);
 
 /**
  * What the profile looking asked for itself, out of everything the server sent, split into what is

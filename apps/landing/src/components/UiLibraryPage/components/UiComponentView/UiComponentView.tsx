@@ -1,10 +1,10 @@
-import { RevealItem } from '@ValenceUI/RevealItem';
-import { UiBuiltOn } from '@ValenceLanding/components/UiLibraryPage/components/UiBuiltOn/UiBuiltOn';
-import { UiPropsTable } from '@ValenceLanding/components/UiLibraryPage/components/UiPropsTable/UiPropsTable';
-import { splitInlineCode } from '@ValenceLanding/components/UiLibraryPage/splitInlineCode';
-import type { UiComponentViewProps } from './UiComponentView.types';
+import { RevealItem } from "@ValenceUI/RevealItem";
+import { UiBuiltOn } from "@ValenceLanding/components/UiLibraryPage/components/UiBuiltOn/UiBuiltOn";
+import { UiPropsTable } from "@ValenceLanding/components/UiLibraryPage/components/UiPropsTable/UiPropsTable";
+import { splitInlineCode } from "@ValenceLanding/components/UiLibraryPage/splitInlineCode";
+import type { UiComponentViewProps } from "./UiComponentView.types";
 
-const HEADING = 'text-2xl font-semibold tracking-[-0.02em] text-text';
+const HEADING = "text-2xl font-semibold tracking-[-0.02em] text-text";
 
 /**
  * One component in the UI library: its name and what it is for, each of its examples drawn live on a
@@ -26,7 +26,7 @@ const UiComponentView = ({ doc, group, examples }: UiComponentViewProps) => (
         >
           {doc.name}
         </h1>
-        {doc.summary === '' ? null : (
+        {doc.summary === "" ? null : (
           <p className="text-[0.9375rem] leading-relaxed text-text-muted">
             {splitInlineCode(doc.summary).map((part, at) =>
               part.isCode ? (
@@ -67,6 +67,6 @@ const UiComponentView = ({ doc, group, examples }: UiComponentViewProps) => (
   </article>
 );
 
-UiComponentView.displayName = 'UiComponentView';
+UiComponentView.displayName = "UiComponentView";
 
 export { UiComponentView };

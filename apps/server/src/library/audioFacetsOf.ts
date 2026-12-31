@@ -1,4 +1,4 @@
-const UNSAID = new Set(['', 'und', 'unknown', 'zxx', 'mul', 'mis']);
+const UNSAID = new Set(["", "und", "unknown", "zxx", "mul", "mis"]);
 
 /**
  * Gathers the audio a library's items hold into what can be filtered by: every language a track is
@@ -26,7 +26,7 @@ const audioFacetsOf = (
       languages.add(track.language);
     }
 
-    if (track.codec !== null && track.codec !== '') {
+    if (track.codec !== null && track.codec !== "") {
       codecs.add(track.codec);
     }
 
@@ -40,7 +40,7 @@ const audioFacetsOf = (
   return {
     audioLanguages: [...languages].sort((one, other) => one.localeCompare(other)),
     audioCodecs: [
-      ...(hasAtmos ? ['atmos'] : []),
+      ...(hasAtmos ? ["atmos"] : []),
       ...[...codecs].sort((one, other) => one.localeCompare(other)),
     ],
     audioChannels: [...channels].sort((one, other) => other - one),

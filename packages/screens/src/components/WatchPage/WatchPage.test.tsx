@@ -1,26 +1,26 @@
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { screen, act, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
-import { aShell } from '@ValenceClient/testing/aShell';
-import { aWatchParty } from '@ValenceClient/testing/aWatchParty';
-import { aPartyMember } from '@ValenceClient/testing/aPartyMember';
-import { aWatchPartyStateWith } from '@ValenceClient/testing/aWatchPartyStateWith';
-import { WatchPage } from './WatchPage';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import type { VideoPlayerProps } from '@ValenceScreens/components/VideoPlayer/VideoPlayer.types';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { screen, act, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
+import { aShell } from "@ValenceClient/testing/aShell";
+import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
+import { aPartyMember } from "@ValenceClient/testing/aPartyMember";
+import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
+import { WatchPage } from "./WatchPage";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import type { VideoPlayerProps } from "@ValenceScreens/components/VideoPlayer/VideoPlayer.types";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const drawn = vi.hoisted((): { player: VideoPlayerProps | null } => ({ player: null }));
 
 const held = vi.hoisted(() => ({ isKids: false }));
 
-vi.mock('@ValenceClient/profiles/useIsWatchingKids', () => ({
+vi.mock("@ValenceClient/profiles/useIsWatchingKids", () => ({
   useIsWatchingKids: () => held.isKids,
 }));
 
-vi.mock('@ValenceScreens/components/VideoPlayer/VideoPlayer', () => ({
+vi.mock("@ValenceScreens/components/VideoPlayer/VideoPlayer", () => ({
   VideoPlayer: (props: VideoPlayerProps) => {
     drawn.player = props;
 
@@ -33,16 +33,16 @@ vi.mock('@ValenceScreens/components/VideoPlayer/VideoPlayer', () => ({
 }));
 
 const ARRIVAL = {
-  id: '9c858901-8a57-4791-81fe-4c455b099bc9',
-  libraryId: '3f2504e0-4f89-41d3-9a0c-0305e82c3301',
-  title: 'Arrival',
+  id: "9c858901-8a57-4791-81fe-4c455b099bc9",
+  libraryId: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+  title: "Arrival",
   year: 2016,
   durationSeconds: 6960,
   width: 3840,
   height: 2160,
-  videoCodec: 'hevc',
-  videoRange: 'HDR10',
-  addedAt: '2026-08-10T00:00:00.000Z',
+  videoCodec: "hevc",
+  videoRange: "HDR10",
+  addedAt: "2026-08-10T00:00:00.000Z",
   hasPoster: false,
   hasBackdrop: false,
   hasLogo: false,
@@ -55,21 +55,21 @@ beforeEach(() => {
   drawn.player = null;
   held.isKids = false;
   vi.useFakeTimers({ shouldAdvanceTime: true });
-  window.history.replaceState(null, '', `/watch/${ARRIVAL.id}`);
+  window.history.replaceState(null, "", `/watch/${ARRIVAL.id}`);
 });
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('WatchPage', () => {
-  it('holds the wordmark up until it knows what it is playing', () => {
-    renderInAShell(<WatchPage />, { title: 'Living Room' });
+describe("WatchPage", () => {
+  it("holds the wordmark up until it knows what it is playing", () => {
+    renderInAShell(<WatchPage />, { title: "Living Room" });
 
-    expect(screen.getByRole('status', { name: /^Loading/i })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
   });
 
-  it('starts where the server says this viewer got to', () => {
+  it("starts where the server says this viewer got to", () => {
     renderInAShell(<WatchPage />, {
       known,
       progress: new Map([
@@ -80,16 +80,16 @@ describe('WatchPage', () => {
             positionSeconds: 1800.6,
             durationSeconds: 6960,
             isFinished: false,
-            updatedAt: '2026-08-10T00:00:00.000Z',
+            updatedAt: "2026-08-10T00:00:00.000Z",
           },
         ],
       ]),
     });
 
-    expect(screen.getByText('playing Arrival from 1800')).toBeInTheDocument();
+    expect(screen.getByText("playing Arrival from 1800")).toBeInTheDocument();
   });
 
-  it('waits for the saved position before starting, rather than beginning at the top', () => {
+  it("waits for the saved position before starting, rather than beginning at the top", () => {
     renderInAShell(<WatchPage />, {
       known,
       isProgressReady: false,
@@ -101,26 +101,17 @@ describe('WatchPage', () => {
             positionSeconds: 1800.6,
             durationSeconds: 6960,
             isFinished: false,
-            updatedAt: '2026-08-10T00:00:00.000Z',
+            updatedAt: "2026-08-10T00:00:00.000Z",
           },
         ],
       ]),
     });
 
-    expect(screen.getByRole('status', { name: 'Loading' })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
     expect(drawn.player).toBeNull();
   });
 
-  it('starts where it was told to instead, when something asked for a position', () => {
-    renderInAShell(<WatchPage />, {
-      known,
-      startOverride: { mediaId: ARRIVAL.id, seconds: 42 },
-    });
-
-    expect(screen.getByText('playing Arrival from 42')).toBeInTheDocument();
-  });
-
-  it('opens somebody on screen, to come back to where the film was left and outside the party', async () => {
+  it("opens somebody on screen, to come back to where the film was left and outside the party", async () => {
     const setStartOverride = vi.fn();
 
     renderInAShell(<WatchPage />, { known, setStartOverride });
@@ -130,7 +121,7 @@ describe('WatchPage', () => {
 
     expect(setStartOverride).toHaveBeenCalledWith({ mediaId: ARRIVAL.id, seconds: 1234 });
     await waitFor(() => {
-      expect(window.location.search).toBe('?person=7');
+      expect(window.location.search).toBe("?person=7");
     });
 
     act(() => {
@@ -139,20 +130,20 @@ describe('WatchPage', () => {
     await waitFor(() => {
       expect(window.location.pathname).toBe(`/watch/${ARRIVAL.id}`);
     });
-    expect(window.location.search).toBe('');
+    expect(window.location.search).toBe("");
   });
 
-  it('does not wait for the saved position when something already asked for one', () => {
+  it("does not wait for the saved position when something already asked for one", () => {
     renderInAShell(<WatchPage />, {
       known,
       isProgressReady: false,
       startOverride: { mediaId: ARRIVAL.id, seconds: 42 },
     });
 
-    expect(screen.getByText('playing Arrival from 42')).toBeInTheDocument();
+    expect(screen.getByText("playing Arrival from 42")).toBeInTheDocument();
   });
 
-  it('starts a finished thing again rather than at its credits', () => {
+  it("starts a finished thing again rather than at its credits", () => {
     renderInAShell(<WatchPage />, {
       known,
       progress: new Map([
@@ -163,25 +154,25 @@ describe('WatchPage', () => {
             positionSeconds: 6950,
             durationSeconds: 6960,
             isFinished: true,
-            updatedAt: '2026-08-10T00:00:00.000Z',
+            updatedAt: "2026-08-10T00:00:00.000Z",
           },
         ],
       ]),
     });
 
-    expect(screen.getByText('playing Arrival from 0')).toBeInTheDocument();
+    expect(screen.getByText("playing Arrival from 0")).toBeInTheDocument();
   });
 
-  it('waits for the room before starting, where the address invited it to one', () => {
-    window.history.replaceState(null, '', `/watch/${ARRIVAL.id}?party=party-1`);
+  it("waits for the room before starting, where the address invited it to one", () => {
+    window.history.replaceState(null, "", `/watch/${ARRIVAL.id}?party=party-1`);
 
     renderInAShell(<WatchPage />, { known });
 
-    expect(screen.getByRole('status', { name: 'Joining the watch party' })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Joining the watch party" })).toBeInTheDocument();
   });
 
-  it('gives up waiting for a room that never answers, rather than holding the screen', () => {
-    window.history.replaceState(null, '', `/watch/${ARRIVAL.id}?party=party-1`);
+  it("gives up waiting for a room that never answers, rather than holding the screen", () => {
+    window.history.replaceState(null, "", `/watch/${ARRIVAL.id}?party=party-1`);
 
     renderInAShell(<WatchPage />, { known });
 
@@ -189,21 +180,21 @@ describe('WatchPage', () => {
       vi.advanceTimersByTime(6000);
     });
 
-    expect(screen.getByText('playing Arrival from 0')).toBeInTheDocument();
+    expect(screen.getByText("playing Arrival from 0")).toBeInTheDocument();
   });
 
-  it('asks to join the party the address named', () => {
-    window.history.replaceState(null, '', `/watch/${ARRIVAL.id}?party=party-1`);
+  it("asks to join the party the address named", () => {
+    window.history.replaceState(null, "", `/watch/${ARRIVAL.id}?party=party-1`);
 
     const join = vi.fn();
     const shell = aShell({ known });
 
     renderInAShell(<WatchPage />, { known, watchParty: { ...shell.watchParty, join } });
 
-    expect(join).toHaveBeenCalledWith('party-1');
+    expect(join).toHaveBeenCalledWith("party-1");
   });
 
-  it('reports where it has got to, but not on every tick', () => {
+  it("reports where it has got to, but not on every tick", () => {
     const reportProgress = vi.fn();
 
     renderInAShell(<WatchPage />, { known, reportProgress });
@@ -224,25 +215,25 @@ describe('WatchPage', () => {
     );
   });
 
-  it('counts down to the next episode only while it will start without asking', async () => {
+  it("counts down to the next episode only while it will start without asking", async () => {
     const episode = (id: string, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
       title: `Episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber: 1,
       episodeNumber,
     });
-    const first = episode('a1a1a1a1-0000-4000-8000-000000000001', 1);
-    const second = episode('a1a1a1a1-0000-4000-8000-000000000002', 2);
-    const third = episode('a1a1a1a1-0000-4000-8000-000000000003', 3);
+    const first = episode("a1a1a1a1-0000-4000-8000-000000000001", 1);
+    const second = episode("a1a1a1a1-0000-4000-8000-000000000002", 2);
+    const third = episode("a1a1a1a1-0000-4000-8000-000000000003", 3);
     const watcher: ViewerProfile = {
-      id: '00000000-0000-4000-8000-000000000002',
-      name: 'Viewer',
-      colour: '#3a8ee8',
-      avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+      id: "00000000-0000-4000-8000-000000000002",
+      name: "Viewer",
+      colour: "#3a8ee8",
+      avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
       askStillWatchingAfter: 1,
       showsWhatIamWatching: false,
       discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -255,10 +246,10 @@ describe('WatchPage', () => {
       hasPin: false,
       ...NO_PROFILE_CONTROLS,
       mayRequest: true,
-      createdAt: '2026-01-01T00:00:00.000Z',
-      updatedAt: '2026-01-01T00:00:00.000Z',
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
     };
-    window.history.replaceState(null, '', `/watch/${first.id}`);
+    window.history.replaceState(null, "", `/watch/${first.id}`);
 
     renderInAShell(<WatchPage />, {
       known: new Map([first, second, third].map((one) => [one.id, one])),
@@ -278,7 +269,7 @@ describe('WatchPage', () => {
     expect(drawn.player?.willCarryOn).toBe(false);
   });
 
-  it('never starts the next episode by itself for a kids’ profile, though it still offers it', async () => {
+  it("never starts the next episode by itself for a kids’ profile, though it still offers it", async () => {
     held.isKids = true;
 
     const episode = (id: string, episodeNumber: number) => ({
@@ -286,14 +277,14 @@ describe('WatchPage', () => {
       id,
       title: `Episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber: 1,
       episodeNumber,
     });
-    const first = episode('a1a1a1a1-0000-4000-8000-000000000001', 1);
-    const second = episode('a1a1a1a1-0000-4000-8000-000000000002', 2);
-    window.history.replaceState(null, '', `/watch/${first.id}`);
+    const first = episode("a1a1a1a1-0000-4000-8000-000000000001", 1);
+    const second = episode("a1a1a1a1-0000-4000-8000-000000000002", 2);
+    window.history.replaceState(null, "", `/watch/${first.id}`);
 
     renderInAShell(<WatchPage />, {
       known: new Map([first, second].map((one) => [one.id, one])),
@@ -307,31 +298,31 @@ describe('WatchPage', () => {
     });
 
     await vi.waitFor(() => {
-      expect(window.location.pathname).not.toContain('/watch/');
+      expect(window.location.pathname).not.toContain("/watch/");
     });
     expect(window.location.search).toContain(first.id);
     expect(drawn.player?.media.id).not.toBe(second.id);
   });
 
-  it('has the player ask whether anybody is still watching in place of the next, once enough have followed on', async () => {
+  it("has the player ask whether anybody is still watching in place of the next, once enough have followed on", async () => {
     const episode = (id: string, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
       title: `Episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber: 1,
       episodeNumber,
     });
-    const first = episode('a1a1a1a1-0000-4000-8000-000000000001', 1);
-    const second = episode('a1a1a1a1-0000-4000-8000-000000000002', 2);
-    const third = episode('a1a1a1a1-0000-4000-8000-000000000003', 3);
+    const first = episode("a1a1a1a1-0000-4000-8000-000000000001", 1);
+    const second = episode("a1a1a1a1-0000-4000-8000-000000000002", 2);
+    const third = episode("a1a1a1a1-0000-4000-8000-000000000003", 3);
     const watcher: ViewerProfile = {
-      id: '00000000-0000-4000-8000-000000000002',
-      name: 'Viewer',
-      colour: '#3a8ee8',
-      avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+      id: "00000000-0000-4000-8000-000000000002",
+      name: "Viewer",
+      colour: "#3a8ee8",
+      avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
       askStillWatchingAfter: 1,
       showsWhatIamWatching: false,
       discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -344,10 +335,10 @@ describe('WatchPage', () => {
       hasPin: false,
       ...NO_PROFILE_CONTROLS,
       mayRequest: true,
-      createdAt: '2026-01-01T00:00:00.000Z',
-      updatedAt: '2026-01-01T00:00:00.000Z',
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
     };
-    window.history.replaceState(null, '', `/watch/${first.id}`);
+    window.history.replaceState(null, "", `/watch/${first.id}`);
 
     renderInAShell(<WatchPage />, {
       known: new Map([first, second, third].map((one) => [one.id, one])),
@@ -384,25 +375,25 @@ describe('WatchPage', () => {
     expect(drawn.player?.stillWatching).toBeUndefined();
   });
 
-  it('leaves the player for the episode it was on when nobody says they are still watching', async () => {
+  it("leaves the player for the episode it was on when nobody says they are still watching", async () => {
     const episode = (id: string, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
       title: `Episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber: 1,
       episodeNumber,
     });
-    const first = episode('a1a1a1a1-0000-4000-8000-000000000001', 1);
-    const second = episode('a1a1a1a1-0000-4000-8000-000000000002', 2);
-    const third = episode('a1a1a1a1-0000-4000-8000-000000000003', 3);
+    const first = episode("a1a1a1a1-0000-4000-8000-000000000001", 1);
+    const second = episode("a1a1a1a1-0000-4000-8000-000000000002", 2);
+    const third = episode("a1a1a1a1-0000-4000-8000-000000000003", 3);
     const watcher: ViewerProfile = {
-      id: '00000000-0000-4000-8000-000000000002',
-      name: 'Viewer',
-      colour: '#3a8ee8',
-      avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+      id: "00000000-0000-4000-8000-000000000002",
+      name: "Viewer",
+      colour: "#3a8ee8",
+      avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
       askStillWatchingAfter: 1,
       showsWhatIamWatching: false,
       discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -415,10 +406,10 @@ describe('WatchPage', () => {
       hasPin: false,
       ...NO_PROFILE_CONTROLS,
       mayRequest: true,
-      createdAt: '2026-01-01T00:00:00.000Z',
-      updatedAt: '2026-01-01T00:00:00.000Z',
+      createdAt: "2026-01-01T00:00:00.000Z",
+      updatedAt: "2026-01-01T00:00:00.000Z",
     };
-    window.history.replaceState(null, '', `/watch/${first.id}`);
+    window.history.replaceState(null, "", `/watch/${first.id}`);
 
     renderInAShell(<WatchPage />, {
       known: new Map([first, second, third].map((one) => [one.id, one])),
@@ -446,26 +437,26 @@ describe('WatchPage', () => {
     });
 
     await vi.waitFor(() => {
-      expect(window.location.pathname).not.toContain('/watch/');
+      expect(window.location.pathname).not.toContain("/watch/");
     });
     expect(window.location.search).toContain(second.id);
   });
 
-  it('plays on from the last episode of a season into the first of the next', async () => {
+  it("plays on from the last episode of a season into the first of the next", async () => {
     const episode = (id: string, seasonNumber: number, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
       title: `Season ${seasonNumber.toString()} episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber,
       episodeNumber,
     });
-    const finale = episode('a1a1a1a1-0000-4000-8000-000000000010', 3, 12);
-    const opener = episode('a1a1a1a1-0000-4000-8000-000000000011', 4, 1);
+    const finale = episode("a1a1a1a1-0000-4000-8000-000000000010", 3, 12);
+    const opener = episode("a1a1a1a1-0000-4000-8000-000000000011", 4, 1);
 
-    window.history.replaceState(null, '', `/watch/${finale.id}`);
+    window.history.replaceState(null, "", `/watch/${finale.id}`);
 
     renderInAShell(<WatchPage />, {
       known: new Map([finale, opener].map((one) => [one.id, one])),
@@ -484,22 +475,22 @@ describe('WatchPage', () => {
     });
   });
 
-  it('hands the player every season of the show, not only the one playing', async () => {
+  it("hands the player every season of the show, not only the one playing", async () => {
     const episode = (id: string, seasonNumber: number, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
       title: `Season ${seasonNumber.toString()} episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber,
       episodeNumber,
     });
-    const earlier = episode('a1a1a1a1-0000-4000-8000-000000000020', 1, 4);
-    const playing = episode('a1a1a1a1-0000-4000-8000-000000000021', 2, 1);
-    const later = episode('a1a1a1a1-0000-4000-8000-000000000022', 3, 7);
+    const earlier = episode("a1a1a1a1-0000-4000-8000-000000000020", 1, 4);
+    const playing = episode("a1a1a1a1-0000-4000-8000-000000000021", 2, 1);
+    const later = episode("a1a1a1a1-0000-4000-8000-000000000022", 3, 7);
 
-    window.history.replaceState(null, '', `/watch/${playing.id}`);
+    window.history.replaceState(null, "", `/watch/${playing.id}`);
 
     renderInAShell(<WatchPage />, {
       known: new Map([earlier, playing, later].map((one) => [one.id, one])),
@@ -512,23 +503,23 @@ describe('WatchPage', () => {
     });
   });
 
-  it('shuffles through episodes not yet played, and stops once each has had its turn', async () => {
+  it("shuffles through episodes not yet played, and stops once each has had its turn", async () => {
     const episode = (id: string, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
       title: `Episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber: 1,
       episodeNumber,
     });
-    const first = episode('a1a1a1a1-0000-4000-8000-000000000030', 1);
-    const second = episode('a1a1a1a1-0000-4000-8000-000000000031', 2);
-    const third = episode('a1a1a1a1-0000-4000-8000-000000000032', 3);
+    const first = episode("a1a1a1a1-0000-4000-8000-000000000030", 1);
+    const second = episode("a1a1a1a1-0000-4000-8000-000000000031", 2);
+    const third = episode("a1a1a1a1-0000-4000-8000-000000000032", 3);
     const played = new Set([first.id]);
 
-    window.history.replaceState(null, '', `/watch/${first.id}?shuffle=on`);
+    window.history.replaceState(null, "", `/watch/${first.id}?shuffle=on`);
 
     renderInAShell(<WatchPage />, {
       known: new Map([first, second, third].map((one) => [one.id, one])),
@@ -539,7 +530,7 @@ describe('WatchPage', () => {
         expect(drawn.player?.following).toBeTruthy();
       });
 
-      const next = drawn.player?.following?.id ?? '';
+      const next = drawn.player?.following?.id ?? "";
 
       expect(played.has(next)).toBe(false);
       played.add(next);
@@ -558,21 +549,21 @@ describe('WatchPage', () => {
     expect(drawn.player?.shuffle?.isOn).toBe(true);
   });
 
-  it('turns shuffling on from the player', async () => {
+  it("turns shuffling on from the player", async () => {
     const episode = (id: string, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
       title: `Episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber: 1,
       episodeNumber,
     });
-    const first = episode('a1a1a1a1-0000-4000-8000-000000000040', 1);
-    const second = episode('a1a1a1a1-0000-4000-8000-000000000041', 2);
+    const first = episode("a1a1a1a1-0000-4000-8000-000000000040", 1);
+    const second = episode("a1a1a1a1-0000-4000-8000-000000000041", 2);
 
-    window.history.replaceState(null, '', `/watch/${first.id}`);
+    window.history.replaceState(null, "", `/watch/${first.id}`);
 
     renderInAShell(<WatchPage />, {
       known: new Map([first, second].map((one) => [one.id, one])),
@@ -589,10 +580,10 @@ describe('WatchPage', () => {
     await vi.waitFor(() => {
       expect(drawn.player?.shuffle?.isOn).toBe(true);
     });
-    expect(window.location.search).toBe('?shuffle=on');
+    expect(window.location.search).toBe("?shuffle=on");
   });
 
-  it('goes back to what it was playing when the player is closed', async () => {
+  it("goes back to what it was playing when the player is closed", async () => {
     renderInAShell(<WatchPage />, { known });
 
     act(() => {
@@ -601,7 +592,7 @@ describe('WatchPage', () => {
 
     await vi.waitFor(
       () => {
-        expect(window.location.pathname).toBe('/');
+        expect(window.location.pathname).toBe("/");
       },
       { timeout: 5_000 },
     );
@@ -609,38 +600,38 @@ describe('WatchPage', () => {
     expect(window.location.search).toContain(`item=${ARRIVAL.id}`);
   });
 
-  describe('in a watch party', () => {
+  describe("in a watch party", () => {
     const episode = (id: string, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
       title: `Episode ${episodeNumber.toString()}`,
       durationSeconds: 1800,
-      seriesId: 'b7a1c2d3-0000-4000-8000-000000000001',
-      seriesTitle: 'A Show',
+      seriesId: "b7a1c2d3-0000-4000-8000-000000000001",
+      seriesTitle: "A Show",
       seasonNumber: 1,
       episodeNumber,
     });
-    const first = episode('a1a1a1a1-0000-4000-8000-000000000001', 1);
-    const second = episode('a1a1a1a1-0000-4000-8000-000000000002', 2);
-    const inAPartyOn = (mediaId: string, role: 'host' | 'guest') => {
+    const first = episode("a1a1a1a1-0000-4000-8000-000000000001", 1);
+    const second = episode("a1a1a1a1-0000-4000-8000-000000000002", 2);
+    const inAPartyOn = (mediaId: string, role: "host" | "guest") => {
       const send = vi.fn();
       const leave = vi.fn();
 
-      window.history.replaceState(null, '', `/watch/${mediaId}?party=p-1`);
+      window.history.replaceState(null, "", `/watch/${mediaId}?party=p-1`);
 
       return {
         send,
         leave,
         watchParty: aWatchPartyStateWith(() => vi.fn(), {
-          party: aWatchParty({ id: 'p-1', mediaId, members: [aPartyMember({ role })] }),
+          party: aWatchParty({ id: "p-1", mediaId, members: [aPartyMember({ role })] }),
           send,
           leave,
         }),
       };
     };
 
-    it('stays at the end of a film rather than leaving it for the room to bring back', async () => {
-      const party = inAPartyOn(ARRIVAL.id, 'host');
+    it("stays at the end of a film rather than leaving it for the room to bring back", async () => {
+      const party = inAPartyOn(ARRIVAL.id, "host");
 
       renderInAShell(<WatchPage />, { known, watchParty: party.watchParty });
 
@@ -655,8 +646,8 @@ describe('WatchPage', () => {
       expect(party.leave).not.toHaveBeenCalled();
     });
 
-    it('moves the whole party on to the next episode where the viewer may', async () => {
-      const party = inAPartyOn(first.id, 'host');
+    it("moves the whole party on to the next episode where the viewer may", async () => {
+      const party = inAPartyOn(first.id, "host");
 
       renderInAShell(<WatchPage />, {
         known: new Map([first, second].map((one) => [one.id, one])),
@@ -670,12 +661,12 @@ describe('WatchPage', () => {
         drawn.player?.onEnded?.();
       });
 
-      expect(party.send).toHaveBeenCalledWith({ kind: 'changeWhatIsPlaying', mediaId: second.id });
+      expect(party.send).toHaveBeenCalledWith({ kind: "changeWhatIsPlaying", mediaId: second.id });
       expect(window.location.pathname).toBe(`/watch/${first.id}`);
     });
 
-    it('waits at the end for the room where the viewer may not move the party', async () => {
-      const party = inAPartyOn(first.id, 'guest');
+    it("waits at the end for the room where the viewer may not move the party", async () => {
+      const party = inAPartyOn(first.id, "guest");
 
       renderInAShell(<WatchPage />, {
         known: new Map([first, second].map((one) => [one.id, one])),
@@ -696,8 +687,8 @@ describe('WatchPage', () => {
       expect(window.location.pathname).toBe(`/watch/${first.id}`);
     });
 
-    it('offers a guest no episodes to pick and nothing coming up, since the party moves on', async () => {
-      const party = inAPartyOn(first.id, 'guest');
+    it("offers a guest no episodes to pick and nothing coming up, since the party moves on", async () => {
+      const party = inAPartyOn(first.id, "guest");
 
       renderInAShell(<WatchPage />, {
         known: new Map([first, second].map((one) => [one.id, one])),
@@ -712,13 +703,13 @@ describe('WatchPage', () => {
       expect(drawn.player?.following).toBeNull();
     });
 
-    it('leaves the party when the viewer says they have stopped watching', async () => {
-      const party = inAPartyOn(first.id, 'host');
+    it("leaves the party when the viewer says they have stopped watching", async () => {
+      const party = inAPartyOn(first.id, "host");
       const watcher: ViewerProfile = {
-        id: '00000000-0000-4000-8000-000000000002',
-        name: 'Viewer',
-        colour: '#3a8ee8',
-        avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+        id: "00000000-0000-4000-8000-000000000002",
+        name: "Viewer",
+        colour: "#3a8ee8",
+        avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
         askStillWatchingAfter: 1,
         showsWhatIamWatching: false,
         discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -731,8 +722,8 @@ describe('WatchPage', () => {
         hasPin: false,
         ...NO_PROFILE_CONTROLS,
         mayRequest: true,
-        createdAt: '2026-01-01T00:00:00.000Z',
-        updatedAt: '2026-01-01T00:00:00.000Z',
+        createdAt: "2026-01-01T00:00:00.000Z",
+        updatedAt: "2026-01-01T00:00:00.000Z",
       };
 
       renderInAShell(<WatchPage />, {

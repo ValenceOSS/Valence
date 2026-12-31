@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import type { RefObject } from 'react';
+import { useRef } from "react";
+import type { RefObject } from "react";
 
 type Pull = {
   clientY: number;
@@ -14,7 +14,7 @@ const DISMISS_SPEED = 0.6;
 
 const STILL_DISTANCE = 4;
 
-const SETTLE = { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' } as const;
+const SETTLE = { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" } as const;
 
 /**
  * Lets a sheet be pulled down by its grabber, following the pointer one to one and either lowering
@@ -40,9 +40,9 @@ const useSheetDrag = (
 
   const place = (distance: number) => {
     if (distance === 0) {
-      panel.current?.style.removeProperty('translate');
+      panel.current?.style.removeProperty("translate");
     } else {
-      panel.current?.style.setProperty('translate', `0 ${String(distance)}px`);
+      panel.current?.style.setProperty("translate", `0 ${String(distance)}px`);
     }
   };
 
@@ -52,7 +52,7 @@ const useSheetDrag = (
     place(0);
 
     if (from > 0 && panel.current !== null) {
-      panel.current.animate([{ translate: `0 ${String(from)}px` }, { translate: '0 0' }], SETTLE);
+      panel.current.animate([{ translate: `0 ${String(from)}px` }, { translate: "0 0" }], SETTLE);
     }
   };
 

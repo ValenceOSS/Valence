@@ -1,23 +1,23 @@
-import { Bell, Globe, Moon, MoreHorizontal, Subtitles } from '@keyline-icons/react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { HoverHighlight } from '@ValenceLabs/core/components/HoverHighlight/HoverHighlight';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
-import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { useSlidingHighlight } from '@ValenceLabs/core/functions/useSlidingHighlight';
+import { Bell, Globe, Moon, MoreHorizontal, Subtitles } from "@keyline-icons/react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { HoverHighlight } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import { ListGroup } from "@ValenceLabs/core/components/ListGroup/ListGroup";
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { useSlidingHighlight } from "@ValenceLabs/core/functions/useSlidingHighlight";
 
 const Settings = () => (
   <List>
@@ -58,9 +58,9 @@ const Settings = () => (
     </ListRow>
   </List>
 );
-Settings.displayName = 'Settings';
+Settings.displayName = "Settings";
 
-const SONGS = ['Granite', 'Alkaline', 'The Summoning', 'Vore', 'Euclid'];
+const SONGS = ["Granite", "Alkaline", "The Summoning", "Vore", "Euclid"];
 
 const Gliding = () => {
   const { containerRef, rect, follow, clear } = useSlidingHighlight();
@@ -212,6 +212,6 @@ const ListPage = () => (
     </Section>
   </>
 );
-ListPage.displayName = 'ListPage';
+ListPage.displayName = "ListPage";
 
 export { ListPage };

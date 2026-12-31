@@ -1,26 +1,26 @@
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { DitherGradient } from '@ValenceLabs/core/components/DitherGradient/DitherGradient';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { OnColour } from '@ValenceLabs/core/components/OnColour/OnColour';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { DitherGradient } from "@ValenceLabs/core/components/DitherGradient/DitherGradient";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { OnColour } from "@ValenceLabs/core/components/OnColour/OnColour";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
 
 const Setup = () => {
-  const [language, setLanguage] = useState('user');
+  const [language, setLanguage] = useState("user");
   const [isSecure, setIsSecure] = useState(true);
-  const [size, setSize] = useState('default');
+  const [size, setSize] = useState("default");
 
   return (
     <div className="relative isolate overflow-hidden rounded-[20px] bg-void p-8">
@@ -89,6 +89,6 @@ const OnColourPage = () => (
   </Section>
 );
 
-OnColourPage.displayName = 'OnColourPage';
+OnColourPage.displayName = "OnColourPage";
 
 export { OnColourPage };

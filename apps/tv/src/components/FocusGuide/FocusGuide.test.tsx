@@ -1,9 +1,9 @@
-import { render } from '@testing-library/react-native';
-import { Text } from 'react-native';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
+import { render } from "@testing-library/react-native";
+import { Text } from "react-native";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 
-describe('FocusGuide', () => {
-  it('is the system’s focus guide, remembering and trapping as it is told', async () => {
+describe("FocusGuide", () => {
+  it("is the system’s focus guide, remembering and trapping as it is told", async () => {
     const drawn = await render(
       <FocusGuide isRemembering trapsUp>
         <Text>Inside</Text>
@@ -11,7 +11,7 @@ describe('FocusGuide', () => {
     );
     const [guide] = drawn.container.queryAll((node) => node.props.autoFocus === true);
 
-    expect(drawn.getByText('Inside')).toBeTruthy();
+    expect(drawn.getByText("Inside")).toBeTruthy();
     expect(guide?.props).toMatchObject({
       trapFocusUp: true,
       trapFocusDown: false,
@@ -20,7 +20,7 @@ describe('FocusGuide', () => {
     });
   });
 
-  it('tells of the remote landing on anything inside', async () => {
+  it("tells of the remote landing on anything inside", async () => {
     const onFocusInside = jest.fn();
     const drawn = await render(
       <FocusGuide onFocusInside={onFocusInside}>

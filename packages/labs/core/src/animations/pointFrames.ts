@@ -1,5 +1,5 @@
-import { lerp } from './lerp';
-import { cornerOf } from './cornerOf';
+import { lerp } from "./lerp";
+import { cornerOf } from "./cornerOf";
 
 /** The frames a popup grows by out of a single point. */
 const pointFrames = (el: HTMLElement, x: number, y: number): Keyframe[] => {
@@ -15,7 +15,7 @@ const pointFrames = (el: HTMLElement, x: number, y: number): Keyframe[] => {
       clipPath: `inset(${T - m.top}px ${m.right - R}px ${m.bottom - B}px ${L - m.left}px round ${lerp(4, cornerOf(el), p)}px)`,
     };
   };
-  el.style.setProperty('transform-origin', `${x - m.left}px ${y - m.top}px`);
+  el.style.setProperty("transform-origin", `${x - m.left}px ${y - m.top}px`);
   return [frame(0, 0.96, 0), frame(0.55, 0.98, 0.3), frame(1, 1, 1)];
 };
 

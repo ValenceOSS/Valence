@@ -1,11 +1,11 @@
-import { sideItemStyles } from './sideItemStyles';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { BrandGlyph } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph';
-import { countText } from '@ValenceLabs/core/components/Sidebar/countText';
-import type { SidebarItemProps } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
+import { sideItemStyles } from "./sideItemStyles";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { BrandGlyph } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph";
+import { countText } from "@ValenceLabs/core/components/Sidebar/countText";
+import type { SidebarItemProps } from "@ValenceLabs/core/components/Sidebar/Sidebar.types";
 
 /** One place in the sidebar: a link when it has an address, otherwise a button, with its icon or brand mark, name and waiting count. */
 const SidebarItem = ({
@@ -65,12 +65,12 @@ const SidebarItem = ({
         >
           {rail ? (
             <Badge
-              tone={urgent ? 'error' : 'quiet'}
+              tone={urgent ? "error" : "quiet"}
               icon={null}
               className="[&&.v-badge]:min-h-0 [&&.v-badge]:min-w-0 [&&.v-badge]:rounded-[50%] [&&.v-badge]:p-0 [&&.v-badge]:[corner-shape:round] [&&.v-badge]:[box-shadow:0_0_0_2px_var(--color-surface)] [&&.v-badge[data-tone=quiet]]:bg-muted"
             />
           ) : (
-            <Badge size="count" tone={urgent ? 'error' : 'quiet'} icon={null}>
+            <Badge size="count" tone={urgent ? "error" : "quiet"} icon={null}>
               {countText(count)}
             </Badge>
           )}
@@ -80,10 +80,10 @@ const SidebarItem = ({
   );
   const shared = {
     className: sideItemStyles(),
-    'data-lit': lit || undefined,
-    'data-current': current || undefined,
-    'data-tone': tone,
-    'aria-label': named,
+    "data-lit": lit || undefined,
+    "data-current": current || undefined,
+    "data-tone": tone,
+    "aria-label": named,
     onPointerEnter: () => onPoint(value),
     onFocus: () => onPoint(value),
   };
@@ -96,7 +96,7 @@ const SidebarItem = ({
             morph={false}
             tooltip={false}
             {...shared}
-            aria-current={current ? 'page' : undefined}
+            aria-current={current ? "page" : undefined}
             onClick={() => onNavigate(value)}
           >
             {face}
@@ -116,6 +116,6 @@ const SidebarItem = ({
     </li>
   );
 };
-SidebarItem.displayName = 'SidebarItem';
+SidebarItem.displayName = "SidebarItem";
 
 export { SidebarItem };

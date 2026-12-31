@@ -1,5 +1,5 @@
-import type { Indexer } from '@ValenceContracts/schemas/Indexer';
-import type { IndexerStart } from '@ValenceScreens/components/AdminArea/IndexerStart';
+import type { Indexer } from "@ValenceContracts/schemas/Indexer";
+import type { IndexerStart } from "@ValenceScreens/components/AdminArea/IndexerStart";
 
 type IndexerDialogProps = {
   isOpen: boolean;

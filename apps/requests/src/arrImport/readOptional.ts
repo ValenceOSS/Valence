@@ -1,5 +1,5 @@
-import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
-import type { ArrCaller, ArrReader } from '@ValenceRequests/arrApps/createArrCaller';
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrCaller, ArrReader } from "@ValenceRequests/arrApps/createArrCaller";
 
 /**
  * Reads something only some versions of an app have, such as custom formats, which Sonarr 3 lacks:
@@ -12,7 +12,7 @@ import type { ArrCaller, ArrReader } from '@ValenceRequests/arrApps/createArrCal
  * @returns What it has.
  */
 const readOptional = async <Value>(
-  caller: Pick<ArrCaller, 'read'>,
+  caller: Pick<ArrCaller, "read">,
   path: string,
   reader: ArrReader<Value>,
   otherwise: Value,

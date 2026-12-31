@@ -1,7 +1,7 @@
-import { renderHook } from '@testing-library/react';
-import { StrictMode } from 'react';
-import { useVolumeBoost } from '@ValenceScreens/playback/useVolumeBoost';
-import { VOLUME_BOOST_PROCESSOR } from '@ValenceScreens/playback/VOLUME_BOOST_PROCESSOR';
+import { renderHook } from "@testing-library/react";
+import { StrictMode } from "react";
+import { useVolumeBoost } from "@ValenceScreens/playback/useVolumeBoost";
+import { VOLUME_BOOST_PROCESSOR } from "@ValenceScreens/playback/VOLUME_BOOST_PROCESSOR";
 
 const contexts: FakeContext[] = [];
 
@@ -18,7 +18,7 @@ const browser = {
 class FakeContext {
   readonly currentTime = 2;
 
-  readonly destination = { kind: 'speakers' };
+  readonly destination = { kind: "speakers" };
 
   readonly addModule = vi.fn((address: string) =>
     browser.refusesWorklet ? Promise.reject(new Error(address)) : Promise.resolve(),
@@ -28,7 +28,7 @@ class FakeContext {
 
   readonly routed = { connect: vi.fn() };
 
-  state = browser.startsHeldBack ? 'suspended' : 'running';
+  state = browser.startsHeldBack ? "suspended" : "running";
 
   readonly resume = vi.fn(() => Promise.resolve());
 
@@ -41,7 +41,7 @@ class FakeContext {
    */
   constructor() {
     if (browser.refusesContext) {
-      throw new Error('No sound device.');
+      throw new Error("No sound device.");
     }
 
     contexts.push(this);
@@ -51,7 +51,7 @@ class FakeContext {
 class FakeProcessor {
   readonly boost = { setTargetAtTime: vi.fn() };
 
-  readonly parameters = new Map(browser.hasNoBoost ? [] : [['boost', this.boost]]);
+  readonly parameters = new Map(browser.hasNoBoost ? [] : [["boost", this.boost]]);
 
   readonly connect = vi.fn();
 
@@ -72,14 +72,14 @@ class FakeProcessor {
 }
 
 const aVideoOnThePage = () => {
-  const element = document.createElement('video');
+  const element = document.createElement("video");
 
   document.body.append(element);
 
   return { current: element };
 };
 
-describe('useVolumeBoost', () => {
+describe("useVolumeBoost", () => {
   beforeEach(() => {
     contexts.length = 0;
     processors.length = 0;
@@ -88,8 +88,8 @@ describe('useVolumeBoost', () => {
     browser.startsHeldBack = false;
     browser.hasNoBoost = false;
     browser.offersNoWorklets = false;
-    vi.stubGlobal('AudioContext', FakeContext);
-    vi.stubGlobal('AudioWorkletNode', FakeProcessor);
+    vi.stubGlobal("AudioContext", FakeContext);
+    vi.stubGlobal("AudioWorkletNode", FakeProcessor);
   });
 
   afterEach(() => {
@@ -97,7 +97,7 @@ describe('useVolumeBoost', () => {
     document.body.replaceChildren();
   });
 
-  it('leaves a video alone until somebody asks for more than its loudest', () => {
+  it("leaves a video alone until somebody asks for more than its loudest", () => {
     renderHook(() => {
       useVolumeBoost(aVideoOnThePage(), 1);
     });
@@ -105,7 +105,7 @@ describe('useVolumeBoost', () => {
     expect(contexts).toHaveLength(0);
   });
 
-  it('treats less than no boost as none', () => {
+  it("treats less than no boost as none", () => {
     renderHook(() => {
       useVolumeBoost(aVideoOnThePage(), 0.5);
     });
@@ -113,7 +113,7 @@ describe('useVolumeBoost', () => {
     expect(contexts).toHaveLength(0);
   });
 
-  it('routes the video through the processor that folds it into stereo, and eases to the boost', async () => {
+  it("routes the video through the processor that folds it into stereo, and eases to the boost", async () => {
     const video = aVideoOnThePage();
 
     renderHook(() => {
@@ -131,15 +131,15 @@ describe('useVolumeBoost', () => {
     expect(processor?.name).toBe(VOLUME_BOOST_PROCESSOR);
     expect(processor?.options).toEqual({
       outputChannelCount: [2],
-      channelCountMode: 'max',
-      channelInterpretation: 'discrete',
+      channelCountMode: "max",
+      channelInterpretation: "discrete",
     });
     expect(context?.createMediaElementSource).toHaveBeenCalledWith(video.current);
     expect(context?.routed.connect).toHaveBeenCalledWith(processor);
     expect(processor?.connect).toHaveBeenCalledWith(context?.destination);
   });
 
-  it('keeps the one route and turns it back down for Off', async () => {
+  it("keeps the one route and turns it back down for Off", async () => {
     const video = aVideoOnThePage();
     const { rerender } = renderHook(
       ({ boost }) => {
@@ -158,7 +158,7 @@ describe('useVolumeBoost', () => {
     expect(processors[0]?.boost.setTargetAtTime).toHaveBeenLastCalledWith(1, 2, expect.any(Number));
   });
 
-  it('leaves the video alone where the browser offers no worklets', async () => {
+  it("leaves the video alone where the browser offers no worklets", async () => {
     browser.offersNoWorklets = true;
 
     renderHook(() => {
@@ -172,7 +172,7 @@ describe('useVolumeBoost', () => {
     expect(contexts[0]?.createMediaElementSource).not.toHaveBeenCalled();
   });
 
-  it('tries again on the next boost where the processor failed to load once', async () => {
+  it("tries again on the next boost where the processor failed to load once", async () => {
     browser.refusesWorklet = true;
 
     const video = aVideoOnThePage();
@@ -198,7 +198,7 @@ describe('useVolumeBoost', () => {
     expect(contexts[1]?.createMediaElementSource).toHaveBeenCalledWith(video.current);
   });
 
-  it('leaves the video playing as it was where the processor will not load', async () => {
+  it("leaves the video playing as it was where the processor will not load", async () => {
     browser.refusesWorklet = true;
 
     renderHook(() => {
@@ -212,7 +212,7 @@ describe('useVolumeBoost', () => {
     expect(contexts[0]?.createMediaElementSource).not.toHaveBeenCalled();
   });
 
-  it('leaves the video alone where the processor has no boost to turn', async () => {
+  it("leaves the video alone where the processor has no boost to turn", async () => {
     browser.hasNoBoost = true;
 
     renderHook(() => {
@@ -226,8 +226,8 @@ describe('useVolumeBoost', () => {
     expect(contexts[0]?.createMediaElementSource).not.toHaveBeenCalled();
   });
 
-  it('opens nothing where the browser has no Web Audio', async () => {
-    vi.stubGlobal('AudioContext', undefined);
+  it("opens nothing where the browser has no Web Audio", async () => {
+    vi.stubGlobal("AudioContext", undefined);
 
     const video = aVideoOnThePage();
     const { unmount } = renderHook(() => {
@@ -241,7 +241,7 @@ describe('useVolumeBoost', () => {
     expect(processors).toHaveLength(0);
   });
 
-  it('leaves the video alone where the browser will not open an audio context', async () => {
+  it("leaves the video alone where the browser will not open an audio context", async () => {
     browser.refusesContext = true;
 
     renderHook(() => {
@@ -253,7 +253,7 @@ describe('useVolumeBoost', () => {
     expect(processors).toHaveLength(0);
   });
 
-  it('wakes a context the browser held back once the video plays or is unmuted', async () => {
+  it("wakes a context the browser held back once the video plays or is unmuted", async () => {
     browser.startsHeldBack = true;
 
     const video = aVideoOnThePage();
@@ -268,15 +268,15 @@ describe('useVolumeBoost', () => {
 
     const resumed = contexts[0]?.resume.mock.calls.length ?? 0;
 
-    video.current.dispatchEvent(new Event('play'));
-    video.current.dispatchEvent(new Event('volumechange'));
+    video.current.dispatchEvent(new Event("play"));
+    video.current.dispatchEvent(new Event("volumechange"));
 
     await vi.waitFor(() => {
       expect(contexts[0]?.resume).toHaveBeenCalledTimes(resumed + 2);
     });
   });
 
-  it('closes the context once the video has left the page', async () => {
+  it("closes the context once the video has left the page", async () => {
     const video = aVideoOnThePage();
     const { unmount } = renderHook(() => {
       useVolumeBoost(video, 2);
@@ -294,7 +294,7 @@ describe('useVolumeBoost', () => {
     });
   });
 
-  it('keeps its route through a rehearsed unmount, where the video never left the page', async () => {
+  it("keeps its route through a rehearsed unmount, where the video never left the page", async () => {
     const video = aVideoOnThePage();
 
     renderHook(
@@ -312,7 +312,7 @@ describe('useVolumeBoost', () => {
     expect(contexts[0]?.close).not.toHaveBeenCalled();
   });
 
-  it('has nothing to close for a video never boosted', () => {
+  it("has nothing to close for a video never boosted", () => {
     const video = aVideoOnThePage();
     const { unmount } = renderHook(() => {
       useVolumeBoost(video, 1);

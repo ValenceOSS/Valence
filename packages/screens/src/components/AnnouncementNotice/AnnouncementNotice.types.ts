@@ -1,4 +1,4 @@
-import type { AnnouncementSeverity } from '@ValenceContracts/schemas/Announcement';
+import type { AnnouncementSeverity } from "@ValenceContracts/schemas/Announcement";
 
 type AnnouncementNoticeProps = {
   severity: AnnouncementSeverity;

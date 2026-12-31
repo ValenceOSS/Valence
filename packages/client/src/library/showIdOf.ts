@@ -1,5 +1,5 @@
-import { showSlug } from '@ValenceCore/functions/showSlug';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { showSlug } from "@ValenceCore/functions/showSlug";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Which programme something belongs to, by the id its library files the programme under.
@@ -10,10 +10,10 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @param media - An episode, or a card standing for a programme.
  * @returns The programme's id, or nothing for a film.
  */
-const showIdOf = (media: Pick<MediaSummary, 'seriesId' | 'seriesTitle'>): string | null => {
-  const id = media.seriesId ?? showSlug(media.seriesTitle ?? '');
+const showIdOf = (media: Pick<MediaSummary, "seriesId" | "seriesTitle">): string | null => {
+  const id = media.seriesId ?? showSlug(media.seriesTitle ?? "");
 
-  return id === '' ? null : id;
+  return id === "" ? null : id;
 };
 
 export { showIdOf };

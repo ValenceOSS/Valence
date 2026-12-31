@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { matchSeason } from './matchSeason';
+import { describe, expect, it } from "vitest";
+import { matchSeason } from "./matchSeason";
 
 const FPS = 15.625;
 
@@ -34,47 +34,47 @@ const episode = (mediaId: string, lead: number, isShared = true) => ({
     : distinct(lead + 300, 3000),
 });
 
-describe('matchSeason', () => {
-  it('finds where each wanted episode shares the theme, in its own time', () => {
+describe("matchSeason", () => {
+  it("finds where each wanted episode shares the theme, in its own time", () => {
     const matched = matchSeason({
-      prints: [episode('a', 10), episode('b', 20), episode('c', 30), episode('d', 40)],
-      wanted: ['d'],
+      prints: [episode("a", 10), episode("b", 20), episode("c", 30), episode("d", 40)],
+      wanted: ["d"],
       minSeconds: 15,
       enough: 3,
       most: 10,
     });
 
-    expect(matched.get('d')).toHaveLength(3);
-    expect(matched.get('d')?.[0]?.startSeconds).toBeCloseTo(40, 0);
+    expect(matched.get("d")).toHaveLength(3);
+    expect(matched.get("d")?.[0]?.startSeconds).toBeCloseTo(40, 0);
   });
 
-  it('holds an episode against more of the season where the first are the odd ones out', () => {
+  it("holds an episode against more of the season where the first are the odd ones out", () => {
     const matched = matchSeason({
       prints: [
-        episode('odd1', 5, false),
-        episode('odd2', 6, false),
-        episode('a', 10),
-        episode('b', 20),
-        episode('c', 30),
+        episode("odd1", 5, false),
+        episode("odd2", 6, false),
+        episode("a", 10),
+        episode("b", 20),
+        episode("c", 30),
       ],
-      wanted: ['c'],
+      wanted: ["c"],
       minSeconds: 15,
       enough: 3,
       most: 10,
     });
 
-    expect(matched.get('c')).toHaveLength(2);
+    expect(matched.get("c")).toHaveLength(2);
   });
 
-  it('leaves out an episode it has no fingerprint for', () => {
+  it("leaves out an episode it has no fingerprint for", () => {
     const matched = matchSeason({
-      prints: [episode('a', 10), episode('b', 20)],
-      wanted: ['gone'],
+      prints: [episode("a", 10), episode("b", 20)],
+      wanted: ["gone"],
       minSeconds: 15,
       enough: 3,
       most: 10,
     });
 
-    expect(matched.has('gone')).toBe(false);
+    expect(matched.has("gone")).toBe(false);
   });
 });

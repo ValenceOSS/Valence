@@ -1,15 +1,15 @@
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { NameEntryFormSchema } from './NameEntryFormSchema';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { NameEntryDialogProps } from './NameEntryDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { NameEntryFormSchema } from "./NameEntryFormSchema";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { NameEntryDialogProps } from "./NameEntryDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks for one name — for something being renamed, or a folder being made — and keeps asking, with
@@ -45,7 +45,7 @@ const NameEntryDialog = ({
         }
       }}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
+      <DialogHeader close closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
       </DialogHeader>
 
@@ -56,13 +56,13 @@ const NameEntryDialog = ({
         className="flex min-h-0 max-w-none flex-1 flex-col"
       >
         <DialogContent>
-          <Field label={t('common.name')} error={form.problem ?? form.text('name').error}>
-            <Input {...form.text('name')} autoFocus />
+          <Field label={t("common.name")} error={form.problem ?? form.text("name").error}>
+            <Input {...form.text("name")} autoFocus />
           </Field>
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
           confirm={{
             label: confirmLabel,
             submit: true,
@@ -75,6 +75,6 @@ const NameEntryDialog = ({
   );
 };
 
-NameEntryDialog.displayName = 'NameEntryDialog';
+NameEntryDialog.displayName = "NameEntryDialog";
 
 export { NameEntryDialog };

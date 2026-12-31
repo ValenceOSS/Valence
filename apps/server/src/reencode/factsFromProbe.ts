@@ -1,6 +1,6 @@
-import { MediaFactsSchema } from './MediaFacts';
-import type { MediaFacts } from './MediaFacts';
-import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
+import { MediaFactsSchema } from "./MediaFacts";
+import type { MediaFacts } from "./MediaFacts";
+import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 
 type FactsFromProbeOptions = {
   probe: MediaProbe;
@@ -26,9 +26,9 @@ const factsFromProbe = ({ probe, sizeBytes, modifiedAtMs }: FactsFromProbeOption
     container: probe.container,
     durationSeconds: probe.durationSeconds,
     bitrateKbps: probe.bitrateKbps,
-    videoCodec: probe.video?.codec ?? 'unknown',
+    videoCodec: probe.video?.codec ?? "unknown",
     videoCodecTag: probe.video?.codecTag ?? null,
-    videoRange: probe.video?.range ?? 'SDR',
+    videoRange: probe.video?.range ?? "SDR",
     videoRangeBase: probe.video?.rangeBase ?? null,
     videoBitDepth: probe.video?.bitDepth ?? null,
     canCopySegments: probe.canCopySegments ?? null,

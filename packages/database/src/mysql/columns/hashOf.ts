@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import { binary } from 'drizzle-orm/mysql-core';
+import { sql } from "drizzle-orm";
+import { binary } from "drizzle-orm/mysql-core";
 
 /**
  * A column the database keeps as the SHA-256 of another, stored, so a unique key can hold text too
@@ -11,7 +11,7 @@ import { binary } from 'drizzle-orm/mysql-core';
  */
 const hashOf = <N extends string>(name: N, source: string) =>
   binary(name, { length: 32 }).generatedAlwaysAs(sql`unhex(sha2(${sql.identifier(source)}, 256))`, {
-    mode: 'stored',
+    mode: "stored",
   });
 
 export { hashOf };

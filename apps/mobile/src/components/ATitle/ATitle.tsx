@@ -1,5 +1,5 @@
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import {
   ChevronsUpDown,
   CircleCheck,
@@ -7,92 +7,92 @@ import {
   Heart,
   MoreHorizontal,
   Share,
-} from '@keyline-icons/react-native';
-import { APlayOnATelevision } from '@ValenceMobile/components/APlayOnATelevision/APlayOnATelevision';
+} from "@keyline-icons/react-native";
+import { APlayOnATelevision } from "@ValenceMobile/components/APlayOnATelevision/APlayOnATelevision";
 import {
   CircleCheck as CircleCheckFilled,
   Heart as HeartFilled,
   ListVideo as ListVideoFilled,
-} from '@keyline-icons/react-native/fill';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Linking, StyleSheet, View } from 'react-native';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { byMediaId } from '@ValenceClient/playback/watchProgress';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { markWatchedInPlace } from '@ValenceClient/playback/markWatchedInPlace';
-import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
-import { qualityBadges } from '@ValenceClient/library/qualityBadges';
-import { theVersionsOf } from '@ValenceClient/library/theVersionsOf';
-import { describeTitleDetails } from '@ValenceClient/library/describeTitleDetails';
-import { AnOverview } from '@ValenceMobile/components/AnOverview/AnOverview';
-import { ATomatoMark } from '@ValenceMobile/components/ATomatoMark/ATomatoMark';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
-import { downloadQueries } from '@ValenceClient/query/downloadQueries';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { EXTRA_KIND_LABELS } from '@ValenceContracts/schemas/Library';
-import { APoster } from '@ValenceMobile/components/APoster/APoster';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { ATitleHead } from '@ValenceMobile/components/ATitleHead/ATitleHead';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { ADetailRow } from '@ValenceMobile/components/ADetailRow/ADetailRow';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AWideButton } from '@ValenceMobile/components/AWideButton/AWideButton';
-import { APlayButton } from '@ValenceMobile/components/APlayButton/APlayButton';
-import { ARising } from '@ValenceMobile/components/ARising/ARising';
-import { ARoundAction } from '@ValenceMobile/components/ARoundAction/ARoundAction';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
-import { TheBadges } from '@ValenceMobile/components/TheBadges/TheBadges';
-import { AnOpenedHeadline } from '@ValenceMobile/components/AnOpenedHeadline/AnOpenedHeadline';
-import { useIsOpenedOut } from '@ValenceMobile/hooks/useIsOpenedOut';
-import { TheCast } from '@ValenceMobile/components/TheCast/TheCast';
-import { TheStars } from '@ValenceMobile/components/TheStars/TheStars';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { AShareSheet } from '@ValenceMobile/components/AShareSheet/AShareSheet';
-import { howLongItRuns } from '@ValenceClient/library/howLongItRuns';
-import { useConfirmHiding } from '@ValenceNative/library/useConfirmHiding';
-import { askToKeepOnThisPhone } from '@ValenceMobile/downloads/askToKeepOnThisPhone';
-import { useTheProgrammeOfEpisode } from '@ValenceClient/library/useTheProgrammeOfEpisode';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { useArtworkTint } from '@ValenceMobile/hooks/useArtworkTint';
-import { GROUND } from '@ValenceMobile/theme/GROUND';
-import { ACardPart } from '@ValenceMobile/components/ACardPart/ACardPart';
-import { AHairline } from '@ValenceMobile/components/AHairline/AHairline';
-import { ATintedGround } from '@ValenceMobile/components/ATintedGround/ATintedGround';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { whereFrom } from '@ValenceClient/linking/whereFrom';
-import { usePreferredCopy } from '@ValenceClient/linking/usePreferredCopy';
-import { whichCopyToPlay } from '@ValenceClient/linking/whichCopyToPlay';
-import type { ShareSubject } from '@ValenceClient/sharing/newShareFor.types';
-import type { ATitleProps } from './ATitle.types';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { t } from '@ValenceI18n/t';
-import { ALikeThisShelf } from '@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
-import { ABadgeRow } from '@ValenceMobile/components/ABadgeRow/ABadgeRow';
-import { AnAddToCollectionSheet } from '@ValenceMobile/components/AnAddToCollectionSheet/AnAddToCollectionSheet';
-import { subjectOfMedia } from '@ValenceClient/collections/subjectOfMedia';
-import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@keyline-icons/react-native/fill";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Linking, StyleSheet, View } from "react-native";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { byMediaId } from "@ValenceClient/playback/watchProgress";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { markWatchedInPlace } from "@ValenceClient/playback/markWatchedInPlace";
+import { AMenu } from "@ValenceMobile/components/AMenu/AMenu";
+import { qualityBadges } from "@ValenceClient/library/qualityBadges";
+import { theVersionsOf } from "@ValenceClient/library/theVersionsOf";
+import { describeTitleDetails } from "@ValenceClient/library/describeTitleDetails";
+import { AnOverview } from "@ValenceMobile/components/AnOverview/AnOverview";
+import { ATomatoMark } from "@ValenceMobile/components/ATomatoMark/ATomatoMark";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
+import { downloadQueries } from "@ValenceClient/query/downloadQueries";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { EXTRA_KIND_LABELS } from "@ValenceContracts/schemas/Library";
+import { APoster } from "@ValenceMobile/components/APoster/APoster";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { ATitleHead } from "@ValenceMobile/components/ATitleHead/ATitleHead";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { ADetailRow } from "@ValenceMobile/components/ADetailRow/ADetailRow";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { AWideButton } from "@ValenceMobile/components/AWideButton/AWideButton";
+import { APlayButton } from "@ValenceMobile/components/APlayButton/APlayButton";
+import { ARising } from "@ValenceMobile/components/ARising/ARising";
+import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { APluginPanels } from "@ValenceMobile/components/APluginPanels/APluginPanels";
+import { TheBadges } from "@ValenceMobile/components/TheBadges/TheBadges";
+import { AnOpenedHeadline } from "@ValenceMobile/components/AnOpenedHeadline/AnOpenedHeadline";
+import { useIsOpenedOut } from "@ValenceMobile/hooks/useIsOpenedOut";
+import { TheCast } from "@ValenceMobile/components/TheCast/TheCast";
+import { TheStars } from "@ValenceMobile/components/TheStars/TheStars";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { AShareSheet } from "@ValenceMobile/components/AShareSheet/AShareSheet";
+import { howLongItRuns } from "@ValenceClient/library/howLongItRuns";
+import { useConfirmHiding } from "@ValenceNative/library/useConfirmHiding";
+import { askToKeepOnThisPhone } from "@ValenceMobile/downloads/askToKeepOnThisPhone";
+import { useTheProgrammeOfEpisode } from "@ValenceClient/library/useTheProgrammeOfEpisode";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { useArtworkTint } from "@ValenceMobile/hooks/useArtworkTint";
+import { GROUND } from "@ValenceMobile/theme/GROUND";
+import { ACardPart } from "@ValenceMobile/components/ACardPart/ACardPart";
+import { AHairline } from "@ValenceMobile/components/AHairline/AHairline";
+import { ATintedGround } from "@ValenceMobile/components/ATintedGround/ATintedGround";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { whereFrom } from "@ValenceClient/linking/whereFrom";
+import { usePreferredCopy } from "@ValenceClient/linking/usePreferredCopy";
+import { whichCopyToPlay } from "@ValenceClient/linking/whichCopyToPlay";
+import type { ShareSubject } from "@ValenceClient/sharing/newShareFor.types";
+import type { ATitleProps } from "./ATitle.types";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { t } from "@ValenceI18n/t";
+import { ALikeThisShelf } from "@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { ABadgeRow } from "@ValenceMobile/components/ABadgeRow/ABadgeRow";
+import { AnAddToCollectionSheet } from "@ValenceMobile/components/AnAddToCollectionSheet/AnAddToCollectionSheet";
+import { subjectOfMedia } from "@ValenceClient/collections/subjectOfMedia";
+import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({
   about: { gap: 12 },
-  actions: { flexDirection: 'row', justifyContent: 'space-evenly' },
+  actions: { flexDirection: "row", justifyContent: "space-evenly" },
   details: { gap: 12 },
   badges: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    alignItems: "center",
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: 8,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
-  headline: { alignItems: 'center', gap: 12 },
+  headline: { alignItems: "center", gap: 12 },
   playing: { gap: 10 },
 });
 
@@ -135,10 +135,10 @@ const ATitle = ({
   const colours = useTheColours();
   const tint = useArtworkTint(asking.data?.metadata.hasBackdrop === true ? mediaId : null);
   const { may } = useWhatIMayDo();
-  const mayChangeSettings = useWatchingMay('mayChangeSettings');
+  const mayChangeSettings = useWatchingMay("mayChangeSettings");
   const isKids = useIsWatchingKids();
-  const mayShare = may('sharing.link') && !isKids;
-  const mayDownload = may('download.media') && !isKids;
+  const mayShare = may("sharing.link") && !isKids;
+  const mayDownload = may("download.media") && !isKids;
   const watching = useWatchingProfile();
   const favourites = useFavourites(watching);
   const hiding = useHidden(watching);
@@ -148,7 +148,7 @@ const ATitle = ({
   const [collecting, setCollecting] = useState<CollectionSubject | null>(null);
   const preparing =
     useQuery(downloadQueries.all()).data?.find(
-      (download) => download.mediaId === mediaId && download.state === 'preparing',
+      (download) => download.mediaId === mediaId && download.state === "preparing",
     ) ?? null;
   const [version, setVersion] = useState<string | null>(null);
   const title = asking.data;
@@ -191,7 +191,7 @@ const ATitle = ({
   if (title === undefined || title === null) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{t('common.thatTitleCouldNotBeRead')}</Words>
+        <Words tone="danger">{t("common.thatTitleCouldNotBeRead")}</Words>
       </Screen>
     );
   }
@@ -199,15 +199,15 @@ const ATitle = ({
   const { metadata } = title;
   const versions = title.versions ?? [];
   const extras = (title.extras ?? []).filter(
-    (extra) => extra.id !== mediaId && (!isKids || extra.extraKind !== 'trailer'),
+    (extra) => extra.id !== mediaId && (!isKids || extra.extraKind !== "trailer"),
   );
-  const trailer = isKids ? null : (extras.find((extra) => extra.extraKind === 'trailer') ?? null);
+  const trailer = isKids ? null : (extras.find((extra) => extra.extraKind === "trailer") ?? null);
   const trailerKey = isKids ? null : (title.trailerKey ?? null);
   const isKept = favourites.isKept(mediaId);
   const rating =
-    typeof title.metadata.certification === 'string' &&
-    title.metadata.certification !== '' &&
-    typeof title.metadata.certificationRegion === 'string'
+    typeof title.metadata.certification === "string" &&
+    title.metadata.certification !== "" &&
+    typeof title.metadata.certificationRegion === "string"
       ? {
           certification: title.metadata.certification,
           region: title.metadata.certificationRegion,
@@ -218,7 +218,7 @@ const ATitle = ({
       ? null
       : `S${metadata.seasonNumber.toString()}${
           metadata.episodeNumber === null || metadata.episodeNumber === undefined
-            ? ''
+            ? ""
             : ` E${describeEpisodeNumbers(metadata.episodeNumber, metadata.episodeNumberEnd)}`
         }`,
     title.year === null || title.year === undefined ? null : title.year.toString(),
@@ -229,7 +229,7 @@ const ATitle = ({
   ].filter((fact) => fact !== null);
   const genres = (metadata.genres ?? [])
     .slice(0, 3)
-    .map((genre) => ({ label: genre, tone: 'solid' as const }));
+    .map((genre) => ({ label: genre, tone: "solid" as const }));
   const details = describeTitleDetails(metadata);
   const tagline = seriesTitle === null ? (metadata.tagline ?? null) : null;
   const overview = metadata.overview ?? null;
@@ -242,9 +242,9 @@ const ATitle = ({
       ? []
       : [
           {
-            id: 'trailer',
-            label: t('common.trailer'),
-            symbol: 'play.rectangle' as const,
+            id: "trailer",
+            label: t("common.trailer"),
+            symbol: "play.rectangle" as const,
             onChoose: () => {
               if (trailer !== null) {
                 onWatch(trailer.id, 0);
@@ -262,9 +262,9 @@ const ATitle = ({
       ? []
       : [
           {
-            id: 'together',
-            label: t('screens.mediaDetailDialog.watchTogether'),
-            symbol: 'person.2' as const,
+            id: "together",
+            label: t("screens.mediaDetailDialog.watchTogether"),
+            symbol: "person.2" as const,
             onChoose: () => {
               onStartParty(playing, carryOnAt ?? 0);
             },
@@ -274,9 +274,9 @@ const ATitle = ({
       ? []
       : [
           {
-            id: 'collection',
-            label: t('common.addToACollection'),
-            symbol: 'rectangle.stack.badge.plus' as const,
+            id: "collection",
+            label: t("common.addToACollection"),
+            symbol: "rectangle.stack.badge.plus" as const,
             onChoose: () => {
               setCollecting(
                 subjectOfMedia({ id: title.id, seriesId: programme?.seriesId ?? null }),
@@ -287,9 +287,9 @@ const ATitle = ({
     ...(mayChangeSettings
       ? [
           {
-            id: 'hide',
-            label: t('common.hide'),
-            symbol: 'eye.slash' as const,
+            id: "hide",
+            label: t("common.hide"),
+            symbol: "eye.slash" as const,
             startsAGroup: true,
             onChoose: () => {
               hiding.ask({ id: title.id, title: title.title, seriesId: null, seriesTitle });
@@ -330,7 +330,7 @@ const ATitle = ({
 
             {isOpenedOut ? (
               <AnOpenedHeadline
-                facts={facts.join(' · ')}
+                facts={facts.join(" · ")}
                 rating={rating}
                 quality={qualityBadges(title)}
                 statuses={[]}
@@ -338,7 +338,7 @@ const ATitle = ({
             ) : (
               <>
                 <Words size="lead" tone="muted" isCentred>
-                  {facts.join(' · ')}
+                  {facts.join(" · ")}
                 </Words>
 
                 <View style={styles.badges}>
@@ -348,7 +348,7 @@ const ATitle = ({
             )}
 
             {origin === null ? null : (
-              <Words size="small" tone={origin.isReachable ? 'muted' : 'danger'} isCentred>
+              <Words size="small" tone={origin.isReachable ? "muted" : "danger"} isCentred>
                 {whereFrom(origin)}
               </Words>
             )}
@@ -360,8 +360,8 @@ const ATitle = ({
             <APlayButton
               says={
                 carryOnAt === null
-                  ? t('common.play')
-                  : t('phone.aTitle.resumeFromCarryOnAt', { carryOnAt: howLongItRuns(carryOnAt) })
+                  ? t("common.play")
+                  : t("phone.aTitle.resumeFromCarryOnAt", { carryOnAt: howLongItRuns(carryOnAt) })
               }
               watched={carryOnAt === null || runs === 0 ? null : carryOnAt / runs}
               onPress={() => {
@@ -385,8 +385,8 @@ const ATitle = ({
             {programme === null ? null : (
               <AWideButton
                 icon={ListVideoFilled}
-                says={t('phone.aTitle.allEpisodes')}
-                label={t('phone.aTitle.allEpisodesOfTitle', { title: programme.title })}
+                says={t("phone.aTitle.allEpisodes")}
+                label={t("phone.aTitle.allEpisodesOfTitle", { title: programme.title })}
                 onPress={() => {
                   onLookAtShow(programme.libraryId, programme.id);
                 }}
@@ -400,7 +400,7 @@ const ATitle = ({
             <ARoundAction
               icon={isKept ? HeartFilled : Heart}
               ink={isKept ? colours.danger : colours.text}
-              says={t('phone.aTitle.favourite')}
+              says={t("phone.aTitle.favourite")}
               isChosen={isKept}
               onPress={() => {
                 favourites.toggle(mediaId);
@@ -409,7 +409,7 @@ const ATitle = ({
 
             <ARoundAction
               icon={isWatched ? CircleCheckFilled : CircleCheck}
-              says={t('common.watched')}
+              says={t("common.watched")}
               isChosen={isWatched}
               onPress={() => {
                 void markWatchedInPlace(cache, [title], !isWatched).catch(() => null);
@@ -418,18 +418,18 @@ const ATitle = ({
 
             {mayDownload || (held !== null && !isKids) ? (
               <ARoundAction
-                icon={held?.state === 'here' ? CircleCheckFilled : Download}
+                icon={held?.state === "here" ? CircleCheckFilled : Download}
                 says={
                   held === null
                     ? preparing === null
-                      ? t('common.download')
-                      : t('phone.aTitle.preparingPercent', {
+                      ? t("common.download")
+                      : t("phone.aTitle.preparingPercent", {
                           percent: Math.round(preparing.progress * 100).toString(),
                         })
-                    : held.state === 'here'
-                      ? t('common.downloaded')
+                    : held.state === "here"
+                      ? t("common.downloaded")
                       : held.ofBytes === null || held.ofBytes === 0
-                        ? t('common.downloading')
+                        ? t("common.downloading")
                         : `${Math.round((held.bytes / held.ofBytes) * 100).toString()}%`
                 }
                 isDisabled={held !== null || preparing !== null}
@@ -446,10 +446,10 @@ const ATitle = ({
             {mayShare ? (
               <ARoundAction
                 icon={Share}
-                says={t('common.share')}
+                says={t("common.share")}
                 onPress={() => {
                   setSharing({
-                    kind: 'item',
+                    kind: "item",
                     media: {
                       id: title.id,
                       title: title.title,
@@ -462,8 +462,8 @@ const ATitle = ({
             ) : null}
 
             {more.length === 0 ? null : (
-              <AMenu label={t('common.more')} title={title.title} items={more}>
-                <ARoundAction icon={MoreHorizontal} says={t('common.more')} />
+              <AMenu label={t("common.more")} title={title.title} items={more}>
+                <ARoundAction icon={MoreHorizontal} says={t("common.more")} />
               </AMenu>
             )}
           </View>
@@ -509,12 +509,12 @@ const ATitle = ({
         {isKids || (details.length === 0 && versions.length === 0) ? null : (
           <ACardPart>
             <View style={styles.details}>
-              <Words size="heading">{t('common.details')}</Words>
+              <Words size="heading">{t("common.details")}</Words>
               <AGroup>
                 {versions.length === 0 ? null : (
                   <AMenu
-                    label={t('common.whichVersionToPlay')}
-                    title={t('common.whichVersionToPlay')}
+                    label={t("common.whichVersionToPlay")}
+                    title={t("common.whichVersionToPlay")}
                     items={offered.map((one) => ({
                       id: one.id,
                       label: one.label,
@@ -525,9 +525,9 @@ const ATitle = ({
                     }))}
                   >
                     <ADetailRow
-                      label={t('phone.aTitle.version')}
+                      label={t("phone.aTitle.version")}
                       value={
-                        offered.find((one) => one.id === playing)?.label ?? t('common.original')
+                        offered.find((one) => one.id === playing)?.label ?? t("common.original")
                       }
                       icon={ChevronsUpDown}
                     />
@@ -558,7 +558,7 @@ const ATitle = ({
 
         {extras.length === 0 ? null : (
           <ACardPart>
-            <AShelf title={t('common.extras')}>
+            <AShelf title={t("common.extras")}>
               {extras.map((extra) => (
                 <Button
                   key={extra.id}
@@ -572,7 +572,7 @@ const ATitle = ({
                     title={extra.title}
                     artwork={
                       extra.hasPoster
-                        ? onThisServer(artworkUrl(extra.id, 'poster', { size: 'small' }))
+                        ? onThisServer(artworkUrl(extra.id, "poster", { size: "small" }))
                         : null
                     }
                     note={
@@ -597,6 +597,6 @@ const ATitle = ({
   );
 };
 
-ATitle.displayName = 'ATitle';
+ATitle.displayName = "ATitle";
 
 export { ATitle };

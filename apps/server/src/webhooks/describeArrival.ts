@@ -1,5 +1,5 @@
-import type { ArrivedTitle } from '@ValenceContracts/schemas/Webhook';
-import { t } from '@ValenceI18n/t';
+import type { ArrivedTitle } from "@ValenceContracts/schemas/Webhook";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says what arrived under one title, as a line in a notification.
@@ -17,6 +17,6 @@ import { t } from '@ValenceI18n/t';
 const describeArrival = (arrival: ArrivedTitle): string =>
   arrival.episodes <= 1
     ? arrival.title
-    : t('common.titleCountEpisodes', { title: arrival.title, count: arrival.episodes });
+    : t("common.titleCountEpisodes", { title: arrival.title, count: arrival.episodes });
 
 export { describeArrival };

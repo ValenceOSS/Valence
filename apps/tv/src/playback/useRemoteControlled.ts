@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { onPresenceEvent } from '@ValenceClient/presence/presenceEvents';
-import { reportNowWatching } from '@ValenceClient/video/videoDevices';
+import { useEffect, useRef } from "react";
+import { onPresenceEvent } from "@ValenceClient/presence/presenceEvents";
+import { reportNowWatching } from "@ValenceClient/video/videoDevices";
 import type {
   VideoNowWatching,
   VideoSetting,
   VideoSettingChoices,
-} from '@ValenceContracts/schemas/VideoRemote';
+} from "@ValenceContracts/schemas/VideoRemote";
 
 const REPORTS_EVERY_MS = 10_000;
 
@@ -22,18 +22,18 @@ type Controlled = {
   hasBackdrop: boolean;
   isPlaying: boolean;
   hasNext: boolean;
-  stepsBy: VideoNowWatching['stepsBy'];
+  stepsBy: VideoNowWatching["stepsBy"];
   canStepOn: boolean;
   canStepBack: boolean;
   settings: VideoSettingChoices[];
-  skip: VideoNowWatching['skip'];
+  skip: VideoNowWatching["skip"];
   volume: number;
   read: () => { position: number; duration: number };
   onPause: () => void;
   onResume: () => void;
   onSeek: (seconds: number) => void;
   onNext: () => void;
-  onStep: (toward: 'back' | 'on') => void;
+  onStep: (toward: "back" | "on") => void;
   onChoose: (setting: VideoSetting, choiceId: string) => void;
   onVolume: (level: number) => void;
   onStop: () => void;
@@ -126,51 +126,51 @@ const useRemoteControlled = (controlled: Controlled): void => {
     const stopObeying = onPresenceEvent((event) => {
       const now = latest.current;
 
-      if (event.kind === 'stopped') {
+      if (event.kind === "stopped") {
         now.onStop();
 
         return;
       }
 
-      if (event.kind === 'paused') {
+      if (event.kind === "paused") {
         now.onPause();
         setTimeout(say, SETTLES_MS);
 
         return;
       }
 
-      if (event.kind === 'resumed') {
+      if (event.kind === "resumed") {
         now.onResume();
         setTimeout(say, SETTLES_MS);
 
         return;
       }
 
-      if (event.kind !== 'video') {
+      if (event.kind !== "video") {
         return;
       }
 
       const { command } = event;
 
-      if (command.kind === 'pause') {
+      if (command.kind === "pause") {
         now.onPause();
-      } else if (command.kind === 'resume') {
+      } else if (command.kind === "resume") {
         now.onResume();
-      } else if (command.kind === 'seek') {
+      } else if (command.kind === "seek") {
         now.onSeek(command.positionSeconds);
-      } else if (command.kind === 'skip') {
+      } else if (command.kind === "skip") {
         now.onSeek(Math.max(now.read().position + command.seconds, 0));
-      } else if (command.kind === 'next') {
+      } else if (command.kind === "next") {
         now.onNext();
 
         return;
-      } else if (command.kind === 'step') {
+      } else if (command.kind === "step") {
         now.onStep(command.toward);
-      } else if (command.kind === 'choose') {
+      } else if (command.kind === "choose") {
         now.onChoose(command.setting, command.choiceId);
-      } else if (command.kind === 'volume') {
+      } else if (command.kind === "volume") {
         now.onVolume(command.level);
-      } else if (command.kind === 'stop') {
+      } else if (command.kind === "stop") {
         now.onStop();
 
         return;

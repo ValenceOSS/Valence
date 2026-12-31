@@ -1,8 +1,8 @@
-import type { PointerEvent } from 'react';
-import type { DeliveredFormat } from '@ValenceScreens/playback/attachShaka';
-import type { StartedSession } from '@ValenceClient/playback/startPlaybackSession';
-import type { MediaDetail, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { EngineStats } from '@ValenceScreens/playback/engine/EngineStats';
+import type { PointerEvent } from "react";
+import type { DeliveredFormat } from "@ValenceScreens/playback/attachShaka";
+import type { StartedSession } from "@ValenceClient/playback/startPlaybackSession";
+import type { MediaDetail, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { EngineStats } from "@ValenceScreens/playback/engine/EngineStats";
 
 type PlaybackHealth = {
   positionSeconds: number;
@@ -32,7 +32,7 @@ type StatsReading = {
 };
 
 type StreamStatsProps = {
-  media: Pick<MediaSummary, 'id' | 'title' | 'durationSeconds'>;
+  media: Pick<MediaSummary, "id" | "title" | "durationSeconds">;
   session: StartedSession | null;
   detail: MediaDetail | null;
   health: PlaybackHealth;

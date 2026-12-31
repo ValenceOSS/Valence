@@ -1,4 +1,4 @@
-import type { AgeExceptionEntry, AgeSubject } from '@ValenceServer/library/LibraryService';
+import type { AgeExceptionEntry, AgeSubject } from "@ValenceServer/library/LibraryService";
 
 type ProfileCeiling = { libraryId: string; maximumAge: number; allowsUnrated: boolean };
 
@@ -13,7 +13,7 @@ type ProfileLimits = {
   setTitleException: (
     profileId: string,
     subject: AgeSubject,
-    effect: 'allow' | 'deny',
+    effect: "allow" | "deny",
   ) => Promise<boolean>;
   clearTitleException: (profileId: string, subject: AgeSubject) => Promise<boolean>;
 };

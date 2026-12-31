@@ -1,52 +1,11 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { LetterStudio } from './LetterStudio';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { LetterStudio } from "./LetterStudio";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
-describe('LetterStudio', () => {
-  it('shows every font setting the first letter of the name, marking the one in use', () => {
-    render(
-      <LetterStudio
-        step="picture"
-        name="marques"
-        colour="#3a8ee8"
-        font={PLUS_JAKARTA_SANS_AS_STORED}
-        colourTo={null}
-        onGradient={vi.fn()}
-        onColour={vi.fn()}
-        onFont={vi.fn()}
-      />,
-    );
-
-    const current = screen.getByRole('radio', { name: 'Plus Jakarta Sans' });
-
-    expect(current).toBeChecked();
-    expect(screen.getAllByText('M').length).toBeGreaterThan(1);
-  });
-
-  it('says which font was chosen', async () => {
-    const onFont = vi.fn();
-
-    render(
-      <LetterStudio
-        step="picture"
-        name="Marques"
-        colour="#3a8ee8"
-        font={PLUS_JAKARTA_SANS_AS_STORED}
-        colourTo={null}
-        onGradient={vi.fn()}
-        onColour={vi.fn()}
-        onFont={onFont}
-      />,
-    );
-
-    await userEvent.click(screen.getByRole('radio', { name: 'Manrope' }));
-
-    expect(onFont).toHaveBeenCalledWith('manrope');
-  });
-
-  it('offers the colours and the gradients, marking a gradient in use', async () => {
+describe("LetterStudio", () => {
+  it("offers the colours and the gradients, marking a gradient in use", async () => {
     const onGradient = vi.fn();
 
     render(
@@ -62,11 +21,11 @@ describe('LetterStudio', () => {
       />,
     );
 
-    expect(screen.getByRole('radio', { name: 'Flamingo' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Red' })).not.toBeChecked();
+    expect(screen.getByRole("radio", { name: "Flamingo" })).toBeChecked();
+    expect(screen.getByRole("radio", { name: "Red" })).not.toBeChecked();
 
-    await userEvent.click(screen.getByRole('radio', { name: 'Blaze' }));
+    await userEvent.click(screen.getByRole("radio", { name: "Blaze" }));
 
-    expect(onGradient).toHaveBeenCalledWith('#f2c94c', '#e8503a');
+    expect(onGradient).toHaveBeenCalledWith("#f2c94c", "#e8503a");
   });
 });

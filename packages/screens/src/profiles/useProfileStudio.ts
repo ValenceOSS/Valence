@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { PLAIN_LOOK } from '@ValenceContracts/schemas/ProfileLook';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { useProfileChange } from '@ValenceClient/profiles/useProfileChange';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { say as toast } from '@ValenceLabs/core/components/Toast/say';
-import { useKeepFace } from '@ValenceScreens/profiles/useKeepFace';
-import type { ProfileDraft } from '@ValenceScreens/components/ProfileStudio/ProfileStudio.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { PLAIN_LOOK } from "@ValenceContracts/schemas/ProfileLook";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { say as toast } from "@ValenceLabs/core/components/Toast/say";
+import { useKeepFace } from "@ValenceScreens/profiles/useKeepFace";
+import type { ProfileDraft } from "@ValenceScreens/components/ProfileStudio/ProfileStudio.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What ProfileStudio is driven by: the profile's look being dressed up as a draft, whether it
@@ -43,12 +43,12 @@ const useProfileStudio = (profile: ViewerProfile | null, onSaved: () => void) =>
     setIsSaving(false);
 
     if (!isKept) {
-      failed(refused ?? t('common.thoseChangesWereNotSaved'));
+      failed(refused ?? t("common.thoseChangesWereNotSaved"));
 
       return;
     }
 
-    toast(t('screens.profileStudio.saved'));
+    toast(t("screens.profileStudio.saved"));
     setDraft({ look: draft.look, face: null });
     onSaved();
   };

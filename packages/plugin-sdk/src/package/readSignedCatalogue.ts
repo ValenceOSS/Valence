@@ -1,6 +1,6 @@
-import { CatalogueSchema } from './CatalogueSchema';
-import { catalogueSignedBy } from './catalogueSignedBy';
-import type { Catalogue } from './CatalogueSchema';
+import { CatalogueSchema } from "./CatalogueSchema";
+import { catalogueSignedBy } from "./catalogueSignedBy";
+import type { Catalogue } from "./CatalogueSchema";
 
 /**
  * Reads a plugin catalogue only once its signature holds against one of the given keys, and only
@@ -15,17 +15,17 @@ const readSignedCatalogue = (
   bytes: Uint8Array,
   signatureText: string,
   keys: Readonly<Record<string, string>>,
-): { catalogue: Catalogue } | { problem: 'unsigned' | 'unreadable' } => {
+): { catalogue: Catalogue } | { problem: "unsigned" | "unreadable" } => {
   if (catalogueSignedBy(bytes, signatureText, keys) === null) {
-    return { problem: 'unsigned' };
+    return { problem: "unsigned" };
   }
 
   try {
-    const read = CatalogueSchema.safeParse(JSON.parse(Buffer.from(bytes).toString('utf8')));
+    const read = CatalogueSchema.safeParse(JSON.parse(Buffer.from(bytes).toString("utf8")));
 
-    return read.success ? { catalogue: read.data } : { problem: 'unreadable' };
+    return read.success ? { catalogue: read.data } : { problem: "unreadable" };
   } catch {
-    return { problem: 'unreadable' };
+    return { problem: "unreadable" };
   }
 };
 

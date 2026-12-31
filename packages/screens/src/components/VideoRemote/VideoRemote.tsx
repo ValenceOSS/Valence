@@ -3,20 +3,20 @@ import {
   RotateCw as ForwardIcon,
   SkipForward as NextIcon,
   Stop as StopIcon,
-} from '@keyline-icons/react';
-import { Pause as PauseIcon, Play as PlayIcon } from '@keyline-icons/react/fill';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { useVideoRemote } from '@ValenceClient/video/useVideoRemote';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import type { VideoRemoteProps } from './VideoRemote.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react";
+import { Pause as PauseIcon, Play as PlayIcon } from "@keyline-icons/react/fill";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { useVideoRemote } from "@ValenceClient/video/useVideoRemote";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import type { VideoRemoteProps } from "./VideoRemote.types";
+import { t } from "@ValenceI18n/t";
 
 const A_STEP = 10;
 
@@ -41,8 +41,8 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
     <Dialog
       label={
         device === null
-          ? t('screens.videoRemote.remote')
-          : t('screens.videoRemote.remoteForLabel', { label: device.label })
+          ? t("screens.videoRemote.remote")
+          : t("screens.videoRemote.remoteForLabel", { label: device.label })
       }
       open={isOpen && device !== null}
       onOpenChange={(open) => {
@@ -51,13 +51,13 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
         }
       }}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
-        <DialogTitle>{watching?.title ?? t('common.starting')}</DialogTitle>
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{watching?.title ?? t("common.starting")}</DialogTitle>
         {device === null ? null : (
           <DialogSubtitle>
             {watching === null || watching.subtitle === null
-              ? t('screens.videoRemoteBar.onLabel', { label: device.label })
-              : t('screens.videoRemote.subtitleOnLabel', {
+              ? t("screens.videoRemoteBar.onLabel", { label: device.label })
+              : t("screens.videoRemote.subtitleOnLabel", {
                   subtitle: watching.subtitle,
                   label: device.label,
                 })}
@@ -69,7 +69,7 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
         <div className="flex flex-col gap-5">
           {watching !== null && watching.hasBackdrop ? (
             <img
-              src={artworkUrl(watching.mediaId, 'backdrop')}
+              src={artworkUrl(watching.mediaId, "backdrop")}
               alt=""
               className="aspect-video w-full rounded-lg object-cover"
             />
@@ -77,14 +77,14 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
 
           <div className="flex flex-col gap-1">
             <Slider
-              aria-label={t('screens.videoRemote.whereTheFilmIsUpTo')}
+              aria-label={t("screens.videoRemote.whereTheFilmIsUpTo")}
               value={positionSeconds}
               max={Math.max(watching?.durationSeconds ?? 0, 1)}
               step={1}
               disabled={watching === null}
               valueLabel={formatDuration}
               onValueCommit={(seconds: number) => {
-                send({ kind: 'seek', positionSeconds: seconds });
+                send({ kind: "seek", positionSeconds: seconds });
               }}
             />
             <div className="flex justify-between font-mono text-xs text-muted tabular-nums">
@@ -100,10 +100,10 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
               variant="ghost"
               size="lg"
               icon={BackIcon}
-              label={t('screens.videoRemote.backBACKBYSeconds', { BACK_BY: A_STEP.toString() })}
+              label={t("screens.videoRemote.backBACKBYSeconds", { BACK_BY: A_STEP.toString() })}
               disabled={watching === null}
               onClick={() => {
-                send({ kind: 'skip', seconds: -A_STEP });
+                send({ kind: "skip", seconds: -A_STEP });
               }}
             />
 
@@ -112,10 +112,10 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
               size="xl"
               shape="pill"
               icon={isPlaying ? PauseIcon : PlayIcon}
-              label={isPlaying ? t('common.pause') : t('common.play')}
+              label={isPlaying ? t("common.pause") : t("common.play")}
               disabled={watching === null}
               onClick={() => {
-                send({ kind: isPlaying ? 'pause' : 'resume' });
+                send({ kind: isPlaying ? "pause" : "resume" });
               }}
             />
 
@@ -123,10 +123,10 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
               variant="ghost"
               size="lg"
               icon={ForwardIcon}
-              label={t('screens.videoRemote.onONBYSeconds', { ON_BY: A_STEP.toString() })}
+              label={t("screens.videoRemote.onONBYSeconds", { ON_BY: A_STEP.toString() })}
               disabled={watching === null}
               onClick={() => {
-                send({ kind: 'skip', seconds: A_STEP });
+                send({ kind: "skip", seconds: A_STEP });
               }}
             />
 
@@ -135,9 +135,9 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
                 variant="ghost"
                 size="lg"
                 icon={NextIcon}
-                label={t('common.nextEpisode')}
+                label={t("common.nextEpisode")}
                 onClick={() => {
-                  send({ kind: 'next' });
+                  send({ kind: "next" });
                 }}
               />
             ) : null}
@@ -153,13 +153,13 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
                   return;
                 }
 
-                send({ kind: 'stop' });
+                send({ kind: "stop" });
                 release();
                 onClose();
                 onPlayHere(watching.mediaId, positionSeconds);
               }}
             >
-              {t('common.playHere')}
+              {t("common.playHere")}
             </Button>
 
             <Button
@@ -167,12 +167,12 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
               icon={StopIcon}
               className="flex-1"
               onClick={() => {
-                send({ kind: 'stop' });
+                send({ kind: "stop" });
                 release();
                 onClose();
               }}
             >
-              {t('common.stop')}
+              {t("common.stop")}
             </Button>
           </div>
         </div>
@@ -181,6 +181,6 @@ const VideoRemote = ({ isOpen, onClose, onPlayHere }: VideoRemoteProps) => {
   );
 };
 
-VideoRemote.displayName = 'VideoRemote';
+VideoRemote.displayName = "VideoRemote";
 
 export { VideoRemote };

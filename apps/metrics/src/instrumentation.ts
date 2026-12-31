@@ -1,4 +1,4 @@
-import { A_DAY } from '@ValenceMetrics/stats/A_DAY';
+import { A_DAY } from "@ValenceMetrics/stats/A_DAY";
 
 /**
  * Brings the database up to date as the server starts, before it answers anything, then forgets
@@ -10,19 +10,19 @@ import { A_DAY } from '@ValenceMetrics/stats/A_DAY';
  * @returns Once the migrations have run, or straight away outside Node or without a database.
  */
 const register = async (): Promise<void> => {
-  if (process.env.NEXT_RUNTIME !== 'nodejs') {
+  if (process.env.NEXT_RUNTIME !== "nodejs") {
     return;
   }
 
-  const { isWithoutADatabase } = await import('@ValenceMetrics/db/isWithoutADatabase');
+  const { isWithoutADatabase } = await import("@ValenceMetrics/db/isWithoutADatabase");
 
   if (isWithoutADatabase()) {
     return;
   }
 
-  const { migrateDatabase } = await import('@ValenceMetrics/db/migrateDatabase');
-  const { openDatabase } = await import('@ValenceMetrics/db/openDatabase');
-  const { forgetQuietInstalls } = await import('@ValenceMetrics/reports/forgetQuietInstalls');
+  const { migrateDatabase } = await import("@ValenceMetrics/db/migrateDatabase");
+  const { openDatabase } = await import("@ValenceMetrics/db/openDatabase");
+  const { forgetQuietInstalls } = await import("@ValenceMetrics/reports/forgetQuietInstalls");
 
   await migrateDatabase();
 

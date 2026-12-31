@@ -8,7 +8,7 @@ type CursorStop = {
 
 type SceneCursorProps = {
   path: readonly CursorStop[];
-  look?: 'pointer' | 'drag';
+  look?: "pointer" | "drag";
 };
 
 export type { CursorStop, SceneCursorProps };

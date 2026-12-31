@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 /**
  * The shape of what this process answers the window with after asking for a passkey: what came of
@@ -11,10 +11,10 @@ import { z } from 'zod';
  * @returns The schema.
  */
 const aPasskeyReply = <Done extends z.ZodType>(done: Done) =>
-  z.discriminatedUnion('kind', [
-    z.object({ kind: z.literal('done'), done }),
-    z.object({ kind: z.literal('cancelled') }),
-    z.object({ kind: z.literal('failed'), reason: z.string() }),
+  z.discriminatedUnion("kind", [
+    z.object({ kind: z.literal("done"), done }),
+    z.object({ kind: z.literal("cancelled") }),
+    z.object({ kind: z.literal("failed"), reason: z.string() }),
   ]);
 
 export { aPasskeyReply };

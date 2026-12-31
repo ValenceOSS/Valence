@@ -1,4 +1,4 @@
-import { buildRouter } from '@ValenceScreens/routes/buildRouter';
+import { buildRouter } from "@ValenceScreens/routes/buildRouter";
 
 /**
  * Loads the code behind every page of the application, before any test waits for a page to draw.

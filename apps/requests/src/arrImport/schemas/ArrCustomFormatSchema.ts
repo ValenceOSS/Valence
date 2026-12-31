@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { ArrFieldsSchema } from '@ValenceRequests/arrImport/schemas/ArrFieldsSchema';
+import { z } from "zod";
+import { ArrFieldsSchema } from "@ValenceRequests/arrImport/schemas/ArrFieldsSchema";
 
 const ArrCustomFormatSchema = z.object({
   id: z.number().int(),
@@ -7,7 +7,7 @@ const ArrCustomFormatSchema = z.object({
   specifications: z
     .array(
       z.object({
-        name: z.string().default(''),
+        name: z.string().default(""),
         implementation: z.string(),
         negate: z.boolean().default(false),
         required: z.boolean().default(false),

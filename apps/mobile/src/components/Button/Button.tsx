@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
-import type { AccessibilityActionEvent } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { spareBesideOf } from '@ValenceMobile/components/Button/spareBesideOf';
-import type { ButtonProps } from './Button.types';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { useState } from "react";
+import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+import type { AccessibilityActionEvent } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { spareBesideOf } from "@ValenceMobile/components/Button/spareBesideOf";
+import type { ButtonProps } from "./Button.types";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -25,12 +25,12 @@ const ICON_SIZE = 18;
 
 const styles = StyleSheet.create({
   bare: {},
-  bright: { alignItems: 'center', borderRadius: 12, paddingHorizontal: 18, paddingVertical: 12 },
+  bright: { alignItems: "center", borderRadius: 12, paddingHorizontal: 18, paddingVertical: 12 },
   brightWord: { fontSize: 16, fontFamily: FONTS.sans.semibold },
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   ghost: {
-    alignItems: 'center',
-    alignSelf: 'center',
+    alignItems: "center",
+    alignSelf: "center",
     borderRadius: 999,
     paddingHorizontal: 18,
     paddingVertical: 11,
@@ -40,19 +40,19 @@ const styles = StyleSheet.create({
   hidden: { opacity: 0 },
   pressed: { opacity: 0.75 },
   pressedBare: { opacity: 0.9 },
-  quiet: { alignItems: 'center', paddingVertical: 12 },
+  quiet: { alignItems: "center", paddingVertical: 12 },
   quietWord: { fontSize: 15, fontFamily: FONTS.sans.semibold },
-  said: { alignItems: 'center', flexDirection: 'row', gap: 8 },
+  said: { alignItems: "center", flexDirection: "row", gap: 8 },
   spinning: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  wide: { alignSelf: 'stretch' },
+  wide: { alignSelf: "stretch" },
 });
 
 /**
@@ -107,7 +107,7 @@ const Button = ({
   onPress,
   onLongPress,
   heldLabel,
-  tone = 'bold',
+  tone = "bold",
   icon,
   fills = false,
   holdsStill = false,
@@ -126,11 +126,11 @@ const Button = ({
   const [scale] = useState(() => new Animated.Value(1));
   const [lit] = useState(() => new Animated.Value(1));
   const [isPressed, setIsPressed] = useState(false);
-  const isBold = tone === 'bold';
-  const isBright = tone === 'bright' || isBold;
-  const isGhost = tone === 'ghost';
-  const isBare = tone === 'bare';
-  const filled = isBold ? colours.text : '#ffffff';
+  const isBold = tone === "bold";
+  const isBright = tone === "bright" || isBold;
+  const isGhost = tone === "ghost";
+  const isBare = tone === "bare";
+  const filled = isBold ? colours.text : "#ffffff";
   const said = isDestructive
     ? colours.danger
     : isGhost
@@ -138,7 +138,7 @@ const Button = ({
       : isBold
         ? colours.surface
         : isBright
-          ? '#000000'
+          ? "#000000"
           : colours.accent;
   const look = (isHeld: boolean) => [
     isBare ? styles.bare : isGhost ? styles.ghost : isBright ? styles.bright : styles.quiet,
@@ -214,10 +214,10 @@ const Button = ({
   };
 
   const actions = [
-    ...(dismissal === undefined ? [] : [{ name: 'dismiss', label: dismissal.label }]),
+    ...(dismissal === undefined ? [] : [{ name: "dismiss", label: dismissal.label }]),
     ...(onLongPress === undefined || heldLabel === undefined
       ? []
-      : [{ name: 'longpress', label: heldLabel }]),
+      : [{ name: "longpress", label: heldLabel }]),
   ];
 
   return (
@@ -246,11 +246,11 @@ const Button = ({
         : {
             accessibilityActions: actions,
             onAccessibilityAction: ({ nativeEvent }: AccessibilityActionEvent) => {
-              if (nativeEvent.actionName === 'dismiss') {
+              if (nativeEvent.actionName === "dismiss") {
                 dismissal?.onDismiss();
               }
 
-              if (nativeEvent.actionName === 'longpress') {
+              if (nativeEvent.actionName === "longpress") {
                 onLongPress?.();
               }
             },
@@ -261,6 +261,6 @@ const Button = ({
   );
 };
 
-Button.displayName = 'Button';
+Button.displayName = "Button";
 
 export { Button };

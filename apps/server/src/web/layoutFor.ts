@@ -1,6 +1,6 @@
-import type { Layout } from '@ValenceCore/functions/Layout';
-import { runsTheWebApp } from '@ValenceCore/functions/runsTheWebApp';
-import { isATvBrowser } from '@ValenceServer/web/isATvBrowser';
+import type { Layout } from "@ValenceCore/functions/Layout";
+import { runsTheWebApp } from "@ValenceCore/functions/runsTheWebApp";
+import { isATvBrowser } from "@ValenceServer/web/isATvBrowser";
 
 /**
  * Which layout a browser is shown: what somebody chose, where they chose, and otherwise the TV
@@ -13,11 +13,11 @@ import { isATvBrowser } from '@ValenceServer/web/isATvBrowser';
  * @returns The layout.
  */
 const layoutFor = (userAgent: string | undefined, chosen: string | undefined): Layout => {
-  if (chosen === 'tv' || (chosen === 'web' && runsTheWebApp(userAgent ?? ''))) {
+  if (chosen === "tv" || (chosen === "web" && runsTheWebApp(userAgent ?? ""))) {
     return chosen;
   }
 
-  return isATvBrowser(userAgent) ? 'tv' : 'web';
+  return isATvBrowser(userAgent) ? "tv" : "web";
 };
 
 export { layoutFor };

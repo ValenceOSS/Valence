@@ -1,6 +1,6 @@
-import { isMyAsk } from '@ValenceContracts/functions/isMyAsk';
-import type { Me } from '@ValenceContracts/functions/isMyAsk';
-import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle';
+import { isMyAsk } from "@ValenceContracts/functions/isMyAsk";
+import type { Me } from "@ValenceContracts/functions/isMyAsk";
+import type { CatalogueStanding } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * Whether whoever is looking can add themselves to the request a title has, wherever the title
@@ -13,7 +13,7 @@ import type { CatalogueStanding } from '@ValenceContracts/schemas/CatalogueTitle
  */
 const mayJoinTheRequest = (standing: CatalogueStanding, me: Me | null): boolean =>
   standing.requestId !== null &&
-  standing.requestState !== 'refused' &&
+  standing.requestState !== "refused" &&
   (standing.askedBy ?? []).length > 0 &&
   me !== null &&
   !(standing.askedBy ?? []).some((asker) => isMyAsk(asker, me));

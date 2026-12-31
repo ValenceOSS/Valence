@@ -1,23 +1,23 @@
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import type { SpinnerStatus } from '@ValenceLabs/core/components/Spinner/Spinner.types';
-import { t } from '@ValenceI18n/t';
-import type { StepTrailMarkKind } from '@ValenceScreens/components/StepTrail/StepTrail.types';
-import type { StepTrailMarkProps } from './StepTrailMark.types';
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import type { SpinnerStatus } from "@ValenceLabs/core/components/Spinner/Spinner.types";
+import { t } from "@ValenceI18n/t";
+import type { StepTrailMarkKind } from "@ValenceScreens/components/StepTrail/StepTrail.types";
+import type { StepTrailMarkProps } from "./StepTrailMark.types";
 
 const WORDS: Readonly<Record<StepTrailMarkKind, string>> = {
-  done: t('common.done'),
-  current: t('common.running'),
-  failed: t('common.failed'),
-  waiting: t('common.waiting'),
-  locked: t('common.waiting'),
+  done: t("common.done"),
+  current: t("common.running"),
+  failed: t("common.failed"),
+  waiting: t("common.waiting"),
+  locked: t("common.waiting"),
 };
 
 const STATUSES: Readonly<Record<StepTrailMarkKind, SpinnerStatus>> = {
-  done: 'done',
-  current: 'running',
-  failed: 'failed',
-  waiting: 'pending',
-  locked: 'pending',
+  done: "done",
+  current: "running",
+  failed: "failed",
+  waiting: "pending",
+  locked: "pending",
 };
 
 /**
@@ -35,6 +35,6 @@ const StepTrailMark = ({ kind }: StepTrailMarkProps) => (
   </span>
 );
 
-StepTrailMark.displayName = 'StepTrailMark';
+StepTrailMark.displayName = "StepTrailMark";
 
 export { StepTrailMark };

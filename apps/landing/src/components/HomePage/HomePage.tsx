@@ -1,17 +1,17 @@
-import { DesktopShot } from '@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot';
-import { PhoneShot } from '@ValenceLanding/components/HomePage/components/PhoneShot/PhoneShot';
-import { HomeCompare } from '@ValenceLanding/components/HomePage/components/HomeCompare/HomeCompare';
-import { HomeDownloads } from '@ValenceLanding/components/HomePage/components/HomeDownloads/HomeDownloads';
-import { HomeFeatures } from '@ValenceLanding/components/HomePage/components/HomeFeatures/HomeFeatures';
-import { HomeStack } from '@ValenceLanding/components/HomePage/components/HomeStack/HomeStack';
-import { SiteStart } from '@ValenceUI/SiteStart';
-import { SiteFooter } from '@ValenceUI/SiteFooter';
-import { LandingLink } from '@ValenceLanding/components/LandingLink/LandingLink';
-import { HomeNav } from '@ValenceLanding/components/HomePage/components/HomeNav/HomeNav';
-import { HomeIntro } from '@ValenceLanding/components/HomePage/components/HomeIntro/HomeIntro';
-import { DitherGradient } from '@ValenceUI/DitherGradient';
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
-import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
+import { DesktopShot } from "@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot";
+import { PhoneShot } from "@ValenceLanding/components/HomePage/components/PhoneShot/PhoneShot";
+import { HomeCompare } from "@ValenceLanding/components/HomePage/components/HomeCompare/HomeCompare";
+import { HomeDownloads } from "@ValenceLanding/components/HomePage/components/HomeDownloads/HomeDownloads";
+import { HomeFeatures } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HomeFeatures";
+import { HomeStack } from "@ValenceLanding/components/HomePage/components/HomeStack/HomeStack";
+import { SiteStart } from "@ValenceUI/SiteStart";
+import { SiteFooter } from "@ValenceUI/SiteFooter";
+import { LandingLink } from "@ValenceLanding/components/LandingLink/LandingLink";
+import { HomeNav } from "@ValenceLanding/components/HomePage/components/HomeNav/HomeNav";
+import { HomeIntro } from "@ValenceLanding/components/HomePage/components/HomeIntro/HomeIntro";
+import { DitherGradient } from "@ValenceUI/DitherGradient";
+import { useMatchesMedia } from "@ValenceUI/useMatchesMedia";
+import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
 
@@ -24,7 +24,7 @@ const HERO_STOPS = DITHER_STOPS.toReversed();
  * servers, then a short call to get started, and the footer closes the page.
  */
 const HomePage = () => {
-  const isCoarse = !useMatchesMedia('(pointer: fine)');
+  const isCoarse = !useMatchesMedia("(pointer: fine)");
 
   return (
     <>
@@ -69,6 +69,6 @@ const HomePage = () => {
   );
 };
 
-HomePage.displayName = 'HomePage';
+HomePage.displayName = "HomePage";
 
 export { HomePage };

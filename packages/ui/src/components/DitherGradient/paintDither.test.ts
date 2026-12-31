@@ -1,13 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { paintDither } from '@ValenceUI/DitherGradient/paintDither';
+import { describe, expect, it } from "vitest";
+import { paintDither } from "@ValenceUI/DitherGradient/paintDither";
 
-describe('paintDither', () => {
-  it('paints every pixel opaque', () => {
+describe("paintDither", () => {
+  it("paints every pixel opaque", () => {
     const image = {
       width: 2,
       height: 2,
       data: new Uint8ClampedArray(16),
-      colorSpace: 'srgb' as const,
+      colorSpace: "srgb" as const,
     };
 
     paintDither(image, 0);

@@ -1,5 +1,5 @@
-import type { Collection, CollectionSubject } from '@ValenceContracts/schemas/Collection';
-import type { TitleRules } from '@ValenceContracts/schemas/SmartRules';
+import type { Collection, CollectionSubject } from "@ValenceContracts/schemas/Collection";
+import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
 
 type CollectionEditDialogProps = {
   isOpen: boolean;

@@ -1,18 +1,18 @@
-import { avatarStyles } from './avatarStyles';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Avatar as BaseAvatar } from '@base-ui/react/avatar';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { countText } from '@ValenceLabs/core/components/Sidebar/countText';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import type { AvatarProps, AvatarStatus } from './Avatar.types';
-import { colourOf } from './colourOf';
-import { initialsOf } from './initialsOf';
+import { avatarStyles } from "./avatarStyles";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Avatar as BaseAvatar } from "@base-ui/react/avatar";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { countText } from "@ValenceLabs/core/components/Sidebar/countText";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import type { AvatarProps, AvatarStatus } from "./Avatar.types";
+import { colourOf } from "./colourOf";
+import { initialsOf } from "./initialsOf";
 
 const STATUS_WORDS: Record<AvatarStatus, string> = {
-  online: 'Online',
-  away: 'Away',
-  busy: 'Busy',
-  offline: 'Offline',
+  online: "Online",
+  away: "Away",
+  busy: "Busy",
+  offline: "Offline",
 };
 
 /** A person or server drawn as their picture, or their initials on their colour until it loads or where there's none, with an optional status dot and count, named on hover since the name itself isn't shown. */
@@ -22,8 +22,8 @@ const Avatar = ({
   src = null,
   initials,
   colour,
-  size = 'md',
-  shape = 'round',
+  size = "md",
+  shape = "round",
   tooltip = true,
   status,
   statusLabel,
@@ -35,7 +35,7 @@ const Avatar = ({
   const statusWords = status === undefined ? undefined : (statusLabel ?? STATUS_WORDS[status]);
   const counted = count !== undefined && count > 0;
   const countWords = counted ? (countLabel ?? `${count} new`) : undefined;
-  const said = [label ?? name, statusWords, countWords].filter(Boolean).join(', ');
+  const said = [label ?? name, statusWords, countWords].filter(Boolean).join(", ");
   const face = (
     <BaseAvatar.Root
       className={cn(avatarStyles({ size, shape }), className)}
@@ -44,7 +44,7 @@ const Avatar = ({
       role="img"
       aria-label={said}
       ref={(el) => {
-        if (el !== null) el.style.setProperty('--avatar', colour ?? colourOf(name));
+        if (el !== null) el.style.setProperty("--avatar", colour ?? colourOf(name));
       }}
     >
       <span
@@ -86,6 +86,6 @@ const Avatar = ({
   );
   return tooltip ? <Tooltip label={said}>{face}</Tooltip> : face;
 };
-Avatar.displayName = 'Avatar';
+Avatar.displayName = "Avatar";
 
 export { Avatar };

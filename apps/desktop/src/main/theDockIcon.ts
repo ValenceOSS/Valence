@@ -1,5 +1,5 @@
-import { join } from 'node:path';
-import { app } from 'electron';
+import { join } from "node:path";
+import { app } from "electron";
 
 /**
  * Puts Valence's icon in the dock, for the platform that takes it from the running application rather
@@ -25,7 +25,7 @@ const theDockIcon = (): void => {
     return;
   }
 
-  app.dock?.setIcon(join(app.getAppPath(), 'build/icon-dev.png'));
+  app.dock?.setIcon(join(app.getAppPath(), "build/icon-dev.png"));
 };
 
 export { theDockIcon };

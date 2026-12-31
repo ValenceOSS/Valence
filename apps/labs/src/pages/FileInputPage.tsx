@@ -1,14 +1,14 @@
-import { FolderOpen, Image } from '@keyline-icons/react';
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { FolderOpen, Image } from "@keyline-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const useFakeUpload = () => {
   const [progress, setProgress] = useState<number | undefined>(undefined);
@@ -65,7 +65,7 @@ const PerFile = () => {
     </FileInput>
   );
 };
-PerFile.displayName = 'PerFile';
+PerFile.displayName = "PerFile";
 
 const Uploading = () => {
   const btn = useFakeUpload();
@@ -125,7 +125,7 @@ const Uploading = () => {
     </>
   );
 };
-Uploading.displayName = 'Uploading';
+Uploading.displayName = "Uploading";
 
 const FileInputPage = () => {
   const [busy, setBusy] = useState(false);
@@ -208,7 +208,7 @@ const FileInputPage = () => {
               accept=".srt,.vtt,.ass"
               onReject={(f) =>
                 setRejected(
-                  `${f.map((x) => x.name).join(', ')} ${f.length === 1 ? "isn't a" : "aren't"} subtitle file${f.length === 1 ? '' : 's'}.`,
+                  `${f.map((x) => x.name).join(", ")} ${f.length === 1 ? "isn't a" : "aren't"} subtitle file${f.length === 1 ? "" : "s"}.`,
                 )
               }
               onFilesChange={() => setRejected(null)}
@@ -238,11 +238,11 @@ const FileInputPage = () => {
         note="With a name and required, Form refuses to submit until a file is chosen, and the box turns red."
       >
         <Demo title="Required">
-          <Form onFormSubmit={() => setSent('Uploaded.')}>
+          <Form onFormSubmit={() => setSent("Uploaded.")}>
             <Field
               name="poster"
               label="Poster"
-              messages={{ valueMissing: 'Choose a poster image.' }}
+              messages={{ valueMissing: "Choose a poster image." }}
             >
               <FileInput
                 look="field"
@@ -263,6 +263,6 @@ const FileInputPage = () => {
     </>
   );
 };
-FileInputPage.displayName = 'FileInputPage';
+FileInputPage.displayName = "FileInputPage";
 
 export { FileInputPage };

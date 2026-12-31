@@ -1,3 +1,3 @@
-type JsonFieldType = 'text' | 'integer' | 'number' | 'boolean';
+type JsonFieldType = "text" | "integer" | "number" | "boolean";
 
 export type { JsonFieldType };

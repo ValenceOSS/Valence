@@ -1,38 +1,38 @@
-import { useState } from 'react';
-import type { FocusEvent } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { hasFinePointer } from '@ValenceUI/hasFinePointer';
-import { Badge } from '@ValenceUI/Badge';
-import { Check as CheckIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { Tooltip } from '@ValenceUI/Tooltip';
-import { OriginMark } from '@ValenceUI/OriginMark';
-import { CountMark } from '@ValenceUI/CountMark';
-import { CardStatus } from './components/CardStatus/CardStatus';
-import { MonogramArt } from '@ValenceUI/MonogramArt';
-import { revealTransition } from '@ValenceUI/animations/reveal';
-import { CARD_HOVER, CARD_PRESS } from '@ValenceUI/animations/motion';
-import { WatchedBar } from '@ValenceUI/WatchedBar';
-import { Link } from '@ValenceUI/Link';
-import type { MediaCardProps, MediaCardShape } from './MediaCard.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import type { FocusEvent } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { hasFinePointer } from "@ValenceUI/hasFinePointer";
+import { Badge } from "@ValenceUI/Badge";
+import { Check as CheckIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceUI/Icon";
+import { Tooltip } from "@ValenceUI/Tooltip";
+import { OriginMark } from "@ValenceUI/OriginMark";
+import { CountMark } from "@ValenceUI/CountMark";
+import { CardStatus } from "./components/CardStatus/CardStatus";
+import { MonogramArt } from "@ValenceUI/MonogramArt";
+import { revealTransition } from "@ValenceUI/animations/reveal";
+import { CARD_HOVER, CARD_PRESS } from "@ValenceUI/animations/motion";
+import { WatchedBar } from "@ValenceUI/WatchedBar";
+import { Link } from "@ValenceUI/Link";
+import type { MediaCardProps, MediaCardShape } from "./MediaCard.types";
+import { t } from "@ValenceI18n/t";
 
 const METER_TONES = {
-  busy: ['bg-busy/25', 'bg-busy'],
-  accent: ['bg-accent/25', 'bg-accent'],
-  success: ['bg-success/25', 'bg-success'],
-  highlight: ['bg-highlight/25', 'bg-highlight'],
-  danger: ['bg-danger/25', 'bg-danger'],
-  quiet: ['bg-on-scrim/20', 'bg-on-scrim/50'],
-  gap: ['bg-on-scrim/20', 'bg-success'],
+  busy: ["bg-busy/25", "bg-busy"],
+  accent: ["bg-accent/25", "bg-accent"],
+  success: ["bg-success/25", "bg-success"],
+  highlight: ["bg-highlight/25", "bg-highlight"],
+  danger: ["bg-danger/25", "bg-danger"],
+  quiet: ["bg-on-scrim/20", "bg-on-scrim/50"],
+  gap: ["bg-on-scrim/20", "bg-success"],
 } as const;
 
 const SHAPE_CLASSES: Record<MediaCardShape, string> = {
-  poster: 'aspect-[2/3]',
-  wide: 'aspect-video',
-  book: 'aspect-[2/3]',
-  square: 'aspect-square',
+  poster: "aspect-[2/3]",
+  wide: "aspect-video",
+  book: "aspect-[2/3]",
+  square: "aspect-square",
 };
 
 const MOST_MARKS = 3;
@@ -98,8 +98,8 @@ const MediaCard = ({
   countLabel,
   imageUrl,
   logoUrl,
-  shape = 'poster',
-  emphasis = 'standard',
+  shape = "poster",
+  emphasis = "standard",
   watchedFraction,
   meter,
   onSelect,
@@ -114,15 +114,15 @@ const MediaCard = ({
   const drawnMarks = marks.length > MOST_MARKS ? marks.slice(0, MOST_MARKS - 1) : marks;
   const marksLeftOut = marks.length - drawnMarks.length;
   const prefersReducedMotion = useReducedMotionConfig();
-  const isLead = emphasis === 'lead';
-  const isBook = shape === 'book';
+  const isLead = emphasis === "lead";
+  const isBook = shape === "book";
   const [canHover] = useState(hasFinePointer);
   const [isLogoMissing, setIsLogoMissing] = useState(false);
   const [missingImageUrl, setMissingImageUrl] = useState<string | null>(null);
   const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
   const focusProps = {
     onFocus: (event: FocusEvent<HTMLElement>) => {
-      setIsKeyboardFocused(event.currentTarget.matches(':focus-visible'));
+      setIsKeyboardFocused(event.currentTarget.matches(":focus-visible"));
     },
     onBlur: () => {
       setIsKeyboardFocused(false);
@@ -140,26 +140,26 @@ const MediaCard = ({
     transition: revealTransition(prefersReducedMotion),
   };
   const face = cn(
-    'group flex w-full flex-col gap-3 rounded-md text-start outline-none',
-    isBook ? 'valence-book-card' : '',
-    'focus-visible:focus-ring',
+    "group flex w-full flex-col gap-3 rounded-md text-start outline-none",
+    isBook ? "valence-book-card" : "",
+    "focus-visible:focus-ring",
     className,
   );
   const body = (
     <>
-      <span className={isBook ? 'valence-book' : 'contents'}>
-        <span className={isBook ? 'valence-book__body' : 'contents'}>
+      <span className={isBook ? "valence-book" : "contents"}>
+        <span className={isBook ? "valence-book__body" : "contents"}>
           {isBook ? <span aria-hidden className="valence-book__back" /> : null}
           {isBook ? <span aria-hidden className="valence-book__pages" /> : null}
           <span
             className={cn(
-              'relative block overflow-hidden bg-card',
-              'shadow-[var(--shadow-artwork)] ring-1 ring-line',
-              'transition-shadow duration-[var(--duration-base)] ease-[var(--ease-out)]',
+              "relative block overflow-hidden bg-card",
+              "shadow-[var(--shadow-artwork)] ring-1 ring-line",
+              "transition-shadow duration-[var(--duration-base)] ease-[var(--ease-out)]",
               isStill
-                ? ''
-                : 'motion-reduce:transition-none hover-hover:group-hover:shadow-[var(--shadow-artwork-raised)]',
-              isBook ? 'valence-book__cover rounded-s-[3px] rounded-e-md' : 'rounded-md',
+                ? ""
+                : "motion-reduce:transition-none hover-hover:group-hover:shadow-[var(--shadow-artwork-raised)]",
+              isBook ? "valence-book__cover rounded-s-[3px] rounded-e-md" : "rounded-md",
               SHAPE_CLASSES[shape],
             )}
           >
@@ -186,11 +186,11 @@ const MediaCard = ({
                     setMissingImageUrl(imageUrl);
                   }}
                   className={cn(
-                    'relative h-full w-full',
-                    fitsWhole ? 'object-contain drop-shadow-lg' : 'object-cover',
+                    "relative h-full w-full",
+                    fitsWhole ? "object-contain drop-shadow-lg" : "object-cover",
                     isBook || isStill
-                      ? ''
-                      : 'transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none hover-hover:group-hover:scale-[1.04]',
+                      ? ""
+                      : "transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none hover-hover:group-hover:scale-[1.04]",
                   )}
                 />
               </>
@@ -203,11 +203,11 @@ const MediaCard = ({
             {badges.length === 0 ? null : (
               <span className="absolute start-3 top-3 flex flex-wrap gap-1.5">
                 {badges.map((badge) =>
-                  typeof badge === 'string' ? (
+                  typeof badge === "string" ? (
                     <Badge key={badge} tone="solid">
                       {badge}
                     </Badge>
-                  ) : 'hint' in badge ? (
+                  ) : "hint" in badge ? (
                     <Tooltip key={badge.label} label={badge.hint}>
                       <span role="img" aria-label={badge.hint} className="inline-flex">
                         <Badge tone="solid">{badge.label}</Badge>
@@ -248,7 +248,7 @@ const MediaCard = ({
                     aria-label={countLabel ?? count.toString()}
                     className="flex items-center justify-center rounded-es-lg bg-on-scrim px-3 py-1 text-xs font-bold tabular-nums text-shade"
                   >
-                    {count > 99 ? '99+' : count.toString()}
+                    {count > 99 ? "99+" : count.toString()}
                   </span>
                 </Tooltip>
               </span>
@@ -278,7 +278,7 @@ const MediaCard = ({
                     {marksLeftOut === 0 ? null : (
                       <CountMark
                         count={marksLeftOut}
-                        label={t('ui.mediaCard.countMoreServersHaveIt', { count: marksLeftOut })}
+                        label={t("ui.mediaCard.countMoreServersHaveIt", { count: marksLeftOut })}
                         className="ring-2 ring-shade"
                       />
                     )}
@@ -293,10 +293,10 @@ const MediaCard = ({
 
             {watchedFraction === undefined || watchedFraction < 1 ? null : (
               <span className="absolute bottom-3 end-3">
-                <Tooltip label={t('common.watched')}>
+                <Tooltip label={t("common.watched")}>
                   <span
                     role="img"
-                    aria-label={t('common.watched')}
+                    aria-label={t("common.watched")}
                     className="flex size-6 items-center justify-center rounded-full bg-success text-surface"
                   >
                     <Icon of={CheckIcon} size={14} />
@@ -314,12 +314,12 @@ const MediaCard = ({
                 >
                   <span
                     className={cn(
-                      'block h-1.5 w-full transition-[height] duration-[var(--duration-fast)] ease-[var(--ease-out)] group-hover/meter:h-2',
+                      "block h-1.5 w-full transition-[height] duration-[var(--duration-fast)] ease-[var(--ease-out)] group-hover/meter:h-2",
                       METER_TONES[meter.tone][0],
                     )}
                   >
                     <span
-                      className={cn('block h-full', METER_TONES[meter.tone][1])}
+                      className={cn("block h-full", METER_TONES[meter.tone][1])}
                       style={{
                         width: `${(Math.min(Math.max(meter.fraction, 0), 1) * 100).toString()}%`,
                       }}
@@ -373,7 +373,7 @@ const MediaCard = ({
         {...focusProps}
         className="block w-full rounded-md"
       >
-        <motion.span {...motionProps} className={cn(face, 'focus-visible:outline-none')}>
+        <motion.span {...motionProps} className={cn(face, "focus-visible:outline-none")}>
           {body}
         </motion.span>
       </Link>
@@ -393,6 +393,6 @@ const MediaCard = ({
   );
 };
 
-MediaCard.displayName = 'MediaCard';
+MediaCard.displayName = "MediaCard";
 
 export { MediaCard };

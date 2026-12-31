@@ -1,11 +1,11 @@
-import { cn } from '@ValenceUI/cn';
-import { ageRatingOf } from '@ValenceCore/functions/ageRatingOf';
-import { RATING_PICTURES } from './RATING_PICTURES';
-import type { AgeRatingProps } from './AgeRating.types';
+import { cn } from "@ValenceUI/cn";
+import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
+import { RATING_PICTURES } from "./RATING_PICTURES";
+import type { AgeRatingProps } from "./AgeRating.types";
 
 const SIZES = {
-  sm: 'h-6',
-  md: 'h-8',
+  sm: "h-6",
+  md: "h-8",
 } as const;
 
 /**
@@ -18,7 +18,7 @@ const SIZES = {
  * @param size - How large it stands.
  * @param className - Extra classes for the caller's own layout.
  */
-const AgeRating = ({ certification, region, size = 'sm', className }: AgeRatingProps) => {
+const AgeRating = ({ certification, region, size = "sm", className }: AgeRatingProps) => {
   const rating = ageRatingOf(region, certification);
 
   if (rating.picture === null) {
@@ -27,7 +27,7 @@ const AgeRating = ({ certification, region, size = 'sm', className }: AgeRatingP
         role="img"
         aria-label={rating.label}
         className={cn(
-          'inline-flex shrink-0 select-none items-center justify-center rounded-md border border-current/60 px-2 text-[0.65rem] font-semibold leading-none tracking-[0.12em] uppercase text-current',
+          "inline-flex shrink-0 select-none items-center justify-center rounded-md border border-current/60 px-2 text-[0.65rem] font-semibold leading-none tracking-[0.12em] uppercase text-current",
           SIZES[size],
           className,
         )}
@@ -42,11 +42,11 @@ const AgeRating = ({ certification, region, size = 'sm', className }: AgeRatingP
       src={RATING_PICTURES[rating.picture]}
       alt={rating.label}
       draggable={false}
-      className={cn('w-auto shrink-0 select-none object-contain', SIZES[size], className)}
+      className={cn("w-auto shrink-0 select-none object-contain", SIZES[size], className)}
     />
   );
 };
 
-AgeRating.displayName = 'AgeRating';
+AgeRating.displayName = "AgeRating";
 
 export { AgeRating };

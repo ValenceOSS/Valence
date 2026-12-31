@@ -1,19 +1,19 @@
-import { Check, Plus, Podcast } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { followPodcast } from '@ValenceClient/podcasts/fetchPodcasts';
-import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
-import { podcastQueries } from '@ValenceClient/query/podcastQueries';
-import { AEpisodeRow } from '@ValenceMobile/components/AEpisodeRow/AEpisodeRow';
-import { AMusicHead } from '@ValenceMobile/components/AMusicHead/AMusicHead';
-import { AMusicScreen } from '@ValenceMobile/components/AMusicScreen/AMusicScreen';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { APodcastProps } from './APodcast.types';
-import { t } from '@ValenceI18n/t';
+import { Check, Plus, Podcast } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { followPodcast } from "@ValenceClient/podcasts/fetchPodcasts";
+import { usePlayEpisode } from "@ValenceClient/podcasts/usePlayEpisode";
+import { podcastQueries } from "@ValenceClient/query/podcastQueries";
+import { AEpisodeRow } from "@ValenceMobile/components/AEpisodeRow/AEpisodeRow";
+import { AMusicHead } from "@ValenceMobile/components/AMusicHead/AMusicHead";
+import { AMusicScreen } from "@ValenceMobile/components/AMusicScreen/AMusicScreen";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { APodcastProps } from "./APodcast.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A podcast's page, laid out as an album's is: its artwork, who makes it and how many episodes it
@@ -41,7 +41,7 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
   if (read.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <ANothingHere of={Podcast} title={t('common.thatPodcastCouldNotBeRead')} />
+        <ANothingHere of={Podcast} title={t("common.thatPodcastCouldNotBeRead")} />
       </Screen>
     );
   }
@@ -69,10 +69,10 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
       }}
     >
       <AMusicHead
-        kind={t('common.podcast')}
-        detail={[show.author, t('common.count.episodes', { count: episodes.length })]
+        kind={t("common.podcast")}
+        detail={[show.author, t("common.count.episodes", { count: episodes.length })]
           .filter((part) => part !== null)
-          .join(' · ')}
+          .join(" · ")}
         canPlay={next !== undefined}
         onPlay={() => {
           if (next !== undefined) {
@@ -103,13 +103,13 @@ const APodcast = ({ showKey, onBack }: APodcastProps) => {
             });
           }}
         >
-          {isFollowed ? t('common.following') : t('common.follow')}
+          {isFollowed ? t("common.following") : t("common.follow")}
         </Button>
       </AMusicHead>
     </AMusicScreen>
   );
 };
 
-APodcast.displayName = 'APodcast';
+APodcast.displayName = "APodcast";
 
 export { APodcast };

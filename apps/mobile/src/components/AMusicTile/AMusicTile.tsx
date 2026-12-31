@@ -1,18 +1,18 @@
-import { MusicNote } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { AMusicArt } from '@ValenceMobile/components/AMusicArt/AMusicArt';
-import { ACornerWord } from '@ValenceMobile/components/ACornerWord/ACornerWord';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AMusicTileProps } from './AMusicTile.types';
+import { MusicNote } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { AMusicArt } from "@ValenceMobile/components/AMusicArt/AMusicArt";
+import { ACornerWord } from "@ValenceMobile/components/ACornerWord/ACornerWord";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AMusicTileProps } from "./AMusicTile.types";
 
 const SIDE = 148;
 
 const BOOK_TALL = 3 / 2;
 
 const styles = StyleSheet.create({
-  art: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  art: { alignItems: "center", justifyContent: "center", overflow: "hidden" },
   said: { gap: 2 },
   whole: { gap: 8 },
 });
@@ -56,7 +56,7 @@ const AMusicTile = ({
   return (
     <Button
       tone="bare"
-      label={corner === null || isRound ? title : [title, corner.label].join(', ')}
+      label={corner === null || isRound ? title : [title, corner.label].join(", ")}
       onPress={onPress}
       {...(onLongPress === undefined ? {} : { onLongPress })}
     >
@@ -99,6 +99,6 @@ const AMusicTile = ({
   );
 };
 
-AMusicTile.displayName = 'AMusicTile';
+AMusicTile.displayName = "AMusicTile";
 
 export { AMusicTile };

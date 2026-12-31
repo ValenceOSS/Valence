@@ -1,27 +1,27 @@
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { keepFace } from '@ValenceServer/pictures/keepFace';
-import { readFace } from '@ValenceServer/pictures/readFace';
-import { reframeFace } from '@ValenceServer/pictures/reframeFace';
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { keepFace } from "@ValenceServer/pictures/keepFace";
+import { readFace } from "@ValenceServer/pictures/readFace";
+import { reframeFace } from "@ValenceServer/pictures/reframeFace";
 import {
   FACES_COLOURED_AT_ONCE,
   colourFromThePicture,
-} from '@ValenceServer/pictures/colourFromThePicture';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import { MOVING_FACE_TYPES } from '@ValenceServer/pictures/MOVING_FACE_TYPES';
-import { extname } from 'node:path';
-import { and, eq, lt } from 'drizzle-orm';
-import { userProfile } from '#dialect/Schema';
-import { drawAvatar, isAvatarStyle } from '@ValenceServer/profiles/drawAvatar';
+} from "@ValenceServer/pictures/colourFromThePicture";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import { MOVING_FACE_TYPES } from "@ValenceServer/pictures/MOVING_FACE_TYPES";
+import { extname } from "node:path";
+import { and, eq, lt } from "drizzle-orm";
+import { userProfile } from "#dialect/Schema";
+import { drawAvatar, isAvatarStyle } from "@ValenceServer/profiles/drawAvatar";
 import {
   extensionFor,
   whatIsWrongWithThePicture,
-} from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import { PhotoFrameSchema, ProfileColourSchema } from '@ValenceContracts/schemas/ViewerProfile';
-import { HOUSEHOLD_LIMITS, householdPhotoName } from './HouseholdPicture';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { HouseholdRequest } from '@ValenceContracts/schemas/Household';
-import type { Avatar, PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import type { HouseholdService } from './HouseholdService';
+} from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import { PhotoFrameSchema, ProfileColourSchema } from "@ValenceContracts/schemas/ViewerProfile";
+import { HOUSEHOLD_LIMITS, householdPhotoName } from "./HouseholdPicture";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { HouseholdRequest } from "@ValenceContracts/schemas/Household";
+import type { Avatar, PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import type { HouseholdService } from "./HouseholdService";
 
 type HouseholdRow = {
   displayName: string | null;
@@ -59,7 +59,7 @@ const readAvatarChoice = (row: HouseholdRow): Avatar | null => {
     const isMoving = MOVING_FACE_TYPES[extname(row.photoPath)] !== undefined;
 
     return {
-      kind: 'photo',
+      kind: "photo",
       isVideo: isMoving,
       frame: PhotoFrameSchema.nullable().catch(null).parse(row.photoFrame),
       hasFramedPicture: !isMoving,
@@ -68,7 +68,7 @@ const readAvatarChoice = (row: HouseholdRow): Avatar | null => {
 
   if (row.avatarStyle !== null && row.avatarSeed !== null && isAvatarStyle(row.avatarStyle)) {
     return {
-      kind: 'drawn',
+      kind: "drawn",
       style: row.avatarStyle,
       seed: row.avatarSeed,
       ...(row.avatarOnColour === true ? { isOnColour: true } : {}),
@@ -87,7 +87,7 @@ const readAvatarChoice = (row: HouseholdRow): Avatar | null => {
  * @returns The columns to write, or nothing where the picture is not being changed.
  */
 const avatarColumns = (
-  avatar: HouseholdRequest['avatar'],
+  avatar: HouseholdRequest["avatar"],
 ): {
   avatarStyle?: string | null;
   avatarSeed?: string | null;
@@ -99,11 +99,11 @@ const avatarColumns = (
     return null;
   }
 
-  if (avatar?.kind === 'photo') {
+  if (avatar?.kind === "photo") {
     return { photoFrame: avatar.frame };
   }
 
-  return avatar?.kind === 'drawn'
+  return avatar?.kind === "drawn"
     ? {
         avatarStyle: avatar.style,
         avatarSeed: avatar.seed,
@@ -183,10 +183,10 @@ const createDatabaseHouseholdService = (
         return { name: null, colour: null, avatar: null, updatedAt: new Date(0).toISOString() };
       }
 
-      const name = row.displayName?.trim() ?? '';
+      const name = row.displayName?.trim() ?? "";
 
       return {
-        name: name === '' ? null : name,
+        name: name === "" ? null : name,
         colour: ProfileColourSchema.nullable().catch(null).parse(row.colour),
         avatar: readAvatarChoice(row),
         updatedAt: row.updatedAt.toISOString(),
@@ -214,7 +214,7 @@ const createDatabaseHouseholdService = (
           .where(eq(userProfile.userId, userId)),
       );
 
-      if (changed > 0 && request.avatar?.kind === 'photo') {
+      if (changed > 0 && request.avatar?.kind === "photo") {
         const row = await rowFor(userId);
 
         if (row?.photoPath !== null && row?.photoPath !== undefined) {
@@ -269,7 +269,7 @@ const createDatabaseHouseholdService = (
 
       const choice = readAvatarChoice(row);
 
-      if (choice?.kind === 'drawn') {
+      if (choice?.kind === "drawn") {
         return {
           body: new TextEncoder().encode(
             drawAvatar(
@@ -280,11 +280,11 @@ const createDatabaseHouseholdService = (
                 : null,
             ),
           ),
-          contentType: 'image/svg+xml',
+          contentType: "image/svg+xml",
         };
       }
 
-      return choice?.kind === 'photo' && row.photoPath !== null
+      return choice?.kind === "photo" && row.photoPath !== null
         ? readFace(pictureDirectory, row.photoPath, isFramed)
         : null;
     },
@@ -296,7 +296,7 @@ const createDatabaseHouseholdService = (
         return wrong;
       }
 
-      const name = householdPhotoName(userId, extensionFor(photo.contentType) ?? '.png');
+      const name = householdPhotoName(userId, extensionFor(photo.contentType) ?? ".png");
       const framed = frame === undefined ? ((await rowFor(userId))?.photoFrame ?? null) : frame;
       const unkept = await keepFace(pictureDirectory, name, photo.body, framed);
 
@@ -319,7 +319,7 @@ const createDatabaseHouseholdService = (
       );
 
       if (changed === 0) {
-        return 'notYours';
+        return "notYours";
       }
 
       await colourFromItsPicture(userId, await rowFor(userId));

@@ -1,6 +1,6 @@
-import type { ColumnDef, RowData } from '@tanstack/react-table';
-import type { ComponentProps, PointerEvent, ReactNode } from 'react';
-import type { dataTableFeatures } from './dataTableFeatures';
+import type { ColumnDef, RowData } from "@tanstack/react-table";
+import type { ComponentProps, PointerEvent, ReactNode } from "react";
+import type { dataTableFeatures } from "./dataTableFeatures";
 
 type DataTableColumnMeta = {
   filterOptions?: readonly { id: string; label: string }[];
@@ -17,10 +17,10 @@ type DataTableSorting = { id: string; descending: boolean };
 
 type DataTableColumn<Row extends RowData> = ColumnDef<typeof dataTableFeatures, Row>;
 
-type DataTableRowProps = Omit<ComponentProps<'tr'>, 'children' | 'className' | 'style'> & {
+type DataTableRowProps = Omit<ComponentProps<"tr">, "children" | "className" | "style"> & {
   selected?: boolean | undefined;
-  'data-entry'?: string | undefined;
-  'data-drop'?: '' | undefined;
+  "data-entry"?: string | undefined;
+  "data-drop"?: "" | undefined;
 };
 
 type DataTableProps<Row extends RowData> = {
@@ -54,12 +54,12 @@ type DataTableProps<Row extends RowData> = {
   onPageChange?: ((page: number) => void) | undefined;
   growsOnScroll?: boolean | undefined;
   virtual?: boolean | undefined;
-  height?: 'auto' | 'compact' | 'short' | 'fill' | undefined;
+  height?: "auto" | "compact" | "short" | "fill" | undefined;
   sorting?: DataTableSorting | null | undefined;
   onSortingChange?: (sorting: DataTableSorting | null) => void;
   sortsHeldRows?: boolean | undefined;
-  look?: 'framed' | 'flush' | undefined;
-  widths?: 'set' | 'fit' | undefined;
+  look?: "framed" | "flush" | undefined;
+  widths?: "set" | "fit" | undefined;
   className?: string | undefined;
 };
 

@@ -1,10 +1,10 @@
-import { requireOptionalNativeModule } from 'expo';
-import type { NativeModule } from 'expo';
-import { z } from 'zod';
-import { nearbyValences } from '@ValenceClient/discovery/nearbyValences';
-import { isAValence } from '@ValenceTv/native/isAValence';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
-import { addressOfAHost } from '@ValenceCore/functions/addressOfAHost';
+import { requireOptionalNativeModule } from "expo";
+import type { NativeModule } from "expo";
+import { z } from "zod";
+import { nearbyValences } from "@ValenceClient/discovery/nearbyValences";
+import { isAValence } from "@ValenceTv/native/isAValence";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
+import { addressOfAHost } from "@ValenceCore/functions/addressOfAHost";
 
 type Said = Record<string, string | number>;
 
@@ -26,7 +26,7 @@ const FoundSchema = z.object({
 
 const LostSchema = z.object({ name: z.string().min(1) });
 
-const discovery = requireOptionalNativeModule<ValenceDiscovery>('ValenceDiscovery');
+const discovery = requireOptionalNativeModule<ValenceDiscovery>("ValenceDiscovery");
 
 /**
  * Hears the Valence servers announced on this television's network, and tells what is there each
@@ -47,7 +47,7 @@ const listenForValences = (onChange: (nearby: NearbyValence[]) => void): (() => 
 
   const nearby = nearbyValences({ reach: isAValence, onChange });
 
-  const found = discovery.addListener('onFound', (said) => {
+  const found = discovery.addListener("onFound", (said) => {
     const read = FoundSchema.safeParse(said);
 
     const address = read.success ? addressOfAHost(read.data.host, read.data.port) : null;
@@ -57,7 +57,7 @@ const listenForValences = (onChange: (nearby: NearbyValence[]) => void): (() => 
     }
   });
 
-  const lost = discovery.addListener('onLost', (said) => {
+  const lost = discovery.addListener("onLost", (said) => {
     const read = LostSchema.safeParse(said);
 
     if (read.success) {

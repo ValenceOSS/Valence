@@ -1,21 +1,21 @@
-import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
-import { reduceTitle } from '@ValenceCore/releases/reduceTitle';
-import { namesInTitle } from '@ValenceRequests/mediaRequests/namesInTitle';
-import type { AnimeFacts, AnimeNumbering } from '@ValenceContracts/schemas/Anime';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { isSameTitle } from "@ValenceRequests/mediaRequests/isSameTitle";
+import { reduceTitle } from "@ValenceCore/releases/reduceTitle";
+import { namesInTitle } from "@ValenceRequests/mediaRequests/namesInTitle";
+import type { AnimeFacts, AnimeNumbering } from "@ValenceContracts/schemas/Anime";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
-type Matchable = Pick<RequestItemRecord, 'id' | 'season' | 'episode' | 'airDate' | 'title'>;
+type Matchable = Pick<RequestItemRecord, "id" | "season" | "episode" | "airDate" | "title">;
 
 type Place = { season: number; episode: number };
 
 type Reading = { numbering: AnimeNumbering; episodes: Place[] };
 
 type AnimeMatch<Item> =
-  | { kind: 'matched'; items: Item[]; numbering: AnimeNumbering | null }
-  | { kind: 'ambiguous'; readings: Reading[]; guess: AnimeNumbering }
-  | { kind: 'none' };
+  | { kind: "matched"; items: Item[]; numbering: AnimeNumbering | null }
+  | { kind: "ambiguous"; readings: Reading[]; guess: AnimeNumbering }
+  | { kind: "none" };
 
 const SEASON_SUFFIX =
   /\s+(?:(\d{1,2})(?:st|nd|rd|th)\s+season|season\s+(\d{1,2})|s(\d{1,2})|part\s+(\d{1,2})|cour\s+(\d{1,2}))$/i;
@@ -98,13 +98,13 @@ const readingsOf = (parsed: ParsedRelease, anime: AnimeFacts, named: number | nu
   if (season !== undefined && parsed.episodes.length > 0) {
     return [
       ...resolve(
-        'aired',
+        "aired",
         parsed.episodes.map((episode) =>
           regular.find((one) => one.season === season && one.episode === episode),
         ),
       ),
       ...resolve(
-        'perCour',
+        "perCour",
         parsed.episodes.map((episode) => inCour(season)[episode - 1]),
       ),
     ];
@@ -113,7 +113,7 @@ const readingsOf = (parsed: ParsedRelease, anime: AnimeFacts, named: number | nu
   if (parsed.seasons.length > 0) {
     return [
       ...resolve(
-        'aired',
+        "aired",
         parsed.seasons.flatMap((one) => {
           const all = regular.filter((episode) => episode.season === one);
 
@@ -121,7 +121,7 @@ const readingsOf = (parsed: ParsedRelease, anime: AnimeFacts, named: number | nu
         }),
       ),
       ...resolve(
-        'perCour',
+        "perCour",
         parsed.seasons.flatMap((one) => {
           const all = inCour(one);
 
@@ -137,11 +137,11 @@ const readingsOf = (parsed: ParsedRelease, anime: AnimeFacts, named: number | nu
 
   return [
     ...resolve(
-      'absolute',
+      "absolute",
       parsed.absoluteEpisodes.map((number) => regular.find((one) => one.absolute === number)),
     ),
     ...resolve(
-      'perCour',
+      "perCour",
       parsed.absoluteEpisodes.map((number) => inCour(named ?? 1)[number - 1]),
     ),
   ];
@@ -186,7 +186,7 @@ const isSameReading = (left: Reading, right: Reading): boolean =>
  * @returns The episodes it holds and how it was read, the readings to choose between, or nothing.
  */
 const matchAnimeRelease = <Item extends Matchable>(
-  request: Pick<MediaRequestRecord, 'title' | 'aliases' | 'anime' | 'numberingByGroup'>,
+  request: Pick<MediaRequestRecord, "title" | "aliases" | "anime" | "numberingByGroup">,
   items: readonly Item[],
   parsed: ParsedRelease,
   releaseTitle: string,
@@ -197,7 +197,7 @@ const matchAnimeRelease = <Item extends Matchable>(
   const anime = request.anime ?? null;
 
   if (anime === null) {
-    return { kind: 'none' };
+    return { kind: "none" };
   }
 
   const shown = [
@@ -215,7 +215,7 @@ const matchAnimeRelease = <Item extends Matchable>(
     : null;
 
   if (named === undefined) {
-    return { kind: 'none' };
+    return { kind: "none" };
   }
 
   const found = readingsOf(parsed, anime, named);
@@ -227,12 +227,12 @@ const matchAnimeRelease = <Item extends Matchable>(
       reading.episodes.some((one) => one.season === item.season && one.episode === item.episode),
     );
 
-    return held.length === 0 ? { kind: 'none' } : { kind: 'matched', items: held, numbering };
+    return held.length === 0 ? { kind: "none" } : { kind: "matched", items: held, numbering };
   };
   const [only] = readings;
 
   if (only === undefined) {
-    return { kind: 'none' };
+    return { kind: "none" };
   }
 
   if (readings.length === 1) {
@@ -257,7 +257,7 @@ const matchAnimeRelease = <Item extends Matchable>(
               name !== null &&
               new RegExp(
                 `(?:\\bseason\\s*0?${season.toString()}|\\b${season.toString()}(?:st|nd|rd|th)\\s+season)\\b`,
-                'i',
+                "i",
               ).test(name),
           ),
         );
@@ -293,10 +293,10 @@ const matchAnimeRelease = <Item extends Matchable>(
     const [place] = reading.episodes;
     const title =
       reading.episodes.length !== 1 || place === undefined
-        ? ''
+        ? ""
         : reduceTitle(
             items.find((item) => item.season === place.season && item.episode === place.episode)
-              ?.title ?? '',
+              ?.title ?? "",
           );
 
     return title.length > 3 && said.includes(title);
@@ -309,18 +309,18 @@ const matchAnimeRelease = <Item extends Matchable>(
   }
 
   if (settled.length === 0) {
-    return { kind: 'none' };
+    return { kind: "none" };
   }
 
   const guess =
     named !== null || (parsed.seasons.length > 0 && !/\bS\d{1,2} ?E\d/i.test(releaseTitle))
-      ? 'perCour'
+      ? "perCour"
       : parsed.seasons.length > 0
-        ? 'aired'
-        : 'absolute';
+        ? "aired"
+        : "absolute";
 
   return {
-    kind: 'ambiguous',
+    kind: "ambiguous",
     readings: settled,
     guess: settled.some((reading) => reading.numbering === guess)
       ? guess

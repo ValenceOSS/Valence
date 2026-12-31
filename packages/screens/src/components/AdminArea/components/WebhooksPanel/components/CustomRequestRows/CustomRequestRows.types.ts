@@ -1,4 +1,4 @@
-import type { CustomWebhook } from '@ValenceContracts/schemas/Webhook';
+import type { CustomWebhook } from "@ValenceContracts/schemas/Webhook";
 
 type CustomRequestRowsProps = {
   setup: CustomWebhook;

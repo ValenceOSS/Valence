@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
+import { useQuery } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
 
 /**
  * Whether the profile watching on this device is a kids’ profile — no, until the profile is read,

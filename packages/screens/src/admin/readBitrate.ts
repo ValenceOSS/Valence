@@ -1,6 +1,6 @@
-import { REENCODE_MAX_BITRATE_KBPS } from '@ValenceContracts/schemas/Reencode';
+import { REENCODE_MAX_BITRATE_KBPS } from "@ValenceContracts/schemas/Reencode";
 
-type BitrateReading = { kind: 'none' } | { kind: 'kbps'; kbps: number } | { kind: 'invalid' };
+type BitrateReading = { kind: "none" } | { kind: "kbps"; kbps: number } | { kind: "invalid" };
 
 /**
  * What was typed into a bitrate ceiling: nothing, a ceiling Valence will take, or neither.
@@ -11,8 +11,8 @@ type BitrateReading = { kind: 'none' } | { kind: 'kbps'; kbps: number } | { kind
 const readBitrate = (typed: string): BitrateReading => {
   const trimmed = typed.trim();
 
-  if (trimmed === '') {
-    return { kind: 'none' };
+  if (trimmed === "") {
+    return { kind: "none" };
   }
 
   const kbps = Number(trimmed);
@@ -20,8 +20,8 @@ const readBitrate = (typed: string): BitrateReading => {
   return Number.isInteger(kbps) &&
     kbps >= REENCODE_MAX_BITRATE_KBPS.min &&
     kbps <= REENCODE_MAX_BITRATE_KBPS.max
-    ? { kind: 'kbps', kbps }
-    : { kind: 'invalid' };
+    ? { kind: "kbps", kbps }
+    : { kind: "invalid" };
 };
 
 export type { BitrateReading };

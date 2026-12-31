@@ -1,4 +1,4 @@
-import { folderOf } from '@ValenceCore/functions/folderOf';
+import { folderOf } from "@ValenceCore/functions/folderOf";
 
 const PART_FOLDER = /^(?:(?:season|series|cd|disc|disk)\s*\d+|specials|s\d+)$/i;
 
@@ -34,7 +34,7 @@ const titleFolderOf = (paths: readonly string[]): string | null => {
     }
   }
 
-  const name = shared.slice(Math.max(shared.lastIndexOf('/'), shared.lastIndexOf('\\')) + 1);
+  const name = shared.slice(Math.max(shared.lastIndexOf("/"), shared.lastIndexOf("\\")) + 1);
 
   return PART_FOLDER.test(name) ? folderOf(shared) : shared;
 };

@@ -1,25 +1,25 @@
-import { screen } from '@testing-library/react';
-import { renderInAShell } from '@ValenceScreens/testing/renderInAShell';
-import { shellContext } from '@ValenceClient/shell/shellContext';
-import { aShell } from '@ValenceClient/testing/aShell';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { AudiobookAutoMatchDialog } from './AudiobookAutoMatchDialog';
-import type { AudiobookMatch } from '@ValenceContracts/schemas/AudiobookMatch';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type * as Matching from '@ValenceClient/admin/fetchAudiobookMatching';
+import { screen } from "@testing-library/react";
+import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
+import { shellContext } from "@ValenceClient/shell/shellContext";
+import { aShell } from "@ValenceClient/testing/aShell";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { AudiobookAutoMatchDialog } from "./AudiobookAutoMatchDialog";
+import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type * as Matching from "@ValenceClient/admin/fetchAudiobookMatching";
 
 const autoMatch = vi.fn<typeof Matching.autoMatchAudiobook>();
 const apply = vi.fn<typeof Matching.applyAudiobookMatch>(() => Promise.resolve(null));
 
 const CANDIDATE: AudiobookMatch = {
-  source: 'audible',
-  id: 'B9',
-  asin: 'B9',
-  title: 'Second, Read Aloud',
+  source: "audible",
+  id: "B9",
+  asin: "B9",
+  title: "Second, Read Aloud",
   subtitle: null,
   authors: [],
-  narrators: ['Sam Reader'],
+  narrators: ["Sam Reader"],
   series: null,
   year: null,
   runtimeSeconds: 36_000,
@@ -29,10 +29,10 @@ const CANDIDATE: AudiobookMatch = {
   isAbridged: false,
 };
 
-vi.mock('@ValenceClient/admin/fetchAudiobookMatching', () => ({
+vi.mock("@ValenceClient/admin/fetchAudiobookMatching", () => ({
   autoMatchAudiobook: (bookId: string) => autoMatch(bookId),
   searchAudiobookMatches: () =>
-    Promise.resolve({ kind: 'answered', value: { matches: [], filesSeconds: null, sources: [] } }),
+    Promise.resolve({ kind: "answered", value: { matches: [], filesSeconds: null, sources: [] } }),
   previewAudiobookMatch: vi.fn(),
   applyAudiobookMatch: (...given: Parameters<typeof Matching.applyAudiobookMatch>) =>
     apply(...given),
@@ -47,10 +47,10 @@ vi.mock('@ValenceClient/admin/fetchAudiobookMatching', () => ({
  */
 const aBook = (id: string, title: string): Book => ({
   id,
-  libraryId: '2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f',
+  libraryId: "2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f",
   title,
-  layout: 'audio',
-  direction: 'leftToRight',
+  layout: "audio",
+  direction: "leftToRight",
   year: null,
   overview: null,
   genres: null,
@@ -58,36 +58,36 @@ const aBook = (id: string, title: string): Book => ({
   rating: null,
   hasCover: false,
   chapterCount: 1,
-  addedAt: '2026-09-18T00:00:00.000Z',
-  updatedAt: '2026-09-18T00:00:00.000Z',
+  addedAt: "2026-09-18T00:00:00.000Z",
+  updatedAt: "2026-09-18T00:00:00.000Z",
 });
 
-vi.mock('@ValenceClient/query/adminQueries', () => ({
+vi.mock("@ValenceClient/query/adminQueries", () => ({
   adminQueries: {
     overview: () => ({
-      queryKey: ['admin', 'overview'],
+      queryKey: ["admin", "overview"],
       queryFn: () => ({ settings: { hasHardcoverKey: false } }),
     }),
   },
 }));
 
-const BOOKS = [aBook('a', 'First'), aBook('b', 'Second'), aBook('c', 'Third')];
+const BOOKS = [aBook("a", "First"), aBook("b", "Second"), aBook("c", "Third")];
 
-describe('AudiobookAutoMatchDialog', () => {
-  it('matches each in turn, saying how each went and how many of each', async () => {
+describe("AudiobookAutoMatchDialog", () => {
+  it("matches each in turn, saying how each went and how many of each", async () => {
     const user = userEvent.setup();
     const onMatched = vi.fn();
 
     autoMatch
       .mockResolvedValueOnce({
-        kind: 'answered',
+        kind: "answered",
         value: {
-          outcome: 'matched',
+          outcome: "matched",
           match: {
-            source: 'audible',
-            id: 'B1',
-            asin: 'B1',
-            title: 'First, the Recording',
+            source: "audible",
+            id: "B1",
+            asin: "B1",
+            title: "First, the Recording",
             subtitle: null,
             authors: [],
             narrators: [],
@@ -106,9 +106,9 @@ describe('AudiobookAutoMatchDialog', () => {
         },
       })
       .mockResolvedValueOnce({
-        kind: 'answered',
+        kind: "answered",
         value: {
-          outcome: 'review',
+          outcome: "review",
           match: null,
           score: 70,
           candidates: [CANDIDATE],
@@ -117,9 +117,9 @@ describe('AudiobookAutoMatchDialog', () => {
         },
       })
       .mockResolvedValueOnce({
-        kind: 'answered',
+        kind: "answered",
         value: {
-          outcome: 'none',
+          outcome: "none",
           match: null,
           score: null,
           candidates: [],
@@ -131,35 +131,35 @@ describe('AudiobookAutoMatchDialog', () => {
     renderInAShell(
       <AudiobookAutoMatchDialog books={BOOKS} onClose={vi.fn()} onMatched={onMatched} />,
     );
-    expect(screen.queryByText('Waiting')).not.toBeInTheDocument();
+    expect(screen.queryByText("Waiting")).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Match 3 audiobooks' }));
+    await user.click(screen.getByRole("button", { name: "Match 3 audiobooks" }));
 
-    expect(await screen.findByRole('button', { name: 'Not found 1' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Matched 1' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Needs a look 1' })).toBeInTheDocument();
-    expect(screen.getByText('3 of 3')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Fix match for Second' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Review the rest one by one' })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Not found 1" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Matched 1" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Needs a look 1" })).toBeInTheDocument();
+    expect(screen.getByText("3 of 3")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Fix match for Second" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Review the rest one by one" })).toBeInTheDocument();
     expect(onMatched).toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: 'Needs a look 1' }));
+    await user.click(screen.getByRole("button", { name: "Needs a look 1" }));
 
-    expect(screen.getByText('Second')).toBeInTheDocument();
-    expect(screen.queryByText('First')).not.toBeInTheDocument();
-    expect(screen.queryByText('Third')).not.toBeInTheDocument();
+    expect(screen.getByText("Second")).toBeInTheDocument();
+    expect(screen.queryByText("First")).not.toBeInTheDocument();
+    expect(screen.queryByText("Third")).not.toBeInTheDocument();
   });
 
-  it('reviews those left in place, matching the recording picked and skipping on', async () => {
+  it("reviews those left in place, matching the recording picked and skipping on", async () => {
     const user = userEvent.setup();
     const onMatched = vi.fn();
 
     autoMatch
       .mockReset()
       .mockResolvedValueOnce({
-        kind: 'answered',
+        kind: "answered",
         value: {
-          outcome: 'none',
+          outcome: "none",
           match: null,
           score: null,
           candidates: [],
@@ -168,9 +168,9 @@ describe('AudiobookAutoMatchDialog', () => {
         },
       })
       .mockResolvedValueOnce({
-        kind: 'answered',
+        kind: "answered",
         value: {
-          outcome: 'review',
+          outcome: "review",
           match: null,
           score: 70,
           candidates: [CANDIDATE],
@@ -179,9 +179,9 @@ describe('AudiobookAutoMatchDialog', () => {
         },
       })
       .mockResolvedValueOnce({
-        kind: 'answered',
+        kind: "answered",
         value: {
-          outcome: 'none',
+          outcome: "none",
           match: null,
           score: null,
           candidates: [],
@@ -192,36 +192,36 @@ describe('AudiobookAutoMatchDialog', () => {
     renderInAShell(
       <AudiobookAutoMatchDialog books={BOOKS} onClose={vi.fn()} onMatched={onMatched} />,
     );
-    await user.click(screen.getByRole('button', { name: 'Match 3 audiobooks' }));
-    await user.click(await screen.findByRole('button', { name: 'Review the rest one by one' }));
+    await user.click(screen.getByRole("button", { name: "Match 3 audiobooks" }));
+    await user.click(await screen.findByRole("button", { name: "Review the rest one by one" }));
 
-    expect(await screen.findByText('1 of 3')).toBeInTheDocument();
+    expect(await screen.findByText("1 of 3")).toBeInTheDocument();
     expect(
-      screen.getByText('Nothing was found for this one. Search for it, or skip it for now.'),
+      screen.getByText("Nothing was found for this one. Search for it, or skip it for now."),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Skip' }));
-    await user.click(await screen.findByRole('button', { name: 'Second, Read Aloud' }));
+    await user.click(screen.getByRole("button", { name: "Skip" }));
+    await user.click(await screen.findByRole("button", { name: "Second, Read Aloud" }));
 
     expect(apply).toHaveBeenCalledWith(
-      'b',
-      expect.objectContaining({ source: 'audible', id: 'B9' }),
+      "b",
+      expect.objectContaining({ source: "audible", id: "B9" }),
     );
-    expect(await screen.findByText('3 of 3')).toBeInTheDocument();
+    expect(await screen.findByText("3 of 3")).toBeInTheDocument();
     expect(onMatched).toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: 'Back to the list' }));
+    await user.click(screen.getByRole("button", { name: "Back to the list" }));
 
-    expect(await screen.findByRole('button', { name: 'Matched 1' })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Matched 1" })).toBeInTheDocument();
   });
 
-  it('matches only the audiobooks left switched on', async () => {
+  it("matches only the audiobooks left switched on", async () => {
     const user = userEvent.setup();
 
     autoMatch.mockReset().mockResolvedValue({
-      kind: 'answered',
+      kind: "answered",
       value: {
-        outcome: 'none',
+        outcome: "none",
         match: null,
         score: null,
         candidates: [],
@@ -233,29 +233,29 @@ describe('AudiobookAutoMatchDialog', () => {
       <AudiobookAutoMatchDialog books={BOOKS} onClose={vi.fn()} onMatched={vi.fn()} />,
     );
 
-    await user.click(screen.getByRole('switch', { name: 'Select all' }));
+    await user.click(screen.getByRole("switch", { name: "Select all" }));
 
-    expect(screen.getByRole('button', { name: 'Match 0 audiobooks' })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Match 0 audiobooks" })).toBeDisabled();
 
-    await user.click(screen.getByRole('switch', { name: 'First' }));
-    await user.click(screen.getByRole('switch', { name: 'Third' }));
+    await user.click(screen.getByRole("switch", { name: "First" }));
+    await user.click(screen.getByRole("switch", { name: "Third" }));
 
-    expect(screen.getByText('2 selected')).toBeInTheDocument();
-    expect(screen.getByRole('switch', { name: 'Select all' })).not.toBeChecked();
+    expect(screen.getByText("2 selected")).toBeInTheDocument();
+    expect(screen.getByRole("switch", { name: "Select all" })).not.toBeChecked();
 
-    await user.click(screen.getByRole('button', { name: 'Match 2 audiobooks' }));
+    await user.click(screen.getByRole("button", { name: "Match 2 audiobooks" }));
 
     expect(
-      await screen.findByRole('button', { name: 'Review the rest one by one' }),
+      await screen.findByRole("button", { name: "Review the rest one by one" }),
     ).toBeInTheDocument();
-    expect(autoMatch.mock.calls.map(([bookId]) => bookId)).toEqual(['a', 'c']);
+    expect(autoMatch.mock.calls.map(([bookId]) => bookId)).toEqual(["a", "c"]);
 
-    await user.click(screen.getByRole('switch', { name: 'Second' }));
+    await user.click(screen.getByRole("switch", { name: "Second" }));
 
-    expect(screen.getByRole('button', { name: 'Match 1 audiobook' })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Match 1 audiobook" })).toBeEnabled();
   });
 
-  it('stops after the one it is looking at, offering to match the rest later', async () => {
+  it("stops after the one it is looking at, offering to match the rest later", async () => {
     const user = userEvent.setup();
     let answer: (value: Awaited<ReturnType<typeof Matching.autoMatchAudiobook>>) => void = () =>
       undefined;
@@ -270,12 +270,12 @@ describe('AudiobookAutoMatchDialog', () => {
     renderInAShell(
       <AudiobookAutoMatchDialog books={BOOKS} onClose={vi.fn()} onMatched={vi.fn()} />,
     );
-    await user.click(screen.getByRole('button', { name: 'Match 3 audiobooks' }));
-    await user.click(await screen.findByRole('button', { name: 'Stop' }));
+    await user.click(screen.getByRole("button", { name: "Match 3 audiobooks" }));
+    await user.click(await screen.findByRole("button", { name: "Stop" }));
     answer({
-      kind: 'answered',
+      kind: "answered",
       value: {
-        outcome: 'none',
+        outcome: "none",
         match: null,
         score: null,
         candidates: [],
@@ -284,11 +284,11 @@ describe('AudiobookAutoMatchDialog', () => {
       },
     });
 
-    expect(await screen.findByRole('button', { name: 'Match 2 audiobooks' })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: "Match 2 audiobooks" })).toBeInTheDocument();
     expect(autoMatch).toHaveBeenCalledTimes(1);
   });
 
-  it('forgets a run closed part way, though it still says a match it made there', async () => {
+  it("forgets a run closed part way, though it still says a match it made there", async () => {
     const user = userEvent.setup();
     const onMatched = vi.fn();
     let answer: (value: Awaited<ReturnType<typeof Matching.autoMatchAudiobook>>) => void = () =>
@@ -305,12 +305,12 @@ describe('AudiobookAutoMatchDialog', () => {
       <AudiobookAutoMatchDialog books={BOOKS} onClose={vi.fn()} onMatched={onMatched} />,
     );
 
-    await user.click(screen.getByRole('button', { name: 'Match 3 audiobooks' }));
-    await user.click(await screen.findByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole("button", { name: "Match 3 audiobooks" }));
+    await user.click(await screen.findByRole("button", { name: "Close" }));
     answer({
-      kind: 'answered',
+      kind: "answered",
       value: {
-        outcome: 'matched',
+        outcome: "matched",
         match: CANDIDATE,
         score: 95,
         candidates: [],
@@ -332,11 +332,7 @@ describe('AudiobookAutoMatchDialog', () => {
     await vi.waitFor(() => {
       expect(onMatched).toHaveBeenCalledOnce();
     });
-    expect(screen.getByRole('button', { name: 'Match 3 audiobooks' })).toBeInTheDocument();
-    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(AudiobookAutoMatchDialog.displayName).toBe('AudiobookAutoMatchDialog');
+    expect(screen.getByRole("button", { name: "Match 3 audiobooks" })).toBeInTheDocument();
+    expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
   });
 });

@@ -1,4 +1,4 @@
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 /**
  * Asks a site, and where it is failing answers with what it last said without trouble, so one site

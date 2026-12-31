@@ -1,17 +1,17 @@
-import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
+import type { Fulfilment } from "@ValenceContracts/schemas/ArrApp";
 import type {
   AskingProfile,
   MediaRequest,
   RequestCatalogue,
   SeasonFolder,
-} from '@ValenceContracts/schemas/MediaRequest';
-import type { RequestSearching } from '@ValenceContracts/schemas/RequestNow';
-import type { BulkRecordStore } from '@ValenceRequests/stores/BulkRecordStore';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+} from "@ValenceContracts/schemas/MediaRequest";
+import type { RequestSearching } from "@ValenceContracts/schemas/RequestNow";
+import type { BulkRecordStore } from "@ValenceRequests/stores/BulkRecordStore";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 type MediaRequestRecord = Omit<
   MediaRequest,
-  'state' | 'items' | 'requestedBy' | 'releaseDate' | 'profileName' | 'isHandedOff'
+  "state" | "items" | "requestedBy" | "releaseDate" | "profileName" | "isHandedOff"
 > & {
   libraryPath: string;
   narrationsWanted?: string[] | null;
@@ -25,7 +25,7 @@ type MediaRequestRecord = Omit<
   requestedByName: string;
   requestedByProfile?: AskingProfile | null;
   runtimeMinutes: number | null;
-  releaseDates: RequestCatalogue['releaseDates'];
+  releaseDates: RequestCatalogue["releaseDates"];
   isEnded: boolean;
   catalogueCheckedAt: string;
   tvdbId: number | null;
@@ -36,6 +36,6 @@ type MediaRequestRecord = Omit<
 };
 
 type MediaRequestStore = RecordStore<MediaRequestRecord> &
-  Pick<BulkRecordStore<MediaRequestRecord>, 'removeAll'>;
+  Pick<BulkRecordStore<MediaRequestRecord>, "removeAll">;
 
 export type { MediaRequestRecord, MediaRequestStore };

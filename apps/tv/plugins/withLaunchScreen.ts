@@ -1,26 +1,26 @@
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   AndroidConfig,
   withAndroidColors,
   withAndroidStyles,
   withDangerousMod,
-} from 'expo/config-plugins.js';
-import type { ConfigPlugin } from 'expo/config-plugins.js';
+} from "expo/config-plugins.js";
+import type { ConfigPlugin } from "expo/config-plugins.js";
 
-const MARKS = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'launch');
+const MARKS = join(dirname(fileURLToPath(import.meta.url)), "..", "assets", "launch");
 
 const SYSTEM_GROUND = '<color key="backgroundColor" systemColor="systemBackgroundColor"/>';
 
 const VALENCE_GROUND =
   '<color key="backgroundColor" red="0.0549" green="0.0549" blue="0.0549" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>';
 
-const ANDROID_GROUND = '#0E0E0E';
+const ANDROID_GROUND = "#0E0E0E";
 
 const ANDROID_MARKS = [
-  ['launch-mark.png', 'drawable-mdpi'],
-  ['launch-mark@2x.png', 'drawable-xhdpi'],
+  ["launch-mark.png", "drawable-mdpi"],
+  ["launch-mark@2x.png", "drawable-xhdpi"],
 ] as const;
 
 const MARK_ON_ITS_OWN = `<?xml version="1.0" encoding="utf-8"?>
@@ -40,18 +40,18 @@ const MARK_ON_THE_GROUND = `<?xml version="1.0" encoding="utf-8"?>
 `;
 
 const ANDROID_SPLASH = [
-  ['android:windowBackground', '@drawable/launch_screen'],
-  ['android:windowSplashScreenBackground', '@color/splashscreen_background'],
-  ['android:windowSplashScreenAnimatedIcon', '@drawable/launch_screen_mark'],
+  ["android:windowBackground", "@drawable/launch_screen"],
+  ["android:windowSplashScreenBackground", "@color/splashscreen_background"],
+  ["android:windowSplashScreenAnimatedIcon", "@drawable/launch_screen_mark"],
 ] as const;
 
 const IMAGE_SET = {
   images: [
-    { idiom: 'tv', filename: 'launch-mark.png', scale: '1x' },
-    { idiom: 'tv', filename: 'launch-mark@2x.png', scale: '2x' },
-    { idiom: 'universal', filename: 'launch-mark@2x.png', scale: '2x' },
+    { idiom: "tv", filename: "launch-mark.png", scale: "1x" },
+    { idiom: "tv", filename: "launch-mark@2x.png", scale: "2x" },
+    { idiom: "universal", filename: "launch-mark@2x.png", scale: "2x" },
   ],
-  info: { author: 'valence', version: 1 },
+  info: { author: "valence", version: 1 },
 };
 
 /**
@@ -63,27 +63,27 @@ const IMAGE_SET = {
  */
 const withTheIosLaunchScreen: ConfigPlugin = (config) =>
   withDangerousMod(config, [
-    'ios',
+    "ios",
     (asked) => {
       const project = join(
         asked.modRequest.platformProjectRoot,
-        asked.modRequest.projectName ?? '',
+        asked.modRequest.projectName ?? "",
       );
-      const imageSet = join(project, 'Images.xcassets', 'SplashScreen.imageset');
+      const imageSet = join(project, "Images.xcassets", "SplashScreen.imageset");
 
       mkdirSync(imageSet, { recursive: true });
 
-      for (const file of ['launch-mark.png', 'launch-mark@2x.png']) {
+      for (const file of ["launch-mark.png", "launch-mark@2x.png"]) {
         copyFileSync(join(MARKS, file), join(imageSet, file));
       }
 
-      writeFileSync(join(imageSet, 'Contents.json'), `${JSON.stringify(IMAGE_SET, null, 2)}\n`);
+      writeFileSync(join(imageSet, "Contents.json"), `${JSON.stringify(IMAGE_SET, null, 2)}\n`);
 
-      const storyboard = join(project, 'SplashScreen.storyboard');
+      const storyboard = join(project, "SplashScreen.storyboard");
 
       writeFileSync(
         storyboard,
-        readFileSync(storyboard, 'utf8').replace(SYSTEM_GROUND, VALENCE_GROUND),
+        readFileSync(storyboard, "utf8").replace(SYSTEM_GROUND, VALENCE_GROUND),
       );
 
       return Promise.resolve(asked);
@@ -104,24 +104,24 @@ const withTheAndroidLaunchScreen: ConfigPlugin = (config) =>
   withAndroidStyles(
     withAndroidColors(
       withDangerousMod(config, [
-        'android',
+        "android",
         (asked) => {
-          const resources = join(asked.modRequest.platformProjectRoot, 'app', 'src', 'main', 'res');
+          const resources = join(asked.modRequest.platformProjectRoot, "app", "src", "main", "res");
 
           for (const [file, folder] of ANDROID_MARKS) {
             mkdirSync(join(resources, folder), { recursive: true });
-            copyFileSync(join(MARKS, file), join(resources, folder, 'launch_mark.png'));
+            copyFileSync(join(MARKS, file), join(resources, folder, "launch_mark.png"));
           }
 
-          writeFileSync(join(resources, 'drawable', 'launch_screen_mark.xml'), MARK_ON_ITS_OWN);
-          writeFileSync(join(resources, 'drawable', 'launch_screen.xml'), MARK_ON_THE_GROUND);
+          writeFileSync(join(resources, "drawable", "launch_screen_mark.xml"), MARK_ON_ITS_OWN);
+          writeFileSync(join(resources, "drawable", "launch_screen.xml"), MARK_ON_THE_GROUND);
 
           return Promise.resolve(asked);
         },
       ]),
       (asked) => {
         asked.modResults = AndroidConfig.Colors.assignColorValue(asked.modResults, {
-          name: 'splashscreen_background',
+          name: "splashscreen_background",
           value: ANDROID_GROUND,
         });
 
@@ -132,7 +132,7 @@ const withTheAndroidLaunchScreen: ConfigPlugin = (config) =>
       for (const [name, value] of ANDROID_SPLASH) {
         asked.modResults = AndroidConfig.Styles.assignStylesValue(asked.modResults, {
           add: true,
-          parent: { name: 'Theme.App.SplashScreen', parent: 'AppTheme' },
+          parent: { name: "Theme.App.SplashScreen", parent: "AppTheme" },
           name,
           value,
         });
@@ -141,8 +141,8 @@ const withTheAndroidLaunchScreen: ConfigPlugin = (config) =>
       asked.modResults = AndroidConfig.Styles.assignStylesValue(asked.modResults, {
         add: true,
         parent: AndroidConfig.Styles.getAppThemeGroup(),
-        name: 'android:windowBackground',
-        value: '@color/splashscreen_background',
+        name: "android:windowBackground",
+        value: "@color/splashscreen_background",
       });
 
       return asked;

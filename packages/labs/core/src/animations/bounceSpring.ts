@@ -1,5 +1,5 @@
 const bounceSpring = {
-  type: 'spring',
+  type: "spring",
   stiffness: 420,
   damping: 22,
   mass: 0.8,

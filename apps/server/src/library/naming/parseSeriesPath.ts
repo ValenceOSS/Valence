@@ -1,4 +1,4 @@
-import { EPISODE_EXPRESSIONS } from './EPISODE_EXPRESSIONS';
+import { EPISODE_EXPRESSIONS } from "./EPISODE_EXPRESSIONS";
 
 /**
  * Reads a programme's name out of a path named like a release of it — `The.Show.S01.COMPLETE`,
@@ -13,11 +13,11 @@ const parseSeriesPath = (path: string): string | null => {
 
     if (
       found?.seriesname !== undefined &&
-      found.seriesname !== '' &&
+      found.seriesname !== "" &&
       found.seasonnumber !== undefined &&
-      found.seasonnumber !== ''
+      found.seasonnumber !== ""
     ) {
-      return found.seriesname.replace(/^[ _.-]+|[ _.-]+$/g, '');
+      return found.seriesname.replace(/^[ _.-]+|[ _.-]+$/g, "");
     }
   }
 

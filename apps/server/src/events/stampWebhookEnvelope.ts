@@ -1,6 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import { WEBHOOK_PAYLOAD_VERSION } from '@ValenceContracts/schemas/Webhook';
-import type { WebhookOccurrence } from './EventBus';
+import { randomUUID } from "node:crypto";
+import { WEBHOOK_PAYLOAD_VERSION } from "@ValenceContracts/schemas/Webhook";
+import type { WebhookOccurrence } from "./EventBus";
 
 /**
  * Wraps something that happened in the envelope a subscriber reads: a version, an identifier and the

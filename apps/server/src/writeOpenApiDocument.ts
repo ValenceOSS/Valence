@@ -1,14 +1,14 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
-import { createApp } from '@ValenceServer/App';
-import { createMemoryAuth } from '@ValenceServer/auth/createMemoryAuth';
-import { createMemoryLibraryService } from '@ValenceServer/library/createMemoryLibraryService';
-import { createMemoryWatchProgressService } from '@ValenceServer/progress/createMemoryWatchProgressService';
-import { createMemoryFavouriteService } from '@ValenceServer/favourites/createMemoryFavouriteService';
-import { createMemoryRatingService } from '@ValenceServer/ratings/createMemoryRatingService';
-import { createMemorySegmentService } from '@ValenceServer/segments/createMemorySegmentService';
-import { createMemorySubtitleService } from '@ValenceServer/subtitles/createMemorySubtitleService';
-import { createMemoryPlaybackService } from '@ValenceServer/playback/createMemoryPlaybackService';
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
+import { createApp } from "@ValenceServer/App";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
+import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
+import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
 
 /**
  * Writes the API's OpenAPI document to a file, for the documentation site to serve.
@@ -22,7 +22,7 @@ const run = async (): Promise<void> => {
   const target = process.argv[2];
 
   if (target === undefined) {
-    throw new Error('Say where to write the document, e.g. public/openapi.json.');
+    throw new Error("Say where to write the document, e.g. public/openapi.json.");
   }
 
   const { auth, settings } = createMemoryAuth();
@@ -40,7 +40,7 @@ const run = async (): Promise<void> => {
     playback: createMemoryPlaybackService(),
   });
 
-  const response = await app.request('/api/openapi.json');
+  const response = await app.request("/api/openapi.json");
 
   if (!response.ok) {
     throw new Error(`The API answered ${response.status.toString()} for its own document.`);
@@ -57,7 +57,7 @@ try {
   await run();
 } catch (problem) {
   process.stderr.write(
-    `The API document could not be written: ${problem instanceof Error ? problem.message : 'no reason given'}\n`,
+    `The API document could not be written: ${problem instanceof Error ? problem.message : "no reason given"}\n`,
   );
   process.exitCode = 1;
 }

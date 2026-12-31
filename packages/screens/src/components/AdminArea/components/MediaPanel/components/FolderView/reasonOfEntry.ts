@@ -1,6 +1,6 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import type { LibraryEntry } from '@ValenceContracts/schemas/LibraryFiles';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import type { LibraryEntry } from "@ValenceContracts/schemas/LibraryFiles";
 
 /**
  * Says why a video is not in the library, for the folder view's details pane: what the last scan
@@ -15,21 +15,21 @@ const reasonOfEntry = (entry: LibraryEntry): string | null => {
   }
 
   switch (entry.status) {
-    case 'leftOut':
-      return t('screens.adminArea.folderView.excludedFromTheLibrary');
-    case 'sample':
-      return t('screens.adminArea.folderView.looksLikeASample');
-    case 'skipped':
-      return t('screens.adminArea.folderView.inAFolderScansSkip');
-    case 'notReadYet':
-      return t('screens.adminArea.folderView.theLibraryHasNotReadItYet');
-    case 'inLibrary':
-    case 'unmatched':
-    case 'extra':
-    case 'unreadable':
-    case 'sidecar':
-    case 'orphaned':
-    case 'notAVideo':
+    case "leftOut":
+      return t("screens.adminArea.folderView.excludedFromTheLibrary");
+    case "sample":
+      return t("screens.adminArea.folderView.looksLikeASample");
+    case "skipped":
+      return t("screens.adminArea.folderView.inAFolderScansSkip");
+    case "notReadYet":
+      return t("screens.adminArea.folderView.theLibraryHasNotReadItYet");
+    case "inLibrary":
+    case "unmatched":
+    case "extra":
+    case "unreadable":
+    case "sidecar":
+    case "orphaned":
+    case "notAVideo":
     case null:
     case undefined:
       return null;

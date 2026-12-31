@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight as ArrowRightIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
-import { answerDeviceRequest, readDeviceRequest } from '@ValenceClient/session/auth';
-import type { DeviceRequest } from '@ValenceClient/session/auth';
-import { isKodiAsking } from '@ValenceClient/session/isKodiAsking';
-import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
-import type { DeviceApprovalProps } from '@ValenceScreens/components/DeviceApproval/DeviceApproval.types';
+import { useEffect, useState } from "react";
+import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
+import { answerDeviceRequest, readDeviceRequest } from "@ValenceClient/session/auth";
+import type { DeviceRequest } from "@ValenceClient/session/auth";
+import { isKodiAsking } from "@ValenceClient/session/isKodiAsking";
+import { DeviceLabel } from "@ValenceScreens/components/DeviceLabel/DeviceLabel";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { tidyTheCode } from "@ValenceCore/functions/tidyTheCode";
+import type { DeviceApprovalProps } from "@ValenceScreens/components/DeviceApproval/DeviceApproval.types";
 
-type Standing = 'asking' | 'reading' | 'unknown' | 'allowed' | 'refused' | 'wrong';
+type Standing = "asking" | "reading" | "unknown" | "allowed" | "refused" | "wrong";
 
 /**
  * The other half of signing a television in: the phone says yes.
@@ -32,13 +32,13 @@ type Standing = 'asking' | 'reading' | 'unknown' | 'allowed' | 'refused' | 'wron
  * @param name - What this instance is called.
  */
 const DeviceApproval = ({ name }: DeviceApprovalProps) => {
-  const [typed, setTyped] = useState('');
-  const [standing, setStanding] = useState<Standing>('asking');
+  const [typed, setTyped] = useState("");
+  const [standing, setStanding] = useState<Standing>("asking");
   const [isAnswering, setIsAnswering] = useState(false);
-  const [asking, setAsking] = useState<DeviceRequest['asking']>(null);
+  const [asking, setAsking] = useState<DeviceRequest["asking"]>(null);
 
   useEffect(() => {
-    if (standing !== 'reading') {
+    if (standing !== "reading") {
       return;
     }
 
@@ -50,7 +50,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
       }
 
       setAsking(found?.asking ?? null);
-      setStanding(found === null ? 'wrong' : found.status === 'pending' ? 'unknown' : 'wrong');
+      setStanding(found === null ? "wrong" : found.status === "pending" ? "unknown" : "wrong");
     });
 
     return () => {
@@ -66,7 +66,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
     const recorded = await answerDeviceRequest(tidyTheCode(typed), isAllowed);
 
     setIsAnswering(false);
-    setStanding(!recorded ? 'wrong' : isAllowed ? 'allowed' : 'refused');
+    setStanding(!recorded ? "wrong" : isAllowed ? "allowed" : "refused");
   };
 
   return (
@@ -79,31 +79,31 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
         <h1 className="text-4xl font-semibold text-text sm:text-5xl">
-          {isKodi ? t('common.signInToKodi') : t('common.signInATelevision')}
+          {isKodi ? t("common.signInToKodi") : t("common.signInATelevision")}
         </h1>
 
         <p className="text-base text-muted">
-          {t('screens.deviceApproval.aTelevisionShowedYouACode', { name })}
+          {t("screens.deviceApproval.aTelevisionShowedYouACode", { name })}
         </p>
 
-        {standing === 'allowed' ? (
+        {standing === "allowed" ? (
           <p role="status" className="text-base text-text">
             {isKodi
-              ? t('screens.deviceApproval.doneKodiWillBeSignedIn')
-              : t('screens.deviceApproval.doneTheTelevisionShouldBeWatching')}
+              ? t("screens.deviceApproval.doneKodiWillBeSignedIn")
+              : t("screens.deviceApproval.doneTheTelevisionShouldBeWatching")}
           </p>
-        ) : standing === 'refused' ? (
+        ) : standing === "refused" ? (
           <p role="status" className="text-base text-text">
             {isKodi
-              ? t('screens.deviceApproval.deniedKodiWasNotSignedIn')
-              : t('screens.deviceApproval.turnedDownNothingWasSignedIn')}
+              ? t("screens.deviceApproval.deniedKodiWasNotSignedIn")
+              : t("screens.deviceApproval.turnedDownNothingWasSignedIn")}
           </p>
-        ) : standing === 'reading' ? (
-          <Spinner label={t('screens.deviceApproval.checkingThatCode')} />
-        ) : standing === 'unknown' ? (
+        ) : standing === "reading" ? (
+          <Spinner label={t("screens.deviceApproval.checkingThatCode")} />
+        ) : standing === "unknown" ? (
           <div className="flex flex-col items-start gap-5">
             <p className="text-lg font-medium text-text">
-              {isKodi ? t('common.kodiIsAskingToSignIn') : t('common.aTelevisionIsAskingToSign')}
+              {isKodi ? t("common.kodiIsAskingToSignIn") : t("common.aTelevisionIsAskingToSign")}
             </p>
 
             {asking === null ? null : (
@@ -116,7 +116,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
                 />
                 {asking.address === null ? null : (
                   <span className="text-xs text-muted">
-                    {t('common.askedFromAddress', { address: asking.address })}
+                    {t("common.askedFromAddress", { address: asking.address })}
                   </span>
                 )}
               </span>
@@ -131,7 +131,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
                   void answer(true);
                 }}
               >
-                {t('common.yesThatIsMine')}
+                {t("common.yesThatIsMine")}
               </Button>
 
               <Button
@@ -142,7 +142,7 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
                   void answer(false);
                 }}
               >
-                {t('common.noIDidNotAskFor')}
+                {t("common.noIDidNotAskFor")}
               </Button>
             </div>
           </div>
@@ -151,12 +151,12 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
             className="w-full"
             onSubmit={(event) => {
               event.preventDefault();
-              setStanding('reading');
+              setStanding("reading");
             }}
           >
             <Field
-              label={t('common.theCodeOnTheTelevision')}
-              {...(standing === 'wrong' ? { error: t('common.thatCodeHasRunOutOr') } : {})}
+              label={t("common.theCodeOnTheTelevision")}
+              {...(standing === "wrong" ? { error: t("common.thatCodeHasRunOutOr") } : {})}
             >
               <Input
                 code
@@ -171,10 +171,10 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
                     type="submit"
                     variant="primary"
                     icon={ArrowRightIcon}
-                    label={t('common.continue')}
+                    label={t("common.continue")}
                     tooltip={false}
                     morph={false}
-                    disabled={tidyTheCode(typed) === ''}
+                    disabled={tidyTheCode(typed) === ""}
                   />
                 }
               />
@@ -186,6 +186,6 @@ const DeviceApproval = ({ name }: DeviceApprovalProps) => {
   );
 };
 
-DeviceApproval.displayName = 'DeviceApproval';
+DeviceApproval.displayName = "DeviceApproval";
 
 export { DeviceApproval };

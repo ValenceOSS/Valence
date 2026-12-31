@@ -1,5 +1,5 @@
-import { join } from 'node:path';
-import { numberInFile } from './numberInFile';
+import { join } from "node:path";
+import { numberInFile } from "./numberInFile";
 
 const NO_LIMIT = 2 ** 60;
 
@@ -11,15 +11,15 @@ const NO_LIMIT = 2 ** 60;
  * @param root - Where the cgroup filesystem is mounted.
  * @returns The hierarchy, or nothing where neither describes a container.
  */
-const containerHierarchyIn = async (root: string): Promise<'unified' | 'legacy' | null> => {
-  if ((await numberInFile(join(root, 'memory.current'))) !== null) {
-    return 'unified';
+const containerHierarchyIn = async (root: string): Promise<"unified" | "legacy" | null> => {
+  if ((await numberInFile(join(root, "memory.current"))) !== null) {
+    return "unified";
   }
 
-  const used = await numberInFile(join(root, 'memory', 'memory.usage_in_bytes'));
-  const limit = await numberInFile(join(root, 'memory', 'memory.limit_in_bytes'));
+  const used = await numberInFile(join(root, "memory", "memory.usage_in_bytes"));
+  const limit = await numberInFile(join(root, "memory", "memory.limit_in_bytes"));
 
-  return used !== null && limit !== null && limit < NO_LIMIT ? 'legacy' : null;
+  return used !== null && limit !== null && limit < NO_LIMIT ? "legacy" : null;
 };
 
 export { containerHierarchyIn };

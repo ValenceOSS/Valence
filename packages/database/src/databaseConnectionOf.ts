@@ -1,6 +1,6 @@
-import { databaseTlsOf } from './databaseTlsOf';
-import type { DatabaseConnection } from './DatabaseConnection';
-import type { DatabaseTls } from './DatabaseTls';
+import { databaseTlsOf } from "./databaseTlsOf";
+import type { DatabaseConnection } from "./DatabaseConnection";
+import type { DatabaseTls } from "./DatabaseTls";
 
 /**
  * Reads how to connect to the database from the settings it was started with: how many connections
@@ -14,7 +14,7 @@ import type { DatabaseTls } from './DatabaseTls';
  */
 const databaseConnectionOf = (env: {
   DATABASE_POOL_MAX: number;
-  DATABASE_SSL: DatabaseTls['mode'];
+  DATABASE_SSL: DatabaseTls["mode"];
   DATABASE_SSL_CA?: string | undefined;
 }): DatabaseConnection => ({ poolMax: env.DATABASE_POOL_MAX, tls: databaseTlsOf(env) });
 

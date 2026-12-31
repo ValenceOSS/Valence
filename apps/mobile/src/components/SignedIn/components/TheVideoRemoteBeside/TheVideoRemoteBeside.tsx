@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { AVideoRemoteBar } from '@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar';
-import type { TheVideoRemoteBesideProps } from './TheVideoRemoteBeside.types';
+import { useState } from "react";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { AVideoRemoteBar } from "@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar";
+import type { TheVideoRemoteBesideProps } from "./TheVideoRemoteBeside.types";
 
 const styles = StyleSheet.create({
-  place: { position: 'absolute' },
+  place: { position: "absolute" },
 });
 
 /**
@@ -39,6 +39,6 @@ const TheVideoRemoteBeside = ({ beside, onOpen }: TheVideoRemoteBesideProps) => 
   );
 };
 
-TheVideoRemoteBeside.displayName = 'TheVideoRemoteBeside';
+TheVideoRemoteBeside.displayName = "TheVideoRemoteBeside";
 
 export { TheVideoRemoteBeside };

@@ -1,24 +1,24 @@
-import { and, desc, eq, gte, inArray, isNotNull, isNull, or, sql } from 'drizzle-orm';
-import { favourite, mediaItem, rating, watchHistory } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { ArtworkAddressOf } from '@ValenceServer/images/ArtworkAddressOf';
-import { readGenres } from '@ValenceServer/library/readGenres';
-import { readSummaries } from '@ValenceServer/library/readSummaries';
-import type { LikenessIndex } from '@ValenceServer/likeness/indexLikeness';
-import { titleKey } from '@ValenceServer/likeness/titleKey';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { rankForYou } from './rankForYou';
-import type { TitleHistory } from './TitleHistory';
-import type { TitleTraits } from './TitleTraits';
-import { vectorsOfTitles } from './vectorsOfTitles';
-import type { Viewing } from './Viewing';
-import { weightOfHistory } from './weightOfHistory';
-import { isKeptOnHome } from '@ValenceServer/home/isKeptOnHome';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
+import { and, desc, eq, gte, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
+import { favourite, mediaItem, rating, watchHistory } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
+import { readGenres } from "@ValenceServer/library/readGenres";
+import { readSummaries } from "@ValenceServer/library/readSummaries";
+import type { LikenessIndex } from "@ValenceServer/likeness/indexLikeness";
+import { titleKey } from "@ValenceServer/likeness/titleKey";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { rankForYou } from "./rankForYou";
+import type { TitleHistory } from "./TitleHistory";
+import type { TitleTraits } from "./TitleTraits";
+import { vectorsOfTitles } from "./vectorsOfTitles";
+import type { Viewing } from "./Viewing";
+import { weightOfHistory } from "./weightOfHistory";
+import { isKeptOnHome } from "@ValenceServer/home/isKeptOnHome";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 
 type ReadPickedForYouOptions = {
   db: AnyValenceDatabase;
@@ -54,7 +54,7 @@ const readPickedForYou = async ({
   artworkAddressOf,
   homeLeavesOut,
 }: ReadPickedForYouOptions): Promise<MediaSummary[]> => {
-  if (viewer.kind !== 'account' || viewer.profileId === null) {
+  if (viewer.kind !== "account" || viewer.profileId === null) {
     return [];
   }
 
@@ -106,8 +106,8 @@ const readPickedForYou = async ({
 
   const learn = (
     id: string,
-    kind: 'film' | 'series',
-    row: Pick<typeof mediaItem.$inferSelect, 'libraryId' | 'externalId' | 'genres' | 'rating'>,
+    kind: "film" | "series",
+    row: Pick<typeof mediaItem.$inferSelect, "libraryId" | "externalId" | "genres" | "rating">,
   ) => {
     const genres = readGenres(JsonValueSchema.parse(row.genres ?? null)) ?? [];
 
@@ -132,12 +132,12 @@ const readPickedForYou = async ({
   };
 
   for (const film of films) {
-    learn(film.id, 'film', film);
+    learn(film.id, "film", film);
   }
 
   for (const show of shows) {
     if (show.seriesId !== null) {
-      learn(show.seriesId, 'series', show);
+      learn(show.seriesId, "series", show);
     }
   }
 

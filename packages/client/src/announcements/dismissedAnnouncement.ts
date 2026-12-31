@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
-const STORAGE_KEY = 'valence.dismissedAnnouncement';
+const STORAGE_KEY = "valence.dismissedAnnouncement";
 
 /**
  * Which announcement was last put away on this device, so it stays away until a new one is posted.

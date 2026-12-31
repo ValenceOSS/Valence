@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type TabRowItem = {
   id: string;
@@ -11,9 +11,9 @@ type TabRowGroup = {
   items: readonly TabRowItem[];
 };
 
-type TabRowSize = 'sm' | 'md';
+type TabRowSize = "sm" | "md";
 
-type TabRowTone = 'track' | 'underlined' | 'plain';
+type TabRowTone = "track" | "underlined" | "plain";
 
 type TabRowProps = {
   label: string;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 const READ_LINE = 0.2;
 
@@ -14,16 +14,16 @@ const READ_BAND = `-${(READ_LINE * 100).toString()}% 0px -70% 0px`;
  * @returns The id of the section being read, or null where there are none.
  */
 const useSectionInView = (ids: readonly string[]): string | null => {
-  const key = ids.join('\n');
+  const key = ids.join("\n");
   const [inView, setInView] = useState<string | null>(ids[0] ?? null);
 
   useEffect(() => {
     const sections = key
-      .split('\n')
+      .split("\n")
       .map((id) => document.getElementById(id))
       .filter((section) => section !== null);
 
-    if (sections.length === 0 || typeof IntersectionObserver === 'undefined') {
+    if (sections.length === 0 || typeof IntersectionObserver === "undefined") {
       return;
     }
 

@@ -1,19 +1,19 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audible's own field values and query terms, read by Audible rather than by people */
-import { z } from 'zod';
-import type { Narration, SeriesBook } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { Narration, SeriesBook } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
-const AUDIBLE = 'https://api.audible.com/1.0/catalog/products';
+const AUDIBLE = "https://api.audible.com/1.0/catalog/products";
 
 const AT_ONCE = 50;
 
-const COVER_SIZE = '500';
+const COVER_SIZE = "500";
 
 const NamedSchema = z.object({ name: z.string() });
 
 const SeriesSchema = z.object({
   product: z.object({
-    title: z.string().catch(''),
+    title: z.string().catch(""),
     relationships: z
       .array(
         z.object({
@@ -33,7 +33,7 @@ const ProductsSchema = z.object({
     .array(
       z.object({
         asin: z.string(),
-        title: z.string().catch(''),
+        title: z.string().catch(""),
         authors: z.array(NamedSchema).catch([]),
         narrators: z.array(NamedSchema).catch([]),
         runtime_length_min: z.number().int().nullish(),
@@ -50,7 +50,7 @@ const ProductsSchema = z.object({
 
 const ADAPTATION = /\s*[[(][^\])]*\bdramati[sz]ed\b[^\])]*[\])]/i;
 
-type AudibleProduct = z.infer<typeof ProductsSchema>['products'][number];
+type AudibleProduct = z.infer<typeof ProductsSchema>["products"][number];
 
 /**
  * Whether one of Audible's products is a full-cast adaptation of a book rather than the book read
@@ -60,7 +60,7 @@ type AudibleProduct = z.infer<typeof ProductsSchema>['products'][number];
  * @returns Whether it is an adaptation.
  */
 const isAdaptation = (product: AudibleProduct): boolean =>
-  product.content_type === 'Performance' || ADAPTATION.test(product.title);
+  product.content_type === "Performance" || ADAPTATION.test(product.title);
 
 /**
  * A book's title without what Audible adds to name an adaptation of it.
@@ -68,7 +68,7 @@ const isAdaptation = (product: AudibleProduct): boolean =>
  * @param title - The title as Audible gives it.
  * @returns The book's own title.
  */
-const plainTitleOf = (title: string): string => title.replace(ADAPTATION, '').trim();
+const plainTitleOf = (title: string): string => title.replace(ADAPTATION, "").trim();
 
 /**
  * Whether a place in a series is one of its main books, numbered whole, rather than a companion
@@ -106,7 +106,7 @@ const readAudibleSeries = async (
   }
 
   const members = series.data.product.relationships.filter(
-    (one) => one.relationship_to_product === 'child',
+    (one) => one.relationship_to_product === "child",
   );
   const products: AudibleProduct[] = [];
 
@@ -117,8 +117,8 @@ const readAudibleSeries = async (
           asins: members
             .slice(at, at + AT_ONCE)
             .map((one) => one.asin)
-            .join(','),
-          response_groups: 'contributors,product_attrs,product_desc,media',
+            .join(","),
+          response_groups: "contributors,product_attrs,product_desc,media",
           image_sizes: COVER_SIZE,
         }).toString()}`,
       ),
@@ -129,10 +129,10 @@ const readAudibleSeries = async (
 
   const kept = products.filter(
     (product) =>
-      product.format_type !== 'abridged' &&
+      product.format_type !== "abridged" &&
       (product.language === null ||
         product.language === undefined ||
-        product.language.toLowerCase() === 'english'),
+        product.language.toLowerCase() === "english"),
   );
   const places = new Map<string, typeof kept>();
 
@@ -140,8 +140,8 @@ const readAudibleSeries = async (
     const product = kept.find((one) => one.asin === member.asin);
 
     if (product !== undefined) {
-      const place = (member.sequence ?? '').trim();
-      const key = place === '' ? `title:${product.title.toLowerCase()}` : `place:${place}`;
+      const place = (member.sequence ?? "").trim();
+      const key = place === "" ? `title:${product.title.toLowerCase()}` : `place:${place}`;
 
       places.set(key, [...(places.get(key) ?? []), product]);
     }
@@ -155,12 +155,12 @@ const readAudibleSeries = async (
       return null;
     }
 
-    const position = key.startsWith('place:') ? key.slice('place:'.length) : null;
+    const position = key.startsWith("place:") ? key.slice("place:".length) : null;
     const readersOf = (edition: (typeof editions)[number]) =>
       edition.narrators
         .map((one) => one.name)
         .toSorted()
-        .join('|');
+        .join("|");
     const narrations: Narration[] = read
       .filter(
         (edition, at) => read.findIndex((other) => readersOf(other) === readersOf(edition)) === at,
@@ -170,7 +170,7 @@ const readAudibleSeries = async (
         narrators: edition.narrators.map((one) => one.name),
         runtimeMinutes:
           (edition.runtime_length_min ?? 0) > 0 ? (edition.runtime_length_min ?? null) : null,
-        series: series.data.product.title === '' ? null : series.data.product.title,
+        series: series.data.product.title === "" ? null : series.data.product.title,
         seriesAsin,
         seriesPosition: position,
       }));

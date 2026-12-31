@@ -13,13 +13,13 @@ const held: {
  * @returns Its red, green and blue, or black where it cannot be read.
  */
 const tintOf = (colour: string): [number, number, number] => {
-  if (typeof OffscreenCanvas === 'undefined') {
+  if (typeof OffscreenCanvas === "undefined") {
     return [0, 0, 0];
   }
 
   if (held.maker !== OffscreenCanvas || held.surface === null) {
     held.maker = OffscreenCanvas;
-    held.surface = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+    held.surface = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
   }
 
   const { surface } = held;
@@ -29,7 +29,7 @@ const tintOf = (colour: string): [number, number, number] => {
   }
 
   surface.clearRect(0, 0, 1, 1);
-  surface.fillStyle = '#000000';
+  surface.fillStyle = "#000000";
   surface.fillStyle = colour;
   surface.fillRect(0, 0, 1, 1);
 

@@ -14,8 +14,8 @@ const channelTagsOf = (
   name: string,
 ): { name: string; isGeoBlocked: boolean; isPartTime: boolean } => ({
   name: name
-    .replace(/\s*\[[^\]]*\]/gu, '')
-    .replace(/\s{2,}/gu, ' ')
+    .replace(/\s*\[[^\]]*\]/gu, "")
+    .replace(/\s{2,}/gu, " ")
     .trim(),
   isGeoBlocked: GEO_BLOCKED.test(name),
   isPartTime: PART_TIME.test(name),

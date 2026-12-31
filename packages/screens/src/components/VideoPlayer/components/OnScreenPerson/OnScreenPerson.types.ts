@@ -1,4 +1,4 @@
-import type { PersonOnScreen } from '@ValenceContracts/schemas/OnScreen';
+import type { PersonOnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 type OnScreenPersonProps = {
   person: PersonOnScreen;

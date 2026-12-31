@@ -1,6 +1,6 @@
-import { libraryKindOf } from '@ValenceContracts/functions/libraryKindOf';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { libraryKindOf } from "@ValenceContracts/functions/libraryKindOf";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The kinds of library a request may be filed into, the best first: anime, a series or a film,
@@ -13,10 +13,10 @@ import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
  * @returns The kinds of library, the one to look for first leading.
  */
 const libraryKindsFor = (kind: MediaRequestKind, isAnime: boolean): LibraryKind[] =>
-  isAnime && (kind === 'series' || kind === 'film')
-    ? ['anime', libraryKindOf(kind)]
-    : kind === 'book' || kind === 'bookSeries'
-      ? ['books', 'audiobooks']
+  isAnime && (kind === "series" || kind === "film")
+    ? ["anime", libraryKindOf(kind)]
+    : kind === "book" || kind === "bookSeries"
+      ? ["books", "audiobooks"]
       : [libraryKindOf(kind)];
 
 export { libraryKindsFor };

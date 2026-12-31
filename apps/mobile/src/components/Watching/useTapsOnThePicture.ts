@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { PressedAt } from '@ValenceMobile/components/Button/Button.types';
-import type { ALeap } from '@ValenceMobile/components/Watching/components/TheLeap/TheLeap.types';
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { PressedAt } from "@ValenceMobile/components/Button/Button.types";
+import type { ALeap } from "@ValenceMobile/components/Watching/components/TheLeap/TheLeap.types";
 
 const TAP_AGAIN_WITHIN = 280;
 
@@ -29,7 +29,7 @@ const useTapsOnThePicture = (
 ): { tapped: (at: PressedAt) => void; leap: ALeap | null } => {
   const [leap, setLeap] = useState<ALeap | null>(null);
   const leaping = useRef<{ leap: ALeap; at: number } | null>(null);
-  const lastTap = useRef<{ way: ALeap['way']; at: number } | null>(null);
+  const lastTap = useRef<{ way: ALeap["way"]; at: number } | null>(null);
   const waiting = useRef<ReturnType<typeof setTimeout> | null>(null);
   const settling = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -49,7 +49,7 @@ const useTapsOnThePicture = (
   const tapped = useCallback(
     ({ x }: PressedAt) => {
       const now = Date.now();
-      const way = x < wide / 2 ? 'back' : 'forward';
+      const way = x < wide / 2 ? "back" : "forward";
       const last = lastTap.current;
       const current = leaping.current;
       const isStillLeaping = current !== null && now - current.at < KEEP_LEAPING_WITHIN;
@@ -81,7 +81,7 @@ const useTapsOnThePicture = (
 
       leaping.current = { leap: next, at: now };
       setLeap(next);
-      onLeap(way === 'back' ? -A_LEAP : A_LEAP);
+      onLeap(way === "back" ? -A_LEAP : A_LEAP);
 
       if (settling.current !== null) {
         clearTimeout(settling.current);

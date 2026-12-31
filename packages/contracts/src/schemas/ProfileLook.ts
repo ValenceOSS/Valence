@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { LetterFontSchema } from './LetterFont';
+import { z } from "zod";
+import { LetterFontSchema } from "./LetterFont";
 
 const HexSchema = z
   .string()
   .regex(/^#[0-9a-f]{6}$/iu)
   .transform((hex) => hex.toLowerCase());
 
-const BORDER_KINDS = ['ring', 'gradient', 'glow', 'dashed', 'double'] as const;
+const BORDER_KINDS = ["ring", "gradient", "glow", "dashed", "double"] as const;
 
-const NAME_EFFECTS = ['none', 'glow', 'shadow', 'outline'] as const;
+const NAME_EFFECTS = ["none", "glow", "shadow", "outline"] as const;
 
 const ProfileBorderSchema = z.object({
   kind: z.enum(BORDER_KINDS),

@@ -1,6 +1,6 @@
-import type { FulfillingArrAppKind, Fulfilment } from '@ValenceContracts/schemas/ArrApp';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import type { FulfillingArrAppKind, Fulfilment } from "@ValenceContracts/schemas/ArrApp";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 type FulfilmentForm = {
   appId: string;
@@ -14,7 +14,7 @@ type ReadFulfilmentForm =
   | { fulfilment: Fulfilment | null; problem: null }
   | { fulfilment: null; problem: string };
 
-const VALENCE = 'valence';
+const VALENCE = "valence";
 
 /**
  * Who fulfils a library's requests as the form opens: Valence where nobody else was chosen, or the
@@ -23,22 +23,22 @@ const VALENCE = 'valence';
  * @param library - The library.
  * @returns The form.
  */
-const fulfilmentFormOf = (library: Pick<Library, 'fulfilment'> | null): FulfilmentForm => {
+const fulfilmentFormOf = (library: Pick<Library, "fulfilment"> | null): FulfilmentForm => {
   const kept = library?.fulfilment ?? null;
 
   return kept === null
     ? {
         appId: VALENCE,
-        rootFolderPath: '',
-        qualityProfileId: '',
-        metadataProfileId: '',
+        rootFolderPath: "",
+        qualityProfileId: "",
+        metadataProfileId: "",
         searchesOnAdd: true,
       }
     : {
         appId: kept.appId,
         rootFolderPath: kept.rootFolderPath,
         qualityProfileId: kept.qualityProfileId.toString(),
-        metadataProfileId: kept.metadataProfileId?.toString() ?? '',
+        metadataProfileId: kept.metadataProfileId?.toString() ?? "",
         searchesOnAdd: kept.searchesOnAdd,
       };
 };
@@ -62,17 +62,17 @@ const readFulfilmentForm = (
   const qualityProfileId = Number.parseInt(form.qualityProfileId, 10);
   const metadataProfileId = Number.parseInt(form.metadataProfileId, 10);
 
-  if (form.rootFolderPath === '' || Number.isNaN(qualityProfileId)) {
+  if (form.rootFolderPath === "" || Number.isNaN(qualityProfileId)) {
     return {
       fulfilment: null,
-      problem: t('screens.adminArea.librarySettingsDialog.chooseARootFolderAndA'),
+      problem: t("screens.adminArea.librarySettingsDialog.chooseARootFolderAndA"),
     };
   }
 
-  if (kind === 'lidarr' && Number.isNaN(metadataProfileId)) {
+  if (kind === "lidarr" && Number.isNaN(metadataProfileId)) {
     return {
       fulfilment: null,
-      problem: t('screens.adminArea.librarySettingsDialog.chooseAMetadataProfileForLidarr'),
+      problem: t("screens.adminArea.librarySettingsDialog.chooseAMetadataProfileForLidarr"),
     };
   }
 
@@ -81,7 +81,7 @@ const readFulfilmentForm = (
       appId: form.appId,
       rootFolderPath: form.rootFolderPath,
       qualityProfileId,
-      metadataProfileId: kind === 'lidarr' ? metadataProfileId : null,
+      metadataProfileId: kind === "lidarr" ? metadataProfileId : null,
       searchesOnAdd: form.searchesOnAdd,
     },
     problem: null,

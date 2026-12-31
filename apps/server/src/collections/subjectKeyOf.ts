@@ -1,4 +1,4 @@
-import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
+import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
 
 /**
  * One string naming what an entry is of, so a film and a programme that happen to share an id are
@@ -8,6 +8,6 @@ import type { CollectionSubject } from '@ValenceContracts/schemas/Collection';
  * @returns The key.
  */
 const subjectKeyOf = (subject: CollectionSubject): string =>
-  'mediaItemId' in subject ? `film:${subject.mediaItemId}` : `series:${subject.seriesId}`;
+  "mediaItemId" in subject ? `film:${subject.mediaItemId}` : `series:${subject.seriesId}`;
 
 export { subjectKeyOf };

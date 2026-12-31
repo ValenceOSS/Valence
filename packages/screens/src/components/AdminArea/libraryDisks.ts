@@ -1,6 +1,6 @@
-import type { Monitor } from '@ValenceClient/admin/fetchAdmin';
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
 
-type DiskUse = Monitor['resources']['disks'][number];
+type DiskUse = Monitor["resources"]["disks"][number];
 
 /**
  * Decides whether a path sits on a mount point, matching on path boundaries so that `/mnt/media2` is
@@ -15,7 +15,7 @@ const holds = (mountPoint: string, path: string): boolean => {
     return true;
   }
 
-  return path.startsWith(mountPoint.endsWith('/') ? mountPoint : `${mountPoint}/`);
+  return path.startsWith(mountPoint.endsWith("/") ? mountPoint : `${mountPoint}/`);
 };
 
 /**

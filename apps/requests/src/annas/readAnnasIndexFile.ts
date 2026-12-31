@@ -1,8 +1,8 @@
-import { createReadStream } from 'node:fs';
-import { createGunzip } from 'node:zlib';
-import { bookOfAnnasRecord } from '@ValenceRequests/annas/bookOfAnnasRecord';
-import type { AnnasBookRecord } from '@ValenceRequests/annas/AnnasBookRecord';
-import type { AnnasIndexReader } from '@ValenceRequests/annas/AnnasIndexReader';
+import { createReadStream } from "node:fs";
+import { createGunzip } from "node:zlib";
+import { bookOfAnnasRecord } from "@ValenceRequests/annas/bookOfAnnasRecord";
+import type { AnnasBookRecord } from "@ValenceRequests/annas/AnnasBookRecord";
+import type { AnnasIndexReader } from "@ValenceRequests/annas/AnnasIndexReader";
 
 const AT_ONCE = 1000;
 
@@ -25,22 +25,22 @@ const READ_AT_ONCE_BYTES = 8 * 1024 * 1024;
  */
 const readAnnasIndexFile: AnnasIndexReader = async (file, wanted, sink) => {
   let read = 0;
-  let rest = '';
+  let rest = "";
   let batch: AnnasBookRecord[] = [];
   const source = createReadStream(file, { highWaterMark: READ_AT_ONCE_BYTES });
   const stream = source.pipe(createGunzip({ chunkSize: 1024 * 1024 }));
 
-  source.on('error', (error) => {
+  source.on("error", (error) => {
     stream.destroy(error);
   });
 
   for await (const chunk of stream) {
-    const lines = (rest + String(chunk)).split('\n');
+    const lines = (rest + String(chunk)).split("\n");
 
-    rest = lines.pop() ?? '';
+    rest = lines.pop() ?? "";
 
     for (const line of lines) {
-      if (line === '') {
+      if (line === "") {
         continue;
       }
 
@@ -63,9 +63,9 @@ const readAnnasIndexFile: AnnasIndexReader = async (file, wanted, sink) => {
     }
   }
 
-  const last = rest === '' ? null : bookOfAnnasRecord(rest, wanted);
+  const last = rest === "" ? null : bookOfAnnasRecord(rest, wanted);
 
-  if (rest !== '') {
+  if (rest !== "") {
     read += 1;
   }
 

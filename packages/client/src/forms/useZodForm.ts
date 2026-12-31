@@ -1,8 +1,8 @@
-import { useCallback, useState } from 'react';
-import type { FormEvent } from 'react';
-import type { z } from 'zod';
-import type { TextFieldBinding, ZodForm, ZodFormHelpers } from './useZodForm.types';
-import { t } from '@ValenceI18n/t';
+import { useCallback, useState } from "react";
+import type { FormEvent } from "react";
+import type { z } from "zod";
+import type { TextFieldBinding, ZodForm, ZodFormHelpers } from "./useZodForm.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Holds what a form has been given and judges it against a schema as it changes, so every field can
@@ -89,7 +89,7 @@ const useZodForm = <Values extends object, Output>(
   const isEmpty = (key: keyof Values): boolean => {
     const value = values[key];
 
-    return typeof value === 'string' && value.trim() === '';
+    return typeof value === "string" && value.trim() === "";
   };
 
   const errorOf = (key: keyof Values): string | undefined =>
@@ -100,7 +100,7 @@ const useZodForm = <Values extends object, Output>(
     const error = errorOf(key);
 
     return {
-      value: typeof value === 'string' ? value : '',
+      value: typeof value === "string" ? value : "",
       onValueChange: (next) => {
         setValues((current) => Object.assign({}, current, { [key]: next }));
         setChanged((current) => new Set([...current, key]));
@@ -134,10 +134,10 @@ const useZodForm = <Values extends object, Output>(
       .then(() => onSubmit(parsed.data, { reset }))
       .then(
         (refused) => {
-          setProblem(refused === undefined || refused === '' ? null : refused);
+          setProblem(refused === undefined || refused === "" ? null : refused);
         },
         () => {
-          setProblem(t('common.thatCouldNotBeSaved'));
+          setProblem(t("common.thatCouldNotBeSaved"));
         },
       )
       .finally(() => {

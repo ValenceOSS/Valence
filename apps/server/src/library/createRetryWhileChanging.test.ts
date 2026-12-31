@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createRetryWhileChanging } from './createRetryWhileChanging';
+import { describe, expect, it, vi } from "vitest";
+import { createRetryWhileChanging } from "./createRetryWhileChanging";
 
 const NOW = Date.UTC(2026, 11, 5, 12);
 
@@ -12,8 +12,8 @@ const retryWith = (changedAgoMs: number | null) => {
     modifiedAtMs: () => Promise.resolve(changedAgoMs === null ? null : NOW - changedAgoMs),
     libraries: () =>
       Promise.resolve([
-        { id: 'music', path: '/media/music/' },
-        { id: 'live', path: '/media/music/Live' },
+        { id: "music", path: "/media/music/" },
+        { id: "live", path: "/media/music/Live" },
       ]),
     readAgainLater,
     now: () => NOW,
@@ -22,34 +22,34 @@ const retryWith = (changedAgoMs: number | null) => {
   return { retry, readAgainLater };
 };
 
-describe('createRetryWhileChanging', () => {
-  it('reads a file that changed a moment ago again a minute later, by its folder', async () => {
+describe("createRetryWhileChanging", () => {
+  it("reads a file that changed a moment ago again a minute later, by its folder", async () => {
     const { retry, readAgainLater } = retryWith(10_000);
 
-    await expect(retry('/media/music/Artist/Album/03.flac')).resolves.toBe(true);
+    await expect(retry("/media/music/Artist/Album/03.flac")).resolves.toBe(true);
     expect(readAgainLater).toHaveBeenCalledWith(
-      'music',
-      '/media/music/Artist/Album/03.flac',
+      "music",
+      "/media/music/Artist/Album/03.flac",
       60,
-      '/media/music/Artist/Album',
+      "/media/music/Artist/Album",
     );
   });
 
-  it('leaves a file alone once it has settled, or where it has gone', async () => {
+  it("leaves a file alone once it has settled, or where it has gone", async () => {
     for (const ago of [5 * 60_000, null]) {
       const { retry, readAgainLater } = retryWith(ago);
 
-      await expect(retry('/media/music/Artist/Album/03.flac')).resolves.toBe(false);
+      await expect(retry("/media/music/Artist/Album/03.flac")).resolves.toBe(false);
       expect(readAgainLater).not.toHaveBeenCalled();
     }
   });
 
-  it('hands the file to the library nearest to it, and leaves alone one in none', async () => {
+  it("hands the file to the library nearest to it, and leaves alone one in none", async () => {
     const { retry, readAgainLater } = retryWith(0);
 
-    await retry('/media/music/Live/Show/01.flac');
-    await expect(retry('/elsewhere/01.flac')).resolves.toBe(false);
+    await retry("/media/music/Live/Show/01.flac");
+    await expect(retry("/elsewhere/01.flac")).resolves.toBe(false);
 
-    expect(readAgainLater.mock.calls.map(([libraryId]) => libraryId)).toStrictEqual(['live']);
+    expect(readAgainLater.mock.calls.map(([libraryId]) => libraryId)).toStrictEqual(["live"]);
   });
 });

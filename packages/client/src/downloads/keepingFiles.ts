@@ -1,7 +1,7 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { Download } from '@ValenceContracts/schemas/Download';
-import type { WhatToKeep } from '@ValenceContracts/schemas/HeldFile';
-import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { Download } from "@ValenceContracts/schemas/Download";
+import type { WhatToKeep } from "@ValenceContracts/schemas/HeldFile";
+import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
 
 /**
  * What this device needs to know about a prepared download in order to keep a copy of it.

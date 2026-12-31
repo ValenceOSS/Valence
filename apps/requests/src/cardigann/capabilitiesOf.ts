@@ -1,14 +1,14 @@
-import { createCategoryMap } from '@ValenceRequests/cardigann/createCategoryMap';
-import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { IndexerCapabilities, IndexerSearchMode } from '@ValenceContracts/schemas/Indexer';
+import { createCategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { IndexerCapabilities, IndexerSearchMode } from "@ValenceContracts/schemas/Indexer";
 
 const MODES: Readonly<Record<string, IndexerSearchMode>> = {
-  search: 'search',
-  'tv-search': 'tv',
-  'movie-search': 'movie',
-  'music-search': 'music',
-  'audio-search': 'music',
-  'book-search': 'book',
+  search: "search",
+  "tv-search": "tv",
+  "movie-search": "movie",
+  "music-search": "music",
+  "audio-search": "music",
+  "book-search": "book",
 };
 
 /**

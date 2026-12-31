@@ -1,16 +1,16 @@
-import { basename, dirname, join } from 'node:path';
-import { LANGUAGES } from './LANGUAGES';
-import { LOCALES } from './LOCALES';
-import { readWords } from './readWords';
-import type { Words } from './Words';
+import { basename, dirname, join } from "node:path";
+import { LANGUAGES } from "./LANGUAGES";
+import { LOCALES } from "./LOCALES";
+import { readWords } from "./readWords";
+import type { Words } from "./Words";
 
-const LOADERS_ID = 'virtual:valence-words';
+const LOADERS_ID = "virtual:valence-words";
 
 const ONE_LANGUAGE = `${LOADERS_ID}/`;
 
-const RESOLVED = '\0valence-words';
+const RESOLVED = "\0valence-words";
 
-const NEW_WORDS_EVENT = 'valence:words';
+const NEW_WORDS_EVENT = "valence:words";
 
 /**
  * Writes the module that loads a language's words on demand, one chunk per language.
@@ -19,19 +19,19 @@ const NEW_WORDS_EVENT = 'valence:words';
  */
 const loadersModule = (): string =>
   [
-    'const LOADERS = {',
-    ...LANGUAGES.filter((language) => language !== 'en').map(
+    "const LOADERS = {",
+    ...LANGUAGES.filter((language) => language !== "en").map(
       (language) => `  '${language}': () => import('${ONE_LANGUAGE}${language}'),`,
     ),
-    '};',
-    '',
-    'export const loadWords = async (language) => {',
-    '  const load = LOADERS[language];',
-    '',
-    '  return load === undefined ? {} : (await load()).default;',
-    '};',
-    '',
-  ].join('\n');
+    "};",
+    "",
+    "export const loadWords = async (language) => {",
+    "  const load = LOADERS[language];",
+    "",
+    "  return load === undefined ? {} : (await load()).default;",
+    "};",
+    "",
+  ].join("\n");
 
 /**
  * Writes the module that holds one language's words.
@@ -51,7 +51,7 @@ const wordsModule = (language: string): string =>
  * @returns The Vite plugin.
  */
 const wordsByLanguage = () => ({
-  name: 'valence-words-by-language',
+  name: "valence-words-by-language",
   resolveId: (id: string) =>
     id === LOADERS_ID
       ? RESOLVED
@@ -71,7 +71,7 @@ const wordsByLanguage = () => ({
         moduleGraph: { invalidateModule: (module: Module) => void };
         hot: {
           send: (payload: {
-            type: 'custom';
+            type: "custom";
             event: string;
             data: { language: string; words: Words };
           }) => void;
@@ -80,18 +80,18 @@ const wordsByLanguage = () => ({
     },
     { file, modules }: { file: string; modules: readonly Module[] },
   ): Module[] | undefined {
-    const language = basename(file, '.json');
+    const language = basename(file, ".json");
 
     if (dirname(file) !== LOCALES || !LANGUAGES.some((one) => one === language)) {
       return undefined;
     }
 
-    if (this.environment.name === 'client') {
+    if (this.environment.name === "client") {
       modules.forEach((module) => {
         this.environment.moduleGraph.invalidateModule(module);
       });
       this.environment.hot.send({
-        type: 'custom',
+        type: "custom",
         event: NEW_WORDS_EVENT,
         data: { language, words: readWords(file) },
       });

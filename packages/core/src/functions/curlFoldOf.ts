@@ -1,4 +1,4 @@
-import type { CurlFold, CurlPoint } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlFold, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * Where paper folds when one corner is carried to a point: along the line halfway between them and

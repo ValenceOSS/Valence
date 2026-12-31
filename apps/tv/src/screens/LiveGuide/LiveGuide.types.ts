@@ -1,5 +1,5 @@
-import type { View } from 'react-native';
-import type { LiveRecording } from '@ValenceContracts/schemas/LiveTv';
+import type { View } from "react-native";
+import type { LiveRecording } from "@ValenceContracts/schemas/LiveTv";
 
 type LiveGuideProps = {
   onWatch: (channelId: string, startsOn?: LiveRecording) => void;

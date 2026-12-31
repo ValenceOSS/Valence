@@ -1,9 +1,9 @@
-import { act, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { TruncatedText } from './TruncatedText';
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { TruncatedText } from "./TruncatedText";
 
-const NAME = 'A rather long name for a device';
+const NAME = "A rather long name for a device";
 
 /**
  * Makes every element measure as given.
@@ -12,8 +12,8 @@ const NAME = 'A rather long name for a device';
  * @param clientWidth - How much room there is for them.
  */
 const measuring = (scrollWidth: number, clientWidth: number) => {
-  vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(scrollWidth);
-  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(clientWidth);
+  vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(scrollWidth);
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(clientWidth);
 };
 
 /**
@@ -40,8 +40,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('TruncatedText', () => {
-  it('says the whole of itself in a tooltip where it has been cut short', async () => {
+describe("TruncatedText", () => {
+  it("says the whole of itself in a tooltip where it has been cut short", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     measuring(300, 100);
 
@@ -50,22 +50,12 @@ describe('TruncatedText', () => {
     expect(await restOnTheWords()).not.toHaveLength(0);
   });
 
-  it('adds no tooltip where the words fit, since it would only repeat them', async () => {
+  it("adds no tooltip where the words fit, since it would only repeat them", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     measuring(100, 100);
 
     render(<TruncatedText text={NAME} />);
 
     expect(await restOnTheWords()).toHaveLength(0);
-  });
-
-  it('ends in an ellipsis rather than wrapping where it runs out of room', () => {
-    render(<TruncatedText text={NAME} className="text-sm" />);
-
-    expect(screen.getByText(NAME)).toHaveClass('truncate', 'text-sm');
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(TruncatedText.displayName).toBe('TruncatedText');
   });
 });

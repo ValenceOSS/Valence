@@ -1,17 +1,17 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { previewRequestFor } from './previewRequestFor';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
-import type { RebuildSubject } from './rebuildItemArtefacts';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { previewRequestFor } from "./previewRequestFor";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
+import type { RebuildSubject } from "./rebuildItemArtefacts";
 import type {
   PreviewSweepSubject,
   TrickplayRequest,
-} from '@ValenceServer/transcoder/TranscoderClient';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
+} from "@ValenceServer/transcoder/TranscoderClient";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
 
-type MadePart = Extract<LibraryPart, 'previews' | 'scrubPreviews'>;
+type MadePart = Extract<LibraryPart, "previews" | "scrubPreviews">;
 
 type HeldPart = Exclude<LibraryPart, MadePart>;
 
@@ -45,7 +45,7 @@ type ClearLibraryPartsOptions = {
  * @returns Whether it is a preview clip or a scrub preview.
  */
 const isMade = (part: LibraryPart): part is MadePart =>
-  part === 'previews' || part === 'scrubPreviews';
+  part === "previews" || part === "scrubPreviews";
 
 /**
  * Erases the chosen parts of one library, and nothing else about it.
@@ -98,7 +98,7 @@ const clearLibraryParts = async ({
 
       for (const item of made) {
         const forgotten =
-          part === 'previews'
+          part === "previews"
             ? transcoder.forgetPreview(
                 previewRequestFor(item, item.generation, item.defaultAudioLanguage, quality),
               )
@@ -126,7 +126,7 @@ const clearLibraryParts = async ({
 
     for (const where of held) {
       const forgotten =
-        part === 'albumCovers' || part === 'artistPictures'
+        part === "albumCovers" || part === "artistPictures"
           ? files.remove(where)
           : images.forget(where);
 

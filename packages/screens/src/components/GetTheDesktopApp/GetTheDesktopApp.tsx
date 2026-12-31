@@ -1,24 +1,24 @@
-import { useEffect, useState } from 'react';
-import { X } from '@keyline-icons/react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
-import { fadeVariants } from '@ValenceLabs/core/animations/fadeVariants';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { DESKTOP_APP_ADDRESS } from '@ValenceScreens/desktop/DESKTOP_APP_ADDRESS';
-import { desktopAppOffer } from '@ValenceScreens/desktop/desktopAppOffer';
-import type { GetTheDesktopAppProps } from './GetTheDesktopApp.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { X } from "@keyline-icons/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { DESKTOP_APP_ADDRESS } from "@ValenceScreens/desktop/DESKTOP_APP_ADDRESS";
+import { desktopAppOffer } from "@ValenceScreens/desktop/desktopAppOffer";
+import type { GetTheDesktopAppProps } from "./GetTheDesktopApp.types";
+import { t } from "@ValenceI18n/t";
 
-const PUT_AWAY = 'valence.getTheDesktopApp.putAway';
+const PUT_AWAY = "valence.getTheDesktopApp.putAway";
 
 const WAITS_MS = 20_000;
 
 const ARRIVING = {
-  hidden: { opacity: 0, y: '20%' },
+  hidden: { opacity: 0, y: "20%" },
   shown: { opacity: 1, y: 0 },
-  gone: { opacity: 0, y: '20%' },
+  gone: { opacity: 0, y: "20%" },
 };
 
 /**
@@ -29,7 +29,7 @@ const ARRIVING = {
  */
 const wasPutAway = (): boolean => {
   try {
-    return localStorage.getItem(PUT_AWAY) === 'yes';
+    return localStorage.getItem(PUT_AWAY) === "yes";
   } catch {
     return false;
   }
@@ -40,7 +40,7 @@ const wasPutAway = (): boolean => {
  */
 const rememberPutAway = (): void => {
   try {
-    localStorage.setItem(PUT_AWAY, 'yes');
+    localStorage.setItem(PUT_AWAY, "yes");
   } catch {
     return;
   }
@@ -78,12 +78,12 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
       {isShown ? (
         <motion.aside
           key="get-the-desktop-app"
-          aria-label={t('common.valenceForSystem', { system })}
+          aria-label={t("common.valenceForSystem", { system })}
           variants={prefersReducedMotion === true ? fadeVariants : ARRIVING}
           initial="hidden"
           animate="shown"
           exit="gone"
-          transition={revealTransition(prefersReducedMotion, 'heavy')}
+          transition={revealTransition(prefersReducedMotion, "heavy")}
           className="fixed end-4 bottom-4 z-40 w-96 pb-[env(safe-area-inset-bottom,0px)]"
         >
           <Card look="raised" padding="sm">
@@ -94,10 +94,10 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
 
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <p className="text-sm font-semibold text-text">
-                  {t('common.valenceForSystem', { system })}
+                  {t("common.valenceForSystem", { system })}
                 </p>
                 <p className="text-xs text-muted">
-                  {t('screens.getTheDesktopApp.itsOwnWindowDownloadsToWatch')}
+                  {t("screens.getTheDesktopApp.itsOwnWindowDownloadsToWatch")}
                 </p>
               </div>
 
@@ -106,17 +106,17 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
                 size="sm"
                 className="shrink-0"
                 onClick={() => {
-                  window.open(DESKTOP_APP_ADDRESS, '_blank', 'noopener,noreferrer');
+                  window.open(DESKTOP_APP_ADDRESS, "_blank", "noopener,noreferrer");
                 }}
               >
-                {t('screens.getTheDesktopApp.getIt')}
+                {t("screens.getTheDesktopApp.getIt")}
               </Button>
 
               <Button
                 variant="ghost"
                 size="sm"
                 icon={X}
-                label={t('common.notNow')}
+                label={t("common.notNow")}
                 onClick={() => {
                   rememberPutAway();
                   setIsPutAway(true);
@@ -130,6 +130,6 @@ const GetTheDesktopApp = ({ waitsMs = WAITS_MS }: GetTheDesktopAppProps) => {
   );
 };
 
-GetTheDesktopApp.displayName = 'GetTheDesktopApp';
+GetTheDesktopApp.displayName = "GetTheDesktopApp";
 
 export { GetTheDesktopApp };

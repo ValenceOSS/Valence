@@ -1,4 +1,4 @@
-import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
+import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
 
 /**
  * Keeps one kind of answer on disk under a name of its own, so answers of different kinds given

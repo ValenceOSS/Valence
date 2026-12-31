@@ -1,7 +1,7 @@
-import { createRequire } from 'node:module';
-import { join } from 'node:path';
-import { app } from 'electron';
-import { z } from 'zod';
+import { createRequire } from "node:module";
+import { join } from "node:path";
+import { app } from "electron";
+import { z } from "zod";
 
 type PasskeyAsk = {
   rpId: string;
@@ -34,10 +34,10 @@ type MakeAPasskey = (window: Buffer, making: PasskeyMaking) => Promise<object>;
 type HideTheTitleBarLine = (window: Buffer) => boolean;
 
 const NativeSchema = z.object({
-  askForAPasskey: z.custom<AskForAPasskey>((value) => typeof value === 'function').optional(),
-  makeAPasskey: z.custom<MakeAPasskey>((value) => typeof value === 'function').optional(),
+  askForAPasskey: z.custom<AskForAPasskey>((value) => typeof value === "function").optional(),
+  makeAPasskey: z.custom<MakeAPasskey>((value) => typeof value === "function").optional(),
   hideTheTitleBarLine: z
-    .custom<HideTheTitleBarLine>((value) => typeof value === 'function')
+    .custom<HideTheTitleBarLine>((value) => typeof value === "function")
     .optional(),
 });
 
@@ -57,7 +57,7 @@ let loaded: NativeModule | null = null;
  * @returns The module's path.
  */
 const whereTheNativeModuleIs = (appPath: string, arch: string): string =>
-  join(appPath.replace(/app\.asar$/u, 'app.asar.unpacked'), 'dist-native', `valence-${arch}.node`);
+  join(appPath.replace(/app\.asar$/u, "app.asar.unpacked"), "dist-native", `valence-${arch}.node`);
 
 /**
  * The part of this client written in Rust, which asks the system for what Electron cannot: on

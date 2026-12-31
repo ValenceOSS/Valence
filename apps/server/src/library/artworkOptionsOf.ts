@@ -1,5 +1,5 @@
-import { rankLanguage } from '@ValenceServer/library/pickLogo';
-import type { ArtworkOption } from '@ValenceContracts/schemas/ArtworkChoice';
+import { rankLanguage } from "@ValenceServer/library/pickLogo";
+import type { ArtworkOption } from "@ValenceContracts/schemas/ArtworkChoice";
 
 type CatalogueImage = {
   file_path: string;
@@ -10,7 +10,7 @@ type CatalogueImage = {
   vote_count: number;
 };
 
-const PREVIEW_SIZES = { poster: 'w342', backdrop: 'w780', logo: 'w500' } as const;
+const PREVIEW_SIZES = { poster: "w342", backdrop: "w780", logo: "w500" } as const;
 
 /**
  * Lays out the pictures a catalogue holds of one kind as choices for somebody picking artwork by
@@ -30,7 +30,7 @@ const artworkOptionsOf = (
   base: string,
   options: { language?: string; originalLanguage?: string | null } = {},
 ): ArtworkOption[] => {
-  const wanted = options.language ?? 'en';
+  const wanted = options.language ?? "en";
   const original = options.originalLanguage ?? null;
 
   return [...images]

@@ -1,8 +1,8 @@
-import type { ArrImportProfile } from '@ValenceContracts/schemas/ArrImport';
-import type { QualityProfile, QualityProfileDraft } from '@ValenceContracts/schemas/QualityProfile';
-import type { ArrSetup } from '@ValenceRequests/arrImport/ArrSetup';
-import { profileOf } from '@ValenceRequests/arrImport/profileOf';
-import { profileSourceOf } from '@ValenceRequests/arrImport/profileSourceOf';
+import type { ArrImportProfile } from "@ValenceContracts/schemas/ArrImport";
+import type { QualityProfile, QualityProfileDraft } from "@ValenceContracts/schemas/QualityProfile";
+import type { ArrSetup } from "@ValenceRequests/arrImport/ArrSetup";
+import { profileOf } from "@ValenceRequests/arrImport/profileOf";
+import { profileSourceOf } from "@ValenceRequests/arrImport/profileSourceOf";
 
 type PlannedProfile = {
   report: ArrImportProfile;
@@ -25,7 +25,7 @@ const usedProfilesOf = (setup: ArrSetup): Set<number> => {
       ...setup.series.map((one) => one.qualityProfileId),
       ...setup.artists.map((one) => one.qualityProfileId),
       ...setup.rootFolders.map((one) => one.defaultQualityProfileId),
-    ].filter((id): id is number => typeof id === 'number'),
+    ].filter((id): id is number => typeof id === "number"),
   );
 
   return used.size > 0 ? used : new Set(setup.profiles.map((one) => one.id));
@@ -51,7 +51,7 @@ const plannedProfilesOf = (
     const used = usedProfilesOf(setup);
 
     for (const profile of setup.profiles.filter((one) => used.has(one.id))) {
-      const kind = setup.kind === 'lidarr' ? 'music' : 'video';
+      const kind = setup.kind === "lidarr" ? "music" : "video";
       const { draft, notes } = profileOf(profile, kind, setup);
       const sameName = planned.find(
         (one) =>
@@ -59,7 +59,7 @@ const plannedProfilesOf = (
       );
       const isSame =
         sameName !== undefined &&
-        JSON.stringify({ ...sameName.draft, name: '' }) === JSON.stringify({ ...draft, name: '' });
+        JSON.stringify({ ...sameName.draft, name: "" }) === JSON.stringify({ ...draft, name: "" });
 
       if (sameName !== undefined && isSame) {
         sameName.sources.push(profileSourceOf(setup, profile.id));
@@ -79,7 +79,7 @@ const plannedProfilesOf = (
           name,
           kind,
           from: setup.source.name,
-          standing: kept === null ? 'new' : 'kept',
+          standing: kept === null ? "new" : "kept",
           notes,
         },
         draft: { ...draft, name },

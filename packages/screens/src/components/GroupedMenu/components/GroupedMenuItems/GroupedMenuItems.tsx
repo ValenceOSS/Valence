@@ -1,9 +1,9 @@
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import type {
   MenuChoice,
   MenuGroup,
-} from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
+} from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
 
 /**
  * The choices of a menu in their groups, each with its own picture, a line beneath it where it
@@ -20,7 +20,7 @@ const GroupedMenuItems = ({ groups }: { groups: readonly MenuGroup[] }) => {
       current={item.isCurrent === true}
       disabled={item.isDisabled === true}
       closeOnClick={item.keepsOpen !== true}
-      {...(item.isDestructive === true ? { tone: 'error' as const } : {})}
+      {...(item.isDestructive === true ? { tone: "error" as const } : {})}
       onClick={item.onChoose}
     >
       {item.detail === undefined ? (
@@ -46,6 +46,6 @@ const GroupedMenuItems = ({ groups }: { groups: readonly MenuGroup[] }) => {
   );
 };
 
-GroupedMenuItems.displayName = 'GroupedMenuItems';
+GroupedMenuItems.displayName = "GroupedMenuItems";
 
 export { GroupedMenuItems };

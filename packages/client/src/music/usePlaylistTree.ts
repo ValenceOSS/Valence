@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { playlistTreeOf } from '@ValenceClient/music/playlistTreeOf';
-import type { PlaylistTree } from '@ValenceClient/music/PlaylistTree';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { playlistTreeOf } from "@ValenceClient/music/playlistTreeOf";
+import type { PlaylistTree } from "@ValenceClient/music/PlaylistTree";
 
 /**
  * This profile's playlists arranged in its folders, read again whenever the playlists are, with

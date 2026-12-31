@@ -1,4 +1,4 @@
-import { pathParts } from './pathParts';
+import { pathParts } from "./pathParts";
 
 const EDGES = /^[\s._\-–—[\]()]+|[\s._\-–—[\]()]+$/gu;
 
@@ -15,9 +15,9 @@ const labelOfVersion = (path: string, shared: string): string => {
   const rest = stem.toLowerCase().startsWith(shared.toLowerCase())
     ? stem.slice(shared.length)
     : stem;
-  const label = rest.replaceAll(EDGES, '').trim();
+  const label = rest.replaceAll(EDGES, "").trim();
 
-  return label === '' ? stem : label;
+  return label === "" ? stem : label;
 };
 
 export { labelOfVersion };

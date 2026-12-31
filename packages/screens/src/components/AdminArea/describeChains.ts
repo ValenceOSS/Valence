@@ -1,5 +1,5 @@
-import type { HardwareChain } from '@ValenceClient/admin/fetchAdmin';
-import { t } from '@ValenceI18n/t';
+import type { HardwareChain } from "@ValenceClient/admin/fetchAdmin";
+import { t } from "@ValenceI18n/t";
 
 type Refusal = {
   id: string;
@@ -9,14 +9,14 @@ type Refusal = {
 
 type Chains = {
   label: string;
-  tone: 'quiet' | 'warning';
+  tone: "quiet" | "warning";
   refusals: Refusal[];
 };
 
 const REFUSED = {
-  preview: 'screens.adminArea.describeChains.accelCannotDrawScrubPreviews',
-  sheet: 'screens.adminArea.describeChains.accelCannotDrawThumbnailSheets',
-  transcode: 'screens.adminArea.describeChains.accelCannotDrawTranscodes',
+  preview: "screens.adminArea.describeChains.accelCannotDrawScrubPreviews",
+  sheet: "screens.adminArea.describeChains.accelCannotDrawThumbnailSheets",
+  transcode: "screens.adminArea.describeChains.accelCannotDrawTranscodes",
 } as const;
 
 /**
@@ -32,7 +32,7 @@ const REFUSED = {
  */
 const describeChains = (chains: HardwareChain[]): Chains => {
   if (chains.length === 0) {
-    return { label: t('common.notChecked'), tone: 'quiet', refusals: [] };
+    return { label: t("common.notChecked"), tone: "quiet", refusals: [] };
   }
 
   const proved = chains.filter((chain) => chain.works);
@@ -45,17 +45,17 @@ const describeChains = (chains: HardwareChain[]): Chains => {
         bitDepth: chain.bitDepth,
       }),
       reason:
-        chain.reason === null || chain.reason === ''
-          ? t('screens.adminArea.describeChains.itProducedNothingAndSaidNothing')
+        chain.reason === null || chain.reason === ""
+          ? t("screens.adminArea.describeChains.itProducedNothingAndSaidNothing")
           : chain.reason,
     }));
 
   return {
-    label: t('screens.adminArea.describeChains.lengthOfLength2Proved', {
+    label: t("screens.adminArea.describeChains.lengthOfLength2Proved", {
       length: proved.length,
       length2: chains.length,
     }),
-    tone: refusals.length === 0 ? 'quiet' : 'warning',
+    tone: refusals.length === 0 ? "quiet" : "warning",
     refusals,
   };
 };

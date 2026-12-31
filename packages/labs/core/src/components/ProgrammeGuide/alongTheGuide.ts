@@ -1,4 +1,4 @@
-import { GUIDE_SIZES } from './GUIDE_SIZES';
+import { GUIDE_SIZES } from "./GUIDE_SIZES";
 
 const HOUR_MS = 60 * 60 * 1000;
 

@@ -1,5 +1,5 @@
-import { useTheBook } from '@ValenceMobile/hooks/useTheBook';
-import { AMiniProgress } from '@ValenceMobile/components/AMiniProgress/AMiniProgress';
+import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
+import { AMiniProgress } from "@ValenceMobile/components/AMiniProgress/AMiniProgress";
 
 /**
  * How far through the book playing it has got, following it as it plays. It is its own component
@@ -16,6 +16,6 @@ const ABookProgress = () => {
   );
 };
 
-ABookProgress.displayName = 'ABookProgress';
+ABookProgress.displayName = "ABookProgress";
 
 export { ABookProgress };

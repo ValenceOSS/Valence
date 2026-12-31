@@ -1,17 +1,17 @@
-import { useEffect, useRef } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { z } from 'zod';
-import { canKeepFiles } from '@ValenceClient/downloads/canKeepFiles';
-import { keepAFile } from '@ValenceClient/downloads/keepingFiles';
-import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { noticeOnThisDevice } from '@ValenceClient/notifications/noticeOnThisDevice';
-import { downloadQueries } from '@ValenceClient/query/downloadQueries';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { z } from "zod";
+import { canKeepFiles } from "@ValenceClient/downloads/canKeepFiles";
+import { keepAFile } from "@ValenceClient/downloads/keepingFiles";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { noticeOnThisDevice } from "@ValenceClient/notifications/noticeOnThisDevice";
+import { downloadQueries } from "@ValenceClient/query/downloadQueries";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import { t } from "@ValenceI18n/t";
 
-const STARTED_HERE = 'valence.downloads.startedHere';
+const STARTED_HERE = "valence.downloads.startedHere";
 
 const StartedSchema = z.array(z.string());
 
@@ -95,7 +95,7 @@ const useFetchWhatThisDeviceAsked = (): void => {
 
     for (const download of asked.data) {
       if (
-        download.state === 'ready' &&
+        download.state === "ready" &&
         download.askedFrom === me &&
         !onThisDevice.has(download.id) &&
         !started.has(download.id)
@@ -117,18 +117,18 @@ const useFetchWhatThisDeviceAsked = (): void => {
     for (const file of held) {
       const before = wasFetching.current.get(file.downloadId);
 
-      if (before !== undefined && file.state === 'here') {
+      if (before !== undefined && file.state === "here") {
         noticeOnThisDevice({
-          title: t('client.downloads.useFetchWhatThisDeviceAsked.titleIsOnThisDevice', {
+          title: t("client.downloads.useFetchWhatThisDeviceAsked.titleIsOnThisDevice", {
             title: file.title,
           }),
-          body: t('client.downloads.useFetchWhatThisDeviceAsked.itIsReadyToWatchOffline'),
+          body: t("client.downloads.useFetchWhatThisDeviceAsked.itIsReadyToWatchOffline"),
         });
       }
     }
 
     wasFetching.current = new Map(
-      held.filter((file) => file.state === 'fetching').map((file) => [file.downloadId, file]),
+      held.filter((file) => file.state === "fetching").map((file) => [file.downloadId, file]),
     );
   }, [held]);
 };

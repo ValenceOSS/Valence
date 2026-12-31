@@ -1,13 +1,13 @@
-import { StyleSheet, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ANothingHereProps } from './ANothingHere.types';
+import { StyleSheet, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ANothingHereProps } from "./ANothingHere.types";
 
 const styles = StyleSheet.create({
-  said: { alignItems: 'center', gap: 6 },
-  whole: { alignItems: 'center', gap: 16, paddingHorizontal: 24, paddingVertical: 72 },
+  said: { alignItems: "center", gap: 6 },
+  whole: { alignItems: "center", gap: 16, paddingHorizontal: 24, paddingVertical: 72 },
 });
 
 /**
@@ -39,6 +39,6 @@ const ANothingHere = ({ of, title, detail }: ANothingHereProps) => {
   );
 };
 
-ANothingHere.displayName = 'ANothingHere';
+ANothingHere.displayName = "ANothingHere";
 
 export { ANothingHere };

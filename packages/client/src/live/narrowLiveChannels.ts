@@ -1,8 +1,8 @@
-import { fuzzyScore } from '@ValenceCore/functions/fuzzyScore';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { groupsOf } from '@ValenceClient/live/groupsOf';
-import { LIVE_SHOWING } from '@ValenceClient/live/LIVE_SHOWING';
-import type { LiveChannel } from '@ValenceContracts/schemas/LiveTv';
+import { fuzzyScore } from "@ValenceCore/functions/fuzzyScore";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { groupsOf } from "@ValenceClient/live/groupsOf";
+import { LIVE_SHOWING } from "@ValenceClient/live/LIVE_SHOWING";
+import type { LiveChannel } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * The channels to list: every one, the favourites, those on air, or one group of them, then
@@ -24,13 +24,13 @@ const narrowLiveChannels = (
   const narrowed = channels.filter(
     (channel) =>
       showing === LIVE_SHOWING.all ||
-      (showing === LIVE_SHOWING.onAir && channel.health === 'onAir') ||
+      (showing === LIVE_SHOWING.onAir && channel.health === "onAir") ||
       (showing === LIVE_SHOWING.favourites
         ? channel.isFavourite
         : groupsOf(channel.group).includes(showing)),
   );
 
-  if (searched === '') {
+  if (searched === "") {
     return narrowed;
   }
 
@@ -43,7 +43,7 @@ const narrowLiveChannels = (
           ? Number.POSITIVE_INFINITY
           : fuzzyScore(
               searched,
-              `${channelTagsOf(channel.name).name} ${groupsOf(channel.group).join(' ')}`,
+              `${channelTagsOf(channel.name).name} ${groupsOf(channel.group).join(" ")}`,
             ),
     }))
     .filter(

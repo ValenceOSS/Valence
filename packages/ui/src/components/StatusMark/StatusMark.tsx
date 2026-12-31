@@ -1,17 +1,17 @@
-import { useId } from 'react';
-import { cn } from '@ValenceUI/cn';
-import type { StatusMarkProps, StatusMarkState } from './StatusMark.types';
+import { useId } from "react";
+import { cn } from "@ValenceUI/cn";
+import type { StatusMarkProps, StatusMarkState } from "./StatusMark.types";
 
 const MORPH =
-  'transition-[stroke-dasharray,stroke-dashoffset,transform,opacity,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none';
+  "transition-[stroke-dasharray,stroke-dashoffset,transform,opacity,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
 const TONES: Record<StatusMarkState, string> = {
-  loading: 'text-text-muted',
-  idle: 'text-text-muted',
-  progress: 'text-highlight',
-  done: 'text-accent',
-  cancelled: 'text-text-muted',
-  failed: 'text-danger',
+  loading: "text-text-muted",
+  idle: "text-text-muted",
+  progress: "text-highlight",
+  done: "text-accent",
+  cancelled: "text-text-muted",
+  failed: "text-danger",
 };
 
 /**
@@ -22,7 +22,7 @@ const TONES: Record<StatusMarkState, string> = {
  * @returns The colour class.
  */
 const toneOfProgress = (progress: number): string =>
-  progress < 0.375 ? 'text-highlight' : progress < 0.625 ? 'text-busy' : 'text-success';
+  progress < 0.375 ? "text-highlight" : progress < 0.625 ? "text-busy" : "text-success";
 
 /**
  * Valence's one mark for how something stands, a rounded square that turns from one state into
@@ -39,12 +39,12 @@ const toneOfProgress = (progress: number): string =>
  * @param className - Extra classes for the caller's own layout.
  */
 const StatusMark = ({ state, progress = 0, size = 16, label, className }: StatusMarkProps) => {
-  const inside = `valence-mark-${useId().replace(/:/gu, '')}`;
-  const filled = state === 'progress' ? Math.min(Math.max(progress, 0), 1) : 0;
-  const isDashed = state === 'loading';
-  const isTicked = state === 'done';
-  const isCrossed = state === 'cancelled' || state === 'failed';
-  const isSlashed = state === 'failed';
+  const inside = `valence-mark-${useId().replace(/:/gu, "")}`;
+  const filled = state === "progress" ? Math.min(Math.max(progress, 0), 1) : 0;
+  const isDashed = state === "loading";
+  const isTicked = state === "done";
+  const isCrossed = state === "cancelled" || state === "failed";
+  const isSlashed = state === "failed";
 
   return (
     <svg
@@ -52,11 +52,11 @@ const StatusMark = ({ state, progress = 0, size = 16, label, className }: Status
       height={size}
       viewBox="0 0 24 24"
       fill="none"
-      {...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
+      {...(label === undefined ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
       className={cn(
-        'shrink-0 overflow-visible',
+        "shrink-0 overflow-visible",
         MORPH,
-        state === 'progress' ? toneOfProgress(filled) : TONES[state],
+        state === "progress" ? toneOfProgress(filled) : TONES[state],
         className,
       )}
     >
@@ -70,8 +70,8 @@ const StatusMark = ({ state, progress = 0, size = 16, label, className }: Status
         stroke="currentColor"
         strokeWidth={2}
         strokeLinecap="round"
-        strokeDasharray={isDashed ? '7.5 5' : '100 0'}
-        className={cn(MORPH, isDashed && 'animate-[valence-mark-march_1.4s_linear_infinite]')}
+        strokeDasharray={isDashed ? "7.5 5" : "100 0"}
+        className={cn(MORPH, isDashed && "animate-[valence-mark-march_1.4s_linear_infinite]")}
       />
 
       <clipPath id={inside}>
@@ -88,7 +88,7 @@ const StatusMark = ({ state, progress = 0, size = 16, label, className }: Status
         strokeDasharray={`${(filled * 100).toString()} 100`}
         transform="rotate(-90 12 12)"
         clipPath={`url(#${inside})`}
-        className={cn(MORPH, filled === 0 && 'opacity-0')}
+        className={cn(MORPH, filled === 0 && "opacity-0")}
       />
 
       <path
@@ -100,7 +100,7 @@ const StatusMark = ({ state, progress = 0, size = 16, label, className }: Status
         strokeLinejoin="round"
         strokeDasharray="100 100"
         strokeDashoffset={isTicked ? 0 : 100}
-        className={cn(MORPH, 'origin-center', isTicked ? 'scale-100' : 'scale-50 opacity-0')}
+        className={cn(MORPH, "origin-center", isTicked ? "scale-100" : "scale-50 opacity-0")}
       />
 
       <path
@@ -110,8 +110,8 @@ const StatusMark = ({ state, progress = 0, size = 16, label, className }: Status
         strokeLinecap="round"
         className={cn(
           MORPH,
-          'origin-center',
-          isCrossed && !isSlashed ? 'scale-100' : 'scale-50 opacity-0',
+          "origin-center",
+          isCrossed && !isSlashed ? "scale-100" : "scale-50 opacity-0",
         )}
       />
 
@@ -122,8 +122,8 @@ const StatusMark = ({ state, progress = 0, size = 16, label, className }: Status
         strokeLinecap="round"
         className={cn(
           MORPH,
-          'origin-center',
-          isCrossed && !isSlashed ? 'scale-100' : 'scale-50 opacity-0',
+          "origin-center",
+          isCrossed && !isSlashed ? "scale-100" : "scale-50 opacity-0",
         )}
       />
 
@@ -133,14 +133,14 @@ const StatusMark = ({ state, progress = 0, size = 16, label, className }: Status
         stroke="currentColor"
         strokeWidth={2.2}
         strokeLinecap="round"
-        strokeDasharray={isSlashed ? '100 100' : '0 100'}
+        strokeDasharray={isSlashed ? "100 100" : "0 100"}
         strokeDashoffset={isSlashed ? 0 : -50}
-        className={cn(MORPH, !isSlashed && 'opacity-0')}
+        className={cn(MORPH, !isSlashed && "opacity-0")}
       />
     </svg>
   );
 };
 
-StatusMark.displayName = 'StatusMark';
+StatusMark.displayName = "StatusMark";
 
 export { StatusMark };

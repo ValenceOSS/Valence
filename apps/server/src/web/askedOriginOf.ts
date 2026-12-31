@@ -9,10 +9,10 @@
  */
 const askedOriginOf = (url: string, headers: Headers): string => {
   const asked = new URL(url);
-  const scheme = headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
-  const host = headers.get('x-forwarded-host')?.split(',')[0]?.trim() ?? asked.host;
+  const scheme = headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  const host = headers.get("x-forwarded-host")?.split(",")[0]?.trim() ?? asked.host;
 
-  return `${scheme === 'https' || scheme === 'http' ? scheme : asked.protocol.slice(0, -1)}://${host}`;
+  return `${scheme === "https" || scheme === "http" ? scheme : asked.protocol.slice(0, -1)}://${host}`;
 };
 
 export { askedOriginOf };

@@ -1,4 +1,4 @@
-import type { AudioPlaces } from '@ValenceMobile/components/TheLibrary/components/TheMusic/TheMusic.types';
+import type { AudioPlaces } from "@ValenceMobile/components/TheLibrary/components/TheMusic/TheMusic.types";
 
 type TheAudioHomeProps = AudioPlaces & {
   onAllAlbums: () => void;

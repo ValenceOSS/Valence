@@ -1,4 +1,4 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type TheEpisodesProps = {
   seasons: readonly { seasonNumber: number | null; episodes: readonly MediaSummary[] }[];

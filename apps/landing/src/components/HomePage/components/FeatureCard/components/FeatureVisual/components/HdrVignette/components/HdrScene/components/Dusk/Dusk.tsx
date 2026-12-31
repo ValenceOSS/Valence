@@ -1,13 +1,13 @@
-import type { DuskProps } from './Dusk.types';
+import type { DuskProps } from "./Dusk.types";
 
-const SKY = 'absolute inset-0 bg-linear-to-b from-accent/70 via-danger/50 to-highlight';
+const SKY = "absolute inset-0 bg-linear-to-b from-accent/70 via-danger/50 to-highlight";
 
 const HILLS =
-  'absolute inset-x-0 bottom-[22%] h-[34%] bg-shade/85 [clip-path:polygon(0_70%,12%_40%,24%_58%,38%_18%,52%_52%,66%_30%,80%_56%,92%_36%,100%_48%,100%_100%,0_100%)]';
+  "absolute inset-x-0 bottom-[22%] h-[34%] bg-shade/85 [clip-path:polygon(0_70%,12%_40%,24%_58%,38%_18%,52%_52%,66%_30%,80%_56%,92%_36%,100%_48%,100%_100%,0_100%)]";
 
-const GROUND = 'absolute inset-x-0 bottom-0 h-[26%] bg-shade';
+const GROUND = "absolute inset-x-0 bottom-0 h-[26%] bg-shade";
 
-const SUN = 'absolute left-[54%] top-[30%] aspect-square h-[28%] rounded-full bg-on-scrim';
+const SUN = "absolute left-[54%] top-[30%] aspect-square h-[28%] rounded-full bg-on-scrim";
 
 /**
  * One scene at dusk with its highlights clipped flat on one side and kept on the other, the line
@@ -21,8 +21,8 @@ const Dusk = ({ isFlat, glow }: DuskProps) => (
   <span
     className={
       isFlat
-        ? 'absolute inset-0 saturate-[0.35] contrast-[0.7] brightness-[1.15]'
-        : 'absolute inset-0'
+        ? "absolute inset-0 saturate-[0.35] contrast-[0.7] brightness-[1.15]"
+        : "absolute inset-0"
     }
   >
     <span className={SKY} />
@@ -30,7 +30,7 @@ const Dusk = ({ isFlat, glow }: DuskProps) => (
       className={SUN}
       style={{
         boxShadow: isFlat
-          ? 'none'
+          ? "none"
           : `0 0 ${(30 + 30 * glow).toString()}px ${(10 + 14 * glow).toString()}px var(--color-highlight)`,
       }}
     />
@@ -39,6 +39,6 @@ const Dusk = ({ isFlat, glow }: DuskProps) => (
   </span>
 );
 
-Dusk.displayName = 'Dusk';
+Dusk.displayName = "Dusk";
 
 export { Dusk };

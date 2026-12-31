@@ -1,5 +1,5 @@
-import { followTheController } from '@ValenceTv/remote/followTheController';
-import { theController } from '@ValenceTv/remote/theController';
+import { followTheController } from "@ValenceTv/remote/followTheController";
+import { theController } from "@ValenceTv/remote/theController";
 
 const pressed = new Set<number>();
 
@@ -25,24 +25,24 @@ const theControllers = () => [
   },
 ];
 
-describe('followTheController in a browser', () => {
+describe("followTheController in a browser", () => {
   const heard: string[] = [];
 
   beforeAll(() => {
-    Object.defineProperty(window.navigator, 'getGamepads', {
+    Object.defineProperty(window.navigator, "getGamepads", {
       value: theControllers,
       configurable: true,
     });
-    Object.defineProperty(window.navigator, 'gamepadInputEmulation', {
-      value: 'mouse',
+    Object.defineProperty(window.navigator, "gamepadInputEmulation", {
+      value: "mouse",
       writable: true,
       configurable: true,
     });
-    jest.spyOn(document, 'hasFocus').mockReturnValue(true);
-    document.addEventListener('keydown', (event) => {
-      heard.push(`down ${event.key}${event.repeat ? ' again' : ''}`);
+    jest.spyOn(document, "hasFocus").mockReturnValue(true);
+    document.addEventListener("keydown", (event) => {
+      heard.push(`down ${event.key}${event.repeat ? " again" : ""}`);
     });
-    document.addEventListener('keyup', (event) => {
+    document.addEventListener("keyup", (event) => {
       heard.push(`up ${event.key}`);
     });
     followTheController();
@@ -53,11 +53,11 @@ describe('followTheController in a browser', () => {
     pressed.clear();
   });
 
-  it('asks Microsoft’s older Edge for the controller rather than its pointer', () => {
-    expect(Reflect.get(window.navigator, 'gamepadInputEmulation')).toBe('gamepad');
+  it("asks Microsoft’s older Edge for the controller rather than its pointer", () => {
+    expect(Reflect.get(window.navigator, "gamepadInputEmulation")).toBe("gamepad");
   });
 
-  it('presses the remote’s keys for the controller’s buttons, and lets them up', async () => {
+  it("presses the remote’s keys for the controller’s buttons, and lets them up", async () => {
     pressed.add(15);
     await aFewReadings();
     pressed.clear();
@@ -66,27 +66,27 @@ describe('followTheController in a browser', () => {
     pressed.clear();
     await aFewReadings();
 
-    expect(heard).toEqual(['down ArrowRight', 'up ArrowRight', 'down Enter', 'up Enter']);
+    expect(heard).toEqual(["down ArrowRight", "up ArrowRight", "down Enter", "up Enter"]);
     expect(theController().isHeard()).toBe(true);
   });
 
-  it('lets every held key up when the page loses the focus', async () => {
+  it("lets every held key up when the page loses the focus", async () => {
     pressed.add(13);
     await aFewReadings();
-    window.dispatchEvent(new Event('blur'));
+    window.dispatchEvent(new Event("blur"));
     await aFewReadings();
 
-    expect(heard).toEqual(['down ArrowDown', 'up ArrowDown']);
+    expect(heard).toEqual(["down ArrowDown", "up ArrowDown"]);
   });
 
-  it('clicks a button with A, as a real Enter would, once a press', async () => {
-    const button = document.createElement('button');
+  it("clicks a button with A, as a real Enter would, once a press", async () => {
+    const button = document.createElement("button");
     const clicked = jest.fn();
 
-    button.addEventListener('click', clicked);
+    button.addEventListener("click", clicked);
     document.body.append(button);
     button.focus();
-    window.dispatchEvent(new Event('focus'));
+    window.dispatchEvent(new Event("focus"));
     pressed.add(0);
     await new Promise((done) => {
       setTimeout(done, 300);

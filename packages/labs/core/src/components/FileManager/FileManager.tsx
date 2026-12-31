@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -10,43 +10,43 @@ import {
   PanelRight,
   Search,
   X,
-} from '@keyline-icons/react';
-import { Breadcrumbs } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { ContextMenuRoot } from '@ValenceLabs/core/components/ContextMenuRoot/ContextMenuRoot';
-import { ContextMenuTrigger } from '@ValenceLabs/core/components/ContextMenuTrigger/ContextMenuTrigger';
-import { DropdownPopup } from '@ValenceLabs/core/components/DropdownPopup/DropdownPopup';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { FileColumns } from '@ValenceLabs/core/components/FileManager/components/FileColumns/FileColumns';
-import { FileGrid } from '@ValenceLabs/core/components/FileManager/components/FileGrid/FileGrid';
-import { FileInspector } from '@ValenceLabs/core/components/FileManager/components/FileInspector/FileInspector';
-import { FileList } from '@ValenceLabs/core/components/FileManager/components/FileList/FileList';
-import { FilePlaces } from '@ValenceLabs/core/components/FileManager/components/FilePlaces/FilePlaces';
-import { hasFinePointer } from '@ValenceLabs/core/functions/hasFinePointer';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { FILE_MANAGER_LABELS } from './FILE_MANAGER_LABELS';
-import { perRowOf } from './perRowOf';
-import { rangeBetween } from './rangeBetween';
-import { sortEntries } from './sortEntries';
-import { stepIndex } from './stepIndex';
-import { useMarquee } from './useMarquee';
+} from "@keyline-icons/react";
+import { Breadcrumbs } from "@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { ContextMenuRoot } from "@ValenceLabs/core/components/ContextMenuRoot/ContextMenuRoot";
+import { ContextMenuTrigger } from "@ValenceLabs/core/components/ContextMenuTrigger/ContextMenuTrigger";
+import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { FileColumns } from "@ValenceLabs/core/components/FileManager/components/FileColumns/FileColumns";
+import { FileGrid } from "@ValenceLabs/core/components/FileManager/components/FileGrid/FileGrid";
+import { FileInspector } from "@ValenceLabs/core/components/FileManager/components/FileInspector/FileInspector";
+import { FileList } from "@ValenceLabs/core/components/FileManager/components/FileList/FileList";
+import { FilePlaces } from "@ValenceLabs/core/components/FileManager/components/FilePlaces/FilePlaces";
+import { hasFinePointer } from "@ValenceLabs/core/functions/hasFinePointer";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { FILE_MANAGER_LABELS } from "./FILE_MANAGER_LABELS";
+import { perRowOf } from "./perRowOf";
+import { rangeBetween } from "./rangeBetween";
+import { sortEntries } from "./sortEntries";
+import { stepIndex } from "./stepIndex";
+import { useMarquee } from "./useMarquee";
 import type {
   FileColumn,
   FileEntry,
   FileManagerProps,
   FileManagerView,
   FileSort,
-} from './FileManager.types';
-import type { FileEntryProps } from './FileView.types';
+} from "./FileManager.types";
+import type { FileEntryProps } from "./FileView.types";
 
 const NO_IDS: readonly string[] = [];
 const NO_COLUMNS: readonly FileColumn[] = [];
-const DRAGGED = 'application/x-file-manager-entries';
+const DRAGGED = "application/x-file-manager-entries";
 
 /**
  * A file manager: a folder's contents as a list, a grid of tiles or columns walking down from the
@@ -66,7 +66,7 @@ const FileManager = ({
   error,
   empty,
   view: shownView,
-  defaultView = 'list',
+  defaultView = "list",
   onViewChange,
   views,
   levels,
@@ -91,7 +91,7 @@ const FileManager = ({
   selectionActions,
   footer,
   labels: someLabels,
-  height = 'fill',
+  height = "fill",
   className,
 }: FileManagerProps) => {
   const labels = useMemo(() => ({ ...FILE_MANAGER_LABELS, ...someLabels }), [someLabels]);
@@ -101,7 +101,7 @@ const FileManager = ({
   const selected = shownSelected ?? ownSelected;
   const [ownInspectorOpen, setOwnInspectorOpen] = useState(defaultInspectorOpen);
   const inspectorOpen = shownInspectorOpen ?? ownInspectorOpen;
-  const [sort, setSort] = useState<FileSort>({ by: 'name', descending: false });
+  const [sort, setSort] = useState<FileSort>({ by: "name", descending: false });
   const [anchor, setAnchor] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [pointed, setPointed] = useState<FileEntry | null>(null);
@@ -111,9 +111,9 @@ const FileManager = ({
   const dragged = useRef<readonly string[]>(NO_IDS);
   const [dropOn, setDropOn] = useState<string | null>(null);
   const [isFileOver, setIsFileOver] = useState(false);
-  const current = trail[trail.length - 1]?.value ?? '';
+  const current = trail[trail.length - 1]?.value ?? "";
   const left = useRef(current);
-  const offered = views ?? (levels === undefined ? ['list', 'grid'] : ['list', 'grid', 'columns']);
+  const offered = views ?? (levels === undefined ? ["list", "grid"] : ["list", "grid", "columns"]);
   const shown = useMemo(() => sortEntries(entries, sort, columns), [entries, sort, columns]);
   const chosen = useMemo(
     () => shown.filter((entry) => selected.includes(entry.id)),
@@ -131,7 +131,7 @@ const FileManager = ({
     (onMove !== undefined &&
       event.dataTransfer.types.includes(DRAGGED) &&
       !dragged.current.includes(into)) ||
-    (onDropFiles !== undefined && event.dataTransfer.types.includes('Files'));
+    (onDropFiles !== undefined && event.dataTransfer.types.includes("Files"));
 
   const take = (event: DragEvent, into: string) => {
     event.preventDefault();
@@ -176,7 +176,7 @@ const FileManager = ({
   };
   const open = (entry: FileEntry) => {
     if (entry.disabled === true) return;
-    if (entry.kind === 'folder') go(entry.id);
+    if (entry.kind === "folder") go(entry.id);
     else onOpen?.(entry);
   };
   const chooseView = (next: FileManagerView) => {
@@ -192,7 +192,7 @@ const FileManager = ({
     setFocused(id);
     const entry = body.current?.querySelector<HTMLElement>(`[data-entry="${CSS.escape(id)}"]`);
     entry?.focus({ preventScroll: true });
-    entry?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    entry?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -201,17 +201,17 @@ const FileManager = ({
     const at = focused === null ? -1 : ids.indexOf(focused);
     const here = shown[at];
 
-    if (event.key === 'Enter' && here !== undefined) {
+    if (event.key === "Enter" && here !== undefined) {
       event.preventDefault();
       open(here);
       return;
     }
-    if (event.key === 'Escape' && selected.length > 0) {
+    if (event.key === "Escape" && selected.length > 0) {
       event.preventDefault();
       select([]);
       return;
     }
-    if (view === 'columns' && event.key === 'ArrowLeft') {
+    if (view === "columns" && event.key === "ArrowLeft") {
       const up = trail[trail.length - 2];
       if (up !== undefined) {
         event.preventDefault();
@@ -219,15 +219,15 @@ const FileManager = ({
       }
       return;
     }
-    if (view === 'columns' && event.key === 'ArrowRight') {
-      if (here?.kind === 'folder') {
+    if (view === "columns" && event.key === "ArrowRight") {
+      if (here?.kind === "folder") {
         event.preventDefault();
         open(here);
       }
       return;
     }
 
-    const to = stepIndex(event.key, at, ids.length, view === 'grid' ? perRowOf(body.current) : 1);
+    const to = stepIndex(event.key, at, ids.length, view === "grid" ? perRowOf(body.current) : 1);
     const id = to === null ? undefined : ids[to];
     if (id === undefined) return;
 
@@ -244,14 +244,14 @@ const FileManager = ({
     const isFocusable = focused === null ? entry.id === shown[0]?.id : entry.id === focused;
 
     return {
-      'data-entry': entry.id,
+      "data-entry": entry.id,
       tabIndex: isFocusable ? 0 : -1,
       pressed: selected.includes(entry.id),
       disabled: entry.disabled,
       onFocus: () => {
         setFocused(entry.id);
       },
-      'data-drop': dropOn === entry.id ? '' : undefined,
+      "data-drop": dropOn === entry.id ? "" : undefined,
       draggable: onMove !== undefined && entry.disabled !== true,
       onDragStart: (event) => {
         const ids = selected.includes(entry.id) ? selected : [entry.id];
@@ -260,14 +260,14 @@ const FileManager = ({
           select([entry.id]);
         }
         dragged.current = ids;
-        event.dataTransfer.effectAllowed = 'move';
-        event.dataTransfer.setData(DRAGGED, ids.join('\n'));
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData(DRAGGED, ids.join("\n"));
       },
       onDragEnd: () => {
         dragged.current = NO_IDS;
         setDropOn(null);
       },
-      ...(entry.kind === 'folder'
+      ...(entry.kind === "folder"
         ? {
             onDragOver: (event: DragEvent<HTMLElement>) => {
               if (!canTake(event, entry.id)) return;
@@ -326,8 +326,8 @@ const FileManager = ({
     <section
       aria-label={label}
       className={cn(
-        '@container flex min-h-0 flex-col overflow-clip rounded-[calc(64px*var(--round))] border border-border bg-raised [.v-card-body_&]:rounded-(--r) [.v-card-body_&]:border-0 [.v-card-body_&]:bg-transparent',
-        height === 'fill' ? 'h-full min-h-[36rem]' : 'h-[32rem]',
+        "@container flex min-h-0 flex-col overflow-clip rounded-[calc(64px*var(--round))] border border-border bg-raised [.v-card-body_&]:rounded-(--r) [.v-card-body_&]:border-0 [.v-card-body_&]:bg-transparent",
+        height === "fill" ? "h-full min-h-[36rem]" : "h-[32rem]",
         className,
       )}
     >
@@ -374,7 +374,7 @@ const FileManager = ({
               type="search"
               aria-label={labels.search}
               placeholder={labels.searchHint ?? labels.search}
-              value={search ?? ''}
+              value={search ?? ""}
               onValueChange={(value) => {
                 onSearchChange(value);
               }}
@@ -449,8 +449,8 @@ const FileManager = ({
             className="flex min-w-0 flex-1"
             onContextMenu={(event) => {
               const hit =
-                event.target instanceof Element ? event.target.closest('[data-entry]') : null;
-              const id = hit?.getAttribute('data-entry');
+                event.target instanceof Element ? event.target.closest("[data-entry]") : null;
+              const id = hit?.getAttribute("data-entry");
               const entry = everyEntry.find((one) => one.id === id);
 
               if (entry === undefined) {
@@ -472,7 +472,7 @@ const FileManager = ({
               onPointerUp={marquee.onPointerUp}
               onPointerCancel={marquee.onPointerCancel}
               onDragOver={(event) => {
-                if (onDropFiles === undefined || !event.dataTransfer.types.includes('Files'))
+                if (onDropFiles === undefined || !event.dataTransfer.types.includes("Files"))
                   return;
                 event.preventDefault();
                 setIsFileOver(true);
@@ -485,7 +485,7 @@ const FileManager = ({
                   setIsFileOver(false);
               }}
               onDrop={(event) => {
-                if (onDropFiles !== undefined && event.dataTransfer.types.includes('Files'))
+                if (onDropFiles !== undefined && event.dataTransfer.types.includes("Files"))
                   take(event, current);
               }}
             >
@@ -517,9 +517,9 @@ const FileManager = ({
                     />
                   ))
                 : null}
-              {loading || error !== undefined || isEmpty ? null : view === 'grid' ? (
+              {loading || error !== undefined || isEmpty ? null : view === "grid" ? (
                 <FileGrid entries={shown} labels={labels} entryProps={entryProps} menuOf={menuOf} />
-              ) : view === 'columns' ? (
+              ) : view === "columns" ? (
                 <FileColumns
                   entries={shown}
                   labels={labels}
@@ -554,8 +554,8 @@ const FileManager = ({
             here={
               here ?? {
                 id: current,
-                name: trail[trail.length - 1]?.label ?? '',
-                kind: 'folder',
+                name: trail[trail.length - 1]?.label ?? "",
+                kind: "folder",
               }
             }
             count={entries.length}
@@ -574,6 +574,6 @@ const FileManager = ({
   );
 };
 
-FileManager.displayName = 'FileManager';
+FileManager.displayName = "FileManager";
 
 export { FileManager };

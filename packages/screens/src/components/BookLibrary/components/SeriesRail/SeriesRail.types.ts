@@ -1,4 +1,4 @@
-import type { BookSeries } from '@ValenceClient/books/gatherSeries';
+import type { BookSeries } from "@ValenceClient/books/gatherSeries";
 
 type SeriesRailProps = {
   series: readonly BookSeries[];

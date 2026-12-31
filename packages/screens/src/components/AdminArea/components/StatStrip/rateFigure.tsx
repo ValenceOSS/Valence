@@ -1,7 +1,7 @@
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { sizeOfBytes } from '@ValenceCore/functions/sizeOfBytes';
-import type { Stat } from './StatStrip.types';
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { sizeOfBytes } from "@ValenceCore/functions/sizeOfBytes";
+import type { Stat } from "./StatStrip.types";
 
 /**
  * A network figure for the stat strip: what is coming in, told large with its unit beside it, and
@@ -10,7 +10,7 @@ import type { Stat } from './StatStrip.types';
  * @param down - Bytes a second coming in.
  * @param up - Bytes a second going out, where known.
  */
-const rateFigure = (down: number, up: number | null): Pick<Stat, 'value' | 'unit' | 'detail'> => {
+const rateFigure = (down: number, up: number | null): Pick<Stat, "value" | "unit" | "detail"> => {
   const { value, unit, decimals } = sizeOfBytes(down);
 
   return {

@@ -1,4 +1,4 @@
-import type { ReadoutLinesProps } from './ReadoutLines.types';
+import type { ReadoutLinesProps } from "./ReadoutLines.types";
 
 /**
  * Figures in a table's cell, each on a line of its own so none is ever split between two — how
@@ -9,10 +9,10 @@ import type { ReadoutLinesProps } from './ReadoutLines.types';
  */
 const ReadoutLines = ({ lines }: ReadoutLinesProps) => (
   <span className="flex flex-col whitespace-nowrap text-xs tabular-nums text-text-muted">
-    {lines.length === 0 ? '—' : lines.map((line, at) => <span key={at.toString()}>{line}</span>)}
+    {lines.length === 0 ? "—" : lines.map((line, at) => <span key={at.toString()}>{line}</span>)}
   </span>
 );
 
-ReadoutLines.displayName = 'ReadoutLines';
+ReadoutLines.displayName = "ReadoutLines";
 
 export { ReadoutLines };

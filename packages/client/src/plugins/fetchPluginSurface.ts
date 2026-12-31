@@ -1,8 +1,8 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { surfacePathOf } from '@ValenceClient/plugins/surfacePathOf';
-import { SurfaceSchema } from '@ValenceSDK/surface/SurfaceSchema';
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
-import type { PluginPlace } from '@ValenceClient/plugins/PluginPlace';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { surfacePathOf } from "@ValenceClient/plugins/surfacePathOf";
+import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
+import type { PluginPlace } from "@ValenceClient/plugins/PluginPlace";
 
 /**
  * A plugin's page or panel as the server had it drawn, checked against the building blocks before

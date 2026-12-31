@@ -9,11 +9,11 @@ const PARTS = /\s*(?:,|&|\bfeat\.?|\bft\.?|\bfeaturing\b|\bwith\b|\bx\b)\s*/iu;
  */
 const asSlug = (name: string): string =>
   name
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, '-')
-    .replace(/^-|-$/gu, '');
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/^-|-$/gu, "");
 
 /**
  * The one artist a song's credit leads with, which is who Apple files it under: the shortest
@@ -27,7 +27,7 @@ const asSlug = (name: string): string =>
  */
 const leadArtistOf = (credit: string, slug: string | null): string => {
   const parts = credit.split(PARTS);
-  const joints = [...credit.matchAll(new RegExp(PARTS.source, 'giu'))];
+  const joints = [...credit.matchAll(new RegExp(PARTS.source, "giu"))];
 
   if (slug !== null) {
     for (let count = 1; count <= parts.length; count += 1) {
@@ -41,7 +41,7 @@ const leadArtistOf = (credit: string, slug: string | null): string => {
     }
   }
 
-  return credit.split(',')[0]?.trim() ?? credit;
+  return credit.split(",")[0]?.trim() ?? credit;
 };
 
 export { leadArtistOf };

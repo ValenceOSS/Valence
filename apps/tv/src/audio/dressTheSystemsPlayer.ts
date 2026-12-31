@@ -1,8 +1,8 @@
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import { signedHeadersFor } from '@ValenceTv/platform/theSessionToken';
-import type { AudioPlayer, AudioStatus } from 'expo-audio';
-import type { ListeningAudio } from '@ValenceClient/books/createAudiobookPlayer';
-import type { AudioLike } from '@ValenceClient/music/createMusicPlayer';
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import { signedHeadersFor } from "@ValenceTv/platform/theSessionToken";
+import type { AudioPlayer, AudioStatus } from "expo-audio";
+import type { ListeningAudio } from "@ValenceClient/books/createAudiobookPlayer";
+import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
 
 type SystemsAudio = AudioLike & ListeningAudio;
 
@@ -28,17 +28,17 @@ const dressTheSystemsPlayer = (system: AudioPlayer): SystemsAudio => {
     });
   };
 
-  let source = '';
+  let source = "";
   let hasLoaded = false;
   let wasPlaying = false;
   let wasBuffering = false;
   let hasFailed = false;
 
-  system.addListener('playbackStatusUpdate', (status: AudioStatus) => {
-    if (status.playbackState === 'failed') {
+  system.addListener("playbackStatusUpdate", (status: AudioStatus) => {
+    if (status.playbackState === "failed") {
       if (!hasFailed) {
         hasFailed = true;
-        tell('error');
+        tell("error");
       }
 
       return;
@@ -46,31 +46,31 @@ const dressTheSystemsPlayer = (system: AudioPlayer): SystemsAudio => {
 
     if (status.isLoaded && !hasLoaded) {
       hasLoaded = true;
-      tell('loadedmetadata');
-      tell('canplay');
+      tell("loadedmetadata");
+      tell("canplay");
     }
 
     if (status.isBuffering !== wasBuffering) {
       wasBuffering = status.isBuffering;
-      tell(status.isBuffering ? 'waiting' : 'canplay');
+      tell(status.isBuffering ? "waiting" : "canplay");
     }
 
     if (status.playing !== wasPlaying) {
       wasPlaying = status.playing;
 
       if (status.playing) {
-        tell('playing');
+        tell("playing");
       } else if (!status.didJustFinish) {
-        tell('pause');
+        tell("pause");
       }
     }
 
     if (hasLoaded) {
-      tell('timeupdate');
+      tell("timeupdate");
     }
 
     if (status.didJustFinish) {
-      tell('ended');
+      tell("ended");
     }
   });
 
@@ -84,22 +84,22 @@ const dressTheSystemsPlayer = (system: AudioPlayer): SystemsAudio => {
       hasFailed = false;
       wasPlaying = false;
 
-      if (path === '') {
+      if (path === "") {
         system.pause();
 
         return;
       }
 
       system.replace({ uri: onTheServer(path), headers: signedHeadersFor(path) });
-      tell('waiting');
+      tell("waiting");
     },
     get currentTime() {
       return system.currentTime;
     },
     set currentTime(seconds: number) {
       void system.seekTo(seconds).then(() => {
-        tell('timeupdate');
-        tell('seeked');
+        tell("timeupdate");
+        tell("seeked");
       });
     },
     get duration() {
@@ -121,7 +121,7 @@ const dressTheSystemsPlayer = (system: AudioPlayer): SystemsAudio => {
       return system.playbackRate;
     },
     set playbackRate(rate: number) {
-      system.setPlaybackRate(rate, 'high');
+      system.setPlaybackRate(rate, "high");
     },
     get paused() {
       return !system.playing;

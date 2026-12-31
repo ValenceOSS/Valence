@@ -1,14 +1,14 @@
-import { refuse } from '@ValenceI18n/refuse';
-import type { StringKey } from '@ValenceI18n/StringKey';
-import type { SourceTrouble, TroubleReason } from './SourceTrouble';
+import { refuse } from "@ValenceI18n/refuse";
+import type { StringKey } from "@ValenceI18n/StringKey";
+import type { SourceTrouble, TroubleReason } from "./SourceTrouble";
 
 const SAID: Readonly<Record<TroubleReason, StringKey>> = {
-  rateLimited: 'error.sources.sourceIsLimitingHowOften',
-  keyMissing: 'error.sources.thereIsNoKeyForSource',
-  keyRefused: 'error.sources.sourceDidNotAcceptTheKey',
-  refused: 'error.sources.sourceRefusedTheRequest',
-  faulty: 'error.sources.sourceIsHavingProblems',
-  unreachable: 'error.sources.couldNotReachSource',
+  rateLimited: "error.sources.sourceIsLimitingHowOften",
+  keyMissing: "error.sources.thereIsNoKeyForSource",
+  keyRefused: "error.sources.sourceDidNotAcceptTheKey",
+  refused: "error.sources.sourceRefusedTheRequest",
+  faulty: "error.sources.sourceIsHavingProblems",
+  unreachable: "error.sources.couldNotReachSource",
 };
 
 /**

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { AppState } from 'react-native';
+import { useEffect, useState } from "react";
+import { AppState } from "react-native";
 
 /**
  * Whether the app is the one in front, rather than behind the app switcher, a call or another app,
@@ -9,7 +9,7 @@ import { AppState } from 'react-native';
  * @returns Whether it is in front.
  */
 const isInFront = (state: string | null | undefined): boolean =>
-  state !== 'background' && state !== 'inactive';
+  state !== "background" && state !== "inactive";
 
 /**
  * Whether the app is in the foreground now, following it as it goes behind the app switcher or
@@ -23,7 +23,7 @@ const useIsInTheForeground = (): boolean => {
   );
 
   useEffect(() => {
-    const listening = AppState.addEventListener('change', (state) => {
+    const listening = AppState.addEventListener("change", (state) => {
       setIsInTheForeground(isInFront(state));
     });
 

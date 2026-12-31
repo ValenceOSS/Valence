@@ -1,11 +1,11 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
-import type { RailCardProps } from './RailCard.types';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
-import { RailCardClose } from './RailCardClose';
-import { hasFinePointer } from '@ValenceLabs/core/functions/hasFinePointer';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import type { RailCardProps } from "./RailCard.types";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { RailCardClose } from "./RailCardClose";
+import { hasFinePointer } from "@ValenceLabs/core/functions/hasFinePointer";
 
 const HOVER_DELAY_MS = 180;
 const QUICK_DELAY_MS = 150;
@@ -15,12 +15,12 @@ const MARGIN = 12;
 const GROWS_BY = 1.3;
 const NARROWEST = 400;
 const UNFOLDS_OVER_MS = 170;
-const UNFOLDS_ALONG = 'cubic-bezier(0.65, 0, 0.35, 1)';
-const AT_REST = 'inset(0px 0px 0px 0px round 18px)';
+const UNFOLDS_ALONG = "cubic-bezier(0.65, 0, 0.35, 1)";
+const AT_REST = "inset(0px 0px 0px 0px round 18px)";
 const PICTURE_ROUND = 12;
 const PICTURE_AT_REST = `inset(0px 0px 0px 0px round ${PICTURE_ROUND}px)`;
 const WIDE = 9 / 16;
-const DETAILS_RISE = { duration: 160, delay: 60, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' };
+const DETAILS_RISE = { duration: 160, delay: 60, easing: "cubic-bezier(0.32, 0.72, 0, 1)" };
 const FRAME_WAITS_MS = 25;
 const SHIFTS_OVER_MS = 180;
 const FOLDS_OVER_MS = 150;
@@ -32,7 +32,7 @@ const WAITS_ITS_TURN_MS = 60;
 const SLACK = 1;
 const OPENS_FROM_SHARE = 0.25;
 const ROOM_FOR_THE_DETAILS = 176;
-const RESTING = '[data-rest]';
+const RESTING = "[data-rest]";
 
 const OPENED: {
   lastClosedAt: number;
@@ -109,7 +109,7 @@ const shareInView = (element: HTMLElement): number => {
   ];
   for (let around = element.parentElement; around !== null; around = around.parentElement) {
     const style = getComputedStyle(around);
-    if (style.overflowX === 'visible' && style.overflowY === 'visible') continue;
+    if (style.overflowX === "visible" && style.overflowY === "visible") continue;
     const box = around.getBoundingClientRect();
     [left, top, right, bottom] = [
       Math.max(left, box.left),
@@ -131,7 +131,7 @@ const scrollerOf = (element: HTMLElement | null): HTMLElement | null => {
     around = around.parentElement
   ) {
     const { overflowX } = getComputedStyle(around);
-    if ((overflowX === 'auto' || overflowX === 'scroll') && around.scrollWidth > around.clientWidth)
+    if ((overflowX === "auto" || overflowX === "scroll") && around.scrollWidth > around.clientWidth)
       return around;
   }
   return null;
@@ -158,7 +158,7 @@ const RailCard = ({
   const pictureRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const selfRef = useRef(Symbol('rail-card'));
+  const selfRef = useRef(Symbol("rail-card"));
   const closingRef = useRef(0);
   const isClosingRef = useRef(false);
   const [anchor, setAnchor] = useState<Anchor | null>(null);
@@ -190,7 +190,7 @@ const RailCard = ({
         animation.cancel();
       });
     }
-    panel.style.setProperty('pointer-events', 'none');
+    panel.style.setProperty("pointer-events", "none");
     const resting = (holder.querySelector(RESTING) ?? holder).getBoundingClientRect();
     const box = panel.getBoundingClientRect();
     const laid = new DOMRectReadOnly(
@@ -200,7 +200,7 @@ const RailCard = ({
       picture.offsetHeight,
     );
     const now = getComputedStyle(picture);
-    const along = { duration: FOLDS_OVER_MS, easing: UNFOLDS_ALONG, fill: 'forwards' } as const;
+    const along = { duration: FOLDS_OVER_MS, easing: UNFOLDS_ALONG, fill: "forwards" } as const;
     const shown = Number(getComputedStyle(panel).opacity);
     const folding = [
       frame.animate(
@@ -213,14 +213,14 @@ const RailCard = ({
       ),
       panel.animate([{ opacity: shown }, { opacity: shown, offset: FADES_AT }, { opacity: 0 }], {
         duration: FOLDS_OVER_MS,
-        fill: 'forwards',
+        fill: "forwards",
       }),
       ...(details === null
         ? []
         : [
             details.animate([{ opacity: getComputedStyle(details).opacity }, { opacity: 0 }], {
               duration: 100,
-              fill: 'forwards',
+              fill: "forwards",
             }),
           ]),
     ];
@@ -242,26 +242,26 @@ const RailCard = ({
     const scrolled = () => {
       const rect = holder.getBoundingClientRect();
       panelRef.current?.style.setProperty(
-        'translate',
+        "translate",
         `${rect.left - anchor.card.left}px ${rect.top - anchor.card.top}px`,
       );
       close();
     };
     const pressed = (event: KeyboardEvent) => {
       if (
-        event.key === 'Escape' &&
+        event.key === "Escape" &&
         !event.defaultPrevented &&
-        document.querySelector('.dd-popup') === null
+        document.querySelector(".dd-popup") === null
       ) {
         event.preventDefault();
         close();
       }
     };
-    addEventListener('scroll', scrolled, { capture: true, passive: true });
-    addEventListener('keydown', pressed);
+    addEventListener("scroll", scrolled, { capture: true, passive: true });
+    addEventListener("keydown", pressed);
     return () => {
-      removeEventListener('scroll', scrolled, { capture: true });
-      removeEventListener('keydown', pressed);
+      removeEventListener("scroll", scrolled, { capture: true });
+      removeEventListener("keydown", pressed);
     };
   }, [anchor, close]);
 
@@ -270,7 +270,7 @@ const RailCard = ({
     if (anchor === null || panel === null) return undefined;
     const place = () => {
       const top = fitInside(anchor.top, panel.offsetHeight);
-      panel.style.setProperty('top', `${top}px`);
+      panel.style.setProperty("top", `${top}px`);
       return top;
     };
     const top = place();
@@ -292,25 +292,25 @@ const RailCard = ({
       picture.animate(
         [
           coverOnto(card, laid),
-          { transform: 'translate(0px, 0px) scale(1)', clipPath: PICTURE_AT_REST },
+          { transform: "translate(0px, 0px) scale(1)", clipPath: PICTURE_AT_REST },
         ],
-        { duration: LIFTS_OVER_MS, easing: UNFOLDS_ALONG, fill: 'forwards' },
+        { duration: LIFTS_OVER_MS, easing: UNFOLDS_ALONG, fill: "forwards" },
       );
       frame.animate([{ clipPath: clipAround(card, box) }, { clipPath: AT_REST }], {
         duration: UNFOLDS_OVER_MS,
         delay: FRAME_WAITS_MS,
         easing: UNFOLDS_ALONG,
-        fill: 'backwards',
+        fill: "backwards",
       });
     }
     details?.animate(
       reduced()
         ? [{ opacity: 0 }, { opacity: 1 }]
         : [
-            { opacity: 0, transform: 'translateY(6px)' },
-            { opacity: 1, transform: 'translateY(0px)' },
+            { opacity: 0, transform: "translateY(6px)" },
+            { opacity: 1, transform: "translateY(0px)" },
           ],
-      reduced() ? { duration: 120, fill: 'backwards' } : { ...DETAILS_RISE, fill: 'backwards' },
+      reduced() ? { duration: 120, fill: "backwards" } : { ...DETAILS_RISE, fill: "backwards" },
     );
     let placedAt = top;
     const watcher = new ResizeObserver(() => {
@@ -318,8 +318,8 @@ const RailCard = ({
       placedAt = place();
       if (!reduced() && Math.abs(was - placedAt) > SLACK) {
         panel.animate(
-          [{ transform: `translateY(${was - placedAt}px)` }, { transform: 'translateY(0px)' }],
-          { duration: SHIFTS_OVER_MS, easing: UNFOLDS_ALONG, composite: 'add' },
+          [{ transform: `translateY(${was - placedAt}px)` }, { transform: "translateY(0px)" }],
+          { duration: SHIFTS_OVER_MS, easing: UNFOLDS_ALONG, composite: "add" },
         );
       }
     });
@@ -336,7 +336,7 @@ const RailCard = ({
       performance.now() - OPENED.lastScrolledAt < SCROLL_SETTLES_MS ||
       (OPENED.owner !== null && OPENED.owner !== selfRef.current)
     )
-      return !holder.matches(':hover');
+      return !holder.matches(":hover");
     if (panelRef.current !== null) return true;
     OPENED.owner = selfRef.current;
     OPENED.isOpen = true;
@@ -356,7 +356,7 @@ const RailCard = ({
     if (OPENED.watching) return;
     OPENED.watching = true;
     addEventListener(
-      'scroll',
+      "scroll",
       () => {
         OPENED.lastScrolledAt = performance.now();
       },
@@ -395,27 +395,27 @@ const RailCard = ({
   }, [cancel, open]);
 
   const leave = () => {
-    if (document.querySelector('.dd-popup') === null) {
+    if (document.querySelector(".dd-popup") === null) {
       close();
       return;
     }
     const after = () => {
-      if (document.querySelector('.dd-popup') !== null) return;
-      removeEventListener('pointermove', after);
-      if (panelRef.current?.matches(':hover') !== true) close();
+      if (document.querySelector(".dd-popup") !== null) return;
+      removeEventListener("pointermove", after);
+      if (panelRef.current?.matches(":hover") !== true) close();
     };
-    addEventListener('pointermove', after);
+    addEventListener("pointermove", after);
   };
 
   return (
     <div
       ref={holderRef}
-      className={cn('relative', className)}
+      className={cn("relative", className)}
       onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') waitForRest();
+        if (event.pointerType === "mouse") waitForRest();
       }}
       onPointerMove={(event) => {
-        if (event.pointerType === 'mouse' && timerRef.current !== null && anchor === null)
+        if (event.pointerType === "mouse" && timerRef.current !== null && anchor === null)
           waitForRest();
       }}
       onPointerLeave={cancel}
@@ -458,7 +458,7 @@ const RailCard = ({
                 )}
                 <div
                   ref={pictureRef}
-                  data-pressable={onPress === undefined ? undefined : ''}
+                  data-pressable={onPress === undefined ? undefined : ""}
                   className="relative w-full data-pressable:pointer-events-none data-pressable:[&_:is(button,a)]:pointer-events-auto shrink-0 overflow-hidden rounded-[12px] bg-(--color-void) [box-shadow:var(--rail-card-picture-shadow)] [transform-origin:top_left] [color-scheme:dark] will-change-transform [&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover"
                   style={{ height: anchor.picture, clipPath: PICTURE_AT_REST }}
                 >
@@ -472,7 +472,7 @@ const RailCard = ({
                 </div>
                 <div
                   ref={detailsRef}
-                  data-pressable={onPress === undefined ? undefined : ''}
+                  data-pressable={onPress === undefined ? undefined : ""}
                   className="relative flex data-pressable:pointer-events-none data-pressable:[&_:is(button,a)]:pointer-events-auto min-h-0 flex-1 flex-col overflow-hidden [&_.mx-preview]:[padding:16px_10px_10px]! [&_.mx-preview-actions>.v-btn:first-child]:flex-[1_0_auto]!"
                 >
                   <RailCardClose.Provider value={close}>{details}</RailCardClose.Provider>
@@ -484,6 +484,6 @@ const RailCard = ({
     </div>
   );
 };
-RailCard.displayName = 'RailCard';
+RailCard.displayName = "RailCard";
 
 export { RailCard };

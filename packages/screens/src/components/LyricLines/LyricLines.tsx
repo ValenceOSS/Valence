@@ -1,22 +1,22 @@
-import { AudioLines as AudioLinesFilledIcon } from '@keyline-icons/react/fill';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { lyricStanding } from '@ValenceClient/music/lyricStanding';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import type { LyricLinesProps } from './LyricLines.types';
-import { t } from '@ValenceI18n/t';
+import { AudioLines as AudioLinesFilledIcon } from "@keyline-icons/react/fill";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { lyricStanding } from "@ValenceClient/music/lyricStanding";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import type { LyricLinesProps } from "./LyricLines.types";
+import { t } from "@ValenceI18n/t";
 
 const SCROLLING_KEYS: ReadonlySet<string> = new Set([
-  'ArrowUp',
-  'ArrowDown',
-  'PageUp',
-  'PageDown',
-  t('common.home'),
-  t('screens.lyricLines.end'),
-  ' ',
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  t("common.home"),
+  t("screens.lyricLines.end"),
+  " ",
 ]);
 
 /**
@@ -33,7 +33,7 @@ const scrollerOf = (line: HTMLElement): HTMLElement | null => {
   for (let at = line.parentElement; at !== null; at = at.parentElement) {
     const { overflowY } = getComputedStyle(at);
 
-    if (overflowY === 'auto' || overflowY === 'scroll') {
+    if (overflowY === "auto" || overflowY === "scroll") {
       return at;
     }
   }
@@ -58,7 +58,7 @@ const scrollerOf = (line: HTMLElement): HTMLElement | null => {
  * @param look - On a page of its own, immersive over the song's cover, or small in the panel beside
  *   the music.
  */
-const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
+const LyricLines = ({ lyrics, at, onSeek, look = "page" }: LyricLinesProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const isStill = prefersReducedMotion === true;
   const lineRefs = useRef(new Map<number, HTMLElement>());
@@ -78,7 +78,7 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
 
     scroller.scrollBy({
       top: sung.top + sung.height / 2 - (shown.top + shown.height / 2),
-      behavior: isStill ? 'auto' : 'smooth',
+      behavior: isStill ? "auto" : "smooth",
     });
   }, [at, isStill]);
 
@@ -110,14 +110,14 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
       }
     };
 
-    scroller.addEventListener('wheel', detach, { passive: true });
-    scroller.addEventListener('touchmove', detach, { passive: true });
-    scroller.addEventListener('keydown', onKey);
+    scroller.addEventListener("wheel", detach, { passive: true });
+    scroller.addEventListener("touchmove", detach, { passive: true });
+    scroller.addEventListener("keydown", onKey);
 
     return () => {
-      scroller.removeEventListener('wheel', detach);
-      scroller.removeEventListener('touchmove', detach);
-      scroller.removeEventListener('keydown', onKey);
+      scroller.removeEventListener("wheel", detach);
+      scroller.removeEventListener("touchmove", detach);
+      scroller.removeEventListener("keydown", onKey);
     };
   }, [lyrics.isSynced]);
 
@@ -125,22 +125,22 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
     <>
       <ol
         ref={listRef}
-        className={cn('flex flex-col', look === 'panel' ? 'gap-2.5' : 'gap-4 sm:gap-6')}
+        className={cn("flex flex-col", look === "panel" ? "gap-2.5" : "gap-4 sm:gap-6")}
       >
         {lyrics.lines.map((line, index) => {
           const { atMs } = line;
-          const standing = lyricStanding(index, at, lyrics.isSynced, look === 'immersive');
-          const words = line.text === '' ? '♪' : line.text;
+          const standing = lyricStanding(index, at, lyrics.isSynced, look === "immersive");
+          const words = line.text === "" ? "♪" : line.text;
           const drawn = cn(
-            'origin-left text-start',
-            look === 'panel'
-              ? 'text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em]'
-              : 'font-bold leading-[1.12] tracking-[-0.025em]',
-            look === 'immersive'
-              ? 'text-[clamp(1.75rem,4vw,3.5rem)]'
-              : look === 'panel'
-                ? ''
-                : 'text-[clamp(1.5rem,3.6vw,3rem)]',
+            "origin-left text-start",
+            look === "panel"
+              ? "text-[1.0625rem] font-semibold leading-snug tracking-[-0.01em]"
+              : "font-bold leading-[1.12] tracking-[-0.025em]",
+            look === "immersive"
+              ? "text-[clamp(1.75rem,4vw,3.5rem)]"
+              : look === "panel"
+                ? ""
+                : "text-[clamp(1.5rem,3.6vw,3rem)]",
           );
 
           return (
@@ -165,7 +165,7 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
                   : { ...liquidSpring, opacity: stillTransition, filter: stillTransition }
               }
               className="origin-left"
-              {...(index === at ? { 'aria-current': 'true' } : {})}
+              {...(index === at ? { "aria-current": "true" } : {})}
             >
               {atMs === null ? (
                 <p className={drawn}>{words}</p>
@@ -175,7 +175,7 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
                   morph={false}
                   tooltip={false}
                   className={cn(
-                    'h-auto justify-start p-0 text-start [font-size:inherit] [&>.v-btn-text]:contents',
+                    "h-auto justify-start p-0 text-start [font-size:inherit] [&>.v-btn-text]:contents",
                     drawn,
                   )}
                   onClick={() => {
@@ -201,7 +201,7 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
               setIsDetached(false);
             }}
           >
-            {t('screens.lyricLines.sync')}
+            {t("screens.lyricLines.sync")}
           </Button>
         </div>
       ) : null}
@@ -209,6 +209,6 @@ const LyricLines = ({ lyrics, at, onSeek, look = 'page' }: LyricLinesProps) => {
   );
 };
 
-LyricLines.displayName = 'LyricLines';
+LyricLines.displayName = "LyricLines";
 
 export { LyricLines };

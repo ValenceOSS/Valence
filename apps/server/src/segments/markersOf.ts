@@ -1,7 +1,7 @@
-import { SEGMENT_KINDS } from '@ValenceContracts/schemas/MediaSegment';
-import { DETECTED_ORIGINS } from '@ValenceContracts/schemas/SegmentMarker';
-import type { SegmentMarker } from '@ValenceContracts/schemas/SegmentMarker';
-import type { HeldSegment } from './HeldSegment';
+import { SEGMENT_KINDS } from "@ValenceContracts/schemas/MediaSegment";
+import { DETECTED_ORIGINS } from "@ValenceContracts/schemas/SegmentMarker";
+import type { SegmentMarker } from "@ValenceContracts/schemas/SegmentMarker";
+import type { HeldSegment } from "./HeldSegment";
 
 /**
  * Describes each kind of stretch of a file as an administrator edits it: what detection found and
@@ -12,7 +12,7 @@ import type { HeldSegment } from './HeldSegment';
  */
 const markersOf = (held: readonly HeldSegment[]): SegmentMarker[] =>
   SEGMENT_KINDS.map((kind) => {
-    const manual = held.find((one) => one.kind === kind && one.source === 'manual');
+    const manual = held.find((one) => one.kind === kind && one.source === "manual");
     const detected = DETECTED_ORIGINS.flatMap((origin) =>
       held.flatMap((one) =>
         one.kind === kind && one.source === origin

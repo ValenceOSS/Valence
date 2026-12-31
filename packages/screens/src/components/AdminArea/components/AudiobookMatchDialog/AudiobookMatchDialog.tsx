@@ -1,49 +1,49 @@
-import { useEffect, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {
   BookOpen as BookOpenIcon,
   Headphones as HeadphonesIcon,
   Layers as LayersIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react/fill';
-import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
-import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
+} from "@keyline-icons/react/fill";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
 import {
   applyAudiobookMatch,
   previewAudiobookMatch,
   searchAudiobookMatches,
-} from '@ValenceClient/admin/fetchAudiobookMatching';
-import { forgetBookCorrection } from '@ValenceClient/admin/fetchCorrections';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { ChoiceRow } from '@ValenceScreens/components/ChoiceRow/ChoiceRow';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { RecordingCompare } from './components/RecordingCompare/RecordingCompare';
-import { RecordingList } from './components/RecordingList/RecordingList';
-import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
+} from "@ValenceClient/admin/fetchAudiobookMatching";
+import { forgetBookCorrection } from "@ValenceClient/admin/fetchCorrections";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { RecordingCompare } from "./components/RecordingCompare/RecordingCompare";
+import { RecordingList } from "./components/RecordingList/RecordingList";
+import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
 import type {
   AudiobookField,
   AudiobookMatch,
   AudiobookMatchList,
   AudiobookMatchPreview,
   AudiobookSource,
-} from '@ValenceContracts/schemas/AudiobookMatch';
-import type { AudiobookMatchDialogProps } from './AudiobookMatchDialog.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/AudiobookMatch";
+import type { AudiobookMatchDialogProps } from "./AudiobookMatchDialog.types";
+import { t } from "@ValenceI18n/t";
 
-type Where = AudiobookSource | 'all';
+type Where = AudiobookSource | "all";
 
 const PLACES: readonly {
   id: Where;
@@ -52,21 +52,21 @@ const PLACES: readonly {
   icon: IconGlyph;
 }[] = [
   {
-    id: 'all',
-    label: () => t('screens.adminArea.audiobookMatchDialog.allSources'),
-    about: () => t('screens.adminArea.audiobookMatchDialog.allSourcesAbout'),
+    id: "all",
+    label: () => t("screens.adminArea.audiobookMatchDialog.allSources"),
+    about: () => t("screens.adminArea.audiobookMatchDialog.allSourcesAbout"),
     icon: LayersIcon,
   },
   {
-    id: 'audible',
-    label: () => t('screens.adminArea.audiobookMatchDialog.audible'),
-    about: () => t('screens.adminArea.audiobookMatchDialog.audibleAbout'),
+    id: "audible",
+    label: () => t("screens.adminArea.audiobookMatchDialog.audible"),
+    about: () => t("screens.adminArea.audiobookMatchDialog.audibleAbout"),
     icon: HeadphonesIcon,
   },
   {
-    id: 'hardcover',
-    label: () => t('screens.adminArea.onlineServicesCard.hardcover'),
-    about: () => t('screens.adminArea.audiobookMatchDialog.hardcoverAbout'),
+    id: "hardcover",
+    label: () => t("screens.adminArea.onlineServicesCard.hardcover"),
+    about: () => t("screens.adminArea.audiobookMatchDialog.hardcoverAbout"),
     icon: BookOpenIcon,
   },
 ];
@@ -110,7 +110,7 @@ const AudiobookMatchDialog = ({
   const hasHardcover = overview.data?.settings.hasHardcoverKey ?? false;
   const [shownFor, setShownFor] = useState<string | null>(null);
   const [where, setWhere] = useState<Where | null>(null);
-  const [words, setWords] = useState('');
+  const [words, setWords] = useState("");
   const [found, setFound] = useState<AudiobookMatchList | null>(null);
   const [isSearching, setIsSearching] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -124,7 +124,7 @@ const AudiobookMatchDialog = ({
   if (book !== null && shownFor !== book.id) {
     setShownFor(book.id);
     setWhere(startsIn ?? null);
-    setWords([book.title, book.authors?.[0] ?? ''].join(' ').trim());
+    setWords([book.title, book.authors?.[0] ?? ""].join(" ").trim());
     setFound(null);
     setPreview(null);
     setProblem(null);
@@ -143,7 +143,7 @@ const AudiobookMatchDialog = ({
     setProblem(null);
     void searchAudiobookMatches(book.id, {
       ...ask,
-      ...(from === 'all' ? {} : { source: from }),
+      ...(from === "all" ? {} : { source: from }),
     }).then((answer) => {
       if (searches.current !== asked) {
         return;
@@ -151,11 +151,11 @@ const AudiobookMatchDialog = ({
 
       setIsSearching(false);
 
-      if (answer.kind === 'answered') {
+      if (answer.kind === "answered") {
         setFound(answer.value);
       } else {
         setFound(null);
-        setProblem(answer.refusal?.message ?? t('common.thatCouldNotBeSaved'));
+        setProblem(answer.refusal?.message ?? t("common.thatCouldNotBeSaved"));
       }
     });
   };
@@ -188,8 +188,8 @@ const AudiobookMatchDialog = ({
 
     setProblem(null);
     void previewAudiobookMatch(book.id, match.source, match.id).then((answer) => {
-      if (answer.kind === 'refused') {
-        setProblem(answer.refusal?.message ?? t('common.thatCouldNotBeSaved'));
+      if (answer.kind === "refused") {
+        setProblem(answer.refusal?.message ?? t("common.thatCouldNotBeSaved"));
 
         return;
       }
@@ -198,7 +198,7 @@ const AudiobookMatchDialog = ({
 
       setPreview(answer.value);
       setTaken(first);
-      setCoverFrom(first.has('cover') ? { source: match.source, id: match.id } : null);
+      setCoverFrom(first.has("cover") ? { source: match.source, id: match.id } : null);
       setDirection(1);
     });
   };
@@ -255,9 +255,9 @@ const AudiobookMatchDialog = ({
     });
   };
 
-  const isMatched = book?.match?.state === 'matched';
+  const isMatched = book?.match?.state === "matched";
   const place = PLACES.find((one) => one.id === where);
-  const step = where === null ? 'where' : preview === null ? 'search' : 'compare';
+  const step = where === null ? "where" : preview === null ? "search" : "compare";
   const covers = (found?.matches ?? []).flatMap((match) =>
     match.coverUrl === null
       ? []
@@ -274,7 +274,7 @@ const AudiobookMatchDialog = ({
 
   return (
     <Dialog
-      label={book?.title ?? ''}
+      label={book?.title ?? ""}
       open={book !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -282,29 +282,29 @@ const AudiobookMatchDialog = ({
         }
       }}
       holdsOutsideClicks={isSaving}
-      {...(step === 'compare' ? { size: 'stage' as const } : {})}
+      {...(step === "compare" ? { size: "stage" as const } : {})}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
-        <DialogTitle>{book?.title ?? ''}</DialogTitle>
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{book?.title ?? ""}</DialogTitle>
         <DialogSubtitle>
-          {step === 'search' && place !== undefined
-            ? place.id === 'all'
-              ? t('screens.adminArea.audiobookMatchDialog.searchingEverySource')
-              : t('screens.requestDetailDialog.requestHistoryTab.searchingName', {
+          {step === "search" && place !== undefined
+            ? place.id === "all"
+              ? t("screens.adminArea.audiobookMatchDialog.searchingEverySource")
+              : t("screens.requestDetailDialog.requestHistoryTab.searchingName", {
                   name: place.label(),
                 })
-            : t('screens.adminArea.audiobookMatchDialog.chooseTheRecording')}
+            : t("screens.adminArea.audiobookMatchDialog.chooseTheRecording")}
         </DialogSubtitle>
       </DialogHeader>
 
       <Form
-        aria-label={book?.title ?? ''}
+        aria-label={book?.title ?? ""}
         onSubmit={(event) => {
           event.preventDefault();
 
-          if (step === 'search' && where !== null) {
+          if (step === "search" && where !== null) {
             search(where, { keywords: words });
-          } else if (step === 'compare') {
+          } else if (step === "compare") {
             apply();
           }
         }}
@@ -324,10 +324,10 @@ const AudiobookMatchDialog = ({
                 transition={revealTransition(prefersReducedMotion)}
                 className="flex flex-col gap-4"
               >
-                {step === 'where' ? (
+                {step === "where" ? (
                   <div
                     role="group"
-                    aria-label={t('screens.adminArea.audiobookMatchDialog.whereToLook')}
+                    aria-label={t("screens.adminArea.audiobookMatchDialog.whereToLook")}
                     className="flex flex-col gap-1"
                   >
                     {PLACES.map((one) => (
@@ -335,37 +335,37 @@ const AudiobookMatchDialog = ({
                         key={one.id}
                         label={one.label()}
                         about={
-                          one.id === 'hardcover' && !hasHardcover
-                            ? t('screens.adminArea.audiobookMatchDialog.hardcoverNeedsAKey')
+                          one.id === "hardcover" && !hasHardcover
+                            ? t("screens.adminArea.audiobookMatchDialog.hardcoverNeedsAKey")
                             : one.about()
                         }
                         lead={<IconTile of={one.icon} colour={null} />}
-                        isDisabled={one.id === 'hardcover' && !hasHardcover}
+                        isDisabled={one.id === "hardcover" && !hasHardcover}
                         onChoose={() => {
                           lookIn(one.id);
                         }}
                       />
                     ))}
                   </div>
-                ) : step === 'search' ? (
+                ) : step === "search" ? (
                   <>
                     <div className="flex items-center gap-2">
-                      <Field label={t('common.search')} hideLabel className="min-w-0 flex-1">
+                      <Field label={t("common.search")} hideLabel className="min-w-0 flex-1">
                         <Input
                           type="search"
-                          placeholder={t('screens.adminArea.audiobookMatchDialog.searchWords')}
+                          placeholder={t("screens.adminArea.audiobookMatchDialog.searchWords")}
                           icon={SearchIcon}
                           value={words}
                           onValueChange={setWords}
                         />
                       </Field>
                       <Button type="submit" variant="secondary" loading={isSearching}>
-                        {t('common.search')}
+                        {t("common.search")}
                       </Button>
                     </div>
 
                     {isSearching && found === null ? (
-                      <Spinner center="area" size="sm" label={t('common.search')} />
+                      <Spinner center="area" size="sm" label={t("common.search")} />
                     ) : found !== null && found.matches.length === 0 ? (
                       <div className="flex flex-col gap-2">
                         <RecordingList
@@ -375,7 +375,7 @@ const AudiobookMatchDialog = ({
                           onChoose={choose}
                         />
                         <p className="text-sm text-muted">
-                          {t('screens.adminArea.audiobookMatchDialog.noRecordings')}
+                          {t("screens.adminArea.audiobookMatchDialog.noRecordings")}
                         </p>
                       </div>
                     ) : found === null ? null : (
@@ -417,22 +417,22 @@ const AudiobookMatchDialog = ({
 
         <DialogFooter
           note={problem ?? undefined}
-          {...(step === 'where'
+          {...(step === "where"
             ? isMatched
               ? {
                   dismiss: {
-                    label: t('screens.adminArea.correctionPicker.useWhatTheFilesSay'),
+                    label: t("screens.adminArea.correctionPicker.useWhatTheFilesSay"),
                     onChoose: unmatch,
                     disabled: isSaving,
                   },
                 }
               : {}
-            : step === 'search'
-              ? { dismiss: { label: t('common.back'), onChoose: back } }
+            : step === "search"
+              ? { dismiss: { label: t("common.back"), onChoose: back } }
               : {
-                  dismiss: { label: t('common.back'), onChoose: back, disabled: isSaving },
+                  dismiss: { label: t("common.back"), onChoose: back, disabled: isSaving },
                   confirm: {
-                    label: t('screens.adminArea.fixMatchDialog.apply'),
+                    label: t("screens.adminArea.fixMatchDialog.apply"),
                     submit: true,
                     loading: isSaving,
                     disabled: taken.size === 0,
@@ -444,6 +444,6 @@ const AudiobookMatchDialog = ({
   );
 };
 
-AudiobookMatchDialog.displayName = 'AudiobookMatchDialog';
+AudiobookMatchDialog.displayName = "AudiobookMatchDialog";
 
 export { AudiobookMatchDialog };

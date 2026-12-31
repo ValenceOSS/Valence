@@ -1,18 +1,18 @@
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
-import { inBroadcastOrder } from '@ValenceCore/functions/inBroadcastOrder';
-import { eachOnce } from '@ValenceClient/library/eachOnce';
-import { homeRow } from '@ValenceClient/library/homeRow';
-import { RESUMING } from '@ValenceClient/library/groupIntoRails';
-import { HOME_ROW_SIZE } from '@ValenceContracts/constants/HOME_ROW_SIZE';
-import type { Rail } from '@ValenceClient/library/groupIntoRails';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
+import { inBroadcastOrder } from "@ValenceCore/functions/inBroadcastOrder";
+import { eachOnce } from "@ValenceClient/library/eachOnce";
+import { homeRow } from "@ValenceClient/library/homeRow";
+import { RESUMING } from "@ValenceClient/library/groupIntoRails";
+import { HOME_ROW_SIZE } from "@ValenceContracts/constants/HOME_ROW_SIZE";
+import type { Rail } from "@ValenceClient/library/groupIntoRails";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
-const YOUR_SHOWS = 'your-shows';
+const YOUR_SHOWS = "your-shows";
 
-const THEIR_SHOWS = 'kids-shows';
+const THEIR_SHOWS = "kids-shows";
 
-const THEIR_FILMS = 'kids-films';
+const THEIR_FILMS = "kids-films";
 
 type KidsHomeRowsInput = {
   yourShows?: MediaSummary[];
@@ -65,8 +65,8 @@ const kidsHomeRows = ({
   fromPlugins = [],
 }: KidsHomeRowsInput): Rail[] => {
   const kinds = [
-    ...homeRow(THEIR_SHOWS, t('common.shows'), collapseToShows(eachOnce(shows))),
-    ...homeRow(THEIR_FILMS, t('common.films'), eachOnce(films)),
+    ...homeRow(THEIR_SHOWS, t("common.shows"), collapseToShows(eachOnce(shows))),
+    ...homeRow(THEIR_FILMS, t("common.films"), eachOnce(films)),
   ];
 
   return [
@@ -75,13 +75,13 @@ const kidsHomeRows = ({
       : [
           {
             id: YOUR_SHOWS,
-            title: t('common.yourShows'),
+            title: t("common.yourShows"),
             items: yourShows,
             standsForShows: true,
             isRound: true,
           },
         ]),
-    ...homeRow(RESUMING, t('common.continueWatching'), resuming, false, 1).map((rail) => ({
+    ...homeRow(RESUMING, t("common.continueWatching"), resuming, false, 1).map((rail) => ({
       ...rail,
       standsForShows: true,
     })),

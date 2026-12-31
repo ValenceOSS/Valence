@@ -1,7 +1,7 @@
-import { accentStyleOf } from '@ValenceScreens/theme/accentStyleOf';
-import type { Look } from './Look';
+import { accentStyleOf } from "@ValenceScreens/theme/accentStyleOf";
+import type { Look } from "./Look";
 
-const STYLE_ID = 'valence-profile-accent';
+const STYLE_ID = "valence-profile-accent";
 
 /**
  * Puts how this device has asked Valence to look on the document: its text size and how much it
@@ -16,16 +16,16 @@ const STYLE_ID = 'valence-profile-accent';
 const applyLook = (look: Look, doc: Document = document): void => {
   const root = doc.documentElement;
 
-  if (look.textSize === 'default') {
-    delete root.dataset['textSize'];
+  if (look.textSize === "default") {
+    delete root.dataset["textSize"];
   } else {
-    root.dataset['textSize'] = look.textSize;
+    root.dataset["textSize"] = look.textSize;
   }
 
-  if (look.transparency === 'system') {
-    delete root.dataset['transparency'];
+  if (look.transparency === "system") {
+    delete root.dataset["transparency"];
   } else {
-    root.dataset['transparency'] = look.transparency;
+    root.dataset["transparency"] = look.transparency;
   }
 
   const sheet = doc.getElementById(STYLE_ID);
@@ -36,7 +36,7 @@ const applyLook = (look: Look, doc: Document = document): void => {
     return;
   }
 
-  const kept = sheet ?? doc.head.appendChild(doc.createElement('style'));
+  const kept = sheet ?? doc.head.appendChild(doc.createElement("style"));
 
   kept.id = STYLE_ID;
   // oxlint-disable-next-line valence/no-hard-coded-strings -- a stylesheet, not words anybody reads

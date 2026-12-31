@@ -1,45 +1,45 @@
-import { refuse } from '@ValenceI18n/refuse';
-import type { RequestDevice } from '@ValenceServer/devices/deviceOfRequest';
-import { hashSecret } from '@ValenceServer/locks/hashSecret';
-import { secretMatches } from '@ValenceServer/locks/secretMatches';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileControlsChange } from '@ValenceContracts/schemas/ProfileControls';
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { KIDS_HIGHEST_AGE } from '@ValenceContracts/constants/KIDS_HIGHEST_AGE';
-import { AGE_RATED_LIBRARY_KINDS } from '@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS';
-import { KIDS_CONTROLS } from './KIDS_CONTROLS';
-import type { ProfileLibrary } from '@ValenceContracts/schemas/ProfileLibraries';
-import type { ChooseProfile } from '@ValenceContracts/schemas/ProfilePin';
+import { refuse } from "@ValenceI18n/refuse";
+import type { RequestDevice } from "@ValenceServer/devices/deviceOfRequest";
+import { hashSecret } from "@ValenceServer/locks/hashSecret";
+import { secretMatches } from "@ValenceServer/locks/secretMatches";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ProfileControlsChange } from "@ValenceContracts/schemas/ProfileControls";
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { KIDS_HIGHEST_AGE } from "@ValenceContracts/constants/KIDS_HIGHEST_AGE";
+import { AGE_RATED_LIBRARY_KINDS } from "@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS";
+import { KIDS_CONTROLS } from "./KIDS_CONTROLS";
+import type { ProfileLibrary } from "@ValenceContracts/schemas/ProfileLibraries";
+import type { ChooseProfile } from "@ValenceContracts/schemas/ProfilePin";
 import type {
   MoreTime,
   ProfileScreenTime,
   ScreenTimeRules,
-} from '@ValenceContracts/schemas/ScreenTime';
-import type { ScreenTimeStore } from '@ValenceServer/screenTime/ScreenTimeStore';
-import type { ScreenTimeClock } from '@ValenceServer/screenTime/createScreenTimeClock';
-import { daysEndingOn } from '@ValenceServer/screenTime/daysEndingOn';
-import { limitsAnything } from '@ValenceServer/screenTime/limitsAnything';
+} from "@ValenceContracts/schemas/ScreenTime";
+import type { ScreenTimeStore } from "@ValenceServer/screenTime/ScreenTimeStore";
+import type { ScreenTimeClock } from "@ValenceServer/screenTime/createScreenTimeClock";
+import { daysEndingOn } from "@ValenceServer/screenTime/daysEndingOn";
+import { limitsAnything } from "@ValenceServer/screenTime/limitsAnything";
 import type {
   AgeExceptionEntry,
   AgeSubject,
   LibraryService,
-} from '@ValenceServer/library/LibraryService';
-import type { ChosenProfiles } from '@ValenceServer/profiles/ChosenProfiles';
-import type { ProfileRequest, ProfileService } from '@ValenceServer/profiles/ProfileService';
-import type { ProfileLimits } from '@ValenceServer/profiles/limits/ProfileLimits';
-import type { Acting } from '@ValenceServer/profiles/acting/Acting';
-import type { PluginService } from '@ValenceServer/plugins/service/createPluginService';
-import type { ProfilePlugin } from '@ValenceContracts/schemas/ProfilePlugins';
-import { lockAfter } from './lockAfter';
-import type { ProfileAnswer } from './ProfileAnswer';
-import type { ProfileManager } from './ProfileManager';
+} from "@ValenceServer/library/LibraryService";
+import type { ChosenProfiles } from "@ValenceServer/profiles/ChosenProfiles";
+import type { ProfileRequest, ProfileService } from "@ValenceServer/profiles/ProfileService";
+import type { ProfileLimits } from "@ValenceServer/profiles/limits/ProfileLimits";
+import type { Acting } from "@ValenceServer/profiles/acting/Acting";
+import type { PluginService } from "@ValenceServer/plugins/service/createPluginService";
+import type { ProfilePlugin } from "@ValenceContracts/schemas/ProfilePlugins";
+import { lockAfter } from "./lockAfter";
+import type { ProfileAnswer } from "./ProfileAnswer";
+import type { ProfileManager } from "./ProfileManager";
 
 type ProfileManagementNeeds = {
   profiles: ProfileService;
   limits: ProfileLimits;
   chosen: ChosenProfiles;
-  library: Pick<LibraryService, 'list' | 'refusedLibraries' | 'ceilingsFor'>;
+  library: Pick<LibraryService, "list" | "refusedLibraries" | "ceilingsFor">;
   checkPassword: (accountId: string, password: string) => Promise<boolean>;
   announce: (accountId: string) => Promise<void>;
   onSecondProfile?: (accountId: string) => Promise<void>;
@@ -55,17 +55,17 @@ type ProfileManagementNeeds = {
 
 type ScreenTimeNeeds = {
   store: ScreenTimeStore;
-  clock: Pick<ScreenTimeClock, 'standingNow' | 'changed' | 'today' | 'mayStart' | 'giveTime'>;
+  clock: Pick<ScreenTimeClock, "standingNow" | "changed" | "today" | "mayStart" | "giveTime">;
 };
 
-type ChildPlugins = Pick<PluginService, 'pluginsForChild' | 'allowForChild'>;
+type ChildPlugins = Pick<PluginService, "pluginsForChild" | "allowForChild">;
 
 type ChoosingDevice = {
   device: RequestDevice;
   address: string | null;
 };
 
-type Refusal = Extract<ProfileAnswer<never>, { kind: 'refused' }>;
+type Refusal = Extract<ProfileAnswer<never>, { kind: "refused" }>;
 
 const WEEK = 7;
 
@@ -77,12 +77,12 @@ const WEEK = 7;
  * @returns The refusal.
  */
 const refused = (
-  status: Refusal['status'],
+  status: Refusal["status"],
   key: Parameters<typeof refuse>[0],
   values: Parameters<typeof refuse>[1] = {},
-  needs?: 'pin' | 'newPin' | 'newPinWithPassword',
+  needs?: "pin" | "newPin" | "newPinWithPassword",
 ): Refusal => ({
-  kind: 'refused',
+  kind: "refused",
   status,
   body: { ...refuse(key, values), ...(needs === undefined ? {} : { needs }) },
 });
@@ -111,7 +111,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
     const standing = await profiles.standingOf(profileId);
 
     return standing === null || standing.userId !== accountId
-      ? refused(404, 'error.common.noSuchProfileOnThisAccount')
+      ? refused(404, "error.common.noSuchProfileOnThisAccount")
       : standing;
   };
 
@@ -123,8 +123,8 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
    * @returns The refusal, or nothing where they may.
    */
   const onlyItselfOrTheOwner = (manager: ProfileManager, profileId: string): Refusal | null =>
-    manager.kind === 'self' && manager.profileId !== profileId
-      ? refused(403, 'error.profiles.onlyTheOwnerCanDoThat')
+    manager.kind === "self" && manager.profileId !== profileId
+      ? refused(403, "error.profiles.onlyTheOwnerCanDoThat")
       : null;
 
   /**
@@ -134,7 +134,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
    * @returns The refusal, or nothing where they may.
    */
   const onlyTheOwner = (manager: ProfileManager): Refusal | null =>
-    manager.kind === 'self' ? refused(403, 'error.profiles.onlyTheOwnerCanDoThat') : null;
+    manager.kind === "self" ? refused(403, "error.profiles.onlyTheOwnerCanDoThat") : null;
 
   /**
    * Refuses anybody but the owner or an administrator naming single titles for a profile, and any
@@ -156,11 +156,11 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
     const standing = await findOn(manager.accountId, profileId);
 
-    if ('kind' in standing) {
+    if ("kind" in standing) {
       return standing;
     }
 
-    return standing.isOwner ? refused(409, 'error.profiles.theOwnerHasNoLimits') : null;
+    return standing.isOwner ? refused(409, "error.profiles.theOwnerHasNoLimits") : null;
   };
 
   /**
@@ -180,9 +180,9 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
     const standing = await findOn(manager.accountId, profileId);
 
-    return 'kind' in standing || standing.isKids
+    return "kind" in standing || standing.isKids
       ? standing
-      : refused(409, 'error.profiles.onlyAChildHasPluginsKeptAway');
+      : refused(409, "error.profiles.onlyAChildHasPluginsKeptAway");
   };
 
   /**
@@ -192,7 +192,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
    * @returns The refusal.
    */
   const tooManyTries = (until: Date): Refusal =>
-    refused(429, 'error.profiles.tooManyWrongPins', {
+    refused(429, "error.profiles.tooManyWrongPins", {
       minutes: Math.ceil((until.getTime() - now()) / 60_000),
     });
 
@@ -211,17 +211,17 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
   const tryOnce = async (
     standing: { id: string; userId: string; name: string },
     isRight: () => boolean | Promise<boolean>,
-    wrongly: 'error.profiles.thatPinIsWrong' | 'common.thatIsNotYourPassword',
+    wrongly: "error.profiles.thatPinIsWrong" | "common.thatIsNotYourPassword",
   ): Promise<Refusal | null> => {
     const counted = await profiles.claimAPinTry(standing.id, new Date(now()), (failures) =>
       lockAfter(failures, now()),
     );
 
     if (counted === null) {
-      return refused(404, 'error.common.noSuchProfileOnThisAccount');
+      return refused(404, "error.common.noSuchProfileOnThisAccount");
     }
 
-    if (counted.kind === 'locked') {
+    if (counted.kind === "locked") {
       return tooManyTries(counted.until);
     }
 
@@ -232,7 +232,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
     }
 
     if (counted.lockedUntil === null) {
-      return refused(401, wrongly, {}, 'pin');
+      return refused(401, wrongly, {}, "pin");
     }
 
     needs.onPinLocked?.(standing.userId, standing.name, counted.failures);
@@ -342,7 +342,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
     await Promise.all(
       reachable.map(async (shelf) => {
-        if (shelf.kind === 'books' || shelf.kind === 'audiobooks') {
+        if (shelf.kind === "books" || shelf.kind === "audiobooks") {
           await limits.refuseLibrary(profileId, shelf.id);
 
           return;
@@ -422,8 +422,8 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
     const given = await needs.screenTime?.clock.giveTime(profileId, minutes * 60);
 
     return given === null || given === undefined
-      ? refused(409, 'error.profiles.thisProfileHasNoScreenTime')
-      : { kind: 'done', body: null };
+      ? refused(409, "error.profiles.thisProfileHasNoScreenTime")
+      : { kind: "done", body: null };
   };
 
   return {
@@ -439,12 +439,12 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       device: ChoosingDevice,
     ): Promise<ProfileAnswer<ViewerProfile>> => {
       if (acting.isViaKey) {
-        return refused(403, 'error.profiles.aKeyActsForOneProfile');
+        return refused(403, "error.profiles.aKeyActsForOneProfile");
       }
 
       const standing = await findOn(acting.account.id, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
@@ -453,9 +453,9 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       if (target?.needsAPin === true && asked.password === undefined) {
         return refused(
           403,
-          'error.profiles.anotherProfileNeedsAPinHere',
+          "error.profiles.anotherProfileNeedsAPinHere",
           {},
-          asked.understands?.includes('newPinWithPassword') === true ? 'newPinWithPassword' : 'pin',
+          asked.understands?.includes("newPinWithPassword") === true ? "newPinWithPassword" : "pin",
         );
       }
 
@@ -463,13 +463,13 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
         const { password, newPin } = asked;
 
         if (newPin === undefined && standing.pinHash !== null && asked.isOnlyChecking !== true) {
-          return refused(400, 'error.profiles.chooseAFourDigitPin');
+          return refused(400, "error.profiles.chooseAFourDigitPin");
         }
 
         const refusal = await tryOnce(
           standing,
           () => needs.checkPassword(acting.account.id, password),
-          'common.thatIsNotYourPassword',
+          "common.thatIsNotYourPassword",
         );
 
         if (refusal !== null) {
@@ -484,13 +484,13 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
         const { pinHash } = standing;
 
         if (pin === undefined) {
-          return refused(401, 'error.profiles.enterThePin', {}, 'pin');
+          return refused(401, "error.profiles.enterThePin", {}, "pin");
         }
 
         const refusal = await tryOnce(
           standing,
           () => secretMatches(pin, pinHash),
-          'error.profiles.thatPinIsWrong',
+          "error.profiles.thatPinIsWrong",
         );
 
         if (refusal !== null) {
@@ -500,8 +500,8 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       if (asked.isOnlyChecking === true) {
         return target === undefined
-          ? refused(404, 'error.common.noSuchProfileOnThisAccount')
-          : { kind: 'done', body: target };
+          ? refused(404, "error.common.noSuchProfileOnThisAccount")
+          : { kind: "done", body: target };
       }
 
       await chosen.choose(acting.sessionId, profileId);
@@ -509,13 +509,13 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       const profile = (await listFor(acting.account.id)).find((one) => one.id === profileId);
 
       if (profile === undefined) {
-        return refused(404, 'error.common.noSuchProfileOnThisAccount');
+        return refused(404, "error.common.noSuchProfileOnThisAccount");
       }
 
       needs.onChosen?.(acting, profile, device);
       needs.onChoiceChanged?.(acting.account.id);
 
-      return { kind: 'done', body: profile };
+      return { kind: "done", body: profile };
     },
 
     forget: async (acting: Acting): Promise<void> => {
@@ -543,9 +543,9 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
         await needs.announce(manager.accountId);
 
-        return { kind: 'done', body: created };
+        return { kind: "done", body: created };
       } catch {
-        return refused(409, 'server.profile.thatProfileCouldNotBeAdded');
+        return refused(409, "server.profile.thatProfileCouldNotBeAdded");
       }
     },
 
@@ -561,12 +561,12 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       }
 
       if (!(await profiles.rename(manager.accountId, profileId, request))) {
-        return refused(404, 'error.common.noSuchProfileOnThisAccount');
+        return refused(404, "error.common.noSuchProfileOnThisAccount");
       }
 
       await needs.announce(manager.accountId);
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
 
     remove: async (manager: ProfileManager, profileId: string): Promise<ProfileAnswer<null>> => {
@@ -578,23 +578,23 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
       if (standing.isOwner) {
-        return refused(409, 'error.profiles.theOwnerProfileStays');
+        return refused(409, "error.profiles.theOwnerProfileStays");
       }
 
       if (!(await profiles.remove(manager.accountId, profileId))) {
-        return refused(404, 'error.profile.noSuchProfileOrItIs');
+        return refused(404, "error.profile.noSuchProfileOrItIs");
       }
 
       needs.onRemoved?.(profileId);
 
       await needs.announce(manager.accountId);
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
 
     setPin: async (
@@ -610,7 +610,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
@@ -619,7 +619,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
         const limited = await limitedAmong(listed);
 
         if (limited.size > 0 && !limited.has(profileId)) {
-          return refused(409, 'error.profiles.anotherProfileNeedsThisPin');
+          return refused(409, "error.profiles.anotherProfileNeedsThisPin");
         }
       }
 
@@ -630,7 +630,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       }
       await needs.announce(manager.accountId);
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
 
     setControls: async (
@@ -646,12 +646,12 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
       if (standing.isOwner) {
-        return refused(409, 'error.profiles.theOwnerHasNoLimits');
+        return refused(409, "error.profiles.theOwnerHasNoLimits");
       }
 
       const isBecomingKids = change.isKids === true && !standing.isKids;
@@ -676,7 +676,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       await needs.announce(manager.accountId);
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
 
     handOver: async (manager: ProfileManager, profileId: string): Promise<ProfileAnswer<null>> => {
@@ -688,16 +688,16 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
       if (standing.isKids) {
-        return refused(409, 'error.profiles.aChildCannotBeTheOwner');
+        return refused(409, "error.profiles.aChildCannotBeTheOwner");
       }
 
       if (!(await profiles.handOver(manager.accountId, profileId))) {
-        return refused(404, 'error.common.noSuchProfileOnThisAccount');
+        return refused(404, "error.common.noSuchProfileOnThisAccount");
       }
 
       const [refusedLibraries, ceilings] = await Promise.all([
@@ -714,7 +714,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       await keepScreenTimeBehindAPin(manager.accountId);
       await needs.announce(manager.accountId);
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
 
     screenTime: async (
@@ -729,14 +729,14 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
       const { screenTime } = needs;
 
       if (screenTime === undefined) {
-        return refused(404, 'error.profiles.screenTimeIsNotKeptHere');
+        return refused(404, "error.profiles.screenTimeIsNotKeptHere");
       }
 
       const [held, today, days, owner] = await Promise.all([
@@ -747,7 +747,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       ]);
 
       return {
-        kind: 'done',
+        kind: "done",
         body: {
           rules: held?.rules ?? null,
           today,
@@ -770,28 +770,28 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
       if (standing.isOwner) {
-        return refused(409, 'error.profiles.theOwnerHasNoLimits');
+        return refused(409, "error.profiles.theOwnerHasNoLimits");
       }
 
       const { screenTime } = needs;
 
       if (screenTime === undefined) {
-        return refused(404, 'error.profiles.screenTimeIsNotKeptHere');
+        return refused(404, "error.profiles.screenTimeIsNotKeptHere");
       }
 
       if (await ownerHasNoPin(manager.accountId)) {
-        return refused(409, 'error.profiles.theOwnerNeedsAPinForScreenTime');
+        return refused(409, "error.profiles.theOwnerNeedsAPinForScreenTime");
       }
 
       await screenTime.store.setRules(profileId, rules);
       await screenTime.clock.changed(profileId);
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
 
     giveMoreTime: async (
@@ -807,12 +807,12 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
       return (await ownerHasNoPin(manager.accountId))
-        ? refused(409, 'error.profiles.theOwnerNeedsAPinForScreenTime')
+        ? refused(409, "error.profiles.theOwnerNeedsAPinForScreenTime")
         : addTime(profileId, minutes);
     },
 
@@ -821,20 +821,20 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       { minutes, pin }: MoreTime & { pin: string },
     ): Promise<ProfileAnswer<null>> => {
       if (acting.profile === null) {
-        return refused(404, 'error.common.noSuchProfileOnThisAccount');
+        return refused(404, "error.common.noSuchProfileOnThisAccount");
       }
 
       const owner = await ownerOf(acting.account.id);
 
       if (owner === null || owner.pinHash === null) {
-        return refused(409, 'error.profiles.theOwnerNeedsAPinForScreenTime');
+        return refused(409, "error.profiles.theOwnerNeedsAPinForScreenTime");
       }
 
       const { pinHash } = owner;
       const refusal = await tryOnce(
         owner,
         () => secretMatches(pin, pinHash),
-        'error.profiles.thatPinIsWrong',
+        "error.profiles.thatPinIsWrong",
       );
 
       return refusal ?? addTime(acting.profile.id, minutes);
@@ -852,7 +852,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
@@ -885,7 +885,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       );
 
       return {
-        kind: 'done',
+        kind: "done",
         body: {
           libraries: reachable.map((shelf) => {
             const ceiling = profileCeilings.find((one) => one.libraryId === shelf.id);
@@ -914,10 +914,10 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       profileId: string,
       libraryId: string,
       change:
-        | { kind: 'allow' }
-        | { kind: 'refuse' }
-        | { kind: 'ceiling'; maximumAge: number; allowsUnrated: boolean }
-        | { kind: 'noCeiling' },
+        | { kind: "allow" }
+        | { kind: "refuse" }
+        | { kind: "ceiling"; maximumAge: number; allowsUnrated: boolean }
+        | { kind: "noCeiling" },
     ): Promise<ProfileAnswer<null>> => {
       const refusal = onlyTheOwner(manager);
 
@@ -927,12 +927,12 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       const standing = await findOn(manager.accountId, profileId);
 
-      if ('kind' in standing) {
+      if ("kind" in standing) {
         return standing;
       }
 
       if (standing.isOwner) {
-        return refused(409, 'error.profiles.theOwnerHasNoLimits');
+        return refused(409, "error.profiles.theOwnerHasNoLimits");
       }
 
       const shelf = (await library.list(asTheServer)).find((one) => one.id === libraryId);
@@ -941,38 +941,38 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
         shelf === undefined ||
         (await library.refusedLibraries(manager.accountId)).includes(libraryId)
       ) {
-        return refused(404, 'error.common.noSuchLibrary');
+        return refused(404, "error.common.noSuchLibrary");
       }
 
       if (
         standing.isKids &&
         AGE_RATED_LIBRARY_KINDS.includes(shelf.kind) &&
-        (change.kind === 'noCeiling' ||
-          (change.kind === 'ceiling' && change.maximumAge > KIDS_HIGHEST_AGE))
+        (change.kind === "noCeiling" ||
+          (change.kind === "ceiling" && change.maximumAge > KIDS_HIGHEST_AGE))
       ) {
-        return refused(409, 'error.profiles.kidsProfilesGoUpToAge', { age: KIDS_HIGHEST_AGE });
+        return refused(409, "error.profiles.kidsProfilesGoUpToAge", { age: KIDS_HIGHEST_AGE });
       }
 
       switch (change.kind) {
-        case 'allow':
+        case "allow":
           await limits.allowLibrary(profileId, libraryId);
           break;
-        case 'refuse':
+        case "refuse":
           await limits.refuseLibrary(profileId, libraryId);
           break;
-        case 'ceiling':
+        case "ceiling":
           await limits.setCeiling(profileId, {
             libraryId,
             maximumAge: change.maximumAge,
             allowsUnrated: change.allowsUnrated,
           });
           break;
-        case 'noCeiling':
+        case "noCeiling":
           await limits.clearCeiling(profileId, libraryId);
           break;
       }
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
 
     titles: async (
@@ -985,13 +985,13 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
         return refusal;
       }
 
-      return { kind: 'done', body: { exceptions: await limits.titleExceptionsFor(profileId) } };
+      return { kind: "done", body: { exceptions: await limits.titleExceptionsFor(profileId) } };
     },
 
     nameTitle: async (
       manager: ProfileManager,
       profileId: string,
-      { kind, subjectId, effect }: AgeSubject & { effect: 'allow' | 'deny' },
+      { kind, subjectId, effect }: AgeSubject & { effect: "allow" | "deny" },
     ): Promise<ProfileAnswer<null>> => {
       const refusal = await mayNameTitles(manager, profileId);
 
@@ -1000,8 +1000,8 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
       }
 
       return (await limits.setTitleException(profileId, { kind, subjectId }, effect))
-        ? { kind: 'done', body: null }
-        : refused(404, 'error.libraryAccess.noSuchThingToMakeAn');
+        ? { kind: "done", body: null }
+        : refused(404, "error.libraryAccess.noSuchThingToMakeAn");
     },
 
     forgetTitle: async (
@@ -1017,7 +1017,7 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
 
       await limits.clearTitleException(profileId, { kind, subjectId });
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
 
     plugins: async (
@@ -1026,12 +1026,12 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
     ): Promise<ProfileAnswer<{ plugins: ProfilePlugin[] }>> => {
       const child = await childOf(manager, profileId);
 
-      if ('kind' in child) {
+      if ("kind" in child) {
         return child;
       }
 
       return {
-        kind: 'done',
+        kind: "done",
         body: { plugins: (await needs.plugins?.()?.pluginsForChild(child.id)) ?? [] },
       };
     },
@@ -1044,17 +1044,17 @@ const createProfileManagement = (needs: ProfileManagementNeeds) => {
     ): Promise<ProfileAnswer<null>> => {
       const child = await childOf(manager, profileId);
 
-      if ('kind' in child) {
+      if ("kind" in child) {
         return child;
       }
 
       if ((await needs.plugins?.()?.allowForChild(pluginId, child.id, isAllowed)) !== true) {
-        return refused(404, 'error.plugins.thereIsNoSuchPluginOr');
+        return refused(404, "error.plugins.thereIsNoSuchPluginOr");
       }
 
       await needs.announce(manager.accountId);
 
-      return { kind: 'done', body: null };
+      return { kind: "done", body: null };
     },
   };
 };

@@ -1,6 +1,6 @@
-import { open, stat } from 'node:fs/promises';
-import type { FileHandle } from 'node:fs/promises';
-import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
+import { open, stat } from "node:fs/promises";
+import type { FileHandle } from "node:fs/promises";
+import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
 
 const CHUNK_BYTES = 1024 * 1024;
 
@@ -56,7 +56,7 @@ const readSessionFiles = async (
       pull: async (controller) => {
         try {
           for (let path = paths[reading.at]; path !== undefined; path = paths[reading.at]) {
-            reading.handle ??= await open(path, 'r');
+            reading.handle ??= await open(path, "r");
 
             const chunk = Buffer.allocUnsafe(CHUNK_BYTES);
             const { bytesRead } = await reading.handle.read(

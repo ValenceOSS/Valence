@@ -1,12 +1,12 @@
-import { describe, expect, it } from 'vitest';
-import { describeCatalogueCard } from './describeCatalogueCard';
-import { IN_LIBRARY_BADGE } from '@ValenceScreens/library/IN_LIBRARY_BADGE';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
+import { describe, expect, it } from "vitest";
+import { describeCatalogueCard } from "./describeCatalogueCard";
+import { IN_LIBRARY_BADGE } from "@ValenceScreens/library/IN_LIBRARY_BADGE";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
-const aTitle = (standing: CatalogueTitle['standing']): CatalogueTitle => ({
-  kind: 'film',
-  id: 'film:dune',
-  title: 'Dune',
+const aTitle = (standing: CatalogueTitle["standing"]): CatalogueTitle => ({
+  kind: "film",
+  id: "film:dune",
+  title: "Dune",
   subtitle: null,
   year: 2021,
   overview: null,
@@ -14,11 +14,11 @@ const aTitle = (standing: CatalogueTitle['standing']): CatalogueTitle => ({
   standing,
 });
 
-describe('describeCatalogueCard', () => {
-  it('says a title already held in words', () => {
+describe("describeCatalogueCard", () => {
+  it("says a title already held in words", () => {
     const held = aTitle({
-      status: 'library',
-      mediaId: 'media-1',
+      status: "library",
+      mediaId: "media-1",
       requestId: null,
       requestState: null,
     });
@@ -26,19 +26,19 @@ describe('describeCatalogueCard', () => {
     expect(describeCatalogueCard(held)).toEqual({ badges: [IN_LIBRARY_BADGE] });
   });
 
-  it('says nothing, not even what kind it is, for a title there is only to ask for', () => {
+  it("says nothing, not even what kind it is, for a title there is only to ask for", () => {
     const drawn = describeCatalogueCard(
-      aTitle({ status: 'askable', mediaId: null, requestId: null, requestState: null }),
+      aTitle({ status: "askable", mediaId: null, requestId: null, requestState: null }),
     );
 
     expect(drawn.badges).toEqual([]);
   });
 
-  it('still says how far a request has got in words', () => {
+  it("still says how far a request has got in words", () => {
     const drawn = describeCatalogueCard(
-      aTitle({ status: 'requested', mediaId: null, requestId: 'r1', requestState: 'downloading' }),
+      aTitle({ status: "requested", mediaId: null, requestId: "r1", requestState: "downloading" }),
     );
 
-    expect(drawn.badges.map((badge) => badge.label)).toEqual(['Downloading']);
+    expect(drawn.badges.map((badge) => badge.label)).toEqual(["Downloading"]);
   });
 });

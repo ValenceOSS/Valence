@@ -1,7 +1,7 @@
-import { AudiobookChapterList } from '@ValenceScreens/components/AudiobookBar/components/AudiobookChapterList/AudiobookChapterList';
-import { AudiobookSleepMenu } from '@ValenceScreens/components/AudiobookBar/components/AudiobookSleepMenu/AudiobookSleepMenu';
-import { AudiobookSpeedMenu } from '@ValenceScreens/components/AudiobookBar/components/AudiobookSpeedMenu/AudiobookSpeedMenu';
-import type { AudiobookPanelProps } from './AudiobookPanel.types';
+import { AudiobookChapterList } from "@ValenceScreens/components/AudiobookBar/components/AudiobookChapterList/AudiobookChapterList";
+import { AudiobookSleepMenu } from "@ValenceScreens/components/AudiobookBar/components/AudiobookSleepMenu/AudiobookSleepMenu";
+import { AudiobookSpeedMenu } from "@ValenceScreens/components/AudiobookBar/components/AudiobookSpeedMenu/AudiobookSpeedMenu";
+import type { AudiobookPanelProps } from "./AudiobookPanel.types";
 
 /**
  * What the bar has no room for on a narrow screen, opened from it: how fast the book plays, when it
@@ -27,6 +27,6 @@ const AudiobookPanel = ({ state, player }: AudiobookPanelProps) => (
   </div>
 );
 
-AudiobookPanel.displayName = 'AudiobookPanel';
+AudiobookPanel.displayName = "AudiobookPanel";
 
 export { AudiobookPanel };

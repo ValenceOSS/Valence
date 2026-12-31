@@ -1,4 +1,4 @@
-import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
+import { chooseProfile } from "@ValenceClient/profiles/chooseProfile";
 
 /**
  * Checks the account's password before somebody who forgot a profile's PIN chooses a new one, so a
@@ -13,7 +13,7 @@ import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
 const checkThePassword = async (profileId: string, password: string): Promise<string | null> => {
   const answer = await chooseProfile(profileId, { password }, true);
 
-  return answer.kind === 'chosen' || answer.kind === 'needsNewPin' ? null : answer.reason;
+  return answer.kind === "chosen" || answer.kind === "needsNewPin" ? null : answer.reason;
 };
 
 export { checkThePassword };

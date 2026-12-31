@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_CHARTED = 100;
 
@@ -31,14 +31,14 @@ const GenreFeedSchema = z.object({
       .array(
         z
           .object({
-            'im:name': LabelSchema,
-            'im:artist': z.object({
+            "im:name": LabelSchema,
+            "im:artist": z.object({
               label: z.string(),
               attributes: z.object({ href: z.string() }).nullable().catch(null).optional(),
             }),
-            'im:image': z.array(LabelSchema).catch([]),
-            'im:collection': z.object({ 'im:name': LabelSchema }).nullable().catch(null),
-            id: z.object({ attributes: z.object({ 'im:id': z.string() }) }),
+            "im:image": z.array(LabelSchema).catch([]),
+            "im:collection": z.object({ "im:name": LabelSchema }).nullable().catch(null),
+            id: z.object({ attributes: z.object({ "im:id": z.string() }) }),
           })
           .nullable()
           .catch(null),
@@ -87,7 +87,7 @@ const readAppleChart = async (
   web: MusicWeb,
   country: string,
   genre: number,
-  kind: 'albums' | 'songs',
+  kind: "albums" | "songs",
 ): Promise<AppleChartEntry[]> => {
   if (genre === 0) {
     const read = ChartSchema.safeParse(
@@ -126,12 +126,12 @@ const readAppleChart = async (
           ? []
           : [
               {
-                id: one.id.attributes['im:id'],
-                title: one['im:name'].label,
-                artist: one['im:artist'].label,
-                ...artistOfPage(one['im:artist'].attributes?.href ?? null),
-                album: one['im:collection']?.['im:name'].label ?? null,
-                artworkUrl: one['im:image'].at(-1)?.label ?? null,
+                id: one.id.attributes["im:id"],
+                title: one["im:name"].label,
+                artist: one["im:artist"].label,
+                ...artistOfPage(one["im:artist"].attributes?.href ?? null),
+                album: one["im:collection"]?.["im:name"].label ?? null,
+                artworkUrl: one["im:image"].at(-1)?.label ?? null,
               },
             ],
       )

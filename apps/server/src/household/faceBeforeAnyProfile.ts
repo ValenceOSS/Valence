@@ -1,9 +1,9 @@
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { STILL_WATCHING_DEFAULT } from '@ValenceContracts/schemas/StillWatching';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { fitProfileName } from './fitProfileName';
-import type { Household } from '@ValenceContracts/schemas/Household';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { STILL_WATCHING_DEFAULT } from "@ValenceContracts/schemas/StillWatching";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { fitProfileName } from "./fitProfileName";
+import type { Household } from "@ValenceContracts/schemas/Household";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * Draws an account that holds no profile yet as a face on the way in, under the id kept for it

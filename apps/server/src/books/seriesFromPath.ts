@@ -1,4 +1,4 @@
-import { relative, sep } from 'node:path';
+import { relative, sep } from "node:path";
 
 type InSeries = { name: string; position: number | null };
 
@@ -21,11 +21,11 @@ const seriesFromPath = (
 ): { series: InSeries; title: string } | null => {
   const parts = relative(root, bookPath)
     .split(sep)
-    .filter((part) => part !== '' && part !== '.');
+    .filter((part) => part !== "" && part !== ".");
   const own = parts.at(-1);
   const around = parts.at(-2);
 
-  if (own === undefined || around === undefined || parts[0] === '..') {
+  if (own === undefined || around === undefined || parts[0] === "..") {
     return null;
   }
 

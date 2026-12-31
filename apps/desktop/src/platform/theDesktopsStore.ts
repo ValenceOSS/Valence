@@ -1,5 +1,5 @@
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
-import type { Preferences } from '@ValenceDesktop/TheWindow.types';
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
+import type { Preferences } from "@ValenceDesktop/TheWindow.types";
 
 /**
  * Where this client keeps what belongs to the machine rather than to the account — which server it

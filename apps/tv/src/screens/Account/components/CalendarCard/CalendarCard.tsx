@@ -1,17 +1,17 @@
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { useMe } from '@ValenceClient/requests/useMe';
-import { StyleSheet, Text, View } from 'react-native';
-import { describeCalendarEntry } from '@ValenceClient/calendar/describeCalendarEntry';
-import { describeCalendarState } from '@ValenceClient/calendar/describeCalendarState';
-import { backdropOfCalendarEntry } from '@ValenceClient/calendar/backdropOfCalendarEntry';
-import { CALENDAR_PICTURE } from '@ValenceTv/screens/Account/components/CalendarCard/CALENDAR_PICTURE';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { joinFacts } from '@ValenceTv/library/joinFacts';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { CalendarCardProps } from './CalendarCard.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { useMe } from "@ValenceClient/requests/useMe";
+import { StyleSheet, Text, View } from "react-native";
+import { describeCalendarEntry } from "@ValenceClient/calendar/describeCalendarEntry";
+import { describeCalendarState } from "@ValenceClient/calendar/describeCalendarState";
+import { backdropOfCalendarEntry } from "@ValenceClient/calendar/backdropOfCalendarEntry";
+import { CALENDAR_PICTURE } from "@ValenceTv/screens/Account/components/CalendarCard/CALENDAR_PICTURE";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { CalendarCardProps } from "./CalendarCard.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SHADOW_REACH = 12;
 
@@ -31,7 +31,7 @@ const CalendarCard = ({ entry, onFocus, onPress }: CalendarCardProps) => {
     describeCalendarState(entry.state).label,
     entry.requestedBy === null ? undefined : nameOfAskerFor(entry.requestedBy, me),
   ]);
-  const picture = entry.episode?.stillUrl ?? backdropOfCalendarEntry(entry, 'medium');
+  const picture = entry.episode?.stillUrl ?? backdropOfCalendarEntry(entry, "medium");
 
   return (
     <Focusable
@@ -68,12 +68,12 @@ const CalendarCard = ({ entry, onFocus, onPress }: CalendarCardProps) => {
   );
 };
 
-CalendarCard.displayName = 'CalendarCard';
+CalendarCard.displayName = "CalendarCard";
 
 const styles = StyleSheet.create({
   picture: {
     borderRadius: tokens.radii.lg,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   title: {
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.sm,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   what: {
     fontFamily: FONT_FAMILIES.sans,

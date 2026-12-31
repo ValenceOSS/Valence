@@ -1,5 +1,5 @@
-import { Platform } from 'react-native';
-import type { Tab } from '@ValenceTv/navigation/Tab';
+import { Platform } from "react-native";
+import type { Tab } from "@ValenceTv/navigation/Tab";
 
 /**
  * Whether Back on a part of the bar goes to Home before it leaves the app, as Android TV apps do;
@@ -10,6 +10,6 @@ import type { Tab } from '@ValenceTv/navigation/Tab';
  * @returns Whether Back goes Home.
  */
 const isBackHomeFirst = (tab: Tab, system: typeof Platform.OS = Platform.OS): boolean =>
-  system === 'android' && tab !== 'home';
+  system === "android" && tab !== "home";
 
 export { isBackHomeFirst };

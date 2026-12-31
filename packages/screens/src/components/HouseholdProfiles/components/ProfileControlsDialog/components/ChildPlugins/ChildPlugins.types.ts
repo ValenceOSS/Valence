@@ -1,7 +1,7 @@
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type ChildPluginsProps = {
-  profile: Pick<ViewerProfile, 'id' | 'name'>;
+  profile: Pick<ViewerProfile, "id" | "name">;
   accountId?: string | undefined;
   onChanging: (then: () => void) => void;
 };

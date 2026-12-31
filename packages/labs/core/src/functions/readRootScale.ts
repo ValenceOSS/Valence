@@ -4,7 +4,7 @@
  * @returns The root text size over sixteen pixels, or one where there is no page to measure.
  */
 const readRootScale = (): number => {
-  if (typeof document === 'undefined') {
+  if (typeof document === "undefined") {
     return 1;
   }
 

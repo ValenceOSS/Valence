@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { sendToServer } from '@ValenceClient/admin/sendToServer';
-import type { NotificationPreference } from '@ValenceContracts/schemas/Notification';
+import { z } from "zod";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
+import type { NotificationPreference } from "@ValenceContracts/schemas/Notification";
 
 /**
  * Keeps on the server whether this account is told about one kind of news, in the app and by push.
@@ -11,10 +11,10 @@ import type { NotificationPreference } from '@ValenceContracts/schemas/Notificat
 const chooseNotificationPreference = async (preference: NotificationPreference): Promise<boolean> =>
   (
     await sendToServer(
-      '/api/notifications/preferences',
-      { method: 'PUT', body: preference },
+      "/api/notifications/preferences",
+      { method: "PUT", body: preference },
       z.null(),
     )
-  ).kind === 'answered';
+  ).kind === "answered";
 
 export { chooseNotificationPreference };

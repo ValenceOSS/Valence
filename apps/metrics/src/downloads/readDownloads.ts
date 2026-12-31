@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { githubHeaders } from '@ValenceMetrics/github/githubHeaders';
-import type { Downloads } from './Downloads';
+import { z } from "zod";
+import { githubHeaders } from "@ValenceMetrics/github/githubHeaders";
+import type { Downloads } from "./Downloads";
 
-const RELEASES_URL = 'https://api.github.com/repos/ValenceOSS/Valence/releases';
+const RELEASES_URL = "https://api.github.com/repos/ValenceOSS/Valence/releases";
 
 const PAGE_SIZE = 100;
 
@@ -72,7 +72,7 @@ const readDownloads = async (): Promise<Downloads> => {
       publishedAt,
       downloads: assets.reduce((sum, { download_count: count }) => sum + count, 0),
     }))
-    .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
+    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
 
   return {
     isKnown: true,

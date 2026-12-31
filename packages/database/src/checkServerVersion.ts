@@ -1,1 +1,1 @@
-export { checkServerVersion } from '#dialect/checkServerVersion';
+export { checkServerVersion } from "#dialect/checkServerVersion";

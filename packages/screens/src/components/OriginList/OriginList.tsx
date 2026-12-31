@@ -1,18 +1,18 @@
-import { useRef, useState } from 'react';
-import { Lock as LockIcon, Plus as PlusIcon } from '@keyline-icons/react';
-import { EditableList } from '@ValenceLabs/core/components/EditableList/EditableList';
-import { EditableListRow } from '@ValenceLabs/core/components/EditableListRow/EditableListRow';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { readOrigin } from '@ValenceCore/network/readOrigin';
-import { t } from '@ValenceI18n/t';
-import type { OriginListProps } from '@ValenceScreens/components/OriginList/OriginList.types';
+import { useRef, useState } from "react";
+import { Lock as LockIcon, Plus as PlusIcon } from "@keyline-icons/react";
+import { EditableList } from "@ValenceLabs/core/components/EditableList/EditableList";
+import { EditableListRow } from "@ValenceLabs/core/components/EditableListRow/EditableListRow";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { readOrigin } from "@ValenceCore/network/readOrigin";
+import { t } from "@ValenceI18n/t";
+import type { OriginListProps } from "@ValenceScreens/components/OriginList/OriginList.types";
 
 /**
  * The addresses Valence accepts sign-ins from, each a row that can be taken away, with the ones worth
@@ -44,7 +44,7 @@ const OriginList = ({
   const keep = (key: number) => {
     const draft = drafts.find((one) => one.key === key);
 
-    if (draft === undefined || draft.text.trim() === '') {
+    if (draft === undefined || draft.text.trim() === "") {
       return;
     }
 
@@ -54,7 +54,7 @@ const OriginList = ({
       setDrafts(
         drafts.map((one) =>
           one.key === key
-            ? { ...one, problem: t('screens.originList.eachOriginMustBeAFull') }
+            ? { ...one, problem: t("screens.originList.eachOriginMustBeAFull") }
             : one,
         ),
       );
@@ -73,7 +73,7 @@ const OriginList = ({
     const edit = edits[origin];
     const { [origin]: _settled, ...others } = edits;
 
-    if (edit === undefined || edit.text.trim() === '' || edit.text === origin) {
+    if (edit === undefined || edit.text.trim() === "" || edit.text === origin) {
       setEdits(others);
 
       return;
@@ -84,7 +84,7 @@ const OriginList = ({
     if (next === null) {
       setEdits({
         ...edits,
-        [origin]: { ...edit, problem: t('screens.originList.eachOriginMustBeAFull') },
+        [origin]: { ...edit, problem: t("screens.originList.eachOriginMustBeAFull") },
       });
 
       return;
@@ -105,11 +105,11 @@ const OriginList = ({
           {configuredOrigins.map((origin) => (
             <ListRow key={origin} title={origin} inline>
               {origin === browserOrigin ? (
-                <Badge>{t('screens.originList.thisBrowser')}</Badge>
+                <Badge>{t("screens.originList.thisBrowser")}</Badge>
               ) : null}
-              <Tooltip label={t('screens.originList.setByTheEnvironment')}>
+              <Tooltip label={t("screens.originList.setByTheEnvironment")}>
                 <span className="flex text-muted">
-                  <Icon of={LockIcon} label={t('screens.originList.setByTheEnvironment')} />
+                  <Icon of={LockIcon} label={t("screens.originList.setByTheEnvironment")} />
                 </span>
               </Tooltip>
             </ListRow>
@@ -118,22 +118,22 @@ const OriginList = ({
       )}
 
       <EditableList
-        label={t('screens.setupWizard.trustedOrigins')}
-        addLabel={t('screens.originList.addAnotherAddress')}
+        label={t("screens.setupWizard.trustedOrigins")}
+        addLabel={t("screens.originList.addAnotherAddress")}
         {...(configuredOrigins.length === 0
-          ? { empty: t('screens.originList.enterAtLeastOneOrigin') }
+          ? { empty: t("screens.originList.enterAtLeastOneOrigin") }
           : {})}
         onAdd={() => {
           if (!isDisabled) {
             made.current += 1;
-            setDrafts([...drafts, { key: made.current, text: '', problem: null }]);
+            setDrafts([...drafts, { key: made.current, text: "", problem: null }]);
           }
         }}
       >
         {changeable.map((origin) => (
           <EditableListRow
             key={origin}
-            removeLabel={t('screens.originList.stopTrustingOrigin', { origin })}
+            removeLabel={t("screens.originList.stopTrustingOrigin", { origin })}
             onRemove={() => {
               if (!isDisabled) {
                 onOriginsChange(origins.filter((held) => held !== origin));
@@ -142,7 +142,7 @@ const OriginList = ({
           >
             <div className="flex items-center gap-2">
               <Field
-                label={t('screens.setupWizard.trustedOrigins')}
+                label={t("screens.setupWizard.trustedOrigins")}
                 hideLabel
                 className="min-w-0 flex-1"
                 {...(edits[origin]?.problem ? { error: edits[origin].problem } : {})}
@@ -158,7 +158,7 @@ const OriginList = ({
                     settle(origin);
                   }}
                   onKeyDown={(event) => {
-                    if (event.key === 'Enter') {
+                    if (event.key === "Enter") {
                       event.preventDefault();
                       settle(origin);
                     }
@@ -166,7 +166,7 @@ const OriginList = ({
                 />
               </Field>
               {origin === browserOrigin ? (
-                <Badge>{t('screens.originList.thisBrowser')}</Badge>
+                <Badge>{t("screens.originList.thisBrowser")}</Badge>
               ) : null}
             </div>
           </EditableListRow>
@@ -175,13 +175,13 @@ const OriginList = ({
         {drafts.map((draft) => (
           <EditableListRow
             key={`draft-${draft.key.toString()}`}
-            removeLabel={t('common.forget')}
+            removeLabel={t("common.forget")}
             onRemove={() => {
               setDrafts(drafts.filter((one) => one.key !== draft.key));
             }}
           >
             <Field
-              label={t('screens.originList.addAnotherAddress')}
+              label={t("screens.originList.addAnotherAddress")}
               hideLabel
               {...(draft.problem === null ? {} : { error: draft.problem })}
             >
@@ -189,7 +189,7 @@ const OriginList = ({
                 type="url"
                 autoFocus
                 value={draft.text}
-                placeholder={t('screens.originList.originExample')}
+                placeholder={t("screens.originList.originExample")}
                 disabled={isDisabled}
                 onValueChange={(text) => {
                   setDrafts(
@@ -202,7 +202,7 @@ const OriginList = ({
                   keep(draft.key);
                 }}
                 onKeyDown={(event) => {
-                  if (event.key === 'Enter') {
+                  if (event.key === "Enter") {
                     event.preventDefault();
                     keep(draft.key);
                   }
@@ -215,7 +215,7 @@ const OriginList = ({
 
       {unused.length === 0 ? null : (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-sm text-muted">{t('screens.originList.suggested')}</span>
+          <span className="text-sm text-muted">{t("screens.originList.suggested")}</span>
 
           {unused.map((origin) => (
             <Button
@@ -235,6 +235,6 @@ const OriginList = ({
   );
 };
 
-OriginList.displayName = 'OriginList';
+OriginList.displayName = "OriginList";
 
 export { OriginList };

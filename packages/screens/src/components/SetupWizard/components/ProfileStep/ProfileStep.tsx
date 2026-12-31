@@ -1,18 +1,18 @@
-import { useQuery } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Drawer } from '@ValenceLabs/core/components/Drawer/Drawer';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { t } from '@ValenceI18n/t';
-import { IdentityRows } from '@ValenceScreens/components/IdentityRows/IdentityRows';
-import { LanguageRow } from '@ValenceScreens/components/LanguageRow/LanguageRow';
-import { DeviceLookRows } from '@ValenceScreens/components/DeviceLookRows/DeviceLookRows';
-import { ProfileStudio } from '@ValenceScreens/components/ProfileStudio/ProfileStudio';
-import { useProfileStudio } from '@ValenceScreens/profiles/useProfileStudio';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import type { ProfileStepProps } from '@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep.types';
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Drawer } from "@ValenceLabs/core/components/Drawer/Drawer";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { t } from "@ValenceI18n/t";
+import { IdentityRows } from "@ValenceScreens/components/IdentityRows/IdentityRows";
+import { LanguageRow } from "@ValenceScreens/components/LanguageRow/LanguageRow";
+import { DeviceLookRows } from "@ValenceScreens/components/DeviceLookRows/DeviceLookRows";
+import { ProfileStudio } from "@ValenceScreens/components/ProfileStudio/ProfileStudio";
+import { useProfileStudio } from "@ValenceScreens/profiles/useProfileStudio";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import type { ProfileStepProps } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep.types";
 
 /**
  * The administrator's own profile, edited with the same rows their account offers: the name
@@ -32,16 +32,16 @@ const ProfileStep = ({ onContinue }: ProfileStepProps) => {
 
   return (
     <SetupStepFrame
-      title={t('screens.setupWizard.profileStep.yourProfile')}
-      lead={t('screens.setupWizard.profileStep.howYouAppearHere')}
+      title={t("screens.setupWizard.profileStep.yourProfile")}
+      lead={t("screens.setupWizard.profileStep.howYouAppearHere")}
       actions={
         <Button variant="primary" morph={false} disabled={asked.isPending} onClick={onContinue}>
-          {t('common.continue')}
+          {t("common.continue")}
         </Button>
       }
     >
       {asked.isPending ? (
-        <Spinner label={t('screens.setupWizard.profileStep.readingYourProfile')} />
+        <Spinner label={t("screens.setupWizard.profileStep.readingYourProfile")} />
       ) : (
         <Card padding="none">
           <List inset>
@@ -59,7 +59,7 @@ const ProfileStep = ({ onContinue }: ProfileStepProps) => {
             studio.setDraft(null);
           }
         }}
-        grabLabel={t('common.close')}
+        grabLabel={t("common.close")}
       >
         {studio.draft === null || profile === null ? null : (
           <ProfileStudio
@@ -82,6 +82,6 @@ const ProfileStep = ({ onContinue }: ProfileStepProps) => {
   );
 };
 
-ProfileStep.displayName = 'ProfileStep';
+ProfileStep.displayName = "ProfileStep";
 
 export { ProfileStep };

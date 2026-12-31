@@ -1,15 +1,15 @@
-import { partOfItem } from '@ValenceClient/requests/partOfItem';
-import type { TitleFile } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueSeason, MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { TitlePart } from '@ValenceClient/requests/TitlePart.types';
-import type { AnimeFacts } from '@ValenceContracts/schemas/Anime';
+import { partOfItem } from "@ValenceClient/requests/partOfItem";
+import type { TitleFile } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueSeason, MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { TitlePart } from "@ValenceClient/requests/TitlePart.types";
+import type { AnimeFacts } from "@ValenceContracts/schemas/Anime";
 
 type TitleEpisode = {
   episode: number;
   aired?: { season: number; episode: number };
   title: string;
   airDate: string | null;
-  part: TitlePart | 'notAsked';
+  part: TitlePart | "notAsked";
   problem: string | null;
   path: string | null;
   itemId: string | null;
@@ -28,7 +28,7 @@ type TitleSeason = {
   season: number;
   name?: string | null;
   span?: CourSpan | null;
-  matchedTo?: CatalogueSeason['matchedTo'];
+  matchedTo?: CatalogueSeason["matchedTo"];
   episodes: TitleEpisode[];
   isAsked: boolean;
   isFollowed: boolean;
@@ -88,14 +88,14 @@ const coursOfTitle = (
       return {
         episode: one.absolute ?? one.episode,
         aired: { season: one.season, episode: one.episode },
-        title: item?.title ?? '',
+        title: item?.title ?? "",
         airDate: item?.airDate ?? null,
         part:
           item !== undefined
             ? partOfItem(item, request.approval)
             : path === null
-              ? 'notAsked'
-              : 'library',
+              ? "notAsked"
+              : "library",
         problem: item?.problem?.message ?? null,
         path,
         itemId: item?.id ?? null,
@@ -174,14 +174,14 @@ const seasonsOfTitle = (
 
         return {
           episode,
-          title: item?.title ?? '',
+          title: item?.title ?? "",
           airDate: item?.airDate ?? null,
           part:
             item !== undefined && request !== null
               ? partOfItem(item, request.approval)
               : path === null
-                ? 'notAsked'
-                : 'library',
+                ? "notAsked"
+                : "library",
           problem: item?.problem?.message ?? null,
           path,
           itemId: item?.id ?? null,

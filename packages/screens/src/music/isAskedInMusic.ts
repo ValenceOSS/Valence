@@ -1,5 +1,5 @@
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { readAsking } from '@ValenceScreens/components/AskableDialog/readAsking';
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { readAsking } from "@ValenceScreens/components/AskableDialog/readAsking";
 
 /**
  * Whether an artist or album to ask for opens as a page of the music section rather than as a
@@ -12,7 +12,7 @@ import { readAsking } from '@ValenceScreens/components/AskableDialog/readAsking'
 const isAskedInMusic = (section: string, asking: string | null): boolean => {
   const named = readAsking(asking);
 
-  return section === 'music' && named !== null && isMusicRequest(named.kind);
+  return section === "music" && named !== null && isMusicRequest(named.kind);
 };
 
 export { isAskedInMusic };

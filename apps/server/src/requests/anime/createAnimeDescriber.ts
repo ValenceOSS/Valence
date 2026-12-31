@@ -1,12 +1,12 @@
-import { animeFactsOf } from '@ValenceServer/requests/anime/animeFactsOf';
-import { searchAniList } from '@ValenceServer/requests/anilist/searchAniList';
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import type { AniListEntry } from '@ValenceServer/requests/anilist/AniListEntry';
-import type { EpisodeGroup } from '@ValenceServer/requests/anime/EpisodeGroup';
-import type { QueryWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { CatalogueMatch } from '@ValenceServer/library/MetadataProvider';
-import type { AnimeFacts, CourOrder } from '@ValenceContracts/schemas/Anime';
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
+import { animeFactsOf } from "@ValenceServer/requests/anime/animeFactsOf";
+import { searchAniList } from "@ValenceServer/requests/anilist/searchAniList";
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import type { AniListEntry } from "@ValenceServer/requests/anilist/AniListEntry";
+import type { EpisodeGroup } from "@ValenceServer/requests/anime/EpisodeGroup";
+import type { QueryWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { CatalogueMatch } from "@ValenceServer/library/MetadataProvider";
+import type { AnimeFacts, CourOrder } from "@ValenceContracts/schemas/Anime";
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 
 type AnimeDescriberOptions = {
   web: QueryWeb;
@@ -33,7 +33,7 @@ const MOST_NAMES_SEARCHED = 2;
 const wordsOf = (title: string): string =>
   title
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 /**
@@ -75,7 +75,7 @@ const createAnimeDescriber = ({
   return async (
     tmdbId: number,
     catalogue: RequestCatalogue,
-    order: CourOrder = 'auto',
+    order: CourOrder = "auto",
   ): Promise<AnimeFacts> => {
     const [entries, groups] = await Promise.all([
       entriesFor(tmdbId, catalogue),

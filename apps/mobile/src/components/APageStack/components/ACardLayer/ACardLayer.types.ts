@@ -1,16 +1,16 @@
-import type { SharedValue } from 'react-native-reanimated';
-import type { EdgeInsets } from 'react-native-safe-area-context';
-import type { AKeeping, AStackedPage } from '@ValenceMobile/components/APageStack/APageStack.types';
+import type { SharedValue } from "react-native-reanimated";
+import type { EdgeInsets } from "react-native-safe-area-context";
+import type { AKeeping, AStackedPage } from "@ValenceMobile/components/APageStack/APageStack.types";
 
 type ACardMotion =
-  | 'shown'
-  | 'hidden'
-  | 'peelingAway'
-  | 'peeledTo'
-  | 'goingForward'
-  | 'arrivingForward'
-  | 'goingBack'
-  | 'arrivingBack';
+  | "shown"
+  | "hidden"
+  | "peelingAway"
+  | "peeledTo"
+  | "goingForward"
+  | "arrivingForward"
+  | "goingBack"
+  | "arrivingBack";
 
 type ACardLayerProps = {
   layer: AStackedPage;

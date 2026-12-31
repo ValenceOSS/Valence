@@ -1,6 +1,6 @@
-import type { Surface } from '@ValenceSDK/surface/SurfaceSchema';
-import type { SurfaceAbility } from '@ValenceContracts/constants/SURFACE_ABILITIES';
-import { withSaveButtons } from './withSaveButtons';
+import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
+import type { SurfaceAbility } from "@ValenceContracts/constants/SURFACE_ABILITIES";
+import { withSaveButtons } from "./withSaveButtons";
 
 /**
  * A surface as the asking app can draw it: whole for an app that names switch actions among what it
@@ -11,7 +11,7 @@ import { withSaveButtons } from './withSaveButtons';
  * @returns The surface to send it.
  */
 const surfaceForApp = (surface: Surface, draws: string | undefined): Surface =>
-  draws?.split(',').includes('toggleActions' satisfies SurfaceAbility) === true
+  draws?.split(",").includes("toggleActions" satisfies SurfaceAbility) === true
     ? surface
     : withSaveButtons(surface);
 

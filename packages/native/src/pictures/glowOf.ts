@@ -1,4 +1,4 @@
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
 
 /**
  * The light in a profile's own colour behind the top of its page: a strong glow falling from the
@@ -14,8 +14,8 @@ import { withAlpha } from '@ValenceCore/functions/withAlpha';
 const glowOf = (colour: string, isDark: boolean, isCentred = false): string => {
   const strong = isDark ? 0.95 : 0.6;
   const soft = isDark ? 0.5 : 0.3;
-  const strongFrom = isCentred ? '82% 0% at 50% 50%' : 'at 82% 0%';
-  const softFrom = isCentred ? '0% 30% at 50% 50%' : 'at 8% 30%';
+  const strongFrom = isCentred ? "82% 0% at 50% 50%" : "at 82% 0%";
+  const softFrom = isCentred ? "0% 30% at 50% 50%" : "at 8% 30%";
 
   return `radial-gradient(circle ${strongFrom}, ${withAlpha(colour, strong)} 0%, ${withAlpha(colour, soft)} 32%, ${withAlpha(colour, 0)} 70%), radial-gradient(circle ${softFrom}, ${withAlpha(colour, soft * 0.5)} 0%, ${withAlpha(colour, 0)} 55%)`;
 };

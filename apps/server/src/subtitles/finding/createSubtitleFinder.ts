@@ -1,32 +1,32 @@
-import { eq } from 'drizzle-orm';
-import { reportingTrouble } from '@ValenceServer/sources/reportingTrouble';
-import { library, mediaItem, series } from '#dialect/Schema';
-import { diskRefusalOf } from '@ValenceServer/files/diskRefusalOf';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
-import { readLanguage } from '@ValenceCore/functions/describeTrack';
-import { fetchOpenSubtitle } from './fetchOpenSubtitle';
-import { fetchSubdlSubtitle } from './fetchSubdlSubtitle';
-import { openSubtitlesHash } from './openSubtitlesHash';
-import { searchOpenSubtitles } from './searchOpenSubtitles';
-import { rankSubtitles } from './rankSubtitles';
-import { bazarrMinimumOf } from './bazarrMinimumOf';
-import { scoreSubtitle } from './scoreSubtitle';
-import { subtitleVideoOf } from './subtitleVideoOf';
-import { searchSubdl } from './searchSubdl';
-import { z } from 'zod';
-import { SUBTITLE_SOURCES } from '@ValenceContracts/constants/SUBTITLE_SOURCES';
-import { AudioStreamSchema } from '@ValenceContracts/schemas/MediaItem';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
+import { eq } from "drizzle-orm";
+import { reportingTrouble } from "@ValenceServer/sources/reportingTrouble";
+import { library, mediaItem, series } from "#dialect/Schema";
+import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
+import { readLanguage } from "@ValenceCore/functions/describeTrack";
+import { fetchOpenSubtitle } from "./fetchOpenSubtitle";
+import { fetchSubdlSubtitle } from "./fetchSubdlSubtitle";
+import { openSubtitlesHash } from "./openSubtitlesHash";
+import { searchOpenSubtitles } from "./searchOpenSubtitles";
+import { rankSubtitles } from "./rankSubtitles";
+import { bazarrMinimumOf } from "./bazarrMinimumOf";
+import { scoreSubtitle } from "./scoreSubtitle";
+import { subtitleVideoOf } from "./subtitleVideoOf";
+import { searchSubdl } from "./searchSubdl";
+import { z } from "zod";
+import { SUBTITLE_SOURCES } from "@ValenceContracts/constants/SUBTITLE_SOURCES";
+import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 import {
   SUBTITLE_DEFAULTS,
   SubtitleSettingsSchema,
-} from '@ValenceContracts/schemas/SubtitleSettings';
-import type { SubtitleSettings } from '@ValenceContracts/schemas/SubtitleSettings';
-import type { FoundSubtitle, SubtitleSetup } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { FetchedSubtitleStore } from './createFetchedSubtitleStore';
-import type { SubtitleFinder } from './SubtitleFinder';
-import type { SubtitleLookup } from './SubtitleLookup';
+} from "@ValenceContracts/schemas/SubtitleSettings";
+import type { SubtitleSettings } from "@ValenceContracts/schemas/SubtitleSettings";
+import type { FoundSubtitle, SubtitleSetup } from "@ValenceContracts/schemas/SubtitleFinding";
+import type { FetchedSubtitleStore } from "./createFetchedSubtitleStore";
+import type { SubtitleFinder } from "./SubtitleFinder";
+import type { SubtitleLookup } from "./SubtitleLookup";
 
 const REMEMBERED_SEARCHES = 50;
 
@@ -47,10 +47,10 @@ type SubtitleFinderOptions = {
  * @returns What an administrator is shown.
  */
 const setupOf = (saved: SubtitleSettings, canWriteSubtitles: boolean): SubtitleSetup => ({
-  hasOpenSubtitlesKey: saved.openSubtitlesKey !== '',
+  hasOpenSubtitlesKey: saved.openSubtitlesKey !== "",
   openSubtitlesUsername: saved.openSubtitlesUsername,
-  hasOpenSubtitlesPassword: saved.openSubtitlesPassword !== '',
-  hasSubdlKey: saved.subdlKey !== '',
+  hasOpenSubtitlesPassword: saved.openSubtitlesPassword !== "",
+  hasSubdlKey: saved.subdlKey !== "",
   languages: saved.languages,
   isAutomatic: saved.isAutomatic,
   filmMinimumScore: saved.filmMinimumScore,
@@ -151,7 +151,7 @@ const createSubtitleFinder = ({
     const tmdbId = Number(isEpisode ? row.seriesExternalId : row.externalId);
 
     return {
-      kind: isEpisode ? 'episode' : 'movie',
+      kind: isEpisode ? "episode" : "movie",
       tmdbId: Number.isInteger(tmdbId) && tmdbId > 0 ? tmdbId : null,
       imdbId: isEpisode ? null : row.imdbId,
       season: row.season,
@@ -168,23 +168,23 @@ const createSubtitleFinder = ({
       const was = await saved();
       const forgets = new Set(change.forget ?? []);
       const kept = (
-        field: 'openSubtitlesKey' | 'openSubtitlesPassword' | 'subdlKey',
+        field: "openSubtitlesKey" | "openSubtitlesPassword" | "subdlKey",
         given: string | undefined,
-      ) => (forgets.has(field) ? '' : given === undefined || given === '' ? was[field] : given);
+      ) => (forgets.has(field) ? "" : given === undefined || given === "" ? was[field] : given);
       const next: SubtitleSettings = {
-        openSubtitlesKey: kept('openSubtitlesKey', change.openSubtitlesKey),
+        openSubtitlesKey: kept("openSubtitlesKey", change.openSubtitlesKey),
         openSubtitlesUsername: change.openSubtitlesUsername,
-        openSubtitlesPassword: kept('openSubtitlesPassword', change.openSubtitlesPassword),
-        subdlKey: kept('subdlKey', change.subdlKey),
+        openSubtitlesPassword: kept("openSubtitlesPassword", change.openSubtitlesPassword),
+        subdlKey: kept("subdlKey", change.subdlKey),
         languages: [...new Set(change.languages.map((language) => language.toLowerCase()))],
         isAutomatic: change.isAutomatic ?? false,
         filmMinimumScore: change.filmMinimumScore ?? 70,
         episodeMinimumScore: change.episodeMinimumScore ?? 90,
         writesSubtitles: change.writesSubtitles ?? false,
-        whisperModel: change.whisperModel ?? 'base',
+        whisperModel: change.whisperModel ?? "base",
         whisperLanguage: change.whisperLanguage?.toLowerCase() ?? null,
         translatesToEnglish: change.translatesToEnglish ?? false,
-        scale: 'bazarr',
+        scale: "bazarr",
       };
 
       return setupOf(
@@ -202,11 +202,11 @@ const createSubtitleFinder = ({
 
       const keys = await saved();
       const sites = SUBTITLE_SOURCES.filter((site) =>
-        site === 'opensubtitles' ? keys.openSubtitlesKey !== '' : keys.subdlKey !== '',
+        site === "opensubtitles" ? keys.openSubtitlesKey !== "" : keys.subdlKey !== "",
       );
 
       return {
-        state: sites.length === 0 ? 'notSetUp' : 'ready',
+        state: sites.length === 0 ? "notSetUp" : "ready",
         sites,
         languages: keys.languages,
         server: null,
@@ -221,7 +221,7 @@ const createSubtitleFinder = ({
       }
 
       const keys = await saved();
-      const isSetUp = keys.openSubtitlesKey !== '' || keys.subdlKey !== '';
+      const isSetUp = keys.openSubtitlesKey !== "" || keys.subdlKey !== "";
 
       if (!isSetUp) {
         return { subtitles: [], isSetUp };
@@ -230,10 +230,10 @@ const createSubtitleFinder = ({
       const lookup = await lookupOf(row, language.toLowerCase());
       const asking = reportingTrouble(fetchImpl);
       const [opened, subdl] = await Promise.all([
-        keys.openSubtitlesKey === ''
+        keys.openSubtitlesKey === ""
           ? []
           : searchOpenSubtitles(keys.openSubtitlesKey, lookup, asking),
-        keys.subdlKey === '' ? [] : searchSubdl(keys.subdlKey, lookup, asking),
+        keys.subdlKey === "" ? [] : searchSubdl(keys.subdlKey, lookup, asking),
       ]);
 
       const ranked = rankSubtitles(await videoOf(row), [...opened, ...subdl]);
@@ -252,13 +252,13 @@ const createSubtitleFinder = ({
       const row = await read(mediaId);
 
       if (row === null || !isUnderAny(row.path, [row.root])) {
-        return { kind: 'absent' };
+        return { kind: "absent" };
       }
 
       const keys = await saved();
       const downloaded =
-        choice.source === 'opensubtitles'
-          ? keys.openSubtitlesKey === ''
+        choice.source === "opensubtitles"
+          ? keys.openSubtitlesKey === ""
             ? undefined
             : await fetchOpenSubtitle(
                 {
@@ -269,7 +269,7 @@ const createSubtitleFinder = ({
                 choice.id,
                 fetchImpl,
               )
-          : keys.subdlKey === ''
+          : keys.subdlKey === ""
             ? undefined
             : await fetchSubdlSubtitle(
                 choice.id,
@@ -280,15 +280,15 @@ const createSubtitleFinder = ({
               );
 
       if (downloaded === undefined) {
-        return { kind: 'notSetUp' };
+        return { kind: "notSetUp" };
       }
 
       if (downloaded === null) {
-        return { kind: 'unavailable' };
+        return { kind: "unavailable" };
       }
 
-      if (downloaded.kind === 'otherEpisode') {
-        return { kind: 'otherEpisode' };
+      if (downloaded.kind === "otherEpisode") {
+        return { kind: "otherEpisode" };
       }
 
       const found = lastFound
@@ -302,34 +302,34 @@ const createSubtitleFinder = ({
             language: choice.language.toLowerCase(),
             source: choice.source,
             id: choice.id,
-            release: found?.name ?? '',
+            release: found?.name ?? "",
             score: found?.score ?? 0,
-            scale: 'bazarr',
+            scale: "bazarr",
             isHearingImpaired: found?.isHearingImpaired ?? false,
             format: downloaded.extension,
           },
           downloaded.bytes,
         );
 
-        return { kind: 'fetched', name: kept.file };
+        return { kind: "fetched", name: kept.file };
       } catch (error) {
         const refusal = diskRefusalOf(error instanceof Error ? error : null);
 
-        return refusal.kind === 'missing' ? { kind: 'failed' } : refusal;
+        return refusal.kind === "missing" ? { kind: "failed" } : refusal;
       }
     },
 
     fetchWanted: async (mediaId, own) => {
       const keys = await saved();
 
-      if (!keys.isAutomatic || (keys.openSubtitlesKey === '' && keys.subdlKey === '')) {
-        return { kind: 'off' };
+      if (!keys.isAutomatic || (keys.openSubtitlesKey === "" && keys.subdlKey === "")) {
+        return { kind: "off" };
       }
 
       const row = await read(mediaId);
 
       if (row === null) {
-        return { kind: 'absent' };
+        return { kind: "absent" };
       }
 
       const minimum = row.seriesTitle === null ? keys.filmMinimumScore : keys.episodeMinimumScore;
@@ -344,10 +344,10 @@ const createSubtitleFinder = ({
         const currentScore =
           current === undefined
             ? null
-            : current.score === 100 || (current.release === '' && current.scale === 'bazarr')
+            : current.score === 100 || (current.release === "" && current.scale === "bazarr")
               ? current.score
-              : current.release === ''
-                ? bazarrMinimumOf(current.score, row.seriesTitle === null ? 'film' : 'episode')
+              : current.release === ""
+                ? bazarrMinimumOf(current.score, row.seriesTitle === null ? "film" : "episode")
                 : scoreSubtitle(video, {
                     release: current.release,
                     frameRate: null,
@@ -356,7 +356,7 @@ const createSubtitleFinder = ({
         const found = await finder.search(mediaId, language);
         const best = found?.subtitles.find(
           (subtitle) =>
-            !subtitle.reasons.includes('differentFrameRate') &&
+            !subtitle.reasons.includes("differentFrameRate") &&
             !subtitle.isMachineTranslated &&
             subtitle.score >= minimum &&
             (currentScore === null || subtitle.score > currentScore),
@@ -369,7 +369,7 @@ const createSubtitleFinder = ({
             language,
           });
 
-          if (kept.kind === 'fetched') {
+          if (kept.kind === "fetched") {
             added += current === undefined ? 1 : 0;
             upgraded += current === undefined ? 0 : 1;
           }
@@ -378,7 +378,7 @@ const createSubtitleFinder = ({
 
       await store.markChecked(mediaId);
 
-      return { kind: 'looked', added, upgraded };
+      return { kind: "looked", added, upgraded };
     },
   };
 

@@ -1,13 +1,13 @@
-import { cn } from '@ValenceUI/cn';
-import { webpSourcesOf } from '@ValenceLanding/webpSourcesOf';
-import type { DesktopShotProps } from './DesktopShot.types';
+import { cn } from "@ValenceUI/cn";
+import { webpSourcesOf } from "@ValenceLanding/webpSourcesOf";
+import type { DesktopShotProps } from "./DesktopShot.types";
 
-const SRC = '/desktop/home.png';
+const SRC = "/desktop/home.png";
 
-const FRAME = '/desktop/frame.png';
+const FRAME = "/desktop/frame.png";
 
 const EASE =
-  'motion-safe:delay-[500ms] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]';
+  "motion-safe:delay-[500ms] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]";
 
 /**
  * The Mac app on frosted glass, rising into place: the picture of its home page, or a window with whatever is passed in drawn inside it.
@@ -18,24 +18,24 @@ const EASE =
  */
 const DesktopShot = ({ isShown, className, children }: DesktopShotProps) => {
   const fade = cn(
-    'motion-safe:transition-opacity',
+    "motion-safe:transition-opacity",
     EASE,
-    isShown ? 'opacity-100' : 'opacity-0 motion-reduce:opacity-100',
+    isShown ? "opacity-100" : "opacity-0 motion-reduce:opacity-100",
   );
 
   return (
     <div
       className={cn(
-        'relative aspect-[2560/1600] motion-safe:transition-[translate]',
+        "relative aspect-[2560/1600] motion-safe:transition-[translate]",
         EASE,
-        isShown ? 'translate-y-0' : 'translate-y-4 motion-reduce:translate-y-0',
+        isShown ? "translate-y-0" : "translate-y-4 motion-reduce:translate-y-0",
         className,
       )}
     >
       <div
         aria-hidden
         className={cn(
-          'absolute inset-0 rounded-[1.1%/1.75%] backdrop-blur-2xl backdrop-saturate-150',
+          "absolute inset-0 rounded-[1.1%/1.75%] backdrop-blur-2xl backdrop-saturate-150",
           fade,
         )}
       />
@@ -49,12 +49,12 @@ const DesktopShot = ({ isShown, className, children }: DesktopShotProps) => {
           alt="The Valence app on a Mac, open on its home page"
           draggable={false}
           className={cn(
-            'relative block size-full select-none drop-shadow-[0_24px_48px_color-mix(in_oklab,black_45%,transparent)]',
+            "relative block size-full select-none drop-shadow-[0_24px_48px_color-mix(in_oklab,black_45%,transparent)]",
             fade,
           )}
         />
       ) : (
-        <div className={cn('relative size-full', fade)}>
+        <div className={cn("relative size-full", fade)}>
           <div className="absolute inset-[4.3125%_0.586%_0.9375%_0.586%] overflow-hidden rounded-[0.95%/1.6%]">
             {children}
           </div>
@@ -71,7 +71,7 @@ const DesktopShot = ({ isShown, className, children }: DesktopShotProps) => {
       <div
         aria-hidden
         className={cn(
-          'pointer-events-none absolute inset-0 rounded-[1.1%/1.75%] border border-[color-mix(in_oklab,var(--color-on-scrim)_6%,transparent)]',
+          "pointer-events-none absolute inset-0 rounded-[1.1%/1.75%] border border-[color-mix(in_oklab,var(--color-on-scrim)_6%,transparent)]",
           fade,
         )}
       />
@@ -79,6 +79,6 @@ const DesktopShot = ({ isShown, className, children }: DesktopShotProps) => {
   );
 };
 
-DesktopShot.displayName = 'DesktopShot';
+DesktopShot.displayName = "DesktopShot";
 
 export { DesktopShot };

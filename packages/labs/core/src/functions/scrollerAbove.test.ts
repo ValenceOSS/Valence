@@ -1,13 +1,13 @@
-import { describe, expect, it } from 'vitest';
-import { scrollerAbove } from './scrollerAbove';
+import { describe, expect, it } from "vitest";
+import { scrollerAbove } from "./scrollerAbove";
 
-describe('scrollerAbove', () => {
-  it('finds the nearest ancestor that scrolls', () => {
-    const outer = document.createElement('div');
-    const inner = document.createElement('div');
-    const leaf = document.createElement('span');
+describe("scrollerAbove", () => {
+  it("finds the nearest ancestor that scrolls", () => {
+    const outer = document.createElement("div");
+    const inner = document.createElement("div");
+    const leaf = document.createElement("span");
 
-    outer.style.overflowY = 'auto';
+    outer.style.overflowY = "auto";
     outer.append(inner);
     inner.append(leaf);
     document.body.append(outer);
@@ -17,8 +17,8 @@ describe('scrollerAbove', () => {
     outer.remove();
   });
 
-  it('answers with the document where nothing nearer scrolls', () => {
-    const leaf = document.createElement('span');
+  it("answers with the document where nothing nearer scrolls", () => {
+    const leaf = document.createElement("span");
 
     document.body.append(leaf);
 

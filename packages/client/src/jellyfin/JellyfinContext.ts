@@ -1,4 +1,4 @@
-import type { JellyfinIdBook } from '@ValenceClient/jellyfin/createJellyfinIdBook';
+import type { JellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
 
 type JellyfinContext = {
   address: string;

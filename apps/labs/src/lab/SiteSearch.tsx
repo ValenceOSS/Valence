@@ -8,18 +8,18 @@ import {
   Palette,
   Search,
   Sun,
-} from '@keyline-icons/react';
-import { useEffect, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { CommandPalette } from '@ValenceLabs/core/components/CommandPalette/CommandPalette';
-import type { CommandPaletteGroup } from '@ValenceLabs/core/components/CommandPalette/CommandPalette.types';
+} from "@keyline-icons/react";
+import { useEffect, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { CommandPalette } from "@ValenceLabs/core/components/CommandPalette/CommandPalette";
+import type { CommandPaletteGroup } from "@ValenceLabs/core/components/CommandPalette/CommandPalette.types";
 
 type Page = { name: string; slug: string; isNew?: boolean | undefined };
 
 type SiteSearchProps = {
   groups: readonly { name: string; items: readonly Page[] }[];
-  onTheme: (theme: 'system' | 'light' | 'dark') => void;
-  onDir: (dir: 'ltr' | 'rtl') => void;
+  onTheme: (theme: "system" | "light" | "dark") => void;
+  onDir: (dir: "ltr" | "rtl") => void;
 };
 
 const ICONS = { Foundations: Palette, Components: Blocks, Screens: AppWindow } as const;
@@ -29,13 +29,13 @@ const SiteSearch = ({ groups, onTheme, onDir }: SiteSearchProps) => {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setOpen((was) => !was);
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
   const palette: CommandPaletteGroup[] = [
     ...groups.map((g) => ({
@@ -43,30 +43,30 @@ const SiteSearch = ({ groups, onTheme, onDir }: SiteSearchProps) => {
       items: g.items.map((p) => ({
         id: `page:${p.slug}`,
         label: p.name,
-        detail: p.isNew ? 'New' : undefined,
+        detail: p.isNew ? "New" : undefined,
         icon:
-          g.name === 'Foundations' || g.name === 'Components' || g.name === 'Screens'
+          g.name === "Foundations" || g.name === "Components" || g.name === "Screens"
             ? ICONS[g.name]
             : Blocks,
       })),
     })),
     {
-      heading: 'Do',
+      heading: "Do",
       items: [
-        { id: 'page:', label: 'Go to the overview', icon: Home },
-        { id: 'theme:system', label: 'Use the system theme', icon: Monitor },
-        { id: 'theme:light', label: 'Use the light theme', icon: Sun },
-        { id: 'theme:dark', label: 'Use the dark theme', icon: Moon },
-        { id: 'dir:ltr', label: 'Read left to right', icon: ArrowLeftRight },
-        { id: 'dir:rtl', label: 'Read right to left', icon: ArrowLeftRight },
+        { id: "page:", label: "Go to the overview", icon: Home },
+        { id: "theme:system", label: "Use the system theme", icon: Monitor },
+        { id: "theme:light", label: "Use the light theme", icon: Sun },
+        { id: "theme:dark", label: "Use the dark theme", icon: Moon },
+        { id: "dir:ltr", label: "Read left to right", icon: ArrowLeftRight },
+        { id: "dir:rtl", label: "Read right to left", icon: ArrowLeftRight },
       ],
     },
   ];
   const choose = (id: string) => {
-    const [kind, value] = id.split(':');
-    if (kind === 'page') window.location.hash = `#/${value ?? ''}`;
-    if (value === 'system' || value === 'light' || value === 'dark') onTheme(value);
-    if (value === 'ltr' || value === 'rtl') onDir(value);
+    const [kind, value] = id.split(":");
+    if (kind === "page") window.location.hash = `#/${value ?? ""}`;
+    if (value === "system" || value === "light" || value === "dark") onTheme(value);
+    if (value === "ltr" || value === "rtl") onDir(value);
   };
   return (
     <>
@@ -74,7 +74,7 @@ const SiteSearch = ({ groups, onTheme, onDir }: SiteSearchProps) => {
         variant="secondary"
         size="sm"
         icon={Search}
-        shortcut={['mod', 'K']}
+        shortcut={["mod", "K"]}
         className="site-search"
         onClick={() => setOpen(true)}
       >
@@ -91,6 +91,6 @@ const SiteSearch = ({ groups, onTheme, onDir }: SiteSearchProps) => {
     </>
   );
 };
-SiteSearch.displayName = 'SiteSearch';
+SiteSearch.displayName = "SiteSearch";
 
 export { SiteSearch };

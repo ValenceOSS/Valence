@@ -1,4 +1,4 @@
-import { presenceHealthOfExpo } from './presenceHealthOfExpo';
+import { presenceHealthOfExpo } from "./presenceHealthOfExpo";
 
 const PLAYING = {
   currentTime: 600.25,
@@ -7,8 +7,8 @@ const PLAYING = {
   videoTrack: { size: { width: 3840, height: 1608 } },
 };
 
-describe('presenceHealthOfExpo', () => {
-  it('reports where the player is, how far it has buffered and the picture it draws', () => {
+describe("presenceHealthOfExpo", () => {
+  it("reports where the player is, how far it has buffered and the picture it draws", () => {
     expect(presenceHealthOfExpo(PLAYING, 0)).toEqual({
       positionSeconds: 600.25,
       durationSeconds: 7200,
@@ -18,13 +18,13 @@ describe('presenceHealthOfExpo', () => {
     });
   });
 
-  it('takes the length the server knows over what a stream still being made says', () => {
+  it("takes the length the server knows over what a stream still being made says", () => {
     expect(presenceHealthOfExpo({ ...PLAYING, duration: 640 }, 7215.5).durationSeconds).toBe(
       7215.5,
     );
   });
 
-  it('sends nothing the server would refuse before the player knows the stream', () => {
+  it("sends nothing the server would refuse before the player knows the stream", () => {
     expect(
       presenceHealthOfExpo(
         {
@@ -44,7 +44,7 @@ describe('presenceHealthOfExpo', () => {
     });
   });
 
-  it('reports no buffer where the player has fallen behind what it says it holds', () => {
+  it("reports no buffer where the player has fallen behind what it says it holds", () => {
     expect(
       presenceHealthOfExpo({ ...PLAYING, bufferedPosition: 590 }, 0).bufferedAheadSeconds,
     ).toBe(0);

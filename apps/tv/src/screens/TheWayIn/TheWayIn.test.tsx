@@ -1,20 +1,20 @@
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { createElement as mockCreateElement } from 'react';
-import { Text as mockText, View as mockView } from 'react-native';
-import { act, render, userEvent, waitFor } from '@testing-library/react-native';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fetchSession } from '@ValenceClient/session/auth';
-import { rememberServerAddress, serverAddress } from '@ValenceClient/session/serverAddress';
-import { Button as mockButton } from '@ValenceTv/components/Button/Button';
-import { keepTheSessionToken } from '@ValenceTv/platform/theSessionToken';
-import { holdTheSession } from '@ValenceTv/session/holdTheSession';
-import { signOutHere } from '@ValenceTv/session/signOutHere';
-import { TheWayIn } from '@ValenceTv/screens/TheWayIn/TheWayIn';
-import type { Leaving } from '@ValenceTv/components/Flight/Flight.types';
-import type { SessionUser } from '@ValenceContracts/schemas/Session';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { createElement as mockCreateElement } from "react";
+import { Text as mockText, View as mockView } from "react-native";
+import { act, render, userEvent, waitFor } from "@testing-library/react-native";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { fetchSession } from "@ValenceClient/session/auth";
+import { rememberServerAddress, serverAddress } from "@ValenceClient/session/serverAddress";
+import { Button as mockButton } from "@ValenceTv/components/Button/Button";
+import { keepTheSessionToken } from "@ValenceTv/platform/theSessionToken";
+import { holdTheSession } from "@ValenceTv/session/holdTheSession";
+import { signOutHere } from "@ValenceTv/session/signOutHere";
+import { TheWayIn } from "@ValenceTv/screens/TheWayIn/TheWayIn";
+import type { Leaving } from "@ValenceTv/components/Flight/Flight.types";
+import type { SessionUser } from "@ValenceContracts/schemas/Session";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const mockStandIn = (name: string, presses: Record<string, () => void> = {}) =>
   mockCreateElement(
@@ -27,10 +27,10 @@ const mockStandIn = (name: string, presses: Record<string, () => void> = {}) =>
   );
 
 const mockJo: ViewerProfile = {
-  id: '00000000-0000-4000-8000-000000000001',
-  name: 'Jo',
-  colour: '#3a8ee8',
-  avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+  id: "00000000-0000-4000-8000-000000000001",
+  name: "Jo",
+  colour: "#3a8ee8",
+  avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
   askStillWatchingAfter: 4,
   showsWhatIamWatching: false,
   discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -43,32 +43,32 @@ const mockJo: ViewerProfile = {
   hasPin: false,
   ...NO_PROFILE_CONTROLS,
   mayRequest: true,
-  createdAt: '2026-09-19T00:00:00.000Z',
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  createdAt: "2026-09-19T00:00:00.000Z",
+  updatedAt: "2026-09-19T00:00:00.000Z",
 };
 
 const mockSpot = { x: 10, y: 20, width: 200, height: 200 };
 
-jest.mock('@ValenceClient/session/auth', () => ({ fetchSession: jest.fn() }));
+jest.mock("@ValenceClient/session/auth", () => ({ fetchSession: jest.fn() }));
 
-jest.mock('@ValenceTv/session/holdTheSession', () => ({
+jest.mock("@ValenceTv/session/holdTheSession", () => ({
   holdTheSession: jest.fn(() => Promise.resolve(true)),
 }));
 
-jest.mock('@ValenceTv/session/signOutHere', () => ({
+jest.mock("@ValenceTv/session/signOutHere", () => ({
   signOutHere: jest.fn(() => Promise.resolve()),
 }));
 
-jest.mock('@ValenceTv/components/Splash/Splash', () => ({
+jest.mock("@ValenceTv/components/Splash/Splash", () => ({
   Splash: ({ isDone }: { isDone: boolean }) =>
-    mockStandIn(isDone ? 'Splash finishing' : 'Splash showing'),
+    mockStandIn(isDone ? "Splash finishing" : "Splash showing"),
 }));
 
-jest.mock('@ValenceTv/components/Flight/Flight', () => ({
-  Flight: ({ onLanded }: { onLanded: () => void }) => mockStandIn('In flight', { Land: onLanded }),
+jest.mock("@ValenceTv/components/Flight/Flight", () => ({
+  Flight: ({ onLanded }: { onLanded: () => void }) => mockStandIn("In flight", { Land: onLanded }),
 }));
 
-jest.mock('@ValenceTv/screens/ChooseServer/ChooseServer', () => ({
+jest.mock("@ValenceTv/screens/ChooseServer/ChooseServer", () => ({
   ChooseServer: ({
     onChosen,
     couldNotReach,
@@ -76,14 +76,14 @@ jest.mock('@ValenceTv/screens/ChooseServer/ChooseServer', () => ({
     onChosen: (address: string) => void;
     couldNotReach?: string;
   }) =>
-    mockStandIn(couldNotReach === undefined ? 'Which server' : `Could not reach ${couldNotReach}`, {
-      'Select a server': () => {
-        onChosen('http://valence.local:8420');
+    mockStandIn(couldNotReach === undefined ? "Which server" : `Could not reach ${couldNotReach}`, {
+      "Select a server": () => {
+        onChosen("http://valence.local:8420");
       },
     }),
 }));
 
-jest.mock('@ValenceTv/screens/WhoIsWatching/WhoIsWatching', () => ({
+jest.mock("@ValenceTv/screens/WhoIsWatching/WhoIsWatching", () => ({
   WhoIsWatching: ({
     onChoose,
     onSignedIn,
@@ -93,16 +93,16 @@ jest.mock('@ValenceTv/screens/WhoIsWatching/WhoIsWatching', () => ({
     onSignedIn: () => void;
     onChangeServer: () => void;
   }) =>
-    mockStandIn('Who’s watching', {
-      'Select Jo': () => {
+    mockStandIn("Who’s watching", {
+      "Select Jo": () => {
         onChoose(mockJo, { face: mockSpot, mark: mockSpot });
       },
-      'Phone approved': onSignedIn,
-      'Use another server': onChangeServer,
+      "Phone approved": onSignedIn,
+      "Use another server": onChangeServer,
     }),
 }));
 
-jest.mock('@ValenceTv/screens/EnterPassword/EnterPassword', () => ({
+jest.mock("@ValenceTv/screens/EnterPassword/EnterPassword", () => ({
   EnterPassword: ({
     profile,
     onSignedIn,
@@ -117,18 +117,18 @@ jest.mock('@ValenceTv/screens/EnterPassword/EnterPassword', () => ({
     onMarkAt: (at: typeof mockSpot) => void;
   }) =>
     mockStandIn(`Password for ${profile.name}`, {
-      'Password right': () => {
+      "Password right": () => {
         onSignedIn({ face: mockSpot, mark: mockSpot });
       },
-      'Someone else': onBack,
-      'Say where the face and mark are': () => {
+      "Someone else": onBack,
+      "Say where the face and mark are": () => {
         onFaceAt(mockSpot);
         onMarkAt(mockSpot);
       },
     }),
 }));
 
-jest.mock('@ValenceTv/screens/SignedIn/SignedIn', () => ({
+jest.mock("@ValenceTv/screens/SignedIn/SignedIn", () => ({
   SignedIn: ({
     user,
     onChangeServer,
@@ -138,15 +138,15 @@ jest.mock('@ValenceTv/screens/SignedIn/SignedIn', () => ({
     onChangeServer: () => void;
     isArriving: boolean;
   }) =>
-    mockStandIn(`Signed in as ${user.name}${isArriving ? ', arriving' : ''}`, {
-      'Move server': onChangeServer,
+    mockStandIn(`Signed in as ${user.name}${isArriving ? ", arriving" : ""}`, {
+      "Move server": onChangeServer,
     }),
 }));
 
 const MARQUES: SessionUser = {
-  id: 'me',
-  name: 'Marques',
-  email: 'marques@example.com',
+  id: "me",
+  name: "Marques",
+  email: "marques@example.com",
   emailVerified: true,
 };
 
@@ -170,21 +170,21 @@ beforeEach(() => {
   jest.mocked(signOutHere).mockClear();
 });
 
-describe('TheWayIn', () => {
-  it('asks which server first, and who is watching once one answers', async () => {
+describe("TheWayIn", () => {
+  it("asks which server first, and who is watching once one answers", async () => {
     const drawn = await drawTheWayIn();
 
-    expect(drawn.getByText('Which server')).toBeTruthy();
+    expect(drawn.getByText("Which server")).toBeTruthy();
     expect(fetchSession).not.toHaveBeenCalled();
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Select a server' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Select a server" }));
 
-    expect(await drawn.findByText('Who’s watching')).toBeTruthy();
-    expect(serverAddress()).toBe('http://valence.local:8420');
+    expect(await drawn.findByText("Who’s watching")).toBeTruthy();
+    expect(serverAddress()).toBe("http://valence.local:8420");
   });
 
-  it('keeps the splash up until it is known who is signed in', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("keeps the splash up until it is known who is signed in", async () => {
+    rememberServerAddress("http://valence.local:8420");
     jest.mocked(fetchSession).mockReturnValue(new Promise(() => undefined));
 
     const drawn = await drawTheWayIn();
@@ -196,82 +196,82 @@ describe('TheWayIn', () => {
         }),
     );
 
-    expect(drawn.getByText('Splash showing')).toBeTruthy();
+    expect(drawn.getByText("Splash showing")).toBeTruthy();
   });
 
-  it('lets the splash go once it has lingered and the session is known', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("lets the splash go once it has lingered and the session is known", async () => {
+    rememberServerAddress("http://valence.local:8420");
 
     const drawn = await drawTheWayIn();
 
-    expect(drawn.getByText('Splash showing')).toBeTruthy();
-    expect(await drawn.findByText('Splash finishing')).toBeTruthy();
+    expect(drawn.getByText("Splash showing")).toBeTruthy();
+    expect(await drawn.findByText("Splash finishing")).toBeTruthy();
   });
 
-  it('asks the face picked for its password, and goes back to the faces', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("asks the face picked for its password, and goes back to the faces", async () => {
+    rememberServerAddress("http://valence.local:8420");
 
     const drawn = await drawTheWayIn();
 
-    await userEvent.press(await drawn.findByRole('button', { name: 'Select Jo' }));
+    await userEvent.press(await drawn.findByRole("button", { name: "Select Jo" }));
 
-    expect(drawn.getByText('Password for Jo')).toBeTruthy();
-    expect(drawn.getAllByText('In flight')).toHaveLength(2);
+    expect(drawn.getByText("Password for Jo")).toBeTruthy();
+    expect(drawn.getAllByText("In flight")).toHaveLength(2);
 
-    await userEvent.press(drawn.getByRole('button', { name: 'Someone else' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Someone else" }));
 
-    expect(drawn.getByText('Who’s watching')).toBeTruthy();
+    expect(drawn.getByText("Who’s watching")).toBeTruthy();
   });
 
-  it('lets the face and mark land where the password screen says they are', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("lets the face and mark land where the password screen says they are", async () => {
+    rememberServerAddress("http://valence.local:8420");
 
     const drawn = await drawTheWayIn();
 
-    await userEvent.press(await drawn.findByRole('button', { name: 'Select Jo' }));
-    await userEvent.press(drawn.getByRole('button', { name: 'Say where the face and mark are' }));
+    await userEvent.press(await drawn.findByRole("button", { name: "Select Jo" }));
+    await userEvent.press(drawn.getByRole("button", { name: "Say where the face and mark are" }));
 
-    for (const landing of drawn.getAllByRole('button', { name: 'Land' })) {
+    for (const landing of drawn.getAllByRole("button", { name: "Land" })) {
       await userEvent.press(landing);
     }
 
-    expect(drawn.queryByText('In flight')).toBeNull();
+    expect(drawn.queryByText("In flight")).toBeNull();
   });
 
-  it('goes on to everything else once the password is right', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("goes on to everything else once the password is right", async () => {
+    rememberServerAddress("http://valence.local:8420");
 
     const drawn = await drawTheWayIn();
 
-    await userEvent.press(await drawn.findByRole('button', { name: 'Select Jo' }));
+    await userEvent.press(await drawn.findByRole("button", { name: "Select Jo" }));
     jest.mocked(fetchSession).mockResolvedValue(MARQUES);
-    await userEvent.press(drawn.getByRole('button', { name: 'Password right' }));
+    await userEvent.press(drawn.getByRole("button", { name: "Password right" }));
 
-    expect(await drawn.findByText('Signed in as Marques, arriving')).toBeTruthy();
+    expect(await drawn.findByText("Signed in as Marques, arriving")).toBeTruthy();
   });
 
-  it('signs in with a phone where there are no faces to pick', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("signs in with a phone where there are no faces to pick", async () => {
+    rememberServerAddress("http://valence.local:8420");
 
     const drawn = await drawTheWayIn();
 
     jest.mocked(fetchSession).mockResolvedValue(MARQUES);
-    await userEvent.press(await drawn.findByRole('button', { name: 'Phone approved' }));
+    await userEvent.press(await drawn.findByRole("button", { name: "Phone approved" }));
 
-    expect(await drawn.findByText('Signed in as Marques')).toBeTruthy();
+    expect(await drawn.findByText("Signed in as Marques")).toBeTruthy();
   });
 
-  it('asks for another server when the one it had stops answering', async () => {
-    rememberServerAddress('http://valence.local:8420');
-    jest.mocked(fetchSession).mockRejectedValue(new Error('offline'));
+  it("asks for another server when the one it had stops answering", async () => {
+    rememberServerAddress("http://valence.local:8420");
+    jest.mocked(fetchSession).mockRejectedValue(new Error("offline"));
 
     const drawn = await drawTheWayIn();
 
-    expect(await drawn.findByText('Could not reach http://valence.local:8420')).toBeTruthy();
+    expect(await drawn.findByText("Could not reach http://valence.local:8420")).toBeTruthy();
   });
 
-  it('stays in once signed in, however often asking again who is signed in fails', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("stays in once signed in, however often asking again who is signed in fails", async () => {
+    rememberServerAddress("http://valence.local:8420");
     jest.mocked(fetchSession).mockResolvedValue(MARQUES);
 
     const cache = new QueryClient({
@@ -283,48 +283,48 @@ describe('TheWayIn', () => {
       </QueryClientProvider>,
     );
 
-    expect(await drawn.findByText('Signed in as Marques')).toBeTruthy();
+    expect(await drawn.findByText("Signed in as Marques")).toBeTruthy();
 
-    jest.mocked(fetchSession).mockRejectedValue(new Error('the wi-fi is slow to wake'));
+    jest.mocked(fetchSession).mockRejectedValue(new Error("the wi-fi is slow to wake"));
     await act(async () => {
       await cache.refetchQueries();
     });
 
-    expect(drawn.getByText('Signed in as Marques')).toBeTruthy();
-    expect(drawn.queryByText('Could not reach http://valence.local:8420')).toBeNull();
+    expect(drawn.getByText("Signed in as Marques")).toBeTruthy();
+    expect(drawn.queryByText("Could not reach http://valence.local:8420")).toBeNull();
   });
 
-  it('keeps hold of the session of somebody already signed in whose token was lost', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("keeps hold of the session of somebody already signed in whose token was lost", async () => {
+    rememberServerAddress("http://valence.local:8420");
     jest.mocked(fetchSession).mockResolvedValue(MARQUES);
 
     const drawn = await drawTheWayIn();
 
-    expect(await drawn.findByText('Signed in as Marques')).toBeTruthy();
+    expect(await drawn.findByText("Signed in as Marques")).toBeTruthy();
     expect(holdTheSession).toHaveBeenCalledTimes(1);
   });
 
-  it('leaves the session alone where its token is already kept', async () => {
-    rememberServerAddress('http://valence.local:8420');
-    keepTheSessionToken('a-token');
+  it("leaves the session alone where its token is already kept", async () => {
+    rememberServerAddress("http://valence.local:8420");
+    keepTheSessionToken("a-token");
     jest.mocked(fetchSession).mockResolvedValue(MARQUES);
 
     const drawn = await drawTheWayIn();
 
-    expect(await drawn.findByText('Signed in as Marques')).toBeTruthy();
+    expect(await drawn.findByText("Signed in as Marques")).toBeTruthy();
     expect(holdTheSession).not.toHaveBeenCalled();
   });
 
-  it('signs out and forgets the server when somebody wants another', async () => {
-    rememberServerAddress('http://valence.local:8420');
+  it("signs out and forgets the server when somebody wants another", async () => {
+    rememberServerAddress("http://valence.local:8420");
     jest.mocked(fetchSession).mockResolvedValue(MARQUES);
 
     const drawn = await drawTheWayIn();
 
-    await userEvent.press(await drawn.findByRole('button', { name: 'Move server' }));
+    await userEvent.press(await drawn.findByRole("button", { name: "Move server" }));
 
     expect(signOutHere).toHaveBeenCalledTimes(1);
-    expect(await drawn.findByText('Which server')).toBeTruthy();
+    expect(await drawn.findByText("Which server")).toBeTruthy();
     await waitFor(() => {
       expect(serverAddress()).toBeNull();
     });

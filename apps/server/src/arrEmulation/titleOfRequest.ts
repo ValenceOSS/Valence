@@ -1,5 +1,5 @@
-import type { ArrTitle } from '@ValenceServer/arrEmulation/folderOf';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { ArrTitle } from "@ValenceServer/arrEmulation/folderOf";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * A request's own words for what it asked for, which is what Radarr or Sonarr would have kept of it.

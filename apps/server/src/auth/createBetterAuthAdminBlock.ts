@@ -1,5 +1,5 @@
-import { createMiddleware } from 'hono/factory';
-import { refuse } from '@ValenceI18n/refuse';
+import { createMiddleware } from "hono/factory";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Closes better-auth's own administration endpoints, which would otherwise sit alongside Valence's and
@@ -8,7 +8,7 @@ import { refuse } from '@ValenceI18n/refuse';
  */
 const createBetterAuthAdminBlock = () =>
   createMiddleware((context) =>
-    Promise.resolve(context.json(refuse('error.account.accountAdministrationIsAtApiAdmin'), 404)),
+    Promise.resolve(context.json(refuse("error.account.accountAdministrationIsAtApiAdmin"), 404)),
   );
 
 export { createBetterAuthAdminBlock };

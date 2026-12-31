@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { CheckboxGroup } from '@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { CheckboxGroup } from "@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
-const LIBRARIES = ['films', 'shows', 'music', 'books'];
+const LIBRARIES = ["films", "shows", "music", "books"];
 
 const CheckboxPage = () => {
-  const [chosen, setChosen] = useState<string[]>(['films']);
+  const [chosen, setChosen] = useState<string[]>(["films"]);
   const [sent, setSent] = useState<string | null>(null);
   return (
     <>
@@ -57,7 +57,7 @@ const CheckboxPage = () => {
           </CheckboxGroup>
         </Demo>
         <Demo title="As cards" wide>
-          <CheckboxGroup label="Download for offline" look="grid" defaultValue={['subs']}>
+          <CheckboxGroup label="Download for offline" look="grid" defaultValue={["subs"]}>
             <Checkbox look="card" value="hd" label="Full HD" description="About 3 GB an hour." />
             <Checkbox
               look="card"
@@ -79,12 +79,12 @@ const CheckboxPage = () => {
         note="required must be ticked before the form submits; the box turns red until it is."
       >
         <Demo title="Required">
-          <Form onFormSubmit={() => setSent('Account created.')}>
+          <Form onFormSubmit={() => setSent("Account created.")}>
             <Field
               name="terms"
               label="Terms"
               hideLabel
-              messages={{ valueMissing: 'Accept the terms to continue.' }}
+              messages={{ valueMissing: "Accept the terms to continue." }}
             >
               <Checkbox name="terms" required label="I accept the terms of use" />
             </Field>
@@ -98,6 +98,6 @@ const CheckboxPage = () => {
     </>
   );
 };
-CheckboxPage.displayName = 'CheckboxPage';
+CheckboxPage.displayName = "CheckboxPage";
 
 export { CheckboxPage };

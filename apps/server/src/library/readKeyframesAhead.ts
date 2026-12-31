@@ -1,4 +1,4 @@
-import type { KeyframesAhead } from '@ValenceServer/transcoder/TranscoderClient';
+import type { KeyframesAhead } from "@ValenceServer/transcoder/TranscoderClient";
 
 type WaitingFilm = { id: string; path: string };
 
@@ -34,7 +34,7 @@ type KeyframesReadAhead = {
  * @returns What became of it.
  */
 const readUnlessCancelled = async (
-  readAhead: KeyframesAheadReading['readAhead'],
+  readAhead: KeyframesAheadReading["readAhead"],
   path: string,
   isCancelled: () => boolean,
 ): Promise<KeyframesAhead> => {
@@ -116,13 +116,13 @@ const readKeyframesAhead = async ({
 
     failedInARow = 0;
 
-    if (state === 'later') {
+    if (state === "later") {
       outcome.isHeldBack = true;
 
       break;
     }
 
-    if (state === 'unreadable') {
+    if (state === "unreadable") {
       onUnreadable(film.path);
     }
 

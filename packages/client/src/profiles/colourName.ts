@@ -1,5 +1,5 @@
-import { t } from '@ValenceI18n/t';
-import { PROFILE_COLOUR_NAMES } from '@ValenceClient/profiles/PROFILE_COLOUR_NAMES';
+import { t } from "@ValenceI18n/t";
+import { PROFILE_COLOUR_NAMES } from "@ValenceClient/profiles/PROFILE_COLOUR_NAMES";
 
 /**
  * What a colour is called: its name where it is one of the ready colours, and its hex code where it

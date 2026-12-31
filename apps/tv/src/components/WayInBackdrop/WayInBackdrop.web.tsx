@@ -1,6 +1,6 @@
-import { StyleSheet, View } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { WayInBackdropProps } from './WayInBackdrop.types';
+import { StyleSheet, View } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { WayInBackdropProps } from "./WayInBackdrop.types";
 
 /**
  * The ground behind every screen of the way in, in a television's browser: the plain canvas.
@@ -13,7 +13,7 @@ const WayInBackdrop = (_props: WayInBackdropProps) => (
   <View style={[StyleSheet.absoluteFill, styles.surface]} pointerEvents="none" />
 );
 
-WayInBackdrop.displayName = 'WayInBackdrop';
+WayInBackdrop.displayName = "WayInBackdrop";
 
 const styles = StyleSheet.create({
   surface: { backgroundColor: tokens.colours.canvas },

@@ -1,6 +1,6 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { splitArtists } from '@ValenceServer/music/splitArtists';
-import type { ImportedList } from '@ValenceServer/playlists/import/ImportedSong';
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { splitArtists } from "@ValenceServer/music/splitArtists";
+import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
 
 /**
  * The artists a playlist is most made of, the one with the most of its songs first and the earliest
@@ -24,7 +24,7 @@ const leadArtistsOf = (list: ImportedList, most: number): string[] => {
   const named = [...counted.values()]
     .toSorted((one, other) => other.count - one.count || one.at - other.at)
     .slice(0, most)
-    .flatMap(({ name }) => [name, splitArtists([name], 'ampersandsAndCommas')[0] ?? name]);
+    .flatMap(({ name }) => [name, splitArtists([name], "ampersandsAndCommas")[0] ?? name]);
 
   return named.filter(
     (name, at) => named.findIndex((other) => nameKey(other) === nameKey(name)) === at,

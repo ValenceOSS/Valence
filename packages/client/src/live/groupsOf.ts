@@ -9,8 +9,8 @@ const groupsOf = (group: string | null): string[] =>
   group === null
     ? []
     : group
-        .split(';')
+        .split(";")
         .map((one) => one.trim())
-        .filter((one) => one !== '');
+        .filter((one) => one !== "");
 
 export { groupsOf };

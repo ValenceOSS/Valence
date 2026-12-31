@@ -1,4 +1,4 @@
-import type { CurlPoint } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlPoint } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * Where a corner is along a page turned by itself, from a key or a button rather than a hand: it

@@ -1,6 +1,6 @@
 const REFUSALS_BEFORE_STOPPING = 3;
 
-type WarmingOutcome = 'warmed' | 'stopped' | 'alreadyWarming';
+type WarmingOutcome = "warmed" | "stopped" | "alreadyWarming";
 
 type AlbumWarming = {
   shown: () => Promise<readonly string[]>;
@@ -25,7 +25,7 @@ const createAlbumWarmer = ({ shown, warm }: AlbumWarming) => {
 
   return async (): Promise<WarmingOutcome> => {
     if (isWarming) {
-      return 'alreadyWarming';
+      return "alreadyWarming";
     }
 
     isWarming = true;
@@ -44,11 +44,11 @@ const createAlbumWarmer = ({ shown, warm }: AlbumWarming) => {
         refusedInARow += 1;
 
         if (refusedInARow >= REFUSALS_BEFORE_STOPPING) {
-          return 'stopped';
+          return "stopped";
         }
       }
 
-      return isAnyRefused ? 'stopped' : 'warmed';
+      return isAnyRefused ? "stopped" : "warmed";
     } finally {
       isWarming = false;
     }

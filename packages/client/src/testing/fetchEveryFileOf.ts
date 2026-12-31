@@ -1,7 +1,7 @@
-import { expect, vi } from 'vitest';
-import { filesOfKeptListening } from '@ValenceClient/downloads/filesOfKeptListening';
-import type { FakeListeningFiles } from '@ValenceClient/testing/aFakeListeningFiles';
-import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
+import { expect, vi } from "vitest";
+import { filesOfKeptListening } from "@ValenceClient/downloads/filesOfKeptListening";
+import type { FakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
+import type { KeptListening } from "@ValenceContracts/schemas/KeptListening";
 
 /**
  * Finishes every file of something kept, each as soon as the device asks for it, so a test can

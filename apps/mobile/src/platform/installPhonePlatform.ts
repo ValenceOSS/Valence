@@ -1,22 +1,22 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { thePhonesMusicOut } from '@ValenceMobile/music/thePhonesMusicOut';
-import { thePhonesPreviewAudio } from '@ValenceMobile/music/thePhonesPreviewAudio';
-import { thePhonesListeningAudio } from '@ValenceMobile/books/thePhonesListeningAudio';
-import { hintsAboutThisPhone } from '@ValenceMobile/platform/hintsAboutThisPhone';
-import { describeThisPhone } from '@ValenceMobile/platform/describeThisPhone';
-import { giveThisPhoneAnOrigin } from '@ValenceMobile/platform/giveThisPhoneAnOrigin';
-import { giveThisPhoneCrypto } from '@ValenceMobile/platform/giveThisPhoneCrypto';
-import { thePhonesBuild } from '@ValenceMobile/platform/thePhonesBuild';
-import { thePhonesReach } from '@ValenceMobile/platform/thePhonesReach';
-import { thePhonesSocket } from '@ValenceMobile/platform/thePhonesSocket';
-import { thePhonesStore } from '@ValenceMobile/platform/thePhonesStore';
-import { thePhonesHeldFiles } from '@ValenceMobile/platform/thePhonesHeldFiles';
-import { thePhonesListeningFiles } from '@ValenceMobile/platform/thePhonesListeningFiles';
-import { theServerThisPhoneWatches } from '@ValenceMobile/platform/theServerThisPhoneWatches';
-import { thisPhonesId } from '@ValenceMobile/platform/thisPhonesId';
-import { t } from '@ValenceI18n/t';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { thePhonesMusicOut } from "@ValenceMobile/music/thePhonesMusicOut";
+import { thePhonesPreviewAudio } from "@ValenceMobile/music/thePhonesPreviewAudio";
+import { thePhonesListeningAudio } from "@ValenceMobile/books/thePhonesListeningAudio";
+import { hintsAboutThisPhone } from "@ValenceMobile/platform/hintsAboutThisPhone";
+import { describeThisPhone } from "@ValenceMobile/platform/describeThisPhone";
+import { giveThisPhoneAnOrigin } from "@ValenceMobile/platform/giveThisPhoneAnOrigin";
+import { giveThisPhoneCrypto } from "@ValenceMobile/platform/giveThisPhoneCrypto";
+import { thePhonesBuild } from "@ValenceMobile/platform/thePhonesBuild";
+import { thePhonesReach } from "@ValenceMobile/platform/thePhonesReach";
+import { thePhonesSocket } from "@ValenceMobile/platform/thePhonesSocket";
+import { thePhonesStore } from "@ValenceMobile/platform/thePhonesStore";
+import { thePhonesHeldFiles } from "@ValenceMobile/platform/thePhonesHeldFiles";
+import { thePhonesListeningFiles } from "@ValenceMobile/platform/thePhonesListeningFiles";
+import { theServerThisPhoneWatches } from "@ValenceMobile/platform/theServerThisPhoneWatches";
+import { thisPhonesId } from "@ValenceMobile/platform/thisPhonesId";
+import { t } from "@ValenceI18n/t";
 
 const PICK_UP_DOWNLOADS_AFTER = 3000;
 
@@ -45,7 +45,7 @@ const installPhonePlatform = (held: Map<string, string>): void => {
     describeThisClient: describeThisPhone,
     describeThisDevice: () => hintsAboutThisPhone(),
     thisClientId: () => thisPhonesId(store),
-    thisClientKind: () => 'phone',
+    thisClientKind: () => "phone",
     canKeepFiles: () => true,
     held: thePhonesHeldFiles(
       store,
@@ -64,8 +64,8 @@ const installPhonePlatform = (held: Map<string, string>): void => {
     previewAudio: thePhonesPreviewAudio,
     listeningAudio: thePhonesListeningAudio,
     passkeys: () => ({
-      kind: 'none',
-      why: t('phone.platform.installPhonePlatform.addAPasskeyFromValenceOn'),
+      kind: "none",
+      why: t("phone.platform.installPhonePlatform.addAPasskeyFromValenceOn"),
     }),
   });
   setTimeout(theKeptListening, PICK_UP_DOWNLOADS_AFTER);

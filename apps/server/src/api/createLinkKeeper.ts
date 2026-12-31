@@ -1,5 +1,5 @@
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import { refuse } from '@ValenceI18n/refuse';
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Whether whoever is asking may link this server with others, and the refusal where not — the one
@@ -9,15 +9,15 @@ import { refuse } from '@ValenceI18n/refuse';
  * @returns A check of a request's headers, answering nothing where they may.
  */
 const createLinkKeeper =
-  ({ readAccount, requires }: Pick<AppContext, 'readAccount' | 'requires'>) =>
+  ({ readAccount, requires }: Pick<AppContext, "readAccount" | "requires">) =>
   async (headers: Headers) => {
     if ((await readAccount(headers)) === null) {
-      return { body: refuse('error.common.nobodyIsSignedIn'), status: 401 } as const;
+      return { body: refuse("error.common.nobodyIsSignedIn"), status: 401 } as const;
     }
 
-    return (await requires(headers, 'server.links'))
+    return (await requires(headers, "server.links"))
       ? null
-      : ({ body: refuse('error.linking.thisAccountMayNotLinkServers'), status: 403 } as const);
+      : ({ body: refuse("error.linking.thisAccountMayNotLinkServers"), status: 403 } as const);
   };
 
 export { createLinkKeeper };

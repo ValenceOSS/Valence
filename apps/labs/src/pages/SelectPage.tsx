@@ -8,23 +8,23 @@ import {
   Monitor,
   Smartphone,
   Tv,
-} from '@keyline-icons/react';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectGroup } from '@ValenceLabs/core/components/SelectGroup/SelectGroup';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+} from "@keyline-icons/react";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectGroup } from "@ValenceLabs/core/components/SelectGroup/SelectGroup";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 const QUALITY = (
   <>
@@ -39,7 +39,7 @@ const QUALITY = (
 );
 
 const SelectPage = () => {
-  const [genres, setGenres] = useState<string[]>(['scifi', 'drama']);
+  const [genres, setGenres] = useState<string[]>(["scifi", "drama"]);
   const [sent, setSent] = useState<string | null>(null);
   return (
     <>
@@ -113,23 +113,23 @@ const SelectPage = () => {
               <Separator inset="menu" />
               <SelectGroup label="All languages">
                 {[
-                  'Arabic',
-                  'Chinese',
-                  'Danish',
-                  'Dutch',
-                  'Finnish',
-                  'German',
-                  'Greek',
-                  'Hindi',
-                  'Italian',
-                  'Japanese',
-                  'Korean',
-                  'Norwegian',
-                  'Polish',
-                  'Portuguese',
-                  'Spanish',
-                  'Swedish',
-                  'Turkish',
+                  "Arabic",
+                  "Chinese",
+                  "Danish",
+                  "Dutch",
+                  "Finnish",
+                  "German",
+                  "Greek",
+                  "Hindi",
+                  "Italian",
+                  "Japanese",
+                  "Korean",
+                  "Norwegian",
+                  "Polish",
+                  "Portuguese",
+                  "Spanish",
+                  "Swedish",
+                  "Turkish",
                 ].map((l) => (
                   <SelectItem key={l} value={l.toLowerCase()}>
                     {l}
@@ -200,7 +200,7 @@ const SelectPage = () => {
             <Field
               name="speed"
               label="Transcode speed"
-              messages={{ valueMissing: 'Choose a speed.' }}
+              messages={{ valueMissing: "Choose a speed." }}
             >
               <Select required placeholder="Choose a speed" icon={Gauge}>
                 <SelectItem value="fast">Fast</SelectItem>
@@ -233,6 +233,6 @@ const SelectPage = () => {
     </>
   );
 };
-SelectPage.displayName = 'SelectPage';
+SelectPage.displayName = "SelectPage";
 
 export { SelectPage };

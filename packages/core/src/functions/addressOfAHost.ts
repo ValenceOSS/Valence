@@ -8,11 +8,11 @@
  * @returns The address, or null where the host cannot be reached by one.
  */
 const addressOfAHost = (host: string, port: number): string | null => {
-  if (!host.includes(':')) {
+  if (!host.includes(":")) {
     return `http://${host}:${port.toString()}`;
   }
 
-  return host.includes('%') ? null : `http://[${host}]:${port.toString()}`;
+  return host.includes("%") ? null : `http://[${host}]:${port.toString()}`;
 };
 
 export { addressOfAHost };

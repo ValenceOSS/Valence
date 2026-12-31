@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type DialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   children: ReactNode;
-  size?: 'default' | 'stage' | 'sheet' | 'cover' | 'full' | undefined;
+  size?: "default" | "stage" | "sheet" | "cover" | "full" | undefined;
   closeLabel?: string | undefined;
   edge?: string | undefined;
   holdsOutsideClicks?: boolean | undefined;

@@ -1,4 +1,4 @@
-import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
+import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
 
 const HALF_HOUR_MS = 30 * MINUTE_MS;
 
@@ -14,7 +14,7 @@ const startInsideAHalfHour = (): (() => void) => {
   const realNow = Date.now.bind(Date);
   const began = realNow();
   const shift = Math.floor(began / HALF_HOUR_MS) * HALF_HOUR_MS + MINUTES_IN * MINUTE_MS - began;
-  const clock = jest.spyOn(Date, 'now').mockImplementation(() => realNow() + shift);
+  const clock = jest.spyOn(Date, "now").mockImplementation(() => realNow() + shift);
 
   return () => {
     clock.mockRestore();

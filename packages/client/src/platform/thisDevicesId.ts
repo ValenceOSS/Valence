@@ -1,7 +1,7 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { randomId } from '@ValenceClient/platform/randomId';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { randomId } from "@ValenceClient/platform/randomId";
 
-const KEY = 'valence.deviceId';
+const KEY = "valence.deviceId";
 
 /**
  * Which device this is, the same every time it asks: kept where the client keeps its preferences,
@@ -14,7 +14,7 @@ const thisDevicesId = (): string => {
   const { store } = platformInUse();
   const held = store.read(KEY);
 
-  if (held !== null && held !== '') {
+  if (held !== null && held !== "") {
     return held;
   }
 

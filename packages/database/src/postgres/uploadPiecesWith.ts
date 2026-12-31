@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
 
 /**
  * Adds a piece's number to the numbers already in a column, once however often it arrives, kept in

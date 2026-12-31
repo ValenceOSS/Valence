@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { SUBTITLE_SOURCES } from '@ValenceContracts/constants/SUBTITLE_SOURCES';
-import { WHISPER_MODELS } from '@ValenceContracts/constants/WHISPER_MODELS';
+import { z } from "zod";
+import { SUBTITLE_SOURCES } from "@ValenceContracts/constants/SUBTITLE_SOURCES";
+import { WHISPER_MODELS } from "@ValenceContracts/constants/WHISPER_MODELS";
 
 const SubtitleSourceSchema = z.enum(SUBTITLE_SOURCES);
 
@@ -14,53 +14,53 @@ const SubtitleSetupSchema = z.object({
   filmMinimumScore: z.number().int(),
   episodeMinimumScore: z.number().int(),
   writesSubtitles: z.boolean().default(false),
-  whisperModel: z.enum(WHISPER_MODELS).default('base'),
+  whisperModel: z.enum(WHISPER_MODELS).default("base"),
   whisperLanguage: z.string().nullable().default(null),
   translatesToEnglish: z.boolean().default(false),
   canWriteSubtitles: z.boolean().default(false),
 });
 
 const SubtitleSetupChangeSchema = z.object({
-  openSubtitlesKey: z.string().trim().max(200).default(''),
+  openSubtitlesKey: z.string().trim().max(200).default(""),
   openSubtitlesUsername: z.string().trim().max(200),
-  openSubtitlesPassword: z.string().max(1024).default(''),
-  subdlKey: z.string().trim().max(200).default(''),
+  openSubtitlesPassword: z.string().max(1024).default(""),
+  subdlKey: z.string().trim().max(200).default(""),
   languages: z.array(z.string().min(2).max(3)).max(20),
   isAutomatic: z.boolean().default(false),
   filmMinimumScore: z.number().int().min(0).max(100).default(70),
   episodeMinimumScore: z.number().int().min(0).max(100).default(90),
   writesSubtitles: z.boolean().default(false),
-  whisperModel: z.enum(WHISPER_MODELS).default('base'),
+  whisperModel: z.enum(WHISPER_MODELS).default("base"),
   whisperLanguage: z.string().min(2).max(3).nullable().default(null),
   translatesToEnglish: z.boolean().default(false),
-  forget: z.array(z.enum(['openSubtitlesKey', 'openSubtitlesPassword', 'subdlKey'])).default([]),
+  forget: z.array(z.enum(["openSubtitlesKey", "openSubtitlesPassword", "subdlKey"])).default([]),
 });
 
 const SUBTITLE_REASONS = [
-  'madeForThisFile',
-  'sameRelease',
-  'sameGroup',
-  'sameSource',
-  'sameResolution',
-  'sameVideoCodec',
-  'sameAudioCodec',
-  'sameService',
-  'sameEdition',
-  'sameFrameRate',
-  'differentFrameRate',
+  "madeForThisFile",
+  "sameRelease",
+  "sameGroup",
+  "sameSource",
+  "sameResolution",
+  "sameVideoCodec",
+  "sameAudioCodec",
+  "sameService",
+  "sameEdition",
+  "sameFrameRate",
+  "differentFrameRate",
 ] as const;
 
 const SubtitleReasonSchema = z.enum(SUBTITLE_REASONS);
 
 const SUBTITLE_CRITERIA = [
-  'source',
-  'edition',
-  'releaseGroup',
-  'frameRate',
-  'resolution',
-  'videoCodec',
-  'audioCodec',
-  'streamingService',
+  "source",
+  "edition",
+  "releaseGroup",
+  "frameRate",
+  "resolution",
+  "videoCodec",
+  "audioCodec",
+  "streamingService",
 ] as const;
 
 const SubtitleCriterionSchema = z.enum(SUBTITLE_CRITERIA);
@@ -94,11 +94,11 @@ const FoundSubtitleSchema = z.object({
 });
 
 const SUBTITLE_FINDING_STATES = [
-  'ready',
-  'notSetUp',
-  'notAllowed',
-  'notSupported',
-  'unreachable',
+  "ready",
+  "notSetUp",
+  "notAllowed",
+  "notSupported",
+  "unreachable",
 ] as const;
 
 const SubtitleFindingSchema = z.object({

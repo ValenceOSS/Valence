@@ -1,9 +1,9 @@
-import { createRoute, z } from '@hono/zod-openapi';
-import { RefusalSchema } from '@ValenceContracts/schemas/Refusal';
-import { DeviceProfileSchema } from '@ValenceContracts/schemas/DeviceProfile';
-import { DownloadQualitySchema, DownloadSchema } from '@ValenceContracts/schemas/Download';
+import { createRoute, z } from "@hono/zod-openapi";
+import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
+import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
+import { DownloadQualitySchema, DownloadSchema } from "@ValenceContracts/schemas/Download";
 
-const DownloadError = RefusalSchema.openapi('DownloadError');
+const DownloadError = RefusalSchema.openapi("DownloadError");
 
 const DownloadOptionSchema = z
   .object({
@@ -16,10 +16,10 @@ const DownloadOptionSchema = z
     savesSpace: z.boolean(),
     isAboveLimit: z.boolean().default(false).openapi({
       description:
-        'Whether it is above the quality the asker’s downloads are held to; asking for it saves a copy at that quality instead',
+        "Whether it is above the quality the asker’s downloads are held to; asking for it saves a copy at that quality instead",
     }),
   })
-  .openapi('DownloadOption');
+  .openapi("DownloadOption");
 
 const DownloadOfferSchema = z
   .object({
@@ -28,9 +28,9 @@ const DownloadOfferSchema = z
     episodes: z.number().int().positive(),
     options: z.array(DownloadOptionSchema),
   })
-  .openapi('DownloadOffer');
+  .openapi("DownloadOffer");
 
-const DownloadListSchema = z.object({ downloads: z.array(DownloadSchema) }).openapi('DownloadList');
+const DownloadListSchema = z.object({ downloads: z.array(DownloadSchema) }).openapi("DownloadList");
 
 const HoldingSchema = z
   .object({
@@ -38,53 +38,53 @@ const HoldingSchema = z
     quality: DownloadQualitySchema,
     heldAt: z.string().datetime(),
   })
-  .openapi('DownloadHolding');
+  .openapi("DownloadHolding");
 
 const HoldingListSchema = z
   .object({ holdings: z.array(HoldingSchema) })
-  .openapi('DownloadHoldingList');
+  .openapi("DownloadHoldingList");
 
 const offerDownloadRoute = createRoute({
-  method: 'post',
-  path: '/api/media/{mediaId}/downloads/offer',
-  tags: ['Downloads'],
-  summary: 'What could be downloaded, what each would cost, and what this device would have to do',
+  method: "post",
+  path: "/api/media/{mediaId}/downloads/offer",
+  tags: ["Downloads"],
+  summary: "What could be downloaded, what each would cost, and what this device would have to do",
   request: {
     params: z.object({ mediaId: z.string().uuid() }),
     body: {
-      content: { 'application/json': { schema: z.object({ deviceProfile: DeviceProfileSchema }) } },
+      content: { "application/json": { schema: z.object({ deviceProfile: DeviceProfileSchema }) } },
     },
   },
   responses: {
     200: {
-      description: 'What is on offer',
-      content: { 'application/json': { schema: DownloadOfferSchema } },
+      description: "What is on offer",
+      content: { "application/json": { schema: DownloadOfferSchema } },
     },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
     403: {
-      description: 'This account’s role does not include saving copies',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "This account’s role does not include saving copies",
+      content: { "application/json": { schema: DownloadError } },
     },
     404: {
-      description: 'No such media item',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "No such media item",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const askForDownloadRoute = createRoute({
-  method: 'post',
-  path: '/api/media/{mediaId}/downloads',
-  tags: ['Downloads'],
-  summary: 'Ask for a file to be prepared',
+  method: "post",
+  path: "/api/media/{mediaId}/downloads",
+  tags: ["Downloads"],
+  summary: "Ask for a file to be prepared",
   request: {
     params: z.object({ mediaId: z.string().uuid() }),
     body: {
       content: {
-        'application/json': {
+        "application/json": {
           schema: z.object({
             quality: DownloadQualitySchema,
             audioLanguages: z.array(z.string()).optional(),
@@ -95,34 +95,34 @@ const askForDownloadRoute = createRoute({
   },
   responses: {
     200: {
-      description: 'What is being prepared, and how far along it is',
-      content: { 'application/json': { schema: DownloadSchema } },
+      description: "What is being prepared, and how far along it is",
+      content: { "application/json": { schema: DownloadSchema } },
     },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
     403: {
-      description: 'This account’s role does not include saving copies',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "This account’s role does not include saving copies",
+      content: { "application/json": { schema: DownloadError } },
     },
     404: {
-      description: 'No such media item',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "No such media item",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const offerSeriesRoute = createRoute({
-  method: 'post',
-  path: '/api/series/{seriesId}/downloads/offer',
-  tags: ['Downloads'],
-  summary: 'What a programme, or the episodes of it chosen, would cost, added up across them',
+  method: "post",
+  path: "/api/series/{seriesId}/downloads/offer",
+  tags: ["Downloads"],
+  summary: "What a programme, or the episodes of it chosen, would cost, added up across them",
   request: {
     params: z.object({ seriesId: z.string() }),
     body: {
       content: {
-        'application/json': {
+        "application/json": {
           schema: z.object({
             deviceProfile: DeviceProfileSchema,
             mediaIds: z.array(z.string()).optional(),
@@ -133,34 +133,34 @@ const offerSeriesRoute = createRoute({
   },
   responses: {
     200: {
-      description: 'What is on offer',
-      content: { 'application/json': { schema: DownloadOfferSchema } },
+      description: "What is on offer",
+      content: { "application/json": { schema: DownloadOfferSchema } },
     },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
     403: {
-      description: 'This account’s role does not include saving copies',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "This account’s role does not include saving copies",
+      content: { "application/json": { schema: DownloadError } },
     },
     404: {
-      description: 'No such programme',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "No such programme",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const askForSeriesRoute = createRoute({
-  method: 'post',
-  path: '/api/series/{seriesId}/downloads',
-  tags: ['Downloads'],
-  summary: 'Ask for every episode of a programme, or the ones chosen, to be prepared',
+  method: "post",
+  path: "/api/series/{seriesId}/downloads",
+  tags: ["Downloads"],
+  summary: "Ask for every episode of a programme, or the ones chosen, to be prepared",
   request: {
     params: z.object({ seriesId: z.string() }),
     body: {
       content: {
-        'application/json': {
+        "application/json": {
           schema: z.object({
             quality: DownloadQualitySchema,
             audioLanguages: z.array(z.string()).optional(),
@@ -172,175 +172,175 @@ const askForSeriesRoute = createRoute({
   },
   responses: {
     200: {
-      description: 'What was queued',
-      content: { 'application/json': { schema: DownloadListSchema } },
+      description: "What was queued",
+      content: { "application/json": { schema: DownloadListSchema } },
     },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
     403: {
-      description: 'This account’s role does not include saving copies',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "This account’s role does not include saving copies",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const pauseDownloadRoute = createRoute({
-  method: 'post',
-  path: '/api/downloads/{id}/pause',
-  tags: ['Downloads'],
-  summary: 'Stop preparing this for now, keeping what is done',
+  method: "post",
+  path: "/api/downloads/{id}/pause",
+  tags: ["Downloads"],
+  summary: "Stop preparing this for now, keeping what is done",
   request: { params: z.object({ id: z.string().uuid() }) },
   responses: {
-    204: { description: 'Paused' },
+    204: { description: "Paused" },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const resumeDownloadRoute = createRoute({
-  method: 'post',
-  path: '/api/downloads/{id}/resume',
-  tags: ['Downloads'],
-  summary: 'Carry on preparing this from where it stopped',
+  method: "post",
+  path: "/api/downloads/{id}/resume",
+  tags: ["Downloads"],
+  summary: "Carry on preparing this from where it stopped",
   request: { params: z.object({ id: z.string().uuid() }) },
   responses: {
-    204: { description: 'Resumed' },
+    204: { description: "Resumed" },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
     403: {
-      description: 'This account’s role does not include saving copies',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "This account’s role does not include saving copies",
+      content: { "application/json": { schema: DownloadError } },
     },
     404: {
-      description: 'Nothing is kept under that name, or it is of something refused this viewer',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nothing is kept under that name, or it is of something refused this viewer",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const listDownloadsRoute = createRoute({
-  method: 'get',
-  path: '/api/downloads',
-  tags: ['Downloads'],
-  summary: 'Everything this viewer has asked for, and how far along each is',
+  method: "get",
+  path: "/api/downloads",
+  tags: ["Downloads"],
+  summary: "Everything this viewer has asked for, and how far along each is",
   responses: {
     200: {
-      description: 'What has been asked for',
-      content: { 'application/json': { schema: DownloadListSchema } },
+      description: "What has been asked for",
+      content: { "application/json": { schema: DownloadListSchema } },
     },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const forgetDownloadRoute = createRoute({
-  method: 'delete',
-  path: '/api/downloads/{id}',
-  tags: ['Downloads'],
-  summary: 'Stop keeping a prepared file on the server',
+  method: "delete",
+  path: "/api/downloads/{id}",
+  tags: ["Downloads"],
+  summary: "Stop keeping a prepared file on the server",
   request: { params: z.object({ id: z.string().uuid() }) },
   responses: {
-    204: { description: 'Forgotten' },
+    204: { description: "Forgotten" },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const readDownloadRoute = createRoute({
-  method: 'get',
-  path: '/api/downloads/{id}/file',
-  tags: ['Downloads'],
-  summary: 'Fetch a prepared file, or save it where a browser saves files',
+  method: "get",
+  path: "/api/downloads/{id}/file",
+  tags: ["Downloads"],
+  summary: "Fetch a prepared file, or save it where a browser saves files",
   request: {
     params: z.object({ id: z.string().uuid() }),
     query: z.object({
       save: z
-        .enum(['1'])
+        .enum(["1"])
         .optional()
-        .openapi({ description: 'Send it as an attachment, named for what it is' }),
+        .openapi({ description: "Send it as an attachment, named for what it is" }),
     }),
   },
   responses: {
-    200: { description: 'The file' },
+    200: { description: "The file" },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
     403: {
-      description: 'This account’s role does not include saving copies',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "This account’s role does not include saving copies",
+      content: { "application/json": { schema: DownloadError } },
     },
     404: {
-      description: 'Nothing prepared under that name',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nothing prepared under that name",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const listHoldingsRoute = createRoute({
-  method: 'get',
-  path: '/api/downloads/holdings',
-  tags: ['Downloads'],
-  summary: 'What this viewer’s devices say they are holding',
+  method: "get",
+  path: "/api/downloads/holdings",
+  tags: ["Downloads"],
+  summary: "What this viewer’s devices say they are holding",
   responses: {
     200: {
-      description: 'What is held',
-      content: { 'application/json': { schema: HoldingListSchema } },
+      description: "What is held",
+      content: { "application/json": { schema: HoldingListSchema } },
     },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const holdDownloadRoute = createRoute({
-  method: 'put',
-  path: '/api/media/{mediaId}/holdings',
-  tags: ['Downloads'],
-  summary: 'Say this device now holds a copy',
+  method: "put",
+  path: "/api/media/{mediaId}/holdings",
+  tags: ["Downloads"],
+  summary: "Say this device now holds a copy",
   request: {
     params: z.object({ mediaId: z.string().uuid() }),
     body: {
-      content: { 'application/json': { schema: z.object({ quality: DownloadQualitySchema }) } },
+      content: { "application/json": { schema: z.object({ quality: DownloadQualitySchema }) } },
     },
   },
   responses: {
-    204: { description: 'Recorded' },
+    204: { description: "Recorded" },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
     403: {
-      description: 'This account’s role does not include saving copies',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "This account’s role does not include saving copies",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });
 
 const releaseDownloadRoute = createRoute({
-  method: 'delete',
-  path: '/api/media/{mediaId}/holdings/{quality}',
-  tags: ['Downloads'],
-  summary: 'Say this device no longer holds a copy',
+  method: "delete",
+  path: "/api/media/{mediaId}/holdings/{quality}",
+  tags: ["Downloads"],
+  summary: "Say this device no longer holds a copy",
   request: {
     params: z.object({ mediaId: z.string().uuid(), quality: DownloadQualitySchema }),
   },
   responses: {
-    204: { description: 'Recorded' },
+    204: { description: "Recorded" },
     401: {
-      description: 'Nobody is signed in',
-      content: { 'application/json': { schema: DownloadError } },
+      description: "Nobody is signed in",
+      content: { "application/json": { schema: DownloadError } },
     },
   },
 });

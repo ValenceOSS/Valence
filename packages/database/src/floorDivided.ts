@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+import { sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
 
 /**
  * Divides one number by another and rounds down to a whole number, which is what dividing two

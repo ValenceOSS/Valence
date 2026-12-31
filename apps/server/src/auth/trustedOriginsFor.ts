@@ -1,6 +1,6 @@
-import { ownOrigins } from '@ValenceServer/env/ownOrigins';
+import { ownOrigins } from "@ValenceServer/env/ownOrigins";
 
-const THE_DESKTOP_CLIENT = 'valence://app';
+const THE_DESKTOP_CLIENT = "valence://app";
 
 type TrustedOriginsOptions = {
   configured: readonly string[];

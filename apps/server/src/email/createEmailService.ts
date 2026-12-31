@@ -1,24 +1,24 @@
-import { createHash, randomUUID } from 'node:crypto';
-import { BrandSettingsSchema, NO_BRAND } from '@ValenceContracts/schemas/Brand';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
-import { composeLinkEmail } from './composeLinkEmail';
-import { composeTestEmail } from './composeTestEmail';
-import { applyEmailChange } from './applyEmailChange';
-import { describeEmailSetup } from './describeEmailSetup';
-import { createSendLimiter } from './createSendLimiter';
-import { describeSendFailure } from './describeSendFailure';
-import { openSmtpTransport } from './openSmtpTransport';
-import { readEmailConnection } from './readEmailConnection';
-import { renderEmail } from './renderEmail';
-import type { EmailKind } from '@ValenceContracts/schemas/EmailSend';
-import type { SettingsStore } from '@ValenceServer/settings/ServerSettings';
-import type { Logger } from '@ValenceServer/logging/Logger';
-import type { EmailConnection, EmailEnvironment, SmtpServer } from './EmailConnection';
-import type { EmailContent } from './EmailContent';
-import type { EmailSendStore } from './EmailSendStore';
-import type { EmailOutcome, EmailService, LinkEmail } from './EmailService';
-import type { MailTransport } from './MailTransport';
+import { createHash, randomUUID } from "node:crypto";
+import { BrandSettingsSchema, NO_BRAND } from "@ValenceContracts/schemas/Brand";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
+import { composeLinkEmail } from "./composeLinkEmail";
+import { composeTestEmail } from "./composeTestEmail";
+import { applyEmailChange } from "./applyEmailChange";
+import { describeEmailSetup } from "./describeEmailSetup";
+import { createSendLimiter } from "./createSendLimiter";
+import { describeSendFailure } from "./describeSendFailure";
+import { openSmtpTransport } from "./openSmtpTransport";
+import { readEmailConnection } from "./readEmailConnection";
+import { renderEmail } from "./renderEmail";
+import type { EmailKind } from "@ValenceContracts/schemas/EmailSend";
+import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
+import type { Logger } from "@ValenceServer/logging/Logger";
+import type { EmailConnection, EmailEnvironment, SmtpServer } from "./EmailConnection";
+import type { EmailContent } from "./EmailContent";
+import type { EmailSendStore } from "./EmailSendStore";
+import type { EmailOutcome, EmailService, LinkEmail } from "./EmailService";
+import type { MailTransport } from "./MailTransport";
 
 const SENDS_PER_SECOND = 10;
 
@@ -28,7 +28,7 @@ type CreateEmailServiceOptions = {
   settings: SettingsStore;
   sends: EmailSendStore;
   environment: EmailEnvironment;
-  log: Pick<Logger, 'info' | 'warn'>;
+  log: Pick<Logger, "info" | "warn">;
   openTransport?: (server: SmtpServer) => MailTransport;
   waitTurn?: () => Promise<void>;
   timeZone?: string;
@@ -52,7 +52,7 @@ const createEmailService = ({
   waitTurn = createSendLimiter(SENDS_PER_SECOND),
   timeZone,
 }: CreateEmailServiceOptions): EmailService => {
-  const isFromEnvironment = environment.smtpUrl.trim() !== '';
+  const isFromEnvironment = environment.smtpUrl.trim() !== "";
   const inFlight = new Map<string, Promise<EmailOutcome>>();
   let open: { key: string; transport: MailTransport } | null = null;
 
@@ -94,13 +94,13 @@ const createEmailService = ({
     content: (server: string) => EmailContent,
   ): Promise<EmailOutcome> => {
     if (await sends.wasSent(idempotencyKey)) {
-      return { kind: 'sent' };
+      return { kind: "sent" };
     }
 
-    const server = connection.fromName === '' ? connection.host : connection.fromName;
+    const server = connection.fromName === "" ? connection.host : connection.fromName;
     const brand = BrandSettingsSchema.catch(NO_BRAND).parse((await settings.read()).brand);
     const { subject, text, html } = renderEmail(content(server), server, brand);
-    const messageId = `<${createHash('sha256').update(idempotencyKey).digest('hex')}@${connection.fromAddress.split('@')[1] ?? connection.host}>`;
+    const messageId = `<${createHash("sha256").update(idempotencyKey).digest("hex")}@${connection.fromAddress.split("@")[1] ?? connection.host}>`;
 
     try {
       await waitTurn();
@@ -118,16 +118,16 @@ const createEmailService = ({
         connection.host,
       );
 
-      log.warn('server', `email ${kind} to ${to} failed: ${problem.message}`);
+      log.warn("server", `email ${kind} to ${to} failed: ${problem.message}`);
       await sends.record({ kind, recipient: to, idempotencyKey, failure: problem });
 
-      return { kind: 'failed', problem };
+      return { kind: "failed", problem };
     }
 
-    log.info('server', `email ${kind} sent to ${to}`);
+    log.info("server", `email ${kind} sent to ${to}`);
     await sends.record({ kind, recipient: to, idempotencyKey, failure: null });
 
-    return { kind: 'sent' };
+    return { kind: "sent" };
   };
 
   const once = (idempotencyKey: string, send: () => Promise<EmailOutcome>) => {
@@ -147,12 +147,12 @@ const createEmailService = ({
   };
 
   const sendLink = (
-    kind: 'setupLink' | 'passwordReset',
+    kind: "setupLink" | "passwordReset",
     { to, name, url, expiresAt, idempotencyKey }: LinkEmail,
   ): Promise<EmailOutcome> =>
     once(idempotencyKey, async () => {
       const state = await readConnection();
-      const isWanted = kind === 'setupLink' ? state.sendsSetupLinks : state.sendsPasswordResets;
+      const isWanted = kind === "setupLink" ? state.sendsSetupLinks : state.sendsPasswordResets;
 
       if (
         !state.isEnabled ||
@@ -160,7 +160,7 @@ const createEmailService = ({
         state.connection === null ||
         to.toLowerCase().endsWith(`@${NO_EMAIL_DOMAIN}`)
       ) {
-        return { kind: 'off' };
+        return { kind: "off" };
       }
 
       return deliver(kind, to, idempotencyKey, state.connection, (server) =>
@@ -171,26 +171,26 @@ const createEmailService = ({
   return {
     isOn: async (purpose) => {
       const state = await readConnection();
-      const isWanted = purpose === 'setupLinks' ? state.sendsSetupLinks : state.sendsPasswordResets;
+      const isWanted = purpose === "setupLinks" ? state.sendsSetupLinks : state.sendsPasswordResets;
 
       return state.isEnabled && isWanted && state.connection !== null;
     },
 
-    sendSetupLink: (email) => sendLink('setupLink', email),
+    sendSetupLink: (email) => sendLink("setupLink", email),
 
-    sendPasswordReset: (email) => sendLink('passwordReset', email),
+    sendPasswordReset: (email) => sendLink("passwordReset", email),
 
     sendTest: async (to) => {
       const { connection } = await readConnection();
 
       if (connection === null) {
         return {
-          kind: 'failed',
-          problem: toMessage('server.email.createEmailService.thereIsNoMailServer'),
+          kind: "failed",
+          problem: toMessage("server.email.createEmailService.thereIsNoMailServer"),
         };
       }
 
-      return deliver('test', to, `test:${randomUUID()}`, connection, composeTestEmail);
+      return deliver("test", to, `test:${randomUUID()}`, connection, composeTestEmail);
     },
 
     setup: async () =>

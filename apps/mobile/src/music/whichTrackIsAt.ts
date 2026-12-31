@@ -1,5 +1,5 @@
-import { AudioQualitySchema } from '@ValenceContracts/schemas/Music';
-import type { AudioQuality } from '@ValenceContracts/schemas/Music';
+import { AudioQualitySchema } from "@ValenceContracts/schemas/Music";
+import type { AudioQuality } from "@ValenceContracts/schemas/Music";
 
 const STREAMED = /\/api\/music\/tracks\/([0-9a-f-]{36})\/stream(?:\?quality=([a-z]+))?/;
 
@@ -17,14 +17,14 @@ const whichTrackIsAt = (src: string): { trackId: string; quality: AudioQuality }
   const streamed = STREAMED.exec(src);
 
   if (streamed?.[1] !== undefined) {
-    const quality = AudioQualitySchema.safeParse(streamed[2] ?? 'lossless');
+    const quality = AudioQualitySchema.safeParse(streamed[2] ?? "lossless");
 
-    return { trackId: streamed[1], quality: quality.success ? quality.data : 'lossless' };
+    return { trackId: streamed[1], quality: quality.success ? quality.data : "lossless" };
   }
 
   const kept = KEPT.exec(src);
 
-  return kept?.[1] === undefined ? null : { trackId: kept[1], quality: 'high' };
+  return kept?.[1] === undefined ? null : { trackId: kept[1], quality: "high" };
 };
 
 export { whichTrackIsAt };

@@ -1,38 +1,38 @@
-import { useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
+import { useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
 import {
   ArrowRight as ArrowRightIcon,
   ChevronLeft as ChevronLeftIcon,
   LogOut as LogOutIcon,
-} from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { OtpInput } from '@ValenceLabs/core/components/OtpInput/OtpInput';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { FaceTileRing } from '@ValenceScreens/components/FaceTileRing/FaceTileRing';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
-import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
-import { sayWhoseProfiles } from '@ValenceClient/profiles/sayWhoseProfiles';
-import type { ProfileChoice } from '@ValenceClient/profiles/chooseProfile';
-import { lightsOfAColour } from '@ValenceScreens/library/lightsOfAColour';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ChoosingStep } from '@ValenceClient/profiles/ChoosingStep';
-import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
-import type { WhoIsWatchingProps } from '@ValenceScreens/components/WhoIsWatching/WhoIsWatching.types';
-import { t } from '@ValenceI18n/t';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
+} from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { OtpInput } from "@ValenceLabs/core/components/OtpInput/OtpInput";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { FaceTileRing } from "@ValenceScreens/components/FaceTileRing/FaceTileRing";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { chooseProfile } from "@ValenceClient/profiles/chooseProfile";
+import { checkThePassword } from "@ValenceClient/profiles/checkThePassword";
+import { sayWhoseProfiles } from "@ValenceClient/profiles/sayWhoseProfiles";
+import type { ProfileChoice } from "@ValenceClient/profiles/chooseProfile";
+import { lightsOfAColour } from "@ValenceScreens/library/lightsOfAColour";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ChoosingStep } from "@ValenceClient/profiles/ChoosingStep";
+import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
+import type { WhoIsWatchingProps } from "@ValenceScreens/components/WhoIsWatching/WhoIsWatching.types";
+import { t } from "@ValenceI18n/t";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
 
-const ARRIVING = '[html[data-face-arriving]_&]:opacity-0';
+const ARRIVING = "[html[data-face-arriving]_&]:opacity-0";
 
 /**
  * Asks who is watching on this device, once somebody has signed in to an account more than one
@@ -62,12 +62,12 @@ const WhoIsWatching = ({
   const [step, setStep] = useState<ChoosingStep>(() => {
     const picked = profiles.find((profile) => profile.id === askingFor);
 
-    return picked?.hasPin === true ? { kind: 'pin', profile: picked } : { kind: 'faces' };
+    return picked?.hasPin === true ? { kind: "pin", profile: picked } : { kind: "faces" };
   });
-  const [pin, setPin] = useState('');
+  const [pin, setPin] = useState("");
   const choosing = useChoosingAPin();
   const [wrongs, setWrongs] = useState(0);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [hasThePassword, setHasThePassword] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
@@ -78,9 +78,9 @@ const WhoIsWatching = ({
   const clear = () => {
     passwordTurn.current += 1;
     setIsAsking(false);
-    setPin('');
+    setPin("");
     choosing.reset();
-    setPassword('');
+    setPassword("");
     setHasThePassword(false);
     setProblem(null);
   };
@@ -88,35 +88,35 @@ const WhoIsWatching = ({
   const settle = (profile: ViewerProfile, choice: ProfileChoice, hadAPin: boolean) => {
     setIsAsking(false);
 
-    if (choice.kind !== 'chosen' && hadAPin) {
+    if (choice.kind !== "chosen" && hadAPin) {
       setWrongs((made) => made + 1);
       choosing.reset();
     }
 
     switch (choice.kind) {
-      case 'chosen':
+      case "chosen":
         onChosen(choice.profile);
         break;
-      case 'needsPin':
-        setStep({ kind: 'pin', profile });
-        setPin('');
+      case "needsPin":
+        setStep({ kind: "pin", profile });
+        setPin("");
         setProblem(choice.reason);
         break;
-      case 'needsNewPin':
+      case "needsNewPin":
         clear();
-        setStep({ kind: 'newPin', profile, why: choice.reason });
+        setStep({ kind: "newPin", profile, why: choice.reason });
         break;
-      case 'needsPassword':
+      case "needsPassword":
         clear();
-        setStep({ kind: 'forgot', profile, why: choice.reason });
+        setStep({ kind: "forgot", profile, why: choice.reason });
         break;
-      case 'waiting':
-      case 'refused':
-        setPin('');
+      case "waiting":
+      case "refused":
+        setPin("");
         setProblem(choice.reason);
 
-        if (step.kind === 'forgot') {
-          setPassword('');
+        if (step.kind === "forgot") {
+          setPassword("");
           setHasThePassword(false);
         }
         break;
@@ -165,7 +165,7 @@ const WhoIsWatching = ({
     setWrongs(0);
 
     if (profile.hasPin) {
-      setStep({ kind: 'pin', profile });
+      setStep({ kind: "pin", profile });
 
       return;
     }
@@ -173,19 +173,19 @@ const WhoIsWatching = ({
     void ask(profile, {});
   };
 
-  const chosen = step.kind === 'faces' ? null : step.profile;
+  const chosen = step.kind === "faces" ? null : step.profile;
   const lit = chosen ?? profiles.find((profile) => profile.id === pointed) ?? null;
-  const isSettingAPin = step.kind === 'newPin' || step.kind === 'forgot';
-  const asksThePassword = step.kind === 'forgot' && !hasThePassword;
+  const isSettingAPin = step.kind === "newPin" || step.kind === "forgot";
+  const asksThePassword = step.kind === "forgot" && !hasThePassword;
   const shown =
-    problem ?? (choosing.isMismatched ? t('screens.whoIsWatching.thosePinsDoNotMatch') : null);
+    problem ?? (choosing.isMismatched ? t("screens.whoIsWatching.thosePinsDoNotMatch") : null);
 
   const misses = wrongs + choosing.misses;
   const pinLabel = !isSettingAPin
-    ? t('screens.whoIsWatching.pin')
+    ? t("screens.whoIsWatching.pin")
     : choosing.isAgain
-      ? t('screens.whoIsWatching.typeThePinAgain')
-      : t('screens.whoIsWatching.newPin');
+      ? t("screens.whoIsWatching.typeThePinAgain")
+      : t("screens.whoIsWatching.newPin");
   const rise = (delay: number) => ({
     initial: { opacity: 0, y: prefersReducedMotion === true ? 0 : 18 },
     animate: { opacity: 1, y: 0 },
@@ -246,16 +246,16 @@ const WhoIsWatching = ({
                       pick(profile);
                     }}
                     className={cn(
-                      '[&>.v-btn-text]:w-full',
-                      profiles.length <= 6 ? 'w-28 sm:w-36 lg:w-40' : 'w-24 sm:w-28 lg:w-32',
+                      "[&>.v-btn-text]:w-full",
+                      profiles.length <= 6 ? "w-28 sm:w-36 lg:w-40" : "w-24 sm:w-28 lg:w-32",
                     )}
                   >
                     <span className="flex w-full flex-col-reverse gap-3">
                       <span className="flex w-full flex-col items-center gap-0.5">
                         <span
                           className={cn(
-                            'w-full truncate text-center text-sm font-medium transition-colors duration-200 sm:text-base',
-                            pointed === profile.id ? 'text-text' : 'text-muted',
+                            "w-full truncate text-center text-sm font-medium transition-colors duration-200 sm:text-base",
+                            pointed === profile.id ? "text-text" : "text-muted",
                           )}
                         >
                           {profile.name}
@@ -263,7 +263,7 @@ const WhoIsWatching = ({
 
                         {profile.needsAPin === true ? (
                           <span aria-hidden className="text-xs text-muted">
-                            {t('screens.profileFace.pinSetupRequired')}
+                            {t("screens.profileFace.pinSetupRequired")}
                           </span>
                         ) : null}
                       </span>
@@ -274,8 +274,8 @@ const WhoIsWatching = ({
                         {...(prefersReducedMotion === true ? {} : { whileTap: { scale: 0.97 } })}
                         data-face-lands={profile.id === arriving ? true : undefined}
                         className={cn(
-                          'relative block w-full',
-                          profile.id === arriving ? ARRIVING : '',
+                          "relative block w-full",
+                          profile.id === arriving ? ARRIVING : "",
                         )}
                       >
                         <FaceTileRing isLit={pointed === profile.id}>
@@ -311,7 +311,7 @@ const WhoIsWatching = ({
                 disabled={isAsking}
                 onClick={onSignOut}
               >
-                {t('common.signOut')}
+                {t("common.signOut")}
               </Button>
             </motion.div>
           </motion.div>
@@ -322,7 +322,7 @@ const WhoIsWatching = ({
                 layoutId={`chosen-${round.toString()}-${chosen.id}`}
                 transition={move}
                 data-face-lands={chosen.id === arriving ? true : undefined}
-                className={cn('block shrink-0', chosen.id === arriving ? ARRIVING : '')}
+                className={cn("block shrink-0", chosen.id === arriving ? ARRIVING : "")}
               >
                 <FaceTileRing className="w-28 sm:w-32">
                   <ProfileFace
@@ -337,24 +337,24 @@ const WhoIsWatching = ({
                 {...rise(0.08)}
                 className="min-w-0 text-3xl font-semibold break-words text-text sm:text-4xl"
               >
-                {step.kind === 'newPin' ? t('screens.whoIsWatching.choosePin') : chosen.name}
+                {step.kind === "newPin" ? t("screens.whoIsWatching.choosePin") : chosen.name}
               </motion.h1>
             </div>
 
-            {step.kind === 'newPin' ? (
+            {step.kind === "newPin" ? (
               <p className="max-w-md text-base text-pretty text-muted">{step.why}</p>
             ) : asksThePassword ? (
               <p className="max-w-md text-base text-muted">
                 {step.why ??
-                  t('screens.whoIsWatching.enterThePasswordToChoose', { name: chosen.name })}
+                  t("screens.whoIsWatching.enterThePasswordToChoose", { name: chosen.name })}
               </p>
             ) : null}
 
             <motion.div
               key={
                 asksThePassword
-                  ? 'password'
-                  : `${step.kind}-${choosing.isAgain ? 'again' : 'first'}`
+                  ? "password"
+                  : `${step.kind}-${choosing.isAgain ? "again" : "first"}`
               }
               {...rise(0.14)}
               className="flex w-full flex-col items-center gap-4"
@@ -362,24 +362,24 @@ const WhoIsWatching = ({
               {asksThePassword ? (
                 <form
                   noValidate
-                  aria-label={t('common.password')}
+                  aria-label={t("common.password")}
                   className="flex w-full flex-col gap-4 text-start"
                   onSubmit={(event) => {
                     event.preventDefault();
 
-                    if (password !== '' && !isAsking) {
+                    if (password !== "" && !isAsking) {
                       void takeThePassword(chosen);
                     }
                   }}
                 >
                   <Field
-                    label={t('common.password')}
+                    label={t("common.password")}
                     hideLabel
                     {...(problem === null ? {} : { error: problem })}
                   >
                     <Input
                       type="password"
-                      placeholder={t('common.password')}
+                      placeholder={t("common.password")}
                       autoFocus
                       value={password}
                       onValueChange={(typed) => {
@@ -393,10 +393,10 @@ const WhoIsWatching = ({
                           variant="primary"
                           size="sm"
                           icon={ArrowRightIcon}
-                          label={t('common.continue')}
+                          label={t("common.continue")}
                           tooltip={false}
                           morph={false}
-                          disabled={password === ''}
+                          disabled={password === ""}
                           loading={isAsking}
                         />
                       }
@@ -411,7 +411,7 @@ const WhoIsWatching = ({
                     : {
                         initial: { x: 0 },
                         animate: { x: [0, -10, 10, -6, 6, 0] },
-                        transition: { duration: 0.4, ease: 'easeOut' },
+                        transition: { duration: 0.4, ease: "easeOut" },
                       })}
                 >
                   <Field
@@ -447,7 +447,7 @@ const WhoIsWatching = ({
                         if (newPin !== null) {
                           void ask(
                             chosen,
-                            step.kind === 'forgot' ? { password, newPin } : { newPin },
+                            step.kind === "forgot" ? { password, newPin } : { newPin },
                           );
                         }
                       }}
@@ -459,7 +459,7 @@ const WhoIsWatching = ({
 
             <motion.div {...rise(0.22)}>
               <ButtonGroup
-                label={t('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
+                label={t("screens.profileGate.passkeyFirst.otherWaysToSignIn")}
                 variant="secondary"
               >
                 <Button
@@ -470,23 +470,23 @@ const WhoIsWatching = ({
                   onClick={() => {
                     clear();
                     setRound((was) => was + 1);
-                    setStep({ kind: 'faces' });
+                    setStep({ kind: "faces" });
                   }}
                 >
-                  {t('common.changeProfile')}
+                  {t("common.changeProfile")}
                 </Button>
 
-                {step.kind === 'pin' ? (
+                {step.kind === "pin" ? (
                   <Button
                     variant="secondary"
                     size="sm"
                     morph={false}
                     onClick={() => {
                       clear();
-                      setStep({ kind: 'forgot', profile: chosen });
+                      setStep({ kind: "forgot", profile: chosen });
                     }}
                   >
-                    {t('screens.whoIsWatching.forgotThePin')}
+                    {t("screens.whoIsWatching.forgotThePin")}
                   </Button>
                 ) : null}
               </ButtonGroup>
@@ -498,6 +498,6 @@ const WhoIsWatching = ({
   );
 };
 
-WhoIsWatching.displayName = 'WhoIsWatching';
+WhoIsWatching.displayName = "WhoIsWatching";
 
 export { WhoIsWatching };

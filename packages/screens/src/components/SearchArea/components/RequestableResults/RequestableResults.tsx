@@ -1,11 +1,11 @@
-import { useDiscoverSearch } from '@ValenceClient/requests/useDiscoverSearch';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { SearchSkeletons } from '@ValenceScreens/components/SearchArea/components/SearchSkeletons/SearchSkeletons';
-import { DiscoverResults } from '@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults';
-import type { RequestableResultsProps } from './RequestableResults.types';
-import { t } from '@ValenceI18n/t';
+import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { SearchSkeletons } from "@ValenceScreens/components/SearchArea/components/SearchSkeletons/SearchSkeletons";
+import { DiscoverResults } from "@ValenceScreens/components/RequestsPage/components/DiscoverResults/DiscoverResults";
+import type { RequestableResultsProps } from "./RequestableResults.types";
+import { t } from "@ValenceI18n/t";
 
-const EVERY_KIND = ['films', 'shows', 'artists', 'books'] as const;
+const EVERY_KIND = ["films", "shows", "artists", "books"] as const;
 
 /**
  * What the catalogues found for a search that is not in the library yet, beneath what the library
@@ -28,7 +28,7 @@ const RequestableResults = ({
   className,
 }: RequestableResultsProps) => {
   const found = useDiscoverSearch(query);
-  const has = (kind: 'films' | 'shows' | 'artists' | 'books') =>
+  const has = (kind: "films" | "shows" | "artists" | "books") =>
     (kinds === undefined || kinds.has(kind)) && found[kind].length > 0;
 
   const coming = found.isPending
@@ -42,11 +42,11 @@ const RequestableResults = ({
 
   return (
     <section
-      aria-label={t('common.whatThereIsToAskFor')}
-      className={cn('flex flex-col gap-6 border-t border-line pt-8', className)}
+      aria-label={t("common.whatThereIsToAskFor")}
+      className={cn("flex flex-col gap-6 border-t border-line pt-8", className)}
     >
       <h2 className="font-display text-2xl font-medium tracking-tight text-text">
-        {t('common.whatThereIsToAskFor')}
+        {t("common.whatThereIsToAskFor")}
       </h2>
 
       {isEmpty ? null : (
@@ -59,12 +59,12 @@ const RequestableResults = ({
       )}
 
       {coming.length === 0 ? null : (
-        <SearchSkeletons kinds={coming} titles={{ films: t('common.movies') }} />
+        <SearchSkeletons kinds={coming} titles={{ films: t("common.movies") }} />
       )}
     </section>
   );
 };
 
-RequestableResults.displayName = 'RequestableResults';
+RequestableResults.displayName = "RequestableResults";
 
 export { RequestableResults };

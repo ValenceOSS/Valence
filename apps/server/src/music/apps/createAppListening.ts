@@ -1,8 +1,8 @@
-import type { MusicNowPlaying } from '@ValenceContracts/schemas/MusicRemote';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { PresenceService } from '@ValenceServer/presence/PresenceService';
-import type { MusicDevices } from '@ValenceServer/music/createMusicDevices';
-import { APP_CLIENT_PREFIX } from './APP_CLIENT_PREFIX';
+import type { MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { PresenceService } from "@ValenceServer/presence/PresenceService";
+import type { MusicDevices } from "@ValenceServer/music/createMusicDevices";
+import { APP_CLIENT_PREFIX } from "./APP_CLIENT_PREFIX";
 
 type App = {
   appPasswordId: string;
@@ -17,8 +17,8 @@ type AppListening = {
 };
 
 type AppListeningOptions = {
-  presence: Pick<PresenceService, 'connect' | 'disconnect'>;
-  devices: Pick<MusicDevices, 'report'>;
+  presence: Pick<PresenceService, "connect" | "disconnect">;
+  devices: Pick<MusicDevices, "report">;
   now?: () => number;
   later?: (run: () => void, afterMs: number) => () => void;
 };
@@ -121,7 +121,7 @@ const createAppListening = ({
         isPlaying: true,
         volume: 1,
         isMuted: false,
-        quality: track.isLossless ? 'lossless' : 'high',
+        quality: track.isLossless ? "lossless" : "high",
         upNext: [],
         from: null,
         reportedAtMs: atMs,

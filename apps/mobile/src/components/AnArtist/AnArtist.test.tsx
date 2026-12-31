@@ -1,20 +1,20 @@
-import { fireEvent, render, userEvent } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { fetchArtist } from '@ValenceClient/music/fetchMusic';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { anAlbum } from '@ValenceMobile/testing/anAlbum';
-import { anArtist } from '@ValenceMobile/testing/anArtist';
-import { fetchArtistTopSongs } from '@ValenceClient/music/fetchArtistTopSongs';
-import { AnArtist } from './AnArtist';
+import { fireEvent, render, userEvent } from "@testing-library/react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { fetchArtist } from "@ValenceClient/music/fetchMusic";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { anAlbum } from "@ValenceMobile/testing/anAlbum";
+import { anArtist } from "@ValenceMobile/testing/anArtist";
+import { fetchArtistTopSongs } from "@ValenceClient/music/fetchArtistTopSongs";
+import { AnArtist } from "./AnArtist";
 
-jest.mock('@ValenceClient/music/fetchArtistTopSongs', () => ({
+jest.mock("@ValenceClient/music/fetchArtistTopSongs", () => ({
   fetchArtistTopSongs: jest.fn(() => Promise.resolve({ songs: [] })),
 }));
 
-jest.mock('@ValenceClient/music/fetchMusic', () => ({
-  ...jest.requireActual<object>('@ValenceClient/music/fetchMusic'),
+jest.mock("@ValenceClient/music/fetchMusic", () => ({
+  ...jest.requireActual<object>("@ValenceClient/music/fetchMusic"),
   fetchArtist: jest.fn(),
 }));
 
@@ -22,8 +22,8 @@ beforeEach(() => {
   installPlatform(aFakePlatform());
 });
 
-describe('AnArtist', () => {
-  it('shows the artist, their popular songs and their albums', async () => {
+describe("AnArtist", () => {
+  it("shows the artist, their popular songs and their albums", async () => {
     jest.mocked(fetchArtist).mockResolvedValue({
       artist: anArtist(),
       albums: [anAlbum()],
@@ -41,15 +41,15 @@ describe('AnArtist', () => {
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findAllByText('Sleep Token')).not.toHaveLength(0);
-    expect(drawn.getByText('Track 1')).toBeTruthy();
+    expect(await drawn.findAllByText("Sleep Token")).not.toHaveLength(0);
+    expect(drawn.getByText("Track 1")).toBeTruthy();
 
-    await userEvent.press(drawn.getByText('Even In Arcadia'));
+    await userEvent.press(drawn.getByText("Even In Arcadia"));
 
     expect(onAlbum).toHaveBeenCalledWith(anAlbum().id);
   });
 
-  it('says a top song they lack that somebody asked for already is requested', async () => {
+  it("says a top song they lack that somebody asked for already is requested", async () => {
     jest.mocked(fetchArtist).mockResolvedValue({
       artist: anArtist(),
       albums: [],
@@ -59,8 +59,8 @@ describe('AnArtist', () => {
     jest.mocked(fetchArtistTopSongs).mockResolvedValueOnce({
       songs: [
         {
-          title: 'Caramel',
-          album: 'Even In Arcadia',
+          title: "Caramel",
+          album: "Even In Arcadia",
           seconds: 300,
           previewUrl: null,
           coverUrl: null,
@@ -80,11 +80,11 @@ describe('AnArtist', () => {
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findByText('Caramel')).toBeTruthy();
-    expect(drawn.getByText('Requested')).toBeTruthy();
+    expect(await drawn.findByText("Caramel")).toBeTruthy();
+    expect(drawn.getByText("Requested")).toBeTruthy();
   });
 
-  it('lists only their most played songs on Deezer, those not held able to be left out', async () => {
+  it("lists only their most played songs on Deezer, those not held able to be left out", async () => {
     jest.mocked(fetchArtist).mockResolvedValue({
       artist: anArtist(),
       albums: [],
@@ -94,15 +94,15 @@ describe('AnArtist', () => {
     jest.mocked(fetchArtistTopSongs).mockResolvedValueOnce({
       songs: [
         {
-          title: 'Caramel',
-          album: 'Even In Arcadia',
+          title: "Caramel",
+          album: "Even In Arcadia",
           seconds: 300,
           previewUrl: null,
           coverUrl: null,
           track: null,
         },
         {
-          title: 'Track 2',
+          title: "Track 2",
           album: null,
           seconds: null,
           previewUrl: null,
@@ -122,18 +122,18 @@ describe('AnArtist', () => {
       { wrapper: CacheScope },
     );
 
-    expect(await drawn.findByText('Caramel')).toBeTruthy();
-    expect(drawn.getByText('Track 2')).toBeTruthy();
-    expect(drawn.queryByText('Track 1')).toBeNull();
-    expect(fetchArtistTopSongs).toHaveBeenCalledWith('Sleep Token', expect.anything());
+    expect(await drawn.findByText("Caramel")).toBeTruthy();
+    expect(drawn.getByText("Track 2")).toBeTruthy();
+    expect(drawn.queryByText("Track 1")).toBeNull();
+    expect(fetchArtistTopSongs).toHaveBeenCalledWith("Sleep Token", expect.anything());
 
     await fireEvent(
-      drawn.getByRole('switch', { name: 'Only songs in your library' }),
-      'valueChange',
+      drawn.getByRole("switch", { name: "Only songs in your library" }),
+      "valueChange",
       true,
     );
 
-    expect(drawn.queryByText('Caramel')).toBeNull();
-    expect(drawn.getByText('Track 2')).toBeTruthy();
+    expect(drawn.queryByText("Caramel")).toBeNull();
+    expect(drawn.getByText("Track 2")).toBeTruthy();
   });
 });

@@ -1,7 +1,7 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { joinedStretches } from './joinedStretches';
-import type { Stretch } from '@ValenceContracts/schemas/OnScreen';
-import type { HeardSong } from '@ValenceServer/transcoder/TranscoderClient';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { joinedStretches } from "./joinedStretches";
+import type { Stretch } from "@ValenceContracts/schemas/OnScreen";
+import type { HeardSong } from "@ValenceServer/transcoder/TranscoderClient";
 
 const CERTAIN = 24;
 

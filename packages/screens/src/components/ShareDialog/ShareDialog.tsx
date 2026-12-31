@@ -1,28 +1,28 @@
-import { useEffect, useState } from 'react';
-import { useCopied } from '@ValenceLabs/core/functions/useCopied';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogCover } from '@ValenceLabs/core/components/DialogCover/DialogCover';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { titleLogoUrl } from '@ValenceClient/library/titleLogoUrl';
-import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
-import { ShareLinkReady } from '@ValenceScreens/components/ShareDialog/components/ShareLinkReady/ShareLinkReady';
-import { SHARE_CAPS } from '@ValenceClient/sharing/SHARE_CAPS';
-import { SHARE_LASTS } from '@ValenceClient/sharing/SHARE_LASTS';
-import { newShareFor } from '@ValenceClient/sharing/newShareFor';
-import { createShare, shareAddress } from '@ValenceClient/sharing/fetchShares';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import type { ShareDialogProps } from './ShareDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { useCopied } from "@ValenceLabs/core/functions/useCopied";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogCover } from "@ValenceLabs/core/components/DialogCover/DialogCover";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
+import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
+import { ShareLinkReady } from "@ValenceScreens/components/ShareDialog/components/ShareLinkReady/ShareLinkReady";
+import { SHARE_CAPS } from "@ValenceClient/sharing/SHARE_CAPS";
+import { SHARE_LASTS } from "@ValenceClient/sharing/SHARE_LASTS";
+import { newShareFor } from "@ValenceClient/sharing/newShareFor";
+import { createShare, shareAddress } from "@ValenceClient/sharing/fetchShares";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import type { ShareDialogProps } from "./ShareDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One setting of the share, chosen from a short list.
@@ -65,7 +65,7 @@ const ShareChoice = ({
   </ListRow>
 );
 
-ShareChoice.displayName = 'ShareChoice';
+ShareChoice.displayName = "ShareChoice";
 
 /**
  * Hands out a link to something, and shows it once. The token is shown here and nowhere else ever
@@ -89,9 +89,9 @@ ShareChoice.displayName = 'ShareChoice';
  * @param origin - Where this server is reachable, which the link is written against.
  */
 const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => {
-  const [lasts, setLasts] = useState<string>('7');
-  const [cap, setCap] = useState<string>('any');
-  const [kind, setKind] = useState<'item' | 'series'>('item');
+  const [lasts, setLasts] = useState<string>("7");
+  const [cap, setCap] = useState<string>("any");
+  const [kind, setKind] = useState<"item" | "series">("item");
   const [link, setLink] = useState<string | null>(null);
   const [isWorking, setIsWorking] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
@@ -106,30 +106,30 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
     setLink(null);
     setRefusal(null);
     setIsUnlettered(false);
-    setKind('item');
+    setKind("item");
   }, [isOpen, subject]);
 
-  const media = subject?.kind === 'item' ? subject.media : null;
+  const media = subject?.kind === "item" ? subject.media : null;
   const isEpisode = media !== null && media.seriesId !== null;
 
   const named =
-    subject?.kind === 'series'
+    subject?.kind === "series"
       ? subject.title
-      : subject?.kind === 'book'
+      : subject?.kind === "book"
         ? subject.book.title
-        : (media?.seriesTitle ?? media?.title ?? 'this');
+        : (media?.seriesTitle ?? media?.title ?? "this");
 
   const backdrop =
-    subject?.kind === 'book'
+    subject?.kind === "book"
       ? subject.book.hasCover
         ? bookCoverUrl(subject.book.id)
         : null
       : media === null
         ? null
         : media.hasBackdrop
-          ? artworkUrl(media.id, 'backdrop')
+          ? artworkUrl(media.id, "backdrop")
           : media.hasPoster
-            ? artworkUrl(media.id, 'poster')
+            ? artworkUrl(media.id, "poster")
             : null;
 
   const isLettered = media !== null && media.hasLogo && !isUnlettered;
@@ -143,13 +143,13 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
     setRefusal(null);
 
     const made = await createShare(
-      newShareFor(subject, { lasts, cap, isWholeProgramme: kind === 'series' }, Date.now()),
+      newShareFor(subject, { lasts, cap, isWholeProgramme: kind === "series" }, Date.now()),
     );
 
     setIsWorking(false);
 
     if (made === null) {
-      setRefusal(t('common.thatCouldNotBeSharedYou'));
+      setRefusal(t("common.thatCouldNotBeSharedYou"));
 
       return;
     }
@@ -159,7 +159,7 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
 
   return (
     <Dialog
-      label={t('common.share')}
+      label={t("common.share")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -181,12 +181,12 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
         ) : null}
       </DialogCover>
 
-      <DialogHeader close closeLabel={t('common.close')}>
+      <DialogHeader close closeLabel={t("common.close")}>
         <DialogTitle>{named}</DialogTitle>
         <DialogSubtitle>
-          {subject?.kind === 'book'
-            ? t('screens.shareDialog.onlyThisBookAndYouCan')
-            : t('screens.shareDialog.onlyWhatYouShareAndYou')}
+          {subject?.kind === "book"
+            ? t("screens.shareDialog.onlyThisBookAndYouCan")
+            : t("screens.shareDialog.onlyWhatYouShareAndYou")}
         </DialogSubtitle>
       </DialogHeader>
 
@@ -194,32 +194,32 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
         {link === null ? (
           <div className="flex flex-col gap-3 text-start">
             <List>
-              {subject?.kind === 'series' || subject?.kind === 'book' ? (
-                <ListRow title={t('common.whatToShare')}>
+              {subject?.kind === "series" || subject?.kind === "book" ? (
+                <ListRow title={t("common.whatToShare")}>
                   <span className="text-sm font-medium text-text">
-                    {subject.kind === 'book'
-                      ? t('screens.shareDialog.theWholeBook')
-                      : t('common.theWholeProgramme')}
+                    {subject.kind === "book"
+                      ? t("screens.shareDialog.theWholeBook")
+                      : t("common.theWholeProgramme")}
                   </span>
                 </ListRow>
               ) : null}
 
               {isEpisode ? (
                 <ShareChoice
-                  label={t('common.whatToShare')}
+                  label={t("common.whatToShare")}
                   value={kind}
                   options={[
-                    { id: 'item', label: t('common.justThisEpisode') },
-                    { id: 'series', label: t('common.theWholeProgramme') },
+                    { id: "item", label: t("common.justThisEpisode") },
+                    { id: "series", label: t("common.theWholeProgramme") },
                   ]}
                   onSelect={(chosen) => {
-                    setKind(chosen === 'series' ? 'series' : 'item');
+                    setKind(chosen === "series" ? "series" : "item");
                   }}
                 />
               ) : null}
 
               <ShareChoice
-                label={t('common.lasts')}
+                label={t("common.lasts")}
                 value={lasts}
                 options={SHARE_LASTS}
                 onSelect={setLasts}
@@ -227,9 +227,9 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
 
               <ShareChoice
                 label={
-                  subject?.kind === 'book'
-                    ? t('screens.shareDialog.whoCanRead')
-                    : t('screens.shareDialog.whoCanWatch')
+                  subject?.kind === "book"
+                    ? t("screens.shareDialog.whoCanRead")
+                    : t("screens.shareDialog.whoCanWatch")
                 }
                 value={cap}
                 options={SHARE_CAPS}
@@ -254,9 +254,9 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
 
       {link === null ? (
         <DialogFooter
-          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
           confirm={{
-            label: t('common.makeALink'),
+            label: t("common.makeALink"),
             onChoose: () => {
               void hand();
             },
@@ -268,6 +268,6 @@ const ShareDialog = ({ subject, isOpen, onClose, origin }: ShareDialogProps) => 
   );
 };
 
-ShareDialog.displayName = 'ShareDialog';
+ShareDialog.displayName = "ShareDialog";
 
 export { ShareDialog };

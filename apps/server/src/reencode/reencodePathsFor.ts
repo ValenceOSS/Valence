@@ -1,4 +1,4 @@
-import { RENDITION_DIRECTORY } from '@ValenceServer/library/isInRenditionDirectory';
+import { RENDITION_DIRECTORY } from "@ValenceServer/library/isInRenditionDirectory";
 
 type ReencodePaths = {
   directory: string;
@@ -14,10 +14,10 @@ type ReencodePaths = {
  * @returns Its extension including the dot, or nothing where it has none.
  */
 const extensionOf = (path: string): string => {
-  const name = path.slice(path.lastIndexOf('/') + 1);
-  const dot = name.lastIndexOf('.');
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  const dot = name.lastIndexOf(".");
 
-  return dot > 0 ? name.slice(dot) : '';
+  return dot > 0 ? name.slice(dot) : "";
 };
 
 /**
@@ -52,7 +52,7 @@ const reencodePathsFor = (
   requestId: string,
 ): ReencodePaths => {
   const extension = extensionOf(originalPath);
-  const root = libraryPath.endsWith('/') ? libraryPath.slice(0, -1) : libraryPath;
+  const root = libraryPath.endsWith("/") ? libraryPath.slice(0, -1) : libraryPath;
   const directory = `${root}/${RENDITION_DIRECTORY}`;
 
   return {

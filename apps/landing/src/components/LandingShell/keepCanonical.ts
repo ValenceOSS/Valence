@@ -1,4 +1,4 @@
-import { LANDING_ORIGIN } from '@ValenceLanding/content/LANDING_ORIGIN';
+import { LANDING_ORIGIN } from "@ValenceLanding/content/LANDING_ORIGIN";
 
 /**
  * Points the page's canonical link at the address being shown on the published host, adding the
@@ -8,10 +8,10 @@ import { LANDING_ORIGIN } from '@ValenceLanding/content/LANDING_ORIGIN';
  */
 const keepCanonical = (pathname: string): void => {
   const found = document.head.querySelector('link[rel="canonical"]');
-  const link = found ?? document.createElement('link');
+  const link = found ?? document.createElement("link");
 
-  link.setAttribute('rel', 'canonical');
-  link.setAttribute('href', `${LANDING_ORIGIN}${pathname}`);
+  link.setAttribute("rel", "canonical");
+  link.setAttribute("href", `${LANDING_ORIGIN}${pathname}`);
 
   if (found === null) {
     document.head.append(link);

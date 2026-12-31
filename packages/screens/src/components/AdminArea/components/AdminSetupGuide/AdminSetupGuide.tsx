@@ -1,13 +1,13 @@
-import { Check as CheckIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { ReactNode } from 'react';
-import type { AdminSetupGuideProps } from './AdminSetupGuide.types';
-import { t } from '@ValenceI18n/t';
+import { Check as CheckIcon } from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { ReactNode } from "react";
+import type { AdminSetupGuideProps } from "./AdminSetupGuide.types";
+import { t } from "@ValenceI18n/t";
 
-const CATALOGUE_KEY_PAGE = 'https://www.themoviedb.org/settings/api';
+const CATALOGUE_KEY_PAGE = "https://www.themoviedb.org/settings/api";
 
 /**
  * The few things a new server needs before anybody can watch anything, in the order to do them: a
@@ -48,20 +48,20 @@ const AdminSetupGuide = ({
     actions: ReactNode;
   }[] = [
     {
-      id: 'library',
-      title: t('common.addALibrary'),
-      detail: t('screens.adminArea.adminSetupGuide.aLibraryIsAFolderOf'),
+      id: "library",
+      title: t("common.addALibrary"),
+      detail: t("screens.adminArea.adminSetupGuide.aLibraryIsAFolderOf"),
       isDone: hasLibrary,
       actions: (
         <Button variant="primary" size="sm" onClick={onAddLibrary}>
-          {t('common.addLibrary')}
+          {t("common.addLibrary")}
         </Button>
       ),
     },
     {
-      id: 'key',
-      title: t('screens.adminArea.adminSetupGuide.addAMetadataKey'),
-      detail: t('screens.adminArea.adminSetupGuide.titlesArtworkYearsAndRatingsCome'),
+      id: "key",
+      title: t("screens.adminArea.adminSetupGuide.addAMetadataKey"),
+      detail: t("screens.adminArea.adminSetupGuide.titlesArtworkYearsAndRatingsCome"),
       isDone: hasCatalogueKey,
       actions: (
         <>
@@ -69,22 +69,22 @@ const AdminSetupGuide = ({
             variant="secondary"
             size="sm"
             onClick={() => {
-              window.open(CATALOGUE_KEY_PAGE, '_blank', 'noopener,noreferrer');
+              window.open(CATALOGUE_KEY_PAGE, "_blank", "noopener,noreferrer");
             }}
           >
-            {t('common.getAFreeKey')}
+            {t("common.getAFreeKey")}
           </Button>
 
           <Button variant="ghost" size="sm" onClick={onOpenSettings}>
-            {t('screens.adminArea.adminSetupGuide.enterItInSettings')}
+            {t("screens.adminArea.adminSetupGuide.enterItInSettings")}
           </Button>
         </>
       ),
     },
     {
-      id: 'scan',
-      title: t('screens.adminArea.adminSetupGuide.scanYourLibraries'),
-      detail: t('screens.adminArea.adminSetupGuide.scanningReadsWhatIsInEach'),
+      id: "scan",
+      title: t("screens.adminArea.adminSetupGuide.scanYourLibraries"),
+      detail: t("screens.adminArea.adminSetupGuide.scanningReadsWhatIsInEach"),
       isDone: hasScanned,
       actions: (
         <Button
@@ -94,7 +94,7 @@ const AdminSetupGuide = ({
           disabled={!hasLibrary}
           onClick={onScanAll}
         >
-          {t('screens.adminArea.adminSetupGuide.scanAll')}
+          {t("screens.adminArea.adminSetupGuide.scanAll")}
         </Button>
       ),
     },
@@ -104,22 +104,22 @@ const AdminSetupGuide = ({
 
   return (
     <Card
-      label={t('screens.setupWizard.setUpValence')}
+      label={t("screens.setupWizard.setUpValence")}
       padding="md"
       className="flex flex-col gap-4"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <h2 className="text-base font-semibold text-text">
-            {t('screens.setupWizard.setUpValence')}
+            {t("screens.setupWizard.setUpValence")}
           </h2>
           <p className="text-sm text-muted">
-            {t('screens.adminArea.adminSetupGuide.threeStepsAndYourMediaIs')}
+            {t("screens.adminArea.adminSetupGuide.threeStepsAndYourMediaIs")}
           </p>
         </div>
 
         <Button variant="ghost" size="sm" onClick={onHide}>
-          {t('common.hide')}
+          {t("common.hide")}
         </Button>
       </div>
 
@@ -127,14 +127,14 @@ const AdminSetupGuide = ({
         {steps.map((step, index) => (
           <li
             key={step.id}
-            aria-current={step.id === next ? 'step' : undefined}
+            aria-current={step.id === next ? "step" : undefined}
             className={`flex flex-col gap-3 rounded-lg border p-3 sm:flex-row sm:items-center ${
-              step.id === next ? 'border-line bg-wash' : 'border-transparent'
+              step.id === next ? "border-line bg-wash" : "border-transparent"
             }`}
           >
             <span
               className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium ${
-                step.isDone ? 'bg-success/15 text-success' : 'bg-raised text-muted'
+                step.isDone ? "bg-success/15 text-success" : "bg-raised text-muted"
               }`}
             >
               {step.isDone ? <Icon of={CheckIcon} size={14} /> : (index + 1).toString()}
@@ -145,7 +145,7 @@ const AdminSetupGuide = ({
                 {step.title}
                 {step.id === next ? (
                   <Badge tone="accent" size="sm">
-                    {t('screens.adminArea.adminSetupGuide.startHere')}
+                    {t("screens.adminArea.adminSetupGuide.startHere")}
                   </Badge>
                 ) : null}
               </span>
@@ -163,6 +163,6 @@ const AdminSetupGuide = ({
   );
 };
 
-AdminSetupGuide.displayName = 'AdminSetupGuide';
+AdminSetupGuide.displayName = "AdminSetupGuide";
 
 export { AdminSetupGuide };

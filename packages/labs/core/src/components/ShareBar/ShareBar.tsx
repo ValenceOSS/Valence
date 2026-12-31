@@ -1,17 +1,17 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useState, type ReactNode } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { ShareBarProps } from './ShareBar.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useState, type ReactNode } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { ShareBarProps } from "./ShareBar.types";
 
 const PERCENT = new Intl.NumberFormat(undefined, {
-  style: 'percent',
+  style: "percent",
   minimumFractionDigits: 1,
   maximumFractionDigits: 1,
 });
 
 /** Writes a share as a percentage to one place, with anything above nothing but too small to show written as under a tenth of a percent. */
-const percent = (share: number) => (share > 0 && share < 0.0005 ? '<0.1%' : PERCENT.format(share));
+const percent = (share: number) => (share > 0 && share < 0.0005 ? "<0.1%" : PERCENT.format(share));
 
 type Row = {
   id: string;
@@ -29,7 +29,7 @@ const ShareBar = ({
   label,
   parts,
   total,
-  restLabel = 'Free',
+  restLabel = "Free",
   restIcon,
   restAbout,
   format = (_, share) => percent(share),
@@ -37,7 +37,7 @@ const ShareBar = ({
   about = (share) => `${percent(share)} of the whole.`,
   action,
   columns = 1,
-  empty = 'Nothing to show yet.',
+  empty = "Nothing to show yet.",
   className,
 }: ShareBarProps) => {
   const [pointed, setPointed] = useState<string | null>(null);
@@ -49,11 +49,11 @@ const ShareBar = ({
     ...(rest > 0
       ? [
           {
-            id: '__rest',
+            id: "__rest",
             label: restLabel,
             amount: rest,
             shade: -1,
-            colour: 'var(--share-rest)',
+            colour: "var(--share-rest)",
             icon: restIcon,
             about: restAbout,
           },
@@ -141,7 +141,7 @@ const ShareBar = ({
                 data-lit={telling ? row.id === lit || undefined : undefined}
                 style={{
                   width: `${(row.amount / whole) * 100}%`,
-                  ...(row.colour === undefined ? {} : { '--part': row.colour }),
+                  ...(row.colour === undefined ? {} : { "--part": row.colour }),
                 }}
                 onPointerEnter={telling ? point(row.id) : undefined}
               />
@@ -192,6 +192,6 @@ const ShareBar = ({
     </figure>
   );
 };
-ShareBar.displayName = 'ShareBar';
+ShareBar.displayName = "ShareBar";
 
 export { ShareBar };

@@ -1,4 +1,4 @@
-import type { TelemetryReport } from '@ValenceContracts/schemas/TelemetryReport';
+import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
 
 type ShareRow = {
   id: string;
@@ -12,7 +12,7 @@ type DayCount = {
   installs: number;
 };
 
-type LibraryKind = keyof TelemetryReport['library'];
+type LibraryKind = keyof TelemetryReport["library"];
 
 type MetricsStats = {
   generatedAt: string;

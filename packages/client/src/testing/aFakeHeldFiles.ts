@@ -1,5 +1,5 @@
-import type { HeldFile, WhatToKeep } from '@ValenceContracts/schemas/HeldFile';
-import type { HeldFiles } from '@ValenceClient/platform/Platform.types';
+import type { HeldFile, WhatToKeep } from "@ValenceContracts/schemas/HeldFile";
+import type { HeldFiles } from "@ValenceClient/platform/Platform.types";
 
 type FakeHeldFiles = {
   held: HeldFiles;

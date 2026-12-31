@@ -1,4 +1,4 @@
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 /**
  * Says when this viewer last watched something, so the episode they were on most lately can be told
@@ -9,7 +9,7 @@ import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
  * @returns When, in milliseconds, or null where they never have.
  */
 const watchedAtFor = (progress: Map<string, WatchProgress>, mediaId: string): number | null => {
-  const at = Date.parse(progress.get(mediaId)?.updatedAt ?? '');
+  const at = Date.parse(progress.get(mediaId)?.updatedAt ?? "");
 
   return Number.isNaN(at) ? null : at;
 };

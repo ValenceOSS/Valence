@@ -1,5 +1,5 @@
-import type { Book, ChapterMark } from '@ValenceContracts/schemas/Book';
-import { t } from '@ValenceI18n/t';
+import type { Book, ChapterMark } from "@ValenceContracts/schemas/Book";
+import { t } from "@ValenceI18n/t";
 
 type ListeningAudio = {
   src: string;
@@ -31,9 +31,9 @@ type AudiobookChapter = {
 };
 
 type SleepTimer =
-  | { kind: 'off' }
-  | { kind: 'after'; endsAtMs: number }
-  | { kind: 'endOfChapter'; atBookSeconds: number };
+  | { kind: "off" }
+  | { kind: "after"; endsAtMs: number }
+  | { kind: "endOfChapter"; atBookSeconds: number };
 
 type AudiobookPlayerState = {
   book: Book | null;
@@ -78,13 +78,13 @@ type AudiobookPlayer = {
   setSpeed: (speed: number) => void;
   setVolume: (volume: number) => void;
   toggleMute: () => void;
-  setSleep: (choice: 'off' | 'endOfChapter' | number) => void;
+  setSleep: (choice: "off" | "endOfChapter" | number) => void;
   close: (keepsThePlace?: boolean) => void;
 };
 
 const SAVES_EVERY_MS = 15_000;
 
-const COULD_NOT_PLAY = t('common.thatTrackWouldNotPlay');
+const COULD_NOT_PLAY = t("common.thatTrackWouldNotPlay");
 
 const IDLE: AudiobookPlayerState = {
   book: null,
@@ -98,7 +98,7 @@ const IDLE: AudiobookPlayerState = {
   speed: 1,
   volume: 1,
   isMuted: false,
-  sleep: { kind: 'off' },
+  sleep: { kind: "off" },
   problem: null,
 };
 
@@ -177,7 +177,7 @@ const createAudiobookPlayer = ({
   let resumeAt: number | null = null;
   let isSwitching = false;
   let savedAtMs = 0;
-  let linedUp = '';
+  let linedUp = "";
 
   const change = (next: Partial<AudiobookPlayerState>): void => {
     state = { ...state, ...next };
@@ -207,7 +207,7 @@ const createAudiobookPlayer = ({
   const lineUpNext = (): void => {
     const following = state.tracks[state.trackAt + 1];
     const src =
-      state.book === null || following === undefined ? '' : addressOf(state.book.id, following.id);
+      state.book === null || following === undefined ? "" : addressOf(state.book.id, following.id);
 
     if (audio.lineUp !== undefined && src !== linedUp) {
       linedUp = src;
@@ -231,7 +231,7 @@ const createAudiobookPlayer = ({
       isPlaying,
       problem: null,
     });
-    linedUp = '';
+    linedUp = "";
     audio.src = addressOf(state.book.id, track.id);
     audio.playbackRate = state.speed;
     lineUpNext();
@@ -269,11 +269,11 @@ const createAudiobookPlayer = ({
 
   const sleepNow = (): void => {
     audio.pause();
-    change({ isPlaying: false, sleep: { kind: 'off' } });
+    change({ isPlaying: false, sleep: { kind: "off" } });
     keep();
   };
 
-  audio.addEventListener('loadedmetadata', () => {
+  audio.addEventListener("loadedmetadata", () => {
     if (resumeAt !== null) {
       audio.currentTime = resumeAt;
       resumeAt = null;
@@ -283,7 +283,7 @@ const createAudiobookPlayer = ({
     change({ isLoading: false });
   });
 
-  audio.addEventListener('timeupdate', () => {
+  audio.addEventListener("timeupdate", () => {
     if (state.book === null || isSwitching) {
       return;
     }
@@ -295,8 +295,8 @@ const createAudiobookPlayer = ({
     const { sleep } = state;
 
     if (
-      (sleep.kind === 'after' && now() >= sleep.endsAtMs) ||
-      (sleep.kind === 'endOfChapter' && bookPositionSeconds >= sleep.atBookSeconds)
+      (sleep.kind === "after" && now() >= sleep.endsAtMs) ||
+      (sleep.kind === "endOfChapter" && bookPositionSeconds >= sleep.atBookSeconds)
     ) {
       sleepNow();
 
@@ -308,22 +308,22 @@ const createAudiobookPlayer = ({
     }
   });
 
-  audio.addEventListener('playing', () => {
+  audio.addEventListener("playing", () => {
     change({ isPlaying: true, isLoading: false });
   });
 
-  audio.addEventListener('pause', () => {
+  audio.addEventListener("pause", () => {
     if (state.isPlaying && !isSwitching) {
       change({ isPlaying: false });
       keep();
     }
   });
 
-  audio.addEventListener('waiting', () => {
+  audio.addEventListener("waiting", () => {
     change({ isLoading: true });
   });
 
-  audio.addEventListener('canplay', () => {
+  audio.addEventListener("canplay", () => {
     change({ isLoading: false });
   });
 
@@ -339,17 +339,17 @@ const createAudiobookPlayer = ({
     keep(true);
   };
 
-  audio.addEventListener('advanced', () => {
+  audio.addEventListener("advanced", () => {
     const trackAt = state.trackAt + 1;
 
-    if (linedUp === '' || state.tracks[trackAt] === undefined || audio.src !== linedUp) {
-      linedUp = '';
+    if (linedUp === "" || state.tracks[trackAt] === undefined || audio.src !== linedUp) {
+      linedUp = "";
       runOn();
 
       return;
     }
 
-    linedUp = '';
+    linedUp = "";
     change({
       trackAt,
       bookPositionSeconds: startOf(state.tracks, trackAt),
@@ -360,10 +360,10 @@ const createAudiobookPlayer = ({
     lineUpNext();
   });
 
-  audio.addEventListener('ended', runOn);
+  audio.addEventListener("ended", runOn);
 
-  audio.addEventListener('error', () => {
-    if (state.book !== null && audio.src !== '') {
+  audio.addEventListener("error", () => {
+    if (state.book !== null && audio.src !== "") {
       change({ isPlaying: false, isLoading: false, problem: COULD_NOT_PLAY });
     }
   });
@@ -467,26 +467,26 @@ const createAudiobookPlayer = ({
     },
 
     setSleep: (choice) => {
-      if (choice === 'off') {
-        change({ sleep: { kind: 'off' } });
+      if (choice === "off") {
+        change({ sleep: { kind: "off" } });
 
         return;
       }
 
-      if (choice === 'endOfChapter') {
+      if (choice === "endOfChapter") {
         const chapter = chapterAt(state.bookPositionSeconds);
 
         change({
           sleep:
             chapter === undefined
-              ? { kind: 'off' }
-              : { kind: 'endOfChapter', atBookSeconds: chapter.bookEndSeconds },
+              ? { kind: "off" }
+              : { kind: "endOfChapter", atBookSeconds: chapter.bookEndSeconds },
         });
 
         return;
       }
 
-      change({ sleep: { kind: 'after', endsAtMs: now() + choice * 60_000 } });
+      change({ sleep: { kind: "after", endsAtMs: now() + choice * 60_000 } });
     },
 
     close: (keepsThePlace = true) => {
@@ -495,8 +495,8 @@ const createAudiobookPlayer = ({
       }
 
       audio.pause();
-      linedUp = '';
-      audio.src = '';
+      linedUp = "";
+      audio.src = "";
       resumeAt = null;
       isSwitching = false;
       change({ ...IDLE, speed: state.speed, volume: state.volume, isMuted: state.isMuted });

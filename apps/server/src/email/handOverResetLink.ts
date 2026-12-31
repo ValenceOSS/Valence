@@ -1,10 +1,10 @@
-import type { Logger } from '@ValenceServer/logging/Logger';
-import type { EmailOutcome } from './EmailService';
+import type { Logger } from "@ValenceServer/logging/Logger";
+import type { EmailOutcome } from "./EmailService";
 
 type ResetLink = { email: string; url: string; send: () => Promise<EmailOutcome> };
 
 type HandOverTo = {
-  log: Pick<Logger, 'info' | 'warn'>;
+  log: Pick<Logger, "info" | "warn">;
   toConsole: (line: string) => void;
 };
 
@@ -24,18 +24,18 @@ const handOverResetLink = async (
   { email, url, send }: ResetLink,
   { log, toConsole }: HandOverTo,
 ) => {
-  log.info('auth', `password reset asked for ${email}`);
+  log.info("auth", `password reset asked for ${email}`);
 
   const outcome = await send().catch((error) => {
     log.warn(
-      'auth',
+      "auth",
       `password reset email to ${email} failed: ${error instanceof Error ? error.message : String(error)}`,
     );
 
     return null;
   });
 
-  if (outcome?.kind !== 'sent') {
+  if (outcome?.kind !== "sent") {
     toConsole(`password reset link for ${email}: ${url}\n`);
   }
 };

@@ -1,4 +1,4 @@
-import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
+import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
 
 /**
  * Whether a profile's screen time keeps it from everything for now: its time is up for the day, or
@@ -8,6 +8,6 @@ import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
  * @returns Whether it is kept out.
  */
 const isLockedOut = (standing: ScreenTimeStanding | null | undefined): boolean =>
-  standing?.state === 'up' || standing?.state === 'bedtime';
+  standing?.state === "up" || standing?.state === "bedtime";
 
 export { isLockedOut };

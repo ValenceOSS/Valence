@@ -1,3 +1,3 @@
-const PLAYER_TOASTS = 'player';
+const PLAYER_TOASTS = "player";
 
 export { PLAYER_TOASTS };

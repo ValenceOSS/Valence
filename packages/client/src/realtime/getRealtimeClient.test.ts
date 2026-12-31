@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Handlers, RealtimeClient } from './createRealtimeClient';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { Handlers, RealtimeClient } from "./createRealtimeClient";
 
 let listening: Handlers | null = null;
 
@@ -15,8 +15,8 @@ const startAfresh = async (): Promise<() => RealtimeClient> => {
   listening = null;
   opened = 0;
 
-  const { installPlatform } = await import('@ValenceClient/platform/installPlatform');
-  const { aFakePlatform } = await import('@ValenceClient/testing/aFakePlatform');
+  const { installPlatform } = await import("@ValenceClient/platform/installPlatform");
+  const { aFakePlatform } = await import("@ValenceClient/testing/aFakePlatform");
 
   installPlatform({
     ...aFakePlatform(),
@@ -28,7 +28,7 @@ const startAfresh = async (): Promise<() => RealtimeClient> => {
     },
   });
 
-  return (await import('./getRealtimeClient')).getRealtimeClient;
+  return (await import("./getRealtimeClient")).getRealtimeClient;
 };
 
 beforeEach(() => {
@@ -39,8 +39,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('getRealtimeClient', () => {
-  it('opens the connection through the client it is running on, rather than a socket of its own', async () => {
+describe("getRealtimeClient", () => {
+  it("opens the connection through the client it is running on, rather than a socket of its own", async () => {
     const getRealtimeClient = await startAfresh();
 
     getRealtimeClient();
@@ -48,14 +48,14 @@ describe('getRealtimeClient', () => {
     expect(opened).toBe(1);
   });
 
-  it('hands out the one connection, so a page cannot hold several at once', async () => {
+  it("hands out the one connection, so a page cannot hold several at once", async () => {
     const getRealtimeClient = await startAfresh();
 
     expect(getRealtimeClient()).toBe(getRealtimeClient());
     expect(opened).toBe(1);
   });
 
-  it('starts it, so the caller does not have to remember to', async () => {
+  it("starts it, so the caller does not have to remember to", async () => {
     const getRealtimeClient = await startAfresh();
 
     const client = getRealtimeClient();
@@ -67,7 +67,7 @@ describe('getRealtimeClient', () => {
     expect(client.isLive()).toBe(true);
   });
 
-  it('waits before trying again when the connection drops', async () => {
+  it("waits before trying again when the connection drops", async () => {
     const getRealtimeClient = await startAfresh();
 
     getRealtimeClient();
@@ -80,7 +80,7 @@ describe('getRealtimeClient', () => {
     expect(opened).toBe(2);
   });
 
-  it('abandons a wait that is no longer wanted, rather than reconnecting after being stopped', async () => {
+  it("abandons a wait that is no longer wanted, rather than reconnecting after being stopped", async () => {
     const getRealtimeClient = await startAfresh();
 
     const client = getRealtimeClient();

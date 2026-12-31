@@ -1,6 +1,6 @@
-import { gapsIn } from './gapsIn';
-import { PLURAL_FORM } from './PLURAL_FORM';
-import type { Words } from './Words';
+import { gapsIn } from "./gapsIn";
+import { PLURAL_FORM } from "./PLURAL_FORM";
+import type { Words } from "./Words";
 
 /**
  * Finds where a translation is out of step with the English: a key missing or not in the English,
@@ -21,7 +21,7 @@ const problemsWithTranslation = (english: Words, translation: Words): string[] =
 
   Object.entries(translation).forEach(([key, text]) => {
     const plural = PLURAL_FORM.exec(key);
-    const other = plural === null ? undefined : `${plural[1] ?? ''}.other`;
+    const other = plural === null ? undefined : `${plural[1] ?? ""}.other`;
     const source = english[key] ?? (other === undefined ? undefined : english[other]);
 
     if (source === undefined) {
@@ -32,15 +32,15 @@ const problemsWithTranslation = (english: Words, translation: Words): string[] =
 
     const isCounted = other !== undefined && other in english;
     const gaps = gapsIn(text)
-      .filter((gap) => !isCounted || gap !== 'count')
+      .filter((gap) => !isCounted || gap !== "count")
       .sort();
     const englishGaps = gapsIn(source)
-      .filter((gap) => !isCounted || gap !== 'count')
+      .filter((gap) => !isCounted || gap !== "count")
       .sort();
 
     if (gaps.join() !== englishGaps.join()) {
       problems.push(
-        `${key} fills {${gaps.join('}, {')}} where the English fills {${englishGaps.join('}, {')}}`,
+        `${key} fills {${gaps.join("}, {")}} where the English fills {${englishGaps.join("}, {")}}`,
       );
     }
   });

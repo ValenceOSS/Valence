@@ -1,7 +1,7 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { askToConfirmOnTv } from '@ValenceTv/plugins/askToConfirmOnTv';
-import { onTheServer } from '@ValenceTv/platform/theServersOrigin';
-import type { PluginSurfaceHost } from '@ValenceClient/plugins/usePluginSurface';
+import { useCallback, useMemo, useRef, useState } from "react";
+import { askToConfirmOnTv } from "@ValenceTv/plugins/askToConfirmOnTv";
+import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
+import type { PluginSurfaceHost } from "@ValenceClient/plugins/usePluginSurface";
 
 /**
  * How a plugin page on the television opens a page of the server, such as the sign-in page of an
@@ -20,7 +20,7 @@ const useScanToOpen = (): { host: PluginSurfaceHost; address: string | null; don
       askToConfirm: askToConfirmOnTv,
       openOnServer: (path) =>
         new Promise<void>((settle) => {
-          if (!path.startsWith('/') || path.startsWith('//')) {
+          if (!path.startsWith("/") || path.startsWith("//")) {
             settle();
 
             return;

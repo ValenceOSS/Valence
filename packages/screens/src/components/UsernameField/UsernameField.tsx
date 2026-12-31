@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { isUsernameAvailable } from '@ValenceClient/admin/isUsernameAvailable';
-import { UsernameSchema } from '@ValenceContracts/schemas/SetupLink';
-import { MAXIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH';
-import { MINIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH';
-import { t } from '@ValenceI18n/t';
-import type { UsernameFieldProps } from './UsernameField.types';
+import { useEffect, useState } from "react";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { isUsernameAvailable } from "@ValenceClient/admin/isUsernameAvailable";
+import { UsernameSchema } from "@ValenceContracts/schemas/SetupLink";
+import { MAXIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH";
+import { MINIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH";
+import { t } from "@ValenceI18n/t";
+import type { UsernameFieldProps } from "./UsernameField.types";
 
 type Checked = { username: string; isAvailable: boolean | null };
 
@@ -38,7 +38,7 @@ const UsernameField = ({
   current = null,
   isOptional = false,
   checksAvailability = true,
-  autoComplete = 'off',
+  autoComplete = "off",
   problem,
   isLabelHidden = false,
   onBlur,
@@ -51,7 +51,7 @@ const UsernameField = ({
   const isWellFormed = UsernameSchema.safeParse(wanted).success;
 
   useEffect(() => {
-    if (!checksAvailability || wanted === '' || isUnchanged || !isWellFormed) {
+    if (!checksAvailability || wanted === "" || isUnchanged || !isWellFormed) {
       return;
     }
 
@@ -70,29 +70,29 @@ const UsernameField = ({
     };
   }, [checksAvailability, wanted, userId, isUnchanged, isWellFormed]);
 
-  const rule = t('screens.usernameField.lettersDigitsDotsAndUnderscores', {
+  const rule = t("screens.usernameField.lettersDigitsDotsAndUnderscores", {
     least: MINIMUM_USERNAME_LENGTH,
     most: MAXIMUM_USERNAME_LENGTH,
   });
   const answer = checked?.username === wanted ? checked.isAvailable : null;
   const error =
-    wanted === '' && problem !== undefined
+    wanted === "" && problem !== undefined
       ? problem
-      : wanted === '' || isUnchanged
+      : wanted === "" || isUnchanged
         ? undefined
         : !isWellFormed
           ? rule
           : answer === false
-            ? t('error.account.thatUsernameIsAlreadyInUse')
+            ? t("error.account.thatUsernameIsAlreadyInUse")
             : undefined;
   const description =
-    wanted !== '' && !isUnchanged && isWellFormed && answer === true
-      ? t('screens.usernameField.thatUsernameIsFree')
+    wanted !== "" && !isUnchanged && isWellFormed && answer === true
+      ? t("screens.usernameField.thatUsernameIsFree")
       : undefined;
 
   return (
     <Field
-      label={isOptional ? t('screens.usernameField.usernameOptional') : t('common.username')}
+      label={isOptional ? t("screens.usernameField.usernameOptional") : t("common.username")}
       hideLabel={isLabelHidden}
       {...(error !== undefined ? { error } : description === undefined ? {} : { description })}
       {...(className === undefined ? {} : { className })}
@@ -108,6 +108,6 @@ const UsernameField = ({
   );
 };
 
-UsernameField.displayName = 'UsernameField';
+UsernameField.displayName = "UsernameField";
 
 export { UsernameField };

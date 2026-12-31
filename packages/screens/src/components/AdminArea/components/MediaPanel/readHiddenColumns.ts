@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.mediaHiddenColumns';
+const STORAGE_KEY = "valence.mediaHiddenColumns";
 
 const HiddenSchema = z.array(z.string()).max(20);
 

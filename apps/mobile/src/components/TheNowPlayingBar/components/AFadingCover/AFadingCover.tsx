@@ -1,16 +1,16 @@
-import { MusicNote } from '@keyline-icons/react-native';
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AFadingCoverProps } from './AFadingCover.types';
+import { MusicNote } from "@keyline-icons/react-native";
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AFadingCoverProps } from "./AFadingCover.types";
 
 const FADES_MS = 260;
 
 const styles = StyleSheet.create({
-  middle: { alignItems: 'center', justifyContent: 'center' },
+  middle: { alignItems: "center", justifyContent: "center" },
 });
 
 /**
@@ -64,6 +64,6 @@ const AFadingCover = ({ uri }: AFadingCoverProps) => {
   );
 };
 
-AFadingCover.displayName = 'AFadingCover';
+AFadingCover.displayName = "AFadingCover";
 
 export { AFadingCover };

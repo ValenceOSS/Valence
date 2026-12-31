@@ -1,9 +1,9 @@
-import { readServerBrand } from '@ValenceClient/session/readServerBrand';
-import { rememberServerName } from '@ValenceClient/session/rememberServerName';
-import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
-import { recentServerAddresses } from '@ValenceClient/session/serverAddress';
-import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
+import { readServerBrand } from "@ValenceClient/session/readServerBrand";
+import { rememberServerName } from "@ValenceClient/session/rememberServerName";
+import { nameWithoutItsPort } from "@ValenceClient/session/nameWithoutItsPort";
+import { recentServerAddresses } from "@ValenceClient/session/serverAddress";
+import type { ServerBrand } from "@ValenceClient/session/ServerBrand";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
 
 /**
  * Keeps what a server somebody chose is called, for offering it by name once it is used before:

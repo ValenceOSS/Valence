@@ -1,8 +1,8 @@
-import { drizzle } from 'drizzle-orm/mysql2';
-import { DEFAULT_CONNECTION } from '@ValenceDatabase/DEFAULT_CONNECTION';
-import type { DatabaseConnection } from '@ValenceDatabase/DatabaseConnection';
-import { openPool } from '@ValenceDatabase/mysql/connection/openPool';
-import { VALENCE_SCHEMA } from '@ValenceServer/db/mysql/VALENCE_SCHEMA';
+import { drizzle } from "drizzle-orm/mysql2";
+import { DEFAULT_CONNECTION } from "@ValenceDatabase/DEFAULT_CONNECTION";
+import type { DatabaseConnection } from "@ValenceDatabase/DatabaseConnection";
+import { openPool } from "@ValenceDatabase/mysql/connection/openPool";
+import { VALENCE_SCHEMA } from "@ValenceServer/db/mysql/VALENCE_SCHEMA";
 
 /**
  * Opens the connection pool and binds the schema to it, which is the one place the server learns
@@ -17,7 +17,7 @@ const createDatabase = (
   connection: DatabaseConnection = DEFAULT_CONNECTION,
 ) => {
   const pool = openPool(databaseUrl, connection);
-  const db = drizzle({ client: pool, schema: VALENCE_SCHEMA, mode: 'default' });
+  const db = drizzle({ client: pool, schema: VALENCE_SCHEMA, mode: "default" });
 
   return { db, pool, schema: VALENCE_SCHEMA };
 };

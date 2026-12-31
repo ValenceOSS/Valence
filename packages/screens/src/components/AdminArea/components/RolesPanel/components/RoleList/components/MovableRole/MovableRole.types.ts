@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { Role } from '@ValenceContracts/schemas/Permission';
+import type { ReactNode } from "react";
+import type { Role } from "@ValenceContracts/schemas/Permission";
 
 type MovableRoleProps = {
   role: Role;

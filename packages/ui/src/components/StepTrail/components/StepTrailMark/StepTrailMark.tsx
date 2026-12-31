@@ -1,14 +1,14 @@
-import { StatusRing } from '@ValenceUI/StatusRing';
-import type { StatusRingStatus } from '@ValenceUI/StatusRing.types';
-import type { StepTrailMarkKind } from '@ValenceUI/StepTrail.types';
-import type { StepTrailMarkProps } from './StepTrailMark.types';
+import { StatusRing } from "@ValenceUI/StatusRing";
+import type { StatusRingStatus } from "@ValenceUI/StatusRing.types";
+import type { StepTrailMarkKind } from "@ValenceUI/StepTrail.types";
+import type { StepTrailMarkProps } from "./StepTrailMark.types";
 
 const STATUSES: Readonly<Record<StepTrailMarkKind, StatusRingStatus>> = {
-  done: 'done',
-  current: 'running',
-  failed: 'failed',
-  waiting: 'pending',
-  locked: 'pending',
+  done: "done",
+  current: "running",
+  failed: "failed",
+  waiting: "pending",
+  locked: "pending",
 };
 
 /**
@@ -23,6 +23,6 @@ const StepTrailMark = ({ kind }: StepTrailMarkProps) => (
   </span>
 );
 
-StepTrailMark.displayName = 'StepTrailMark';
+StepTrailMark.displayName = "StepTrailMark";
 
 export { StepTrailMark };

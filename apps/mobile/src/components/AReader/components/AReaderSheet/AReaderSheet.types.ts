@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { DescribedBookmark } from '@ValenceClient/books/describeBookmark';
+import type { ReactNode } from "react";
+import type { DescribedBookmark } from "@ValenceClient/books/describeBookmark";
 
 type AReaderPlace = {
   id: string;

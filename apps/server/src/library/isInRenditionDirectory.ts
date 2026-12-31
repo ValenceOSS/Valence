@@ -1,4 +1,4 @@
-const RENDITION_DIRECTORY = '.valence';
+const RENDITION_DIRECTORY = ".valence";
 
 /**
  * Whether a path sits in the folder Valence keeps its own files in, at the top of a library.

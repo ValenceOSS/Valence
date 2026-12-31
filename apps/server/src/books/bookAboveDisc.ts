@@ -1,5 +1,5 @@
-import { basename, dirname } from 'node:path';
-import { discOfFolder } from './discOfFolder';
+import { basename, dirname } from "node:path";
+import { discOfFolder } from "./discOfFolder";
 
 /**
  * The folder a file's book lives in where the file sits in a folder named for a disc, which is part

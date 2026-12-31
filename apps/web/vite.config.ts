@@ -1,12 +1,12 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { build, defineConfig } from 'vite';
-import react, { reactCompilerPreset } from '@vitejs/plugin-react';
-import babel from '@rolldown/plugin-babel';
-import tailwindcss from '@tailwindcss/vite';
-import { tsImport } from 'tsx/esm/api';
-import { z } from 'zod';
-import type { Plugin, ProxyOptions } from 'vite';
+import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { build, defineConfig } from "vite";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+import tailwindcss from "@tailwindcss/vite";
+import { tsImport } from "tsx/esm/api";
+import { z } from "zod";
+import type { Plugin, ProxyOptions } from "vite";
 
 /**
  * Reads a development certificate where one has been put beside the config, so the dev server can be
@@ -22,9 +22,9 @@ const certificate = (name: string): Buffer | null => {
   return existsSync(path) ? readFileSync(path) : null;
 };
 
-const WORKER_SOURCE = 'src/notifications/pushWorker.ts';
+const WORKER_SOURCE = "src/notifications/pushWorker.ts";
 
-const WORKER_PATH = '/push-worker.js';
+const WORKER_PATH = "/push-worker.js";
 
 /**
  * Compiles the push service worker to its own file.
@@ -35,7 +35,7 @@ const WORKER_PATH = '/push-worker.js';
  * one installed and in charge.
  */
 const pushWorker = (): Plugin => ({
-  name: 'valence-push-worker',
+  name: "valence-push-worker",
 
   configureServer: (server) => {
     server.middlewares.use((request, response, next) => {
@@ -47,17 +47,17 @@ const pushWorker = (): Plugin => ({
 
       void build({
         configFile: false,
-        logLevel: 'error',
+        logLevel: "error",
         build: {
           write: false,
-          lib: { entry: WORKER_SOURCE, formats: ['es'], fileName: 'push-worker' },
+          lib: { entry: WORKER_SOURCE, formats: ["es"], fileName: "push-worker" },
         },
       }).then((made) => {
         const output = Array.isArray(made) ? made[0]?.output : null;
         const chunk = output?.[0];
 
-        response.setHeader('content-type', 'text/javascript');
-        response.end(chunk !== undefined && 'code' in chunk ? chunk.code : '');
+        response.setHeader("content-type", "text/javascript");
+        response.end(chunk !== undefined && "code" in chunk ? chunk.code : "");
       });
     });
   },
@@ -65,17 +65,17 @@ const pushWorker = (): Plugin => ({
   closeBundle: async () => {
     await build({
       configFile: false,
-      logLevel: 'error',
+      logLevel: "error",
       build: {
         emptyOutDir: false,
-        outDir: 'dist',
-        lib: { entry: WORKER_SOURCE, formats: ['es'], fileName: () => 'push-worker.js' },
+        outDir: "dist",
+        lib: { entry: WORKER_SOURCE, formats: ["es"], fileName: () => "push-worker.js" },
       },
     });
   },
 });
 
-const PATHS = fileURLToPath(new URL('../../tsconfig.paths.json', import.meta.url));
+const PATHS = fileURLToPath(new URL("../../tsconfig.paths.json", import.meta.url));
 
 /**
  * Starts the dev server again, in place, whenever the path aliases change.
@@ -86,20 +86,20 @@ const PATHS = fileURLToPath(new URL('../../tsconfig.paths.json', import.meta.url
  * forgets what failed, and the page reloads with them.
  */
 const aliasesAsTheyChange = (): Plugin => ({
-  name: 'valence-aliases-as-they-change',
+  name: "valence-aliases-as-they-change",
 
   configureServer: (server) => {
     server.watcher.add(PATHS);
-    server.watcher.on('change', (file) => {
+    server.watcher.on("change", (file) => {
       if (file === PATHS) {
-        server.config.logger.info('path aliases changed; starting again', { timestamp: true });
+        server.config.logger.info("path aliases changed; starting again", { timestamp: true });
         void server.restart();
       }
     });
   },
 });
 
-const SERVER = process.env.VALENCE_DEV_SERVER ?? 'http://localhost:8420';
+const SERVER = process.env.VALENCE_DEV_SERVER ?? "http://localhost:8420";
 
 /**
  * Sends the dev server's requests on to a Valence server, which is the one running on this machine
@@ -114,19 +114,19 @@ const toTheServer = (isSocket: boolean): ProxyOptions => ({
   ws: isSocket,
   changeOrigin: true,
   configure: (proxy) => {
-    proxy.on('proxyReq', (request) => {
-      if (request.getHeader('origin') !== undefined) {
-        request.setHeader('origin', new URL(SERVER).origin);
+    proxy.on("proxyReq", (request) => {
+      if (request.getHeader("origin") !== undefined) {
+        request.setHeader("origin", new URL(SERVER).origin);
       }
     });
-    proxy.on('proxyReqWs', (request) => {
-      request.setHeader('origin', new URL(SERVER).origin);
+    proxy.on("proxyReqWs", (request) => {
+      request.setHeader("origin", new URL(SERVER).origin);
     });
   },
 });
 
-const cert = certificate('local.pem');
-const key = certificate('local-key.pem');
+const cert = certificate("local.pem");
+const key = certificate("local-key.pem");
 
 const compiler = reactCompilerPreset();
 
@@ -142,11 +142,11 @@ const memoised = {
 };
 
 const WordsByLanguageToolSchema = z.object({
-  wordsByLanguage: z.custom<() => Plugin>((value) => typeof value === 'function'),
+  wordsByLanguage: z.custom<() => Plugin>((value) => typeof value === "function"),
 });
 
 const { wordsByLanguage } = WordsByLanguageToolSchema.parse(
-  await tsImport('@ValenceI18n/wordsByLanguage', import.meta.url),
+  await tsImport("@ValenceI18n/wordsByLanguage", import.meta.url),
 );
 
 export default defineConfig({
@@ -159,15 +159,15 @@ export default defineConfig({
     pushWorker(),
     aliasesAsTheyChange(),
   ],
-  worker: { format: 'es' },
+  worker: { format: "es" },
   server: {
     port: 5173,
     host: true,
     cors: false,
     ...(cert === null || key === null ? {} : { https: { cert, key } }),
     proxy: {
-      '/api': toTheServer(true),
-      '/arr': toTheServer(false),
+      "/api": toTheServer(true),
+      "/arr": toTheServer(false),
     },
   },
 });

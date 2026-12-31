@@ -1,5 +1,5 @@
-import { DeviceProfileSchema } from '@ValenceContracts/schemas/DeviceProfile';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 /**
  * What every Chromecast plays through its own media player: 1080p H.264 at level 4.1 in eight bits,
@@ -16,14 +16,14 @@ const castDeviceProfile = (name: string): DeviceProfile =>
     maxWidth: 1920,
     maxHeight: 1080,
     maxAudioChannels: 2,
-    supportedVideoRanges: ['SDR'],
+    supportedVideoRanges: ["SDR"],
     tenBitVideoCodecs: [],
     maxVideoLevels: { h264: 41 },
     canPlayInterlaced: false,
-    supportedSubtitleFormats: ['webvtt'],
-    directPlayProfiles: [{ container: 'mp4', videoCodecs: ['h264'], audioCodecs: ['aac'] }],
+    supportedSubtitleFormats: ["webvtt"],
+    directPlayProfiles: [{ container: "mp4", videoCodecs: ["h264"], audioCodecs: ["aac"] }],
     transcodingProfiles: [
-      { container: 'mp4', videoCodec: 'h264', audioCodec: 'aac', protocol: 'hls' },
+      { container: "mp4", videoCodec: "h264", audioCodec: "aac", protocol: "hls" },
     ],
   });
 

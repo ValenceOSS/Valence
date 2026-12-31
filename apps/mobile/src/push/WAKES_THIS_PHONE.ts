@@ -1,3 +1,3 @@
-const WAKES_THIS_PHONE = 'wakesThisPhone';
+const WAKES_THIS_PHONE = "wakesThisPhone";
 
 export { WAKES_THIS_PHONE };

@@ -1,7 +1,7 @@
-import { facePictureOf } from '@ValenceClient/profiles/facePictureOf';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ThePicture } from '@ValenceMobile/components/APicture/APicture.types';
+import { facePictureOf } from "@ValenceClient/profiles/facePictureOf";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ThePicture } from "@ValenceMobile/components/APicture/APicture.types";
 
 /**
  * Where to read somebody's picture from, and whether it is drawn.
@@ -16,7 +16,7 @@ import type { ThePicture } from '@ValenceMobile/components/APicture/APicture.typ
  * @returns The picture, or null where the initial is all there is.
  */
 const thePictureFor = (
-  profile: Pick<ViewerProfile, 'id' | 'updatedAt' | 'avatar' | 'colour'> & {
+  profile: Pick<ViewerProfile, "id" | "updatedAt" | "avatar" | "colour"> & {
     pictureUrl?: string | undefined;
   },
   picked: string | null = null,

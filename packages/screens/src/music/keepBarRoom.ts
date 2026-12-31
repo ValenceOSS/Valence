@@ -1,4 +1,4 @@
-const ROOM = '--music-bar-room';
+const ROOM = "--music-bar-room";
 
 /**
  * Tells the page how much room the player bar takes along the foot of the screen, and keeps it
@@ -18,7 +18,7 @@ const keepBarRoom = (bar: HTMLElement): (() => void) => {
 
   measure();
 
-  const watching = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+  const watching = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
 
   watching?.observe(bar);
 

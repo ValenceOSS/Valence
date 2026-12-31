@@ -1,13 +1,13 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { previewRequestFor } from './previewRequestFor';
-import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { previewRequestFor } from "./previewRequestFor";
+import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
 import type {
   PreviewSweepSubject,
   TrickplayRequest,
-} from '@ValenceServer/transcoder/TranscoderClient';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+} from "@ValenceServer/transcoder/TranscoderClient";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 type RebuildSubject = {
   path: string;
@@ -59,7 +59,7 @@ const rebuildItemArtefacts = async ({
   const preview = await transcoder
     .forgetPreview(previewRequestFor(item, item.generation, item.defaultAudioLanguage, quality))
     .catch((error: Error) => {
-      onProblem?.('preview', reasonOfMediaServiceFailure(error));
+      onProblem?.("preview", reasonOfMediaServiceFailure(error));
 
       return false;
     });
@@ -67,7 +67,7 @@ const rebuildItemArtefacts = async ({
   const sheets = await transcoder
     .forgetTrickplay({ inputPath: item.path, generation: item.generation, ...trickplay })
     .catch((error: Error) => {
-      onProblem?.('trickplay', reasonOfMediaServiceFailure(error));
+      onProblem?.("trickplay", reasonOfMediaServiceFailure(error));
 
       return false;
     });

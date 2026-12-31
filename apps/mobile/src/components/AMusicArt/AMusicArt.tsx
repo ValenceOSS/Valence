@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { StyleSheet } from 'react-native';
-import { ACoverGrid } from '@ValenceMobile/components/ACoverGrid/ACoverGrid';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AMusicArtProps } from './AMusicArt.types';
+import { useState } from "react";
+import { StyleSheet } from "react-native";
+import { ACoverGrid } from "@ValenceMobile/components/ACoverGrid/ACoverGrid";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AMusicArtProps } from "./AMusicArt.types";
 
 const styles = StyleSheet.create({
-  fills: { height: '100%', width: '100%' },
+  fills: { height: "100%", width: "100%" },
 });
 
 /**
@@ -43,6 +43,6 @@ const AMusicArt = ({ artwork, albumIds, standIn, iconSize }: AMusicArtProps) => 
   );
 };
 
-AMusicArt.displayName = 'AMusicArt';
+AMusicArt.displayName = "AMusicArt";
 
 export { AMusicArt };

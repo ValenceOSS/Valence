@@ -1,4 +1,4 @@
-import type { FilterGroup } from './FilterMenu.types';
+import type { FilterGroup } from "./FilterMenu.types";
 
 /**
  * The filters chosen once one is ticked or unticked, any other in a group that takes only one

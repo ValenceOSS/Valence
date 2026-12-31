@@ -1,4 +1,4 @@
-import type { BookChapter } from '@ValenceContracts/schemas/Book';
+import type { BookChapter } from "@ValenceContracts/schemas/Book";
 
 type ChapterListProps = {
   chapters: readonly BookChapter[];

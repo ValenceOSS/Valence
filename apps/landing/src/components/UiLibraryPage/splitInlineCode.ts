@@ -6,15 +6,15 @@
  * @returns Its runs in order, each saying whether it is code. An unclosed backtick is kept as text.
  */
 const splitInlineCode = (text: string): { text: string; isCode: boolean }[] => {
-  const parts = text.split('`');
+  const parts = text.split("`");
   const closed =
     parts.length % 2 === 1
       ? parts
-      : [...parts.slice(0, -2), `${parts.at(-2) ?? ''}\`${parts.at(-1) ?? ''}`];
+      : [...parts.slice(0, -2), `${parts.at(-2) ?? ""}\`${parts.at(-1) ?? ""}`];
 
   return closed
     .map((part, at) => ({ text: part, isCode: at % 2 === 1 }))
-    .filter((part) => part.text !== '');
+    .filter((part) => part.text !== "");
 };
 
 export { splitInlineCode };

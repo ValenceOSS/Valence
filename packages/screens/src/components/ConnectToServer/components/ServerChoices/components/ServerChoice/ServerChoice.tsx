@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { ChevronRight } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { ServerChoiceProps } from '@ValenceScreens/components/ConnectToServer/components/ServerChoices/components/ServerChoice/ServerChoice.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { ChevronRight } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { ServerChoiceProps } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/components/ServerChoice/ServerChoice.types";
+import { t } from "@ValenceI18n/t";
 
-const TWO_LINES = '\u00a0';
+const TWO_LINES = "\u00a0";
 
 /**
  * One server to press, as the phone lists them: its logo, or Valence's mark where it has none or
@@ -37,8 +37,8 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
       morph={false}
       tooltip={false}
       className={cn(
-        'relative w-full justify-start overflow-hidden rounded-none px-4 py-3 text-start pointer-fine:hover:bg-wash [&+&]:border-t [&+&]:border-line [&>.v-btn-text]:flex [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-3',
-        hasBackdrop && 'text-on-scrim',
+        "relative w-full justify-start overflow-hidden rounded-none px-4 py-3 text-start pointer-fine:hover:bg-wash [&+&]:border-t [&+&]:border-line [&>.v-btn-text]:flex [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-3",
+        hasBackdrop && "text-on-scrim",
       )}
       disabled={isDisabled}
       aria-label={choice.detail === undefined ? choice.label : `${choice.label}, ${choice.detail}`}
@@ -64,13 +64,13 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
           <Logo
             size={18}
             {...(hasBackdrop ? { isCurrentColour: true } : { isSolid: true })}
-            label={t('common.valence')}
+            label={t("common.valence")}
           />
         </span>
       ) : (
         <span
           role="img"
-          aria-label={t('common.logoOfName', { name: choice.label })}
+          aria-label={t("common.logoOfName", { name: choice.label })}
           className="relative size-9 shrink-0 overflow-hidden rounded-[calc(18px*var(--round))]"
         >
           <FramedPicture
@@ -95,8 +95,8 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
           {choice.detail === undefined ? null : (
             <span
               className={cn(
-                'truncate text-xs font-normal',
-                hasBackdrop ? 'text-on-scrim/70' : 'text-text-muted',
+                "truncate text-xs font-normal",
+                hasBackdrop ? "text-on-scrim/70" : "text-text-muted",
               )}
             >
               {choice.detail}
@@ -107,13 +107,13 @@ const ServerChoice = ({ choice, onChoose, isDisabled }: ServerChoiceProps) => {
 
       <Icon
         of={ChevronRight}
-        tone={hasBackdrop ? 'inherit' : 'muted'}
-        className={cn('relative', hasBackdrop && 'text-on-scrim/70')}
+        tone={hasBackdrop ? "inherit" : "muted"}
+        className={cn("relative", hasBackdrop && "text-on-scrim/70")}
       />
     </Button>
   );
 };
 
-ServerChoice.displayName = 'ServerChoice';
+ServerChoice.displayName = "ServerChoice";
 
 export { ServerChoice };

@@ -1,18 +1,18 @@
-import { describe, expect, it } from 'vitest';
-import { paintDitherArea } from './paintDitherArea';
+import { describe, expect, it } from "vitest";
+import { paintDitherArea } from "./paintDitherArea";
 
 const imageOf = (width: number, height: number): ImageData => ({
   width,
   height,
   data: new Uint8ClampedArray(width * height * 4),
-  colorSpace: 'srgb',
+  colorSpace: "srgb",
 });
 
 const alphaAt = (image: ImageData, x: number, y: number): number =>
   image.data[(y * image.width + x) * 4 + 3] ?? -1;
 
-describe('paintDitherArea', () => {
-  it('leaves the space above the line clear', () => {
+describe("paintDitherArea", () => {
+  it("leaves the space above the line clear", () => {
     const image = imageOf(8, 16);
 
     paintDitherArea(image, () => 0.5, [10, 20, 30]);
@@ -21,7 +21,7 @@ describe('paintDitherArea', () => {
     expect(alphaAt(image, 3, 7)).toBe(0);
   });
 
-  it('fills more squares just under the line than at the bottom', () => {
+  it("fills more squares just under the line than at the bottom", () => {
     const image = imageOf(16, 32);
 
     paintDitherArea(image, () => 0, [10, 20, 30]);
@@ -42,7 +42,7 @@ describe('paintDitherArea', () => {
     expect(litIn(24, 32)).toBeGreaterThan(0);
   });
 
-  it('paints every square in the colour given', () => {
+  it("paints every square in the colour given", () => {
     const image = imageOf(2, 2);
 
     paintDitherArea(image, () => 0, [10, 20, 30]);

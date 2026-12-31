@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ReactNode } from "react";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type AFaceInTheRow = {
   side: number;

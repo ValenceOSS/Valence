@@ -1,4 +1,4 @@
-import { varchar } from 'drizzle-orm/mysql-core';
+import { varchar } from "drizzle-orm/mysql-core";
 
 /**
  * A column holding an id or a reference to one, long enough for a UUID, a better-auth id or a

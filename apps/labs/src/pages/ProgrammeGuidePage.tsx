@@ -1,23 +1,23 @@
-import { useEffect, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { ProgrammeGuide } from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide';
-import { CHANNELS } from '@ValenceLabsSite/pages/media/CHANNELS';
-import { scheduleOf } from '@ValenceLabsSite/pages/media/scheduleOf';
+import { useEffect, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { ProgrammeGuide } from "@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide";
+import { CHANNELS } from "@ValenceLabsSite/pages/media/CHANNELS";
+import { scheduleOf } from "@ValenceLabsSite/pages/media/scheduleOf";
 
 const HOUR_MS = 60 * 60 * 1000;
 
 const TICK_MS = 15_000;
 
 const WITH_LOGOS = new Set([
-  'harbour-one',
-  'northlight',
-  'kestrel',
-  'atlas-history',
-  'brightside',
-  'cinema-plus',
-  'field-sport',
-  'world-24',
+  "harbour-one",
+  "northlight",
+  "kestrel",
+  "atlas-history",
+  "brightside",
+  "cinema-plus",
+  "field-sport",
+  "world-24",
 ]);
 
 /**
@@ -30,12 +30,12 @@ const Guide = ({ isFew = false }: { isFew?: boolean }) => {
   const [now, setNow] = useState(() => Date.now());
   const [from] = useState(() => Math.floor(now / HOUR_MS) * HOUR_MS - HOUR_MS);
   const until = from + 6 * HOUR_MS;
-  const [playingId, setPlayingId] = useState<string>('northlight');
+  const [playingId, setPlayingId] = useState<string>("northlight");
   const channels = (isFew ? CHANNELS.slice(0, 4) : CHANNELS).map((channel) => ({
     id: channel.id,
     name: channel.name,
     logo: WITH_LOGOS.has(channel.id) ? `/channels/${channel.id}.png` : null,
-    isUnavailable: channel.id === 'parliament',
+    isUnavailable: channel.id === "parliament",
   }));
 
   useEffect(() => {
@@ -58,11 +58,11 @@ const Guide = ({ isFew = false }: { isFew?: boolean }) => {
       now={now}
       playingId={playingId}
       onChoose={setPlayingId}
-      className={isFew ? 'h-[340px]' : 'h-[560px]'}
+      className={isFew ? "h-[340px]" : "h-[560px]"}
     />
   );
 };
-Guide.displayName = 'Guide';
+Guide.displayName = "Guide";
 
 const ProgrammeGuidePage = () => (
   <Section
@@ -77,6 +77,6 @@ const ProgrammeGuidePage = () => (
     </Demo>
   </Section>
 );
-ProgrammeGuidePage.displayName = 'ProgrammeGuidePage';
+ProgrammeGuidePage.displayName = "ProgrammeGuidePage";
 
 export { ProgrammeGuidePage };

@@ -1,5 +1,5 @@
-import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
-import type { MaintenanceService, QueuedJob } from './MaintenanceService';
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
+import type { MaintenanceService, QueuedJob } from "./MaintenanceService";
 
 type CreateDatabaseMaintenanceServiceOptions = {
   jobs: JobQueue;
@@ -23,14 +23,14 @@ const enqueueSingleton = async (jobs: JobQueue, kind: string): Promise<QueuedJob
   const jobId = await jobs.enqueue(kind, {}, kind);
 
   if (jobId !== null) {
-    return { jobId, state: 'queued' };
+    return { jobId, state: "queued" };
   }
 
   const running = await jobs.liveJob(kind);
 
   return running === null
-    ? { jobId: null, state: 'unavailable' }
-    : { jobId: running, state: 'running' };
+    ? { jobId: null, state: "unavailable" }
+    : { jobId: running, state: "running" };
 };
 
 /**

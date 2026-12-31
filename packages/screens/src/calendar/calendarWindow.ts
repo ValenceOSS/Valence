@@ -1,4 +1,4 @@
-import { LONGEST_CALENDAR_DAYS } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { LONGEST_CALENDAR_DAYS } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

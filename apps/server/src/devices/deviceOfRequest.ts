@@ -1,10 +1,10 @@
-import { CLIENT_KIND_HEADER } from '@ValenceContracts/constants/CLIENT_KIND_HEADER';
-import { DEVICE_HEADER } from '@ValenceContracts/constants/DEVICE_HEADER';
-import { readDeviceHints } from '@ValenceContracts/functions/readDeviceHints';
-import { ClientKindSchema } from '@ValenceContracts/schemas/ClientKind';
-import { identifyDevice } from '@ValenceCore/functions/identifyDevice';
-import type { DeviceIdentity } from '@ValenceContracts/schemas/DeviceIdentity';
-import { brandsOf } from '@ValenceServer/web/brandsOf';
+import { CLIENT_KIND_HEADER } from "@ValenceContracts/constants/CLIENT_KIND_HEADER";
+import { DEVICE_HEADER } from "@ValenceContracts/constants/DEVICE_HEADER";
+import { readDeviceHints } from "@ValenceContracts/functions/readDeviceHints";
+import { ClientKindSchema } from "@ValenceContracts/schemas/ClientKind";
+import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
+import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
+import { brandsOf } from "@ValenceServer/web/brandsOf";
 
 type RequestDevice = { deviceId: string | null; identity: DeviceIdentity };
 
@@ -22,8 +22,8 @@ const deviceOfRequest = (headers: Headers | null | undefined): RequestDevice => 
   return {
     deviceId: hints.id ?? null,
     identity: identifyDevice({
-      userAgent: headers?.get('user-agent'),
-      brands: brandsOf(headers?.get('sec-ch-ua')),
+      userAgent: headers?.get("user-agent"),
+      brands: brandsOf(headers?.get("sec-ch-ua")),
       kind: kind.success ? kind.data : null,
       hints,
     }),

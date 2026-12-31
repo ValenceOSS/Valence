@@ -1,10 +1,10 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const STORAGE_KEY = 'valence.pinnedPanels';
+const STORAGE_KEY = "valence.pinnedPanels";
 
 const PinnedSchema = z.array(z.string()).max(12);
 
-const FOLDED_INTO: Readonly<Record<string, string>> = { files: 'media' };
+const FOLDED_INTO: Readonly<Record<string, string>> = { files: "media" };
 
 /**
  * Reads which admin pages this viewer pinned to the top of the sidebar, on this device, in the order

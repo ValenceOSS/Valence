@@ -1,7 +1,7 @@
-import { and, count, eq, isNotNull, isNull, or } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { book, library, mediaItem, musicTrack } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { and, count, eq, isNotNull, isNull, or } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { book, library, mediaItem, musicTrack } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 type LibraryCounts = {
   films: number;
@@ -58,12 +58,12 @@ const countTelemetryLibrary = async (db: AnyValenceDatabase): Promise<LibraryCou
   };
 
   const films = await countItems(
-    or(eq(library.kind, 'movies'), and(eq(library.kind, 'anime'), isNull(mediaItem.episodeNumber))),
+    or(eq(library.kind, "movies"), and(eq(library.kind, "anime"), isNull(mediaItem.episodeNumber))),
   );
   const episodes = await countItems(
     or(
-      eq(library.kind, 'shows'),
-      and(eq(library.kind, 'anime'), isNotNull(mediaItem.episodeNumber)),
+      eq(library.kind, "shows"),
+      and(eq(library.kind, "anime"), isNotNull(mediaItem.episodeNumber)),
     ),
   );
   const tracks = await countTracks();

@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { CatalogueSeasonsSchema } from '@ValenceContracts/schemas/SeasonSource';
-import type { CatalogueSeasons } from '@ValenceContracts/schemas/SeasonSource';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { CatalogueSeasonsSchema } from "@ValenceContracts/schemas/SeasonSource";
+import type { CatalogueSeasons } from "@ValenceContracts/schemas/SeasonSource";
 
 /**
  * Reads the seasons a catalogue entry has, to choose the one a season of a show is read from.

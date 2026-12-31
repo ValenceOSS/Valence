@@ -1,8 +1,8 @@
-import { Platform } from 'react-native';
-import { isDevice, modelName } from 'expo-device';
-import { z } from 'zod';
-import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
-import { t } from '@ValenceI18n/t';
+import { Platform } from "react-native";
+import { isDevice, modelName } from "expo-device";
+import { z } from "zod";
+import type { BuildInfo } from "@ValenceClient/platform/Platform.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What this phone's copy of Valence is, for the line somebody pastes into a bug report: the version
@@ -18,7 +18,7 @@ const thePhonesBuild = (): BuildInfo => {
   const model = isDevice ? modelName : null;
 
   return {
-    version: z.string().catch('0.0.0').parse(process.env.EXPO_PUBLIC_VALENCE_VERSION),
+    version: z.string().catch("0.0.0").parse(process.env.EXPO_PUBLIC_VALENCE_VERSION),
     commit: z
       .string()
       .regex(/^[0-9a-f]{7,40}$/u)
@@ -26,15 +26,15 @@ const thePhonesBuild = (): BuildInfo => {
       .catch(null)
       .parse(process.env.EXPO_PUBLIC_VALENCE_COMMIT ?? null),
     runsOn:
-      Platform.OS === 'ios'
+      Platform.OS === "ios"
         ? model === null
           ? `iOS ${String(Platform.Version)}`
           : `iOS ${String(Platform.Version)} · ${model}`
         : model === null
-          ? t('phone.platform.thePhonesBuild.androidVersionAndroidPhone', {
+          ? t("phone.platform.thePhonesBuild.androidVersionAndroidPhone", {
               version: String(Platform.Version),
             })
-          : t('phone.platform.thePhonesBuild.androidVersionModel', {
+          : t("phone.platform.thePhonesBuild.androidVersionModel", {
               version: String(Platform.Version),
               model,
             }),

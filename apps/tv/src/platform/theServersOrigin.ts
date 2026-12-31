@@ -1,5 +1,5 @@
-import { serverAddress } from '@ValenceClient/session/serverAddress';
-import { pageOrigin } from '@ValenceTv/platform/pageOrigin';
+import { serverAddress } from "@ValenceClient/session/serverAddress";
+import { pageOrigin } from "@ValenceTv/platform/pageOrigin";
 
 /**
  * Which Valence this television watches, or nothing before it has been told.
@@ -22,7 +22,7 @@ const theServersOrigin = (): string | null => serverAddress() ?? pageOrigin();
 const onTheServer = (path: string): string => {
   const origin = theServersOrigin();
 
-  return origin === null || !path.startsWith('/') ? path : `${origin}${path}`;
+  return origin === null || !path.startsWith("/") ? path : `${origin}${path}`;
 };
 
 export { onTheServer, theServersOrigin };

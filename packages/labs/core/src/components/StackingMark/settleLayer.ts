@@ -1,4 +1,4 @@
-import type { LayerAnimation } from './LayerAnimation';
+import type { LayerAnimation } from "./LayerAnimation";
 
 const STANDS_AT = 0.3;
 
@@ -17,7 +17,7 @@ const settleLayer = (layer: LayerAnimation) => {
   const timing = layer.effect?.getComputedTiming();
   const progress = timing?.progress ?? 0;
 
-  if (typeof timing?.duration !== 'number') {
+  if (typeof timing?.duration !== "number") {
     return;
   }
 

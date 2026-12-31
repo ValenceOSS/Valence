@@ -1,9 +1,9 @@
-import { requireNativeView } from 'expo';
-import { APageTurner } from '@ValenceMobile/components/APageTurner/APageTurner';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import type { AMatteCurlProps, NativeMatteCurlProps } from './AMatteCurl.types';
+import { requireNativeView } from "expo";
+import { APageTurner } from "@ValenceMobile/components/APageTurner/APageTurner";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import type { AMatteCurlProps, NativeMatteCurlProps } from "./AMatteCurl.types";
 
-const TheBook = requireNativeView<NativeMatteCurlProps>('ValenceMatteCurl');
+const TheBook = requireNativeView<NativeMatteCurlProps>("ValenceMatteCurl");
 
 /**
  * Leaves the colour round a page alone, since a page of text is paper to its edge.
@@ -81,6 +81,6 @@ const AMatteCurl = ({
     />
   );
 
-AMatteCurl.displayName = 'AMatteCurl';
+AMatteCurl.displayName = "AMatteCurl";
 
 export { AMatteCurl };

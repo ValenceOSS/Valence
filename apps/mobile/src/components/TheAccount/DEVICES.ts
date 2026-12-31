@@ -1,3 +1,3 @@
-const DEVICES = ['account', 'devices'] as const;
+const DEVICES = ["account", "devices"] as const;
 
 export { DEVICES };

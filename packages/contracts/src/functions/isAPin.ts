@@ -1,4 +1,4 @@
-import { PinSchema } from '@ValenceContracts/schemas/ProfilePin';
+import { PinSchema } from "@ValenceContracts/schemas/ProfilePin";
 
 /**
  * Whether something typed could be a profile's PIN: four digits, as the server keeps them.

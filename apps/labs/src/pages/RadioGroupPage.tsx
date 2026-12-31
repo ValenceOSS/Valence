@@ -1,19 +1,19 @@
-import { Monitor, Smartphone, Tv } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { AvatarBorder } from '@ValenceLabs/core/components/AvatarBorder/AvatarBorder';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { FormActions } from '@ValenceLabs/core/components/Form/components/FormActions/FormActions';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { Monitor, Smartphone, Tv } from "@keyline-icons/react";
+import { useState } from "react";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { AvatarBorder } from "@ValenceLabs/core/components/AvatarBorder/AvatarBorder";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { FormActions } from "@ValenceLabs/core/components/Form/components/FormActions/FormActions";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const RadioGroupPage = () => {
-  const [plan, setPlan] = useState<string | null>('standard');
-  const [colour, setColour] = useState<string | null>('#456af6');
+  const [plan, setPlan] = useState<string | null>("standard");
+  const [colour, setColour] = useState<string | null>("#456af6");
   const [sent, setSent] = useState<string | null>(null);
   return (
     <>
@@ -35,7 +35,7 @@ const RadioGroupPage = () => {
         </Demo>
         <Demo title="Sizes">
           <div className="in-stack">
-            {(['sm', 'md', 'lg'] as const).map((s) => (
+            {(["sm", "md", "lg"] as const).map((s) => (
               <RadioGroup key={s} size={s} label={`Size ${s}`} hideLabel defaultValue="a">
                 <Radio value="a" label={`On (${s})`} />
               </RadioGroup>
@@ -86,11 +86,11 @@ const RadioGroupPage = () => {
         <Demo title="Font" wide>
           <RadioGroup look="cards" label="Font" defaultValue="Inter">
             {[
-              ['Inter', 'Inter, sans-serif', 600],
-              ['Georgia', 'Georgia, serif', 700],
-              ['Mono', 'ui-monospace, monospace', 500],
-              ['Cursive', 'cursive', 400],
-              ['System', 'system-ui', 800],
+              ["Inter", "Inter, sans-serif", 600],
+              ["Georgia", "Georgia, serif", 700],
+              ["Mono", "ui-monospace, monospace", 500],
+              ["Cursive", "cursive", 400],
+              ["System", "system-ui", 800],
             ].map(([name, family, weight]) => (
               <Radio
                 key={String(name)}
@@ -117,25 +117,25 @@ const RadioGroupPage = () => {
           <RadioGroup
             look="swatches"
             label="Accent colour"
-            description={`Chosen: ${colour ?? 'none'}`}
+            description={`Chosen: ${colour ?? "none"}`}
             value={colour}
             onValueChange={setColour}
           >
             {[
-              ['#456af6', 'Blurple'],
-              ['#69ff91', 'Mint'],
-              ['#fcff69', 'Lemon'],
-              ['#ffac69', 'Peach'],
-              ['#ff6969', 'Coral'],
-              ['#f2f2f4', 'Mist'],
+              ["#456af6", "Blurple"],
+              ["#69ff91", "Mint"],
+              ["#fcff69", "Lemon"],
+              ["#ffac69", "Peach"],
+              ["#ff6969", "Coral"],
+              ["#f2f2f4", "Mist"],
             ].map(([c, n]) => (
-              <Radio key={c} value={c ?? ''} label={n ?? ''} />
+              <Radio key={c} value={c ?? ""} label={n ?? ""} />
             ))}
           </RadioGroup>
         </Demo>
         <Demo title="Pictures" wide>
           <RadioGroup label="Border" look="pictures" defaultValue="glow" className="max-w-xs">
-            {(['ring', 'gradient', 'glow', 'dashed', 'double'] as const).map((kind) => (
+            {(["ring", "gradient", "glow", "dashed", "double"] as const).map((kind) => (
               <Radio
                 key={kind}
                 value={kind}
@@ -161,7 +161,7 @@ const RadioGroupPage = () => {
               name="speed"
               label="Speed"
               hideLabel
-              messages={{ valueMissing: 'Choose a speed.' }}
+              messages={{ valueMissing: "Choose a speed." }}
             >
               <RadioGroup name="speed" required label="Playback speed">
                 <Radio value="1" label="Normal" />
@@ -179,6 +179,6 @@ const RadioGroupPage = () => {
     </>
   );
 };
-RadioGroupPage.displayName = 'RadioGroupPage';
+RadioGroupPage.displayName = "RadioGroupPage";
 
 export { RadioGroupPage };

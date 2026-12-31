@@ -3,7 +3,7 @@ import type {
   MediaPart,
   SessionSpec,
   Transcoder,
-} from '@ValenceServer/transcoder/TranscoderClient';
+} from "@ValenceServer/transcoder/TranscoderClient";
 
 /**
  * A transcoder that reads a film kept as several files as one: every request naming the first part
@@ -28,7 +28,7 @@ const withJoinedInputs = <Asked extends Transcoder>(
    * @returns What the transcoder is to read.
    */
   const joined = async (input: MediaInput): Promise<MediaInput> =>
-    typeof input === 'string' ? ((await partsOf(input)) ?? input) : input;
+    typeof input === "string" ? ((await partsOf(input)) ?? input) : input;
 
   /**
    * A session's specification, reading the whole film where it names its first part.
@@ -62,11 +62,11 @@ const withJoinedInputs = <Asked extends Transcoder>(
     keep: readonly Request[],
   ): Promise<Request[]> => {
     const parts = await partsOfMany(
-      keep.flatMap((request) => (typeof request.inputPath === 'string' ? [request.inputPath] : [])),
+      keep.flatMap((request) => (typeof request.inputPath === "string" ? [request.inputPath] : [])),
     );
 
     return keep.map((request) =>
-      typeof request.inputPath === 'string'
+      typeof request.inputPath === "string"
         ? { ...request, inputPath: parts.get(request.inputPath) ?? request.inputPath }
         : request,
     );

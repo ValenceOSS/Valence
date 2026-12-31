@@ -1,6 +1,6 @@
-import { webhookRequestOf } from './webhookRequestOf';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { WebhookRequest } from '@ValenceContracts/schemas/Webhook';
+import { webhookRequestOf } from "./webhookRequestOf";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { WebhookRequest } from "@ValenceContracts/schemas/Webhook";
 
 /**
  * What a webhook says about a request, with the Discord account of everybody who asked for it where

@@ -1,30 +1,30 @@
 const UNITS = new Map(
   [
-    'zero',
-    'one',
-    'two',
-    'three',
-    'four',
-    'five',
-    'six',
-    'seven',
-    'eight',
-    'nine',
-    'ten',
-    'eleven',
-    'twelve',
-    'thirteen',
-    'fourteen',
-    'fifteen',
-    'sixteen',
-    'seventeen',
-    'eighteen',
-    'nineteen',
+    "zero",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
   ].map((word, value) => [word, value]),
 );
 
 const TENS = new Map(
-  ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'].map((word, at) => [
+  ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"].map((word, at) => [
     word,
     (at + 2) * 10,
   ]),
@@ -35,11 +35,11 @@ const DIGITS = /^\d{1,3}$/u;
 const ROMAN = /^(?=[ivxlc])(c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/u;
 
 const ROMAN_VALUES = new Map([
-  ['i', 1],
-  ['v', 5],
-  ['x', 10],
-  ['l', 50],
-  ['c', 100],
+  ["i", 1],
+  ["v", 5],
+  ["x", 10],
+  ["l", 50],
+  ["c", 100],
 ]);
 
 /**
@@ -65,7 +65,7 @@ const romanValueOf = (word: string): number => {
  * @returns The number and how many of the words it took, or nothing where they start with none.
  */
 const numberAt = (words: readonly string[]): { value: number; used: number } | null => {
-  const [first = '', second = '', third = ''] = words;
+  const [first = "", second = "", third = ""] = words;
 
   if (DIGITS.test(first)) {
     return { value: Number(first), used: 1 };
@@ -83,13 +83,13 @@ const numberAt = (words: readonly string[]): { value: number; used: number } | n
 
   const unit = UNITS.get(first);
 
-  if (second === 'hundred' && (unit !== undefined || first === 'a')) {
+  if (second === "hundred" && (unit !== undefined || first === "a")) {
     const hundreds = (unit ?? 1) * 100;
-    const rest = numberAt(words.slice(third === 'and' ? 3 : 2));
+    const rest = numberAt(words.slice(third === "and" ? 3 : 2));
 
     return rest === null || rest.value >= 100
       ? { value: hundreds, used: 2 }
-      : { value: hundreds + rest.value, used: (third === 'and' ? 3 : 2) + rest.used };
+      : { value: hundreds + rest.value, used: (third === "and" ? 3 : 2) + rest.used };
   }
 
   if (unit !== undefined) {

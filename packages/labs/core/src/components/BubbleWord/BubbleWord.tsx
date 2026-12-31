@@ -1,6 +1,6 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { BubbleWordProps } from '@ValenceLabs/core/components/BubbleWord/BubbleWord.types';
-import '@ValenceLabs/core/components/BubbleWord/bubbleWord.css';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { BubbleWordProps } from "@ValenceLabs/core/components/BubbleWord/BubbleWord.types";
+import "@ValenceLabs/core/components/BubbleWord/bubbleWord.css";
 
 const STAGGER_SECONDS = 0.03;
 
@@ -24,10 +24,10 @@ const BubbleWord = ({ word, from, isShown }: BubbleWordProps) => (
           animationDelay: `${(STARTS_AFTER_SECONDS + (from + at) * STAGGER_SECONDS).toString()}s`,
         }}
         className={cn(
-          'inline-block origin-bottom',
+          "inline-block origin-bottom",
           isShown
-            ? 'animate-[v-letter-bubble_0.5s_var(--ease-bounce)_both] motion-reduce:animate-[v-letter-fade_0.2s_ease-out_both]'
-            : 'opacity-0',
+            ? "animate-[v-letter-bubble_0.5s_var(--ease-bounce)_both] motion-reduce:animate-[v-letter-fade_0.2s_ease-out_both]"
+            : "opacity-0",
         )}
       >
         {letter}
@@ -36,6 +36,6 @@ const BubbleWord = ({ word, from, isShown }: BubbleWordProps) => (
   </span>
 );
 
-BubbleWord.displayName = 'BubbleWord';
+BubbleWord.displayName = "BubbleWord";
 
 export { BubbleWord };

@@ -1,18 +1,18 @@
-import { compareVersions } from './compareVersions';
-import type { HeldVersion } from './HeldVersion';
+import { compareVersions } from "./compareVersions";
+import type { HeldVersion } from "./HeldVersion";
 
 const RELEASE = /^(\d+\.\d+\.\d+)-release$/u;
 
 const PLAIN_VERSION = /^\d+(\.\d+){0,2}$/u;
 
 const STILL_TAKING_BUILDS: ReadonlySet<string> = new Set([
-  'TESTFLIGHT_TRAIN',
-  'PREPARE_FOR_SUBMISSION',
-  'READY_FOR_REVIEW',
-  'DEVELOPER_REJECTED',
-  'REJECTED',
-  'METADATA_REJECTED',
-  'INVALID_BINARY',
+  "TESTFLIGHT_TRAIN",
+  "PREPARE_FOR_SUBMISSION",
+  "READY_FOR_REVIEW",
+  "DEVELOPER_REJECTED",
+  "REJECTED",
+  "METADATA_REJECTED",
+  "INVALID_BINARY",
 ]);
 
 /**
@@ -34,7 +34,7 @@ const versionToBuild = (
 ): string => {
   const held = everyHeld.filter((one) => PLAIN_VERSION.test(one.version));
 
-  if (asked === '') {
+  if (asked === "") {
     const highest = held.reduce<string | null>(
       (top, one) => (top === null || compareVersions(one.version, top) > 0 ? one.version : top),
       null,
@@ -44,7 +44,7 @@ const versionToBuild = (
       return fallback;
     }
 
-    const [major = 0, minor = 0, patch = 0] = highest.split('.').map(Number);
+    const [major = 0, minor = 0, patch = 0] = highest.split(".").map(Number);
 
     return `${String(major)}.${String(minor)}.${String(patch + 1)}`;
   }

@@ -1,6 +1,6 @@
-import { findJellyfinAt } from '@ValenceClient/jellyfin/findJellyfinAt';
-import { jellyfinLinks } from '@ValenceClient/jellyfin/jellyfinLinks';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { findJellyfinAt } from "@ValenceClient/jellyfin/findJellyfinAt";
+import { jellyfinLinks } from "@ValenceClient/jellyfin/jellyfinLinks";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 /**
  * Whether a Jellyfin server answers at an address where no Valence did, remembering it as one where

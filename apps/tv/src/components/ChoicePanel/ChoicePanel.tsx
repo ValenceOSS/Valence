@@ -1,20 +1,20 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { Check } from '@keyline-icons/react-native/fill';
-import { X } from '@keyline-icons/react-native';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { t } from '@ValenceI18n/t';
-import { FadeIn } from '@ValenceTv/components/FadeIn/FadeIn';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { useRoomToFill } from '@ValenceTv/layout/useRoomToFill';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ChoicePanelProps } from './ChoicePanel.types';
-import { LinearGradient } from 'expo-linear-gradient';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { DIMMED } from '@ValenceTv/theme/DIMMED';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import { Check } from "@keyline-icons/react-native/fill";
+import { X } from "@keyline-icons/react-native";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { t } from "@ValenceI18n/t";
+import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ChoicePanelProps } from "./ChoicePanel.types";
+import { LinearGradient } from "expo-linear-gradient";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { DIMMED } from "@ValenceTv/theme/DIMMED";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 720;
 
@@ -68,7 +68,7 @@ const ChoicePanel = ({
 
             {onClose === undefined ? null : (
               <Button
-                label={t('common.close')}
+                label={t("common.close")}
                 icon={X}
                 variant="glass"
                 size="md"
@@ -157,11 +157,11 @@ const ChoicePanel = ({
   );
 };
 
-ChoicePanel.displayName = 'ChoicePanel';
+ChoicePanel.displayName = "ChoicePanel";
 
 const styles = StyleSheet.create({
   dim: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     right: 0,
     bottom: 0,
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
     backgroundColor: DIMMED,
   },
   panel: {
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.lg,
     right: tokens.space.lg,
     bottom: tokens.space.lg,
@@ -182,13 +182,13 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.raised,
   },
   fill: { flex: 1 },
-  fade: { position: 'absolute', right: 0, left: 0 },
+  fade: { position: "absolute", right: 0, left: 0 },
   fadeTop: { top: 0, height: tokens.space.md },
   fadeBottom: { bottom: 0, height: tokens.space.xl },
   head: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     marginBottom: tokens.space.md,
     paddingHorizontal: tokens.space.md,
   },
@@ -197,33 +197,33 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     lineHeight: lineFor(tokens.type.heading),
-    fontWeight: '700',
+    fontWeight: "700",
   },
   list: { gap: tokens.space.xs, paddingTop: tokens.space.md, paddingBottom: tokens.space.xl },
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.sm,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
     borderRadius: tokens.radii.lg,
   },
-  focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.lg },
-  tick: { width: 36, alignItems: 'center' },
+  focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.lg },
+  tick: { width: 36, alignItems: "center" },
   label: {
     fontFamily: FONT_FAMILIES.sans,
     flex: 1,
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
-    fontWeight: '500',
+    fontWeight: "500",
   },
   detail: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
-  set: { fontFamily: FONT_FAMILIES.sans, fontWeight: '700' },
+  set: { fontFamily: FONT_FAMILIES.sans, fontWeight: "700" },
 });
 
 export { ChoicePanel };

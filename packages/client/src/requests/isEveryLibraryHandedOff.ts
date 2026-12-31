@@ -1,4 +1,4 @@
-import type { Library, LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { Library, LibraryKind } from "@ValenceContracts/schemas/Library";
 
 /**
  * Whether every library of some kinds that takes requests hands them to a connected app, so
@@ -9,7 +9,7 @@ import type { Library, LibraryKind } from '@ValenceContracts/schemas/Library';
  * @returns Whether every one of them hands off.
  */
 const isEveryLibraryHandedOff = (
-  libraries: readonly Pick<Library, 'kind' | 'takesRequests' | 'fulfilment'>[],
+  libraries: readonly Pick<Library, "kind" | "takesRequests" | "fulfilment">[],
   kinds: readonly LibraryKind[],
 ): boolean => {
   const asked = libraries.filter(

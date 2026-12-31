@@ -11,10 +11,10 @@ const rateLimitedUntil = (answer: Response, now: number): number | null => {
     return null;
   }
 
-  const retryAfter = answer.headers.get('retry-after') ?? '';
+  const retryAfter = answer.headers.get("retry-after") ?? "";
   const seconds = Number(retryAfter);
   const until =
-    retryAfter.trim() === ''
+    retryAfter.trim() === ""
       ? Number.NaN
       : Number.isFinite(seconds)
         ? now + seconds * 1000
@@ -24,9 +24,9 @@ const rateLimitedUntil = (answer: Response, now: number): number | null => {
     return until;
   }
 
-  const reset = Number(answer.headers.get('x-ratelimit-reset'));
+  const reset = Number(answer.headers.get("x-ratelimit-reset"));
 
-  return answer.headers.get('x-ratelimit-remaining') === '0' && Number.isFinite(reset) && reset > 0
+  return answer.headers.get("x-ratelimit-remaining") === "0" && Number.isFinite(reset) && reset > 0
     ? reset * 1000
     : null;
 };

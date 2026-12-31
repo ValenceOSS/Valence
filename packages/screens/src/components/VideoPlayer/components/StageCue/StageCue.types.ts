@@ -1,4 +1,4 @@
-type StageCueKind = 'toggle' | 'back' | 'forward';
+type StageCueKind = "toggle" | "back" | "forward";
 
 type StageCueProps = {
   cue: { kind: StageCueKind; at: number } | null;

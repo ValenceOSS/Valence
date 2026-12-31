@@ -1,4 +1,4 @@
-import type { ScheduleTrigger } from './scheduleTrigger';
+import type { ScheduleTrigger } from "./scheduleTrigger";
 
 type StoredTrigger = {
   id: string;

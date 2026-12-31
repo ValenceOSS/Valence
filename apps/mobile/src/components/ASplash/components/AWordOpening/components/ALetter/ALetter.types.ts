@@ -1,4 +1,4 @@
-import type { TextStyle } from 'react-native';
+import type { TextStyle } from "react-native";
 
 type ALetterProps = {
   letter: string;

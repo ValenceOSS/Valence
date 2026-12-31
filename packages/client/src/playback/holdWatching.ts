@@ -1,4 +1,4 @@
-import { stopWatching } from '@ValenceClient/playback/startPlaybackSession';
+import { stopWatching } from "@ValenceClient/playback/startPlaybackSession";
 
 const holders = new Map<string, number>();
 

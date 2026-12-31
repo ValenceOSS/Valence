@@ -1,10 +1,10 @@
-import { useRef } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { revealItemVariants } from '@ValenceUI/animations/reveal';
-import type { MotionProps } from 'motion/react';
+import { useRef } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { revealItemVariants } from "@ValenceUI/animations/reveal";
+import type { MotionProps } from "motion/react";
 
-import { takeArrivalPlace } from './takeArrivalPlace';
-import type { ArrivalBatch } from './ArrivalBatch';
+import { takeArrivalPlace } from "./takeArrivalPlace";
+import type { ArrivalBatch } from "./ArrivalBatch";
 
 /**
  * Lets a long grid bring its cards in one after another the first time each is drawn, and never
@@ -25,7 +25,7 @@ import type { ArrivalBatch } from './ArrivalBatch';
  */
 const useArrivals = (): ((
   key: string,
-) => Pick<MotionProps, 'custom' | 'variants' | 'initial' | 'animate' | 'onAnimationComplete'>) => {
+) => Pick<MotionProps, "custom" | "variants" | "initial" | "animate" | "onAnimationComplete">) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const seenRef = useRef(new Set<string>());
   const placesRef = useRef(new Map<string, number>());
@@ -43,8 +43,8 @@ const useArrivals = (): ((
     return {
       custom: place ?? 0,
       variants: revealItemVariants(prefersReducedMotion),
-      initial: isNew ? 'hidden' : false,
-      animate: 'shown',
+      initial: isNew ? "hidden" : false,
+      animate: "shown",
       onAnimationComplete: () => {
         seenRef.current.add(key);
       },

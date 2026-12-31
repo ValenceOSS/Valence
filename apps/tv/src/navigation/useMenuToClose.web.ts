@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import type { useMenuToClose as onTheTelevision } from '@ValenceTv/navigation/useMenuToClose';
+import { useCallback, useEffect, useRef } from "react";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import type { useMenuToClose as onTheTelevision } from "@ValenceTv/navigation/useMenuToClose";
 
 /**
  * Takes the remote's Back button to close something open over a screen in a television's browser,

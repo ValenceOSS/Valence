@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { ImportFigures } from '@ValenceScreens/components/ImportWizard/components/ImportFigures/ImportFigures';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+import { ImportFigures } from "@ValenceScreens/components/ImportWizard/components/ImportFigures/ImportFigures";
 
 const COUNTS = {
   people: 3,
@@ -18,12 +18,12 @@ const COUNTS = {
   markers: 60,
 };
 
-describe('ImportFigures', () => {
-  it('titles the figures and shows each one by its label', () => {
+describe("ImportFigures", () => {
+  it("titles the figures and shows each one by its label", () => {
     render(<ImportFigures title="What comes across" counts={COUNTS} />);
 
-    expect(screen.getByText('What comes across')).toBeTruthy();
-    expect(screen.getByText('People')).toBeTruthy();
-    expect(screen.getByText('1,200')).toBeTruthy();
+    expect(screen.getByText("What comes across")).toBeTruthy();
+    expect(screen.getByText("People")).toBeTruthy();
+    expect(screen.getByText("1,200")).toBeTruthy();
   });
 });

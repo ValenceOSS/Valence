@@ -1,4 +1,4 @@
-import sharp from 'sharp';
+import sharp from "sharp";
 
 const LONGEST_EDGE = 1024;
 
@@ -25,7 +25,7 @@ const processFace = async (body: Uint8Array): Promise<Uint8Array> => {
   return new Uint8Array(
     await sharp(body, { animated: true })
       .rotate()
-      .resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true })
+      .resize({ width: edge, height: edge, fit: "inside", withoutEnlargement: true })
       .webp({ quality: isMoving ? MOVING_QUALITY : QUALITY })
       .toBuffer(),
   );

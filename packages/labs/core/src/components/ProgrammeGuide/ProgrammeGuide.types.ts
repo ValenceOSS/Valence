@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type GuideChannel = {
   id: string;
@@ -53,7 +53,7 @@ type GuideChannelCellProps = {
   onPress: () => void;
 };
 
-type LogoTone = 'dark' | 'light' | null;
+type LogoTone = "dark" | "light" | null;
 
 type LogoCrop = {
   x: number;
@@ -67,10 +67,10 @@ type LogoReading = {
   crop: LogoCrop | null;
 };
 
-type LogoCanvas = Pick<CanvasRenderingContext2D, 'drawImage' | 'getImageData'>;
+type LogoCanvas = Pick<CanvasRenderingContext2D, "drawImage" | "getImageData">;
 
 type LogoPainter = {
-  context: Pick<CanvasRenderingContext2D, 'drawImage'>;
+  context: Pick<CanvasRenderingContext2D, "drawImage">;
   toDataURL: () => string;
 };
 

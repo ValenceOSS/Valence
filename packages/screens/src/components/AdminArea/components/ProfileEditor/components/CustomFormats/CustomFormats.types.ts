@@ -1,4 +1,4 @@
-import type { FormatCondition } from '@ValenceContracts/schemas/QualityProfile';
+import type { FormatCondition } from "@ValenceContracts/schemas/QualityProfile";
 
 type FormatDraft = { name: string; score: string; conditions: FormatCondition[] };
 

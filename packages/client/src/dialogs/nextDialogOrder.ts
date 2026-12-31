@@ -1,5 +1,5 @@
-import { DIALOG_KINDS } from './DialogKind';
-import type { DialogKind } from './DialogKind';
+import { DIALOG_KINDS } from "./DialogKind";
+import type { DialogKind } from "./DialogKind";
 
 /**
  * Works out the order of the dialogs that are open, oldest first: those already open keep their

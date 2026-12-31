@@ -1,8 +1,8 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { chapterPlaying } from '@ValenceClient/books/chapterPlaying';
-import type { AudiobookChapterListProps } from './AudiobookChapterList.types';
-import { t } from '@ValenceI18n/t';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
+import type { AudiobookChapterListProps } from "./AudiobookChapterList.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Every chapter of the book playing, each with how long it lasts, to go straight to; the one
@@ -16,7 +16,7 @@ const AudiobookChapterList = ({ state, player }: AudiobookChapterListProps) => {
 
   return (
     <ol
-      aria-label={t('common.chapters')}
+      aria-label={t("common.chapters")}
       className="flex max-h-[60vh] w-80 max-w-[calc(100vw-3rem)] flex-col gap-0.5 overflow-y-auto"
     >
       {state.chapters.map((chapter, at) => (
@@ -27,7 +27,7 @@ const AudiobookChapterList = ({ state, player }: AudiobookChapterListProps) => {
             pressed={at === playing}
             morph={false}
             tooltip={false}
-            aria-current={at === playing ? 'true' : undefined}
+            aria-current={at === playing ? "true" : undefined}
             className="w-full justify-between gap-3 text-start"
             onClick={() => {
               player.goToChapter(at);
@@ -44,6 +44,6 @@ const AudiobookChapterList = ({ state, player }: AudiobookChapterListProps) => {
   );
 };
 
-AudiobookChapterList.displayName = 'AudiobookChapterList';
+AudiobookChapterList.displayName = "AudiobookChapterList";
 
 export { AudiobookChapterList };

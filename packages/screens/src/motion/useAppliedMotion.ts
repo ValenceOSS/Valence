@@ -1,7 +1,7 @@
-import { useLayoutEffect } from 'react';
-import { useMotion } from '@ValenceClient/shell/useMotion';
-import { applyMotion } from '@ValenceScreens/motion/applyMotion';
-import type { HowMuchMovement } from '@ValenceScreens/motion/motion.types';
+import { useLayoutEffect } from "react";
+import { useMotion } from "@ValenceClient/shell/useMotion";
+import { applyMotion } from "@ValenceScreens/motion/applyMotion";
+import type { HowMuchMovement } from "@ValenceScreens/motion/motion.types";
 
 /**
  * Keeps the document marked with how much movement is in force, and says what to tell `motion`.
@@ -23,15 +23,15 @@ const useAppliedMotion = (): HowMuchMovement => {
     applyMotion(motion);
   }, [motion]);
 
-  if (motion === 'reduced') {
-    return 'always';
+  if (motion === "reduced") {
+    return "always";
   }
 
-  if (motion === 'full') {
-    return 'never';
+  if (motion === "full") {
+    return "never";
   }
 
-  return 'user';
+  return "user";
 };
 
 export { useAppliedMotion };

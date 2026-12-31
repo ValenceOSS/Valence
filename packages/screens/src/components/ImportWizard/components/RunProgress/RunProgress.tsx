@@ -1,8 +1,8 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import type { RunProgressProps } from '@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { RunProgressProps } from "@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress.types";
 
 /**
  * How far an import's dry run or the import itself has got: the phase it is in, a bar for how much
@@ -14,7 +14,7 @@ import type { RunProgressProps } from '@ValenceScreens/components/ImportWizard/c
 const RunProgress = ({ run, onCancel }: RunProgressProps) => {
   const progress = run.progress;
   const phase =
-    progress === null ? t('screens.mediaDetailDialog.preparing') : translateMessage(progress.phase);
+    progress === null ? t("screens.mediaDetailDialog.preparing") : translateMessage(progress.phase);
   const fraction =
     progress === null || progress.total === 0
       ? null
@@ -30,7 +30,7 @@ const RunProgress = ({ run, onCancel }: RunProgressProps) => {
         detail={
           progress === null || progress.total === 0
             ? null
-            : t('screens.importWizard.runProgress.processedOfTotal', {
+            : t("screens.importWizard.runProgress.processedOfTotal", {
                 processed: progress.processed.toString(),
                 total: progress.total.toString(),
               })
@@ -39,13 +39,13 @@ const RunProgress = ({ run, onCancel }: RunProgressProps) => {
 
       <div>
         <Button variant="secondary" morph={false} onClick={onCancel}>
-          {t('common.stop')}
+          {t("common.stop")}
         </Button>
       </div>
     </div>
   );
 };
 
-RunProgress.displayName = 'RunProgress';
+RunProgress.displayName = "RunProgress";
 
 export { RunProgress };

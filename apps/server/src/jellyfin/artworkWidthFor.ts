@@ -1,4 +1,4 @@
-import { ARTWORK_WIDTHS } from '@ValenceContracts/constants/ARTWORK_WIDTHS';
+import { ARTWORK_WIDTHS } from "@ValenceContracts/constants/ARTWORK_WIDTHS";
 
 const SHAPES: Readonly<Record<string, number>> = { primary: 2 / 3, logo: 3, thumb: 16 / 9 };
 
@@ -18,11 +18,11 @@ const artworkWidthFor = (type: string, query: Readonly<Record<string, string>>):
 
     return Number.isFinite(value) && value > 0 ? value : null;
   };
-  const height = read('maxheight') ?? read('fillheight') ?? read('height');
+  const height = read("maxheight") ?? read("fillheight") ?? read("height");
   const width =
-    read('maxwidth') ??
-    read('fillwidth') ??
-    read('width') ??
+    read("maxwidth") ??
+    read("fillwidth") ??
+    read("width") ??
     (height === null ? null : height * (SHAPES[type] ?? WIDE));
 
   if (width === null) {

@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { RouterContextProvider } from '@tanstack/react-router';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { buildRouter } from '@ValenceScreens/routes/buildRouter';
-import type { AddressScopeProps } from './AddressScope.types';
+import { useState } from "react";
+import { RouterContextProvider } from "@tanstack/react-router";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { buildRouter } from "@ValenceScreens/routes/buildRouter";
+import type { AddressScopeProps } from "./AddressScope.types";
 
 /**
  * Holds a cache and a router for whatever is rendered inside it, both made fresh each time.
@@ -25,6 +25,6 @@ const AddressScope = ({ children }: AddressScopeProps) => {
   );
 };
 
-AddressScope.displayName = 'AddressScope';
+AddressScope.displayName = "AddressScope";
 
 export { AddressScope };

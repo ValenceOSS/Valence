@@ -1,4 +1,4 @@
-import type { PhonePush } from '@ValenceContracts/schemas/Notification';
+import type { PhonePush } from "@ValenceContracts/schemas/Notification";
 
 /**
  * Tells the server this phone can be woken for notifications, and how to reach it through Apple or
@@ -8,9 +8,9 @@ import type { PhonePush } from '@ValenceContracts/schemas/Notification';
  * @returns Whether the server took it.
  */
 const registerThisPhone = async (phone: PhonePush): Promise<boolean> => {
-  const answer = await fetch('/api/notifications/phones', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+  const answer = await fetch("/api/notifications/phones", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(phone),
   }).catch(() => null);
 

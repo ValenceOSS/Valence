@@ -1,9 +1,9 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { BarListProps } from './BarList.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { BarListProps } from "./BarList.types";
 
 /**
  * A ranked list where each row has a slim bar under it, as long as its share of the biggest, and
@@ -33,7 +33,7 @@ const BarList = ({
   const biggest = Math.max(1, ...items.map((item) => item.value));
 
   return (
-    <div className={cn('flex min-h-0 flex-col gap-1', className)}>
+    <div className={cn("flex min-h-0 flex-col gap-1", className)}>
       <div className="flex items-center justify-between px-2 text-[11px] font-medium text-muted">
         <span>{heading}</span>
         <span>{valueHeading}</span>
@@ -50,7 +50,7 @@ const BarList = ({
                 <span className="flex w-full flex-col gap-1.5 text-start">
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="flex min-w-0 flex-col">
-                      <span className={cn('truncate', isChosen && 'font-semibold')}>
+                      <span className={cn("truncate", isChosen && "font-semibold")}>
                         {item.label}
                       </span>
                       {item.detail === undefined ? null : (
@@ -70,7 +70,7 @@ const BarList = ({
                     label={item.label}
                     value={item.value}
                     max={biggest}
-                    tone={isChosen || onChoose === undefined ? 'primary' : 'quiet'}
+                    tone={isChosen || onChoose === undefined ? "primary" : "quiet"}
                     full
                     thin
                   />
@@ -105,6 +105,6 @@ const BarList = ({
   );
 };
 
-BarList.displayName = 'BarList';
+BarList.displayName = "BarList";
 
 export { BarList };

@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { useAnimate, useReducedMotionConfig } from 'motion/react';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import type { FaceFlightProps } from './FaceFlight.types';
+import { useEffect } from "react";
+import { useAnimate, useReducedMotionConfig } from "motion/react";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import type { FaceFlightProps } from "./FaceFlight.types";
 
 const LIFTS_BY = 18;
 
@@ -13,9 +13,9 @@ const GIVES_UP_AFTER_MS = 4000;
 
 const FADES_OVER = 0.18;
 
-const LANDS = { type: 'spring', stiffness: 190, damping: 24 } as const;
+const LANDS = { type: "spring", stiffness: 190, damping: 24 } as const;
 
-const ARRIVING = 'faceArriving';
+const ARRIVING = "faceArriving";
 
 const STILL_WITHIN = 0.5;
 
@@ -60,7 +60,7 @@ const FaceFlight = ({ profile, at, onLanded }: FaceFlightProps) => {
     let isCancelled = false;
     const page = document.documentElement;
 
-    page.dataset[ARRIVING] = 'true';
+    page.dataset[ARRIVING] = "true";
 
     const fly = async () => {
       await animate(
@@ -74,7 +74,7 @@ const FaceFlight = ({ profile, at, onLanded }: FaceFlightProps) => {
       let seen: DOMRect | null = null;
 
       while (!isCancelled && performance.now() - began < GIVES_UP_AFTER_MS) {
-        const place = document.querySelector('[data-face-lands]')?.getBoundingClientRect() ?? null;
+        const place = document.querySelector("[data-face-lands]")?.getBoundingClientRect() ?? null;
 
         if (place !== null && place.width > 0 && seen !== null && isStill(seen, place)) {
           landing = place;
@@ -100,7 +100,7 @@ const FaceFlight = ({ profile, at, onLanded }: FaceFlightProps) => {
         await animate(0, 1, {
           ...LANDS,
           onUpdate: (gone) => {
-            const now = document.querySelector('[data-face-lands]')?.getBoundingClientRect();
+            const now = document.querySelector("[data-face-lands]")?.getBoundingClientRect();
 
             if (now !== undefined && now.width > 0) {
               place = now;
@@ -140,6 +140,6 @@ const FaceFlight = ({ profile, at, onLanded }: FaceFlightProps) => {
   );
 };
 
-FaceFlight.displayName = 'FaceFlight';
+FaceFlight.displayName = "FaceFlight";
 
 export { FaceFlight };

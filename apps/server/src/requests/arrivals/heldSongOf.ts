@@ -1,6 +1,6 @@
-import { heldSongIn } from '@ValenceServer/requests/arrivals/heldSongIn';
-import type { HeldInLibrary, RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
-import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/CatalogueLookup';
+import { heldSongIn } from "@ValenceServer/requests/arrivals/heldSongIn";
+import type { HeldInLibrary, RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 /**
  * What a library already holds of a song a request is for, as the requests service is told it, so
@@ -12,8 +12,8 @@ import type { CatalogueLookup } from '@ValenceServer/requests/catalogue/Catalogu
  * @returns What is held.
  */
 const heldSongOf = async (
-  lookup: Pick<CatalogueLookup, 'songs'>,
-  catalogue: Pick<RequestCatalogue, 'title' | 'song'>,
+  lookup: Pick<CatalogueLookup, "songs">,
+  catalogue: Pick<RequestCatalogue, "title" | "song">,
 ): Promise<HeldInLibrary> => {
   const song = catalogue.song ?? null;
   const held = await heldSongIn(lookup, catalogue.title, song);

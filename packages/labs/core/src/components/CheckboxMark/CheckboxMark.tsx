@@ -1,21 +1,21 @@
-import { CheckboxTick } from '@ValenceLabs/core/components/Checkbox/components/CheckboxTick/CheckboxTick';
-import type { CheckboxProps } from '@ValenceLabs/core/components/Checkbox/Checkbox.types';
-import '@ValenceLabs/core/components/Checkbox/checkbox.css';
-import { checkBoxStyles } from '@ValenceLabs/core/components/Checkbox/checkBoxStyles';
-import { checkStyles } from '@ValenceLabs/core/components/Checkbox/checkStyles';
+import { CheckboxTick } from "@ValenceLabs/core/components/Checkbox/components/CheckboxTick/CheckboxTick";
+import type { CheckboxProps } from "@ValenceLabs/core/components/Checkbox/Checkbox.types";
+import "@ValenceLabs/core/components/Checkbox/checkbox.css";
+import { checkBoxStyles } from "@ValenceLabs/core/components/Checkbox/checkBoxStyles";
+import { checkStyles } from "@ValenceLabs/core/components/Checkbox/checkStyles";
 
 type CheckboxMarkProps = {
   checked: boolean;
-  size?: CheckboxProps['size'] | undefined;
-  shape?: 'box' | 'round' | undefined;
+  size?: CheckboxProps["size"] | undefined;
+  shape?: "box" | "round" | undefined;
 };
 
 /** Checkbox's box and tick drawn as a picture of a checkbox, for something that is itself the control, such as a step in a checklist, so it can't hold a second one. */
-const CheckboxMark = ({ checked, size = 'md', shape = 'box' }: CheckboxMarkProps) => {
-  const on = checked ? '' : undefined;
+const CheckboxMark = ({ checked, size = "md", shape = "box" }: CheckboxMarkProps) => {
+  const on = checked ? "" : undefined;
   return (
     <span
-      className={checkStyles({ size, look: 'plain', described: false, mark: true })}
+      className={checkStyles({ size, look: "plain", described: false, mark: true })}
       data-size={size}
       data-shape={shape}
       aria-hidden="true"
@@ -31,6 +31,6 @@ const CheckboxMark = ({ checked, size = 'md', shape = 'box' }: CheckboxMarkProps
     </span>
   );
 };
-CheckboxMark.displayName = 'CheckboxMark';
+CheckboxMark.displayName = "CheckboxMark";
 
 export { CheckboxMark };

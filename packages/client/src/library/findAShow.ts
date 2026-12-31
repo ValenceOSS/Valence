@@ -1,7 +1,7 @@
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { QueryClient } from '@tanstack/react-query';
-import type { ShowSummary } from '@ValenceContracts/schemas/Show';
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { QueryClient } from "@tanstack/react-query";
+import type { ShowSummary } from "@ValenceContracts/schemas/Show";
 
 /**
  * Finds a programme in whichever library holds it, by its own id or the series it belongs to, for

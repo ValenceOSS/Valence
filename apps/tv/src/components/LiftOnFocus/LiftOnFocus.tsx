@@ -1,7 +1,7 @@
-import { requireNativeView } from 'expo';
-import type { LiftOnFocusProps } from './LiftOnFocus.types';
+import { requireNativeView } from "expo";
+import type { LiftOnFocusProps } from "./LiftOnFocus.types";
 
-const NativeLift = requireNativeView<LiftOnFocusProps>('ValenceFocusLift');
+const NativeLift = requireNativeView<LiftOnFocusProps>("ValenceFocusLift");
 
 /**
  * Lifts what it holds as the remote lands on anything inside it, and lets it down as the remote
@@ -39,6 +39,6 @@ const LiftOnFocus = ({
   </NativeLift>
 );
 
-LiftOnFocus.displayName = 'LiftOnFocus';
+LiftOnFocus.displayName = "LiftOnFocus";
 
 export { LiftOnFocus };

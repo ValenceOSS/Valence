@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { User as UserIcon } from '@keyline-icons/react';
+import { useState } from "react";
+import { User as UserIcon } from "@keyline-icons/react";
 import {
   ChevronDown as ChevronDownIcon,
   ChevronUp as ChevronUpIcon,
   ChevronsUp as ChevronsUpIcon,
   X as XIcon,
-} from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { CastRowProps } from './CastRow.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { CastRowProps } from "./CastRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One person in a title's cast on its People tab: their picture and name, the part they play,
@@ -45,18 +45,18 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
         {member.name}
       </span>
       <Field
-        label={t('screens.adminArea.titlePeople.roleOfName', { name: member.name })}
+        label={t("screens.adminArea.titlePeople.roleOfName", { name: member.name })}
         hideLabel
         className="min-w-40 flex-1"
       >
         <Input
           size="sm"
-          placeholder={t('common.role')}
+          placeholder={t("common.role")}
           value={role}
           onValueChange={setRole}
           onBlur={settle}
           onKeyDown={(event) => {
-            if (event.key === 'Enter') {
+            if (event.key === "Enter") {
               settle();
             }
           }}
@@ -66,7 +66,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
         <Button
           variant="ghost"
           size="sm"
-          label={t('screens.adminArea.titlePeople.moveNameToTheTop', { name: member.name })}
+          label={t("screens.adminArea.titlePeople.moveNameToTheTop", { name: member.name })}
           disabled={onMoveToTop === undefined}
           {...(onMoveToTop === undefined ? {} : { onClick: onMoveToTop })}
           icon={ChevronsUpIcon}
@@ -74,7 +74,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
         <Button
           variant="ghost"
           size="sm"
-          label={t('screens.adminArea.titlePeople.moveNameUp', { name: member.name })}
+          label={t("screens.adminArea.titlePeople.moveNameUp", { name: member.name })}
           disabled={onMoveUp === undefined}
           {...(onMoveUp === undefined ? {} : { onClick: onMoveUp })}
           icon={ChevronUpIcon}
@@ -82,7 +82,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
         <Button
           variant="ghost"
           size="sm"
-          label={t('screens.adminArea.titlePeople.moveNameDown', { name: member.name })}
+          label={t("screens.adminArea.titlePeople.moveNameDown", { name: member.name })}
           disabled={onMoveDown === undefined}
           {...(onMoveDown === undefined ? {} : { onClick: onMoveDown })}
           icon={ChevronDownIcon}
@@ -90,7 +90,7 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
         <Button
           variant="ghost"
           size="sm"
-          label={t('screens.adminArea.titlePeople.takeNameOff', { name: member.name })}
+          label={t("screens.adminArea.titlePeople.takeNameOff", { name: member.name })}
           onClick={onRemove}
           icon={XIcon}
         ></Button>
@@ -99,6 +99,6 @@ const CastRow = ({ member, onRole, onMoveToTop, onMoveUp, onMoveDown, onRemove }
   );
 };
 
-CastRow.displayName = 'CastRow';
+CastRow.displayName = "CastRow";
 
 export { CastRow };

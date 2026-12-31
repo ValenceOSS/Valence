@@ -1,43 +1,43 @@
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
-import { User, UserCheck, UserPlus } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
+import { User, UserCheck, UserPlus } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
   albumArtworkUrl,
   artistImageUrl,
   setArtistFollowed,
-} from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AMusicHead } from '@ValenceMobile/components/AMusicHead/AMusicHead';
-import { ARoundAction } from '@ValenceMobile/components/ARoundAction/ARoundAction';
-import { AMusicScreen } from '@ValenceMobile/components/AMusicScreen/AMusicScreen';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { AShelf } from '@ValenceMobile/components/AShelf/AShelf';
-import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
-import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
-import { requestTheSongOf } from '@ValenceNative/requests/requestTheSongOf';
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import { firstOfTheMix } from '@ValenceClient/music/firstOfTheMix';
-import { mixTopSongs } from '@ValenceClient/music/mixTopSongs';
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { useRereadAfterSongRequest } from '@ValenceClient/requests/useRereadAfterSongRequest';
-import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
-import type { MixedTopSongs } from '@ValenceClient/music/mixTopSongs';
-import type { ATrackListMissingSong } from '@ValenceMobile/components/ATrackList/ATrackList.types';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { APluginPanels } from '@ValenceMobile/components/APluginPanels/APluginPanels';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { useAskAboutAnAlbum } from '@ValenceMobile/music/useAskAboutAnAlbum';
-import { AnArtistStory } from '@ValenceMobile/components/AnArtist/components/AnArtistStory/AnArtistStory';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import type { AnArtistProps } from './AnArtist.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@ValenceClient/music/fetchMusic";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AMusicHead } from "@ValenceMobile/components/AMusicHead/AMusicHead";
+import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
+import { AMusicScreen } from "@ValenceMobile/components/AMusicScreen/AMusicScreen";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
+import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
+import { ATrackList } from "@ValenceMobile/components/ATrackList/ATrackList";
+import { ALabelledToggle } from "@ValenceMobile/components/ALabelledToggle/ALabelledToggle";
+import { requestTheSongOf } from "@ValenceNative/requests/requestTheSongOf";
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import { firstOfTheMix } from "@ValenceClient/music/firstOfTheMix";
+import { mixTopSongs } from "@ValenceClient/music/mixTopSongs";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
+import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
+import type { MixedTopSongs } from "@ValenceClient/music/mixTopSongs";
+import type { ATrackListMissingSong } from "@ValenceMobile/components/ATrackList/ATrackList.types";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { APluginPanels } from "@ValenceMobile/components/APluginPanels/APluginPanels";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { useAskAboutAnAlbum } from "@ValenceMobile/music/useAskAboutAnAlbum";
+import { AnArtistStory } from "@ValenceMobile/components/AnArtist/components/AnArtistStory/AnArtistStory";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import type { AnArtistProps } from "./AnArtist.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const POPULAR_AT_FIRST = 5;
 
@@ -64,7 +64,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   const read = useQuery(musicQueries.artist(artistId));
   const discography = useQuery(musicQueries.discography(artistId));
   const top = useQuery({
-    ...musicQueries.topSongs(read.data?.artist.name ?? ''),
+    ...musicQueries.topSongs(read.data?.artist.name ?? ""),
     enabled: read.data !== undefined,
   });
   const [isLibraryOnly, setIsLibraryOnly] = useState(false);
@@ -86,13 +86,13 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   if (read.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <Words tone="danger">{t('phone.anArtist.thatArtistCouldNotBeRead')}</Words>
+        <Words tone="danger">{t("phone.anArtist.thatArtistCouldNotBeRead")}</Words>
       </Screen>
     );
   }
 
   const { artist, albums, appearsOn, popular } = read.data;
-  const source = { kind: 'artist' as const, id: artist.id, name: artist.name };
+  const source = { kind: "artist" as const, id: artist.id, name: artist.name };
   const all = mixTopSongs(popular, top.data?.songs ?? []);
   const mixed: MixedTopSongs = isLibraryOnly ? { tracks: all.tracks, missing: [] } : all;
   const songs = mixed.tracks;
@@ -122,10 +122,10 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   }));
   const hasCatalogueSongs = (top.data?.songs ?? []).some((song) => song.track === null);
   const albumsOut = (discography.data?.releases ?? []).filter(
-    (release) => release.type === 'album',
+    (release) => release.type === "album",
   );
   const missing = (discography.data?.releases ?? []).filter(
-    (release) => release.albumId === null && (release.type === 'album' || release.type === 'ep'),
+    (release) => release.albumId === null && (release.type === "album" || release.type === "ep"),
   );
 
   /**
@@ -163,11 +163,11 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
       onBack={onBack}
     >
       <AMusicHead
-        kind={t('common.artist')}
+        kind={t("common.artist")}
         detail={
           albumsOut.length === 0
-            ? t('common.count.albums', { count: artist.albumCount })
-            : t('common.ownedOfAlbumsInYourLibrary', {
+            ? t("common.count.albums", { count: artist.albumCount })
+            : t("common.ownedOfAlbumsInYourLibrary", {
                 owned: albumsOut.filter((release) => release.albumId !== null).length.toString(),
                 count: albumsOut.length.toString(),
               })
@@ -185,7 +185,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
       >
         <ARoundAction
           icon={artist.isFavourite ? UserCheck : UserPlus}
-          says={artist.isFavourite ? t('common.following') : t('common.follow')}
+          says={artist.isFavourite ? t("common.following") : t("common.follow")}
           isChosen={artist.isFavourite}
           onPress={() => {
             void setArtistFollowed(artist.id, !artist.isFavourite).then(async () =>
@@ -197,10 +197,10 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
 
       {rowCount === 0 || top.isPending ? null : (
         <>
-          <Words size="heading">{t('common.popular')}</Words>
+          <Words size="heading">{t("common.popular")}</Words>
           {hasCatalogueSongs ? (
             <ALabelledToggle
-              label={t('screens.musicPage.artistView.onlySongsInYourLibrary')}
+              label={t("screens.musicPage.artistView.onlySongsInYourLibrary")}
               isOn={isLibraryOnly}
               onToggle={setIsLibraryOnly}
             />
@@ -220,15 +220,15 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
                 setIsAllOfIt((was) => !was);
               }}
             >
-              {isAllOfIt ? t('common.showFewer') : t('common.showAll')}
+              {isAllOfIt ? t("common.showFewer") : t("common.showAll")}
             </Button>
           ) : null}
         </>
       )}
 
-      {shelf(t('common.albums'), albums)}
+      {shelf(t("common.albums"), albums)}
       {missing.length === 0 ? null : (
-        <AShelf title={t('phone.anArtist.notInYourLibrary')}>
+        <AShelf title={t("phone.anArtist.notInYourLibrary")}>
           {missing.map((release) => (
             <AMusicTile
               key={release.id}
@@ -242,7 +242,7 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
           ))}
         </AShelf>
       )}
-      {shelf(t('common.appearsOn'), appearsOn)}
+      {shelf(t("common.appearsOn"), appearsOn)}
 
       <AnArtistStory artistId={artist.id} name={artist.name} />
 
@@ -251,6 +251,6 @@ const AnArtist = ({ artistId, onAlbum, onArtist, onPlaylist, onAsk, onBack }: An
   );
 };
 
-AnArtist.displayName = 'AnArtist';
+AnArtist.displayName = "AnArtist";
 
 export { AnArtist };

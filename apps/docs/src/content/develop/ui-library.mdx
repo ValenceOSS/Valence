@@ -48,7 +48,7 @@ The scale of every corner is one number. The server holds a roundness setting (`
 `packages/ui/src/tokens/tokens.ts` exports `VALENCE_TOKENS`, which names the same values for code that needs them in JavaScript, for example when handing a value to Motion.
 
 ```ts
-import { VALENCE_TOKENS } from '@ValenceUI/tokens';
+import { VALENCE_TOKENS } from "@ValenceUI/tokens";
 
 const settle = { duration: VALENCE_TOKENS.duration.normal, ease: VALENCE_TOKENS.ease.soft };
 
@@ -93,15 +93,15 @@ Only `packages/ui` imports the behaviour primitives, which are Radix today. If V
 const buttonStyles = cva(BASE_CLASSES, {
   variants: {
     variant: {
-      primary: 'bg-accent text-primary-foreground hover:bg-accent-hover',
-      ghost: 'bg-transparent text-foreground hover:bg-[var(--surface-hover)]',
-      danger: 'bg-danger text-destructive-foreground hover:brightness-110',
-      bare: '',
+      primary: "bg-accent text-primary-foreground hover:bg-accent-hover",
+      ghost: "bg-transparent text-foreground hover:bg-[var(--surface-hover)]",
+      danger: "bg-danger text-destructive-foreground hover:brightness-110",
+      bare: "",
     },
     size: {
-      sm: 'h-8 gap-2 px-2.5 text-[0.875rem]',
-      md: 'h-9 gap-2 px-3 text-[0.875rem]',
-      none: '',
+      sm: "h-8 gap-2 px-2.5 text-[0.875rem]",
+      md: "h-9 gap-2 px-3 text-[0.875rem]",
+      none: "",
     },
   },
 });
@@ -114,7 +114,7 @@ Conventions every component follows:
 - A named export and a `displayName`.
 - Props in a `.types.ts` beside it.
 - TSDoc on the component: one sentence, then `@param` lines for props whose meaning the name does not give.
-- A co-located `.test.tsx` that queries by role and accessible name.
+- A co-located `.test.tsx` for what it does, such as a keyboard press, focus or a state it announces, querying by role and accessible name. A component with no behaviour of its own needs none.
 - Motion respects reduced motion. Enter and exit animation goes through the shared recipes in `animations/motion.ts` (`POPUP_MOTION` and `PRESS_MOTION`), which switch off under `motion-reduce`.
 - A boolean prop starts with `is` or `has`, and a label for a control is a `label` prop, so it is announced and doubles as a tooltip.
 
@@ -145,16 +145,16 @@ If ValenceUI lacks a component, add it to ValenceUI. Do not work around it local
 Icons come from `@keyline-icons/react` and are drawn by `@ValenceUI/Icon`. Other icon sets are banned. A call site aliases the icon with an `Icon` suffix so it never shadows anything, and `Icon` decides how it is drawn, which keeps the icon set swappable in one file.
 
 ```tsx
-import { Icon } from '@ValenceUI/Icon';
-import { Home as HomeIcon } from '@keyline-icons/react';
-import { Home as HomeFilledIcon } from '@keyline-icons/react/fill';
-import type { HomeMarkProps } from './HomeMark.types';
+import { Icon } from "@ValenceUI/Icon";
+import { Home as HomeIcon } from "@keyline-icons/react";
+import { Home as HomeFilledIcon } from "@keyline-icons/react/fill";
+import type { HomeMarkProps } from "./HomeMark.types";
 
 const HomeMark = (props: HomeMarkProps) => (
   <Icon of={HomeIcon} whenActive={HomeFilledIcon} isActive={props.isCurrent} size={18} />
 );
 
-HomeMark.displayName = 'HomeMark';
+HomeMark.displayName = "HomeMark";
 
 export { HomeMark };
 ```
@@ -172,9 +172,9 @@ export { HomeMark };
 3. **Write the types.**
 
    ```ts
-   import type { ReactNode } from 'react';
+   import type { ReactNode } from "react";
 
-   type RibbonTone = 'accent' | 'danger';
+   type RibbonTone = "accent" | "danger";
 
    type RibbonProps = {
      children: ReactNode;
@@ -188,15 +188,15 @@ export { HomeMark };
 4. **Write the component.** One named export, a `displayName`, tokens rather than colours.
 
    ```tsx
-   import { cva } from 'class-variance-authority';
-   import { cn } from '@ValenceUI/cn';
-   import type { RibbonProps } from './Ribbon.types';
+   import { cva } from "class-variance-authority";
+   import { cn } from "@ValenceUI/cn";
+   import type { RibbonProps } from "./Ribbon.types";
 
-   const ribbonStyles = cva('inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium', {
+   const ribbonStyles = cva("inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium", {
      variants: {
        tone: {
-         accent: 'bg-accent/15 text-accent',
-         danger: 'bg-danger/15 text-danger',
+         accent: "bg-accent/15 text-accent",
+         danger: "bg-danger/15 text-danger",
        },
      },
    });
@@ -206,11 +206,11 @@ export { HomeMark };
     *
     * @param tone - Which look it takes, from the accent to the danger colour.
     */
-   const Ribbon = ({ children, tone = 'accent', className }: RibbonProps) => (
+   const Ribbon = ({ children, tone = "accent", className }: RibbonProps) => (
      <span className={cn(ribbonStyles({ tone }), className)}>{children}</span>
    );
 
-   Ribbon.displayName = 'Ribbon';
+   Ribbon.displayName = "Ribbon";
 
    export { Ribbon };
    ```
@@ -218,15 +218,15 @@ export { HomeMark };
 5. **Write the test.**
 
    ```tsx
-   import { render, screen } from '@testing-library/react';
-   import { describe, expect, it } from 'vitest';
-   import { Ribbon } from './Ribbon';
+   import { render, screen } from "@testing-library/react";
+   import { describe, expect, it } from "vitest";
+   import { Ribbon } from "./Ribbon";
 
-   describe('Ribbon', () => {
-     it('shows what it marks', () => {
+   describe("Ribbon", () => {
+     it("shows what it marks", () => {
        render(<Ribbon>New</Ribbon>);
 
-       expect(screen.getByText('New')).toBeInTheDocument();
+       expect(screen.getByText("New")).toBeInTheDocument();
      });
    });
    ```

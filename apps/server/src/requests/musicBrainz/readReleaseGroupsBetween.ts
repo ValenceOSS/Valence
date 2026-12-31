@@ -1,13 +1,13 @@
 /* oxlint-disable valence/no-hard-coded-strings -- a MusicBrainz search query */
-import { z } from 'zod';
-import { MusicBrainzReleaseGroupSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
-import type { MusicBrainzReleaseGroup } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { MusicBrainzReleaseGroupSchema } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema";
+import type { MusicBrainzReleaseGroup } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST = 100;
 
 const FoundSchema = z.object({
-  'release-groups': z.array(MusicBrainzReleaseGroupSchema.nullable().catch(null)).catch([]),
+  "release-groups": z.array(MusicBrainzReleaseGroupSchema.nullable().catch(null)).catch([]),
 });
 
 /**
@@ -34,7 +34,7 @@ const readReleaseGroupsBetween = async (
   );
 
   return read.success
-    ? read.data['release-groups'].flatMap((group) => (group === null ? [] : [group]))
+    ? read.data["release-groups"].flatMap((group) => (group === null ? [] : [group]))
     : [];
 };
 

@@ -1,38 +1,38 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { Slider } from '@ValenceLabs/core/components/Slider/Slider';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { bookPageUrl } from '@ValenceClient/books/fetchBooks';
-import { groupHolding, spreadsFor } from '@ValenceClient/books/spreadsFor';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { bookPageUrl } from "@ValenceClient/books/fetchBooks";
+import { groupHolding, spreadsFor } from "@ValenceClient/books/spreadsFor";
 import {
   MOST_GAP,
   readReaderPreferences,
   writeReaderPreferences,
-} from '@ValenceClient/books/readerPreferences';
-import type { ReaderPreferences } from '@ValenceClient/books/readerPreferences';
-import { CLOSEST, distanceBetween, heldWithin, scaleFrom } from '@ValenceScreens/reading/pinch';
-import { useChromeThatHides } from '@ValenceScreens/reading/useChromeThatHides';
-import { useTurnKeys } from '@ValenceScreens/reading/useTurnKeys';
-import { usePageWarming } from '@ValenceScreens/reading/usePageWarming';
-import { widthFor } from '@ValenceScreens/reading/widthFor';
-import { ReaderChrome } from '@ValenceScreens/components/ReaderChrome/ReaderChrome';
-import { SpreadStage } from '@ValenceScreens/components/SpreadStage/SpreadStage';
-import { ScrollingPages } from '@ValenceScreens/components/ScrollingPages/ScrollingPages';
-import { ReaderContents } from '@ValenceScreens/components/ReaderContents/ReaderContents';
-import { SlidersHorizontal as SlidersHorizontalIcon } from '@keyline-icons/react';
-import { SlidersHorizontal as SlidersHorizontalFilledIcon } from '@keyline-icons/react/fill';
-import type { PageReaderProps } from './PageReader.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceClient/books/readerPreferences";
+import type { ReaderPreferences } from "@ValenceClient/books/readerPreferences";
+import { CLOSEST, distanceBetween, heldWithin, scaleFrom } from "@ValenceScreens/reading/pinch";
+import { useChromeThatHides } from "@ValenceScreens/reading/useChromeThatHides";
+import { useTurnKeys } from "@ValenceScreens/reading/useTurnKeys";
+import { usePageWarming } from "@ValenceScreens/reading/usePageWarming";
+import { widthFor } from "@ValenceScreens/reading/widthFor";
+import { ReaderChrome } from "@ValenceScreens/components/ReaderChrome/ReaderChrome";
+import { SpreadStage } from "@ValenceScreens/components/SpreadStage/SpreadStage";
+import { ScrollingPages } from "@ValenceScreens/components/ScrollingPages/ScrollingPages";
+import { ReaderContents } from "@ValenceScreens/components/ReaderContents/ReaderContents";
+import { SlidersHorizontal as SlidersHorizontalIcon } from "@keyline-icons/react";
+import { SlidersHorizontal as SlidersHorizontalFilledIcon } from "@keyline-icons/react/fill";
+import type { PageReaderProps } from "./PageReader.types";
+import { t } from "@ValenceI18n/t";
 
 const FIT_CLASSES = {
-  width: 'w-full object-contain',
-  height: 'h-full object-contain',
-  both: 'max-h-full max-w-full object-contain',
+  width: "w-full object-contain",
+  height: "h-full object-contain",
+  both: "max-h-full max-w-full object-contain",
 } as const;
 
 /**
@@ -45,7 +45,7 @@ const describePages = (pages: readonly number[]): string => {
   const [first, second] = pages;
 
   if (first === undefined) {
-    return '—';
+    return "—";
   }
 
   return second === undefined
@@ -212,7 +212,7 @@ const PageReader = ({
     turn(-1);
   }, [turn]);
 
-  useTurnKeys({ isRightToLeft: settings.direction === 'rightToLeft', forward, back, onClose });
+  useTurnKeys({ isRightToLeft: settings.direction === "rightToLeft", forward, back, onClose });
 
   const change = (changed: Partial<ReaderPreferences>) => {
     const next = { ...settings, ...changed };
@@ -273,8 +273,8 @@ const PageReader = ({
 
         if (dragging !== null && one !== undefined) {
           hasGestured.current = true;
-          const across = typeof window === 'undefined' ? 0 : window.innerWidth;
-          const down = typeof window === 'undefined' ? 0 : window.innerHeight;
+          const across = typeof window === "undefined" ? 0 : window.innerWidth;
+          const down = typeof window === "undefined" ? 0 : window.innerHeight;
 
           setMoved({
             x: heldWithin(dragging.from.x + (one.clientX - dragging.x), across, scale),
@@ -299,7 +299,7 @@ const PageReader = ({
         title={book.title}
         place={ordering.length > 1 ? (chapter?.title ?? null) : null}
         isShown={isChromeShown || isMenuOpen || isLayoutOpen}
-        isRightToLeft={settings.direction === 'rightToLeft'}
+        isRightToLeft={settings.direction === "rightToLeft"}
         isScrolling={settings.isScrolling}
         onForward={forward}
         onBack={back}
@@ -331,13 +331,13 @@ const PageReader = ({
           <>
             {ordering.length > 1 ? (
               <ReaderContents
-                label={t('screens.pageReader.chapter')}
+                label={t("screens.pageReader.chapter")}
                 entries={ordering.map((one) => ({
                   id: one.id,
                   label: one.title,
                   ...(one.pageCount === null
                     ? {}
-                    : { detail: t('common.count.pages', { count: one.pageCount }) }),
+                    : { detail: t("common.count.pages", { count: one.pageCount }) }),
                 }))}
                 currentId={chapterId}
                 onOpenChange={setIsMenuOpen}
@@ -347,7 +347,7 @@ const PageReader = ({
 
             <Popover
               align="end"
-              label={t('screens.pageReader.layout')}
+              label={t("screens.pageReader.layout")}
               open={isLayoutOpen}
               onOpenChange={setIsLayoutOpen}
               padding="none"
@@ -357,54 +357,54 @@ const PageReader = ({
                   variant="ghost"
                   shape="pill"
                   icon={isLayoutOpen ? SlidersHorizontalFilledIcon : SlidersHorizontalIcon}
-                  label={t('screens.pageReader.layout')}
+                  label={t("screens.pageReader.layout")}
                 />
               }
             >
               <List inset>
                 <ListRow
-                  title={t('screens.pageReader.layout')}
+                  title={t("screens.pageReader.layout")}
                   {...(settings.isScrolling
-                    ? { description: t('screens.pageReader.oneLongStripAsAWebtoon') }
+                    ? { description: t("screens.pageReader.oneLongStripAsAWebtoon") }
                     : {})}
                 >
                   <ToggleGroup
-                    label={t('screens.pageReader.layout')}
+                    label={t("screens.pageReader.layout")}
                     size="sm"
-                    value={settings.isScrolling ? 'scroll' : 'pages'}
+                    value={settings.isScrolling ? "scroll" : "pages"}
                     onValueChange={(id) => {
-                      change({ isScrolling: id === 'scroll' });
+                      change({ isScrolling: id === "scroll" });
                     }}
                   >
-                    <Toggle value="pages">{t('common.pages')}</Toggle>
-                    <Toggle value="scroll">{t('common.scroll')}</Toggle>
+                    <Toggle value="pages">{t("common.pages")}</Toggle>
+                    <Toggle value="scroll">{t("common.scroll")}</Toggle>
                   </ToggleGroup>
                 </ListRow>
 
                 {settings.isScrolling ? null : (
                   <>
-                    <ListRow title={t('common.pages')}>
+                    <ListRow title={t("common.pages")}>
                       <ToggleGroup
-                        label={t('common.pages')}
+                        label={t("common.pages")}
                         size="sm"
-                        value={settings.isDouble ? 'double' : 'single'}
+                        value={settings.isDouble ? "double" : "single"}
                         onValueChange={(id) => {
-                          change({ isDouble: id === 'double' });
+                          change({ isDouble: id === "double" });
                         }}
                       >
-                        <Toggle value="single">{t('screens.pageReader.onePage')}</Toggle>
-                        <Toggle value="double">{t('screens.pageReader.twoPages')}</Toggle>
+                        <Toggle value="single">{t("screens.pageReader.onePage")}</Toggle>
+                        <Toggle value="double">{t("screens.pageReader.twoPages")}</Toggle>
                       </ToggleGroup>
                     </ListRow>
 
                     {settings.isDouble ? (
                       <ListRow
                         inline
-                        title={t('common.coverOnItsOwn')}
-                        description={t('screens.pageReader.pairingStartsAfterPageOne')}
+                        title={t("common.coverOnItsOwn")}
+                        description={t("screens.pageReader.pairingStartsAfterPageOne")}
                       >
                         <Switch
-                          label={t('common.coverOnItsOwn')}
+                          label={t("common.coverOnItsOwn")}
                           hideLabel
                           checked={settings.isOffset}
                           onCheckedChange={() => {
@@ -416,13 +416,13 @@ const PageReader = ({
 
                     {settings.isDouble ? (
                       <ListRow
-                        title={t('screens.pageReader.gapBetweenPages')}
-                        description={t('screens.pageReader.gapPx', {
+                        title={t("screens.pageReader.gapBetweenPages")}
+                        description={t("screens.pageReader.gapPx", {
                           gap: settings.gap.toString(),
                         })}
                       >
                         <Slider
-                          aria-label={t('screens.pageReader.gapBetweenPages')}
+                          aria-label={t("screens.pageReader.gapBetweenPages")}
                           value={settings.gap}
                           max={MOST_GAP}
                           onValueChange={(next) => {
@@ -434,9 +434,9 @@ const PageReader = ({
                       </ListRow>
                     ) : null}
 
-                    <ListRow inline title={t('screens.pageReader.animateTurningPages')}>
+                    <ListRow inline title={t("screens.pageReader.animateTurningPages")}>
                       <Switch
-                        label={t('screens.pageReader.animateTurningPages')}
+                        label={t("screens.pageReader.animateTurningPages")}
                         hideLabel
                         checked={settings.isAnimated}
                         onCheckedChange={() => {
@@ -445,41 +445,41 @@ const PageReader = ({
                       />
                     </ListRow>
 
-                    <ListRow title={t('screens.pageReader.fit')}>
+                    <ListRow title={t("screens.pageReader.fit")}>
                       <ToggleGroup
-                        label={t('screens.pageReader.fit')}
+                        label={t("screens.pageReader.fit")}
                         size="sm"
                         value={settings.fit}
                         onValueChange={(id) => {
                           change({
-                            fit: id === 'width' ? 'width' : id === 'height' ? 'height' : 'both',
+                            fit: id === "width" ? "width" : id === "height" ? "height" : "both",
                           });
                         }}
                       >
-                        <Toggle value="both">{t('screens.pageReader.screen')}</Toggle>
-                        <Toggle value="width">{t('screens.pageReader.width')}</Toggle>
-                        <Toggle value="height">{t('screens.pageReader.height')}</Toggle>
+                        <Toggle value="both">{t("screens.pageReader.screen")}</Toggle>
+                        <Toggle value="width">{t("screens.pageReader.width")}</Toggle>
+                        <Toggle value="height">{t("screens.pageReader.height")}</Toggle>
                       </ToggleGroup>
                     </ListRow>
 
                     <ListRow
-                      title={t('common.readingDirection')}
-                      {...(book.direction === 'rightToLeft'
-                        ? { description: t('screens.pageReader.rightToLeftIsHowManga') }
+                      title={t("common.readingDirection")}
+                      {...(book.direction === "rightToLeft"
+                        ? { description: t("screens.pageReader.rightToLeftIsHowManga") }
                         : {})}
                     >
                       <ToggleGroup
-                        label={t('common.readingDirection')}
+                        label={t("common.readingDirection")}
                         size="sm"
                         value={settings.direction}
                         onValueChange={(id) => {
                           change({
-                            direction: id === 'rightToLeft' ? 'rightToLeft' : 'leftToRight',
+                            direction: id === "rightToLeft" ? "rightToLeft" : "leftToRight",
                           });
                         }}
                       >
-                        <Toggle value="leftToRight">{t('common.leftToRight')}</Toggle>
-                        <Toggle value="rightToLeft">{t('common.rightToLeft')}</Toggle>
+                        <Toggle value="leftToRight">{t("common.leftToRight")}</Toggle>
+                        <Toggle value="rightToLeft">{t("common.rightToLeft")}</Toggle>
                       </ToggleGroup>
                     </ListRow>
                   </>
@@ -496,7 +496,7 @@ const PageReader = ({
           ) : (
             <>
               <Slider
-                aria-label={t('common.page')}
+                aria-label={t("common.page")}
                 slim
                 value={at}
                 max={Math.max(groups.length - 1, 0)}
@@ -535,7 +535,7 @@ const PageReader = ({
             className="flex h-full w-full items-center justify-center"
             style={{
               transform: `translate3d(${moved.x.toString()}px, ${moved.y.toString()}px, 0) scale(${scale.toString()})`,
-              transition: isBeingMoved ? 'none' : 'transform 120ms',
+              transition: isBeingMoved ? "none" : "transform 120ms",
             }}
           >
             <SpreadStage
@@ -543,7 +543,7 @@ const PageReader = ({
               spreadAt={Math.min(at, Math.max(groups.length - 1, 0))}
               turnKey={chapterId}
               gap={settings.gap}
-              isRightToLeft={settings.direction === 'rightToLeft'}
+              isRightToLeft={settings.direction === "rightToLeft"}
               isAnimated={settings.isAnimated}
               isHeld={scale > CLOSEST}
               canGoBack={which > 0}
@@ -553,13 +553,13 @@ const PageReader = ({
                 <img
                   data-reader-page
                   src={bookPageUrl(book.id, chapterId, number, widthFor(settings.isDouble ? 2 : 1))}
-                  alt={isShown ? t('common.pageValue', { value: (number + 1).toString() }) : ''}
+                  alt={isShown ? t("common.pageValue", { value: (number + 1).toString() }) : ""}
                   aria-hidden={!isShown}
                   draggable={false}
                   onLoad={(event) => {
                     noted(number, event.currentTarget);
                   }}
-                  className={`pointer-events-none select-none ${FIT_CLASSES[settings.fit]} ${isShown ? '' : 'invisible'}`}
+                  className={`pointer-events-none select-none ${FIT_CLASSES[settings.fit]} ${isShown ? "" : "invisible"}`}
                 />
               )}
             />
@@ -570,6 +570,6 @@ const PageReader = ({
   );
 };
 
-PageReader.displayName = 'PageReader';
+PageReader.displayName = "PageReader";
 
 export { PageReader };

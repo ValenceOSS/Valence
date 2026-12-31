@@ -1,12 +1,12 @@
-import { useMemo } from 'react';
-import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { RailCardRest } from '@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { useAudiobookCoverShape } from '@ValenceClient/books/useAudiobookCoverShape';
-import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
-import type { SeriesRailProps } from './SeriesRail.types';
-import { t } from '@ValenceI18n/t';
+import { useMemo } from "react";
+import { seriesAuthors } from "@ValenceClient/books/seriesAuthors";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { RailCardRest } from "@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
+import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
+import type { SeriesRailProps } from "./SeriesRail.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The series a library's books are in, as a row above the books themselves, the way the films page
@@ -24,13 +24,13 @@ const SeriesRail = ({ series, onOpen, isHeard = false, className }: SeriesRailPr
   const cardOrigin = useCardOrigin();
   const books = useMemo(() => series.flatMap((one) => one.books), [series]);
   const heardShape = useAudiobookCoverShape(isHeard ? books : []);
-  const shape = isHeard ? heardShape : 'poster';
+  const shape = isHeard ? heardShape : "poster";
 
   if (series.length === 0) {
     return null;
   }
 
-  const title = t('common.series');
+  const title = t("common.series");
 
   return (
     <Rail
@@ -38,9 +38,9 @@ const SeriesRail = ({ series, onOpen, isHeard = false, className }: SeriesRailPr
       count={series.length}
       cards={shape}
       turnLabels={{
-        group: t('ui.rail.turnTitle', { title }),
-        back: t('ui.rail.backAPageOfTitle', { title }),
-        forward: t('ui.rail.forwardAPageOfTitle', { title }),
+        group: t("ui.rail.turnTitle", { title }),
+        back: t("ui.rail.backAPageOfTitle", { title }),
+        forward: t("ui.rail.forwardAPageOfTitle", { title }),
       }}
       {...(className === undefined ? {} : { className })}
     >
@@ -56,9 +56,9 @@ const SeriesRail = ({ series, onOpen, isHeard = false, className }: SeriesRailPr
             fitsWhole={isHeard}
             {...(first === undefined ? {} : { imageUrl: bookCoverUrl(first.id) })}
             {...(origin === undefined ? {} : { marks: [origin] })}
-            subtitle={seriesAuthors(one).join(', ')}
+            subtitle={seriesAuthors(one).join(", ")}
             count={one.books.length}
-            countLabel={t('common.count.books', { count: one.books.length })}
+            countLabel={t("common.count.books", { count: one.books.length })}
             onSelect={() => {
               onOpen(one);
             }}
@@ -69,6 +69,6 @@ const SeriesRail = ({ series, onOpen, isHeard = false, className }: SeriesRailPr
   );
 };
 
-SeriesRail.displayName = 'SeriesRail';
+SeriesRail.displayName = "SeriesRail";
 
 export { SeriesRail };

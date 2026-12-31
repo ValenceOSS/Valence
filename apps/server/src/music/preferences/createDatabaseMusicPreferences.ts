@@ -1,14 +1,14 @@
-import { eq } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { musicPreference } from '#dialect/Schema';
+import { eq } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { musicPreference } from "#dialect/Schema";
 import {
   CountryCodeSchema,
   MusicHeroSchema,
   MusicHomeSectionSchema,
-} from '@ValenceContracts/schemas/MusicPreferences';
-import type { MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MusicPreferenceStore } from './MusicPreferenceStore';
+} from "@ValenceContracts/schemas/MusicPreferences";
+import type { MusicHomeSection } from "@ValenceContracts/schemas/MusicPreferences";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MusicPreferenceStore } from "./MusicPreferenceStore";
 
 /**
  * The sections of a stored list that are still sections of the music home, so one a later version
@@ -38,7 +38,7 @@ const createDatabaseMusicPreferences = (
   db: AnyValenceDatabase,
   serverCountry: () => Promise<string | null>,
 ): MusicPreferenceStore => {
-  const read: MusicPreferenceStore['read'] = async (profileId) => {
+  const read: MusicPreferenceStore["read"] = async (profileId) => {
     const [row] = await db
       .select()
       .from(musicPreference)

@@ -1,6 +1,6 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { LinkedServerFace } from '@ValenceContracts/schemas/LinkSharing';
-import { t } from '@ValenceI18n/t';
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { LinkedServerFace } from "@ValenceContracts/schemas/LinkSharing";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Puts libraries in order of where they are kept — this server's own first, then each linked
@@ -21,12 +21,12 @@ const librariesByPlace = (
     return libraries.map((library) => ({ library, group: null }));
   }
 
-  const serverIds = [...new Set(linked.map((library) => library.linkedServerId ?? ''))];
+  const serverIds = [...new Set(linked.map((library) => library.linkedServerId ?? ""))];
 
   return [
     ...libraries
       .filter((library) => (library.linkedServerId ?? null) === null)
-      .map((library) => ({ library, group: t('common.thisServer') })),
+      .map((library) => ({ library, group: t("common.thisServer") })),
     ...serverIds.flatMap((serverId) => {
       const name = servers.find((server) => server.id === serverId)?.name ?? null;
 

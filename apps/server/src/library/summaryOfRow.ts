@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { artworkRevisionOf } from '@ValenceServer/library/artworkRevisionOf';
-import { readGenres } from '@ValenceServer/library/readGenres';
-import type { SUMMARY_COLUMNS } from '@ValenceServer/library/SUMMARY_COLUMNS';
-import type { mediaItem } from '#dialect/Schema';
-import type { ArtworkAddressOf } from '@ValenceServer/images/ArtworkAddressOf';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { artworkRevisionOf } from "@ValenceServer/library/artworkRevisionOf";
+import { readGenres } from "@ValenceServer/library/readGenres";
+import type { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
+import type { mediaItem } from "#dialect/Schema";
+import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
 
 type SummaryRow = Pick<
   typeof mediaItem.$inferSelect,
-  Exclude<keyof typeof SUMMARY_COLUMNS, 'titleBackdropUrl'>
+  Exclude<keyof typeof SUMMARY_COLUMNS, "titleBackdropUrl">
 > & { titleBackdropUrl?: string | null };
 
 const MainAudioSchema = z
@@ -29,7 +29,7 @@ const MainAudioSchema = z
  * @param streams - The file's audio streams, as stored.
  * @returns The main track, or nothing where the file has none.
  */
-const mainAudioOf = (streams: SummaryRow['audioStreams']) => {
+const mainAudioOf = (streams: SummaryRow["audioStreams"]) => {
   const read = MainAudioSchema.parse(streams);
   const main = read.find((one) => one.isDefault === true) ?? read[0];
 

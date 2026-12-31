@@ -1,4 +1,4 @@
-import { offsetAt } from '@ValenceClient/admin/offsetAt';
+import { offsetAt } from "@ValenceClient/admin/offsetAt";
 
 /**
  * The instant at which a wall clock in one zone reads a given date and time.

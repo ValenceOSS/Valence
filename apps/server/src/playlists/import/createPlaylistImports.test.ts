@@ -1,34 +1,34 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createPlaylistImports } from './createPlaylistImports';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistImportSource } from '@ValenceContracts/schemas/PlaylistImportSource';
-import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { ImportedList } from './ImportedSong';
-import type { PlaylistImportStore } from './PlaylistImportStore';
+import { describe, expect, it, vi } from "vitest";
+import { createPlaylistImports } from "./createPlaylistImports";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
+import type { PlaylistImportSource } from "@ValenceContracts/schemas/PlaylistImportSource";
+import type { PlaylistService } from "@ValenceServer/playlists/PlaylistService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { ImportedList } from "./ImportedSong";
+import type { PlaylistImportStore } from "./PlaylistImportStore";
 
-const VIEWER: Viewer = { kind: 'account', accountId: 'a', profileId: 'p', isAdministrator: false };
+const VIEWER: Viewer = { kind: "account", accountId: "a", profileId: "p", isAdministrator: false };
 
-const PLAYLIST_ID = '6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0b0b';
+const PLAYLIST_ID = "6f4e0c1a-8b0b-4c55-9d7d-6a6a7f0c0b0b";
 
 const SPOTIFY: PlaylistImportSource = {
-  kind: 'spotify',
-  url: 'https://open.spotify.com/playlist/x',
+  kind: "spotify",
+  url: "https://open.spotify.com/playlist/x",
 };
 
 const LIST: ImportedList = {
-  name: 'From Spotify',
+  name: "From Spotify",
   songs: [
-    { title: ' One ', artist: 'A', album: '' },
-    { title: 'Two', artist: 'B', album: 'Beta', albumType: 'single' },
-    { title: '   ', artist: 'Nobody', album: null },
+    { title: " One ", artist: "A", album: "" },
+    { title: "Two", artist: "B", album: "Beta", albumType: "single" },
+    { title: "   ", artist: "Nobody", album: null },
   ],
   skipped: 2,
 };
 
 const SUMMARY: PlaylistSummary = {
   id: PLAYLIST_ID,
-  name: 'Made',
+  name: "Made",
   description: null,
   isShared: false,
   isOrdered: false,
@@ -44,7 +44,7 @@ const SUMMARY: PlaylistSummary = {
   isPreview: false,
   isSmart: false,
   rules: null,
-  updatedAt: '2026-12-04T00:00:00.000Z',
+  updatedAt: "2026-12-04T00:00:00.000Z",
 };
 
 const somePlaylists = (made: PlaylistSummary | null = SUMMARY) =>
@@ -57,7 +57,7 @@ const somePlaylists = (made: PlaylistSummary | null = SUMMARY) =>
     ),
     update: vi.fn(),
     remove: vi.fn(),
-    findSongs: vi.fn(() => Promise.resolve(['track-1', null])),
+    findSongs: vi.fn(() => Promise.resolve(["track-1", null])),
     replaceEntries: vi.fn(() => Promise.resolve(2)),
     add: vi.fn(() => Promise.resolve(2)),
     move: vi.fn(),
@@ -71,7 +71,7 @@ const somePlaylists = (made: PlaylistSummary | null = SUMMARY) =>
   }) satisfies PlaylistService;
 
 const aStore = (
-  kept: Awaited<ReturnType<PlaylistImportStore['read']>> = null,
+  kept: Awaited<ReturnType<PlaylistImportStore["read"]>> = null,
   from: string[] = [],
 ) =>
   ({
@@ -90,8 +90,8 @@ const imports = (overrides: Partial<Parameters<typeof createPlaylistImports>[0]>
     ...overrides,
   });
 
-describe('createPlaylistImports', () => {
-  it('makes a playlist of the songs read, the library’s where it has them and asked for where not', async () => {
+describe("createPlaylistImports", () => {
+  it("makes a playlist of the songs read, the library’s where it has them and asked for where not", async () => {
     const playlists = somePlaylists();
     const store = aStore();
 
@@ -99,23 +99,23 @@ describe('createPlaylistImports', () => {
       imports({ playlists, store }).start(VIEWER, { source: SPOTIFY, keepsSynced: true }),
     ).resolves.toEqual({
       playlistId: PLAYLIST_ID,
-      name: 'From Spotify',
+      name: "From Spotify",
       songs: 2,
       matched: 1,
       skipped: 3,
     });
     expect(playlists.findSongs).toHaveBeenCalledWith(VIEWER, [
-      { title: 'One', artist: 'A', album: null },
-      { title: 'Two', artist: 'B', album: 'Beta', albumType: 'single' },
+      { title: "One", artist: "A", album: null },
+      { title: "Two", artist: "B", album: "Beta", albumType: "single" },
     ]);
     expect(playlists.add).toHaveBeenCalledWith(VIEWER, PLAYLIST_ID, [
-      'track-1',
-      { title: 'Two', artist: 'B', album: 'Beta', albumType: 'single', releaseId: null },
+      "track-1",
+      { title: "Two", artist: "B", album: "Beta", albumType: "single", releaseId: null },
     ]);
     expect(store.keep).toHaveBeenCalledWith(PLAYLIST_ID, SPOTIFY, true);
   });
 
-  it('opens the playlist already kept in step with the same source, reading it again once a run out of sight', async () => {
+  it("opens the playlist already kept in step with the same source, reading it again once a run out of sight", async () => {
     const playlists = somePlaylists();
     const read = vi.fn(() => Promise.resolve(LIST));
 
@@ -138,7 +138,7 @@ describe('createPlaylistImports', () => {
     expect(playlists.create).not.toHaveBeenCalled();
   });
 
-  it('lets what waits on reading an existing copy’s source again wait until that reading is done', async () => {
+  it("lets what waits on reading an existing copy’s source again wait until that reading is done", async () => {
     const playlists = somePlaylists();
     let finish = (): void => undefined;
     const read = vi.fn(
@@ -168,11 +168,11 @@ describe('createPlaylistImports', () => {
     await vi.waitFor(() => {
       expect(isDone).toBe(true);
     });
-    await expect(opened.readAgain('another')).resolves.toBeUndefined();
+    await expect(opened.readAgain("another")).resolves.toBeUndefined();
   });
 
-  it('gives a playlist its source’s cover, when made and when one already followed has none', async () => {
-    const cover = { body: new Uint8Array([1]), contentType: 'image/jpeg' };
+  it("gives a playlist its source’s cover, when made and when one already followed has none", async () => {
+    const cover = { body: new Uint8Array([1]), contentType: "image/jpeg" };
     const coverOf = vi.fn(() => Promise.resolve(cover));
     const made = somePlaylists();
 
@@ -208,8 +208,8 @@ describe('createPlaylistImports', () => {
     expect(covered.saveArtwork).not.toHaveBeenCalled();
   });
 
-  it('gives a synced playlist without a cover its source’s when it is brought up to date', async () => {
-    const cover = { body: new Uint8Array([1]), contentType: 'image/jpeg' };
+  it("gives a synced playlist without a cover its source’s when it is brought up to date", async () => {
+    const cover = { body: new Uint8Array([1]), contentType: "image/jpeg" };
     const playlists = somePlaylists();
 
     playlists.list.mockResolvedValue([{ ...SUMMARY, isMine: true }]);
@@ -225,35 +225,35 @@ describe('createPlaylistImports', () => {
     });
   });
 
-  it('names the playlist as asked, or after where it came from, and keeps a file in step with nothing', async () => {
+  it("names the playlist as asked, or after where it came from, and keeps a file in step with nothing", async () => {
     const playlists = somePlaylists();
     const store = aStore();
-    const file: PlaylistImportSource = { kind: 'file', fileName: 'a.m3u', text: '' };
+    const file: PlaylistImportSource = { kind: "file", fileName: "a.m3u", text: "" };
 
-    await imports({ playlists, store }).start(VIEWER, { source: SPOTIFY, name: 'Mine' });
+    await imports({ playlists, store }).start(VIEWER, { source: SPOTIFY, name: "Mine" });
     await imports({ playlists, store, read: () => Promise.resolve({ ...LIST, name: null }) }).start(
       VIEWER,
       { source: file, keepsSynced: true },
     );
 
-    expect(playlists.create).toHaveBeenNthCalledWith(1, VIEWER, { name: 'Mine' });
-    expect(playlists.create).toHaveBeenNthCalledWith(2, VIEWER, { name: 'file' });
+    expect(playlists.create).toHaveBeenNthCalledWith(1, VIEWER, { name: "Mine" });
+    expect(playlists.create).toHaveBeenNthCalledWith(2, VIEWER, { name: "file" });
     expect(store.keep).not.toHaveBeenCalled();
   });
 
-  it('says why nothing was made: the list could not be read, needs a key, or the playlist could not be', async () => {
+  it("says why nothing was made: the list could not be read, needs a key, or the playlist could not be", async () => {
     await expect(
       imports({ read: () => Promise.resolve(null) }).start(VIEWER, { source: SPOTIFY }),
-    ).resolves.toBe('unread');
+    ).resolves.toBe("unread");
     await expect(
-      imports({ read: () => Promise.resolve('noKey') }).start(VIEWER, { source: SPOTIFY }),
-    ).resolves.toBe('noKey');
+      imports({ read: () => Promise.resolve("noKey") }).start(VIEWER, { source: SPOTIFY }),
+    ).resolves.toBe("noKey");
     await expect(
       imports({ playlists: somePlaylists(null) }).start(VIEWER, { source: SPOTIFY }),
     ).resolves.toBeNull();
   });
 
-  it('brings a kept playlist up to date once it is six hours old', async () => {
+  it("brings a kept playlist up to date once it is six hours old", async () => {
     const playlists = somePlaylists();
     const store = aStore({ source: SPOTIFY, syncedAt: new Date(0) });
 
@@ -263,13 +263,13 @@ describe('createPlaylistImports', () => {
     );
 
     expect(playlists.replaceEntries).toHaveBeenCalledWith(VIEWER, PLAYLIST_ID, [
-      'track-1',
-      { title: 'Two', artist: 'B', album: 'Beta', albumType: 'single', releaseId: null },
+      "track-1",
+      { title: "Two", artist: "B", album: "Beta", albumType: "single", releaseId: null },
     ]);
     expect(store.keep).toHaveBeenCalledWith(PLAYLIST_ID, SPOTIFY);
   });
 
-  it('leaves alone a playlist that is not kept in step, or was brought up to date lately', async () => {
+  it("leaves alone a playlist that is not kept in step, or was brought up to date lately", async () => {
     const playlists = somePlaylists();
 
     await imports({ playlists }).bringUpToDate(VIEWER, PLAYLIST_ID);
@@ -282,7 +282,7 @@ describe('createPlaylistImports', () => {
     expect(playlists.replaceEntries).not.toHaveBeenCalled();
   });
 
-  it('still notes the time where the list could not be read, so it is not asked for again at once', async () => {
+  it("still notes the time where the list could not be read, so it is not asked for again at once", async () => {
     const store = aStore({ source: SPOTIFY, syncedAt: new Date(0) });
     const playlists = somePlaylists();
 
@@ -297,7 +297,7 @@ describe('createPlaylistImports', () => {
     expect(store.keep).toHaveBeenCalledWith(PLAYLIST_ID, SPOTIFY);
   });
 
-  it('keeps a playlist opened only to look at out of the profile’s own, until it is followed', async () => {
+  it("keeps a playlist opened only to look at out of the profile’s own, until it is followed", async () => {
     const store = aStore();
 
     await imports({ store }).start(VIEWER, { source: SPOTIFY, keepsSynced: true, isPreview: true });
@@ -312,7 +312,7 @@ describe('createPlaylistImports', () => {
     expect(store.follow).toHaveBeenCalledWith(PLAYLIST_ID);
   });
 
-  it('follows nothing that is not being looked at', async () => {
+  it("follows nothing that is not being looked at", async () => {
     const store = aStore();
     const playlists = somePlaylists();
 

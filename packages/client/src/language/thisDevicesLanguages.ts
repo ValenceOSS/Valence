@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const LanguagesSchema = z.array(z.string()).min(1);
 
@@ -10,7 +10,7 @@ const LanguagesSchema = z.array(z.string()).min(1);
  */
 const thisDevicesLanguages = (): readonly string[] => {
   const listed = LanguagesSchema.safeParse(
-    typeof navigator === 'undefined' ? undefined : navigator.languages,
+    typeof navigator === "undefined" ? undefined : navigator.languages,
   );
 
   return listed.success ? listed.data : [Intl.DateTimeFormat().resolvedOptions().locale];

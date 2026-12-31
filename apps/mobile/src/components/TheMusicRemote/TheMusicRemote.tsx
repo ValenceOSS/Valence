@@ -1,5 +1,5 @@
-import { useMusicRemote } from '@ValenceClient/music/useMusicRemote';
-import { useThePhonesMusicPlayer } from '@ValenceMobile/hooks/useThePhonesMusicPlayer';
+import { useMusicRemote } from "@ValenceClient/music/useMusicRemote";
+import { useThePhonesMusicPlayer } from "@ValenceMobile/hooks/useThePhonesMusicPlayer";
 
 /**
  * Lets this person's other devices play music on this phone and drive it — "Play on Dan's iPhone"
@@ -15,6 +15,6 @@ const TheMusicRemote = () => {
   return null;
 };
 
-TheMusicRemote.displayName = 'TheMusicRemote';
+TheMusicRemote.displayName = "TheMusicRemote";
 
 export { TheMusicRemote };

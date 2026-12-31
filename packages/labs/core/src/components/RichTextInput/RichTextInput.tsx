@@ -1,6 +1,6 @@
-import { Popover } from '@base-ui/react/popover';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { Toolbar } from '@base-ui/react/toolbar';
+import { Popover } from "@base-ui/react/popover";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { Toolbar } from "@base-ui/react/toolbar";
 import {
   Bold,
   Code,
@@ -14,9 +14,9 @@ import {
   Underline,
   Undo,
   Unlink,
-} from '@keyline-icons/react';
-import type { Editor } from '@tiptap/core';
-import { EditorContent, useEditor, useEditorState } from '@tiptap/react';
+} from "@keyline-icons/react";
+import type { Editor } from "@tiptap/core";
+import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import {
   useEffect,
   useLayoutEffect,
@@ -25,25 +25,25 @@ import {
   useState,
   type ComponentType,
   type SVGProps,
-} from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
-import { openMorph } from '@ValenceLabs/core/animations/openMorph';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { fromEditorDocument } from './fromEditorDocument';
-import { messageExtensions } from './messageExtensions';
-import { toEditorContent } from './toEditorContent';
-import type { RichTextInputProps } from './RichTextInput.types';
-import '@ValenceLabs/core/components/Button/button.css';
-import '@ValenceLabs/core/components/Input/input.css';
-import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
-import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
-import { buttonStyles } from '@ValenceLabs/core/components/Button/buttonStyles';
-import { inputStyles } from '@ValenceLabs/core/components/Input/inputStyles';
+} from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { closeMorph } from "@ValenceLabs/core/animations/closeMorph";
+import { openMorph } from "@ValenceLabs/core/animations/openMorph";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { fromEditorDocument } from "./fromEditorDocument";
+import { messageExtensions } from "./messageExtensions";
+import { toEditorContent } from "./toEditorContent";
+import type { RichTextInputProps } from "./RichTextInput.types";
+import "@ValenceLabs/core/components/Button/button.css";
+import "@ValenceLabs/core/components/Input/input.css";
+import "@ValenceLabs/core/components/Dropdown/dropdown.css";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { dropdownPopupStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPopupStyles";
+import { dropdownPositionerStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles";
+import { buttonStyles } from "@ValenceLabs/core/components/Button/buttonStyles";
+import { inputStyles } from "@ValenceLabs/core/components/Input/inputStyles";
 
 type Tool = {
   name: string;
@@ -56,62 +56,62 @@ type Tool = {
 
 const MARKS: readonly Tool[] = [
   {
-    name: 'bold',
-    label: 'Bold',
-    keys: '⌘B',
+    name: "bold",
+    label: "Bold",
+    keys: "⌘B",
     icon: Bold,
-    run: (e) => e.chain().focus().toggleMark('bold').run(),
+    run: (e) => e.chain().focus().toggleMark("bold").run(),
   },
   {
-    name: 'italic',
-    label: 'Italic',
-    keys: '⌘I',
+    name: "italic",
+    label: "Italic",
+    keys: "⌘I",
     icon: Italic,
-    run: (e) => e.chain().focus().toggleMark('italic').run(),
+    run: (e) => e.chain().focus().toggleMark("italic").run(),
   },
   {
-    name: 'underline',
-    label: 'Underline',
-    keys: '⌘U',
+    name: "underline",
+    label: "Underline",
+    keys: "⌘U",
     icon: Underline,
-    run: (e) => e.chain().focus().toggleMark('underline').run(),
+    run: (e) => e.chain().focus().toggleMark("underline").run(),
   },
   {
-    name: 'strike',
-    label: 'Strikethrough',
-    keys: '⌘⇧S',
+    name: "strike",
+    label: "Strikethrough",
+    keys: "⌘⇧S",
     icon: Strikethrough,
-    run: (e) => e.chain().focus().toggleMark('strike').run(),
+    run: (e) => e.chain().focus().toggleMark("strike").run(),
   },
   {
-    name: 'code',
-    label: 'Code',
-    keys: '⌘E',
+    name: "code",
+    label: "Code",
+    keys: "⌘E",
     icon: Code,
-    run: (e) => e.chain().focus().toggleMark('code').run(),
+    run: (e) => e.chain().focus().toggleMark("code").run(),
   },
   {
-    name: 'spoiler',
-    label: 'Spoiler',
-    keys: '||',
+    name: "spoiler",
+    label: "Spoiler",
+    keys: "||",
     icon: EyeOff,
-    run: (e) => e.chain().focus().toggleMark('spoiler').run(),
+    run: (e) => e.chain().focus().toggleMark("spoiler").run(),
   },
 ];
 
 const BLOCKS: readonly Tool[] = [
   {
-    name: 'blockquote',
-    label: 'Quote',
-    keys: '>',
+    name: "blockquote",
+    label: "Quote",
+    keys: ">",
     icon: Quote,
     run: (e) => e.chain().focus().toggleBlockquote().run(),
     block: true,
   },
   {
-    name: 'bulletList',
-    label: 'List',
-    keys: '-',
+    name: "bulletList",
+    label: "List",
+    keys: "-",
     icon: List,
     run: (e) => e.chain().focus().toggleBulletList().run(),
     block: true,
@@ -120,20 +120,20 @@ const BLOCKS: readonly Tool[] = [
 
 const toolLook = (pressed: boolean) => ({
   className: cn(
-    buttonStyles({ variant: 'ghost', size: 'xs', shape: 'rounded', iconOnly: true }),
-    'data-pressed:text-text data-pressed:[&_.v-ic]:[transform:scale(1.06)]',
+    buttonStyles({ variant: "ghost", size: "xs", shape: "rounded", iconOnly: true }),
+    "data-pressed:text-text data-pressed:[&_.v-ic]:[transform:scale(1.06)]",
   ),
-  'data-variant': 'ghost',
-  'data-size': 'xs',
-  'data-shape': 'rounded',
-  'data-icon-only': '',
-  'data-pressed': pressed ? '' : undefined,
+  "data-variant": "ghost",
+  "data-size": "xs",
+  "data-shape": "rounded",
+  "data-icon-only": "",
+  "data-pressed": pressed ? "" : undefined,
 });
 
 /** A box for a short formatted message, shown as it will look, with a toolbar for its styles and a count of how much more it can take. */
 const RichTextInput = ({
   value,
-  defaultValue = '',
+  defaultValue = "",
   onValueChange,
   limit,
   placeholder,
@@ -142,7 +142,7 @@ const RichTextInput = ({
   disabled = false,
   readOnly = false,
   className,
-  'aria-label': ariaLabel,
+  "aria-label": ariaLabel,
 }: RichTextInputProps) => {
   const extensions = useMemo(() => messageExtensions(limit), [limit]);
   const [length, setLength] = useState(0);
@@ -154,11 +154,11 @@ const RichTextInput = ({
     editorProps: {
       attributes: {
         class:
-          'min-h-full [outline:none] whitespace-pre-wrap wrap-anywhere [&_p]:m-0 [&_blockquote]:[margin:2px_0] [&_blockquote]:ps-3 [&_blockquote]:[border-inline-start:3px_solid_color-mix(in_srgb,var(--color-text)_25%,transparent)] [&_blockquote]:text-muted [&_ul]:[margin:2px_0] [&_ul]:ps-[22px] [&_ul]:list-disc [&_ul_ul]:list-[circle] [&_li::marker]:text-muted',
-        role: 'textbox',
-        'aria-multiline': 'true',
-        ...(ariaLabel === undefined ? {} : { 'aria-label': ariaLabel }),
-        ...(placeholder === undefined ? {} : { 'aria-placeholder': placeholder }),
+          "min-h-full [outline:none] whitespace-pre-wrap wrap-anywhere [&_p]:m-0 [&_blockquote]:[margin:2px_0] [&_blockquote]:ps-3 [&_blockquote]:[border-inline-start:3px_solid_color-mix(in_srgb,var(--color-text)_25%,transparent)] [&_blockquote]:text-muted [&_ul]:[margin:2px_0] [&_ul]:ps-[22px] [&_ul]:list-disc [&_ul_ul]:list-[circle] [&_li::marker]:text-muted",
+        role: "textbox",
+        "aria-multiline": "true",
+        ...(ariaLabel === undefined ? {} : { "aria-label": ariaLabel }),
+        ...(placeholder === undefined ? {} : { "aria-placeholder": placeholder }),
       },
     },
     onCreate: ({ editor: e }) => setLength(fromEditorDocument(e.state.doc).length),
@@ -180,21 +180,21 @@ const RichTextInput = ({
     editor,
     selector: ({ editor: e }) => ({
       active: Object.fromEntries(
-        [...MARKS, ...BLOCKS, { name: 'link' }].map((t) => [t.name, e.isActive(t.name)]),
+        [...MARKS, ...BLOCKS, { name: "link" }].map((t) => [t.name, e.isActive(t.name)]),
       ),
       undo: e.can().undo(),
       redo: e.can().redo(),
       empty: e.isEmpty,
       focused: e.isFocused,
       href:
-        typeof e.getAttributes('link')['href'] === 'string'
-          ? String(e.getAttributes('link')['href'])
-          : '',
+        typeof e.getAttributes("link")["href"] === "string"
+          ? String(e.getAttributes("link")["href"])
+          : "",
     }),
   });
   const left = limit - length;
   const [linkOpen, setLinkOpen] = useState(false);
-  const [href, setHref] = useState('');
+  const [href, setHref] = useState("");
   const [pop, setPop] = useState<HTMLDivElement | null>(null);
   const [linkBtn, setLinkBtn] = useState<HTMLButtonElement | null>(null);
   const opened = useRef(false);
@@ -203,9 +203,9 @@ const RichTextInput = ({
     if (linkOpen) {
       if (opened.current) return undefined;
       opened.current = true;
-      pop.style.setProperty('opacity', '0');
+      pop.style.setProperty("opacity", "0");
       requestAnimationFrame(() => {
-        pop.style.removeProperty('opacity');
+        pop.style.removeProperty("opacity");
         if (opened.current) openMorph(pop, linkBtn);
       });
       return undefined;
@@ -217,8 +217,8 @@ const RichTextInput = ({
   }, [linkOpen, pop, linkBtn]);
   const saveLink = () => {
     const url = href.trim();
-    const chain = editor.chain().focus().extendMarkRange('link');
-    if (url === '') chain.unsetLink().run();
+    const chain = editor.chain().focus().extendMarkRange("link");
+    if (url === "") chain.unsetLink().run();
     else chain.setLink({ href: /^[a-z]+:\/\//i.test(url) ? url : `https://${url}` }).run();
     setLinkOpen(false);
   };
@@ -244,7 +244,7 @@ const RichTextInput = ({
     <div
       className={cn(
         inputStyles(),
-        '[&&]:flex [&&]:flex-col [&&]:items-stretch [&&]:h-auto [&&]:p-0 [&&]:gap-0 [&&]:cursor-text data-focused:[outline:var(--focus-ring)] [&:has([data-invalid])]:[--edge:var(--color-error-mark)] data-full:[--edge:var(--color-error-mark)] [&&[data-disabled]]:opacity-[0.55] [&&[data-disabled]]:cursor-not-allowed [&&[data-readonly]]:cursor-default',
+        "[&&]:flex [&&]:flex-col [&&]:items-stretch [&&]:h-auto [&&]:p-0 [&&]:gap-0 [&&]:cursor-text data-focused:[outline:var(--focus-ring)] [&:has([data-invalid])]:[--edge:var(--color-error-mark)] data-full:[--edge:var(--color-error-mark)] [&&[data-disabled]]:opacity-[0.55] [&&[data-disabled]]:cursor-not-allowed [&&[data-readonly]]:cursor-default",
         className,
       )}
       data-size="md"
@@ -274,7 +274,7 @@ const RichTextInput = ({
                 render={
                   <Toolbar.Button
                     ref={setLinkBtn}
-                    {...toolLook(state.active['link'] === true)}
+                    {...toolLook(state.active["link"] === true)}
                     aria-label="Link (⌘K)"
                     title="Link  ⌘K"
                     disabled={off}
@@ -288,11 +288,11 @@ const RichTextInput = ({
                   className={dropdownPositionerStyles()}
                   sideOffset={6}
                   align="start"
-                  collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: 'none' }}
+                  collisionAvoidance={{ side: "flip", align: "shift", fallbackAxisSide: "none" }}
                 >
                   <Popover.Popup
                     ref={setPop}
-                    className={cn(dropdownPopupStyles(), 'p-1.5')}
+                    className={cn(dropdownPopupStyles(), "p-1.5")}
                     finalFocus={() => editor.view.dom}
                   >
                     <form
@@ -314,12 +314,12 @@ const RichTextInput = ({
                         <Button variant="primary" type="submit">
                           Save
                         </Button>
-                        {state.active['link'] === true ? (
+                        {state.active["link"] === true ? (
                           <Button
                             icon={Unlink}
                             label="Remove link"
                             onClick={() => {
-                              editor.chain().focus().extendMarkRange('link').unsetLink().run();
+                              editor.chain().focus().extendMarkRange("link").unsetLink().run();
                               setLinkOpen(false);
                             }}
                           />
@@ -368,7 +368,7 @@ const RichTextInput = ({
           className="overflow-y-auto [padding:10px_var(--px)_4px] [font:400_var(--fs)/1.55_var(--font-sans)] text-text"
           style={{ minHeight: `${lines * 1.55}em`, maxHeight: `${maxLines * 1.55}em` }}
           onKeyDown={(e) => {
-            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !off) {
+            if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && !off) {
               e.preventDefault();
               setHref(state.href);
               setLinkOpen(true);
@@ -387,6 +387,6 @@ const RichTextInput = ({
     </div>
   );
 };
-RichTextInput.displayName = 'RichTextInput';
+RichTextInput.displayName = "RichTextInput";
 
 export { RichTextInput };

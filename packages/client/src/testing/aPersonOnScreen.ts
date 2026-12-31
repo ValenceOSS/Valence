@@ -1,4 +1,4 @@
-import type { PersonOnScreen } from '@ValenceContracts/schemas/OnScreen';
+import type { PersonOnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 /**
  * Somebody seen in a scene, numbered so several can be told apart.

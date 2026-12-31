@@ -1,11 +1,11 @@
-import { ChevronRight as ChevronRightIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
-import { glyphFor } from '@ValenceSDK/surface/glyphFor';
-import { PLUGIN_ICONS } from '@ValenceScreens/components/PluginSurface/PLUGIN_ICONS';
-import type { PluginRowProps } from './PluginRow.types';
+import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
+import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import { PLUGIN_ICONS } from "@ValenceScreens/components/PluginSurface/PLUGIN_ICONS";
+import type { PluginRowProps } from "./PluginRow.types";
 
 /**
  * One line of a plugin's page, as a labs ListRow: a picture or an icon, what it is and a line about
@@ -82,6 +82,6 @@ const PluginRow = ({ pluginId, row, onAct, isActing }: PluginRowProps) => {
   );
 };
 
-PluginRow.displayName = 'PluginRow';
+PluginRow.displayName = "PluginRow";
 
 export { PluginRow };

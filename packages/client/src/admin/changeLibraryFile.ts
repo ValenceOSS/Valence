@@ -1,6 +1,6 @@
-import { ChangedEntrySchema } from '@ValenceContracts/schemas/LibraryFiles';
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { t } from '@ValenceI18n/t';
+import { ChangedEntrySchema } from "@ValenceContracts/schemas/LibraryFiles";
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Changes something inside a library from the file manager — deletes it, renames it where it is,
@@ -14,25 +14,25 @@ import { t } from '@ValenceI18n/t';
  */
 const changeLibraryFile = async (
   path: string,
-  change: { kind: 'delete' } | { kind: 'rename'; name: string } | { kind: 'move'; into: string },
+  change: { kind: "delete" } | { kind: "rename"; name: string } | { kind: "move"; into: string },
 ): Promise<string> => {
   const answer =
-    change.kind === 'delete'
+    change.kind === "delete"
       ? await changeOnServer(
           `/api/admin/files?${new URLSearchParams({ path }).toString()}`,
-          { method: 'DELETE' },
-          t('client.admin.changeLibraryFile.thatCouldNotBeDeleted'),
+          { method: "DELETE" },
+          t("client.admin.changeLibraryFile.thatCouldNotBeDeleted"),
         )
-      : change.kind === 'rename'
+      : change.kind === "rename"
         ? await changeOnServer(
-            '/api/admin/files/rename',
-            { method: 'POST', json: { path, name: change.name } },
-            t('client.admin.changeLibraryFile.thatCouldNotBeRenamed'),
+            "/api/admin/files/rename",
+            { method: "POST", json: { path, name: change.name } },
+            t("client.admin.changeLibraryFile.thatCouldNotBeRenamed"),
           )
         : await changeOnServer(
-            '/api/admin/files/move',
-            { method: 'POST', json: { path, into: change.into } },
-            t('client.admin.changeLibraryFile.thatCouldNotBeMoved'),
+            "/api/admin/files/move",
+            { method: "POST", json: { path, into: change.into } },
+            t("client.admin.changeLibraryFile.thatCouldNotBeMoved"),
           );
 
   return ChangedEntrySchema.parse(answer).path;

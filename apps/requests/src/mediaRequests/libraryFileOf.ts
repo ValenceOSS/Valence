@@ -1,11 +1,11 @@
 /* oxlint-disable valence/no-hard-coded-strings -- file and folder names on disk, which media servers read in English */
-import { join } from 'node:path';
-import { BEING_CHECKED } from '@ValenceRequests/mediaRequests/BEING_CHECKED';
-import { libraryFolderOf } from '@ValenceRequests/mediaRequests/libraryFolderOf';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import { seasonFolderOf } from '@ValenceRequests/mediaRequests/seasonFolderOf';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { join } from "node:path";
+import { BEING_CHECKED } from "@ValenceRequests/mediaRequests/BEING_CHECKED";
+import { libraryFolderOf } from "@ValenceRequests/mediaRequests/libraryFolderOf";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
+import { seasonFolderOf } from "@ValenceRequests/mediaRequests/seasonFolderOf";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 /**
  * Two digits at least, as seasons and episodes are numbered in names.
@@ -13,7 +13,7 @@ import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestIt
  * @param value - The number.
  * @returns It padded.
  */
-const twoDigits = (value: number): string => value.toString().padStart(2, '0');
+const twoDigits = (value: number): string => value.toString().padStart(2, "0");
 
 const MOST_NAME_BYTES = 255;
 
@@ -32,7 +32,7 @@ const fittedTo = (title: string, bytes: number): string => {
     return title;
   }
 
-  let kept = '';
+  let kept = "";
 
   for (const character of title) {
     if (encoder.encode(kept + character).length > bytes) {
@@ -67,27 +67,27 @@ const fittedTo = (title: string, bytes: number): string => {
 const libraryFileOf = (
   request: Pick<
     MediaRequestRecord,
-    'libraryPath' | 'libraryFolder' | 'seasonFolders' | 'title' | 'year'
+    "libraryPath" | "libraryFolder" | "seasonFolders" | "title" | "year"
   >,
-  item: Pick<RequestItemRecord, 'season' | 'episode' | 'title' | 'versionProfileId'>,
+  item: Pick<RequestItemRecord, "season" | "episode" | "title" | "versionProfileId">,
   extension: string,
-  quality = '',
+  quality = "",
   lastEpisode: number | null = null,
 ): string => {
   const folder = libraryFolderOf(request);
-  const name = folder.slice(folder.lastIndexOf('/') + 1);
+  const name = folder.slice(folder.lastIndexOf("/") + 1);
 
   if (item.season === null || item.episode === null) {
     const isVersion = item.versionProfileId !== null && item.versionProfileId !== undefined;
 
     return join(
       folder,
-      `${name}${isVersion && quality !== '' ? ` - ${quality.trim()}` : quality}.${extension}`,
+      `${name}${isVersion && quality !== "" ? ` - ${quality.trim()}` : quality}.${extension}`,
     );
   }
 
   const numbered = `S${twoDigits(item.season)}E${twoDigits(item.episode)}${
-    lastEpisode !== null && lastEpisode > item.episode ? `-E${twoDigits(lastEpisode)}` : ''
+    lastEpisode !== null && lastEpisode > item.episode ? `-E${twoDigits(lastEpisode)}` : ""
   }`;
   const around = `${name} - ${numbered} - ${quality}.${extension}${BEING_CHECKED}`;
   const episodeTitle = fittedTo(
@@ -97,7 +97,7 @@ const libraryFileOf = (
 
   return join(
     seasonFolderOf(folder, item.season, request.seasonFolders),
-    `${name} - ${numbered}${episodeTitle === '' ? '' : ` - ${episodeTitle}`}${quality}.${extension}`,
+    `${name} - ${numbered}${episodeTitle === "" ? "" : ` - ${episodeTitle}`}${quality}.${extension}`,
   );
 };
 

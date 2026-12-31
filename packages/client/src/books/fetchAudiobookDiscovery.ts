@@ -1,9 +1,9 @@
 import {
   AudiobookDiscoverySchema,
   AudiobookRequestKeySchema,
-} from '@ValenceContracts/schemas/AudiobookDiscovery';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import type { AudiobookDiscovery } from '@ValenceContracts/schemas/AudiobookDiscovery';
+} from "@ValenceContracts/schemas/AudiobookDiscovery";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import type { AudiobookDiscovery } from "@ValenceContracts/schemas/AudiobookDiscovery";
 
 /**
  * The audiobooks to listen to next, worked out from what this profile has listened to.
@@ -11,7 +11,7 @@ import type { AudiobookDiscovery } from '@ValenceContracts/schemas/AudiobookDisc
  * @returns The shelves.
  */
 const fetchAudiobookDiscovery = (): Promise<AudiobookDiscovery> =>
-  readFromServer('/api/books/discover', AudiobookDiscoverySchema);
+  readFromServer("/api/books/discover", AudiobookDiscoverySchema);
 
 /**
  * The Open Library work a discovered audiobook is asked for by.

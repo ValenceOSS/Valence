@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Alert } from 'react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { useManageProfiles } from '@ValenceClient/profiles/useManageProfiles';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { APinSheet } from '@ValenceMobile/components/APinSheet/APinSheet';
-import { whenNoSheetIsLeaving } from '@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Alert } from "react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { useManageProfiles } from "@ValenceClient/profiles/useManageProfiles";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { APinSheet } from "@ValenceMobile/components/APinSheet/APinSheet";
+import { whenNoSheetIsLeaving } from "@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving";
+import { t } from "@ValenceI18n/t";
 
 type AChange = {
   make: () => Promise<void>;
@@ -39,7 +39,7 @@ const useOwnersPinFirst = () => {
   };
 
   const refuse = () => {
-    Alert.alert(t('screens.householdProfiles.theProfilesCouldNotBeRead'));
+    Alert.alert(t("screens.householdProfiles.theProfilesCouldNotBeRead"));
     void list.refetch();
   };
 
@@ -78,8 +78,8 @@ const useOwnersPinFirst = () => {
   const sheet = (
     <APinSheet
       isOpen={waiting !== null}
-      title={t('screens.householdProfiles.pinForName', { name: owner?.name ?? '' })}
-      why={t('screens.householdProfiles.chooseYourPinFirst')}
+      title={t("screens.householdProfiles.pinForName", { name: owner?.name ?? "" })}
+      why={t("screens.householdProfiles.chooseYourPinFirst")}
       onClose={() => {
         setWaiting(null);
       }}
@@ -88,7 +88,7 @@ const useOwnersPinFirst = () => {
           return null;
         }
 
-        const refused = await manage({ path: `/${owner.id}/pin`, method: 'PUT', body: { pin } });
+        const refused = await manage({ path: `/${owner.id}/pin`, method: "PUT", body: { pin } });
 
         if (refused === null) {
           await waiting();

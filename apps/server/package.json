@@ -54,6 +54,7 @@
     "drizzle-zod": "0.8.3",
     "fflate": "0.8.3",
     "hono": "4.13.18",
+    "i18next": "27.2.17",
     "jose": "6.2.8",
     "mupdf": "1.28.1",
     "music-metadata": "13.2.2",

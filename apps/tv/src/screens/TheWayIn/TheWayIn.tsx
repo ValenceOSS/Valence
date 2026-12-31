@@ -1,37 +1,37 @@
-import { Server } from '@keyline-icons/react-native';
-import { ChooseProfile } from '@ValenceTv/screens/ChooseProfile/ChooseProfile';
-import { useProfileChoice } from '@ValenceClient/profiles/useProfileChoice';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useCallback, useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { rememberServerAddress } from '@ValenceClient/session/serverAddress';
-import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
-import { theSessionToken } from '@ValenceTv/platform/theSessionToken';
-import { holdTheSession } from '@ValenceTv/session/holdTheSession';
-import { signOutHere } from '@ValenceTv/session/signOutHere';
-import { forgetWhatWasRead } from '@ValenceClient/session/forgetWhatWasRead';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { Face } from '@ValenceTv/components/Face/Face';
-import { FadesFocus } from '@ValenceTv/components/Focusable/FadesFocus';
-import { Flight } from '@ValenceTv/components/Flight/Flight';
-import { WayInBackdrop } from '@ValenceTv/components/WayInBackdrop/WayInBackdrop';
-import { Splash } from '@ValenceTv/components/Splash/Splash';
-import { ChooseServer } from '@ValenceTv/screens/ChooseServer/ChooseServer';
-import { EnterPassword } from '@ValenceTv/screens/EnterPassword/EnterPassword';
-import { WhoIsWatching } from '@ValenceTv/screens/WhoIsWatching/WhoIsWatching';
-import { SignedIn } from '@ValenceTv/screens/SignedIn/SignedIn';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { useThisAppIsTurnedOff } from '@ValenceClient/about/useThisAppIsTurnedOff';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { t } from '@ValenceI18n/t';
-import type { Leaving, Spot } from '@ValenceTv/components/Flight/Flight.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { Server } from "@keyline-icons/react-native";
+import { ChooseProfile } from "@ValenceTv/screens/ChooseProfile/ChooseProfile";
+import { useProfileChoice } from "@ValenceClient/profiles/useProfileChoice";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useCallback, useEffect, useState } from "react";
+import type { ReactNode } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { rememberServerAddress } from "@ValenceClient/session/serverAddress";
+import { theServersOrigin } from "@ValenceTv/platform/theServersOrigin";
+import { theSessionToken } from "@ValenceTv/platform/theSessionToken";
+import { holdTheSession } from "@ValenceTv/session/holdTheSession";
+import { signOutHere } from "@ValenceTv/session/signOutHere";
+import { forgetWhatWasRead } from "@ValenceClient/session/forgetWhatWasRead";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { Face } from "@ValenceTv/components/Face/Face";
+import { FadesFocus } from "@ValenceTv/components/Focusable/FadesFocus";
+import { Flight } from "@ValenceTv/components/Flight/Flight";
+import { WayInBackdrop } from "@ValenceTv/components/WayInBackdrop/WayInBackdrop";
+import { Splash } from "@ValenceTv/components/Splash/Splash";
+import { ChooseServer } from "@ValenceTv/screens/ChooseServer/ChooseServer";
+import { EnterPassword } from "@ValenceTv/screens/EnterPassword/EnterPassword";
+import { WhoIsWatching } from "@ValenceTv/screens/WhoIsWatching/WhoIsWatching";
+import { SignedIn } from "@ValenceTv/screens/SignedIn/SignedIn";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { useThisAppIsTurnedOff } from "@ValenceClient/about/useThisAppIsTurnedOff";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { t } from "@ValenceI18n/t";
+import type { Leaving, Spot } from "@ValenceTv/components/Flight/Flight.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SPLASH_LINGERS_MS = 700;
 
@@ -47,7 +47,7 @@ type Flights = {
   landsAs: Landing | null;
 };
 
-type Step = { kind: 'faces' } | { kind: 'password'; profile: ViewerProfile };
+type Step = { kind: "faces" } | { kind: "password"; profile: ViewerProfile };
 
 /**
  * The way in to Valence on a television: which server, who is watching, and their password or their
@@ -78,7 +78,7 @@ const TheWayIn = () => {
   const cache = useQueryClient();
   const [server, setServer] = useState(theServersOrigin);
   const isTurnedOff = useThisAppIsTurnedOff(server !== null);
-  const [step, setStep] = useState<Step>({ kind: 'faces' });
+  const [step, setStep] = useState<Step>({ kind: "faces" });
   const [flights, setFlights] = useState<Flights | null>(null);
   const [litBy, setLitBy] = useState<string | null>(null);
   const [hasLingered, setHasLingered] = useState(false);
@@ -140,13 +140,13 @@ const TheWayIn = () => {
     setFlights((was) => (was === null || was.face === null ? null : { ...was, mark: null }));
   }, []);
   const session = useQuery({ ...sessionQueries.who(), enabled: server !== null });
-  const asksWhoIsWatching = useServerHas('profiles.chosenPerSession') !== false;
+  const asksWhoIsWatching = useServerHas("profiles.chosenPerSession") !== false;
   const choice = useProfileChoice(
     asksWhoIsWatching && server !== null ? (session.data?.id ?? null) : null,
   );
 
   const toFaces = useCallback(() => {
-    setStep({ kind: 'faces' });
+    setStep({ kind: "faces" });
     setLitBy(null);
   }, []);
 
@@ -172,7 +172,7 @@ const TheWayIn = () => {
     });
   }, [cache]);
 
-  useMenuButton(server !== null && session.data === null && step.kind !== 'faces' ? toFaces : null);
+  useMenuButton(server !== null && session.data === null && step.kind !== "faces" ? toFaces : null);
 
   const isSignedIn = session.data !== undefined && session.data !== null;
 
@@ -184,7 +184,7 @@ const TheWayIn = () => {
 
   useEffect(() => {
     if (isSignedIn) {
-      setStep({ kind: 'faces' });
+      setStep({ kind: "faces" });
     }
   }, [isSignedIn]);
 
@@ -204,10 +204,10 @@ const TheWayIn = () => {
     if (isTurnedOff) {
       return (
         <View style={[styles.waiting, styles.turnedOff]}>
-          <Text style={styles.headline}>{t('common.thisAppIsTurnedOffHere')}</Text>
-          <Text style={styles.reason}>{t('common.whoeverRunsThisServerHasTurned')}</Text>
+          <Text style={styles.headline}>{t("common.thisAppIsTurnedOffHere")}</Text>
+          <Text style={styles.reason}>{t("common.whoeverRunsThisServerHasTurned")}</Text>
           <Button
-            label={t('common.changeServerButton')}
+            label={t("common.changeServerButton")}
             icon={Server}
             variant="secondary"
             hasPreferredFocus
@@ -238,7 +238,7 @@ const TheWayIn = () => {
       );
     }
 
-    if (session.data !== null && choice.state.kind === 'reading') {
+    if (session.data !== null && choice.state.kind === "reading") {
       return (
         <View style={styles.waiting}>
           <ActivityIndicator size="large" color={tokens.colours.text} />
@@ -246,7 +246,7 @@ const TheWayIn = () => {
       );
     }
 
-    if (session.data !== null && choice.state.kind === 'choosing') {
+    if (session.data !== null && choice.state.kind === "choosing") {
       return (
         <ChooseProfile
           profiles={choice.state.profiles}
@@ -284,7 +284,7 @@ const TheWayIn = () => {
       );
     }
 
-    if (step.kind === 'password') {
+    if (step.kind === "password") {
       const { profile } = step;
 
       return (
@@ -308,7 +308,7 @@ const TheWayIn = () => {
         onChoose={(profile, from) => {
           takeOff(profile, from);
           setLitBy(profile.colour);
-          setStep({ kind: 'password', profile });
+          setStep({ kind: "password", profile });
         }}
         onLitBy={setLitBy}
         onSignedIn={() => {
@@ -320,11 +320,11 @@ const TheWayIn = () => {
   };
 
   const owner =
-    session.data !== null && choice.state.kind === 'choosing'
+    session.data !== null && choice.state.kind === "choosing"
       ? (choice.state.profiles.find((profile) => profile.isOwner) ?? null)
       : null;
   const isOwnerFirst =
-    choice.state.kind === 'choosing' && choice.state.profiles[0]?.isOwner === true;
+    choice.state.kind === "choosing" && choice.state.profiles[0]?.isOwner === true;
   const landsAs =
     owner === null
       ? undefined
@@ -336,7 +336,7 @@ const TheWayIn = () => {
         };
 
   const isInTheLibrary =
-    isSignedIn && choice.state.kind !== 'reading' && choice.state.kind !== 'choosing';
+    isSignedIn && choice.state.kind !== "reading" && choice.state.kind !== "choosing";
   const isAskingForAServer = server === null || (session.isError && session.data === undefined);
 
   return (
@@ -383,14 +383,14 @@ const TheWayIn = () => {
   );
 };
 
-TheWayIn.displayName = 'TheWayIn';
+TheWayIn.displayName = "TheWayIn";
 
 const styles = StyleSheet.create({
   whole: { flex: 1 },
   waiting: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   turnedOff: { gap: tokens.space.md, paddingHorizontal: tokens.space.edge },
   headline: {
@@ -398,7 +398,7 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.title,
     lineHeight: lineFor(tokens.type.title),
-    fontWeight: '700',
+    fontWeight: "700",
   },
   reason: {
     fontFamily: FONT_FAMILIES.sans,
@@ -406,7 +406,7 @@ const styles = StyleSheet.create({
     fontSize: tokens.type.body,
     lineHeight: lineFor(tokens.type.body),
     marginBottom: tokens.space.md,
-    textAlign: 'center',
+    textAlign: "center",
   },
 });
 

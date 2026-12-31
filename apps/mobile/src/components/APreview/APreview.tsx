@@ -1,20 +1,20 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { AClip } from '@ValenceMobile/components/APreview/components/AClip/AClip';
-import { useClipPlayer } from '@ValenceMobile/components/APreview/useClipPlayer';
-import { keepsUpWithPreviews } from '@ValenceMobile/platform/keepsUpWithPreviews';
-import { readClipFraming } from '@ValenceClient/playback/readClipFraming';
-import type { ClipFraming } from '@ValenceClient/playback/ClipFraming';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import { useIsOnTop } from '@ValenceMobile/hooks/useIsOnTop';
-import { useArtworkSize } from '@ValenceMobile/hooks/useArtworkSize';
-import { useIsOnMobileData } from '@ValenceMobile/components/APreview/useIsOnMobileData';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { VideoSource } from 'expo-video';
-import type { AClipPlayer, APreviewProps } from './APreview.types';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { useCallback, useEffect, useState } from "react";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { AClip } from "@ValenceMobile/components/APreview/components/AClip/AClip";
+import { useClipPlayer } from "@ValenceMobile/components/APreview/useClipPlayer";
+import { keepsUpWithPreviews } from "@ValenceMobile/platform/keepsUpWithPreviews";
+import { readClipFraming } from "@ValenceClient/playback/readClipFraming";
+import type { ClipFraming } from "@ValenceClient/playback/ClipFraming";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import { useIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
+import { useArtworkSize } from "@ValenceMobile/hooks/useArtworkSize";
+import { useIsOnMobileData } from "@ValenceMobile/components/APreview/useIsOnMobileData";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { VideoSource } from "expo-video";
+import type { AClipPlayer, APreviewProps } from "./APreview.types";
 
 const SETTLE_FOR = 2500;
 
@@ -25,7 +25,7 @@ const FRAMING_ASKED_AT_MOST = 5;
 const LETS_GO_AFTER = 1000;
 
 const styles = StyleSheet.create({
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
 });
 
 /**
@@ -44,8 +44,8 @@ const ThePreview = (props: APreviewProps & { clipPlayer: AClipPlayer | null }) =
     onClip,
     onFinding,
   } = props;
-  const isAClip = 'clip' in props;
-  const clipAt = 'clip' in props ? props.clip : `/api/media/${props.mediaId}/preview`;
+  const isAClip = "clip" in props;
+  const clipAt = "clip" in props ? props.clip : `/api/media/${props.mediaId}/preview`;
   const isOnTop = useIsOnTop();
   const isOnMobileData = useIsOnMobileData();
   const isStill = usePrefersStillness();
@@ -87,7 +87,7 @@ const ThePreview = (props: APreviewProps & { clipPlayer: AClipPlayer | null }) =
           return;
         }
 
-        if (state !== 'ready') {
+        if (state !== "ready") {
           setIsNotComing(true);
 
           return;
@@ -122,9 +122,9 @@ const ThePreview = (props: APreviewProps & { clipPlayer: AClipPlayer | null }) =
         if (!hasMoved()) {
           setClip((was) =>
             was !== null &&
-            typeof was === 'object' &&
+            typeof was === "object" &&
             was.uri === uri &&
-            (was.headers?.['Cookie'] ?? null) === cookie
+            (was.headers?.["Cookie"] ?? null) === cookie
               ? was
               : cookie === null
                 ? { uri }
@@ -164,7 +164,7 @@ const ThePreview = (props: APreviewProps & { clipPlayer: AClipPlayer | null }) =
 
   useEffect(() => {
     if (onFinding !== undefined && isAskedToShow && isOnTop) {
-      onFinding(isRuledOut || isNotComing ? 'none' : hasPlayed ? 'found' : 'finding');
+      onFinding(isRuledOut || isNotComing ? "none" : hasPlayed ? "found" : "finding");
     }
   }, [onFinding, isAskedToShow, isOnTop, isRuledOut, isNotComing, hasPlayed]);
 
@@ -180,14 +180,14 @@ const ThePreview = (props: APreviewProps & { clipPlayer: AClipPlayer | null }) =
         setHeld({ wide: nativeEvent.layout.width, high: nativeEvent.layout.height });
       }}
     >
-      {'mediaId' in props && props.hasBackdrop && backdropSize !== null ? (
+      {"mediaId" in props && props.hasBackdrop && backdropSize !== null ? (
         <ARemotePicture
           style={styles.fills}
           uri={onThisServer(
             artworkUrl(
               props.mediaId,
-              'backdrop',
-              backdropSize === 'whole' ? {} : { size: backdropSize },
+              "backdrop",
+              backdropSize === "whole" ? {} : { size: backdropSize },
             ),
           )}
         />
@@ -256,6 +256,6 @@ const APreview = (props: APreviewProps) =>
     <ThePreview {...props} clipPlayer={props.clipPlayer} />
   );
 
-APreview.displayName = 'APreview';
+APreview.displayName = "APreview";
 
 export { APreview };

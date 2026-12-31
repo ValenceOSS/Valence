@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert, StyleSheet, View } from 'react-native';
-import { revokeShare } from '@ValenceClient/sharing/fetchShares';
-import { shareStanding } from '@ValenceClient/sharing/shareStanding';
-import { shareQueries } from '@ValenceClient/query/shareQueries';
-import { AShareRow } from '@ValenceMobile/components/TheAccount/components/TheShares/components/AShareRow/AShareRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { Share } from '@ValenceContracts/schemas/Share';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { useState } from "react";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert, StyleSheet, View } from "react-native";
+import { revokeShare } from "@ValenceClient/sharing/fetchShares";
+import { shareStanding } from "@ValenceClient/sharing/shareStanding";
+import { shareQueries } from "@ValenceClient/query/shareQueries";
+import { AShareRow } from "@ValenceMobile/components/TheAccount/components/TheShares/components/AShareRow/AShareRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { Share } from "@ValenceContracts/schemas/Share";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({
   none: { paddingHorizontal: 16, paddingVertical: 20 },
@@ -39,17 +39,17 @@ const TheShares = () => {
    */
   const withdraw = (share: Share) => {
     Alert.alert(
-      t('phone.theAccount.theShares.withdrawTheLinkToTitle', { title: share.title }),
-      t('phone.theAccount.theShares.anybodyWhoHasItWillNo'),
+      t("phone.theAccount.theShares.withdrawTheLinkToTitle", { title: share.title }),
+      t("phone.theAccount.theShares.anybodyWhoHasItWillNo"),
       [
-        { text: t('common.keepIt'), style: 'cancel' },
+        { text: t("common.keepIt"), style: "cancel" },
         {
-          text: t('common.withdraw'),
-          style: 'destructive',
+          text: t("common.withdraw"),
+          style: "destructive",
           onPress: () => {
             void revokeShare(share.id).then(async (isWithdrawn) => {
               if (!isWithdrawn) {
-                Alert.alert(t('common.thatLinkCouldNotBeWithdrawn'));
+                Alert.alert(t("common.thatLinkCouldNotBeWithdrawn"));
 
                 return;
               }
@@ -64,20 +64,20 @@ const TheShares = () => {
 
   return (
     <>
-      <Words tone="muted">{t('phone.theAccount.theShares.linksYouHaveHandedOutShare')}</Words>
+      <Words tone="muted">{t("phone.theAccount.theShares.linksYouHaveHandedOutShare")}</Words>
 
       {read.isPending ? <ASpinner colour={colours.textMuted} /> : null}
 
-      {read.isError ? <Words tone="danger">{t('common.yourLinksCouldNotBeRead')}</Words> : null}
+      {read.isError ? <Words tone="danger">{t("common.yourLinksCouldNotBeRead")}</Words> : null}
 
       {read.isSuccess ? (
-        <AGroup title={t('common.live')}>
+        <AGroup title={t("common.live")}>
           {live.length === 0 ? (
             <View style={styles.none}>
               <Words tone="muted">
                 {shares.length === 0
-                  ? t('phone.theAccount.theShares.youHaveNotSharedAnythingYet')
-                  : t('screens.accountArea.sharePanel.noneLive')}
+                  ? t("phone.theAccount.theShares.youHaveNotSharedAnythingYet")
+                  : t("screens.accountArea.sharePanel.noneLive")}
               </Words>
             </View>
           ) : (
@@ -89,7 +89,7 @@ const TheShares = () => {
       ) : null}
 
       {ended.length === 0 ? null : (
-        <AGroup title={t('common.ended')}>
+        <AGroup title={t("common.ended")}>
           {ended.map((share) => (
             <AShareRow key={share.id} share={share} now={now} onWithdraw={withdraw} />
           ))}
@@ -99,6 +99,6 @@ const TheShares = () => {
   );
 };
 
-TheShares.displayName = 'TheShares';
+TheShares.displayName = "TheShares";
 
 export { TheShares };

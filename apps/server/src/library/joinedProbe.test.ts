@@ -1,18 +1,18 @@
-import { describe, expect, it } from 'vitest';
-import { joinedProbe } from './joinedProbe';
-import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
+import { describe, expect, it } from "vitest";
+import { joinedProbe } from "./joinedProbe";
+import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 
 const aPart = (durationSeconds: number, change: Partial<MediaProbe> = {}): MediaProbe => ({
-  container: 'mkv',
+  container: "mkv",
   durationSeconds,
   bitrateKbps: 4000,
   video: {
     index: 0,
-    codec: 'h264',
+    codec: "h264",
     codecTag: null,
     width: 1280,
     height: 720,
-    range: 'SDR',
+    range: "SDR",
     rangeBase: null,
     bitrateKbps: null,
     bitDepth: 8,
@@ -26,35 +26,35 @@ const aPart = (durationSeconds: number, change: Partial<MediaProbe> = {}): Media
   audioStreams: [
     {
       index: 1,
-      codec: 'aac',
+      codec: "aac",
       channels: 2,
       sampleRate: 48000,
       profile: null,
-      language: 'eng',
+      language: "eng",
       title: null,
       isDefault: true,
       isAtmos: false,
       bitrateKbps: null,
     },
   ],
-  chapters: [{ title: 'Opening', startSeconds: 0, endSeconds: 60 }],
+  chapters: [{ title: "Opening", startSeconds: 0, endSeconds: 60 }],
   subtitleStreams: [],
   ...change,
 });
 
-describe('joinedProbe', () => {
-  it('adds the parts’ lengths up and moves each part’s chapters on past the parts before it', () => {
+describe("joinedProbe", () => {
+  it("adds the parts’ lengths up and moves each part’s chapters on past the parts before it", () => {
     const joined = joinedProbe([aPart(3000), aPart(2400)]);
 
     expect(joined?.durationSeconds).toBe(5400);
     expect(joined?.chapters).toEqual([
-      { title: 'Opening', startSeconds: 0, endSeconds: 60 },
-      { title: 'Opening', startSeconds: 3000, endSeconds: 3060 },
+      { title: "Opening", startSeconds: 0, endSeconds: 60 },
+      { title: "Opening", startSeconds: 3000, endSeconds: 3060 },
     ]);
-    expect(joined?.video?.codec).toBe('h264');
+    expect(joined?.video?.codec).toBe("h264");
   });
 
-  it('joins nothing whose parts have different pictures or tracks', () => {
+  it("joins nothing whose parts have different pictures or tracks", () => {
     const first = aPart(3000);
 
     expect(
@@ -68,8 +68,8 @@ describe('joinedProbe', () => {
           subtitleStreams: [
             {
               index: 2,
-              format: 'subrip',
-              language: 'eng',
+              format: "subrip",
+              language: "eng",
               title: null,
               isDefault: false,
               isForced: false,
@@ -81,7 +81,7 @@ describe('joinedProbe', () => {
     ).toBeNull();
   });
 
-  it('joins nothing whose parts run at different speeds or have their tracks in other languages', () => {
+  it("joins nothing whose parts run at different speeds or have their tracks in other languages", () => {
     const first = aPart(3000);
 
     expect(
@@ -94,7 +94,7 @@ describe('joinedProbe', () => {
       joinedProbe([
         first,
         aPart(2400, {
-          audioStreams: first.audioStreams.map((stream) => ({ ...stream, language: 'fre' })),
+          audioStreams: first.audioStreams.map((stream) => ({ ...stream, language: "fre" })),
         }),
       ]),
     ).toBeNull();
@@ -108,16 +108,16 @@ describe('joinedProbe', () => {
     ).toBe(5400);
   });
 
-  it('joins parts whose tracks differ only in what they are called', () => {
+  it("joins parts whose tracks differ only in what they are called", () => {
     const first = aPart(3000);
     const renamed = aPart(2400, {
-      audioStreams: first.audioStreams.map((stream) => ({ ...stream, title: 'Stereo' })),
+      audioStreams: first.audioStreams.map((stream) => ({ ...stream, title: "Stereo" })),
     });
 
     expect(joinedProbe([first, renamed])?.durationSeconds).toBe(5400);
   });
 
-  it('describes nothing where there is no part', () => {
+  it("describes nothing where there is no part", () => {
     expect(joinedProbe([])).toBeNull();
   });
 });

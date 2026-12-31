@@ -1,8 +1,8 @@
-import { useId, useMemo } from 'react';
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, YAxis } from 'recharts';
-import { cn } from '@ValenceUI/cn';
-import type { TrendChartProps, TrendLine } from './TrendChart.types';
-import { t } from '@ValenceI18n/t';
+import { useId, useMemo } from "react";
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, YAxis } from "recharts";
+import { cn } from "@ValenceUI/cn";
+import type { TrendChartProps, TrendLine } from "./TrendChart.types";
+import { t } from "@ValenceI18n/t";
 
 const MORPH_MS = 450;
 
@@ -54,7 +54,7 @@ const TrendChart = ({
   values,
   lines = [],
   ceiling,
-  colour = 'var(--color-accent)',
+  colour = "var(--color-accent)",
   label,
   caption,
   tipOf,
@@ -71,22 +71,22 @@ const TrendChart = ({
 
   if (values.length === 0) {
     return (
-      <div className={cn('flex h-20 items-center', className)}>
-        <p className="font-body text-xs text-text-muted">{t('ui.trendChart.nothingMeasuredYet')}</p>
+      <div className={cn("flex h-20 items-center", className)}>
+        <p className="font-body text-xs text-text-muted">{t("ui.trendChart.nothingMeasuredYet")}</p>
       </div>
     );
   }
 
   return (
     <figure
-      className={cn('flex flex-col gap-1.5', fills && 'flex-1', isCompact && 'h-full', className)}
+      className={cn("flex flex-col gap-1.5", fills && "flex-1", isCompact && "h-full", className)}
     >
       <div
         role="img"
         aria-label={label}
         className={cn(
-          'w-full',
-          isCompact ? 'h-full' : fills ? 'min-h-44 flex-1' : isTall ? 'h-44' : 'h-24',
+          "w-full",
+          isCompact ? "h-full" : fills ? "min-h-44 flex-1" : isTall ? "h-44" : "h-24",
         )}
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -133,13 +133,13 @@ const TrendChart = ({
               axisLine={false}
               tickLine={false}
               width={36}
-              tick={{ fill: 'var(--color-text-muted)', fontSize: 11 }}
+              tick={{ fill: "var(--color-text-muted)", fontSize: 11 }}
             />
 
             {isCompact ? null : (
               <Tooltip
                 wrapperStyle={{ zIndex: 30 }}
-                cursor={{ stroke: 'var(--surface-divider)', strokeWidth: 1 }}
+                cursor={{ stroke: "var(--surface-divider)", strokeWidth: 1 }}
                 {...(tipOf === undefined
                   ? {}
                   : {
@@ -154,17 +154,17 @@ const TrendChart = ({
                         ) : null,
                     })}
                 contentStyle={{
-                  background: 'var(--color-text)',
-                  border: 'none',
-                  borderRadius: 'var(--radius-sm)',
-                  color: 'var(--color-surface)',
-                  fontSize: '0.75rem',
+                  background: "var(--color-text)",
+                  border: "none",
+                  borderRadius: "var(--radius-sm)",
+                  color: "var(--color-surface)",
+                  fontSize: "0.75rem",
                   fontWeight: 500,
-                  padding: '0.25rem 0.5rem',
+                  padding: "0.25rem 0.5rem",
                 }}
-                itemStyle={{ color: 'var(--color-surface)' }}
-                labelFormatter={() => ''}
-                formatter={(value) => [typeof value === 'number' ? Math.round(value) : '', '']}
+                itemStyle={{ color: "var(--color-surface)" }}
+                labelFormatter={() => ""}
+                formatter={(value) => [typeof value === "number" ? Math.round(value) : "", ""]}
                 separator=""
               />
             )}
@@ -212,6 +212,6 @@ const TrendChart = ({
   );
 };
 
-TrendChart.displayName = 'TrendChart';
+TrendChart.displayName = "TrendChart";
 
 export { TrendChart };

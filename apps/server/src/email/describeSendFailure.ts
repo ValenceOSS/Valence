@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
+import { z } from "zod";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 const MailErrorSchema = z.object({
   code: z.string().optional(),
@@ -9,7 +9,7 @@ const MailErrorSchema = z.object({
   response: z.string().optional(),
 });
 
-const UNREACHABLE = new Set(['ECONNECTION', 'ESOCKET', 'ETIMEDOUT', 'EDNS', 'ECONNREFUSED']);
+const UNREACHABLE = new Set(["ECONNECTION", "ESOCKET", "ETIMEDOUT", "EDNS", "ECONNREFUSED"]);
 
 /**
  * Says why an email could not be sent, from what nodemailer threw: the mail server unreachable, a
@@ -25,18 +25,18 @@ const describeSendFailure = (thrown: Error, host: string): Message => {
   const answer = error.success ? (error.data.response ?? thrown.message) : thrown.message;
 
   if (code !== undefined && UNREACHABLE.has(code)) {
-    return toMessage('server.email.describeSendFailure.couldNotReachTheMailServer', { host });
+    return toMessage("server.email.describeSendFailure.couldNotReachTheMailServer", { host });
   }
 
-  if (code === 'EAUTH') {
-    return toMessage('server.email.describeSendFailure.theMailServerRefusedTheSignIn', { host });
+  if (code === "EAUTH") {
+    return toMessage("server.email.describeSendFailure.theMailServerRefusedTheSignIn", { host });
   }
 
-  if (answer === '') {
-    return toMessage('server.email.describeSendFailure.theEmailCouldNotBeSent');
+  if (answer === "") {
+    return toMessage("server.email.describeSendFailure.theEmailCouldNotBeSent");
   }
 
-  return toMessage('server.email.describeSendFailure.theMailServerAnswered', {
+  return toMessage("server.email.describeSendFailure.theMailServerAnswered", {
     answer: verbatimMessage(answer),
   });
 };

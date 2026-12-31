@@ -1,5 +1,5 @@
-import type { ImageStyle, StyleProp } from 'react-native';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+import type { ImageStyle, StyleProp } from "react-native";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 type ATonedPictureProps = {
   uri: string;

@@ -1,6 +1,6 @@
-import { chaptersOf } from '@ValenceClient/books/createAudiobookPlayer';
-import type { AudiobookPlayer, AudiobookTrack } from '@ValenceClient/books/createAudiobookPlayer';
-import type { Book } from '@ValenceContracts/schemas/Book';
+import { chaptersOf } from "@ValenceClient/books/createAudiobookPlayer";
+import type { AudiobookPlayer, AudiobookTrack } from "@ValenceClient/books/createAudiobookPlayer";
+import type { Book } from "@ValenceContracts/schemas/Book";
 
 /**
  * Starts listening to a book from the start of one of its chapters: straight there where the book

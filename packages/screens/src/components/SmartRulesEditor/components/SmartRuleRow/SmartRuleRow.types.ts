@@ -1,4 +1,4 @@
-import type { RuleDraft, SmartRuleKind } from '@ValenceClient/smart/SmartDraft';
+import type { RuleDraft, SmartRuleKind } from "@ValenceClient/smart/SmartDraft";
 
 type SmartRuleRowProps = {
   rule: RuleDraft;

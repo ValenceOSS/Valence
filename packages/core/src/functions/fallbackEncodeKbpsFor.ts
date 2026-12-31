@@ -1,6 +1,6 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import { encodeBitrateFor } from './encodeBitrateFor';
-import type { QualityClamp } from './resolveQualityStep';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import { encodeBitrateFor } from "./encodeBitrateFor";
+import type { QualityClamp } from "./resolveQualityStep";
 
 type FallbackSource = {
   bitrateKbps: number;
@@ -32,7 +32,7 @@ const fallbackEncodeKbpsFor = (
   return encodeBitrateFor({
     sourceBitrateKbps: item.bitrateKbps,
     sourceCodec: item.videoCodec,
-    targetCodec: 'h264',
+    targetCodec: "h264",
     ceilingKbps: ceilings.length === 0 ? null : Math.min(...ceilings),
     sourceWidth: item.width,
     sourceHeight: item.height,

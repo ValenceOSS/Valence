@@ -1,4 +1,4 @@
-import { Notification } from 'electron';
+import { Notification } from "electron";
 
 /**
  * Has macOS ask whether Valence may send notifications the first time it opens, rather than the
@@ -10,7 +10,7 @@ import { Notification } from 'electron';
  * nothing. Other systems need no asking, and are left alone.
  */
 const askToNotify = (): void => {
-  if (process.platform !== 'darwin') {
+  if (process.platform !== "darwin") {
     return;
   }
 

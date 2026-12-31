@@ -1,4 +1,4 @@
-import type { RecordedSource } from '@ValenceContracts/schemas/MediaOrigin';
+import type { RecordedSource } from "@ValenceContracts/schemas/MediaOrigin";
 
 type RecordedOrigin = {
   libraryId: string;
@@ -12,7 +12,7 @@ type MediaOriginStore = {
   recordUnlessKnown: (origins: readonly RecordedOrigin[]) => Promise<void>;
   read: (
     paths: readonly string[],
-  ) => Promise<Record<string, Pick<RecordedOrigin, 'source' | 'via'>>>;
+  ) => Promise<Record<string, Pick<RecordedOrigin, "source" | "via">>>;
 };
 
 export type { MediaOriginStore, RecordedOrigin };

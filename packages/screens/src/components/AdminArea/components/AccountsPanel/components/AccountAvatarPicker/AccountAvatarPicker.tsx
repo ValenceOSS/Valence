@@ -1,21 +1,21 @@
-import { drawnAvatarUrl } from '@ValenceContracts/functions/drawnAvatarUrl';
-import { colourName } from '@ValenceClient/profiles/colourName';
-import { useState } from 'react';
-import { Icon } from '@ValenceUI/Icon';
-import { Image as ImageIcon, RefreshCw as RefreshCwIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceUI/Button';
-import { FilePicker } from '@ValenceUI/FilePicker';
-import { FormField } from '@ValenceUI/FormField';
-import { AVATAR_STYLES, PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-import { FramePictureDialog } from '@ValenceScreens/components/FramePictureDialog/FramePictureDialog';
-import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import { HouseholdFace } from '@ValenceScreens/components/HouseholdFace/HouseholdFace';
-import type { AccountAvatarPickerProps } from './AccountAvatarPicker.types';
-import { t } from '@ValenceI18n/t';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { drawnAvatarUrl } from "@ValenceContracts/functions/drawnAvatarUrl";
+import { colourName } from "@ValenceClient/profiles/colourName";
+import { useState } from "react";
+import { Icon } from "@ValenceUI/Icon";
+import { Image as ImageIcon, RefreshCw as RefreshCwIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceUI/Button";
+import { FilePicker } from "@ValenceUI/FilePicker";
+import { FormField } from "@ValenceUI/FormField";
+import { AVATAR_STYLES, PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
+import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog";
+import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
+import { HouseholdFace } from "@ValenceScreens/components/HouseholdFace/HouseholdFace";
+import type { AccountAvatarPickerProps } from "./AccountAvatarPicker.types";
+import { t } from "@ValenceI18n/t";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
-const PHOTO_TYPES = 'image/jpeg,image/png,image/webp,image/avif,image/gif';
+const PHOTO_TYPES = "image/jpeg,image/png,image/webp,image/avif,image/gif";
 
 /**
  * An account's picture, drawn face and colour, changed on its behalf. Held as a draft like the rest
@@ -41,13 +41,13 @@ const AccountAvatarPicker = ({
   return (
     <div className="flex flex-col gap-4">
       <FormField
-        label={t('common.picture')}
+        label={t("common.picture")}
         description={
           draft.photo === null
             ? isOwnAccount
-              ? t('screens.accountsPanel.accountAvatarPicker.aPhotoOrAnIllustratedAvatar')
-              : t('screens.accountsPanel.accountAvatarPicker.aPhotographOneOfTheDrawn')
-            : t('screens.accountsPanel.accountAvatarPicker.nameSavedWhenYouSaveThis', {
+              ? t("screens.accountsPanel.accountAvatarPicker.aPhotoOrAnIllustratedAvatar")
+              : t("screens.accountsPanel.accountAvatarPicker.aPhotographOneOfTheDrawn")
+            : t("screens.accountsPanel.accountAvatarPicker.nameSavedWhenYouSaveThis", {
                 name: draft.photo.name,
               })
         }
@@ -56,10 +56,10 @@ const AccountAvatarPicker = ({
           <HouseholdFace
             shape="tile"
             household={{
-              name: face?.name ?? '',
+              name: face?.name ?? "",
               colour: draft.colour,
               avatar: draft.avatar,
-              updatedAt: face?.updatedAt ?? '',
+              updatedAt: face?.updatedAt ?? "",
             }}
             {...(isOwnAccount ? {} : { accountId })}
             pending={draft.photo}
@@ -67,13 +67,13 @@ const AccountAvatarPicker = ({
           />
 
           <FilePicker
-            label={t('screens.accountsPanel.accountAvatarPicker.uploadAPicture')}
+            label={t("screens.accountsPanel.accountAvatarPicker.uploadAPicture")}
             accept={PHOTO_TYPES}
             size="sm"
             onPick={setFraming}
           >
             <Icon of={ImageIcon} size={15} />
-            {t('common.upload')}
+            {t("common.upload")}
           </FilePicker>
 
           <FramePictureDialog
@@ -88,7 +88,7 @@ const AccountAvatarPicker = ({
               setFraming(null);
               onDraft({
                 photo: file,
-                avatar: { kind: 'photo', isVideo: false, frame, hasFramedPicture: false },
+                avatar: { kind: "photo", isVideo: false, frame, hasFramedPicture: false },
               });
             }}
           />
@@ -96,8 +96,8 @@ const AccountAvatarPicker = ({
       </FormField>
 
       <FormField
-        label={t('screens.accountsPanel.accountAvatarPicker.drawnFace')}
-        description={t('screens.accountsPanel.accountAvatarPicker.whereAPhotographIsNotWanted')}
+        label={t("screens.accountsPanel.accountAvatarPicker.drawnFace")}
+        description={t("screens.accountsPanel.accountAvatarPicker.whereAPhotographIsNotWanted")}
       >
         <div className="flex flex-wrap items-center gap-2">
           {AVATAR_STYLES.map((style) => (
@@ -105,15 +105,15 @@ const AccountAvatarPicker = ({
               key={style}
               variant="bare"
               size="none"
-              label={t('common.useTheStyleFace', { style })}
-              isActive={draft.avatar.kind === 'drawn' && draft.avatar.style === style}
+              label={t("common.useTheStyleFace", { style })}
+              isActive={draft.avatar.kind === "drawn" && draft.avatar.style === style}
               className={`size-8 overflow-hidden rounded-lg bg-subtle transition-transform ${
-                draft.avatar.kind === 'drawn' && draft.avatar.style === style
-                  ? 'ring-2 ring-primary'
-                  : 'hover-hover:hover:scale-105'
+                draft.avatar.kind === "drawn" && draft.avatar.style === style
+                  ? "ring-2 ring-primary"
+                  : "hover-hover:hover:scale-105"
               }`}
               onClick={() => {
-                onDraft({ avatar: { kind: 'drawn', style, seed }, photo: null });
+                onDraft({ avatar: { kind: "drawn", style, seed }, photo: null });
               }}
             >
               <img
@@ -130,10 +130,10 @@ const AccountAvatarPicker = ({
               variant="ghost"
               size="sm"
               isIconOnly
-              label={t('screens.accountsPanel.accountAvatarPicker.useTheirInitialInstead')}
+              label={t("screens.accountsPanel.accountAvatarPicker.useTheirInitialInstead")}
               onClick={() => {
                 onDraft({
-                  avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+                  avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
                   photo: null,
                 });
               }}
@@ -145,11 +145,11 @@ const AccountAvatarPicker = ({
       </FormField>
 
       <FormField
-        label={t('common.colour')}
+        label={t("common.colour")}
         description={
           isOwnAccount
-            ? t('screens.accountsPanel.accountAvatarPicker.theBackgroundBehindTheAvatar')
-            : t('screens.accountsPanel.accountAvatarPicker.theBackgroundBehindTheirInitialAnd')
+            ? t("screens.accountsPanel.accountAvatarPicker.theBackgroundBehindTheAvatar")
+            : t("screens.accountsPanel.accountAvatarPicker.theBackgroundBehindTheirInitialAnd")
         }
       >
         <div className="flex flex-wrap items-center gap-2">
@@ -163,8 +163,8 @@ const AccountAvatarPicker = ({
               style={{ backgroundColor: option }}
               className={`size-6 rounded-full transition-transform ${
                 option === draft.colour
-                  ? 'ring-2 ring-primary ring-offset-2 ring-offset-[var(--color-surface-raised)]'
-                  : 'hover-hover:hover:scale-105'
+                  ? "ring-2 ring-primary ring-offset-2 ring-offset-[var(--color-surface-raised)]"
+                  : "hover-hover:hover:scale-105"
               }`}
               onClick={() => {
                 onDraft({ colour: option });
@@ -177,6 +177,6 @@ const AccountAvatarPicker = ({
   );
 };
 
-AccountAvatarPicker.displayName = 'AccountAvatarPicker';
+AccountAvatarPicker.displayName = "AccountAvatarPicker";
 
 export { AccountAvatarPicker };

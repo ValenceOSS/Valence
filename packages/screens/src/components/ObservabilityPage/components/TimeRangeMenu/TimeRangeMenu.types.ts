@@ -1,4 +1,4 @@
-import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 type TimeRangeMenuProps = {
   search: ObservabilitySearch;

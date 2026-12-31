@@ -1,63 +1,63 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { QualityStepIdSchema } from './QualityStep';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { QualityStepIdSchema } from "./QualityStep";
 
-const REENCODE_MODES = ['replace', 'keep', 'audioOnly'] as const;
+const REENCODE_MODES = ["replace", "keep", "audioOnly"] as const;
 
 const ReencodeModeSchema = z.enum(REENCODE_MODES);
 
 const REENCODE_STATES = [
-  'queued',
-  'encoding',
-  'verifying',
-  'awaitingReview',
-  'finished',
-  'rejected',
-  'failed',
-  'cancelled',
+  "queued",
+  "encoding",
+  "verifying",
+  "awaitingReview",
+  "finished",
+  "rejected",
+  "failed",
+  "cancelled",
 ] as const;
 
 const ReencodeStateSchema = z.enum(REENCODE_STATES);
 
-const REENCODES_STILL_TO_BE_WRITTEN = ['queued', 'encoding', 'verifying'] as const;
+const REENCODES_STILL_TO_BE_WRITTEN = ["queued", "encoding", "verifying"] as const;
 
-const REENCODES_UNDER_WAY = [...REENCODES_STILL_TO_BE_WRITTEN, 'awaitingReview'] as const;
+const REENCODES_UNDER_WAY = [...REENCODES_STILL_TO_BE_WRITTEN, "awaitingReview"] as const;
 
-const REENCODE_CODECS = ['h264', 'hevc', 'av1'] as const;
+const REENCODE_CODECS = ["h264", "hevc", "av1"] as const;
 
 const ReencodeCodecSchema = z.enum(REENCODE_CODECS);
 
-const REENCODE_AUDIO_CHOICES = ['keep', 'compress'] as const;
+const REENCODE_AUDIO_CHOICES = ["keep", "compress"] as const;
 
 const ReencodeAudioSchema = z.enum(REENCODE_AUDIO_CHOICES);
 
-const REENCODE_CONTAINERS = ['mp4', 'mkv'] as const;
+const REENCODE_CONTAINERS = ["mp4", "mkv"] as const;
 
 const ReencodeContainerSchema = z.enum(REENCODE_CONTAINERS);
 
-const REENCODE_PLACEMENTS = ['hidden', 'beside'] as const;
+const REENCODE_PLACEMENTS = ["hidden", "beside"] as const;
 
 const ReencodePlacementSchema = z.enum(REENCODE_PLACEMENTS);
 
-const REENCODE_ORIGINS = ['admin', 'preTranscode'] as const;
+const REENCODE_ORIGINS = ["admin", "preTranscode"] as const;
 
 const ReencodeOriginSchema = z.enum(REENCODE_ORIGINS);
 
 const REENCODE_MAX_BITRATE_KBPS = { min: 100, max: 200000 } as const;
 
 const REENCODE_REFUSALS = [
-  'NotFound',
-  'NoVideo',
-  'AlreadyAsSmall',
-  'FolderIsReadOnly',
-  'BeingWatched',
-  'AlreadyUnderWay',
-  'SubtitlesWouldNotSurvive',
-  'NotEnoughRoom',
-  'TooManyAwaitingReview',
-  'NameIsTaken',
-  'AlreadyKept',
-  'SplitFilm',
+  "NotFound",
+  "NoVideo",
+  "AlreadyAsSmall",
+  "FolderIsReadOnly",
+  "BeingWatched",
+  "AlreadyUnderWay",
+  "SubtitlesWouldNotSurvive",
+  "NotEnoughRoom",
+  "TooManyAwaitingReview",
+  "NameIsTaken",
+  "AlreadyKept",
+  "SplitFilm",
 ] as const;
 
 const ReencodeRefusalCodeSchema = z.enum(REENCODE_REFUSALS);
@@ -118,7 +118,7 @@ const ReencodeSchema = ReencodeSettingsSchema.extend({
   title: z.string(),
   seriesTitle: z.string().nullable(),
   state: ReencodeStateSchema,
-  origin: ReencodeOriginSchema.default('admin'),
+  origin: ReencodeOriginSchema.default("admin"),
   durationSeconds: z.number().positive(),
   originalSizeBytes: z.number().nonnegative(),
   estimatedBytes: z.number().nonnegative().nullable(),
@@ -140,7 +140,7 @@ const ReencodeStartedSchema = z.object({
   refused: z.array(z.object({ mediaId: z.string().uuid(), refusal: ReencodeRefusalSchema })),
 });
 
-const REVIEWABLE_SIDES = ['original', 'encode'] as const;
+const REVIEWABLE_SIDES = ["original", "encode"] as const;
 
 const ReviewSideSchema = z.enum(REVIEWABLE_SIDES);
 

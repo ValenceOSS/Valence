@@ -1,5 +1,5 @@
-import { RNHostView, Section } from '@expo/ui/swift-ui';
-import type { ATextLookProps } from './ATextLook.types';
+import { RNHostView, Section } from "@expo/ui/swift-ui";
+import type { ATextLookProps } from "./ATextLook.types";
 
 /**
  * The text reader's look — the page's theme and the size of the type — as the first section of the
@@ -13,6 +13,6 @@ const ATextLook = ({ children }: ATextLookProps) => (
   </Section>
 );
 
-ATextLook.displayName = 'ATextLook';
+ATextLook.displayName = "ATextLook";
 
 export { ATextLook };

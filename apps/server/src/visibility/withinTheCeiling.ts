@@ -1,5 +1,5 @@
-import { and, eq, exists, gt, isNull, notExists, or, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
+import { and, eq, exists, gt, isNull, notExists, or, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
 import {
   ageCeiling,
   ageException,
@@ -8,15 +8,15 @@ import {
   profileAgeCeiling,
   profileTitleException,
   viewerProfile,
-} from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { isStreamedItem } from '@ValenceServer/visibility/isStreamedItem';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+} from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { isStreamedItem } from "@ValenceServer/visibility/isStreamedItem";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
-const ALLOW = 'allow';
+const ALLOW = "allow";
 
-const DENY = 'deny';
+const DENY = "deny";
 
 /**
  * Whether an item is within the age an account is allowed, once every exception has had its say.
@@ -57,7 +57,7 @@ const DENY = 'deny';
  * @returns The condition, or nothing where no ceiling applies.
  */
 const withinTheCeiling = (db: AnyValenceDatabase, viewer: Viewer): SQL | undefined => {
-  if (viewer.kind !== 'account') {
+  if (viewer.kind !== "account") {
     return undefined;
   }
 

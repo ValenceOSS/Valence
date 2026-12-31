@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { QUALITY_STEP_IDS } from '@ValenceContracts/schemas/QualityStep';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { QUALITY_STEP_IDS } from "@ValenceContracts/schemas/QualityStep";
 
-const QualityPreferenceSchema = z.enum(['auto', 'original', ...QUALITY_STEP_IDS]);
+const QualityPreferenceSchema = z.enum(["auto", "original", ...QUALITY_STEP_IDS]);
 
 type QualityPreference = z.infer<typeof QualityPreferenceSchema>;
 
-const STORAGE_KEY = 'valence.qualityPreference';
+const STORAGE_KEY = "valence.qualityPreference";
 
-const DEFAULT_QUALITY_PREFERENCE: QualityPreference = 'auto';
+const DEFAULT_QUALITY_PREFERENCE: QualityPreference = "auto";
 
 /**
  * Reads whether this viewer has pinned quality to a rung of the ladder, asked for the original, or

@@ -1,29 +1,29 @@
-import { useEffect, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { AvatarTimeline } from '@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline';
+import { useEffect, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { AvatarTimeline } from "@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline";
 
 const LENGTH = 116 * 60;
 
 const PEOPLE = [
-  { id: 'amara', name: 'Amara', drift: 0 },
-  { id: 'jonas', name: 'Jonas', drift: -1.5 },
-  { id: 'priya', name: 'Priya', drift: 0.6 },
-  { id: 'theo', name: 'Theo', drift: -340 },
+  { id: "amara", name: "Amara", drift: 0 },
+  { id: "jonas", name: "Jonas", drift: -1.5 },
+  { id: "priya", name: "Priya", drift: 0.6 },
+  { id: "theo", name: "Theo", drift: -340 },
 ];
 
 const CROWD = [
-  'Amara',
-  'Jonas',
-  'Priya',
-  'Theo',
-  'Sofia',
-  'Mateo',
-  'Leila',
-  'Kenji',
-  'Ines',
-  'Ruth',
+  "Amara",
+  "Jonas",
+  "Priya",
+  "Theo",
+  "Sofia",
+  "Mateo",
+  "Leila",
+  "Kenji",
+  "Ines",
+  "Ruth",
 ];
 
 /**
@@ -37,8 +37,8 @@ const clock = (seconds: number): string => {
   const hours = Math.floor(whole / 3600);
   const minutes = Math.floor((whole % 3600) / 60)
     .toString()
-    .padStart(hours > 0 ? 2 : 1, '0');
-  const rest = (whole % 60).toString().padStart(2, '0');
+    .padStart(hours > 0 ? 2 : 1, "0");
+  const rest = (whole % 60).toString().padStart(2, "0");
 
   return hours > 0 ? `${hours.toString()}:${minutes}:${rest}` : `${minutes}:${rest}`;
 };
@@ -79,7 +79,7 @@ const Playing = () => {
   );
 };
 
-Playing.displayName = 'Playing';
+Playing.displayName = "Playing";
 
 const AvatarTimelinePage = () => (
   <Section
@@ -129,6 +129,6 @@ const AvatarTimelinePage = () => (
   </Section>
 );
 
-AvatarTimelinePage.displayName = 'AvatarTimelinePage';
+AvatarTimelinePage.displayName = "AvatarTimelinePage";
 
 export { AvatarTimelinePage };

@@ -1,5 +1,5 @@
-import { TheNotice } from '@ValenceMobile/components/TheNotice/TheNotice';
-import { useAnnouncement } from '@ValenceClient/announcements/useAnnouncement';
+import { TheNotice } from "@ValenceMobile/components/TheNotice/TheNotice";
+import { useAnnouncement } from "@ValenceClient/announcements/useAnnouncement";
 
 /**
  * The announcement an administrator has up for everybody, held at the top of whatever the phone is
@@ -14,6 +14,6 @@ const AnAnnouncement = () => {
   );
 };
 
-AnAnnouncement.displayName = 'AnAnnouncement';
+AnAnnouncement.displayName = "AnAnnouncement";
 
 export { AnAnnouncement };

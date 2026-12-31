@@ -1,8 +1,8 @@
-import { aboutRoute } from '@ValenceServer/routes/AboutRoute';
-import { SERVER_FEATURES } from '@ValenceContracts/constants/SERVER_FEATURES';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import { closedAppsIn } from '@ValenceServer/access/closedAppsIn';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { aboutRoute } from "@ValenceServer/routes/AboutRoute";
+import { SERVER_FEATURES } from "@ValenceContracts/constants/SERVER_FEATURES";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import { closedAppsIn } from "@ValenceServer/access/closedAppsIn";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
 /**
  * Registers the about endpoints.
@@ -22,7 +22,7 @@ const serveAbout = (app: OpenAPIHono, context: AppContext): void => {
     const [saved, account, canResetPassword] = await Promise.all([
       settings.read(),
       askerOf(asked.req.raw.headers).account(),
-      email.isOn('passwordResets').catch(() => false),
+      email.isOn("passwordResets").catch(() => false),
     ]);
     const closedApps = closedAppsIn(saved.allowedApps);
 

@@ -1,12 +1,12 @@
-import { randomUUID } from 'node:crypto';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { randomUUID } from "node:crypto";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type {
   PluginCall,
   PluginCallAnswer,
   PluginCallMethod,
-} from '@ValenceContracts/schemas/PluginCall';
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
+} from "@ValenceContracts/schemas/PluginCall";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 
 type CreatePluginCallChannelOptions = {
   patienceMs?: number;
@@ -47,7 +47,7 @@ const createPluginCallChannel = ({
     call: (pluginId, clientId, method, ask) => {
       if (listeners.size === 0) {
         return Promise.reject(
-          new DownloadClientFailure(toMessage('requests.pluginCalls.valenceIsNotConnectedSoThe')),
+          new DownloadClientFailure(toMessage("requests.pluginCalls.valenceIsNotConnectedSoThe")),
         );
       }
 
@@ -57,7 +57,7 @@ const createPluginCallChannel = ({
         const timer = setTimeout(() => {
           waiting.delete(id);
           reject(
-            new DownloadClientFailure(toMessage('requests.pluginCalls.thePluginDidNotAnswerIn')),
+            new DownloadClientFailure(toMessage("requests.pluginCalls.thePluginDidNotAnswerIn")),
           );
         }, patienceMs);
 

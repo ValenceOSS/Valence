@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type DialogAnswer = {
   label?: string | undefined;
@@ -7,7 +7,7 @@ type DialogAnswer = {
   isDisabled?: boolean;
 };
 
-type DialogConfirmation = Omit<DialogAnswer, 'onChoose'> & {
+type DialogConfirmation = Omit<DialogAnswer, "onChoose"> & {
   label: string;
   onChoose?: () => void;
   isSubmit?: boolean;

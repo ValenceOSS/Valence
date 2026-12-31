@@ -1,17 +1,17 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { askTheServer } from '@ValenceClient/session/askTheServer';
-import { fromThisDevice } from '@ValenceClient/downloads/fromThisDevice';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { askTheServer } from "@ValenceClient/session/askTheServer";
+import { fromThisDevice } from "@ValenceClient/downloads/fromThisDevice";
 import {
   DownloadListSchema,
   DownloadQualitySchema,
   DownloadSchema,
   HoldingListSchema,
-} from '@ValenceContracts/schemas/Download';
-import type { Download, DownloadQuality, Holding } from '@ValenceContracts/schemas/Download';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+} from "@ValenceContracts/schemas/Download";
+import type { Download, DownloadQuality, Holding } from "@ValenceContracts/schemas/Download";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const DownloadOptionSchema = z.object({
   quality: DownloadQualitySchema,
@@ -66,8 +66,8 @@ const fetchDownloadOffer = async (
   deviceProfile: DeviceProfile,
 ): Promise<DownloadOffer | null> => {
   const response = await askTheServer(`/api/media/${mediaId}/downloads/offer`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ deviceProfile }),
   }).catch(() => null);
 
@@ -98,8 +98,8 @@ const fetchSeriesDownloadOffer = async (
   const response = await askTheServer(
     `/api/series/${encodeURIComponent(seriesId)}/downloads/offer`,
     {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      method: "POST",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({ deviceProfile, ...(mediaIds === undefined ? {} : { mediaIds }) }),
     },
   ).catch(() => null);
@@ -128,8 +128,8 @@ const askForDownload = async (
   audioLanguages: string[] = [],
 ): Promise<Download | null> => {
   const response = await askTheServer(`/api/media/${mediaId}/downloads`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', ...fromThisDevice() },
+    method: "POST",
+    headers: { "content-type": "application/json", ...fromThisDevice() },
     body: JSON.stringify({ quality, audioLanguages }),
   }).catch(() => null);
 
@@ -162,8 +162,8 @@ const askForSeries = async (
   mediaIds?: readonly string[],
 ): Promise<Download[]> => {
   const response = await askTheServer(`/api/series/${encodeURIComponent(seriesId)}/downloads`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', ...fromThisDevice() },
+    method: "POST",
+    headers: { "content-type": "application/json", ...fromThisDevice() },
     body: JSON.stringify({
       quality,
       audioLanguages,
@@ -192,8 +192,8 @@ const askForSeries = async (
  * @returns Whether the server did it.
  */
 const setDownloadPaused = async (id: string, isPaused: boolean): Promise<boolean> => {
-  const response = await askTheServer(`/api/downloads/${id}/${isPaused ? 'pause' : 'resume'}`, {
-    method: 'POST',
+  const response = await askTheServer(`/api/downloads/${id}/${isPaused ? "pause" : "resume"}`, {
+    method: "POST",
   }).catch(() => null);
 
   return response !== null && response.ok;
@@ -203,7 +203,7 @@ const setDownloadPaused = async (id: string, isPaused: boolean): Promise<boolean
  * Everything this viewer has asked for, with each one's progress brought up to date.
  */
 const fetchDownloads = async (): Promise<Download[]> =>
-  (await readFromServer('/api/downloads', DownloadListSchema)).downloads;
+  (await readFromServer("/api/downloads", DownloadListSchema)).downloads;
 
 /**
  * Stops keeping a prepared file on the server.
@@ -216,7 +216,7 @@ const fetchDownloads = async (): Promise<Download[]> =>
  * @returns Whether the server let it go.
  */
 const forgetDownload = async (id: string): Promise<boolean> => {
-  const response = await askTheServer(`/api/downloads/${id}`, { method: 'DELETE' }).catch(
+  const response = await askTheServer(`/api/downloads/${id}`, { method: "DELETE" }).catch(
     () => null,
   );
 
@@ -227,7 +227,7 @@ const forgetDownload = async (id: string): Promise<boolean> => {
  * What this viewer's devices say they are holding.
  */
 const fetchHoldings = async (): Promise<Holding[]> =>
-  (await readFromServer('/api/downloads/holdings', HoldingListSchema)).holdings;
+  (await readFromServer("/api/downloads/holdings", HoldingListSchema)).holdings;
 
 /**
  * Tells the server this device now holds a copy, or no longer does.
@@ -248,11 +248,11 @@ const setHolding = async (
       : `/api/media/${mediaId}/holdings/${encodeURIComponent(quality)}`,
     isHeld
       ? {
-          method: 'PUT',
-          headers: { 'content-type': 'application/json', ...fromThisDevice() },
+          method: "PUT",
+          headers: { "content-type": "application/json", ...fromThisDevice() },
           body: JSON.stringify({ quality }),
         }
-      : { method: 'DELETE', headers: fromThisDevice() },
+      : { method: "DELETE", headers: fromThisDevice() },
   ).catch(() => null);
 
   return response !== null && response.ok;

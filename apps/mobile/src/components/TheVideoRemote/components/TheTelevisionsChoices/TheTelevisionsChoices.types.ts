@@ -1,4 +1,4 @@
-import type { ASetOfChoices } from '@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types';
+import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
 
 type TheTelevisionsChoicesProps = {
   title: string;

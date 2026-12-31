@@ -1,10 +1,10 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const PARTY_ROLES = ['host', 'coHost', 'guest'] as const;
+const PARTY_ROLES = ["host", "coHost", "guest"] as const;
 
-const PARTY_KINDS = ['watch', 'listen'] as const;
+const PARTY_KINDS = ["watch", "listen"] as const;
 
-const PARTY_POWERS = ['playPause', 'seek', 'changeWhatIsPlaying', 'invite', 'manageParty'] as const;
+const PARTY_POWERS = ["playPause", "seek", "changeWhatIsPlaying", "invite", "manageParty"] as const;
 
 const PartyRoleSchema = z.enum(PARTY_ROLES);
 
@@ -15,8 +15,8 @@ type PartyPower = (typeof PARTY_POWERS)[number];
 type PartyKind = (typeof PARTY_KINDS)[number];
 
 const POWERS_BY_ROLE: Readonly<Record<PartyRole, readonly PartyPower[]>> = {
-  host: ['playPause', 'seek', 'changeWhatIsPlaying', 'invite', 'manageParty'],
-  coHost: ['playPause', 'seek', 'changeWhatIsPlaying', 'invite'],
+  host: ["playPause", "seek", "changeWhatIsPlaying", "invite", "manageParty"],
+  coHost: ["playPause", "seek", "changeWhatIsPlaying", "invite"],
   guest: [],
 };
 
@@ -36,7 +36,7 @@ const PartyMemberSchema = z.object({
 
 const WatchPartySchema = z.object({
   id: z.string().min(1),
-  kind: PartyKindSchema.default('watch'),
+  kind: PartyKindSchema.default("watch"),
   mediaId: z.string().min(1),
   createdAtMs: z.number().int().nonnegative(),
   everyoneMaySeek: z.boolean(),
@@ -59,15 +59,15 @@ const PartyChatLineSchema = z.object({
   atMs: z.number().int().nonnegative(),
 });
 
-const PartyCommandSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('play'), atSeconds: z.number().nonnegative() }),
-  z.object({ kind: z.literal('pause'), atSeconds: z.number().nonnegative() }),
-  z.object({ kind: z.literal('seek'), atSeconds: z.number().nonnegative() }),
-  z.object({ kind: z.literal('changeWhatIsPlaying'), mediaId: z.string().min(1).max(128) }),
+const PartyCommandSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("play"), atSeconds: z.number().nonnegative() }),
+  z.object({ kind: z.literal("pause"), atSeconds: z.number().nonnegative() }),
+  z.object({ kind: z.literal("seek"), atSeconds: z.number().nonnegative() }),
+  z.object({ kind: z.literal("changeWhatIsPlaying"), mediaId: z.string().min(1).max(128) }),
 ]);
 
 const PartyNoticeSchema = z.object({
-  kind: z.literal('removed'),
+  kind: z.literal("removed"),
   byName: z.string().min(1),
 });
 
@@ -86,11 +86,11 @@ type SequencedCommand = z.infer<typeof SequencedCommandSchema>;
 type PartyNotice = z.infer<typeof PartyNoticeSchema>;
 type PartyChatLine = z.infer<typeof PartyChatLineSchema>;
 
-const POWER_BY_COMMAND: Readonly<Record<PartyCommand['kind'], PartyPower>> = {
-  play: 'playPause',
-  pause: 'playPause',
-  seek: 'seek',
-  changeWhatIsPlaying: 'changeWhatIsPlaying',
+const POWER_BY_COMMAND: Readonly<Record<PartyCommand["kind"], PartyPower>> = {
+  play: "playPause",
+  pause: "playPause",
+  seek: "seek",
+  changeWhatIsPlaying: "changeWhatIsPlaying",
 };
 
 /**
@@ -137,11 +137,11 @@ const partyAllows = (
     return true;
   }
 
-  if (needed === 'seek') {
+  if (needed === "seek") {
     return party.everyoneMaySeek;
   }
 
-  return needed === 'playPause' && party.everyoneMayPlayPause;
+  return needed === "playPause" && party.everyoneMayPlayPause;
 };
 
 /**

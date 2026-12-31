@@ -7,7 +7,7 @@
  * @returns Whether it was copied.
  */
 const copyFrom = async (field: HTMLInputElement): Promise<boolean> => {
-  if ('clipboard' in navigator) {
+  if ("clipboard" in navigator) {
     try {
       await navigator.clipboard.writeText(field.value);
 
@@ -19,7 +19,7 @@ const copyFrom = async (field: HTMLInputElement): Promise<boolean> => {
 
   field.select();
 
-  return document.execCommand('copy');
+  return document.execCommand("copy");
 };
 
 export { copyFrom };

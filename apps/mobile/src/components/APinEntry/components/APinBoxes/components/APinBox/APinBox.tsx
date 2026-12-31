@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { StyleSheet } from 'react-native';
+import { useEffect } from "react";
+import { StyleSheet } from "react-native";
 import Animated, {
   Easing,
   interpolateColor,
@@ -8,12 +8,12 @@ import Animated, {
   withDelay,
   withSequence,
   withTiming,
-} from 'react-native-reanimated';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { APinBoxProps } from './APinBox.types';
+} from "react-native-reanimated";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { APinBoxProps } from "./APinBox.types";
 
 const EASES = Easing.bezier(0.23, 1, 0.32, 1);
 
@@ -47,11 +47,11 @@ const NARROW_HIGH = 56;
 
 const styles = StyleSheet.create({
   box: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 14,
     borderWidth: 1.5,
     height: HIGH,
-    justifyContent: 'center',
+    justifyContent: "center",
     width: SIDE,
   },
   digit: { fontFamily: FONTS.sans.medium, fontSize: 26 },
@@ -149,6 +149,6 @@ const APinBox = ({
   );
 };
 
-APinBox.displayName = 'APinBox';
+APinBox.displayName = "APinBox";
 
 export { APinBox };

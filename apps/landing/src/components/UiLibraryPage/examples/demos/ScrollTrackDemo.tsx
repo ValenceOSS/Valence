@@ -1,7 +1,7 @@
-import { useRef } from 'react';
-import { ScrollTrack } from '@ValenceUI/ScrollTrack';
+import { useRef } from "react";
+import { ScrollTrack } from "@ValenceUI/ScrollTrack";
 
-const COLUMNS = ['When', 'Person', 'Action', 'Item', 'Device', 'Address', 'Session'];
+const COLUMNS = ["When", "Person", "Action", "Item", "Device", "Address", "Session"];
 
 /**
  * A table too wide for its card, its own scrollbar hidden and Valence's beneath it, moving it
@@ -27,6 +27,6 @@ const ScrollTrackDemo = () => {
   );
 };
 
-ScrollTrackDemo.displayName = 'ScrollTrackDemo';
+ScrollTrackDemo.displayName = "ScrollTrackDemo";
 
 export { ScrollTrackDemo };

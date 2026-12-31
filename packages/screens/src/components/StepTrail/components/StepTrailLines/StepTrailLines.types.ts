@@ -1,4 +1,4 @@
-import type { StepTrailLine } from '@ValenceScreens/components/StepTrail/StepTrail.types';
+import type { StepTrailLine } from "@ValenceScreens/components/StepTrail/StepTrail.types";
 
 type StepTrailLinesProps = {
   lines: readonly StepTrailLine[];

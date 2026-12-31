@@ -1,11 +1,11 @@
-import { libraryOf } from '@ValenceServer/files/libraryOf';
-import { describeLibraryEntries } from '@ValenceServer/files/describeLibraryEntries';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import { libraryOf } from "@ValenceServer/files/libraryOf";
+import { describeLibraryEntries } from "@ValenceServer/files/describeLibraryEntries";
+import type { Library } from "@ValenceContracts/schemas/Library";
 import type {
   EntryDescription,
   EntryFacts,
   ListedEntry,
-} from '@ValenceServer/files/describeLibraryEntries';
+} from "@ValenceServer/files/describeLibraryEntries";
 
 /**
  * Says of files and folders listed from any of the libraries what each is to its library, asking

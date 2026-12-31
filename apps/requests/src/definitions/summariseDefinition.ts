@@ -1,9 +1,9 @@
-import { createCategoryMap } from '@ValenceRequests/cardigann/createCategoryMap';
-import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { IndexerPrivacy } from '@ValenceContracts/schemas/IndexerDefinition';
-import type { DefinitionRecord } from '@ValenceRequests/definitions/DefinitionRecord';
+import { createCategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { IndexerPrivacy } from "@ValenceContracts/schemas/IndexerDefinition";
+import type { DefinitionRecord } from "@ValenceRequests/definitions/DefinitionRecord";
 
-const PRIVACIES: readonly IndexerPrivacy[] = ['public', 'semi-private', 'private'];
+const PRIVACIES: readonly IndexerPrivacy[] = ["public", "semi-private", "private"];
 
 /**
  * Says what a definition is in the few words the catalogue lists it by: its name, what it is for,
@@ -25,8 +25,8 @@ const summariseDefinition = (
   name: definition.name,
   description: definition.description,
   language: definition.language,
-  privacy: PRIVACIES.find((privacy) => privacy === definition.type) ?? 'private',
-  protocol: 'torrent',
+  privacy: PRIVACIES.find((privacy) => privacy === definition.type) ?? "private",
+  protocol: "torrent",
   categories: createCategoryMap(definition.caps)
     .standard()
     .filter((category) => category.id < 100_000)

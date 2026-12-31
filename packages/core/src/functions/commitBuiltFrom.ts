@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync } from "node:child_process";
 
 /**
  * The commit a build is being made from, read once from the checkout doing the building.
@@ -12,16 +12,16 @@ import { execFileSync } from 'node:child_process';
  * @returns A short hash, or `unknown` where this was built somewhere that has none to give.
  */
 const commitBuiltFrom = (): string => {
-  const named = process.env['VALENCE_COMMIT'];
+  const named = process.env["VALENCE_COMMIT"];
 
-  if (named !== undefined && named !== '') {
+  if (named !== undefined && named !== "") {
     return named;
   }
 
   try {
-    return execFileSync('git', ['rev-parse', '--short', 'HEAD']).toString().trim();
+    return execFileSync("git", ["rev-parse", "--short", "HEAD"]).toString().trim();
   } catch {
-    return 'unknown';
+    return "unknown";
   }
 };
 

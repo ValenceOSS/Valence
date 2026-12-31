@@ -1,6 +1,6 @@
-import { requireOptionalNativeModule } from 'expo';
-import { TvDecodersSchema } from '@ValenceTv/playback/TvDecodersSchema';
-import type { TvDecoders } from '@ValenceTv/playback/TvDecodersSchema';
+import { requireOptionalNativeModule } from "expo";
+import { TvDecodersSchema } from "@ValenceTv/playback/TvDecodersSchema";
+import type { TvDecoders } from "@ValenceTv/playback/TvDecodersSchema";
 
 type ValenceDecoders = { whatThisPlays: () => object };
 
@@ -15,7 +15,7 @@ type ValenceDecoders = { whatThisPlays: () => object };
  */
 const whatThisTvPlays = (
   decoders: ValenceDecoders | null = requireOptionalNativeModule<ValenceDecoders>(
-    'ValenceDecoders',
+    "ValenceDecoders",
   ),
 ): TvDecoders | null => {
   if (decoders === null) {

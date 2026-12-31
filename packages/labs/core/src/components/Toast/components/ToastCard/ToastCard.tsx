@@ -1,13 +1,13 @@
-import { toastStyles } from '@ValenceLabs/core/components/Toast/toastStyles';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Toast, type ToastRootToastObject } from '@base-ui/react/toast';
-import { X } from '@keyline-icons/react';
-import { useLayoutEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { ToastData } from '@ValenceLabs/core/components/Toast/Toast.types';
-import { ToastMark } from '@ValenceLabs/core/components/Toast/components/ToastMark/ToastMark';
-import { useCountdown } from './useCountdown';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
+import { toastStyles } from "@ValenceLabs/core/components/Toast/toastStyles";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Toast, type ToastRootToastObject } from "@base-ui/react/toast";
+import { X } from "@keyline-icons/react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { ToastData } from "@ValenceLabs/core/components/Toast/Toast.types";
+import { ToastMark } from "@ValenceLabs/core/components/Toast/components/ToastMark/ToastMark";
+import { useCountdown } from "./useCountdown";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 /** One toast, drawn as Valence's notice card: its mark, what happened and a line more, tags, a way to dismiss it, and a footer holding the action and the count down to closing. */
 const ToastCard = ({
@@ -16,12 +16,12 @@ const ToastCard = ({
   onAct,
 }: {
   toast: ToastRootToastObject<ToastData>;
-  swipe: 'right' | 'up';
+  swipe: "right" | "up";
   onAct: () => void;
 }) => {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const data = toast.data;
-  const tone = data?.tone ?? 'info';
+  const tone = data?.tone ?? "info";
   const left = useCountdown(data?.countdown?.seconds, el);
   const body = useRef<HTMLDivElement>(null);
   const was = useRef(0);
@@ -37,7 +37,7 @@ const ToastCard = ({
     if (
       before === 0 ||
       Math.abs(before - natural) < 1 ||
-      box.hasAttribute('data-behind') ||
+      box.hasAttribute("data-behind") ||
       reduced()
     )
       return;
@@ -46,7 +46,7 @@ const ToastCard = ({
     const from = Math.abs(shown - natural) < 1 ? before : shown;
     box.animate([{ height: `${from}px` }, { height: `${natural}px` }], {
       duration: 280,
-      easing: 'cubic-bezier(.23,1,.32,1)',
+      easing: "cubic-bezier(.23,1,.32,1)",
     });
   });
   const dismiss = (
@@ -57,7 +57,7 @@ const ToastCard = ({
           size="xs"
           shape="pill"
           icon={X}
-          label={data?.dismissLabel ?? 'Dismiss'}
+          label={data?.dismissLabel ?? "Dismiss"}
           tooltip={false}
           className="[&&.v-btn]:-mt-0.5 [&&.v-btn]:flex-none"
         />
@@ -69,7 +69,7 @@ const ToastCard = ({
       <Button
         variant="secondary"
         size="xs"
-        shape={data.compact ? 'pill' : undefined}
+        shape={data.compact ? "pill" : undefined}
         onClick={() => {
           data.action?.onPress();
           onAct();
@@ -83,7 +83,7 @@ const ToastCard = ({
       <Toast.Root
         ref={setEl}
         toast={toast}
-        swipeDirection={[swipe, swipe === 'up' ? 'up' : 'down']}
+        swipeDirection={[swipe, swipe === "up" ? "up" : "down"]}
         className={toastStyles()}
         data-compact=""
         data-tone={tone}
@@ -97,7 +97,7 @@ const ToastCard = ({
             />
             {toast.description === undefined ? null : (
               <span className="m-0 text-[13px] leading-[1.4] wrap-anywhere text-muted [&&]:empty:hidden [.v-toast-line_&]:text-[13px]">
-                {' '}
+                {" "}
                 · {toast.description}
               </span>
             )}
@@ -113,7 +113,7 @@ const ToastCard = ({
     <Toast.Root
       ref={setEl}
       toast={toast}
-      swipeDirection={[swipe, swipe === 'up' ? 'up' : 'down']}
+      swipeDirection={[swipe, swipe === "up" ? "up" : "down"]}
       className={toastStyles()}
       data-tone={tone}
     >
@@ -144,8 +144,8 @@ const ToastCard = ({
               <span />
             ) : (
               <p className="m-0 text-muted [&_span]:text-text [&_span]:tabular-nums [&_span[data-danger]]:text-(--color-error)">
-                {data.countdown.lead}{' '}
-                <span data-danger={tone === 'failed' || undefined}>{left}s</span>
+                {data.countdown.lead}{" "}
+                <span data-danger={tone === "failed" || undefined}>{left}s</span>
               </p>
             )}
             {act}
@@ -155,6 +155,6 @@ const ToastCard = ({
     </Toast.Root>
   );
 };
-ToastCard.displayName = 'ToastCard';
+ToastCard.displayName = "ToastCard";
 
 export { ToastCard };

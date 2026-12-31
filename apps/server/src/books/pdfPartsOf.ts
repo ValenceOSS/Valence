@@ -1,4 +1,4 @@
-import type { PdfPart } from './PdfText';
+import type { PdfPart } from "./PdfText";
 
 const PAGES_A_PART = 20;
 

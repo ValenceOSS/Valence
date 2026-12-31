@@ -1,7 +1,7 @@
-import { Platform, useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { besideTheTabs } from '@ValenceMobile/components/TheTabs/besideTheTabs';
-import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
+import { Platform, useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { besideTheTabs } from "@ValenceMobile/components/TheTabs/besideTheTabs";
+import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
 
 /**
  * Where what is playing sits beside the tabs, on a screen wide enough for both where the tabs float
@@ -13,7 +13,7 @@ import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
 const useBesideTheTabs = () => {
   const { width } = useWindowDimensions();
   const room = useSafeAreaInsets();
-  const isFloating = Platform.OS === 'android' || hasLiquidGlass();
+  const isFloating = Platform.OS === "android" || hasLiquidGlass();
 
   return isFloating ? besideTheTabs(width, room.bottom) : null;
 };

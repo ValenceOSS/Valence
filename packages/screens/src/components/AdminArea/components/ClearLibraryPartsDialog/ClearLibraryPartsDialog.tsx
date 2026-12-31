@@ -1,31 +1,31 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { useState } from 'react';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { LIBRARY_PARTS_BY_KIND } from '@ValenceContracts/schemas/LibraryPart';
-import { readsAgainAfterClearing } from '@ValenceCore/functions/readsAgainAfterClearing';
-import { LibraryPicker } from '@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker';
-import { describeLibraryPart } from '@ValenceScreens/components/AdminArea/describeLibraryPart';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import type { ClearLibraryPartsDialogProps } from './ClearLibraryPartsDialog.types';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { useState } from "react";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { LIBRARY_PARTS_BY_KIND } from "@ValenceContracts/schemas/LibraryPart";
+import { readsAgainAfterClearing } from "@ValenceCore/functions/readsAgainAfterClearing";
+import { LibraryPicker } from "@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker";
+import { describeLibraryPart } from "@ValenceScreens/components/AdminArea/describeLibraryPart";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
+import type { ClearLibraryPartsDialogProps } from "./ClearLibraryPartsDialog.types";
 
 const GROUPS: { name: string; parts: LibraryPart[] }[] = [
   {
-    name: t('screens.adminArea.clearLibraryPartsDialog.aboutEachTitle'),
-    parts: ['descriptions', 'cast', 'ageRatings', 'trailers'],
+    name: t("screens.adminArea.clearLibraryPartsDialog.aboutEachTitle"),
+    parts: ["descriptions", "cast", "ageRatings", "trailers"],
   },
-  { name: t('screens.adminArea.clearLibraryPartsDialog.pictures'), parts: ['artwork', 'logos'] },
+  { name: t("screens.adminArea.clearLibraryPartsDialog.pictures"), parts: ["artwork", "logos"] },
   {
-    name: t('screens.adminArea.clearLibraryPartsDialog.madeByValence'),
-    parts: ['previews', 'scrubPreviews', 'intros'],
+    name: t("screens.adminArea.clearLibraryPartsDialog.madeByValence"),
+    parts: ["previews", "scrubPreviews", "intros"],
   },
-  { name: t('common.music'), parts: ['albumCovers', 'artistPictures', 'lyrics', 'musicVideos'] },
+  { name: t("common.music"), parts: ["albumCovers", "artistPictures", "lyrics", "musicVideos"] },
 ];
 
 /**
@@ -70,7 +70,7 @@ const ClearLibraryPartsDialog = ({
   return (
     <Dialog
       label={
-        definition === null ? t('common.clearAndFetchAgain') : translateMessage(definition.label)
+        definition === null ? t("common.clearAndFetchAgain") : translateMessage(definition.label)
       }
       open={definition !== null}
       onOpenChange={(open) => {
@@ -81,10 +81,10 @@ const ClearLibraryPartsDialog = ({
     >
       {definition === null ? null : (
         <>
-          <DialogHeader close closeLabel={t('common.close')}>
+          <DialogHeader close closeLabel={t("common.close")}>
             <DialogTitle>{`${translateMessage(definition.label)}?`}</DialogTitle>
             <DialogSubtitle>
-              {t('common.descriptionThisCannotBeUndone', {
+              {t("common.descriptionThisCannotBeUndone", {
                 description: translateMessage(definition.description),
               })}
             </DialogSubtitle>
@@ -96,15 +96,15 @@ const ClearLibraryPartsDialog = ({
 
               <fieldset className="flex flex-col gap-5">
                 <legend className="mb-3 text-xs font-medium text-muted">
-                  {t('screens.adminArea.clearLibraryPartsDialog.whatToClear')}
+                  {t("screens.adminArea.clearLibraryPartsDialog.whatToClear")}
                 </legend>
 
                 {offered.size === 0 ? (
                   <p className="text-sm text-muted">
                     {picked.length === 0
-                      ? t('screens.adminArea.clearLibraryPartsDialog.chooseALibraryToSeeWhat')
+                      ? t("screens.adminArea.clearLibraryPartsDialog.chooseALibraryToSeeWhat")
                       : t(
-                          'screens.adminArea.clearLibraryPartsDialog.nothingInTheseLibrariesIsFetched',
+                          "screens.adminArea.clearLibraryPartsDialog.nothingInTheseLibrariesIsFetched",
                         )}
                   </p>
                 ) : null}
@@ -141,19 +141,19 @@ const ClearLibraryPartsDialog = ({
 
               {readsAgainAfterClearing(parts) ? (
                 <p role="note" className="text-sm text-muted">
-                  {t('screens.adminArea.clearLibraryPartsDialog.gettingTheseBackMeansReadingEvery')}
+                  {t("screens.adminArea.clearLibraryPartsDialog.gettingTheseBackMeansReadingEvery")}
                 </p>
               ) : null}
             </div>
           </DialogContent>
 
           <DialogFooter
-            dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+            dismiss={{ label: t("common.cancel"), onChoose: onClose }}
             confirm={{
               label:
                 parts.length === 1
-                  ? t('screens.adminArea.clearLibraryPartsDialog.clear1Part')
-                  : t('screens.adminArea.clearLibraryPartsDialog.clearParts', {
+                  ? t("screens.adminArea.clearLibraryPartsDialog.clear1Part")
+                  : t("screens.adminArea.clearLibraryPartsDialog.clearParts", {
                       count: parts.length,
                     }),
               onChoose: () => {
@@ -172,6 +172,6 @@ const ClearLibraryPartsDialog = ({
   );
 };
 
-ClearLibraryPartsDialog.displayName = 'ClearLibraryPartsDialog';
+ClearLibraryPartsDialog.displayName = "ClearLibraryPartsDialog";
 
 export { ClearLibraryPartsDialog };

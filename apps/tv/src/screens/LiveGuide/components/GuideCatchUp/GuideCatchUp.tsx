@@ -1,8 +1,8 @@
-import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
-import { CatchUpPanel } from '@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { t } from '@ValenceI18n/t';
-import type { GuideCatchUpProps } from './GuideCatchUp.types';
+import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
+import { CatchUpPanel } from "@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { t } from "@ValenceI18n/t";
+import type { GuideCatchUpProps } from "./GuideCatchUp.types";
 
 /**
  * A channel's earlier programmes over the guide, titled by the channel, on a sheet with the guide
@@ -23,13 +23,13 @@ const GuideCatchUp = ({ channel, now, onPlay, onClose }: GuideCatchUpProps) => {
       now={now}
       playing={null}
       isOverAPage
-      title={t('screens.liveTvPage.nameCatchUp', { name: channelTagsOf(channel.name).name })}
+      title={t("screens.liveTvPage.nameCatchUp", { name: channelTagsOf(channel.name).name })}
       onPlay={onPlay}
       onBackToLive={onClose}
     />
   );
 };
 
-GuideCatchUp.displayName = 'GuideCatchUp';
+GuideCatchUp.displayName = "GuideCatchUp";
 
 export { GuideCatchUp };

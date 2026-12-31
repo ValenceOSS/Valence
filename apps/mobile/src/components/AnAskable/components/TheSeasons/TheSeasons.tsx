@@ -1,41 +1,41 @@
-import { CircleCheck, Plus } from '@keyline-icons/react-native';
-import { CircleCheck as CircleCheckFilled } from '@keyline-icons/react-native/fill';
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { SEASON_STANDING_NAMES } from '@ValenceClient/requests/SEASON_STANDING_NAMES';
-import { isSeasonHeld } from '@ValenceClient/requests/isSeasonHeld';
-import { theSeasonsTicked } from '@ValenceClient/requests/theSeasonsTicked';
-import { tickASeason } from '@ValenceClient/requests/tickASeason';
-import { tickEverySeason } from '@ValenceClient/requests/tickEverySeason';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import { ASplitButton } from '@ValenceMobile/components/ASplitButton/ASplitButton';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { TheSeasonsProps } from './TheSeasons.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { CircleCheck, Plus } from "@keyline-icons/react-native";
+import { CircleCheck as CircleCheckFilled } from "@keyline-icons/react-native/fill";
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View } from "react-native";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { SEASON_STANDING_NAMES } from "@ValenceClient/requests/SEASON_STANDING_NAMES";
+import { isSeasonHeld } from "@ValenceClient/requests/isSeasonHeld";
+import { theSeasonsTicked } from "@ValenceClient/requests/theSeasonsTicked";
+import { tickASeason } from "@ValenceClient/requests/tickASeason";
+import { tickEverySeason } from "@ValenceClient/requests/tickEverySeason";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import { ASplitButton } from "@ValenceMobile/components/ASplitButton/ASplitButton";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { TheSeasonsProps } from "./TheSeasons.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({
   cover: {
-    alignItems: 'center',
+    alignItems: "center",
     aspectRatio: 2 / 3,
     borderRadius: 8,
     borderWidth: StyleSheet.hairlineWidth,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
     width: 56,
   },
   divided: { borderTopWidth: StyleSheet.hairlineWidth },
-  picture: { height: '100%', width: '100%' },
+  picture: { height: "100%", width: "100%" },
   facts: { flex: 1, gap: 4 },
-  head: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 12 },
+  head: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 12 },
   whole: { gap: 12 },
 });
 
@@ -85,7 +85,7 @@ const TheSeasons = ({
   return (
     <View style={styles.whole}>
       <View style={styles.head}>
-        <Words size="heading">{t('screens.seasonChooser.seasons')}</Words>
+        <Words size="heading">{t("screens.seasonChooser.seasons")}</Words>
 
         <Button
           tone="ghost"
@@ -95,7 +95,7 @@ const TheSeasons = ({
             onChange(tickEverySeason(seasons, rows, !isEveryOne));
           }}
         >
-          {t('common.everySeason')}
+          {t("common.everySeason")}
         </Button>
       </View>
 
@@ -133,12 +133,12 @@ const TheSeasons = ({
                 <Words lines={1}>{name}</Words>
                 <Words size="small" tone="muted">
                   {[
-                    t('common.count.episodes', { count: row.episodeCount }),
+                    t("common.count.episodes", { count: row.episodeCount }),
                     row.firstAired?.slice(0, 4) ?? null,
                     SEASON_STANDING_NAMES[row.standing],
                   ]
                     .filter((part) => part !== null)
-                    .join(' · ')}
+                    .join(" · ")}
                 </Words>
               </View>
 
@@ -177,9 +177,9 @@ const TheSeasons = ({
           </View>
 
           <View style={styles.facts}>
-            <Words lines={1}>{t('phone.theSeasons.newSeasons')}</Words>
+            <Words lines={1}>{t("phone.theSeasons.newSeasons")}</Words>
             <Words size="small" tone="muted">
-              {t('phone.theSeasons.fetchedAsEachOneAirs')}
+              {t("phone.theSeasons.fetchedAsEachOneAirs")}
             </Words>
           </View>
 
@@ -187,7 +187,7 @@ const TheSeasons = ({
             parts={[
               {
                 icon: isFollowing ? CircleCheckFilled : CircleCheck,
-                label: t('common.getNewSeasonsAsTheyCome'),
+                label: t("common.getNewSeasonsAsTheyCome"),
                 isChosen: isFollowing,
                 isDisabled: isFollowedAlready,
                 onPress: () => {
@@ -202,6 +202,6 @@ const TheSeasons = ({
   );
 };
 
-TheSeasons.displayName = 'TheSeasons';
+TheSeasons.displayName = "TheSeasons";
 
 export { TheSeasons };

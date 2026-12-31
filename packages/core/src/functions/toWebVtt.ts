@@ -1,6 +1,6 @@
-import { parseAdvancedSubStation } from './parseAdvancedSubStation';
+import { parseAdvancedSubStation } from "./parseAdvancedSubStation";
 
-const WEBVTT_HEADER = 'WEBVTT';
+const WEBVTT_HEADER = "WEBVTT";
 
 const SUBRIP_TIMESTAMP = /(\d{1,2}):(\d{2}):(\d{2})[,.](\d{1,3})/g;
 
@@ -18,7 +18,7 @@ const formatTimestamp = (totalSeconds: number): string => {
   const seconds = Math.floor(safe % 60);
   const milliseconds = Math.round((safe - Math.floor(safe)) * 1000);
 
-  const pad = (value: number, width = 2): string => value.toString().padStart(width, '0');
+  const pad = (value: number, width = 2): string => value.toString().padStart(width, "0");
 
   return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}.${pad(milliseconds, 3)}`;
 };
@@ -34,10 +34,10 @@ const formatTimestamp = (totalSeconds: number): string => {
  */
 const fromSubRip = (source: string): string => {
   const body = source
-    .replace(/^﻿/, '')
-    .replace(/\r\n/g, '\n')
+    .replace(/^﻿/, "")
+    .replace(/\r\n/g, "\n")
     .replace(SUBRIP_TIMESTAMP, (_, hours: string, minutes: string, seconds: string, fraction) =>
-      [hours.padStart(2, '0'), minutes, `${seconds}.${String(fraction).padEnd(3, '0')}`].join(':'),
+      [hours.padStart(2, "0"), minutes, `${seconds}.${String(fraction).padEnd(3, "0")}`].join(":"),
     );
 
   return `${WEBVTT_HEADER}\n\n${body.trim()}\n`;
@@ -52,10 +52,10 @@ const fromSubRip = (source: string): string => {
  */
 const asCueText = (said: string): string =>
   said
-    .split('\n')
+    .split("\n")
     .map((line) => line.trim())
-    .filter((line) => line !== '')
-    .join('\n');
+    .filter((line) => line !== "")
+    .join("\n");
 
 /**
  * Converts an Advanced SubStation script to WebVTT, reading it the way the styled lines are read so
@@ -71,14 +71,14 @@ const fromAdvancedSubStation = (source: string): string => {
     .cues.slice()
     .sort((one, other) => one.from - other.from)
     .flatMap((cue) => {
-      const said = asCueText(cue.spans.map((span) => span.text).join(''));
+      const said = asCueText(cue.spans.map((span) => span.text).join(""));
 
-      return said === ''
+      return said === ""
         ? []
         : [`${formatTimestamp(cue.from)} --> ${formatTimestamp(cue.to)}\n${said}`];
     });
 
-  return `${WEBVTT_HEADER}\n\n${cues.join('\n\n')}${cues.length === 0 ? '' : '\n'}`;
+  return `${WEBVTT_HEADER}\n\n${cues.join("\n\n")}${cues.length === 0 ? "" : "\n"}`;
 };
 
 /**
@@ -93,13 +93,13 @@ const fromAdvancedSubStation = (source: string): string => {
 const toWebVtt = (source: string, format: string): string => {
   const normalised = format.toLowerCase();
 
-  if (normalised === 'vtt' || normalised === 'webvtt') {
+  if (normalised === "vtt" || normalised === "webvtt") {
     return source.trimStart().startsWith(WEBVTT_HEADER)
       ? source
       : `${WEBVTT_HEADER}\n\n${source.trim()}\n`;
   }
 
-  if (normalised === 'ass' || normalised === 'ssa') {
+  if (normalised === "ass" || normalised === "ssa") {
     return fromAdvancedSubStation(source);
   }
 

@@ -1,13 +1,13 @@
-import { namedExactly } from '@ValenceServer/library/namedExactly';
-import { answersSearch } from '@ValenceServer/library/answersSearch';
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { IN_ALBUM_ORDER } from '@ValenceServer/music/IN_ALBUM_ORDER';
-import { NamesSchema } from '@ValenceServer/music/NamesSchema';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { VARIOUS_ARTISTS } from '@ValenceServer/music/isVariousArtists';
-import { takeTurns } from '@ValenceServer/monitor/takeTurns';
-import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
-import { artistHasSomethingStillThere } from '@ValenceServer/visibility/artistHasSomethingStillThere';
+import { namedExactly } from "@ValenceServer/library/namedExactly";
+import { answersSearch } from "@ValenceServer/library/answersSearch";
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { IN_ALBUM_ORDER } from "@ValenceServer/music/IN_ALBUM_ORDER";
+import { NamesSchema } from "@ValenceServer/music/NamesSchema";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { VARIOUS_ARTISTS } from "@ValenceServer/music/isVariousArtists";
+import { takeTurns } from "@ValenceServer/monitor/takeTurns";
+import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
+import { artistHasSomethingStillThere } from "@ValenceServer/visibility/artistHasSomethingStillThere";
 import {
   and,
   asc,
@@ -23,8 +23,8 @@ import {
   notInArray,
   or,
   sql,
-} from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
+} from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
 import {
   favourite,
   favouriteArtist,
@@ -36,27 +36,27 @@ import {
   musicTrack,
   musicTrackArtist,
   rating,
-} from '#dialect/Schema';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { jsonTextElements } from '@ValenceDatabase/jsonTextElements';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import { random } from '@ValenceDatabase/random';
-import { truth } from '@ValenceDatabase/truth';
-import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
-import { trackVisibleTo } from '@ValenceServer/music/trackVisibleTo';
-import { isByAFollowedArtist } from '@ValenceServer/music/isByAFollowedArtist';
-import { isLikedBy } from '@ValenceServer/music/isLikedBy';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import { hasRealWords } from './hasRealWords';
-import { parseLyrics } from './parseLyrics';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MusicAlbum, MusicArtist, MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { MusicSongsQuery } from '@ValenceContracts/schemas/MusicSongs';
-import type { AlbumOrder, GenreCount, MusicService } from './MusicService';
-import { loudnessOfRow } from '@ValenceServer/music/loudnessOfRow';
-import type { LoudnessColumns } from '@ValenceServer/music/loudnessOfRow';
+} from "#dialect/Schema";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { jsonTextElements } from "@ValenceDatabase/jsonTextElements";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import { random } from "@ValenceDatabase/random";
+import { truth } from "@ValenceDatabase/truth";
+import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
+import { trackVisibleTo } from "@ValenceServer/music/trackVisibleTo";
+import { isByAFollowedArtist } from "@ValenceServer/music/isByAFollowedArtist";
+import { isLikedBy } from "@ValenceServer/music/isLikedBy";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import { hasRealWords } from "./hasRealWords";
+import { parseLyrics } from "./parseLyrics";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MusicAlbum, MusicArtist, MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { MusicSongsQuery } from "@ValenceContracts/schemas/MusicSongs";
+import type { AlbumOrder, GenreCount, MusicService } from "./MusicService";
+import { loudnessOfRow } from "@ValenceServer/music/loudnessOfRow";
+import type { LoudnessColumns } from "@ValenceServer/music/loudnessOfRow";
 
 const SEARCH_LIMIT = 20;
 
@@ -64,7 +64,7 @@ const POPULAR_LIMIT = 10;
 
 const LIKED_LIMIT = 2000;
 
-const PERSONAL_ORDERS: ReadonlySet<AlbumOrder> = new Set(['played', 'mostPlayed', 'rated']);
+const PERSONAL_ORDERS: ReadonlySet<AlbumOrder> = new Set(["played", "mostPlayed", "rated"]);
 
 /**
  * The profile a viewer is acting as, where they are acting as one.
@@ -73,7 +73,7 @@ const PERSONAL_ORDERS: ReadonlySet<AlbumOrder> = new Set(['played', 'mostPlayed'
  * @returns Their profile, or nothing.
  */
 const profileOf = (viewer: Viewer): string | null =>
-  viewer.kind === 'account' ? viewer.profileId : null;
+  viewer.kind === "account" ? viewer.profileId : null;
 
 /**
  * Artists, albums and tracks as a viewer is allowed to see them.
@@ -277,7 +277,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         and(
           condition,
           librariesVisibleToViewer(db, viewer),
-          eq(library.kind, 'music'),
+          eq(library.kind, "music"),
           albumHasVisibleTrack(viewer),
         ),
       )
@@ -327,7 +327,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
           ),
         imageAlbumId: sql<
           string | null
-        >`(select ${musicAlbum.id} from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and ${musicAlbum.artworkPath} is not null order by ${nullsLast(musicAlbum.year, 'desc')} limit 1)`,
+        >`(select ${musicAlbum.id} from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and ${musicAlbum.artworkPath} is not null order by ${nullsLast(musicAlbum.year, "desc")} limit 1)`,
         isFavourite:
           profileId === null
             ? truth(sql`false`)
@@ -341,7 +341,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         and(
           condition,
           librariesVisibleToViewer(db, viewer),
-          eq(library.kind, 'music'),
+          eq(library.kind, "music"),
           artistHasSomethingStillThere(db),
         ),
       )
@@ -372,7 +372,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
   };
 
   const countGenres = async (viewer: Viewer): Promise<GenreCount[]> => {
-    const genre = jsonTextElements(musicAlbum.genres, 'genre');
+    const genre = jsonTextElements(musicAlbum.genres, "genre");
     const [shelved, seen] = await Promise.all([
       db
         .select({ name: genre.value, albumId: sql<string>`${musicAlbum.id}` })
@@ -405,7 +405,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
 
   return {
     listAlbums: async (viewer, options = {}) => {
-      const order = options.order ?? 'recent';
+      const order = options.order ?? "recent";
       const profileId = profileOf(viewer);
 
       if (profileId === null && PERSONAL_ORDERS.has(order)) {
@@ -416,7 +416,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
       const lastPlayed = sql`(select max(${musicPlay.playedAt}) from ${musicPlay} inner join ${musicTrack} on ${musicTrack.mediaItemId} = ${musicPlay.trackId} where ${ofThisAlbum})`;
       const timesPlayed = sql`(select count(*) from ${musicPlay} inner join ${musicTrack} on ${musicTrack.mediaItemId} = ${musicPlay.trackId} where ${ofThisAlbum})`;
       const averageStars = sql`(select avg(${rating.stars}) from ${rating} inner join ${musicTrack} on ${musicTrack.mediaItemId} = ${rating.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${rating.profileId} = ${profileId})`;
-      const genre = jsonTextElements(musicAlbum.genres, 'genre');
+      const genre = jsonTextElements(musicAlbum.genres, "genre");
       const { years } = options;
       const isRising = years === undefined || years.from <= years.to;
       const yearOrder = isRising
@@ -500,11 +500,11 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
                   ),
               ),
         ),
-        options.order === 'recent'
+        options.order === "recent"
           ? [
               nullsLast(
                 sql`(select max(${musicAlbum.addedAt}) from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and ${albumHasSomethingStillThere(db)})`,
-                'desc',
+                "desc",
               ),
               asc(musicArtist.sortName),
               asc(musicArtist.id),
@@ -568,7 +568,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
               ),
             ),
             librariesVisibleToViewer(db, viewer),
-            eq(library.kind, 'music'),
+            eq(library.kind, "music"),
             albumHasVisibleTrack(viewer),
           ),
         );
@@ -678,10 +678,10 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
 
     listSongs: async (viewer, query) => {
       const profileId = profileOf(viewer);
-      const typed = query.q ?? '';
-      const named = jsonTextElements(musicAlbum.genres, 'genre');
+      const typed = query.q ?? "";
+      const named = jsonTextElements(musicAlbum.genres, "genre");
       const condition = and(
-        typed === ''
+        typed === ""
           ? undefined
           : or(
               answersSearch(typed, { copies: [mediaItem.searchTitle], shown: [mediaItem.title] }),
@@ -712,9 +712,9 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
           : undefined,
         query.quality === undefined
           ? undefined
-          : eq(musicTrack.isLossless, query.quality === 'lossless'),
+          : eq(musicTrack.isLossless, query.quality === "lossless"),
       );
-      const sortedBy: Record<MusicSongsQuery['sort'], SQL | Column> = {
+      const sortedBy: Record<MusicSongsQuery["sort"], SQL | Column> = {
         title: sql`lower(coalesce(${mediaItem.sortTitle}, ${mediaItem.title}))`,
         artist: sql`(select ${musicArtist.nameKey} from ${musicArtist} where ${musicArtist.id} = ${musicAlbum.artistId})`,
         album: musicAlbum.titleKey,
@@ -759,7 +759,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     },
 
     listGenres: async (viewer) => {
-      const genre = jsonTextElements(musicAlbum.genres, 'genre');
+      const genre = jsonTextElements(musicAlbum.genres, "genre");
       const rows = await db
         .select({ value: genre.value })
         .from(sql`${musicAlbum}, ${genre.rows}`)
@@ -782,7 +782,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     countGenres,
 
     listInGenre: (viewer, genre, page) => {
-      const named = jsonTextElements(musicAlbum.genres, 'genre');
+      const named = jsonTextElements(musicAlbum.genres, "genre");
 
       return tracksWhere(
         viewer,
@@ -879,7 +879,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
                   ),
                 ),
             );
-      const albumGenre = jsonTextElements(musicAlbum.genres, 'genre');
+      const albumGenre = jsonTextElements(musicAlbum.genres, "genre");
       const inTheirGenres =
         genres.length === 0
           ? sql`false`
@@ -908,7 +908,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     search: async (viewer, query) => {
       const typed = query.trim();
 
-      if (typed === '') {
+      if (typed === "") {
         return { tracks: [], albums: [], artists: [] };
       }
 
@@ -1035,7 +1035,7 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     readArtistPicture: async (viewer, artistId) => {
       const coverAlbum = sql<
         string | null
-      >`(select ${musicAlbum.artworkPath} from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and ${musicAlbum.artworkPath} is not null order by ${nullsLast(musicAlbum.year, 'desc')} limit 1)`;
+      >`(select ${musicAlbum.artworkPath} from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and ${musicAlbum.artworkPath} is not null order by ${nullsLast(musicAlbum.year, "desc")} limit 1)`;
       const [row] = await db
         .select({ own: musicArtist.imagePath, cover: coverAlbum })
         .from(musicArtist)

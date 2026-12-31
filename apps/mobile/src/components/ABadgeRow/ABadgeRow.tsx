@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
-import { ABadge } from '@ValenceMobile/components/ABadge/ABadge';
-import type { ABadgeRowProps } from './ABadgeRow.types';
+import { StyleSheet, View } from "react-native";
+import { ABadge } from "@ValenceMobile/components/ABadge/ABadge";
+import type { ABadgeRowProps } from "./ABadgeRow.types";
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
 });
 
 /**
@@ -29,6 +29,6 @@ const ABadgeRow = ({ badges, isLarge = false }: ABadgeRowProps) =>
     </View>
   );
 
-ABadgeRow.displayName = 'ABadgeRow';
+ABadgeRow.displayName = "ABadgeRow";
 
 export { ABadgeRow };

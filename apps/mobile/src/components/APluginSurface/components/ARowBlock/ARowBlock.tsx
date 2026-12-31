@@ -1,22 +1,22 @@
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { ChevronRight } from '@keyline-icons/react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import * as Keyline from '@keyline-icons/react-native/fill';
-import { glyphFor } from '@ValenceSDK/surface/glyphFor';
-import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ARowBlockProps } from './ARowBlock.types';
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { ChevronRight } from "@keyline-icons/react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import * as Keyline from "@keyline-icons/react-native/fill";
+import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ARowBlockProps } from "./ARowBlock.types";
 
 const styles = StyleSheet.create({
   badge: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 },
   picture: { borderRadius: 8, height: 44, width: 44 },
   carded: { minHeight: 52, paddingHorizontal: 16, paddingVertical: 10 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, minHeight: 48, paddingVertical: 6 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, minHeight: 48, paddingVertical: 6 },
   words: { flex: 1, gap: 2 },
 });
 
@@ -101,6 +101,6 @@ const ARowBlock = ({ row, pluginId, onAct, isActing, isCarded = false }: ARowBlo
   );
 };
 
-ARowBlock.displayName = 'ARowBlock';
+ARowBlock.displayName = "ARowBlock";
 
 export { ARowBlock };

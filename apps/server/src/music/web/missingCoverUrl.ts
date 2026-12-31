@@ -12,7 +12,7 @@ const missingCoverUrl = (missing: {
   releaseId: string | null;
   title: string;
   artist: string;
-  type?: 'single' | 'ep' | null;
+  type?: "single" | "ep" | null;
 }): string => {
   const named = new URLSearchParams({
     title: missing.title,

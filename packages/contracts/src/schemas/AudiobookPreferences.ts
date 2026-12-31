@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { AUDIOBOOK_FOLLOW_KINDS } from '@ValenceContracts/constants/AUDIOBOOK_FOLLOW_KINDS';
-import { AUDIOBOOK_HIDDEN_KINDS } from '@ValenceContracts/constants/AUDIOBOOK_HIDDEN_KINDS';
+import { z } from "zod";
+import { AUDIOBOOK_FOLLOW_KINDS } from "@ValenceContracts/constants/AUDIOBOOK_FOLLOW_KINDS";
+import { AUDIOBOOK_HIDDEN_KINDS } from "@ValenceContracts/constants/AUDIOBOOK_HIDDEN_KINDS";
 
 const AudiobookFollowSchema = z.object({
   kind: z.enum(AUDIOBOOK_FOLLOW_KINDS),

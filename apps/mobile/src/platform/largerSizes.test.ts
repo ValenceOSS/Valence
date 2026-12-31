@@ -1,7 +1,7 @@
-import { largerSizes } from './largerSizes';
+import { largerSizes } from "./largerSizes";
 
-describe('largerSizes', () => {
-  it('draws every declared size larger', () => {
+describe("largerSizes", () => {
+  it("draws every declared size larger", () => {
     const styles = largerSizes(1.5)({
       card: { width: 100, height: 40, padding: 8, fontSize: 16, top: 2, gap: 4 },
     });
@@ -16,27 +16,27 @@ describe('largerSizes', () => {
     });
   });
 
-  it('leaves what is not a size, and sizes not given as numbers, as they were', () => {
+  it("leaves what is not a size, and sizes not given as numbers, as they were", () => {
     const styles = largerSizes(2)({
-      card: { width: '50%', opacity: 0.5, flex: 1, zIndex: 3, color: '#ffffff' },
+      card: { width: "50%", opacity: 0.5, flex: 1, zIndex: 3, color: "#ffffff" },
     });
 
     expect(styles.card).toEqual({
-      width: '50%',
+      width: "50%",
       opacity: 0.5,
       flex: 1,
       zIndex: 3,
-      color: '#ffffff',
+      color: "#ffffff",
     });
   });
 
-  it('keeps a pill a pill', () => {
+  it("keeps a pill a pill", () => {
     const styles = largerSizes(2)({ pill: { borderRadius: 999, borderTopLeftRadius: 12 } });
 
     expect(styles.pill).toEqual({ borderRadius: 999, borderTopLeftRadius: 24 });
   });
 
-  it('draws a style handed on whole into another set no larger a second time', () => {
+  it("draws a style handed on whole into another set no larger a second time", () => {
     const larger = largerSizes(2);
     const first = larger({ box: { width: 10 } });
     const second = larger({ box: first.box });

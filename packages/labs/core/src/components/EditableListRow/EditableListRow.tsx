@@ -1,10 +1,10 @@
-import { X as XIcon } from '@keyline-icons/react';
-import { useContext, useEffect, useRef, useState } from 'react';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { EditableListContext } from '@ValenceLabs/core/components/EditableList/EditableListContext';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { EditableListRowProps } from './EditableListRow.types';
+import { X as XIcon } from "@keyline-icons/react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { EditableListContext } from "@ValenceLabs/core/components/EditableList/EditableListContext";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { EditableListRowProps } from "./EditableListRow.types";
 
 const FOLDS_MS = 220;
 
@@ -21,7 +21,7 @@ const FOLDS_MS = 220;
 const EditableListRow = ({
   children,
   onRemove,
-  removeLabel = 'Remove',
+  removeLabel = "Remove",
   className,
 }: EditableListRowProps) => {
   const { settled, afterRemove, leaves, goes } = useContext(EditableListContext);
@@ -67,11 +67,11 @@ const EditableListRow = ({
 
   return (
     <li
-      data-fresh={isFresh ? '' : undefined}
-      data-leaving={isLeaving ? '' : undefined}
+      data-fresh={isFresh ? "" : undefined}
+      data-leaving={isLeaving ? "" : undefined}
       inert={isLeaving}
       className={cn(
-        'v-editable-row grid grid-rows-[1fr] opacity-100 [transition:grid-template-rows_0.22s_var(--ease-out),opacity_0.16s_ease-out] data-fresh:starting:grid-rows-[0fr] data-fresh:starting:opacity-0 data-leaving:grid-rows-[0fr] data-leaving:opacity-0 motion-reduce:[transition:opacity_0.16s_ease-out] motion-reduce:data-fresh:starting:grid-rows-[1fr]',
+        "v-editable-row grid grid-rows-[1fr] opacity-100 [transition:grid-template-rows_0.22s_var(--ease-out),opacity_0.16s_ease-out] data-fresh:starting:grid-rows-[0fr] data-fresh:starting:opacity-0 data-leaving:grid-rows-[0fr] data-leaving:opacity-0 motion-reduce:[transition:opacity_0.16s_ease-out] motion-reduce:data-fresh:starting:grid-rows-[1fr]",
         className,
       )}
     >
@@ -85,6 +85,6 @@ const EditableListRow = ({
   );
 };
 
-EditableListRow.displayName = 'EditableListRow';
+EditableListRow.displayName = "EditableListRow";
 
 export { EditableListRow };

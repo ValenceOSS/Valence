@@ -1,5 +1,5 @@
-import { readJsonPath } from '@ValenceRequests/cardigann/readJsonPath';
-import type { JsonNode } from '@ValenceRequests/cardigann/JsonNode';
+import { readJsonPath } from "@ValenceRequests/cardigann/readJsonPath";
+import type { JsonNode } from "@ValenceRequests/cardigann/JsonNode";
 
 type Condition = { name: string; argument: string };
 
@@ -27,9 +27,9 @@ const splitSelector = (selector: string): { path: string; conditions: Condition[
     let end = at + name.length + 1;
 
     for (; end < selector.length; end += 1) {
-      if (selector[end] === '(') {
+      if (selector[end] === "(") {
         depth += 1;
-      } else if (selector[end] === ')') {
+      } else if (selector[end] === ")") {
         depth -= 1;
 
         if (depth === 0) {
@@ -56,7 +56,7 @@ const splitSelector = (selector: string): { path: string; conditions: Condition[
  */
 const selectJson = (value: JsonNode, selector: string): JsonNode | undefined => {
   const { path, conditions } = splitSelector(selector.trim());
-  const selected = path === '' ? value : readJsonPath(value, path);
+  const selected = path === "" ? value : readJsonPath(value, path);
 
   if (selected === undefined) {
     return undefined;
@@ -64,13 +64,13 @@ const selectJson = (value: JsonNode, selector: string): JsonNode | undefined => 
 
   for (const { name, argument } of conditions) {
     const isFound = (text: string) =>
-      (typeof selected === 'string' ? selected : JSON.stringify(selected)).includes(text);
+      (typeof selected === "string" ? selected : JSON.stringify(selected)).includes(text);
     const holds =
-      name === 'contains'
-        ? isFound(argument.replace(/^["']|["']$/g, ''))
+      name === "contains"
+        ? isFound(argument.replace(/^["']|["']$/g, ""))
         : selectJson(selected, argument) !== undefined;
 
-    if (name === 'not' ? holds : !holds) {
+    if (name === "not" ? holds : !holds) {
       return undefined;
     }
   }

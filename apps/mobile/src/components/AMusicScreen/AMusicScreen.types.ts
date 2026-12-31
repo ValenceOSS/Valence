@@ -1,6 +1,6 @@
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
-import type { ReactNode } from 'react';
-import type { ScreenRows } from '@ValenceMobile/components/Screen/Screen.types';
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
+import type { ReactNode } from "react";
+import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
 
 type AMusicScreenProps = {
   title: string;

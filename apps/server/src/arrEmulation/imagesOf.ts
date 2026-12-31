@@ -1,4 +1,4 @@
-type ArrImage = { coverType: 'poster'; url: string; remoteUrl: string };
+type ArrImage = { coverType: "poster"; url: string; remoteUrl: string };
 
 /**
  * The pictures Radarr and Sonarr describe a title with, from the one poster Valence keeps.
@@ -7,7 +7,7 @@ type ArrImage = { coverType: 'poster'; url: string; remoteUrl: string };
  * @returns The pictures.
  */
 const imagesOf = (posterUrl: string | null): ArrImage[] =>
-  posterUrl === null ? [] : [{ coverType: 'poster', url: posterUrl, remoteUrl: posterUrl }];
+  posterUrl === null ? [] : [{ coverType: "poster", url: posterUrl, remoteUrl: posterUrl }];
 
 export { imagesOf };
 

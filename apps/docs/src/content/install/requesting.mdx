@@ -227,7 +227,7 @@ An example of a download client added to the same stack, behind gluetun. This is
 gluetun:
   # …what compose.yaml already has, plus:
   ports:
-    - '8080:8080'
+    - "8080:8080"
 ```
 
 Then add the download client as a service of its own, in the same `vpn` profile as gluetun so the two start together:

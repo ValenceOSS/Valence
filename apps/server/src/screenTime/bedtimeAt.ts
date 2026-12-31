@@ -1,4 +1,4 @@
-import type { ScreenTimeRules } from '@ValenceContracts/schemas/ScreenTime';
+import type { ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
 
 type BedtimeAt = {
   isInWindow: boolean;
@@ -44,7 +44,7 @@ const isWithin = (minute: number, from: number, until: number): boolean =>
  *   given lasts past the end of the hours it would hold in; or nothing with no bedtime.
  */
 const bedtimeAt = (
-  bedtime: ScreenTimeRules['bedtime'],
+  bedtime: ScreenTimeRules["bedtime"],
   minuteOfDay: number,
   secondOfMinute: number,
   lateForSeconds: number,

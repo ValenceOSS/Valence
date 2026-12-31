@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { bookAudioUrl } from '@ValenceClient/books/fetchListening';
-import { theAudiobookPlayer } from '@ValenceClient/books/theAudiobookPlayer';
-import { theMusicPlayer } from '@ValenceClient/music/theMusicPlayer';
-import { theBrowsersListeningAudio } from './theBrowsersListeningAudio';
-import type { AudiobookTrack } from '@ValenceClient/books/createAudiobookPlayer';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { bookAudioUrl } from "@ValenceClient/books/fetchListening";
+import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
+import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
+import { theBrowsersListeningAudio } from "./theBrowsersListeningAudio";
+import type { AudiobookTrack } from "@ValenceClient/books/createAudiobookPlayer";
 
 type TrackPreview = {
   playing: string | null;
@@ -26,7 +26,7 @@ const useTrackPreview = (bookId: string, tracks: readonly AudiobookTrack[]): Tra
 
   const stop = useCallback(() => {
     audio.current?.pause();
-    audio.current?.removeAttribute('src');
+    audio.current?.removeAttribute("src");
     audio.current = null;
     setPlaying(null);
   }, []);
@@ -34,7 +34,7 @@ const useTrackPreview = (bookId: string, tracks: readonly AudiobookTrack[]): Tra
   useEffect(
     () => () => {
       audio.current?.pause();
-      audio.current?.removeAttribute('src');
+      audio.current?.removeAttribute("src");
       audio.current = null;
     },
     [],
@@ -63,14 +63,14 @@ const useTrackPreview = (bookId: string, tracks: readonly AudiobookTrack[]): Tra
         };
 
         element.addEventListener(
-          'loadedmetadata',
+          "loadedmetadata",
           () => {
             element.currentTime = from;
           },
           { once: true },
         );
-        element.addEventListener('ended', settle);
-        element.addEventListener('error', settle);
+        element.addEventListener("ended", settle);
+        element.addEventListener("error", settle);
         element.src = bookAudioUrl(bookId, track.id);
         audio.current = element;
         setPlaying(key);

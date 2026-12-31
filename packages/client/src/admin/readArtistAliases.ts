@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
 
 const ArtistAliasesSchema = z.object({ names: z.array(z.string()) });
 

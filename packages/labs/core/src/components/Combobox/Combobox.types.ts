@@ -1,4 +1,4 @@
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type ComboboxOption = {
   value: string;
@@ -10,8 +10,8 @@ type ComboboxOption = {
 
 type ComboboxLook = {
   options: readonly ComboboxOption[];
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | undefined;
-  shape?: 'rounded' | 'pill' | undefined;
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | undefined;
+  shape?: "rounded" | "pill" | undefined;
   shadow?: boolean | undefined;
   icon?: Glyph | undefined;
   placeholder?: string | undefined;
@@ -23,7 +23,7 @@ type ComboboxLook = {
   required?: boolean | undefined;
   name?: string | undefined;
   className?: string | undefined;
-  'aria-label'?: string;
+  "aria-label"?: string;
 };
 
 type ComboboxProps = ComboboxLook & {

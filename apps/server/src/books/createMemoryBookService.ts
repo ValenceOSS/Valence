@@ -1,9 +1,9 @@
-import { isAudiobookFormat } from '@ValenceContracts/schemas/Book';
-import { readBookDocument } from '@ValenceCore/books/readBookDocument';
-import { typesetBlocksOf } from '@ValenceCore/books/typesetBlocksOf';
-import type { BookTextLine } from '@ValenceContracts/schemas/BookText';
-import { linesOf } from '@ValenceServer/books/linesOf';
-import { chapterHeardAt } from '@ValenceServer/books/chapterHeardAt';
+import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
+import { readBookDocument } from "@ValenceCore/books/readBookDocument";
+import { typesetBlocksOf } from "@ValenceCore/books/typesetBlocksOf";
+import type { BookTextLine } from "@ValenceContracts/schemas/BookText";
+import { linesOf } from "@ValenceServer/books/linesOf";
+import { chapterHeardAt } from "@ValenceServer/books/chapterHeardAt";
 import type {
   Book,
   BookChapter,
@@ -11,10 +11,10 @@ import type {
   Bookmark,
   ListeningProgress,
   ReadingProgress,
-} from '@ValenceContracts/schemas/Book';
-import type { BookService } from './createDatabaseBookService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { booksAnsweringSearch } from '@ValenceServer/books/booksAnsweringSearch';
+} from "@ValenceContracts/schemas/Book";
+import type { BookService } from "./createDatabaseBookService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { booksAnsweringSearch } from "@ValenceServer/books/booksAnsweringSearch";
 
 type MemoryBooks = {
   books: Book[];
@@ -40,7 +40,7 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
   const progress: { profileId: string; entry: ReadingProgress }[] = [];
   const listened: { profileId: string; entry: ListeningProgress }[] = [];
   const marks: { profileId: string; entry: Bookmark }[] = [];
-  const bytes = { bytes: new Uint8Array([1, 2, 3]), contentType: 'image/png' };
+  const bytes = { bytes: new Uint8Array([1, 2, 3]), contentType: "image/png" };
   const chapterOf = (chapterId: string) =>
     given.chapters.find((chapter) => chapter.id === chapterId);
 
@@ -58,7 +58,7 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
     renameChapter: () => Promise.resolve(),
 
     find: (viewer, { libraryId, ids, search, limit }) => {
-      const wanted = search?.trim() ?? '';
+      const wanted = search?.trim() ?? "";
       const inScope = given.books.filter(
         (book) =>
           (libraryId === undefined || book.libraryId === libraryId) &&
@@ -66,7 +66,7 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
           !(given.refuses?.(viewer, book) ?? false),
       );
 
-      if (wanted === '') {
+      if (wanted === "") {
         return Promise.resolve(inScope.slice(0, limit));
       }
 
@@ -109,7 +109,7 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
     },
 
     readPage: (chapterId) =>
-      Promise.resolve(chapterOf(chapterId)?.format === 'epub' ? null : bytes),
+      Promise.resolve(chapterOf(chapterId)?.format === "epub" ? null : bytes),
 
     readContents: (chapterId) => Promise.resolve(given.contents?.[chapterId] ?? null),
 
@@ -117,19 +117,19 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
       const document = given.documents?.[`${chapterId}:${part.toString()}`];
 
       return Promise.resolve(
-        document === undefined ? null : document.replace('{picture}', addressFor('picture.png')),
+        document === undefined ? null : document.replace("{picture}", addressFor("picture.png")),
       );
     },
 
     readResource: (chapterId) =>
-      Promise.resolve(chapterOf(chapterId)?.format === 'epub' ? bytes : null),
+      Promise.resolve(chapterOf(chapterId)?.format === "epub" ? bytes : null),
 
     readText: (chapterId, from, isWithHtml, addressFor) => {
       const documents = Object.entries(given.documents ?? {})
         .filter(([key]) => key.startsWith(`${chapterId}:`))
         .map(([key, document]) => ({
           part: Number(key.slice(chapterId.length + 1)),
-          html: document.replace('{picture}', addressFor('picture.png')),
+          html: document.replace("{picture}", addressFor("picture.png")),
         }))
         .sort((one, other) => one.part - other.part);
 
@@ -138,17 +138,17 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
       }
 
       const lines: BookTextLine[] = [
-        { kind: 'head', parts: documents.length },
+        { kind: "head", parts: documents.length },
         ...[
           ...documents.filter((one) => one.part >= from),
           ...documents.filter((one) => one.part < from),
         ].map((one): BookTextLine => ({
-          kind: 'part',
+          kind: "part",
           part: one.part,
           blocks: typesetBlocksOf(readBookDocument(one.html)),
           ...(isWithHtml ? { html: one.html } : {}),
         })),
-        { kind: 'end', contents: [] },
+        { kind: "end", contents: [] },
       ];
 
       return Promise.resolve(linesOf(lines));
@@ -347,7 +347,7 @@ const createMemoryBookService = (given: MemoryBooks): BookService => {
                     book,
                     chapterId: entry.chapterId,
                     chapterTitle: chapterHeardAt(
-                      tracks[at]?.title ?? '',
+                      tracks[at]?.title ?? "",
                       tracks[at]?.marks ?? [],
                       entry.positionSeconds,
                     ),

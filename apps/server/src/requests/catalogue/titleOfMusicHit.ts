@@ -1,5 +1,5 @@
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
-import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
+import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
 
 /**
  * An artist or album MusicBrainz found, in the one shape every catalogue's titles are shown in: an

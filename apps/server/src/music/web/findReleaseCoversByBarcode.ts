@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { webAlbumTitleKey } from './webAlbumTitleKey';
-import { appleArtworkAt } from './appleArtworkAt';
-import { appleEditionRank } from './appleEditionRank';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import { ReleaseTypeSchema } from "@ValenceContracts/schemas/MediaRequest";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { webAlbumTitleKey } from "./webAlbumTitleKey";
+import { appleArtworkAt } from "./appleArtworkAt";
+import { appleEditionRank } from "./appleEditionRank";
+import type { MusicWeb } from "./createMusicWeb";
 
 const RELEASES_AT_ONCE = 40;
 
@@ -19,11 +19,11 @@ const ReleasesSchema = z.object({
     .array(
       z.object({
         id: z.string(),
-        title: z.string().catch(''),
+        title: z.string().catch(""),
         barcode: z.string().nullable().catch(null),
-        'artist-credit': z.array(z.object({ name: z.string().catch('') })).catch([]),
-        'release-group': z
-          .object({ 'primary-type': z.string().nullable().catch(null) })
+        "artist-credit": z.array(z.object({ name: z.string().catch("") })).catch([]),
+        "release-group": z
+          .object({ "primary-type": z.string().nullable().catch(null) })
           .nullable()
           .catch(null),
       }),
@@ -35,9 +35,9 @@ const CollectionsSchema = z.object({
   results: z
     .array(
       z.object({
-        wrapperType: z.string().catch(''),
-        collectionName: z.string().catch(''),
-        artistName: z.string().catch(''),
+        wrapperType: z.string().catch(""),
+        collectionName: z.string().catch(""),
+        artistName: z.string().catch(""),
         artworkUrl100: z.string().nullable().catch(null),
       }),
     )
@@ -71,14 +71,14 @@ const runsOf = <Item>(items: readonly Item[], size: number): Item[][] =>
  * @returns Where each release's cover is, by its MusicBrainz id, for those Apple has.
  */
 const findReleaseCoversByBarcode = async (
-  web: Pick<MusicWeb, 'json'>,
+  web: Pick<MusicWeb, "json">,
   releases: readonly string[],
 ): Promise<Map<string, string>> => {
   const asked = [...new Set(releases)].filter((id) => /^[0-9a-f-]{36}$/u.test(id));
   const described = (
     await Promise.all(
       runsOf(asked, RELEASES_AT_ONCE).map(async (run) => {
-        const query = run.map((id) => `reid:${id}`).join(' OR ');
+        const query = run.map((id) => `reid:${id}`).join(" OR ");
         const read = ReleasesSchema.safeParse(
           await web.json(
             `https://musicbrainz.org/ws/2/release/?query=${encodeURIComponent(query)}&limit=100&fmt=json`,
@@ -97,11 +97,11 @@ const findReleaseCoversByBarcode = async (
       runsOf([...new Set(barcoded.map((release) => release.barcode))], BARCODES_AT_ONCE).map(
         async (run) => {
           const read = CollectionsSchema.safeParse(
-            await web.json(`https://itunes.apple.com/lookup?upc=${run.join(',')}`),
+            await web.json(`https://itunes.apple.com/lookup?upc=${run.join(",")}`),
           );
 
           return read.success
-            ? read.data.results.filter((one) => one.wrapperType === 'collection')
+            ? read.data.results.filter((one) => one.wrapperType === "collection")
             : [];
         },
       ),
@@ -111,14 +111,14 @@ const findReleaseCoversByBarcode = async (
 
   for (const release of barcoded) {
     const title = webAlbumTitleKey(release.title);
-    const artists = new Set(release['artist-credit'].map((credit) => nameKey(credit.name)));
+    const artists = new Set(release["artist-credit"].map((credit) => nameKey(credit.name)));
     const typed = ReleaseTypeSchema.safeParse(
-      release['release-group']?.['primary-type']?.toLowerCase(),
+      release["release-group"]?.["primary-type"]?.toLowerCase(),
     );
     const type = typed.success ? typed.data : null;
     const fitOf = (name: string) =>
       appleEditionRank(name, type) * 2 +
-      (nameKey(name.replace(MARKED, '')) === nameKey(release.title) ? 0 : 1);
+      (nameKey(name.replace(MARKED, "")) === nameKey(release.title) ? 0 : 1);
     const ranked = collections
       .flatMap((one) =>
         one.artworkUrl100 !== null &&

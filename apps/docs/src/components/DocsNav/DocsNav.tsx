@@ -1,8 +1,8 @@
-import { Link } from '@tanstack/react-router';
-import { motion } from 'motion/react';
-import { groupVariants } from '@ValenceUI/animations/reveal';
-import { RevealItem } from '@ValenceUI/RevealItem';
-import type { NavSection } from '@ValenceDocs/content/DocPage.types';
+import { Link } from "@tanstack/react-router";
+import { motion } from "motion/react";
+import { groupVariants } from "@ValenceUI/animations/reveal";
+import { RevealItem } from "@ValenceUI/RevealItem";
+import type { NavSection } from "@ValenceDocs/content/DocPage.types";
 
 type DocsNavProps = {
   sections: readonly NavSection[];
@@ -44,7 +44,7 @@ const DocsNav = ({ sections, onNavigate }: DocsNavProps) => (
   </nav>
 );
 
-DocsNav.displayName = 'DocsNav';
+DocsNav.displayName = "DocsNav";
 
 export type { DocsNavProps };
 

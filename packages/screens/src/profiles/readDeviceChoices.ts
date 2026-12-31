@@ -1,10 +1,10 @@
-import { chosenAppIcon } from '@ValenceClient/shell/chosenAppIcon';
-import { areDeviceNoticesOn } from '@ValenceClient/notifications/deviceNotices';
-import { chosenPluginTheme } from '@ValenceClient/plugins/pluginThemeChoice';
-import { chosenMotion } from '@ValenceClient/shell/motion';
-import { chosenTheme } from '@ValenceClient/shell/theme';
-import { readPlaybackPreferences } from '@ValenceScreens/playback/playbackPreferences';
-import type { DeviceChoices } from '@ValenceScreens/profiles/DeviceChoices';
+import { chosenAppIcon } from "@ValenceClient/shell/chosenAppIcon";
+import { areDeviceNoticesOn } from "@ValenceClient/notifications/deviceNotices";
+import { chosenPluginTheme } from "@ValenceClient/plugins/pluginThemeChoice";
+import { chosenMotion } from "@ValenceClient/shell/motion";
+import { chosenTheme } from "@ValenceClient/shell/theme";
+import { readPlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
+import type { DeviceChoices } from "@ValenceScreens/profiles/DeviceChoices";
 
 /**
  * Reads what this device has chosen for itself — its theme, movement, plugin theme, how it plays

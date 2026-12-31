@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import type { SpinnerStatus } from '@ValenceLabs/core/components/Spinner/Spinner.types';
+import { useEffect, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import type { SpinnerStatus } from "@ValenceLabs/core/components/Spinner/Spinner.types";
 
-const STATUSES: SpinnerStatus[] = ['pending', 'running', 'done', 'failed', 'cancelled'];
+const STATUSES: SpinnerStatus[] = ["pending", "running", "done", "failed", "cancelled"];
 
 const useFilling = () => {
   const [amount, setAmount] = useState(0.05);
@@ -22,22 +22,22 @@ const useFilling = () => {
 type Step = { status: SpinnerStatus; progress?: number | undefined; words: string };
 
 const STORY: Step[] = [
-  { status: 'pending', words: 'Queued' },
-  { status: 'running', words: 'Starting' },
-  { status: 'running', progress: 0.15, words: 'Copying 15%' },
-  { status: 'running', progress: 0.45, words: 'Copying 45%' },
-  { status: 'running', progress: 0.8, words: 'Copying 80%' },
-  { status: 'running', progress: 1, words: 'Copying 100%' },
-  { status: 'done', words: 'Copied' },
-  { status: 'done', words: 'Copied' },
-  { status: 'pending', words: 'Queued' },
-  { status: 'running', words: 'Starting' },
-  { status: 'running', progress: 0.3, words: 'Copying 30%' },
-  { status: 'failed', words: 'Drive went away' },
-  { status: 'failed', words: 'Drive went away' },
-  { status: 'running', words: 'Retrying' },
-  { status: 'cancelled', words: 'Cancelled' },
-  { status: 'cancelled', words: 'Cancelled' },
+  { status: "pending", words: "Queued" },
+  { status: "running", words: "Starting" },
+  { status: "running", progress: 0.15, words: "Copying 15%" },
+  { status: "running", progress: 0.45, words: "Copying 45%" },
+  { status: "running", progress: 0.8, words: "Copying 80%" },
+  { status: "running", progress: 1, words: "Copying 100%" },
+  { status: "done", words: "Copied" },
+  { status: "done", words: "Copied" },
+  { status: "pending", words: "Queued" },
+  { status: "running", words: "Starting" },
+  { status: "running", progress: 0.3, words: "Copying 30%" },
+  { status: "failed", words: "Drive went away" },
+  { status: "failed", words: "Drive went away" },
+  { status: "running", words: "Retrying" },
+  { status: "cancelled", words: "Cancelled" },
+  { status: "cancelled", words: "Cancelled" },
 ];
 
 const useStory = () => {
@@ -46,13 +46,13 @@ const useStory = () => {
     const timer = setInterval(() => setAt((now) => (now + 1) % STORY.length), 1100);
     return () => clearInterval(timer);
   }, []);
-  return STORY[at] ?? { status: 'pending', words: 'Queued' };
+  return STORY[at] ?? { status: "pending", words: "Queued" };
 };
 
 const SpinnerPage = () => {
   const story = useStory();
   const amount = useFilling();
-  const [status, setStatus] = useState<SpinnerStatus>('pending');
+  const [status, setStatus] = useState<SpinnerStatus>("pending");
   return (
     <Section
       title="Spinner"
@@ -82,7 +82,7 @@ const SpinnerPage = () => {
       </Demo>
       <Demo title="Tweening between states" wide>
         <div className="sp-row">
-          {(['sm', 'md', 'lg'] as const).map((size) => (
+          {(["sm", "md", "lg"] as const).map((size) => (
             <Spinner
               key={size}
               label={story.words}
@@ -97,19 +97,19 @@ const SpinnerPage = () => {
       <Demo title="Settling in place" wide>
         <div className="sp-row">
           <Spinner label="Scanning the library" status={status} size="lg" />
-          <Button size="sm" variant="secondary" onClick={() => setStatus('running')}>
+          <Button size="sm" variant="secondary" onClick={() => setStatus("running")}>
             Start
           </Button>
-          <Button size="sm" variant="success" onClick={() => setStatus('done')}>
+          <Button size="sm" variant="success" onClick={() => setStatus("done")}>
             Finish
           </Button>
-          <Button size="sm" variant="error" onClick={() => setStatus('failed')}>
+          <Button size="sm" variant="error" onClick={() => setStatus("failed")}>
             Fail
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => setStatus('cancelled')}>
+          <Button size="sm" variant="ghost" onClick={() => setStatus("cancelled")}>
             Cancel
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => setStatus('pending')}>
+          <Button size="sm" variant="ghost" onClick={() => setStatus("pending")}>
             Reset
           </Button>
         </div>
@@ -122,6 +122,6 @@ const SpinnerPage = () => {
     </Section>
   );
 };
-SpinnerPage.displayName = 'SpinnerPage';
+SpinnerPage.displayName = "SpinnerPage";
 
 export { SpinnerPage };

@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { loadBrowserDecoders } from '@ValenceScreens/playback/engine/loadBrowserDecoders';
-import type { Mpeg2Decoder } from '@ValenceScreens/playback/engine/loadBrowserDecoders';
+import { z } from "zod";
+import { loadBrowserDecoders } from "@ValenceScreens/playback/engine/loadBrowserDecoders";
+import type { Mpeg2Decoder } from "@ValenceScreens/playback/engine/loadBrowserDecoders";
 
-const AskedSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('decode'), id: z.number(), stream: z.instanceof(ArrayBuffer) }),
-  z.object({ kind: z.literal('reset') }),
+const AskedSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("decode"), id: z.number(), stream: z.instanceof(ArrayBuffer) }),
+  z.object({ kind: z.literal("reset") }),
 ]);
 
 const state: { decoder: Promise<Mpeg2Decoder | null> | null } = { decoder: null };
@@ -24,7 +24,7 @@ const answer = async (event: MessageEvent) => {
     return;
   }
 
-  if (asked.data.kind === 'reset') {
+  if (asked.data.kind === "reset") {
     void (await state.decoder)?.free();
     state.decoder = null;
 
@@ -39,7 +39,7 @@ const answer = async (event: MessageEvent) => {
     const decoder = await state.decoder;
 
     if (decoder === null) {
-      throw new Error('The MPEG-2 decoder could not be loaded.');
+      throw new Error("The MPEG-2 decoder could not be loaded.");
     }
 
     const decoded = decoder.decode(new Uint8Array(stream));
@@ -54,6 +54,6 @@ const answer = async (event: MessageEvent) => {
   }
 };
 
-globalThis.addEventListener('message', (event) => {
+globalThis.addEventListener("message", (event) => {
   void answer(event);
 });

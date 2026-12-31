@@ -1,7 +1,7 @@
 type RequestsSetup =
-  | { kind: 'off' }
-  | { kind: 'incomplete'; missing: 'REQUESTS_URL' | 'REQUESTS_SECRET' }
-  | { kind: 'on'; address: string; secret: string };
+  | { kind: "off" }
+  | { kind: "incomplete"; missing: "REQUESTS_URL" | "REQUESTS_SECRET" }
+  | { kind: "on"; address: string; secret: string };
 
 const SHORTEST_SECRET = 32;
 
@@ -17,19 +17,19 @@ const SHORTEST_SECRET = 32;
  * @returns Whether requesting is on, and if not quite, what is missing.
  */
 const readRequestsSetup = (address: string, secret: string): RequestsSetup => {
-  if (address === '' && secret === '') {
-    return { kind: 'off' };
+  if (address === "" && secret === "") {
+    return { kind: "off" };
   }
 
-  if (address === '') {
-    return { kind: 'incomplete', missing: 'REQUESTS_URL' };
+  if (address === "") {
+    return { kind: "incomplete", missing: "REQUESTS_URL" };
   }
 
   if (secret.length < SHORTEST_SECRET) {
-    return { kind: 'incomplete', missing: 'REQUESTS_SECRET' };
+    return { kind: "incomplete", missing: "REQUESTS_SECRET" };
   }
 
-  return { kind: 'on', address, secret };
+  return { kind: "on", address, secret };
 };
 
 export type { RequestsSetup };

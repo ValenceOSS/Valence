@@ -1,8 +1,8 @@
-type FakeXtreamAccount = 'active' | 'expired' | 'disabled';
+type FakeXtreamAccount = "active" | "expired" | "disabled";
 
 type FakeXtream =
   | {
-      kind: 'serve';
+      kind: "serve";
       port: number;
       username: string;
       password: string;
@@ -13,38 +13,38 @@ type FakeXtream =
       redirects: boolean;
       delayMs: number;
     }
-  | { kind: 'refused'; message: string };
+  | { kind: "refused"; message: string };
 
-const ACCOUNTS: readonly FakeXtreamAccount[] = ['active', 'expired', 'disabled'];
+const ACCOUNTS: readonly FakeXtreamAccount[] = ["active", "expired", "disabled"];
 
 const NUMBERS = {
-  '--port': { most: 65_535, least: 1 },
-  '--channels': { most: 200_000, least: 1 },
-  '--categories': { most: 5000, least: 1 },
-  '--connections': { most: 100, least: 1 },
-  '--delay': { most: 120_000, least: 0 },
+  "--port": { most: 65_535, least: 1 },
+  "--channels": { most: 200_000, least: 1 },
+  "--categories": { most: 5000, least: 1 },
+  "--connections": { most: 100, least: 1 },
+  "--delay": { most: 120_000, least: 0 },
 } as const;
 
 const USAGE = [
-  'Usage: pnpm xtream:fake [options]',
-  '',
-  'Serves a stand-in Xtream provider on 127.0.0.1: the account, live categories and channels',
-  'through player_api.php, a guide through xmltv.php, a logo for most channels, and every channel',
-  'as a live MPEG-TS test pattern that names it and shows the time. Add it to Valence with the',
-  'address it prints and the username and password below.',
-  '',
-  'Options:',
-  '  --port <n>            Where it listens. 8440 unless given.',
-  '  --username <name>     The account name. valence unless given.',
-  '  --password <word>     The account password. valence unless given.',
-  '  --channels <n>        How many live channels it lists, up to 200000. 120 unless given.',
-  '  --categories <n>      How many categories they are spread over. 12 unless given.',
-  '  --connections <n>     How many streams the account may have open at once. 2 unless given.',
-  '  --account <state>     active, expired or disabled. active unless given.',
-  '  --redirects           Sends each stream request on to a one-time address first, as many',
-  '                        providers do.',
-  '  --delay <ms>          How long every API and guide answer waits before it is sent.',
-].join('\n');
+  "Usage: pnpm xtream:fake [options]",
+  "",
+  "Serves a stand-in Xtream provider on 127.0.0.1: the account, live categories and channels",
+  "through player_api.php, a guide through xmltv.php, a logo for most channels, and every channel",
+  "as a live MPEG-TS test pattern that names it and shows the time. Add it to Valence with the",
+  "address it prints and the username and password below.",
+  "",
+  "Options:",
+  "  --port <n>            Where it listens. 8440 unless given.",
+  "  --username <name>     The account name. valence unless given.",
+  "  --password <word>     The account password. valence unless given.",
+  "  --channels <n>        How many live channels it lists, up to 200000. 120 unless given.",
+  "  --categories <n>      How many categories they are spread over. 12 unless given.",
+  "  --connections <n>     How many streams the account may have open at once. 2 unless given.",
+  "  --account <state>     active, expired or disabled. active unless given.",
+  "  --redirects           Sends each stream request on to a one-time address first, as many",
+  "                        providers do.",
+  "  --delay <ms>          How long every API and guide answer waits before it is sent.",
+].join("\n");
 
 /**
  * Reads a whole number option's value, written in plain digits, refusing anything else.
@@ -93,78 +93,78 @@ const isAccount = (value: string | undefined): value is FakeXtreamAccount =>
  * @returns How to serve, or why it will not.
  */
 const fakeXtreamArguments = (argv: readonly string[]): FakeXtream => {
-  const asked: Omit<Extract<FakeXtream, { kind: 'serve' }>, 'kind'> = {
+  const asked: Omit<Extract<FakeXtream, { kind: "serve" }>, "kind"> = {
     port: 8440,
-    username: 'valence',
-    password: 'valence',
+    username: "valence",
+    password: "valence",
     channels: 120,
     categories: 12,
     connections: 2,
-    account: 'active',
+    account: "active",
     redirects: false,
     delayMs: 0,
   };
 
   for (let at = 0; at < argv.length; at += 1) {
-    const argument = argv[at] ?? '';
+    const argument = argv[at] ?? "";
     const value = argv[at + 1];
 
-    if (argument === '--help' || argument === '-h') {
-      return { kind: 'refused', message: USAGE };
+    if (argument === "--help" || argument === "-h") {
+      return { kind: "refused", message: USAGE };
     }
 
     if (isNumberOption(argument)) {
       const read = wholeNumber(argument, value);
 
-      if (typeof read !== 'number') {
-        return { kind: 'refused', message: read.message };
+      if (typeof read !== "number") {
+        return { kind: "refused", message: read.message };
       }
 
-      if (argument === '--port') {
+      if (argument === "--port") {
         asked.port = read;
-      } else if (argument === '--channels') {
+      } else if (argument === "--channels") {
         asked.channels = read;
-      } else if (argument === '--categories') {
+      } else if (argument === "--categories") {
         asked.categories = read;
-      } else if (argument === '--connections') {
+      } else if (argument === "--connections") {
         asked.connections = read;
       } else {
         asked.delayMs = read;
       }
 
       at += 1;
-    } else if (argument === '--username' || argument === '--password') {
+    } else if (argument === "--username" || argument === "--password") {
       if (value === undefined || !/^[\w.-]{1,64}$/u.test(value)) {
         return {
-          kind: 'refused',
+          kind: "refused",
           message: `${argument} takes up to 64 letters, digits, dots, dashes or underscores.`,
         };
       }
 
-      if (argument === '--username') {
+      if (argument === "--username") {
         asked.username = value;
       } else {
         asked.password = value;
       }
 
       at += 1;
-    } else if (argument === '--account') {
+    } else if (argument === "--account") {
       if (!isAccount(value)) {
-        return { kind: 'refused', message: `--account takes one of ${ACCOUNTS.join(', ')}.` };
+        return { kind: "refused", message: `--account takes one of ${ACCOUNTS.join(", ")}.` };
       }
 
       asked.account = value;
       at += 1;
-    } else if (argument === '--redirects') {
+    } else if (argument === "--redirects") {
       asked.redirects = true;
     } else {
-      return { kind: 'refused', message: `${argument} is not an option.\n\n${USAGE}` };
+      return { kind: "refused", message: `${argument} is not an option.\n\n${USAGE}` };
     }
   }
 
   return asked.categories > asked.channels
-    ? { kind: 'refused', message: '--categories cannot be more than --channels.' }
-    : { kind: 'serve', ...asked };
+    ? { kind: "refused", message: "--categories cannot be more than --channels." }
+    : { kind: "serve", ...asked };
 };
 
 export type { FakeXtream, FakeXtreamAccount };

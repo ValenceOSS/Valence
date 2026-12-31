@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
-import { NOW_PLAYING } from '@ValenceMobile/components/ATrackList/NOW_PLAYING';
-import type { TheNowPlayingProps } from './TheNowPlaying.types';
+import { useMemo } from "react";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
+import { NOW_PLAYING } from "@ValenceMobile/components/ATrackList/NOW_PLAYING";
+import type { TheNowPlayingProps } from "./TheNowPlaying.types";
 
 /**
  * Follows which song is playing, here or on the device this one controls, and tells the rows of a
@@ -20,6 +20,6 @@ const TheNowPlaying = ({ children }: TheNowPlayingProps) => {
   return <NOW_PLAYING.Provider value={told}>{children}</NOW_PLAYING.Provider>;
 };
 
-TheNowPlaying.displayName = 'TheNowPlaying';
+TheNowPlaying.displayName = "TheNowPlaying";
 
 export { TheNowPlaying };

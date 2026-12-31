@@ -1,5 +1,5 @@
-import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
 type CatalogueGridProps = {
   entries: readonly CatalogueEntry[];

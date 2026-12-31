@@ -1,6 +1,6 @@
-import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
-import { SHOWCASE_DISCOVERY } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_DISCOVERY';
-import { SHOWCASE_STORIES } from '@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_STORIES';
+import type { CatalogueTitleDetail } from "@ValenceContracts/schemas/CatalogueTitle";
+import { SHOWCASE_DISCOVERY } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_DISCOVERY";
+import { SHOWCASE_STORIES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_STORIES";
 
 /**
  * What the landing's still server knows of one title on its Explore shelves, told the way the

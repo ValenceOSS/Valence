@@ -1,6 +1,6 @@
-import type { Appearance } from '@ValenceContracts/schemas/Roundness';
-import { APPEARANCE_KEPT_AS } from '@ValenceClient/appearance/APPEARANCE_KEPT_AS';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import type { Appearance } from "@ValenceContracts/schemas/Roundness";
+import { APPEARANCE_KEPT_AS } from "@ValenceClient/appearance/APPEARANCE_KEPT_AS";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 /**
  * Keeps how this Valence looks on the device, for the next time it opens.

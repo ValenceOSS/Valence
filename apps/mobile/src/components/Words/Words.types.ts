@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type WordsProps = {
   children: ReactNode;
-  tone?: 'plain' | 'muted' | 'danger' | 'accent' | 'onArtwork' | 'onBright' | 'onAccent';
-  size?: 'display' | 'title' | 'heading' | 'name' | 'lead' | 'body' | 'small';
+  tone?: "plain" | "muted" | "danger" | "accent" | "onArtwork" | "onBright" | "onAccent";
+  size?: "display" | "title" | "heading" | "name" | "lead" | "body" | "small";
   lines?: number;
   isShrunkToFit?: boolean;
   isSelectable?: boolean;

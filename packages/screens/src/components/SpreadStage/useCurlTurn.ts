@@ -1,12 +1,12 @@
-import { useMemo, useRef } from 'react';
-import { animate, useMotionValue } from 'motion/react';
-import { PAGE_TURN } from '@ValenceCore/tokens/PAGE_TURN';
-import { clampCurl } from '@ValenceCore/functions/clampCurl';
-import { curlArcAt } from '@ValenceCore/functions/curlArcAt';
-import { curlAwayOf } from '@ValenceCore/functions/curlAwayOf';
-import { curlCornerOf } from '@ValenceCore/functions/curlCornerOf';
-import type { CurlHold, CurlLeaf } from '@ValenceCore/functions/pageCurl.types';
-import type { CurlTurn } from '@ValenceScreens/components/SpreadStage/useCurlTurn.types';
+import { useMemo, useRef } from "react";
+import { animate, useMotionValue } from "motion/react";
+import { PAGE_TURN } from "@ValenceCore/tokens/PAGE_TURN";
+import { clampCurl } from "@ValenceCore/functions/clampCurl";
+import { curlArcAt } from "@ValenceCore/functions/curlArcAt";
+import { curlAwayOf } from "@ValenceCore/functions/curlAwayOf";
+import { curlCornerOf } from "@ValenceCore/functions/curlCornerOf";
+import type { CurlHold, CurlLeaf } from "@ValenceCore/functions/pageCurl.types";
+import type { CurlTurn } from "@ValenceScreens/components/SpreadStage/useCurlTurn.types";
 
 const TURN_SECONDS = PAGE_TURN.curls.ms / 1000;
 

@@ -1,6 +1,6 @@
-import { Skia } from '@shopify/react-native-skia';
-import type { SkImage } from '@shopify/react-native-skia';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
+import { Skia } from "@shopify/react-native-skia";
+import type { SkImage } from "@shopify/react-native-skia";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
 
 const READ = new Map<string, Promise<SkImage | null>>();
 
@@ -59,7 +59,7 @@ const readSkiaPicture = (uri: string): Promise<SkImage | null> => {
       return null;
     }
 
-    if ((response.headers.get('content-type') ?? '').includes('svg')) {
+    if ((response.headers.get("content-type") ?? "").includes("svg")) {
       return drawnFromSvg(await response.text());
     }
 

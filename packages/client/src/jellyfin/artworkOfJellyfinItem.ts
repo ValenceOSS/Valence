@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own picture kinds, which its server matches on and no person reads */
-import { jellyfinPictureAddress } from '@ValenceClient/jellyfin/jellyfinPictureAddress';
-import type { ArtworkAddresses } from '@ValenceContracts/schemas/ArtworkAddresses';
-import type { JellyfinItem } from '@ValenceClient/jellyfin/JellyfinSchemas';
+import { jellyfinPictureAddress } from "@ValenceClient/jellyfin/jellyfinPictureAddress";
+import type { ArtworkAddresses } from "@ValenceContracts/schemas/ArtworkAddresses";
+import type { JellyfinItem } from "@ValenceClient/jellyfin/JellyfinSchemas";
 
 /**
  * Where each of an item's pictures is fetched from its Jellyfin server, named as Valence names
@@ -21,7 +21,7 @@ const artworkOfJellyfinItem = (item: JellyfinItem, address: string): ArtworkAddr
   };
   const backdrop = item.BackdropImageTags?.[0];
   const parentBackdrop = item.ParentBackdropImageTags?.[0];
-  const isEpisode = item.Type === 'Episode';
+  const isEpisode = item.Type === "Episode";
   const series = item.SeriesId ?? null;
   const seriesPoster = item.SeriesPrimaryImageTag ?? null;
   const logoOf = item.ParentLogoItemId ?? null;
@@ -29,24 +29,24 @@ const artworkOfJellyfinItem = (item: JellyfinItem, address: string): ArtworkAddr
   const poster = isEpisode
     ? series === null || seriesPoster === null
       ? undefined
-      : jellyfinPictureAddress(address, series, 'Primary', seriesPoster)
-    : own('Primary');
+      : jellyfinPictureAddress(address, series, "Primary", seriesPoster)
+    : own("Primary");
   const still = isEpisode
-    ? (own('Primary') ?? own('Thumb'))
+    ? (own("Primary") ?? own("Thumb"))
     : backdrop === undefined
       ? undefined
-      : jellyfinPictureAddress(address, item.Id, 'Backdrop', backdrop);
+      : jellyfinPictureAddress(address, item.Id, "Backdrop", backdrop);
   const titleBackdrop =
     parentBackdrop === undefined ||
     item.ParentBackdropItemId === null ||
     item.ParentBackdropItemId === undefined
       ? still
-      : jellyfinPictureAddress(address, item.ParentBackdropItemId, 'Backdrop', parentBackdrop);
+      : jellyfinPictureAddress(address, item.ParentBackdropItemId, "Backdrop", parentBackdrop);
   const logo =
-    own('Logo') ??
+    own("Logo") ??
     (logoOf === null || logoTag === null
       ? undefined
-      : jellyfinPictureAddress(address, logoOf, 'Logo', logoTag));
+      : jellyfinPictureAddress(address, logoOf, "Logo", logoTag));
 
   return {
     ...(poster === undefined ? {} : { poster }),

@@ -8,25 +8,25 @@ import {
   IconBrandSpotifyFilled,
   IconBrandTidal,
   IconBrandYoutubeFilled,
-} from '@tabler/icons-react';
-import { cn } from '@ValenceUI/cn';
-import type { PluginMarkProps } from './PluginMark.types';
+} from "@tabler/icons-react";
+import { cn } from "@ValenceUI/cn";
+import type { PluginMarkProps } from "./PluginMark.types";
 
 const BRANDS = [
-  { site: 'spotify.com', glyph: IconBrandSpotifyFilled },
-  { site: 'apple.com', glyph: IconBrandAppleFilled },
-  { site: 'deezer.com', glyph: IconBrandDeezer },
-  { site: 'tidal.com', glyph: IconBrandTidal },
-  { site: 'last.fm', glyph: IconBrandLastfm },
-  { site: 'youtube.com', glyph: IconBrandYoutubeFilled },
-  { site: 'github.com', glyph: IconBrandGithubFilled },
-  { site: 'discord.com', glyph: IconBrandDiscordFilled },
-  { site: 'netflix.com', glyph: IconBrandNetflix },
+  { site: "spotify.com", glyph: IconBrandSpotifyFilled },
+  { site: "apple.com", glyph: IconBrandAppleFilled },
+  { site: "deezer.com", glyph: IconBrandDeezer },
+  { site: "tidal.com", glyph: IconBrandTidal },
+  { site: "last.fm", glyph: IconBrandLastfm },
+  { site: "youtube.com", glyph: IconBrandYoutubeFilled },
+  { site: "github.com", glyph: IconBrandGithubFilled },
+  { site: "discord.com", glyph: IconBrandDiscordFilled },
+  { site: "netflix.com", glyph: IconBrandNetflix },
 ] as const;
 
 const TILE_SIZES = {
-  md: 'size-11 rounded-xl text-base',
-  lg: 'size-14 rounded-2xl text-xl',
+  md: "size-11 rounded-xl text-base",
+  lg: "size-14 rounded-2xl text-xl",
 } as const;
 
 const GLYPH_SIZES = { md: 22, lg: 28 } as const;
@@ -39,15 +39,15 @@ const GLYPH_SIZES = { md: 22, lg: 28 } as const;
  * @param plugin - The plugin's catalogue entry.
  * @param size - How large to draw it.
  */
-const PluginMark = ({ plugin, size = 'md' }: PluginMarkProps) => {
+const PluginMark = ({ plugin, size = "md" }: PluginMarkProps) => {
   const hosts = plugin.permissions.flatMap((permission) =>
-    permission.kind === 'network' ? permission.hosts : [],
+    permission.kind === "network" ? permission.hosts : [],
   );
   const brand = BRANDS.find(({ site }) =>
     hosts.some((host) => host === site || host.endsWith(`.${site}`)),
   );
   const tile = cn(
-    'flex shrink-0 items-center justify-center overflow-hidden bg-[var(--surface-hover)] text-text',
+    "flex shrink-0 items-center justify-center overflow-hidden bg-[var(--surface-hover)] text-text",
     TILE_SIZES[size],
   );
 
@@ -58,7 +58,7 @@ const PluginMark = ({ plugin, size = 'md' }: PluginMarkProps) => {
         alt=""
         loading="lazy"
         decoding="async"
-        className={cn(tile, 'object-cover')}
+        className={cn(tile, "object-cover")}
       />
     );
   }
@@ -74,12 +74,12 @@ const PluginMark = ({ plugin, size = 'md' }: PluginMarkProps) => {
   }
 
   return (
-    <span aria-hidden className={cn(tile, 'font-semibold')}>
+    <span aria-hidden className={cn(tile, "font-semibold")}>
       {plugin.name.slice(0, 1).toUpperCase()}
     </span>
   );
 };
 
-PluginMark.displayName = 'PluginMark';
+PluginMark.displayName = "PluginMark";
 
 export { PluginMark };

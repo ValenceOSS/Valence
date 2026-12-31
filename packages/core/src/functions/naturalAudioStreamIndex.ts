@@ -1,4 +1,4 @@
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 /**
  * The audio track a player would pick on its own if nothing were negotiated: the one the file marks

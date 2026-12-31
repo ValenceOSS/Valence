@@ -1,5 +1,5 @@
-import { Link } from '@ValenceUI/Link';
-import type { InSiteLinkProps } from '@ValenceUI/SiteFooter.types';
+import { Link } from "@ValenceUI/Link";
+import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
 
 /**
  * A place on the site, opened by its address, for the site's bar and footer drawn as examples where
@@ -32,6 +32,6 @@ const ExampleSiteLink = ({
   </Link>
 );
 
-ExampleSiteLink.displayName = 'ExampleSiteLink';
+ExampleSiteLink.displayName = "ExampleSiteLink";
 
 export { ExampleSiteLink };

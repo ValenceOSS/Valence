@@ -1,5 +1,5 @@
-import { useFollowTheTelevision } from '@ValenceClient/video/useFollowTheTelevision';
-import type { TheVideoFollowerProps } from './TheVideoFollower.types';
+import { useFollowTheTelevision } from "@ValenceClient/video/useFollowTheTelevision";
+import type { TheVideoFollowerProps } from "./TheVideoFollower.types";
 
 /**
  * Makes this phone the remote for a television of the same profile the moment it starts playing a
@@ -15,6 +15,6 @@ const TheVideoFollower = ({ isBusy }: TheVideoFollowerProps) => {
   return null;
 };
 
-TheVideoFollower.displayName = 'TheVideoFollower';
+TheVideoFollower.displayName = "TheVideoFollower";
 
 export { TheVideoFollower };

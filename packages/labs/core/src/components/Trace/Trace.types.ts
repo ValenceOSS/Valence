@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
-type TraceStatus = 'done' | 'running' | 'failed' | 'waiting' | 'note';
+type TraceStatus = "done" | "running" | "failed" | "waiting" | "note";
 
 type TraceStep = {
   id: string;
@@ -18,7 +18,7 @@ type TraceStep = {
 type TraceProps = {
   label: string;
   steps: readonly TraceStep[];
-  look?: 'log' | 'joined' | undefined;
+  look?: "log" | "joined" | undefined;
   statusText?: Record<TraceStatus, string> | undefined;
   shownAtFirst?: number | undefined;
   moreText?: string | undefined;

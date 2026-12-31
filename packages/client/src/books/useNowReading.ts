@@ -1,5 +1,5 @@
-import { useCallback, useEffect } from 'react';
-import { reportNowReading } from '@ValenceClient/books/bookDevices';
+import { useCallback, useEffect } from "react";
+import { reportNowReading } from "@ValenceClient/books/bookDevices";
 
 type ReadingPlace = { fraction: number | null; pageNumber: number | null };
 

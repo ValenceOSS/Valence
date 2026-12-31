@@ -1,27 +1,27 @@
-import { useEffect, useState } from 'react';
-import { slugOf } from '@ValenceLabsSite/lab/slugOf';
+import { useEffect, useState } from "react";
+import { slugOf } from "@ValenceLabsSite/lab/slugOf";
 
 type Entry = { id: string; words: string; depth: 2 | 3 };
 
 /** The page's sections and examples listed beside it, each a link to its place, with the one being read marked as you scroll. */
 const OnThisPage = ({ slug }: { slug: string }) => {
   const [entries, setEntries] = useState<Entry[]>([]);
-  const [here, setHere] = useState('');
+  const [here, setHere] = useState("");
   useEffect(() => {
     const read = () => {
       const found: Entry[] = [];
       document
         .querySelectorAll<HTMLElement>(
-          '.content .lab-section > h2, .content .demo, .content .api-ref > h2',
+          ".content .lab-section > h2, .content .demo, .content .api-ref > h2",
         )
         .forEach((el) => {
-          if (el.classList.contains('demo')) {
-            const words = el.querySelector('.v-card-title')?.textContent ?? '';
-            if (words !== '') found.push({ id: el.id, words, depth: 3 });
+          if (el.classList.contains("demo")) {
+            const words = el.querySelector(".v-card-title")?.textContent ?? "";
+            if (words !== "") found.push({ id: el.id, words, depth: 3 });
             return;
           }
           const words = el.textContent;
-          if (el.id === '') el.id = `${slug || 'overview'}--${slugOf(words)}`;
+          if (el.id === "") el.id = `${slug || "overview"}--${slugOf(words)}`;
           found.push({ id: el.id, words, depth: 2 });
         });
       setEntries(found);
@@ -37,7 +37,7 @@ const OnThisPage = ({ slug }: { slug: string }) => {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (top) setHere(top.target.id);
       },
-      { rootMargin: '-90px 0px -60% 0px' },
+      { rootMargin: "-90px 0px -60% 0px" },
     );
     entries.forEach((e) => {
       const el = document.getElementById(e.id);
@@ -54,12 +54,12 @@ const OnThisPage = ({ slug }: { slug: string }) => {
           <li key={e.id} data-depth={e.depth}>
             <a
               href={`#/${slug}#${e.id}`}
-              aria-current={e.id === here ? 'location' : undefined}
+              aria-current={e.id === here ? "location" : undefined}
               onClick={(ev) => {
                 ev.preventDefault();
                 document
                   .getElementById(e.id)
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 setHere(e.id);
               }}
             >
@@ -71,6 +71,6 @@ const OnThisPage = ({ slug }: { slug: string }) => {
     </aside>
   );
 };
-OnThisPage.displayName = 'OnThisPage';
+OnThisPage.displayName = "OnThisPage";
 
 export { OnThisPage };

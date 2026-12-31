@@ -1,16 +1,16 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import type { Transition } from 'motion/react';
-import { RotateCcw10s as RotateCcwIcon, RotateCw10s as RotateCwIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { StageCueProps } from './StageCue.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import type { Transition } from "motion/react";
+import { RotateCcw10s as RotateCcwIcon, RotateCw10s as RotateCwIcon } from "@keyline-icons/react";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { StageCueProps } from "./StageCue.types";
 
 const FLASH: Transition = { duration: 0.6, times: [0, 0.2, 1], ease: [0.23, 1, 0.32, 1] };
 
 const PLACES = {
-  toggle: 'left-1/2 -translate-x-1/2',
-  back: 'start-[20%] -translate-x-1/2',
-  forward: 'end-[20%] translate-x-1/2',
+  toggle: "left-1/2 -translate-x-1/2",
+  back: "start-[20%] -translate-x-1/2",
+  forward: "end-[20%] translate-x-1/2",
 } as const;
 
 /**
@@ -28,9 +28,9 @@ const StageCue = ({ cue, isPlaying }: StageCueProps) => {
   }
 
   const glyph =
-    cue.kind === 'back'
+    cue.kind === "back"
       ? RotateCcwIcon
-      : cue.kind === 'forward'
+      : cue.kind === "forward"
         ? RotateCwIcon
         : isPlaying
           ? PlayFilledIcon
@@ -43,12 +43,12 @@ const StageCue = ({ cue, isPlaying }: StageCueProps) => {
     >
       <motion.div
         key={cue.at}
-        initial={{ opacity: 0, transform: prefersReducedMotion ? 'scale(1)' : 'scale(0.9)' }}
+        initial={{ opacity: 0, transform: prefersReducedMotion ? "scale(1)" : "scale(0.9)" }}
         animate={{
           opacity: [0, 1, 0],
           transform: prefersReducedMotion
-            ? ['scale(1)', 'scale(1)', 'scale(1)']
-            : ['scale(0.9)', 'scale(1)', 'scale(1.05)'],
+            ? ["scale(1)", "scale(1)", "scale(1)"]
+            : ["scale(0.9)", "scale(1)", "scale(1.05)"],
         }}
         transition={FLASH}
         className="grid size-16 place-items-center rounded-full bg-void/50 text-(--player-ink) backdrop-blur-md"
@@ -59,6 +59,6 @@ const StageCue = ({ cue, isPlaying }: StageCueProps) => {
   );
 };
 
-StageCue.displayName = 'StageCue';
+StageCue.displayName = "StageCue";
 
 export { StageCue };

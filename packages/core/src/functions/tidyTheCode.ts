@@ -8,6 +8,6 @@
  * @param typed - What somebody typed.
  * @returns The code as the server knows it.
  */
-const tidyTheCode = (typed: string): string => typed.replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
+const tidyTheCode = (typed: string): string => typed.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
 
 export { tidyTheCode };

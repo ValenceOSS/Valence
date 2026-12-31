@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type PanelCardActionProps = {
   children: ReactNode;

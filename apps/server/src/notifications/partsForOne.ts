@@ -1,4 +1,4 @@
-import type { DigestPart } from '@ValenceServer/notifications/splitDigest';
+import type { DigestPart } from "@ValenceServer/notifications/splitDigest";
 
 /**
  * Narrows a digest to the parts one account would be sent, addressed to that account alone.

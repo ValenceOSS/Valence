@@ -1,4 +1,4 @@
-import { SHEETS_LEAVING } from '@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING';
+import { SHEETS_LEAVING } from "@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING";
 
 const LOOK_EVERY_MS = 32;
 

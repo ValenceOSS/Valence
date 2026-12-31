@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const AFFECTED = z.tuple([z.object({ affectedRows: z.number() }), z.undefined()]);
 

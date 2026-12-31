@@ -1,23 +1,23 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { randomUUID } from 'node:crypto';
-import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
-import { resolvePermissions } from '@ValenceCore/functions/resolvePermissions';
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { randomUUID } from "node:crypto";
+import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { resolvePermissions } from "@ValenceCore/functions/resolvePermissions";
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
 import type {
   GrantedPermission,
   PermissionGrant,
   Role,
-} from '@ValenceContracts/schemas/Permission';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { upsert } from '@ValenceDatabase/upsert';
-import { role, rolePermission, userPermissionOverride, userRole } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { readPermission } from './readPermission';
-import { retiredSuccessorOf } from './retiredSuccessorOf';
-import { readGrantedPermission } from './readGrantedPermission';
-import { namesOfPermission } from './namesOfPermission';
-import type { PermissionService } from './PermissionService';
+} from "@ValenceContracts/schemas/Permission";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { upsert } from "@ValenceDatabase/upsert";
+import { role, rolePermission, userPermissionOverride, userRole } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { readPermission } from "./readPermission";
+import { retiredSuccessorOf } from "./retiredSuccessorOf";
+import { readGrantedPermission } from "./readGrantedPermission";
+import { namesOfPermission } from "./namesOfPermission";
+import type { PermissionService } from "./PermissionService";
 
 /**
  * Reads permission rows into grants, dropping any naming a permission or an effect this version of
@@ -29,18 +29,18 @@ import type { PermissionService } from './PermissionService';
  * @returns The grants that could be read.
  */
 const readGrants = (rows: readonly { permission: string; effect: string }[]): PermissionGrant[] => {
-  const grants = new Map<PermissionGrant['permission'], PermissionGrant['effect']>();
+  const grants = new Map<PermissionGrant["permission"], PermissionGrant["effect"]>();
 
   for (const row of rows) {
     const permission =
       readPermission(row.permission) ??
-      (row.effect === 'deny' ? retiredSuccessorOf(row.permission) : null);
+      (row.effect === "deny" ? retiredSuccessorOf(row.permission) : null);
 
-    if (permission === null || (row.effect !== 'allow' && row.effect !== 'deny')) {
+    if (permission === null || (row.effect !== "allow" && row.effect !== "deny")) {
       continue;
     }
 
-    if (grants.get(permission) !== 'deny') {
+    if (grants.get(permission) !== "deny") {
       grants.set(permission, row.effect);
     }
   }

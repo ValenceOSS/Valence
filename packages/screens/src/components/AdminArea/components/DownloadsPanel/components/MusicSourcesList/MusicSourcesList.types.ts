@@ -1,4 +1,4 @@
-import type { MusicSourceKind } from '@ValenceContracts/schemas/MusicSources';
+import type { MusicSourceKind } from "@ValenceContracts/schemas/MusicSources";
 
 type MusicSourceRow = {
   id: MusicSourceKind;

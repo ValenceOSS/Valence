@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
-import type { MediaRequestAsk } from '@ValenceContracts/schemas/MediaRequest';
+import { z } from "zod";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
+import type { MediaRequestAsk } from "@ValenceContracts/schemas/MediaRequest";
 
 const AskedSchema = z.object({ title: z.string(), isNew: z.boolean() });
 
@@ -19,7 +19,7 @@ const askLinkedServer = (
 ): Promise<Sent<z.infer<typeof AskedSchema>>> =>
   sendToRequests(
     `/api/linked-servers/${encodeURIComponent(serverId)}/requests`,
-    'POST',
+    "POST",
     ask,
     async (response) => AskedSchema.parse(await response.json()),
   );

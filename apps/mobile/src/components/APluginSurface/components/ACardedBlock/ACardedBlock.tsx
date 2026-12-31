@@ -1,23 +1,23 @@
-import { ArrowRight, ArrowUpRight } from '@keyline-icons/react-native';
-import * as Keyline from '@keyline-icons/react-native/fill';
-import { Linking, StyleSheet, View } from 'react-native';
-import { glyphFor } from '@ValenceSDK/surface/glyphFor';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { ABlock } from '@ValenceMobile/components/APluginSurface/components/ABlock/ABlock';
-import { ARowBlock } from '@ValenceMobile/components/APluginSurface/components/ARowBlock/ARowBlock';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { ABlockProps } from '@ValenceMobile/components/APluginSurface/components/ABlock/ABlock.types';
-import type { ACardedBlockProps } from './ACardedBlock.types';
+import { ArrowRight, ArrowUpRight } from "@keyline-icons/react-native";
+import * as Keyline from "@keyline-icons/react-native/fill";
+import { Linking, StyleSheet, View } from "react-native";
+import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { ABlock } from "@ValenceMobile/components/APluginSurface/components/ABlock/ABlock";
+import { ARowBlock } from "@ValenceMobile/components/APluginSurface/components/ARowBlock/ARowBlock";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { ABlockProps } from "@ValenceMobile/components/APluginSurface/components/ABlock/ABlock.types";
+import type { ACardedBlockProps } from "./ACardedBlock.types";
 
 const styles = StyleSheet.create({
   padded: { gap: 4, paddingHorizontal: 16, paddingVertical: 12 },
 });
 
 const NOTICE_TONES = {
-  info: 'plain',
-  warning: 'plain',
-  danger: 'danger',
-  success: 'accent',
+  info: "plain",
+  warning: "plain",
+  danger: "danger",
+  success: "accent",
 } as const;
 
 /**
@@ -32,19 +32,19 @@ const NOTICE_TONES = {
  */
 const ACardedBlock = (props: ACardedBlockProps) => {
   const { block, pluginId, onAct, isActing, pressed } = props;
-  const inner = (child: ABlockProps['block'], at: number) => (
+  const inner = (child: ABlockProps["block"], at: number) => (
     <ACardedBlock key={at} {...props} block={child} />
   );
 
   switch (block.type) {
-    case 'heading':
+    case "heading":
       return (
         <View style={styles.padded}>
           <Words isStrong>{block.text}</Words>
         </View>
       );
 
-    case 'notice':
+    case "notice":
       return (
         <View style={styles.padded}>
           {block.title === undefined ? null : (
@@ -52,23 +52,23 @@ const ACardedBlock = (props: ACardedBlockProps) => {
               {block.title}
             </Words>
           )}
-          <Words size="small" tone={block.title === undefined ? NOTICE_TONES[block.tone] : 'muted'}>
+          <Words size="small" tone={block.title === undefined ? NOTICE_TONES[block.tone] : "muted"}>
             {block.text}
           </Words>
         </View>
       );
 
-    case 'row':
+    case "row":
       return (
         <ARowBlock row={block} pluginId={pluginId} onAct={onAct} isActing={isActing} isCarded />
       );
 
-    case 'button':
+    case "button":
       return (
         <AnAccountRow
           icon={block.icon === undefined ? ArrowRight : glyphFor(Keyline, block.icon)}
           says={block.label}
-          isDestructive={block.tone === 'danger'}
+          isDestructive={block.tone === "danger"}
           isBusy={isActing && pressed === block.action}
           isDisabled={isActing}
           onPress={() => {
@@ -77,45 +77,45 @@ const ACardedBlock = (props: ACardedBlockProps) => {
         />
       );
 
-    case 'link':
+    case "link":
       return (
         <AnAccountRow
           icon={ArrowUpRight}
           says={block.label}
           onPress={() => {
-            if (block.url.startsWith('https://')) {
+            if (block.url.startsWith("https://")) {
               void Linking.openURL(block.url);
             }
           }}
         />
       );
 
-    case 'divider':
+    case "divider":
       return null;
 
-    case 'section':
+    case "section":
       return (
         <>
-          {block.title === undefined ? null : inner({ type: 'heading', text: block.title }, -1)}
+          {block.title === undefined ? null : inner({ type: "heading", text: block.title }, -1)}
           {block.children.map(inner)}
         </>
       );
 
-    case 'list':
+    case "list":
       return (
         <>
-          {block.title === undefined ? null : inner({ type: 'heading', text: block.title }, -1)}
+          {block.title === undefined ? null : inner({ type: "heading", text: block.title }, -1)}
           {block.rows.map(inner)}
         </>
       );
 
-    case 'text':
-    case 'toggle':
-    case 'textField':
-    case 'select':
-    case 'progress':
-    case 'image':
-    case 'media':
+    case "text":
+    case "toggle":
+    case "textField":
+    case "select":
+    case "progress":
+    case "image":
+    case "media":
       return (
         <View style={styles.padded}>
           <ABlock {...props} />
@@ -124,6 +124,6 @@ const ACardedBlock = (props: ACardedBlockProps) => {
   }
 };
 
-ACardedBlock.displayName = 'ACardedBlock';
+ACardedBlock.displayName = "ACardedBlock";
 
 export { ACardedBlock };

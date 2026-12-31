@@ -8,7 +8,7 @@
  */
 const lowerKeysOf = (query: Readonly<Record<string, readonly string[]>>): Record<string, string> =>
   Object.fromEntries(
-    Object.entries(query).map(([name, values]) => [name.toLowerCase(), values.join(',')]),
+    Object.entries(query).map(([name, values]) => [name.toLowerCase(), values.join(",")]),
   );
 
 export { lowerKeysOf };

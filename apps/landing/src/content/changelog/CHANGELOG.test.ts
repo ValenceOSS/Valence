@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { CHANGELOG } from './CHANGELOG';
+import { describe, expect, it } from "vitest";
+import { CHANGELOG } from "./CHANGELOG";
 
 const DASHES = /—|–|--/u;
 
-describe('CHANGELOG', () => {
-  it('lists every release once, newest first', () => {
+describe("CHANGELOG", () => {
+  it("lists every release once, newest first", () => {
     const slugs = CHANGELOG.map((entry) => entry.slug);
     const dates = CHANGELOG.map((entry) => entry.date);
 
@@ -12,7 +12,7 @@ describe('CHANGELOG', () => {
     expect(dates).toEqual([...dates].sort().reverse());
   });
 
-  it('writes every entry without a dash for punctuation', () => {
+  it("writes every entry without a dash for punctuation", () => {
     for (const entry of CHANGELOG) {
       const words = [
         entry.title,
@@ -27,7 +27,7 @@ describe('CHANGELOG', () => {
     }
   });
 
-  it('gives each picture words for anybody who cannot see it', () => {
+  it("gives each picture words for anybody who cannot see it", () => {
     for (const entry of CHANGELOG) {
       const pictures = [entry.picture, ...entry.sections.map((section) => section.picture)];
 

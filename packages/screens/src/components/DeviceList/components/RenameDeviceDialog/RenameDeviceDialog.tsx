@@ -1,17 +1,17 @@
-import { useEffect } from 'react';
-import { z } from 'zod';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { DEVICE_WORDS_LONGEST } from '@ValenceContracts/schemas/DeviceIdentity';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { RenameDeviceDialogProps } from './RenameDeviceDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect } from "react";
+import { z } from "zod";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { DEVICE_WORDS_LONGEST } from "@ValenceContracts/schemas/DeviceIdentity";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { RenameDeviceDialogProps } from "./RenameDeviceDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const RenameSchema = z.object({ name: z.string().trim().max(DEVICE_WORDS_LONGEST) });
 
@@ -34,8 +34,8 @@ const RenameDeviceDialog = ({
   onRename,
   onClose,
 }: RenameDeviceDialogProps) => {
-  const form = useZodForm(RenameSchema, { name: renamed ?? '' }, async ({ name }) => {
-    await onRename(name === '' ? null : name);
+  const form = useZodForm(RenameSchema, { name: renamed ?? "" }, async ({ name }) => {
+    await onRename(name === "" ? null : name);
     onClose();
 
     return null;
@@ -45,15 +45,15 @@ const RenameDeviceDialog = ({
 
   useEffect(() => {
     if (isOpen) {
-      reset({ name: renamed ?? '' });
+      reset({ name: renamed ?? "" });
     }
   }, [isOpen, renamed, reset]);
 
-  const { error, ...name } = form.text('name');
+  const { error, ...name } = form.text("name");
 
   return (
     <Dialog
-      label={t('screens.accountArea.deviceList.renameThisDevice')}
+      label={t("screens.accountArea.deviceList.renameThisDevice")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -61,20 +61,20 @@ const RenameDeviceDialog = ({
         }
       }}
     >
-      <DialogHeader closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.accountArea.deviceList.renameThisDevice')}</DialogTitle>
+      <DialogHeader closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.accountArea.deviceList.renameThisDevice")}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={t('screens.accountArea.deviceList.renameThisDevice')}
+        aria-label={t("screens.accountArea.deviceList.renameThisDevice")}
         noValidate
         className="contents"
         onSubmit={form.submit}
       >
         <DialogContent>
           <Field
-            label={t('common.name')}
-            description={t('screens.accountArea.deviceList.leaveItEmptyToGoBack', {
+            label={t("common.name")}
+            description={t("screens.accountArea.deviceList.leaveItEmptyToGoBack", {
               name: ownName,
             })}
             {...(error === undefined ? {} : { error })}
@@ -84,14 +84,14 @@ const RenameDeviceDialog = ({
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
-          confirm={{ label: t('common.save'), submit: true, loading: form.isSubmitting }}
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
+          confirm={{ label: t("common.save"), submit: true, loading: form.isSubmitting }}
         />
       </Form>
     </Dialog>
   );
 };
 
-RenameDeviceDialog.displayName = 'RenameDeviceDialog';
+RenameDeviceDialog.displayName = "RenameDeviceDialog";
 
 export { RenameDeviceDialog };

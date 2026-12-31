@@ -1,8 +1,8 @@
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
-import { useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
 import {
   ChevronsUpDown,
   CircleCheck,
@@ -11,43 +11,43 @@ import {
   RotateCcw,
   SquarePlay,
   Star,
-} from '@keyline-icons/react-native';
-import { Heart as HeartFilled, Play } from '@keyline-icons/react-native/fill';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { qualityBadges } from '@ValenceClient/library/qualityBadges';
-import { summariseDetail } from '@ValenceClient/library/summariseDetail';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useHidden } from '@ValenceClient/library/useHidden';
-import { useRate } from '@ValenceClient/library/useRate';
-import { useStars } from '@ValenceClient/library/useStars';
-import { theVersionsOf } from '@ValenceClient/library/theVersionsOf';
-import { useConfirmHiding } from '@ValenceNative/library/useConfirmHiding';
-import { resumeFor } from '@ValenceClient/playback/resumeFor';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { watchedFraction } from '@ValenceContracts/schemas/WatchProgress';
-import { ActionRow } from '@ValenceTv/components/ActionRow/ActionRow';
-import { PluginPanels } from '@ValenceTv/components/PluginPanels/PluginPanels';
-import { StarChoice } from '@ValenceTv/components/StarChoice/StarChoice';
-import { CastRow } from '@ValenceTv/components/CastRow/CastRow';
-import { DetailsRow } from '@ValenceTv/components/DetailsRow/DetailsRow';
-import { describeTitleDetails } from '@ValenceClient/library/describeTitleDetails';
-import { ChoicePanel } from '@ValenceTv/components/ChoicePanel/ChoicePanel';
-import { TitleSpread } from '@ValenceTv/components/TitleSpread/TitleSpread';
-import { joinFacts } from '@ValenceTv/library/joinFacts';
-import { ratingOf } from '@ValenceTv/library/ratingOf';
-import { useProgress } from '@ValenceTv/library/useProgress';
-import { useMarkWatched } from '@ValenceTv/library/useMarkWatched';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { whereFrom } from '@ValenceClient/linking/whereFrom';
-import { usePreferredCopy } from '@ValenceClient/linking/usePreferredCopy';
-import { whichCopyToPlay } from '@ValenceClient/linking/whichCopyToPlay';
-import type { FilmPageProps } from './FilmPage.types';
-import { t } from '@ValenceI18n/t';
-import { LikeThisShelf } from '@ValenceTv/components/LikeThisShelf/LikeThisShelf';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+} from "@keyline-icons/react-native";
+import { Heart as HeartFilled, Play } from "@keyline-icons/react-native/fill";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { qualityBadges } from "@ValenceClient/library/qualityBadges";
+import { summariseDetail } from "@ValenceClient/library/summariseDetail";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useHidden } from "@ValenceClient/library/useHidden";
+import { useRate } from "@ValenceClient/library/useRate";
+import { useStars } from "@ValenceClient/library/useStars";
+import { theVersionsOf } from "@ValenceClient/library/theVersionsOf";
+import { useConfirmHiding } from "@ValenceNative/library/useConfirmHiding";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
+import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
+import { PluginPanels } from "@ValenceTv/components/PluginPanels/PluginPanels";
+import { StarChoice } from "@ValenceTv/components/StarChoice/StarChoice";
+import { CastRow } from "@ValenceTv/components/CastRow/CastRow";
+import { DetailsRow } from "@ValenceTv/components/DetailsRow/DetailsRow";
+import { describeTitleDetails } from "@ValenceClient/library/describeTitleDetails";
+import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
+import { TitleSpread } from "@ValenceTv/components/TitleSpread/TitleSpread";
+import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { ratingOf } from "@ValenceTv/library/ratingOf";
+import { useProgress } from "@ValenceTv/library/useProgress";
+import { useMarkWatched } from "@ValenceTv/library/useMarkWatched";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { whereFrom } from "@ValenceClient/linking/whereFrom";
+import { usePreferredCopy } from "@ValenceClient/linking/usePreferredCopy";
+import { whichCopyToPlay } from "@ValenceClient/linking/whichCopyToPlay";
+import type { FilmPageProps } from "./FilmPage.types";
+import { t } from "@ValenceI18n/t";
+import { LikeThisShelf } from "@ValenceTv/components/LikeThisShelf/LikeThisShelf";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const STARRING = 4;
 
@@ -72,7 +72,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
   const hiding = useHidden(viewerId);
   const rate = useRate(viewerId);
   const stars = useStars(viewerId, { mediaId });
-  const [panel, setPanel] = useState<'rating' | 'version' | null>(null);
+  const [panel, setPanel] = useState<"rating" | "version" | null>(null);
   const [chosenVersion, setChosenVersion] = useState<string | null>(null);
   const detail = useQuery(libraryQueries.detail(mediaId));
   const originOf = useOriginOf();
@@ -88,7 +88,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
     true,
   );
   const isKids = useIsWatchingKids();
-  const mayChangeSettings = useWatchingMay('mayChangeSettings');
+  const mayChangeSettings = useWatchingMay("mayChangeSettings");
   const film = detail.data ?? null;
 
   if (film === null) {
@@ -97,7 +97,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
         {detail.isPending ? (
           <ActivityIndicator size="large" color={tokens.colours.text} />
         ) : (
-          <Text style={styles.problem}>{t('tv.filmPage.thisFilmCouldNotBeFound')}</Text>
+          <Text style={styles.problem}>{t("tv.filmPage.thisFilmCouldNotBeFound")}</Text>
         )}
       </View>
     );
@@ -122,7 +122,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
   const watched = progress.get(summary.id);
   const trailer = isKids
     ? null
-    : ((film.extras ?? []).find((extra) => extra.extraKind === 'trailer' && extra.id !== film.id) ??
+    : ((film.extras ?? []).find((extra) => extra.extraKind === "trailer" && extra.id !== film.id) ??
       null);
   const starring = isKids
     ? []
@@ -134,12 +134,12 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
       mediaId={film.id}
       name={film.title}
       hasLogo={film.metadata.hasLogo}
-      stillPath={film.metadata.hasBackdrop ? artworkUrl(film.id, 'backdrop') : null}
+      stillPath={film.metadata.hasBackdrop ? artworkUrl(film.id, "backdrop") : null}
       facts={joinFacts([
         whereFrom(originOf(film.libraryId)),
         film.year?.toString(),
         formatDuration(film.durationSeconds),
-        typeof film.metadata.rating === 'number' ? `★ ${film.metadata.rating.toFixed(1)}` : null,
+        typeof film.metadata.rating === "number" ? `★ ${film.metadata.rating.toFixed(1)}` : null,
       ])}
       badges={qualityBadges(film)}
       rating={ratingOf(film.metadata)}
@@ -147,7 +147,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
       tagline={film.metadata.tagline}
       overview={film.metadata.overview}
       credits={
-        starring.length === 0 ? [] : [t('common.starringValue', { value: starring.join(', ') })]
+        starring.length === 0 ? [] : [t("common.starringValue", { value: starring.join(", ") })]
       }
       below={
         <>
@@ -165,8 +165,8 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
       <ActionRow
         label={
           resume === null
-            ? t('common.play')
-            : t('common.resumeFromResume', { resume: formatDuration(resume) })
+            ? t("common.play")
+            : t("common.resumeFromResume", { resume: formatDuration(resume) })
         }
         icon={Play}
         hasPreferredFocus
@@ -180,7 +180,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {resume === null ? null : (
         <ActionRow
-          label={t('tv.filmPage.playFromTheBeginning')}
+          label={t("tv.filmPage.playFromTheBeginning")}
           icon={RotateCcw}
           onPress={() => {
             onPlay(summary, 0);
@@ -190,18 +190,18 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {versions.length === 0 ? null : (
         <ActionRow
-          label={t('common.whichVersionToPlay')}
-          detail={offered.find((one) => one.id === summary.id)?.label ?? t('common.original')}
+          label={t("common.whichVersionToPlay")}
+          detail={offered.find((one) => one.id === summary.id)?.label ?? t("common.original")}
           icon={ChevronsUpDown}
           onPress={() => {
-            setPanel('version');
+            setPanel("version");
           }}
         />
       )}
 
       {trailer === null ? null : (
         <ActionRow
-          label={t('common.trailer')}
+          label={t("common.trailer")}
           icon={SquarePlay}
           onPress={() => {
             onPlay(trailer, 0);
@@ -210,7 +210,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
       )}
 
       <ActionRow
-        label={t('phone.aTitle.favourite')}
+        label={t("phone.aTitle.favourite")}
         icon={favourites.isKept(film.id) ? HeartFilled : Heart}
         onPress={() => {
           favourites.toggle(film.id);
@@ -219,7 +219,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       <ActionRow
         label={
-          watched?.isFinished === true ? t('common.markAsUnwatched') : t('common.markAsWatched')
+          watched?.isFinished === true ? t("common.markAsUnwatched") : t("common.markAsWatched")
         }
         icon={CircleCheck}
         onPress={() => {
@@ -229,18 +229,18 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
 
       {isKids ? null : (
         <ActionRow
-          label={stars === null ? t('tv.rating.rateIt') : t('common.yourRating')}
-          {...(stars === null ? {} : { detail: t('common.count.stars', { count: stars }) })}
+          label={stars === null ? t("tv.rating.rateIt") : t("common.yourRating")}
+          {...(stars === null ? {} : { detail: t("common.count.stars", { count: stars }) })}
           icon={Star}
           onPress={() => {
-            setPanel('rating');
+            setPanel("rating");
           }}
         />
       )}
 
       {mayChangeSettings ? (
         <ActionRow
-          label={t('common.hide')}
+          label={t("common.hide")}
           icon={EyeOff}
           onPress={() => {
             hiding.ask(summariseDetail(film));
@@ -254,7 +254,7 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
     <View style={styles.page}>
       {page}
 
-      {panel === 'rating' ? (
+      {panel === "rating" ? (
         <StarChoice
           title={film.title}
           given={stars}
@@ -265,9 +265,9 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
         />
       ) : null}
 
-      {panel === 'version' ? (
+      {panel === "version" ? (
         <ChoicePanel
-          title={t('common.whichVersionToPlay')}
+          title={t("common.whichVersionToPlay")}
           choices={offered.map((one) => ({ ...one, isCurrent: one.id === summary.id }))}
           onChoose={(id) => {
             setChosenVersion(id);
@@ -279,11 +279,11 @@ const FilmPage = ({ mediaId, viewerId, onPlay, onOpenPerson, onOpen }: FilmPageP
   );
 };
 
-FilmPage.displayName = 'FilmPage';
+FilmPage.displayName = "FilmPage";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
-  waiting: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  waiting: { flex: 1, alignItems: "center", justifyContent: "center" },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,

@@ -40,7 +40,7 @@ const readStackPart = (fileName: string): StackPart | null => {
     return {
       name: lettered.name,
       kind: lettered.kind.toLowerCase(),
-      number: lettered.letter.toLowerCase().charCodeAt(0) - 'a'.charCodeAt(0) + 1,
+      number: lettered.letter.toLowerCase().charCodeAt(0) - "a".charCodeAt(0) + 1,
     };
   }
 

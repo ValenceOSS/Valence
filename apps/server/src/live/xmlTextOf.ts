@@ -1,7 +1,7 @@
 const ENTITIES: Readonly<Record<string, string>> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
+  amp: "&",
+  lt: "<",
+  gt: ">",
   quot: '"',
   apos: "'",
 };
@@ -15,13 +15,13 @@ const ENTITIES: Readonly<Record<string, string>> = {
  */
 const xmlTextOf = (text: string): string =>
   text
-    .replace(/^\s*<!\[CDATA\[([\s\S]*)\]\]>\s*$/u, '$1')
+    .replace(/^\s*<!\[CDATA\[([\s\S]*)\]\]>\s*$/u, "$1")
     .replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/giu, (whole, name: string) => {
-      if (name.startsWith('#x') || name.startsWith('#X')) {
+      if (name.startsWith("#x") || name.startsWith("#X")) {
         return String.fromCodePoint(Number.parseInt(name.slice(2), 16));
       }
 
-      if (name.startsWith('#')) {
+      if (name.startsWith("#")) {
         return String.fromCodePoint(Number.parseInt(name.slice(1), 10));
       }
 

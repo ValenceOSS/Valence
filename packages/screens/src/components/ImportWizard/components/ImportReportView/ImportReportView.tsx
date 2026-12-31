@@ -1,10 +1,10 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import type { MediaImportReportPerson } from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ImportFigures } from '@ValenceScreens/components/ImportWizard/components/ImportFigures/ImportFigures';
-import type { ImportReportViewProps } from '@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import type { MediaImportReportPerson } from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ImportFigures } from "@ValenceScreens/components/ImportWizard/components/ImportFigures/ImportFigures";
+import type { ImportReportViewProps } from "@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView.types";
 
 /**
  * What one person gets, in a sentence.
@@ -13,7 +13,7 @@ import type { ImportReportViewProps } from '@ValenceScreens/components/ImportWiz
  * @returns What they get.
  */
 const whatTheyGet = (person: MediaImportReportPerson): string =>
-  t('screens.importWizard.importReportView.watchedResumesPlaysFavouritesRatingsPlaylists', {
+  t("screens.importWizard.importReportView.watchedResumesPlaysFavouritesRatingsPlaylists", {
     watched: person.watched.toString(),
     resumes: person.resumes.toString(),
     plays: person.plays.toString(),
@@ -31,12 +31,12 @@ const whatTheyGet = (person: MediaImportReportPerson): string =>
 const whatTheyMaySee = (person: MediaImportReportPerson): string => {
   const libraries =
     person.libraries === null
-      ? t('common.everyLibrary2')
-      : t('common.count.libraries', { count: person.libraries });
+      ? t("common.everyLibrary2")
+      : t("common.count.libraries", { count: person.libraries });
 
   return person.maximumAge === null
     ? libraries
-    : t('screens.importWizard.importReportView.librariesUpToAge', {
+    : t("screens.importWizard.importReportView.librariesUpToAge", {
         libraries,
         age: person.maximumAge.toString(),
       });
@@ -52,33 +52,33 @@ const whatTheyMaySee = (person: MediaImportReportPerson): string => {
 const ImportReportView = ({ report }: ImportReportViewProps) => (
   <div className="flex flex-col gap-6">
     <ImportFigures
-      title={t('screens.importWizard.importReportView.whatComesAcross')}
+      title={t("screens.importWizard.importReportView.whatComesAcross")}
       counts={report.counts}
     />
 
     {report.written === null ? null : (
       <ImportFigures
-        title={t('screens.importWizard.importReportView.whatWasWritten')}
+        title={t("screens.importWizard.importReportView.whatWasWritten")}
         counts={report.written}
       />
     )}
 
-    <Card title={t('common.people')}>
+    <Card title={t("common.people")}>
       <ul className="flex flex-col gap-3">
         {report.people.map((person) => (
           <li key={person.sourceUserId} className="flex flex-col gap-1">
             <span className="flex flex-wrap items-center gap-2 text-sm font-semibold text-text">
               {person.name}
 
-              {person.isYou ? <Badge tone="accent">{t('screens.ratingPanel.you')}</Badge> : null}
+              {person.isYou ? <Badge tone="accent">{t("screens.ratingPanel.you")}</Badge> : null}
 
               {person.isAdministrator ? (
-                <Badge tone="quiet">{t('common.administrator')}</Badge>
+                <Badge tone="quiet">{t("common.administrator")}</Badge>
               ) : null}
 
-              {person.outcome === 'failed' ? (
+              {person.outcome === "failed" ? (
                 <Badge tone="error">
-                  {t('screens.importWizard.importReportView.couldNotBeBroughtAcross')}
+                  {t("screens.importWizard.importReportView.couldNotBeBroughtAcross")}
                 </Badge>
               ) : null}
             </span>
@@ -97,14 +97,14 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
     </Card>
 
     {report.unmatchedTotal === 0 ? null : (
-      <Card title={t('screens.importWizard.importReportView.notMatched')}>
+      <Card title={t("screens.importWizard.importReportView.notMatched")}>
         <ul className="flex flex-col gap-2">
           {report.unmatched.map((item, index) => (
             <li key={`${item.title}-${index.toString()}`} className="flex flex-col">
               <span className="text-sm text-text">
                 {item.year === null
                   ? item.title
-                  : t('common.titleYear', {
+                  : t("common.titleYear", {
                       title: item.title,
                       year: item.year.toString(),
                     })}
@@ -116,7 +116,7 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
 
         {report.unmatchedTotal > report.unmatched.length ? (
           <p className="mt-3 text-sm text-muted">
-            {t('screens.importWizard.importReportView.andCountMore', {
+            {t("screens.importWizard.importReportView.andCountMore", {
               count: report.unmatchedTotal - report.unmatched.length,
             })}
           </p>
@@ -124,7 +124,7 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
       </Card>
     )}
 
-    <Card title={t('screens.importWizard.arrImportStep.notBroughtAcross')}>
+    <Card title={t("screens.importWizard.arrImportStep.notBroughtAcross")}>
       <ul className="flex list-disc flex-col gap-1 ps-5 text-sm text-muted">
         {report.notBroughtAcross.map((said) => (
           <li key={said.message}>{translateMessage(said)}</li>
@@ -134,6 +134,6 @@ const ImportReportView = ({ report }: ImportReportViewProps) => (
   </div>
 );
 
-ImportReportView.displayName = 'ImportReportView';
+ImportReportView.displayName = "ImportReportView";
 
 export { ImportReportView };

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { readMaskFrames } from './readMaskFrames';
+import { describe, expect, it } from "vitest";
+import { readMaskFrames } from "./readMaskFrames";
 
 /**
  * Writes frames of bits as the packed mask the reader expects, so that the tests describe pictures
@@ -62,8 +62,8 @@ const LIT = Array.from({ length: 9 }, () => 1);
 
 const HALF = [1, 1, 1, 0, 0, 0, 0, 0, 0];
 
-describe('readMaskFrames', () => {
-  it('reads the shape of the mask off the front of it', () => {
+describe("readMaskFrames", () => {
+  it("reads the shape of the mask off the front of it", () => {
     const mask = readMaskFrames(packedOf([DARK], 3, 3, 30));
 
     expect(mask.width).toBe(3);
@@ -72,25 +72,25 @@ describe('readMaskFrames', () => {
     expect(mask.fps).toBe(30);
   });
 
-  it('reads a frame back exactly as it was written', () => {
+  it("reads a frame back exactly as it was written", () => {
     const mask = readMaskFrames(packedOf([HALF], 3, 3, 30));
 
     expect([...mask.at(0)]).toStrictEqual(HALF);
   });
 
-  it('reads a frame that is dark end to end', () => {
+  it("reads a frame that is dark end to end", () => {
     const mask = readMaskFrames(packedOf([DARK], 3, 3, 30));
 
     expect([...mask.at(0)]).toStrictEqual(DARK);
   });
 
-  it('reads a frame that is lit end to end', () => {
+  it("reads a frame that is lit end to end", () => {
     const mask = readMaskFrames(packedOf([LIT], 3, 3, 30));
 
     expect([...mask.at(0)]).toStrictEqual(LIT);
   });
 
-  it('reads one frame after another, which is how a film is watched', () => {
+  it("reads one frame after another, which is how a film is watched", () => {
     const mask = readMaskFrames(packedOf([DARK, HALF, LIT], 3, 3, 30));
 
     expect([...mask.at(0)]).toStrictEqual(DARK);
@@ -98,13 +98,13 @@ describe('readMaskFrames', () => {
     expect([...mask.at(2)]).toStrictEqual(LIT);
   });
 
-  it('skips forward without being asked for everything in between', () => {
+  it("skips forward without being asked for everything in between", () => {
     const mask = readMaskFrames(packedOf([DARK, HALF, LIT], 3, 3, 30));
 
     expect([...mask.at(2)]).toStrictEqual(LIT);
   });
 
-  it('goes back to the start when it is asked to, rather than reading past the end', () => {
+  it("goes back to the start when it is asked to, rather than reading past the end", () => {
     const mask = readMaskFrames(packedOf([DARK, HALF, LIT], 3, 3, 30));
 
     expect([...mask.at(2)]).toStrictEqual(LIT);
@@ -112,26 +112,26 @@ describe('readMaskFrames', () => {
     expect([...mask.at(1)]).toStrictEqual(HALF);
   });
 
-  it('holds on the frame it is showing rather than reading it again', () => {
+  it("holds on the frame it is showing rather than reading it again", () => {
     const mask = readMaskFrames(packedOf([HALF, LIT], 3, 3, 30));
 
     expect([...mask.at(1)]).toStrictEqual(LIT);
     expect([...mask.at(1)]).toStrictEqual(LIT);
   });
 
-  it('holds on the last frame rather than running off the end of the film', () => {
+  it("holds on the last frame rather than running off the end of the film", () => {
     const mask = readMaskFrames(packedOf([DARK, LIT], 3, 3, 30));
 
     expect([...mask.at(99)]).toStrictEqual(LIT);
   });
 
-  it('holds on the first frame rather than being asked for one before it', () => {
+  it("holds on the first frame rather than being asked for one before it", () => {
     const mask = readMaskFrames(packedOf([HALF, LIT], 3, 3, 30));
 
     expect([...mask.at(-5)]).toStrictEqual(HALF);
   });
 
-  it('reads a run too long to fit in one byte', () => {
+  it("reads a run too long to fit in one byte", () => {
     const wide = Array.from({ length: 400 }, (_, at) => (at < 200 ? 0 : 1));
     const mask = readMaskFrames(packedOf([wide], 20, 20, 30));
 

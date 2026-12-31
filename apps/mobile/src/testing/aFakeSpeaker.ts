@@ -1,4 +1,4 @@
-import type { NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
+import type { NativeMusic } from "@ValenceMobile/music/NativeMusic.types";
 
 /**
  * The phone's music module, playing nothing and remembering what it was told, with a way to have
@@ -7,7 +7,7 @@ import type { NativeMusic } from '@ValenceMobile/music/NativeMusic.types';
  * @returns The module, and ways to make it speak.
  */
 const aFakeSpeaker = (): {
-  speaker: NativeMusic & Record<Exclude<keyof NativeMusic, 'addListener'>, jest.Mock>;
+  speaker: NativeMusic & Record<Exclude<keyof NativeMusic, "addListener">, jest.Mock>;
   say: (said: object) => void;
   press: (said: object) => void;
 } => {
@@ -29,7 +29,7 @@ const aFakeSpeaker = (): {
     setMuted: jest.fn(),
     describe: jest.fn(),
     stop: jest.fn(),
-    addListener: (event: 'onAudio' | 'onRemote', listener: (said: object) => void) => {
+    addListener: (event: "onAudio" | "onRemote", listener: (said: object) => void) => {
       const held = heard.get(event) ?? new Set<(said: object) => void>();
 
       held.add(listener);
@@ -46,10 +46,10 @@ const aFakeSpeaker = (): {
   return {
     speaker,
     say: (said) => {
-      tell('onAudio', said);
+      tell("onAudio", said);
     },
     press: (said) => {
-      tell('onRemote', said);
+      tell("onRemote", said);
     },
   };
 };

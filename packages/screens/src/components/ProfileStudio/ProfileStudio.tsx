@@ -1,35 +1,35 @@
-import { useState } from 'react';
-import { ChevronLeft as BackIcon, Palette as ThemeIcon } from '@keyline-icons/react';
-import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
-import { AvatarBorder } from '@ValenceLabs/core/components/AvatarBorder/AvatarBorder';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ChoiceTile } from '@ValenceLabs/core/components/ChoiceTile/ChoiceTile';
-import { ColourInput } from '@ValenceLabs/core/components/ColourInput/ColourInput';
-import { GradientTile } from '@ValenceLabs/core/components/GradientTile/GradientTile';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { StyledName } from '@ValenceLabs/core/components/StyledName/StyledName';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { BORDER_KINDS, NAME_EFFECTS } from '@ValenceContracts/schemas/ProfileLook';
-import { LETTER_FONTS, PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-import { LOOK_COLOURS } from '@ValenceClient/profiles/LOOK_COLOURS';
-import { themeEndFor } from '@ValenceClient/profiles/themeEndFor';
-import { FaceEditor } from '@ValenceScreens/components/FaceEditor/FaceEditor';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import { LETTER_FONT_LOOKS } from '@ValenceScreens/library/LETTER_FONT_LOOKS';
-import { faceOfDraft } from '@ValenceScreens/components/ProfileStudio/faceOfDraft';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { ChevronLeft as BackIcon, Palette as ThemeIcon } from "@keyline-icons/react";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { AvatarBorder } from "@ValenceLabs/core/components/AvatarBorder/AvatarBorder";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ChoiceTile } from "@ValenceLabs/core/components/ChoiceTile/ChoiceTile";
+import { ColourInput } from "@ValenceLabs/core/components/ColourInput/ColourInput";
+import { GradientTile } from "@ValenceLabs/core/components/GradientTile/GradientTile";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { StyledName } from "@ValenceLabs/core/components/StyledName/StyledName";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { BORDER_KINDS, NAME_EFFECTS } from "@ValenceContracts/schemas/ProfileLook";
+import { LETTER_FONTS, PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import { LOOK_COLOURS } from "@ValenceClient/profiles/LOOK_COLOURS";
+import { themeEndFor } from "@ValenceClient/profiles/themeEndFor";
+import { FaceEditor } from "@ValenceScreens/components/FaceEditor/FaceEditor";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import { LETTER_FONT_LOOKS } from "@ValenceScreens/library/LETTER_FONT_LOOKS";
+import { faceOfDraft } from "@ValenceScreens/components/ProfileStudio/faceOfDraft";
+import { t } from "@ValenceI18n/t";
 import type {
   BorderKind,
   NameEffect,
   NameStyle,
   ProfileBorder,
-} from '@ValenceContracts/schemas/ProfileLook';
-import type { ProfileStudioProps } from './ProfileStudio.types';
+} from "@ValenceContracts/schemas/ProfileLook";
+import type { ProfileStudioProps } from "./ProfileStudio.types";
 
-const NO_BORDER = 'none' as const;
+const NO_BORDER = "none" as const;
 
 /**
  * Where somebody dresses their profile up, in the account's sidebar in place of its list: their
@@ -56,12 +56,12 @@ const ProfileStudio = ({
   onReset,
   onBack,
 }: ProfileStudioProps) => {
-  const [opened, setOpened] = useState<'border' | 'name' | null>(null);
+  const [opened, setOpened] = useState<"border" | "name" | null>(null);
   const [isChoosingPicture, setIsChoosingPicture] = useState(false);
   const { look } = draft;
   const face = faceOfDraft(profile, draft);
   const border: ProfileBorder = look.border ?? {
-    kind: 'ring',
+    kind: "ring",
     colour: profile.colour,
     to: LOOK_COLOURS.light,
   };
@@ -69,27 +69,27 @@ const ProfileStudio = ({
     font: PLUS_JAKARTA_SANS_AS_STORED,
     colour: profile.colour,
     to: null,
-    effect: 'none',
+    effect: "none",
   };
   const font = LETTER_FONT_LOOKS[nameStyle.font];
-  const hasOwnPicture = face.profile.avatar.kind !== 'initial';
+  const hasOwnPicture = face.profile.avatar.kind !== "initial";
 
   const borderNames: Record<typeof NO_BORDER | BorderKind, string> = {
-    none: t('common.none'),
-    ring: t('screens.profileStudio.borders.ring'),
-    gradient: t('screens.faceEditor.letterStudio.gradient'),
-    glow: t('screens.profileStudio.effects.glow'),
-    dashed: t('screens.profileStudio.borders.dashed'),
-    double: t('screens.profileStudio.borders.double'),
+    none: t("common.none"),
+    ring: t("screens.profileStudio.borders.ring"),
+    gradient: t("screens.faceEditor.letterStudio.gradient"),
+    glow: t("screens.profileStudio.effects.glow"),
+    dashed: t("screens.profileStudio.borders.dashed"),
+    double: t("screens.profileStudio.borders.double"),
   };
   const effectNames: Record<NameEffect, string> = {
-    none: t('common.none'),
-    glow: t('screens.profileStudio.effects.glow'),
-    shadow: t('common.shadow'),
-    outline: t('common.outline'),
+    none: t("common.none"),
+    glow: t("screens.profileStudio.effects.glow"),
+    shadow: t("common.shadow"),
+    outline: t("common.outline"),
   };
 
-  const toggle = (part: 'border' | 'name') => {
+  const toggle = (part: "border" | "name") => {
     setOpened(opened === part ? null : part);
   };
 
@@ -101,28 +101,28 @@ const ProfileStudio = ({
           size="sm"
           shape="pill"
           icon={BackIcon}
-          label={t('common.back')}
+          label={t("common.back")}
           onClick={onBack}
         />
-        <h2 className="m-0 text-sm font-semibold text-text">{t('phone.theAccount.editProfile')}</h2>
+        <h2 className="m-0 text-sm font-semibold text-text">{t("phone.theAccount.editProfile")}</h2>
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 pb-4">
-        <Section title={t('screens.profileStudio.avatarAndBorder')}>
+        <Section title={t("screens.profileStudio.avatarAndBorder")}>
           <div className="grid grid-cols-2 gap-3">
             <ChoiceTile
-              label={t('common.changePicture')}
+              label={t("common.changePicture")}
               onClick={() => {
                 setIsChoosingPicture(true);
               }}
               {...(hasOwnPicture
                 ? {
-                    removeLabel: t('screens.adminArea.linkedServersPanel.removeThePicture'),
+                    removeLabel: t("screens.adminArea.linkedServersPanel.removeThePicture"),
                     onRemove: () => {
                       onDraft({
                         ...draft,
                         face: {
-                          avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+                          avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
                           photo: null,
                           colour: face.profile.colour,
                         },
@@ -142,22 +142,22 @@ const ProfileStudio = ({
             </ChoiceTile>
 
             <ChoiceTile
-              label={t('screens.profileStudio.changeBorder')}
+              label={t("screens.profileStudio.changeBorder")}
               onClick={() => {
-                toggle('border');
+                toggle("border");
               }}
               {...(look.border === null
                 ? {}
                 : {
-                    removeLabel: t('screens.profileStudio.removeBorder'),
+                    removeLabel: t("screens.profileStudio.removeBorder"),
                     onRemove: () => {
                       onDraft({ ...draft, look: { ...look, border: null } });
                     },
                   })}
             >
               <AvatarBorder
-                kind={look.border?.kind ?? 'dashed'}
-                colour={look.border === null ? 'var(--color-muted)' : border.colour}
+                kind={look.border?.kind ?? "dashed"}
+                colour={look.border === null ? "var(--color-muted)" : border.colour}
                 to={border.to}
                 className="size-20"
               >
@@ -167,11 +167,11 @@ const ProfileStudio = ({
           </div>
 
           <AnimatedHeight>
-            {opened === 'border' ? (
+            {opened === "border" ? (
               <div className="flex flex-col gap-4 pt-1">
                 <RadioGroup
                   look="pictures"
-                  label={t('screens.profileStudio.border')}
+                  label={t("screens.profileStudio.border")}
                   hideLabel
                   value={look.border?.kind ?? NO_BORDER}
                   onValueChange={(next) => {
@@ -208,10 +208,10 @@ const ProfileStudio = ({
 
                 <div className="flex items-center gap-5">
                   {[
-                    { key: 'colour', label: t('common.colour'), value: border.colour },
+                    { key: "colour", label: t("common.colour"), value: border.colour },
                     {
-                      key: 'to',
-                      label: t('screens.profileStudio.secondColour'),
+                      key: "to",
+                      label: t("screens.profileStudio.secondColour"),
                       value: border.to,
                     },
                   ].map((end) => (
@@ -227,7 +227,7 @@ const ProfileStudio = ({
                             look: {
                               ...look,
                               border:
-                                end.key === 'colour'
+                                end.key === "colour"
                                   ? { ...border, colour: next }
                                   : { ...border, to: next },
                             },
@@ -245,17 +245,17 @@ const ProfileStudio = ({
           </AnimatedHeight>
         </Section>
 
-        <Section title={t('screens.profileStudio.nameStyle')}>
+        <Section title={t("screens.profileStudio.nameStyle")}>
           <ChoiceTile
-            label={t('screens.profileStudio.changeNameStyle')}
+            label={t("screens.profileStudio.changeNameStyle")}
             shape="wide"
             onClick={() => {
-              toggle('name');
+              toggle("name");
             }}
             {...(look.nameStyle === null
               ? {}
               : {
-                  removeLabel: t('screens.profileStudio.removeNameStyle'),
+                  removeLabel: t("screens.profileStudio.removeNameStyle"),
                   onRemove: () => {
                     onDraft({ ...draft, look: { ...look, nameStyle: null } });
                   },
@@ -274,11 +274,11 @@ const ProfileStudio = ({
           </ChoiceTile>
 
           <AnimatedHeight>
-            {opened === 'name' ? (
+            {opened === "name" ? (
               <div className="flex flex-col gap-4 pt-1">
                 <RadioGroup
                   look="cards"
-                  label={t('common.font')}
+                  label={t("common.font")}
                   hideLabel
                   value={nameStyle.font}
                   onValueChange={(next) => {
@@ -305,7 +305,7 @@ const ProfileStudio = ({
                             className="flex items-center justify-center text-xl text-text"
                             style={{ fontFamily: shown.family, fontWeight: shown.weight }}
                           >
-                            {t('phone.aReader.aReadingLook.sample')}
+                            {t("phone.aReader.aReadingLook.sample")}
                           </span>
                         }
                       />
@@ -314,10 +314,10 @@ const ProfileStudio = ({
                 </RadioGroup>
 
                 <ToggleGroup
-                  label={t('screens.profileStudio.paint')}
+                  label={t("screens.profileStudio.paint")}
                   size="sm"
                   fill
-                  value={nameStyle.to === null ? 'one' : 'gradient'}
+                  value={nameStyle.to === null ? "one" : "gradient"}
                   onValueChange={(next) => {
                     onDraft({
                       ...draft,
@@ -325,20 +325,20 @@ const ProfileStudio = ({
                         ...look,
                         nameStyle: {
                           ...nameStyle,
-                          to: next === 'gradient' ? LOOK_COLOURS.light : null,
+                          to: next === "gradient" ? LOOK_COLOURS.light : null,
                         },
                       },
                     });
                   }}
                 >
-                  <Toggle value="one">{t('screens.profileStudio.oneColour')}</Toggle>
-                  <Toggle value="gradient">{t('screens.faceEditor.letterStudio.gradient')}</Toggle>
+                  <Toggle value="one">{t("screens.profileStudio.oneColour")}</Toggle>
+                  <Toggle value="gradient">{t("screens.faceEditor.letterStudio.gradient")}</Toggle>
                 </ToggleGroup>
 
                 <div className="grid grid-cols-2 gap-2">
                   <ColourInput
                     size="sm"
-                    aria-label={t('common.colour')}
+                    aria-label={t("common.colour")}
                     value={nameStyle.colour}
                     onValueChange={(colour) => {
                       onDraft({ ...draft, look: { ...look, nameStyle: { ...nameStyle, colour } } });
@@ -347,7 +347,7 @@ const ProfileStudio = ({
                   {nameStyle.to === null ? null : (
                     <ColourInput
                       size="sm"
-                      aria-label={t('screens.profileStudio.secondColour')}
+                      aria-label={t("screens.profileStudio.secondColour")}
                       value={nameStyle.to}
                       onValueChange={(to) => {
                         onDraft({ ...draft, look: { ...look, nameStyle: { ...nameStyle, to } } });
@@ -357,7 +357,7 @@ const ProfileStudio = ({
                 </div>
 
                 <ToggleGroup
-                  label={t('screens.profileStudio.effect')}
+                  label={t("screens.profileStudio.effect")}
                   size="sm"
                   fill
                   value={nameStyle.effect}
@@ -381,7 +381,7 @@ const ProfileStudio = ({
         </Section>
 
         <Section
-          title={t('common.theme')}
+          title={t("common.theme")}
           {...(look.theme === null
             ? {}
             : {
@@ -393,7 +393,7 @@ const ProfileStudio = ({
                       onDraft({ ...draft, look: { ...look, theme: null } });
                     }}
                   >
-                    {t('common.forget')}
+                    {t("common.forget")}
                   </Button>
                 ),
               })}
@@ -401,7 +401,7 @@ const ProfileStudio = ({
           <div className="grid grid-cols-2 gap-3">
             {look.theme === null ? (
               <ChoiceTile
-                label={t('screens.profileStudio.addTheme')}
+                label={t("screens.profileStudio.addTheme")}
                 showsLabel
                 icon={ThemeIcon}
                 onClick={() => {
@@ -419,8 +419,8 @@ const ProfileStudio = ({
                 className="col-span-2 aspect-[2/1]"
                 from={look.theme.from}
                 to={look.theme.to}
-                fromLabel={t('screens.profileStudio.topColour')}
-                toLabel={t('screens.profileStudio.bottomColour')}
+                fromLabel={t("screens.profileStudio.topColour")}
+                toLabel={t("screens.profileStudio.bottomColour")}
                 onChange={(from, to) => {
                   onDraft({ ...draft, look: { ...look, theme: { from, to } } });
                 }}
@@ -432,13 +432,13 @@ const ProfileStudio = ({
 
       {isChanged ? (
         <div className="mx-3 mb-3 flex flex-col gap-2 rounded-[calc(20px*var(--round))] bg-raised p-3 shadow-lg [corner-shape:round]">
-          <p className="m-0 text-xs font-medium text-text">{t('screens.profileStudio.unsaved')}</p>
+          <p className="m-0 text-xs font-medium text-text">{t("screens.profileStudio.unsaved")}</p>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" size="sm" onClick={onReset} disabled={isSaving}>
-              {t('screens.jobRunner.describeJobGroup.reset')}
+              {t("screens.jobRunner.describeJobGroup.reset")}
             </Button>
             <Button variant="primary" size="sm" onClick={onSave} loading={isSaving}>
-              {t('common.saveChanges')}
+              {t("common.saveChanges")}
             </Button>
           </div>
         </div>
@@ -460,6 +460,6 @@ const ProfileStudio = ({
   );
 };
 
-ProfileStudio.displayName = 'ProfileStudio';
+ProfileStudio.displayName = "ProfileStudio";
 
 export { ProfileStudio };

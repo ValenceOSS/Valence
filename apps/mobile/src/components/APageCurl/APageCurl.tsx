@@ -1,9 +1,9 @@
-import { requireNativeView } from 'expo';
-import { APageTurner } from '@ValenceMobile/components/APageTurner/APageTurner';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import type { APageCurlProps, NativePageCurlProps } from './APageCurl.types';
+import { requireNativeView } from "expo";
+import { APageTurner } from "@ValenceMobile/components/APageTurner/APageTurner";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import type { APageCurlProps, NativePageCurlProps } from "./APageCurl.types";
 
-const TheBook = requireNativeView<NativePageCurlProps>('ValencePageCurl');
+const TheBook = requireNativeView<NativePageCurlProps>("ValencePageCurl");
 
 /**
  * Pages that turn as a printed book's do, curling from whichever corner the finger took hold of,
@@ -43,6 +43,6 @@ const APageCurl = ({ onTurn, onPaper, ...rest }: APageCurlProps) =>
     <APageTurner {...rest} onTurn={onTurn} onPaper={onPaper} />
   );
 
-APageCurl.displayName = 'APageCurl';
+APageCurl.displayName = "APageCurl";
 
 export { APageCurl };

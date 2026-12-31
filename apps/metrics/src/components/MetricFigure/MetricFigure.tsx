@@ -1,4 +1,4 @@
-import type { MetricFigureProps } from './MetricFigure.types';
+import type { MetricFigureProps } from "./MetricFigure.types";
 
 /**
  * One headline figure, drawn on a plain rounded surface with no frame: what it is, the number
@@ -18,6 +18,6 @@ const MetricFigure = ({ label, value, detail }: MetricFigureProps) => (
   </div>
 );
 
-MetricFigure.displayName = 'MetricFigure';
+MetricFigure.displayName = "MetricFigure";
 
 export { MetricFigure };

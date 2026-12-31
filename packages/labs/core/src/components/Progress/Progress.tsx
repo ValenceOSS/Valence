@@ -1,19 +1,19 @@
-import { Progress as BaseProgress } from '@base-ui/react/progress';
-import type { ProgressProps } from './Progress.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import './progress.css';
-import { progressFillStyles } from './progressFillStyles';
-import { progressRestStyles } from './progressRestStyles';
-import { progressStyles } from './progressStyles';
-import { progressTrackStyles } from './progressTrackStyles';
+import { Progress as BaseProgress } from "@base-ui/react/progress";
+import type { ProgressProps } from "./Progress.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import "./progress.css";
+import { progressFillStyles } from "./progressFillStyles";
+import { progressRestStyles } from "./progressRestStyles";
+import { progressStyles } from "./progressStyles";
+import { progressTrackStyles } from "./progressTrackStyles";
 
 /** Shows how far through long-running work something is, or slides along the track while the total isn't known yet. */
 const Progress = ({
-  shape = 'bar',
+  shape = "bar",
   label,
   value,
   max = 100,
-  tone = 'primary',
+  tone = "primary",
   thin = false,
   full = false,
   showLabel = false,
@@ -32,8 +32,8 @@ const Progress = ({
       className={cn(progressStyles({ tone, shape, full: wide }), className)}
       data-tone={tone}
       data-shape={shape}
-      data-thin={thin ? '' : undefined}
-      data-full={wide ? '' : undefined}
+      data-thin={thin ? "" : undefined}
+      data-full={wide ? "" : undefined}
     >
       {showLabel || showValue ? (
         <div className="flex items-baseline justify-between gap-3 text-[13px] leading-[18px]">
@@ -49,7 +49,7 @@ const Progress = ({
       ) : null}
       <BaseProgress.Track className={cn(progressTrackStyles({ shape, thin }))}>
         <BaseProgress.Indicator className={cn(progressFillStyles({ shape, known }))} />
-        {shape === 'bar' ? null : (
+        {shape === "bar" ? null : (
           <span className={cn(progressRestStyles({ thin, gone: complete || !known }))} />
         )}
       </BaseProgress.Track>
@@ -57,6 +57,6 @@ const Progress = ({
     </BaseProgress.Root>
   );
 };
-Progress.displayName = 'Progress';
+Progress.displayName = "Progress";
 
 export { Progress };

@@ -1,12 +1,12 @@
-import { cn } from '@ValenceUI/cn';
-import type { PhoneShotProps } from './PhoneShot.types';
+import { cn } from "@ValenceUI/cn";
+import type { PhoneShotProps } from "./PhoneShot.types";
 
-const FRAME = '/devices/iphone-silver.png';
+const FRAME = "/devices/iphone-silver.png";
 
-const SHADOW = 'drop-shadow-[0_24px_48px_color-mix(in_oklab,black_45%,transparent)]';
+const SHADOW = "drop-shadow-[0_24px_48px_color-mix(in_oklab,black_45%,transparent)]";
 
 const EASE =
-  'motion-safe:delay-[700ms] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]';
+  "motion-safe:delay-[700ms] motion-safe:duration-[900ms] motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)]";
 
 /**
  * The phone app in a silver iPhone, rising into place a moment after the Mac app.
@@ -20,12 +20,12 @@ const PhoneShot = ({ isShown, screen, isFramed = true, className }: PhoneShotPro
   <div
     aria-hidden
     className={cn(
-      'relative motion-safe:transition-[opacity,translate]',
-      isFramed ? 'aspect-[448/916]' : 'aspect-[1034/2181]',
+      "relative motion-safe:transition-[opacity,translate]",
+      isFramed ? "aspect-[448/916]" : "aspect-[1034/2181]",
       EASE,
       isShown
-        ? 'translate-y-0 opacity-100'
-        : 'translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100',
+        ? "translate-y-0 opacity-100"
+        : "translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100",
       className,
     )}
   >
@@ -43,11 +43,11 @@ const PhoneShot = ({ isShown, screen, isFramed = true, className }: PhoneShotPro
           width={448}
           height={916}
           draggable={false}
-          className={cn('pointer-events-none absolute inset-0 size-full select-none', SHADOW)}
+          className={cn("pointer-events-none absolute inset-0 size-full select-none", SHADOW)}
         />
       </>
     ) : (
-      <div className={cn('absolute inset-0', SHADOW)}>
+      <div className={cn("absolute inset-0", SHADOW)}>
         <img
           src={screen}
           alt=""
@@ -62,6 +62,6 @@ const PhoneShot = ({ isShown, screen, isFramed = true, className }: PhoneShotPro
   </div>
 );
 
-PhoneShot.displayName = 'PhoneShot';
+PhoneShot.displayName = "PhoneShot";
 
 export { PhoneShot };

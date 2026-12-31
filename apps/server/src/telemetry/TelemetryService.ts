@@ -1,7 +1,7 @@
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { TelemetryPreview } from '@ValenceContracts/schemas/TelemetryPreview';
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { TelemetryPreview } from "@ValenceContracts/schemas/TelemetryPreview";
 
-type TelemetrySent = 'sent' | 'heldOff' | 'failed';
+type TelemetrySent = "sent" | "heldOff" | "failed";
 
 type TelemetryService = {
   isHeldOffByEnvironment: boolean;

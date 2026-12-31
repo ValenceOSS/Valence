@@ -1,4 +1,4 @@
-import { inSeasonOrder } from './inSeasonOrder';
+import { inSeasonOrder } from "./inSeasonOrder";
 
 type Episode = {
   title: string;

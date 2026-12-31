@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Minus, Plus } from '@keyline-icons/react-native';
-import { durationWheels } from '@ValenceClient/screenTime/durationWheels';
-import { useGivingMoreTime } from '@ValenceClient/screenTime/useGivingMoreTime';
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { PinPad } from '@ValenceTv/components/PinPad/PinPad';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { MoreTimeProps } from './MoreTime.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { Minus, Plus } from "@keyline-icons/react-native";
+import { durationWheels } from "@ValenceClient/screenTime/durationWheels";
+import { useGivingMoreTime } from "@ValenceClient/screenTime/useGivingMoreTime";
+import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { PinPad } from "@ValenceTv/components/PinPad/PinPad";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { MoreTimeProps } from "./MoreTime.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const MOST_HOURS = 12;
 
@@ -33,14 +33,14 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
 
   return (
     <View style={styles.form}>
-      <Text style={styles.note}>{t('screens.screenTime.theOwnerCanGiveMoreTime')}</Text>
+      <Text style={styles.note}>{t("screens.screenTime.theOwnerCanGiveMoreTime")}</Text>
 
       <View style={styles.choices}>
         {giving.choices.map((each) => (
           <View key={each} style={styles.choice}>
             <Button
               label={hoursInWords(each / 60)}
-              variant={!isCustom && each === giving.minutes ? 'primary' : 'soft'}
+              variant={!isCustom && each === giving.minutes ? "primary" : "soft"}
               isWide
               onPress={() => {
                 setIsCustom(false);
@@ -51,8 +51,8 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
         ))}
         <View style={styles.choice}>
           <Button
-            label={t('screens.adminArea.addLibraryDialog.custom')}
-            variant={isCustom ? 'primary' : 'soft'}
+            label={t("screens.adminArea.addLibraryDialog.custom")}
+            variant={isCustom ? "primary" : "soft"}
             isWide
             onPress={() => {
               setIsCustom(true);
@@ -65,7 +65,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
         <View style={styles.stepper}>
           <View style={styles.step}>
             <Button
-              label={t('phone.theScreenTime.fiveMinutesLess')}
+              label={t("phone.theScreenTime.fiveMinutesLess")}
               icon={Minus}
               isIconOnly
               variant="soft"
@@ -77,7 +77,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
           <Text style={styles.length}>{hoursInWords(giving.minutes / 60)}</Text>
           <View style={styles.step}>
             <Button
-              label={t('phone.theScreenTime.fiveMinutesMore')}
+              label={t("phone.theScreenTime.fiveMinutesMore")}
               icon={Plus}
               isIconOnly
               variant="soft"
@@ -89,7 +89,7 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
         </View>
       ) : null}
 
-      <Text style={styles.note}>{t('screens.screenTime.ownersPin')}</Text>
+      <Text style={styles.note}>{t("screens.screenTime.ownersPin")}</Text>
 
       <PinPad
         value={giving.pin}
@@ -106,40 +106,40 @@ const MoreTime = ({ onCancel }: MoreTimeProps) => {
       {giving.problem === null ? null : <Text style={styles.problem}>{giving.problem}</Text>}
 
       <View style={styles.ways}>
-        <Button label={t('common.cancel')} variant="soft" isWide onPress={onCancel} />
+        <Button label={t("common.cancel")} variant="soft" isWide onPress={onCancel} />
       </View>
     </View>
   );
 };
 
-MoreTime.displayName = 'MoreTime';
+MoreTime.displayName = "MoreTime";
 
 const styles = StyleSheet.create({
-  form: { alignSelf: 'stretch', gap: tokens.space.md },
-  choices: { flexDirection: 'row', gap: tokens.space.sm },
+  form: { alignSelf: "stretch", gap: tokens.space.md },
+  choices: { flexDirection: "row", gap: tokens.space.sm },
   choice: { flex: 1 },
-  stepper: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.sm },
-  step: { flex: 1, alignItems: 'center' },
+  stepper: { flexDirection: "row", alignItems: "center", gap: tokens.space.sm },
+  step: { flex: 1, alignItems: "center" },
   length: {
     flex: 2,
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '600',
-    textAlign: 'center',
+    fontWeight: "600",
+    textAlign: "center",
   },
   note: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
     lineHeight: 32,
-    textAlign: 'center',
+    textAlign: "center",
   },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.danger,
     fontSize: tokens.type.small,
-    textAlign: 'center',
+    textAlign: "center",
   },
   ways: { gap: tokens.space.md },
 });

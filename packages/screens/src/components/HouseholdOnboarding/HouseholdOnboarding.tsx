@@ -1,58 +1,58 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Image as ImageIcon } from '@keyline-icons/react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Stepper } from '@ValenceLabs/core/components/Stepper/Stepper';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { householdQueries } from '@ValenceClient/query/householdQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { finishOnboarding, saveHousehold } from '@ValenceClient/household/fetchHousehold';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Image as ImageIcon } from "@keyline-icons/react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Stepper } from "@ValenceLabs/core/components/Stepper/Stepper";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { householdQueries } from "@ValenceClient/query/householdQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { finishOnboarding, saveHousehold } from "@ValenceClient/household/fetchHousehold";
 import {
   readGetStartedProgress,
   saveGetStartedProgress,
-} from '@ValenceClient/getStarted/getStartedProgress';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
-import { FaceEditor } from '@ValenceScreens/components/FaceEditor/FaceEditor';
-import { ProfileFace } from '@ValenceScreens/components/ProfileFace/ProfileFace';
-import { useSignInStanding } from '@ValenceScreens/passkeys/useSignInStanding';
-import { draftOfProfile } from '@ValenceScreens/profiles/draftOfProfile';
-import { saveProfileDraft } from '@ValenceScreens/profiles/saveProfileDraft';
-import { PasskeyStep } from '@ValenceScreens/components/HouseholdOnboarding/components/PasskeyStep/PasskeyStep';
-import { PeopleStep } from '@ValenceScreens/components/HouseholdOnboarding/components/PeopleStep/PeopleStep';
-import { WelcomeToValence } from '@ValenceScreens/components/WelcomeToValence/WelcomeToValence';
-import { whatIsWrongWithTheName } from '@ValenceScreens/components/HouseholdOnboarding/whatIsWrongWithTheName';
-import type { FaceChoice } from '@ValenceScreens/components/FaceEditor/FaceEditor.types';
-import type { HouseholdOnboardingProps } from '@ValenceScreens/components/HouseholdOnboarding/HouseholdOnboarding.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceClient/getStarted/getStartedProgress";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
+import { FaceEditor } from "@ValenceScreens/components/FaceEditor/FaceEditor";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
+import { useSignInStanding } from "@ValenceScreens/passkeys/useSignInStanding";
+import { draftOfProfile } from "@ValenceScreens/profiles/draftOfProfile";
+import { saveProfileDraft } from "@ValenceScreens/profiles/saveProfileDraft";
+import { PasskeyStep } from "@ValenceScreens/components/HouseholdOnboarding/components/PasskeyStep/PasskeyStep";
+import { PeopleStep } from "@ValenceScreens/components/HouseholdOnboarding/components/PeopleStep/PeopleStep";
+import { WelcomeToValence } from "@ValenceScreens/components/WelcomeToValence/WelcomeToValence";
+import { whatIsWrongWithTheName } from "@ValenceScreens/components/HouseholdOnboarding/whatIsWrongWithTheName";
+import type { FaceChoice } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
+import type { HouseholdOnboardingProps } from "@ValenceScreens/components/HouseholdOnboarding/HouseholdOnboarding.types";
+import { t } from "@ValenceI18n/t";
 
-const STEPS = ['name', 'picture', 'people', 'passkey'] as const;
+const STEPS = ["name", "picture", "people", "passkey"] as const;
 
 const LABELS = {
-  name: t('common.name'),
-  picture: t('common.picture'),
-  people: t('common.profiles'),
-  passkey: t('screens.householdOnboarding.passkey'),
+  name: t("common.name"),
+  picture: t("common.picture"),
+  people: t("common.profiles"),
+  passkey: t("screens.householdOnboarding.passkey"),
 };
 
-const TITLE = 'text-4xl font-semibold text-text sm:text-5xl';
+const TITLE = "text-4xl font-semibold text-text sm:text-5xl";
 
 const SAYS = {
-  name: t('screens.householdOnboarding.everybodyWhoWatchesHereSharesThis'),
-  picture: t('screens.householdOnboarding.giveTheHouseholdAPictureOr'),
-  people: t('screens.householdOnboarding.whoElseWatchesHere'),
+  name: t("screens.householdOnboarding.everybodyWhoWatchesHereSharesThis"),
+  picture: t("screens.householdOnboarding.giveTheHouseholdAPictureOr"),
+  people: t("screens.householdOnboarding.whoElseWatchesHere"),
 };
 
 const PASSKEY_SAYS = {
-  reading: t('screens.householdOnboarding.aPasskeyIsOptional'),
-  mayAddAPasskey: t('screens.householdOnboarding.aPasskeyIsOptional'),
-  hasPasskey: t('screens.householdOnboarding.youHaveAPasskeyForThisAccount'),
-  needsAWayIn: t('screens.householdOnboarding.yourAccountHasNoPasswordOrPasskey'),
+  reading: t("screens.householdOnboarding.aPasskeyIsOptional"),
+  mayAddAPasskey: t("screens.householdOnboarding.aPasskeyIsOptional"),
+  hasPasskey: t("screens.householdOnboarding.youHaveAPasskeyForThisAccount"),
+  needsAWayIn: t("screens.householdOnboarding.yourAccountHasNoPasswordOrPasskey"),
 };
 
 /**
@@ -81,7 +81,7 @@ const PASSKEY_SAYS = {
  */
 const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOnboardingProps) => {
   const cache = useQueryClient();
-  const [step, setStep] = useState<(typeof STEPS)[number]>('name');
+  const [step, setStep] = useState<(typeof STEPS)[number]>("name");
   const [called, setCalled] = useState(household.name);
   const [wrong, setWrong] = useState<string | null>(null);
   const [face, setFace] = useState<FaceChoice | null>(null);
@@ -125,13 +125,13 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
     setIsSaving(false);
 
     if (saved === null) {
-      setWrong(t('screens.householdOnboarding.thatNameCouldNotBeSaved'));
+      setWrong(t("screens.householdOnboarding.thatNameCouldNotBeSaved"));
 
       return;
     }
 
     await readEverybodyAgain();
-    goTo('picture');
+    goTo("picture");
   };
 
   const keepTheFace = async (choice: FaceChoice): Promise<void> => {
@@ -173,11 +173,11 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
       return;
     }
 
-    if (standing !== 'hasPasskey') {
+    if (standing !== "hasPasskey") {
       const progress = readGetStartedProgress(accountId);
 
       saveGetStartedProgress(accountId, {
-        skipped: [...new Set([...progress.skipped, 'passkey'])],
+        skipped: [...new Set([...progress.skipped, "passkey"])],
       });
     }
 
@@ -206,19 +206,19 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
         <Stepper
-          label={t('screens.householdOnboarding.settingUp')}
+          label={t("screens.householdOnboarding.settingUp")}
           steps={STEPS.map((value) => ({ value, label: LABELS[value] }))}
           current={step}
           shape="bar"
-          stepText={(number, total) => t('common.stepNumberOfTotal', { number, total })}
+          stepText={(number, total) => t("common.stepNumberOfTotal", { number, total })}
           className="w-full"
         />
 
         <header className="flex flex-col gap-3">
-          <h1 className={TITLE}>{t('server.email.composeLinkEmail.setUpYourAccount')}</h1>
+          <h1 className={TITLE}>{t("server.email.composeLinkEmail.setUpYourAccount")}</h1>
 
           <p className="text-base text-muted">
-            {step === 'passkey' ? PASSKEY_SAYS[standing] : SAYS[step]}
+            {step === "passkey" ? PASSKEY_SAYS[standing] : SAYS[step]}
           </p>
         </header>
 
@@ -232,7 +232,7 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
             transition={revealTransition(prefersReducedMotion)}
             className="w-full"
           >
-            {step === 'name' ? (
+            {step === "name" ? (
               <form
                 noValidate
                 className="flex flex-col items-start gap-5"
@@ -242,9 +242,9 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                 }}
               >
                 <Field
-                  label={t('screens.accountArea.profileSettings.displayName')}
+                  label={t("screens.accountArea.profileSettings.displayName")}
                   description={t(
-                    'screens.householdOnboarding.yoursYourFamilysWhateverTheTelevision',
+                    "screens.householdOnboarding.yoursYourFamilysWhateverTheTelevision",
                   )}
                   className="w-full"
                   {...(wrong === null ? {} : { error: wrong })}
@@ -253,18 +253,18 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                 </Field>
 
                 <Button type="submit" variant="primary" morph={false} loading={isSaving}>
-                  {t('common.continue')}
+                  {t("common.continue")}
                 </Button>
               </form>
             ) : null}
 
-            {step === 'picture' ? (
+            {step === "picture" ? (
               <div className="flex flex-col items-start gap-5">
                 {profile === null ? null : (
                   <ProfileFace
                     profile={{
                       ...profile,
-                      name: called.trim() === '' ? profile.name : called.trim(),
+                      name: called.trim() === "" ? profile.name : called.trim(),
                       ...(face === null ? {} : { avatar: face.avatar, colour: face.colour }),
                     }}
                     pending={face?.photo ?? null}
@@ -290,8 +290,8 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                     }}
                   >
                     {face === null
-                      ? t('common.chooseAPicture')
-                      : t('screens.householdOnboarding.pickAnother')}
+                      ? t("common.chooseAPicture")
+                      : t("screens.householdOnboarding.pickAnother")}
                   </Button>
 
                   <Button
@@ -299,10 +299,10 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                     morph={false}
                     disabled={isSaving}
                     onClick={() => {
-                      goTo('people');
+                      goTo("people");
                     }}
                   >
-                    {face === null ? t('common.notNow') : t('common.continue')}
+                    {face === null ? t("common.notNow") : t("common.continue")}
                   </Button>
                 </div>
 
@@ -322,15 +322,15 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
               </div>
             ) : null}
 
-            {step === 'people' ? (
+            {step === "people" ? (
               <PeopleStep
                 onDone={() => {
-                  goTo('passkey');
+                  goTo("passkey");
                 }}
               />
             ) : null}
 
-            {step === 'passkey' ? (
+            {step === "passkey" ? (
               <PasskeyStep
                 isFinishing={isSaving}
                 onFinish={() => {
@@ -347,10 +347,10 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
             size="sm"
             morph={false}
             onClick={() => {
-              goTo(STEPS[at - 1] ?? 'name');
+              goTo(STEPS[at - 1] ?? "name");
             }}
           >
-            {t('common.back')}
+            {t("common.back")}
           </Button>
         )}
       </div>
@@ -358,6 +358,6 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
   );
 };
 
-HouseholdOnboarding.displayName = 'HouseholdOnboarding';
+HouseholdOnboarding.displayName = "HouseholdOnboarding";
 
 export { HouseholdOnboarding };

@@ -1,4 +1,4 @@
-import type { CatalogueShelf } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueShelf } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type AskableMusicShelfProps = {
   shelf: CatalogueShelf;

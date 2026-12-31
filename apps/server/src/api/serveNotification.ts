@@ -10,15 +10,15 @@ import {
   forgetPhoneRoute,
   readDeliveryRoute,
   NOTIFICATION_PAGE,
-} from '@ValenceServer/routes/NotificationRoute';
+} from "@ValenceServer/routes/NotificationRoute";
 import {
   DEFAULT_NOTIFICATION_PREFERENCE,
   NOTIFICATION_EVENTS,
-} from '@ValenceContracts/schemas/Notification';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { isPublicWebAddress } from '@ValenceServer/live/isPublicWebAddress';
+} from "@ValenceContracts/schemas/Notification";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { isPublicWebAddress } from "@ValenceServer/live/isPublicWebAddress";
 
 /**
  * Registers the notification endpoints.
@@ -54,7 +54,7 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const whose = await whoseFor(context.req.raw.headers);
 
     if (whose === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     return context.json(
@@ -70,10 +70,10 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const whose = await whoseFor(context.req.raw.headers);
 
     if (whose === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { id } = context.req.valid('json');
+    const { id } = context.req.valid("json");
 
     await notifications.markRead(whose, id);
 
@@ -84,10 +84,10 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const whose = await whoseFor(context.req.raw.headers);
 
     if (whose === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const { id } = context.req.valid('json');
+    const { id } = context.req.valid("json");
 
     await notifications.clear(whose, id);
 
@@ -98,7 +98,7 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
     const stored = await notifications.readPreferences(account.id);
@@ -123,10 +123,10 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await notifications.writePreference(account.id, context.req.valid('json'));
+    await notifications.writePreference(account.id, context.req.valid("json"));
 
     return context.body(null, 204);
   });
@@ -135,16 +135,16 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const subscription = context.req.valid('json');
+    const subscription = context.req.valid("json");
 
     if (
-      !subscription.endpoint.startsWith('https://') ||
+      !subscription.endpoint.startsWith("https://") ||
       !(await isPublicWebAddress(subscription.endpoint))
     ) {
-      return context.json(refuse('error.common.thisLinkDoesNotWork'), 400);
+      return context.json(refuse("error.common.thisLinkDoesNotWork"), 400);
     }
 
     await notifications.addPushEndpoint(account.id, subscription);
@@ -156,10 +156,10 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await notifications.removePushEndpoint(account.id, context.req.valid('json').endpoint);
+    await notifications.removePushEndpoint(account.id, context.req.valid("json").endpoint);
 
     return context.body(null, 204);
   });
@@ -168,10 +168,10 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const whose = await whoseFor(context.req.raw.headers);
 
     if (whose === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await notifications.addPhone(whose, context.req.valid('json'));
+    await notifications.addPhone(whose, context.req.valid("json"));
 
     return context.body(null, 204);
   });
@@ -180,10 +180,10 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const account = await readAccount(context.req.raw.headers);
 
     if (account === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    await notifications.removePhone(account.id, context.req.valid('json').token);
+    await notifications.removePhone(account.id, context.req.valid("json").token);
 
     return context.body(null, 204);
   });
@@ -192,13 +192,13 @@ const serveNotification = (app: OpenAPIHono, context: AppContext): void => {
     const whose = await whoseFor(context.req.raw.headers);
 
     if (whose === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 401);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 401);
     }
 
-    const delivery = pushDeliveries.read(context.req.valid('param').deliveryId, whose);
+    const delivery = pushDeliveries.read(context.req.valid("param").deliveryId, whose);
 
     return delivery === null
-      ? context.json(refuse('error.notifications.noSuchDelivery'), 404)
+      ? context.json(refuse("error.notifications.noSuchDelivery"), 404)
       : context.json(delivery, 200);
   });
 };

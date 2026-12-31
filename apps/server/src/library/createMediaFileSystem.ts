@@ -1,8 +1,8 @@
-import { accessProblemOf } from '@ValenceServer/library/unreadable/accessProblemOf';
-import { problemOfUnreadablePath } from '@ValenceServer/library/unreadable/problemOfUnreadablePath';
-import { readFile, readdir, realpath, stat } from 'node:fs/promises';
-import { join } from 'node:path';
-import type { MediaFileSystem, ScanFindings, ScannedFile } from './scanLibrary';
+import { accessProblemOf } from "@ValenceServer/library/unreadable/accessProblemOf";
+import { problemOfUnreadablePath } from "@ValenceServer/library/unreadable/problemOfUnreadablePath";
+import { readFile, readdir, realpath, stat } from "node:fs/promises";
+import { join } from "node:path";
+import type { MediaFileSystem, ScanFindings, ScannedFile } from "./scanLibrary";
 
 const MAX_DEPTH = 12;
 
@@ -18,7 +18,7 @@ const LARGEST_TEXT = 1_000_000;
  * @param error - What the filesystem threw.
  * @returns Whether it amounts to "there is nothing here".
  */
-const meansItIsGone = (error: NodeJS.ErrnoException): boolean => error.code === 'ENOENT';
+const meansItIsGone = (error: NodeJS.ErrnoException): boolean => error.code === "ENOENT";
 
 /**
  * Nothing found, and nothing that failed.
@@ -77,7 +77,7 @@ const walk = async (root: string, depth: number, seen: Set<string>): Promise<Sca
       (error: NodeJS.ErrnoException) => ({ error }),
     );
 
-    if (!('details' in looked)) {
+    if (!("details" in looked)) {
       if (!meansItIsGone(looked.error)) {
         unreadable.push(path);
       }
@@ -134,7 +134,7 @@ const walkInto = async (path: string, depth: number, seen: Set<string>): Promise
     (error: NodeJS.ErrnoException) => ({ error }),
   );
 
-  if (!('real' in resolved)) {
+  if (!("real" in resolved)) {
     return meansItIsGone(resolved.error) ? nothing() : { files: [], unreadable: [path] };
   }
 
@@ -164,7 +164,7 @@ const createMediaFileSystem = (): MediaFileSystem => ({
       return null;
     }
 
-    return readFile(path, 'utf8').catch(() => null);
+    return readFile(path, "utf8").catch(() => null);
   },
 });
 

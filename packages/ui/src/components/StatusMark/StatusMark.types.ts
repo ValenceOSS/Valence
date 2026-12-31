@@ -1,4 +1,4 @@
-type StatusMarkState = 'loading' | 'idle' | 'progress' | 'done' | 'cancelled' | 'failed';
+type StatusMarkState = "loading" | "idle" | "progress" | "done" | "cancelled" | "failed";
 
 type StatusMarkProps = {
   state: StatusMarkState;

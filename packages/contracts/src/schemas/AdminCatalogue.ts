@@ -1,24 +1,24 @@
-import { z } from 'zod';
-import { MediaRequestKindSchema, RequesterSchema } from './MediaRequest';
+import { z } from "zod";
+import { MediaRequestKindSchema, RequesterSchema } from "./MediaRequest";
 
-const CATALOGUE_TABS = ['films', 'shows', 'anime', 'music', 'books'] as const;
+const CATALOGUE_TABS = ["films", "shows", "anime", "music", "books"] as const;
 
 const CatalogueTabSchema = z.enum(CATALOGUE_TABS);
 
 const TITLE_STATUSES = [
-  'library',
-  'downloading',
-  'queued',
-  'missing',
-  'toApprove',
-  'failed',
-  'gone',
-  'notFollowed',
+  "library",
+  "downloading",
+  "queued",
+  "missing",
+  "toApprove",
+  "failed",
+  "gone",
+  "notFollowed",
 ] as const;
 
 const TitleStatusSchema = z.enum(TITLE_STATUSES);
 
-const CATALOGUE_ART_KINDS = ['media', 'album', 'artist', 'book'] as const;
+const CATALOGUE_ART_KINDS = ["media", "album", "artist", "book"] as const;
 
 const CatalogueArtSchema = z.object({
   kind: z.enum(CATALOGUE_ART_KINDS),

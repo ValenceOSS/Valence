@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { GifPicker } from '@ValenceLabs/core/components/GifPicker/GifPicker';
-import { gifQueries } from '@ValenceClient/query/gifQueries';
-import { useSettledValue } from '@ValenceClient/profiles/useSettledValue';
-import { t } from '@ValenceI18n/t';
-import type { GifSearchProps } from './GifSearch.types';
+import { useState } from "react";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { GifPicker } from "@ValenceLabs/core/components/GifPicker/GifPicker";
+import { gifQueries } from "@ValenceClient/query/gifQueries";
+import { useSettledValue } from "@ValenceClient/profiles/useSettledValue";
+import { t } from "@ValenceI18n/t";
+import type { GifSearchProps } from "./GifSearch.types";
 
 const SETTLES_AFTER = 300;
 
@@ -19,7 +19,7 @@ const GifSearch = ({ onPick }: GifSearchProps) => {
   const settled = useSettledValue(query, SETTLES_AFTER);
   const categories = useQuery(gifQueries.categories());
   const found = useInfiniteQuery({
-    ...gifQueries.search(settled ?? ''),
+    ...gifQueries.search(settled ?? ""),
     enabled: settled !== null,
   });
   const gifs = found.data?.pages.flatMap((page) => page.gifs) ?? null;
@@ -45,16 +45,16 @@ const GifSearch = ({ onPick }: GifSearchProps) => {
         }
       }}
       labels={{
-        search: t('screens.faceEditor.gifs.searchKlipy'),
-        trending: t('screens.faceEditor.gifs.trending'),
-        nothingFound: t('screens.faceEditor.gifs.nothingFound'),
-        more: t('common.showMore'),
-        unreachable: t('error.gifs.unreachable'),
+        search: t("screens.faceEditor.gifs.searchKlipy"),
+        trending: t("screens.faceEditor.gifs.trending"),
+        nothingFound: t("screens.faceEditor.gifs.nothingFound"),
+        more: t("common.showMore"),
+        unreachable: t("error.gifs.unreachable"),
       }}
     />
   );
 };
 
-GifSearch.displayName = 'GifSearch';
+GifSearch.displayName = "GifSearch";
 
 export { GifSearch };

@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react';
-import type { AvatarBorderKind } from './AvatarBorder.types';
+import type { CSSProperties } from "react";
+import type { AvatarBorderKind } from "./AvatarBorder.types";
 
 /**
  * How a border of a kind is painted around a round picture, in the colours chosen: a solid ring, a
@@ -13,26 +13,26 @@ import type { AvatarBorderKind } from './AvatarBorder.types';
  */
 const borderPaint = (kind: AvatarBorderKind | null, colour: string, to: string): CSSProperties => {
   switch (kind) {
-    case 'ring':
-      return { padding: 'var(--bw)', background: colour };
-    case 'gradient':
+    case "ring":
+      return { padding: "var(--bw)", background: colour };
+    case "gradient":
       return {
-        padding: 'var(--bw)',
+        padding: "var(--bw)",
         background: `conic-gradient(from 210deg, ${colour}, ${to}, ${colour})`,
       };
-    case 'glow':
+    case "glow":
       return {
-        padding: 'var(--bw)',
+        padding: "var(--bw)",
         background: colour,
         boxShadow: `0 0 calc(var(--bw) * 4) calc(var(--bw) / 2) ${colour}, 0 0 calc(var(--bw) * 9) ${to}`,
       };
-    case 'dashed':
-      return { outline: `var(--bw) dashed ${colour}`, outlineOffset: 'var(--bw)' };
-    case 'double':
+    case "dashed":
+      return { outline: `var(--bw) dashed ${colour}`, outlineOffset: "var(--bw)" };
+    case "double":
       return {
         boxShadow: `0 0 0 var(--bw) ${colour}`,
         outline: `var(--bw) solid ${to}`,
-        outlineOffset: 'calc(var(--bw) * 2)',
+        outlineOffset: "calc(var(--bw) * 2)",
       };
     case null:
       return {};

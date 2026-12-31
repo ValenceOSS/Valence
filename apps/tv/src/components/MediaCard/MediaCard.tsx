@@ -1,22 +1,22 @@
-import { useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { whereItFalls } from '@ValenceClient/library/whereItFalls';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { ProgressLine } from '@ValenceTv/components/ProgressLine/ProgressLine';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { CornerPill } from '@ValenceTv/components/CornerPill/CornerPill';
-import { cardSizes } from './cardSizes';
-import { inkFor } from '@ValenceClient/library/inkFor';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { LETTER_INKS } from '@ValenceNative/library/LETTER_INKS';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MediaCardProps, MediaCardShape } from './MediaCard.types';
-import { t } from '@ValenceI18n/t';
-import { Shade } from '@ValenceTv/components/Shade/Shade';
-import { GrowsWhenLeftAlone } from '@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useMemo, useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { whereItFalls } from "@ValenceClient/library/whereItFalls";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { CornerPill } from "@ValenceTv/components/CornerPill/CornerPill";
+import { cardSizes } from "./cardSizes";
+import { inkFor } from "@ValenceClient/library/inkFor";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MediaCardProps, MediaCardShape } from "./MediaCard.types";
+import { t } from "@ValenceI18n/t";
+import { Shade } from "@ValenceTv/components/Shade/Shade";
+import { GrowsWhenLeftAlone } from "@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * Which of a title's pictures suits a card of this shape, falling back to the other where it has
@@ -34,9 +34,9 @@ const pictureFor = (
   isOfTitle: boolean,
 ): string | null => {
   const [first, second] =
-    shape === 'wide' ? (['backdrop', 'poster'] as const) : (['poster', 'backdrop'] as const);
+    shape === "wide" ? (["backdrop", "poster"] as const) : (["poster", "backdrop"] as const);
   const has = { backdrop: media.hasBackdrop, poster: media.hasPoster };
-  const options = { isOfTitle, size: shape === 'wide' ? ('medium' as const) : ('small' as const) };
+  const options = { isOfTitle, size: shape === "wide" ? ("medium" as const) : ("small" as const) };
 
   if (has[first]) {
     return artworkUrl(media.id, first, options);
@@ -79,7 +79,7 @@ const MediaCard = ({
   media,
   onPress,
   onHold,
-  shape = 'wide',
+  shape = "wide",
   watchedFraction,
   unwatchedCount,
   isEpisode = false,
@@ -99,7 +99,7 @@ const MediaCard = ({
   }, [shape, width]);
   const name = media.seriesTitle ?? media.title;
   const [hasNoLogo, setHasNoLogo] = useState(false);
-  const isLettered = shape === 'wide' && media.hasLogo && !hasNoLogo;
+  const isLettered = shape === "wide" && media.hasLogo && !hasNoLogo;
   const origin = useOriginOf()(media.libraryId);
 
   const picture = useMemo(
@@ -114,14 +114,14 @@ const MediaCard = ({
         {isLettered ? (
           <>
             <Shade
-              colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.55)']}
+              colors={["rgba(0,0,0,0)", "rgba(0,0,0,0.55)"]}
               start={{ x: 0.5, y: 0.45 }}
               end={{ x: 0.5, y: 1 }}
               flat="rgba(0,0,0,0.25)"
               style={StyleSheet.absoluteFill}
             />
             <Artwork
-              path={artworkUrl(media.id, 'logo', { size: 'medium' })}
+              path={artworkUrl(media.id, "logo", { size: "medium" })}
               fit="contain"
               anchor="left"
               isUrgent={isUrgent}
@@ -147,8 +147,8 @@ const MediaCard = ({
 
         {unwatchedCount === undefined || unwatchedCount <= 0 ? null : (
           <CornerPill
-            word={unwatchedCount > 99 ? '99+' : unwatchedCount.toString()}
-            label={t('common.countEpisodesLeft', { count: unwatchedCount })}
+            word={unwatchedCount > 99 ? "99+" : unwatchedCount.toString()}
+            label={t("common.countEpisodesLeft", { count: unwatchedCount })}
           />
         )}
       </View>
@@ -195,7 +195,7 @@ const MediaCard = ({
               </Text>
             )}
 
-            {isEpisode && !isLettered && typeof media.seriesTitle === 'string' ? (
+            {isEpisode && !isLettered && typeof media.seriesTitle === "string" ? (
               <Text numberOfLines={1} style={styles.detail}>
                 {whereItFalls(media)}
               </Text>
@@ -207,12 +207,12 @@ const MediaCard = ({
   );
 };
 
-MediaCard.displayName = 'MediaCard';
+MediaCard.displayName = "MediaCard";
 
 const styles = StyleSheet.create({
   picture: {
     borderRadius: tokens.radii.xl,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   name: {
@@ -220,31 +220,31 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.xs,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   logo: {
-    position: 'absolute',
+    position: "absolute",
     left: tokens.space.md,
     bottom: tokens.space.md,
-    width: '55%',
-    height: '34%',
-    backgroundColor: 'transparent',
+    width: "55%",
+    height: "34%",
+    backgroundColor: "transparent",
   },
   hidden: { opacity: 0 },
   origin: {
-    position: 'absolute',
+    position: "absolute",
     top: tokens.space.sm,
     left: tokens.space.sm,
     width: 32,
     height: 32,
     borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   originWords: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.small - 2,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   detail: {
     fontFamily: FONT_FAMILIES.sans,

@@ -1,6 +1,6 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { creditedArtistOf } from '@ValenceServer/requests/musicBrainz/creditedArtistOf';
-import type { MusicBrainzReleaseGroup } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { creditedArtistOf } from "@ValenceServer/requests/musicBrainz/creditedArtistOf";
+import type { MusicBrainzReleaseGroup } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema";
 
 /**
  * Whether a credit names an artist, as "Bicep & Hammer" names Bicep.
@@ -10,8 +10,8 @@ import type { MusicBrainzReleaseGroup } from '@ValenceServer/requests/musicBrain
  * @returns Whether it does.
  */
 const isCreditedTo = (
-  group: Pick<MusicBrainzReleaseGroup, 'artist-credit'>,
+  group: Pick<MusicBrainzReleaseGroup, "artist-credit">,
   artist: string,
-): boolean => nameKey(creditedArtistOf(group) ?? '').includes(nameKey(artist));
+): boolean => nameKey(creditedArtistOf(group) ?? "").includes(nameKey(artist));
 
 export { isCreditedTo };

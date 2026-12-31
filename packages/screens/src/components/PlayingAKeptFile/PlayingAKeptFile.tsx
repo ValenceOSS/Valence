@@ -1,10 +1,10 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { rememberWatchedOffline, watchedOffline } from '@ValenceClient/offline/watchedOffline';
-import { placeToCarryOnFrom } from '@ValenceClient/offline/placeToCarryOnFrom';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { VideoPlayer } from '@ValenceScreens/components/VideoPlayer/VideoPlayer';
-import type { PlayingAKeptFileProps } from './PlayingAKeptFile.types';
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { rememberWatchedOffline, watchedOffline } from "@ValenceClient/offline/watchedOffline";
+import { placeToCarryOnFrom } from "@ValenceClient/offline/placeToCarryOnFrom";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { VideoPlayer } from "@ValenceScreens/components/VideoPlayer/VideoPlayer";
+import type { PlayingAKeptFileProps } from "./PlayingAKeptFile.types";
 
 /**
  * Plays a file kept on this device in the same player as anything else, and remembers where it gets
@@ -22,7 +22,7 @@ const PlayingAKeptFile = ({ file, onLeave }: PlayingAKeptFileProps) => {
   const watcher = cache.getQueryData(profileQueries.watching().queryKey)?.id ?? null;
   const progress = useQuery(viewingQueries.progress());
 
-  if (progress.isPending && progress.fetchStatus === 'fetching') {
+  if (progress.isPending && progress.fetchStatus === "fetching") {
     return null;
   }
 
@@ -53,6 +53,6 @@ const PlayingAKeptFile = ({ file, onLeave }: PlayingAKeptFileProps) => {
   );
 };
 
-PlayingAKeptFile.displayName = 'PlayingAKeptFile';
+PlayingAKeptFile.displayName = "PlayingAKeptFile";
 
 export { PlayingAKeptFile };

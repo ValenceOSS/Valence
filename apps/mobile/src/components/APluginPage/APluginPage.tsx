@@ -1,18 +1,18 @@
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { APluginSurface } from '@ValenceMobile/components/APluginSurface/APluginSurface';
-import { ANoticeBlock } from '@ValenceMobile/components/APluginSurface/components/ANoticeBlock/ANoticeBlock';
-import { usePluginSurface } from '@ValenceClient/plugins/usePluginSurface';
-import { PHONE_SURFACE_HOST } from '@ValenceMobile/plugins/PHONE_SURFACE_HOST';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { APluginPageProps } from './APluginPage.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { StyleSheet, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { APluginSurface } from "@ValenceMobile/components/APluginSurface/APluginSurface";
+import { ANoticeBlock } from "@ValenceMobile/components/APluginSurface/components/ANoticeBlock/ANoticeBlock";
+import { usePluginSurface } from "@ValenceClient/plugins/usePluginSurface";
+import { PHONE_SURFACE_HOST } from "@ValenceMobile/plugins/PHONE_SURFACE_HOST";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { APluginPageProps } from "./APluginPage.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({
   page: { gap: 14 },
-  waiting: { alignItems: 'center', gap: 12, paddingVertical: 32 },
+  waiting: { alignItems: "center", gap: 12, paddingVertical: 32 },
 });
 
 /**
@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
  */
 const APluginPage = ({ pluginId, pageId, onLookAt }: APluginPageProps) => {
   const colours = useTheColours();
-  const page = usePluginSurface({ kind: 'page', pluginId, pageId }, PHONE_SURFACE_HOST);
+  const page = usePluginSurface({ kind: "page", pluginId, pageId }, PHONE_SURFACE_HOST);
 
   if (page.surface === undefined) {
     return (
@@ -34,14 +34,14 @@ const APluginPage = ({ pluginId, pageId, onLookAt }: APluginPageProps) => {
         {page.isError ? (
           <>
             <Words tone="muted" isCentred>
-              {t('phone.aPluginPage.thisPageCouldNotBeRead')}
+              {t("phone.aPluginPage.thisPageCouldNotBeRead")}
             </Words>
             <Button tone="ghost" onPress={page.retry}>
-              {t('common.tryAgain')}
+              {t("common.tryAgain")}
             </Button>
           </>
         ) : (
-          <ASpinner colour={colours.textMuted} label={t('phone.aPluginPage.readingThePage')} />
+          <ASpinner colour={colours.textMuted} label={t("phone.aPluginPage.readingThePage")} />
         )}
       </View>
     );
@@ -62,6 +62,6 @@ const APluginPage = ({ pluginId, pageId, onLookAt }: APluginPageProps) => {
   );
 };
 
-APluginPage.displayName = 'APluginPage';
+APluginPage.displayName = "APluginPage";
 
 export { APluginPage };

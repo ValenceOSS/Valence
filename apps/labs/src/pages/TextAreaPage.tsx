@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { TextArea } from "@ValenceLabs/core/components/TextArea/TextArea";
 
 const Review = () => {
   const [review, setReview] = useState(
-    'Patient, strange and moving. The score does half the work.',
+    "Patient, strange and moving. The score does half the work.",
   );
   return (
     <Field label="Your review" description="Shown on the title page to everyone on this server.">
@@ -19,7 +19,7 @@ const Review = () => {
     </Field>
   );
 };
-Review.displayName = 'Review';
+Review.displayName = "Review";
 
 const TextAreaPage = () => (
   <Section
@@ -54,13 +54,13 @@ const TextAreaPage = () => (
           <TextArea
             code
             rows={3}
-            defaultValue={'{title} ({year})/{title} - S{season:00}E{episode:00}'}
+            defaultValue={"{title} ({year})/{title} - S{season:00}E{episode:00}"}
           />
         </Field>
       </div>
     </Demo>
   </Section>
 );
-TextAreaPage.displayName = 'TextAreaPage';
+TextAreaPage.displayName = "TextAreaPage";
 
 export { TextAreaPage };

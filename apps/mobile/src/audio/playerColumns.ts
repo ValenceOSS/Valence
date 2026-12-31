@@ -1,5 +1,5 @@
-import { PLAYERS_APART } from '@ValenceMobile/audio/PLAYERS_APART';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
+import { PLAYERS_APART } from "@ValenceMobile/audio/PLAYERS_APART";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
 
 const COLUMN = 560;
 

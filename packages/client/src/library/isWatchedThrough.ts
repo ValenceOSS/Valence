@@ -1,5 +1,5 @@
-import { episodeNumbersOf } from '@ValenceCore/functions/episodeNumbersOf';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
+import { episodeNumbersOf } from "@ValenceCore/functions/episodeNumbersOf";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 
 /**
  * Whether whoever is watching has seen a programme through: every episode this server holds of it
@@ -14,7 +14,7 @@ import type { ShowDetail } from '@ValenceContracts/schemas/Show';
  * @returns Whether it is watched through.
  */
 const isWatchedThrough = (
-  show: Pick<ShowDetail, 'seasons' | 'shape'>,
+  show: Pick<ShowDetail, "seasons" | "shape">,
   isFinished: (mediaId: string) => boolean,
   today: string,
 ): boolean => {

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useIsInTheForeground } from '@ValenceMobile/hooks/useIsInTheForeground';
-import { theTopRow } from '@ValenceMobile/platform/theTopRow';
+import { useEffect, useState } from "react";
+import { useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useIsInTheForeground } from "@ValenceMobile/hooks/useIsInTheForeground";
+import { theTopRow } from "@ValenceMobile/platform/theTopRow";
 
 const CLOCK_TAKES = 140;
 

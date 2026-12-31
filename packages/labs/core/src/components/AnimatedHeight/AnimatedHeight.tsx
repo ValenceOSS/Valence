@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { AnimatedHeightProps } from './AnimatedHeight.types';
+import { useLayoutEffect, useRef, useState } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { AnimatedHeightProps } from "./AnimatedHeight.types";
 
 /**
  * Grows and shrinks to what it holds, smoothly rather than at once, so a dialog whose steps differ in
@@ -13,12 +13,12 @@ import type { AnimatedHeightProps } from './AnimatedHeight.types';
  */
 const AnimatedHeight = ({ children, className }: AnimatedHeightProps) => {
   const inside = useRef<HTMLDivElement | null>(null);
-  const [height, setHeight] = useState<number | 'auto'>('auto');
+  const [height, setHeight] = useState<number | "auto">("auto");
 
   useLayoutEffect(() => {
     const element = inside.current;
 
-    if (element === null || typeof ResizeObserver === 'undefined') {
+    if (element === null || typeof ResizeObserver === "undefined") {
       return undefined;
     }
 
@@ -36,7 +36,7 @@ const AnimatedHeight = ({ children, className }: AnimatedHeightProps) => {
   return (
     <div
       className={cn(
-        '-m-1.5 overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none',
+        "-m-1.5 overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
         className,
       )}
       style={{ height }}
@@ -48,6 +48,6 @@ const AnimatedHeight = ({ children, className }: AnimatedHeightProps) => {
   );
 };
 
-AnimatedHeight.displayName = 'AnimatedHeight';
+AnimatedHeight.displayName = "AnimatedHeight";
 
 export { AnimatedHeight };

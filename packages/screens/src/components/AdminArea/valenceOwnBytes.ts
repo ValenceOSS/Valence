@@ -1,4 +1,4 @@
-import type { AdminOverview, Monitor } from '@ValenceClient/admin/fetchAdmin';
+import type { AdminOverview, Monitor } from "@ValenceClient/admin/fetchAdmin";
 
 /**
  * How much Valence itself has put on the disk: preview clips, scrub thumbnails, what running
@@ -10,9 +10,9 @@ import type { AdminOverview, Monitor } from '@ValenceClient/admin/fetchAdmin';
  * @returns The bytes, counting whatever has not been measured yet as none.
  */
 const valenceOwnBytes = (
-  cache: Monitor['cache'],
-  artwork: AdminOverview['artwork'],
-  bookPages: AdminOverview['bookPages'] | null,
+  cache: Monitor["cache"],
+  artwork: AdminOverview["artwork"],
+  bookPages: AdminOverview["bookPages"] | null,
 ): number =>
   (cache === null ? 0 : cache.previews.bytes + cache.trickplay.bytes + cache.sessions.bytes) +
   (artwork?.bytes ?? 0) +

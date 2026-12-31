@@ -1,4 +1,4 @@
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
 
 type MusicShelfProps = {
   title: string;

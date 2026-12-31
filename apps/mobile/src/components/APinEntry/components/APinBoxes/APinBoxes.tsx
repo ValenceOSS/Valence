@@ -1,15 +1,15 @@
-import { useEffect } from 'react';
-import { StyleSheet } from 'react-native';
+import { useEffect } from "react";
+import { StyleSheet } from "react-native";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSequence,
   withTiming,
-} from 'react-native-reanimated';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { APinBox } from './components/APinBox/APinBox';
-import type { APinBoxesProps } from './APinBoxes.types';
+} from "react-native-reanimated";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { APinBox } from "./components/APinBox/APinBox";
+import type { APinBoxesProps } from "./APinBoxes.types";
 
 const SHAKES_BY = [-12, 10, -8, 6, -3, 0] as const;
 
@@ -17,7 +17,7 @@ const SHAKES_FOR = { duration: 45 };
 
 const styles = StyleSheet.create({
   narrow: { gap: 8 },
-  row: { flexDirection: 'row', gap: 14, justifyContent: 'center' },
+  row: { flexDirection: "row", gap: 14, justifyContent: "center" },
 });
 
 /**
@@ -70,13 +70,13 @@ const APinBoxes = ({
           isAccepted={isAccepted}
           isStill={isStill}
           isNarrow={isNarrow}
-          {...(shown === undefined ? {} : { digit: shown[at] ?? '' })}
+          {...(shown === undefined ? {} : { digit: shown[at] ?? "" })}
         />
       ))}
     </Animated.View>
   );
 };
 
-APinBoxes.displayName = 'APinBoxes';
+APinBoxes.displayName = "APinBoxes";
 
 export { APinBoxes };

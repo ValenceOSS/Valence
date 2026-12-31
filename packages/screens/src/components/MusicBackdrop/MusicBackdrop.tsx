@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { BackdropLook, MusicBackdropProps } from './MusicBackdrop.types';
+import { useState } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { BackdropLook, MusicBackdropProps } from "./MusicBackdrop.types";
 
 const LOOKS: Readonly<Record<BackdropLook, string>> = {
-  sharp: 'object-[center_25%]',
-  behind: 'object-[center_25%] scale-105 blur-[3px] brightness-[0.45] saturate-[0.85]',
-  melted: 'scale-125 blur-3xl brightness-50',
+  sharp: "object-[center_25%]",
+  behind: "object-[center_25%] scale-105 blur-[3px] brightness-[0.45] saturate-[0.85]",
+  melted: "scale-125 blur-3xl brightness-50",
 };
 
 /**
@@ -18,7 +18,7 @@ const LOOKS: Readonly<Record<BackdropLook, string>> = {
  * @param src - Where the picture is, or nothing where there is none.
  * @param look - Whether it is seen as it is, stands behind, or is melted into colour.
  */
-const MusicBackdrop = ({ src, look = 'melted' }: MusicBackdropProps) => {
+const MusicBackdrop = ({ src, look = "melted" }: MusicBackdropProps) => {
   const [hasFailed, setHasFailed] = useState<string | null>(null);
 
   if (src === null || hasFailed === src) {
@@ -31,7 +31,7 @@ const MusicBackdrop = ({ src, look = 'melted' }: MusicBackdropProps) => {
         src={src}
         alt=""
         draggable={false}
-        className={cn('size-full object-cover', LOOKS[look])}
+        className={cn("size-full object-cover", LOOKS[look])}
         onError={() => {
           setHasFailed(src);
         }}
@@ -40,6 +40,6 @@ const MusicBackdrop = ({ src, look = 'melted' }: MusicBackdropProps) => {
   );
 };
 
-MusicBackdrop.displayName = 'MusicBackdrop';
+MusicBackdrop.displayName = "MusicBackdrop";
 
 export { MusicBackdrop };

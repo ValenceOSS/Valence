@@ -16,10 +16,10 @@ const LATEST_RUNNER = /\b(?<runner>(?:ubuntu|macos|windows)-latest(?:-[\w-]+)?)\
  */
 const findFloatingWorkflowRefs = (workflow: string): string[] => {
   const actions = [...workflow.matchAll(ACTION)]
-    .flatMap((found) => found.groups?.['ref'] ?? [])
-    .filter((ref) => !ref.startsWith('./') && !PINNED_ACTION.test(ref));
+    .flatMap((found) => found.groups?.["ref"] ?? [])
+    .filter((ref) => !ref.startsWith("./") && !PINNED_ACTION.test(ref));
   const runners = [...workflow.matchAll(LATEST_RUNNER)].flatMap(
-    (found) => found.groups?.['runner'] ?? [],
+    (found) => found.groups?.["runner"] ?? [],
   );
 
   return [...actions, ...runners];

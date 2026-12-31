@@ -1,10 +1,10 @@
-import { randomUUID } from 'node:crypto';
-import { and, eq } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { playlistFiling, playlistFolder } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { PlaylistFolder } from '@ValenceContracts/schemas/PlaylistFolder';
-import type { PlaylistFolderStore } from './PlaylistFolderStore';
+import { randomUUID } from "node:crypto";
+import { and, eq } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { playlistFiling, playlistFolder } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { PlaylistFolder } from "@ValenceContracts/schemas/PlaylistFolder";
+import type { PlaylistFolderStore } from "./PlaylistFolderStore";
 
 const DEEPEST = 8;
 
@@ -93,7 +93,7 @@ const heldFoldersOf = (tx: AnyValenceDatabase, profileId: string): Promise<Playl
     .select({ id: playlistFolder.id, parentId: playlistFolder.parentId, name: playlistFolder.name })
     .from(playlistFolder)
     .where(eq(playlistFolder.profileId, profileId))
-    .for('update');
+    .for("update");
 
 /**
  * The folders each profile keeps its playlists in, and which folder each playlist is filed in, as
@@ -129,18 +129,18 @@ const createDatabasePlaylistFolders = (db: AnyValenceDatabase): PlaylistFolderSt
         const byId = new Map(every.map((one) => [one.id, one]));
 
         if (parentId !== null && !byId.has(parentId)) {
-          return { kind: 'missing' } as const;
+          return { kind: "missing" } as const;
         }
 
         if (depthOf(byId, parentId) >= DEEPEST) {
-          return { kind: 'tooDeep' } as const;
+          return { kind: "tooDeep" } as const;
         }
 
         const folder = { id: randomUUID(), parentId, name };
 
         await tx.insert(playlistFolder).values({ ...folder, profileId });
 
-        return { kind: 'changed', folder } as const;
+        return { kind: "changed", folder } as const;
       }),
 
     change: (profileId, folderId, change) =>
@@ -150,24 +150,24 @@ const createDatabasePlaylistFolders = (db: AnyValenceDatabase): PlaylistFolderSt
         const folder = byId.get(folderId);
 
         if (folder === undefined) {
-          return { kind: 'missing' } as const;
+          return { kind: "missing" } as const;
         }
 
         const parentId = change.parentId === undefined ? folder.parentId : change.parentId;
 
         if (parentId !== null && !byId.has(parentId)) {
-          return { kind: 'missing' } as const;
+          return { kind: "missing" } as const;
         }
 
         if (isWithin(byId, parentId, folderId)) {
-          return { kind: 'loop' } as const;
+          return { kind: "loop" } as const;
         }
 
         if (
           parentId !== folder.parentId &&
           depthOf(byId, parentId) + heightOf(every, folderId) > DEEPEST
         ) {
-          return { kind: 'tooDeep' } as const;
+          return { kind: "tooDeep" } as const;
         }
 
         const name = change.name ?? folder.name;
@@ -177,7 +177,7 @@ const createDatabasePlaylistFolders = (db: AnyValenceDatabase): PlaylistFolderSt
           .set({ name, parentId, updatedAt: new Date() })
           .where(and(eq(playlistFolder.id, folderId), eq(playlistFolder.profileId, profileId)));
 
-        return { kind: 'changed', folder: { id: folderId, parentId, name } } as const;
+        return { kind: "changed", folder: { id: folderId, parentId, name } } as const;
       }),
 
     remove: (profileId, folderId) =>

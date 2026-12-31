@@ -1,4 +1,4 @@
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
 const BOOK_CARD_SIZES = {
   small: { width: 120 },

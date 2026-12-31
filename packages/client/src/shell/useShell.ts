@@ -1,6 +1,6 @@
-import { useContext } from 'react';
-import { shellContext } from '@ValenceClient/shell/shellContext';
-import type { Shell } from './shell.types';
+import { useContext } from "react";
+import { shellContext } from "@ValenceClient/shell/shellContext";
+import type { Shell } from "./shell.types";
 
 /**
  * What the page it is called from shares with every other page.
@@ -14,7 +14,7 @@ const useShell = (): Shell => {
   const held = useContext(shellContext);
 
   if (held === null) {
-    throw new Error('A page was rendered outside the application shell.');
+    throw new Error("A page was rendered outside the application shell.");
   }
 
   return held;

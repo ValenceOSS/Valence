@@ -1,22 +1,22 @@
 /* oxlint-disable valence/no-hard-coded-strings -- folder names matched on disk */
 const IGNORED_FOLDERS = new Set([
-  'sample',
-  'minta',
-  'metadata',
-  'ps3_update',
-  'ps3_vprm',
-  'extrafanart',
-  'extrathumbs',
-  'lost+found',
-  'subs',
-  'temprec',
-  'tempsbe',
-  'eadir',
-  '@eadir',
-  '#recycle',
-  '@recycle',
-  '$recycle.bin',
-  'system volume information',
+  "sample",
+  "minta",
+  "metadata",
+  "ps3_update",
+  "ps3_vprm",
+  "extrafanart",
+  "extrathumbs",
+  "lost+found",
+  "subs",
+  "temprec",
+  "tempsbe",
+  "eadir",
+  "@eadir",
+  "#recycle",
+  "@recycle",
+  "$recycle.bin",
+  "system volume information",
 ]);
 
 const IGNORED_FILE =
@@ -31,11 +31,11 @@ const IGNORED_FILE =
  * @returns Whether to leave it out of the library.
  */
 const isIgnoredPath = (path: string): boolean => {
-  const parts = path.split('/').filter((part) => part !== '');
-  const fileName = parts.at(-1) ?? '';
+  const parts = path.split("/").filter((part) => part !== "");
+  const fileName = parts.at(-1) ?? "";
 
   return (
-    parts.some((part) => part.startsWith('.')) ||
+    parts.some((part) => part.startsWith(".")) ||
     parts.slice(0, -1).some((part) => IGNORED_FOLDERS.has(part.toLowerCase())) ||
     IGNORED_FILE.test(fileName)
   );

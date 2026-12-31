@@ -1,8 +1,8 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { BOOK_FORMATS } from '@ValenceContracts/schemas/MediaRequest';
-import type { BookFormat } from '@ValenceContracts/schemas/MediaRequest';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { BOOK_FORMATS } from "@ValenceContracts/schemas/MediaRequest";
+import type { BookFormat } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The formats of a book that can be asked for on this server: those a library holding them takes

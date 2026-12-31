@@ -1,4 +1,4 @@
-import type { RefusalBody } from './RefusalBody';
+import type { RefusalBody } from "./RefusalBody";
 
 /**
  * Only the body of a refusal, from one that carries more beside it, such as the status it is sent

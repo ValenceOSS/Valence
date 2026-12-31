@@ -1,11 +1,11 @@
-import type { AgeExceptionEntry, AgeSubject } from '@ValenceServer/library/LibraryService';
-import type { ProfileCeiling, ProfileLimits } from './ProfileLimits';
+import type { AgeExceptionEntry, AgeSubject } from "@ValenceServer/library/LibraryService";
+import type { ProfileCeiling, ProfileLimits } from "./ProfileLimits";
 
 type KnownTitle = { id: string; title: string };
 
 type KnownTitles = { items?: KnownTitle[]; series?: KnownTitle[] };
 
-type HeldException = AgeSubject & { effect: 'allow' | 'deny' };
+type HeldException = AgeSubject & { effect: "allow" | "deny" };
 
 /**
  * What an account's owner has narrowed each profile to, held in memory for tests and for a server
@@ -44,7 +44,7 @@ const createMemoryProfileLimits = (titles: KnownTitles = {}): ProfileLimits => {
   };
 
   const titleOf = (subject: AgeSubject): string | undefined =>
-    ((subject.kind === 'item' ? titles.items : titles.series) ?? []).find(
+    ((subject.kind === "item" ? titles.items : titles.series) ?? []).find(
       (one) => one.id === subject.subjectId,
     )?.title;
 
@@ -86,7 +86,7 @@ const createMemoryProfileLimits = (titles: KnownTitles = {}): ProfileLimits => {
                   subjectId: one.subjectId,
                   title,
                   effect: one.effect,
-                  artworkMediaId: one.kind === 'item' ? one.subjectId : null,
+                  artworkMediaId: one.kind === "item" ? one.subjectId : null,
                 },
               ];
         }),

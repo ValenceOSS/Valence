@@ -1,6 +1,6 @@
-import type { AGlyph } from '@ValenceMobile/components/Icon/Icon.types';
-import type { ReactNode } from 'react';
-import type { ThePicture } from '@ValenceMobile/components/APicture/APicture.types';
+import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
+import type { ReactNode } from "react";
+import type { ThePicture } from "@ValenceMobile/components/APicture/APicture.types";
 
 type ATabFace = {
   id?: string;

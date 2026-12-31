@@ -1,14 +1,14 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { readRefusal } from './readRefusal';
-import type { Refusal } from './readRefusal';
-import { z } from 'zod';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { readRefusal } from "./readRefusal";
+import type { Refusal } from "./readRefusal";
+import { z } from "zod";
 import {
   GrantedPermissionsReadSchema,
   PermissionOrRetiredSchema,
   PermissionsReadSchema,
-} from '@ValenceContracts/schemas/Permission';
-import type { Permission, PermissionGrant, Role } from '@ValenceContracts/schemas/Permission';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/Permission";
+import type { Permission, PermissionGrant, Role } from "@ValenceContracts/schemas/Permission";
+import { t } from "@ValenceI18n/t";
 
 const RoleSchema = z.object({
   id: z.string(),
@@ -20,7 +20,7 @@ const RoleSchema = z.object({
 
 const GrantSchema = z.object({
   permission: z.string(),
-  effect: z.enum(['allow', 'deny']),
+  effect: z.enum(["allow", "deny"]),
 });
 
 const AccountPermissionsSchema = z.object({
@@ -52,7 +52,7 @@ type RoleList = z.infer<typeof RoleListSchema>;
  */
 const fetchPermissionCatalogue = async (): Promise<Permission[]> => {
   return (
-    await readFromServer('/api/admin/permissions', z.object({ permissions: PermissionsReadSchema }))
+    await readFromServer("/api/admin/permissions", z.object({ permissions: PermissionsReadSchema }))
   ).permissions;
 };
 
@@ -62,7 +62,7 @@ const fetchPermissionCatalogue = async (): Promise<Permission[]> => {
  * @returns The roles, and those out of the reader's reach.
  */
 const fetchRoles = async (): Promise<RoleList> =>
-  readFromServer('/api/admin/roles', RoleListSchema);
+  readFromServer("/api/admin/roles", RoleListSchema);
 
 /**
  * Puts the roles in a new order, highest first, which is what decides who may manage whom.
@@ -71,15 +71,15 @@ const fetchRoles = async (): Promise<RoleList> =>
  * @returns Any refusal from the server.
  */
 const orderRoles = async (ids: readonly string[]): Promise<Refusal> => {
-  const response = await fetch('/api/admin/roles/order', {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/roles/order", {
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ ids }),
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -91,17 +91,17 @@ const orderRoles = async (ids: readonly string[]): Promise<Refusal> => {
  * @returns The role as it was made, or why it was not.
  */
 const createRole = async (
-  role: Omit<Role, 'id' | 'position'>,
+  role: Omit<Role, "id" | "position">,
 ): Promise<{ role: Role | null; refusal: Refusal }> => {
-  const response = await fetch('/api/admin/roles', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/admin/roles", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(role),
   }).catch(() => null);
 
   if (response === null) {
-    return { role: null, refusal: { message: t('common.theServerCouldNotBeReached') } };
+    return { role: null, refusal: { message: t("common.theServerCouldNotBeReached") } };
   }
 
   if (!response.ok) {
@@ -112,7 +112,7 @@ const createRole = async (
 
   return made.success
     ? { role: made.data, refusal: null }
-    : { role: null, refusal: { message: t('client.admin.readRefusal.thatCouldNotBeDoneTry') } };
+    : { role: null, refusal: { message: t("client.admin.readRefusal.thatCouldNotBeDoneTry") } };
 };
 
 /**
@@ -123,16 +123,16 @@ const createRole = async (
  * @param changes - What to change about it.
  * @returns Any refusal from the server.
  */
-const updateRole = async (id: string, changes: Partial<Omit<Role, 'id'>>): Promise<Refusal> => {
+const updateRole = async (id: string, changes: Partial<Omit<Role, "id">>): Promise<Refusal> => {
   const response = await fetch(`/api/admin/roles/${id}`, {
-    method: 'PATCH',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PATCH",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(changes),
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -145,12 +145,12 @@ const updateRole = async (id: string, changes: Partial<Omit<Role, 'id'>>): Promi
  */
 const deleteRole = async (id: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/roles/${id}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -175,12 +175,12 @@ const fetchAccountPermissions = async (userId: string): Promise<AccountPermissio
  */
 const assignRole = async (userId: string, roleId: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/roles/${roleId}`, {
-    method: 'PUT',
-    credentials: 'same-origin',
+    method: "PUT",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -193,12 +193,12 @@ const assignRole = async (userId: string, roleId: string): Promise<Refusal> => {
  */
 const removeRole = async (userId: string, roleId: string): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/roles/${roleId}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -213,14 +213,14 @@ const removeRole = async (userId: string, roleId: string): Promise<Refusal> => {
  */
 const setOverride = async (userId: string, grant: PermissionGrant): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/overrides`, {
-    method: 'PUT',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "PUT",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(grant),
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 
@@ -233,12 +233,12 @@ const setOverride = async (userId: string, grant: PermissionGrant): Promise<Refu
  */
 const clearOverride = async (userId: string, permission: Permission): Promise<Refusal> => {
   const response = await fetch(`/api/admin/accounts/${userId}/overrides/${permission}`, {
-    method: 'DELETE',
-    credentials: 'same-origin',
+    method: "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response === null
-    ? { message: t('common.theServerCouldNotBeReached') }
+    ? { message: t("common.theServerCouldNotBeReached") }
     : readRefusal(response);
 };
 

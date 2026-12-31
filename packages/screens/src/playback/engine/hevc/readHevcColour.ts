@@ -1,5 +1,5 @@
-import { createBitReader } from './createBitReader';
-import type { BitReader } from './createBitReader';
+import { createBitReader } from "./createBitReader";
+import type { BitReader } from "./createBitReader";
 
 type HevcColour = {
   primaries: number;

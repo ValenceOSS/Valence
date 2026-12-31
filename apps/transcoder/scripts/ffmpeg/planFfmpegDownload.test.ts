@@ -1,92 +1,92 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { planFfmpegDownload, SUITE } from './planFfmpegDownload';
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { planFfmpegDownload, SUITE } from "./planFfmpegDownload";
 
-const ROOT = join(import.meta.dirname, '..', '..', '..', '..');
+const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 
-const VERSION = '8.1.2-5.2';
+const VERSION = "8.1.2-5.2";
 
-describe('planFfmpegDownload', () => {
-  it('takes the portable tarball on Apple silicon', () => {
-    const plan = planFfmpegDownload({ platform: 'darwin', arch: 'arm64', version: VERSION });
+describe("planFfmpegDownload", () => {
+  it("takes the portable tarball on Apple silicon", () => {
+    const plan = planFfmpegDownload({ platform: "darwin", arch: "arm64", version: VERSION });
 
     expect(plan).toStrictEqual({
-      kind: 'tarball',
+      kind: "tarball",
       fileName: `valence-ffmpeg_${VERSION}_portable_macarm64-gpl.tar.xz`,
       url: `https://github.com/ValenceOSS/valence-ffmpeg/releases/download/v${VERSION}/valence-ffmpeg_${VERSION}_portable_macarm64-gpl.tar.xz`,
     });
   });
 
-  it('takes the deb on Linux, named the way Debian names architectures', () => {
-    const plan = planFfmpegDownload({ platform: 'linux', arch: 'x64', version: VERSION });
+  it("takes the deb on Linux, named the way Debian names architectures", () => {
+    const plan = planFfmpegDownload({ platform: "linux", arch: "x64", version: VERSION });
 
     expect(plan).toStrictEqual({
-      kind: 'deb',
+      kind: "deb",
       fileName: `valence-ffmpeg_${VERSION}-${SUITE}_amd64.deb`,
       url: `https://github.com/ValenceOSS/valence-ffmpeg/releases/download/v${VERSION}/valence-ffmpeg_${VERSION}-${SUITE}_amd64.deb`,
     });
   });
 
-  it('leaves arm64 alone, which Debian and Node already agree on', () => {
-    const plan = planFfmpegDownload({ platform: 'linux', arch: 'arm64', version: VERSION });
+  it("leaves arm64 alone, which Debian and Node already agree on", () => {
+    const plan = planFfmpegDownload({ platform: "linux", arch: "arm64", version: VERSION });
 
     expect(plan).toMatchObject({ fileName: `valence-ffmpeg_${VERSION}-${SUITE}_arm64.deb` });
   });
 
-  it('takes the portable tarball on an Intel Mac too', () => {
-    const plan = planFfmpegDownload({ platform: 'darwin', arch: 'x64', version: VERSION });
+  it("takes the portable tarball on an Intel Mac too", () => {
+    const plan = planFfmpegDownload({ platform: "darwin", arch: "x64", version: VERSION });
 
     expect(plan).toMatchObject({
-      kind: 'tarball',
+      kind: "tarball",
       fileName: `valence-ffmpeg_${VERSION}_portable_mac64-gpl.tar.xz`,
       url: `https://github.com/ValenceOSS/valence-ffmpeg/releases/download/v${VERSION}/valence-ffmpeg_${VERSION}_portable_mac64-gpl.tar.xz`,
     });
   });
 
-  it('says why a Mac that is neither has nothing to fetch', () => {
-    const plan = planFfmpegDownload({ platform: 'darwin', arch: 'ppc', version: VERSION });
+  it("says why a Mac that is neither has nothing to fetch", () => {
+    const plan = planFfmpegDownload({ platform: "darwin", arch: "ppc", version: VERSION });
 
-    expect(plan).toMatchObject({ kind: 'unsupported' });
+    expect(plan).toMatchObject({ kind: "unsupported" });
   });
 
-  it('takes the portable zip on Windows', () => {
-    const plan = planFfmpegDownload({ platform: 'win32', arch: 'x64', version: VERSION });
+  it("takes the portable zip on Windows", () => {
+    const plan = planFfmpegDownload({ platform: "win32", arch: "x64", version: VERSION });
 
     expect(plan).toStrictEqual({
-      kind: 'zip',
+      kind: "zip",
       fileName: `valence-ffmpeg_${VERSION}_portable_win64-clang-gpl.zip`,
       url: `https://github.com/ValenceOSS/valence-ffmpeg/releases/download/v${VERSION}/valence-ffmpeg_${VERSION}_portable_win64-clang-gpl.zip`,
     });
   });
 
-  it('takes the ARM64 portable zip on Windows on Arm, rather than the x64 one under emulation', () => {
-    const plan = planFfmpegDownload({ platform: 'win32', arch: 'arm64', version: VERSION });
+  it("takes the ARM64 portable zip on Windows on Arm, rather than the x64 one under emulation", () => {
+    const plan = planFfmpegDownload({ platform: "win32", arch: "arm64", version: VERSION });
 
     expect(plan).toStrictEqual({
-      kind: 'zip',
+      kind: "zip",
       fileName: `valence-ffmpeg_${VERSION}_portable_winarm64-clang-gpl.zip`,
       url: `https://github.com/ValenceOSS/valence-ffmpeg/releases/download/v${VERSION}/valence-ffmpeg_${VERSION}_portable_winarm64-clang-gpl.zip`,
     });
   });
 
-  it('says why 32-bit Windows has nothing to fetch', () => {
-    const plan = planFfmpegDownload({ platform: 'win32', arch: 'ia32', version: VERSION });
+  it("says why 32-bit Windows has nothing to fetch", () => {
+    const plan = planFfmpegDownload({ platform: "win32", arch: "ia32", version: VERSION });
 
-    expect(plan).toMatchObject({ kind: 'unsupported' });
+    expect(plan).toMatchObject({ kind: "unsupported" });
   });
 
-  it('says why a system it does not build for has nothing to fetch', () => {
-    const plan = planFfmpegDownload({ platform: 'freebsd', arch: 'x64', version: VERSION });
+  it("says why a system it does not build for has nothing to fetch", () => {
+    const plan = planFfmpegDownload({ platform: "freebsd", arch: "x64", version: VERSION });
 
-    expect(plan).toMatchObject({ kind: 'unsupported' });
+    expect(plan).toMatchObject({ kind: "unsupported" });
   });
 
-  it('asks for the same deb the image installs', () => {
-    const dockerfile = readFileSync(join(ROOT, 'docker', 'server.Dockerfile'), 'utf8');
-    const plan = planFfmpegDownload({ platform: 'linux', arch: 'arm64', version: VERSION });
+  it("asks for the same deb the image installs", () => {
+    const dockerfile = readFileSync(join(ROOT, "docker", "server.Dockerfile"), "utf8");
+    const plan = planFfmpegDownload({ platform: "linux", arch: "arm64", version: VERSION });
 
-    expect(plan.kind).toBe('deb');
+    expect(plan.kind).toBe("deb");
     expect(dockerfile).toContain(`-${SUITE}_\${TARGETARCH}.deb`);
   });
 });

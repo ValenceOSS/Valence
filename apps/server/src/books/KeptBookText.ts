@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { BookContentsSchema } from '@ValenceContracts/schemas/Book';
-import { TypesetBlockSchema } from '@ValenceContracts/schemas/BookText';
+import { z } from "zod";
+import { BookContentsSchema } from "@ValenceContracts/schemas/Book";
+import { TypesetBlockSchema } from "@ValenceContracts/schemas/BookText";
 
 const KeptBookTextSchema = z.object({
   version: z.number().int(),

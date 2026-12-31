@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { CATALOGUE_IMAGES } from '@ValenceServer/images/CATALOGUE_IMAGES';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { CATALOGUE_IMAGES } from "@ValenceServer/images/CATALOGUE_IMAGES";
 
 const CastSchema = z.array(
   z.object({ imageUrl: z.string().nullable().optional() }).catchall(JsonValueSchema),
@@ -40,7 +40,7 @@ const castFromTheCatalogue = (cast: Parameters<typeof CastSchema.safeParse>[0]) 
     ? read.data.map((member) => ({
         ...member,
         imageUrl:
-          typeof member.imageUrl === 'string' && isTheCatalogues(member.imageUrl)
+          typeof member.imageUrl === "string" && isTheCatalogues(member.imageUrl)
             ? member.imageUrl
             : null,
       }))

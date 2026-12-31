@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const HIDDEN = [
   [0x00, 0x08],
@@ -27,7 +27,7 @@ const PlainTextSchema = (most: number) =>
 
           return HIDDEN.some(([from, to]) => point >= from && point <= to);
         }),
-      'Plugin text holds no control characters',
+      "Plugin text holds no control characters",
     );
 
 export { PlainTextSchema };

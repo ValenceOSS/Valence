@@ -1,22 +1,22 @@
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import { randomUUID } from 'node:crypto';
-import { mkdir, readdir, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { folderOf } from '@ValenceCore/functions/folderOf';
-import { titleFolderOf } from '@ValenceCore/functions/titleFolderOf';
-import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
-import { whatIsWrongWithThePicture } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import { diskPictureAddress } from './diskPictureAddress';
-import { uploadPictureAddress } from './uploadPictureAddress';
-import { uploadAddressOf } from './uploadAddressOf';
-import { and, asc, eq, isNotNull, isNull } from 'drizzle-orm';
-import { mediaArtworkChoice, mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { upsert } from '@ValenceDatabase/upsert';
-import type { ArtworkChoices, ArtworkKind } from '@ValenceContracts/schemas/ArtworkChoice';
-import type { MetadataProvider } from './MetadataProvider';
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import { randomUUID } from "node:crypto";
+import { mkdir, readdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { folderOf } from "@ValenceCore/functions/folderOf";
+import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
+import { ARTWORK_LIMITS } from "@ValenceServer/playlists/ARTWORK_LIMITS";
+import { whatIsWrongWithThePicture } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import { diskPictureAddress } from "./diskPictureAddress";
+import { uploadPictureAddress } from "./uploadPictureAddress";
+import { uploadAddressOf } from "./uploadAddressOf";
+import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
+import { mediaArtworkChoice, mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { upsert } from "@ValenceDatabase/upsert";
+import type { ArtworkChoices, ArtworkKind } from "@ValenceContracts/schemas/ArtworkChoice";
+import type { MetadataProvider } from "./MetadataProvider";
 
-type ArtworkRefusal = 'missing' | 'unmatched' | 'unavailable' | 'refused';
+type ArtworkRefusal = "missing" | "unmatched" | "unavailable" | "refused";
 
 type PictureFault = NonNullable<Awaited<ReturnType<typeof whatIsWrongWithThePicture>>>;
 
@@ -26,9 +26,9 @@ const MOST_ON_DISK = 60;
 
 type ArtworkChoicesOptions = {
   db: AnyValenceDatabase;
-  readOptions?: MetadataProvider['readArtworkOptions'];
-  readOwn?: MetadataProvider['readOwnArtwork'];
-  readPartOptions?: MetadataProvider['readPartArtwork'];
+  readOptions?: MetadataProvider["readArtworkOptions"];
+  readOwn?: MetadataProvider["readOwnArtwork"];
+  readPartOptions?: MetadataProvider["readPartArtwork"];
   borrowedSeasonOf?: (
     mediaId: string,
     season: number,
@@ -45,7 +45,7 @@ type ArtworkPart = { season: number; episode: number | null };
 type Title = {
   libraryId: string;
   externalId: string;
-  externalKind: 'movie' | 'tv';
+  externalKind: "movie" | "tv";
   tvdbId: string | null;
 };
 
@@ -86,7 +86,7 @@ const createArtworkChoices = ({
    * @param mediaId - The file.
    * @returns Its title, or why it has none.
    */
-  const titleOf = async (mediaId: string): Promise<Title | 'missing' | 'unmatched'> => {
+  const titleOf = async (mediaId: string): Promise<Title | "missing" | "unmatched"> => {
     const [row] = await db
       .select({
         libraryId: mediaItem.libraryId,
@@ -99,17 +99,17 @@ const createArtworkChoices = ({
       .limit(1);
 
     if (row === undefined) {
-      return 'missing';
+      return "missing";
     }
 
-    if (row.externalId === null || row.externalId === '') {
-      return 'unmatched';
+    if (row.externalId === null || row.externalId === "") {
+      return "unmatched";
     }
 
     return {
       libraryId: row.libraryId,
       externalId: row.externalId,
-      externalKind: row.seriesTitle === null ? 'movie' : 'tv',
+      externalKind: row.seriesTitle === null ? "movie" : "tv",
       tvdbId: row.tvdbId,
     };
   };
@@ -124,7 +124,7 @@ const createArtworkChoices = ({
     and(
       eq(mediaItem.libraryId, title.libraryId),
       eq(mediaItem.externalId, title.externalId),
-      title.externalKind === 'tv'
+      title.externalKind === "tv"
         ? isNotNull(mediaItem.seriesTitle)
         : isNull(mediaItem.seriesTitle),
     );
@@ -148,14 +148,14 @@ const createArtworkChoices = ({
    * @param title - The title.
    * @returns Each kind's chosen address, or null where the catalogue's own pick stands.
    */
-  const chosenFor = async (title: Title): Promise<ArtworkChoices['chosen']> => {
+  const chosenFor = async (title: Title): Promise<ArtworkChoices["chosen"]> => {
     const rows = await db
       .select({ kind: mediaArtworkChoice.kind, url: mediaArtworkChoice.url })
       .from(mediaArtworkChoice)
       .where(choicesOf(title));
     const find = (kind: ArtworkKind) => rows.find((row) => row.kind === kind)?.url ?? null;
 
-    return { poster: find('poster'), backdrop: find('backdrop'), logo: find('logo') };
+    return { poster: find("poster"), backdrop: find("backdrop"), logo: find("logo") };
   };
 
   /**
@@ -175,7 +175,7 @@ const createArtworkChoices = ({
     const files = await db.select({ path: mediaItem.path }).from(mediaItem).where(filesOf(title));
     const paths = files.map((file) => file.path);
     const folders = new Set(
-      title.externalKind === 'tv'
+      title.externalKind === "tv"
         ? [titleFolderOf(paths), ...paths.map(folderOf)].filter((one) => one !== null)
         : paths.map(folderOf),
     );
@@ -194,16 +194,16 @@ const createArtworkChoices = ({
 
   const read = async (
     mediaId: string,
-  ): Promise<ArtworkChoices | Exclude<ArtworkRefusal, 'refused'>> => {
+  ): Promise<ArtworkChoices | Exclude<ArtworkRefusal, "refused">> => {
     const title = await titleOf(mediaId);
 
-    if (typeof title === 'string') {
+    if (typeof title === "string") {
       return title;
     }
 
     const asked = {
       externalId: title.externalId,
-      isSeries: title.externalKind === 'tv',
+      isSeries: title.externalKind === "tv",
       tvdbId: title.tvdbId,
     };
     const [options, own] = await Promise.all([
@@ -212,7 +212,7 @@ const createArtworkChoices = ({
     ]);
 
     if (options === undefined || options === null) {
-      return 'unavailable';
+      return "unavailable";
     }
 
     return {
@@ -254,7 +254,7 @@ const createArtworkChoices = ({
   const restoreOwn = async (title: Title, kind: ArtworkKind): Promise<string | null> => {
     const own = await readOwn?.({
       externalId: title.externalId,
-      isSeries: title.externalKind === 'tv',
+      isSeries: title.externalKind === "tv",
     }).catch(() => null);
 
     if (own !== undefined && own !== null) {
@@ -263,9 +263,9 @@ const createArtworkChoices = ({
       await db
         .update(mediaItem)
         .set(
-          kind === 'poster'
+          kind === "poster"
             ? { posterUrl: url }
-            : kind === 'logo'
+            : kind === "logo"
               ? { logoUrl: url }
               : { backdropUrl: url },
         )
@@ -274,7 +274,7 @@ const createArtworkChoices = ({
       return null;
     }
 
-    if (kind === 'logo') {
+    if (kind === "logo") {
       await db.update(mediaItem).set({ logoUrl: null }).where(filesOf(title));
 
       return (await fetchLogos(title.libraryId))?.jobId ?? null;
@@ -310,11 +310,11 @@ const createArtworkChoices = ({
   ): Promise<{ jobId: string | null } | ArtworkRefusal> => {
     const title = await titleOf(mediaId);
 
-    if (typeof title === 'string') {
+    if (typeof title === "string") {
       return title;
     }
 
-    const isTitleWide = kind !== 'backdrop' || title.externalKind === 'movie';
+    const isTitleWide = kind !== "backdrop" || title.externalKind === "movie";
 
     if (url === null) {
       await db
@@ -334,16 +334,16 @@ const createArtworkChoices = ({
     if (!isKeptHere) {
       const options = await readOptions?.({
         externalId: title.externalId,
-        isSeries: title.externalKind === 'tv',
+        isSeries: title.externalKind === "tv",
         tvdbId: title.tvdbId,
       }).catch(() => null);
 
       if (options === undefined || options === null) {
-        return 'unavailable';
+        return "unavailable";
       }
 
       if (!options[kind].some((option) => option.url === url)) {
-        return 'refused';
+        return "refused";
       }
     }
 
@@ -372,9 +372,9 @@ const createArtworkChoices = ({
       await db
         .update(mediaItem)
         .set(
-          kind === 'poster'
+          kind === "poster"
             ? { posterUrl: url }
-            : kind === 'logo'
+            : kind === "logo"
               ? { logoUrl: url }
               : { backdropUrl: url },
         )
@@ -404,11 +404,11 @@ const createArtworkChoices = ({
   ): Promise<string | null> => {
     const title = await titleOf(mediaId);
 
-    if (typeof title === 'string') {
+    if (typeof title === "string") {
       return null;
     }
 
-    if (kind === 'backdrop' && title.externalKind === 'tv' && !isOfTitle) {
+    if (kind === "backdrop" && title.externalKind === "tv" && !isOfTitle) {
       const [file] = await db
         .select({ season: mediaItem.seasonNumber, episode: mediaItem.episodeNumber })
         .from(mediaItem)
@@ -456,7 +456,7 @@ const createArtworkChoices = ({
   const barePostersOf = async (title: Title): Promise<string[] | null> => {
     const options = await readOptions?.({
       externalId: title.externalId,
-      isSeries: title.externalKind === 'tv',
+      isSeries: title.externalKind === "tv",
       tvdbId: title.tvdbId,
     }).catch(() => null);
 
@@ -479,7 +479,7 @@ const createArtworkChoices = ({
   const barePosterFor = async (mediaId: string): Promise<string | null> => {
     const title = await titleOf(mediaId);
 
-    if (typeof title === 'string') {
+    if (typeof title === "string") {
       return null;
     }
 
@@ -512,7 +512,7 @@ const createArtworkChoices = ({
     frame: PhotoFrame | null = null,
   ): Promise<{ jobId: string | null } | ArtworkRefusal | { fault: PictureFault }> => {
     if (uploads === undefined) {
-      return 'unavailable';
+      return "unavailable";
     }
 
     const wrong = await whatIsWrongWithThePicture(artwork, ARTWORK_LIMITS);
@@ -529,7 +529,7 @@ const createArtworkChoices = ({
     return choose(
       mediaId,
       kind,
-      uploadPictureAddress(id, kind === 'logo' || frame === null ? null : { kind, frame }),
+      uploadPictureAddress(id, kind === "logo" || frame === null ? null : { kind, frame }),
       by,
     );
   };
@@ -546,7 +546,7 @@ const createArtworkChoices = ({
     const title = await titleOf(mediaId);
 
     return (
-      typeof title !== 'string' &&
+      typeof title !== "string" &&
       (uploadAddressOf(url) !== null ||
         (await picturesOnDisk(title)).some((one) => one.url === url))
     );
@@ -588,15 +588,15 @@ const createArtworkChoices = ({
   const readPart = async (
     mediaId: string,
     part: ArtworkPart,
-  ): Promise<ArtworkChoices | Exclude<ArtworkRefusal, 'refused'>> => {
+  ): Promise<ArtworkChoices | Exclude<ArtworkRefusal, "refused">> => {
     const title = await titleOf(mediaId);
 
-    if (typeof title === 'string') {
+    if (typeof title === "string") {
       return title;
     }
 
-    if (title.externalKind !== 'tv') {
-      return 'missing';
+    if (title.externalKind !== "tv") {
+      return "missing";
     }
 
     const asked = (await borrowedSeasonOf?.(mediaId, part.season)) ?? {
@@ -606,7 +606,7 @@ const createArtworkChoices = ({
     const options = await readPartOptions?.({ ...asked, episode: part.episode }).catch(() => null);
 
     if (options === undefined || options === null) {
-      return 'unavailable';
+      return "unavailable";
     }
 
     const [row] = await db
@@ -618,7 +618,7 @@ const createArtworkChoices = ({
     const isStill = part.episode !== null;
 
     return {
-      kind: 'tv',
+      kind: "tv",
       options: { poster: isStill ? [] : options, backdrop: isStill ? options : [], logo: [] },
       onDisk: [],
       chosen: { poster: isStill ? null : chosen, backdrop: isStill ? chosen : null, logo: null },
@@ -644,12 +644,12 @@ const createArtworkChoices = ({
   ): Promise<{ jobId: string | null } | ArtworkRefusal> => {
     const title = await titleOf(mediaId);
 
-    if (typeof title === 'string') {
+    if (typeof title === "string") {
       return title;
     }
 
-    if (title.externalKind !== 'tv') {
-      return 'missing';
+    if (title.externalKind !== "tv") {
+      return "missing";
     }
 
     const kind = kindOfPart(part);
@@ -686,11 +686,11 @@ const createArtworkChoices = ({
     const options = await readPartOptions?.({ ...asked, episode: part.episode }).catch(() => null);
 
     if (options === undefined || options === null) {
-      return 'unavailable';
+      return "unavailable";
     }
 
     if (!options.some((option) => option.url === url)) {
-      return 'refused';
+      return "refused";
     }
 
     await upsert(db, mediaArtworkChoice, {
@@ -740,7 +740,7 @@ const createArtworkChoices = ({
           .where(
             and(
               eq(mediaArtworkChoice.libraryId, libraryId),
-              eq(mediaArtworkChoice.externalKind, 'tv'),
+              eq(mediaArtworkChoice.externalKind, "tv"),
               eq(mediaArtworkChoice.externalId, externalId),
             ),
           )

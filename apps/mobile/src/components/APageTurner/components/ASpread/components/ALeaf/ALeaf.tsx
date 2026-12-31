@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { ScrollView, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import type { ALeafProps } from './ALeaf.types';
+import { useState } from "react";
+import { ScrollView, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import type { ALeafProps } from "./ALeaf.types";
 
 /**
  * One page of a book, its picture fitted to the leaf the way asked: whole, or filling the leaf's
@@ -29,7 +29,7 @@ const ALeaf = ({ uri, fit, breadth, tall }: ALeafProps) => {
     }
   };
 
-  if (fit === 'both' || shape === null) {
+  if (fit === "both" || shape === null) {
     return (
       <ARemotePicture
         uri={uri}
@@ -40,13 +40,13 @@ const ALeaf = ({ uri, fit, breadth, tall }: ALeafProps) => {
     );
   }
 
-  if (fit === 'width') {
+  if (fit === "width") {
     return (
       <ScrollView
         nestedScrollEnabled
         showsVerticalScrollIndicator={false}
         style={{ height: tall, width: breadth }}
-        contentContainerStyle={{ justifyContent: 'center', minHeight: tall }}
+        contentContainerStyle={{ justifyContent: "center", minHeight: tall }}
       >
         <ARemotePicture
           uri={uri}
@@ -63,13 +63,13 @@ const ALeaf = ({ uri, fit, breadth, tall }: ALeafProps) => {
       nestedScrollEnabled
       showsHorizontalScrollIndicator={false}
       style={{ height: tall, width: breadth }}
-      contentContainerStyle={{ alignItems: 'center', minWidth: breadth }}
+      contentContainerStyle={{ alignItems: "center", minWidth: breadth }}
     >
       <ARemotePicture uri={uri} fit="contain" style={{ height: tall, width: tall / shape }} />
     </ScrollView>
   );
 };
 
-ALeaf.displayName = 'ALeaf';
+ALeaf.displayName = "ALeaf";
 
 export { ALeaf };

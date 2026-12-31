@@ -1,5 +1,5 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { TerminalPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/TerminalVignette/components/TerminalPicture/TerminalPicture';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { TerminalPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/TerminalVignette/components/TerminalPicture/TerminalPicture";
 
 const ACTS_AT = 48;
 
@@ -15,13 +15,13 @@ const TerminalScene = () => {
 
   return (
     <AbsoluteFill>
-      <div className="absolute left-6 top-6" {...(isActed ? { 'data-acted': '' } : {})}>
+      <div className="absolute left-6 top-6" {...(isActed ? { "data-acted": "" } : {})}>
         <TerminalPicture />
       </div>
     </AbsoluteFill>
   );
 };
 
-TerminalScene.displayName = 'TerminalScene';
+TerminalScene.displayName = "TerminalScene";
 
 export { TerminalScene };

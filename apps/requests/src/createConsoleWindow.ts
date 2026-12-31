@@ -1,4 +1,4 @@
-import type { ConsoleLine } from '@ValenceContracts/schemas/ServiceConsole';
+import type { ConsoleLine } from "@ValenceContracts/schemas/ServiceConsole";
 
 const KEPT_LINES = 500;
 
@@ -14,7 +14,7 @@ const createConsoleWindow = (now: () => number = Date.now) => {
   const lines: ConsoleLine[] = [];
 
   return {
-    add: (message: string, level: ConsoleLine['level'] = 'info') => {
+    add: (message: string, level: ConsoleLine["level"] = "info") => {
       lines.push({ atMs: now(), level, message });
 
       if (lines.length > KEPT_LINES) {

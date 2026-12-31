@@ -1,11 +1,11 @@
-import { AgeRating } from '@ValenceLabs/core/components/AgeRating/AgeRating';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import type { Film } from '@ValenceLabs/screens/media/Film.types';
-import './media.css';
+import { AgeRating } from "@ValenceLabs/core/components/AgeRating/AgeRating";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import type { Film } from "@ValenceLabs/screens/media/Film.types";
+import "./media.css";
 
-const TitleBadges = ({ film, size = 'sm' }: { film: Film; size?: 'sm' | 'md' | undefined }) => (
+const TitleBadges = ({ film, size = "sm" }: { film: Film; size?: "sm" | "md" | undefined }) => (
   <div className="mx-badges">
-    <AgeRating rating={film.rating} size={size === 'sm' ? 'md' : 'lg'} />
+    <AgeRating rating={film.rating} size={size === "sm" ? "md" : "lg"} />
     {film.quality.map((q) => (
       <Badge key={q} tone="outline" size={size}>
         {q}
@@ -13,6 +13,6 @@ const TitleBadges = ({ film, size = 'sm' }: { film: Film; size?: 'sm' | 'md' | u
     ))}
   </div>
 );
-TitleBadges.displayName = 'TitleBadges';
+TitleBadges.displayName = "TitleBadges";
 
 export { TitleBadges };

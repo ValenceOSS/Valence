@@ -1,6 +1,6 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { FinishedJob } from './createJobQueue';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { FinishedJob } from "./createJobQueue";
 
 type JobStall = {
   kind: string;
@@ -49,7 +49,7 @@ const createJobHealthWatch = ({
       failures: 0,
       everSucceeded: false,
       stalled: false,
-      reason: verbatimMessage(''),
+      reason: verbatimMessage(""),
     };
 
   return {
@@ -61,7 +61,7 @@ const createJobHealthWatch = ({
           failures: 0,
           everSucceeded: true,
           stalled: false,
-          reason: verbatimMessage(''),
+          reason: verbatimMessage(""),
         });
 
         if (current.stalled) {

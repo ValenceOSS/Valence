@@ -1,4 +1,4 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**
  * Keeps the libraries whose files are on this server's disk, leaving out those a linked server

@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import type { AssCue } from '@ValenceCore/functions/parseAdvancedSubStation';
+import { createHash } from "node:crypto";
+import type { AssCue } from "@ValenceCore/functions/parseAdvancedSubStation";
 
 type SubtitleTrack = {
   id: string;
@@ -8,7 +8,7 @@ type SubtitleTrack = {
   format: string;
   isForced: boolean;
   isHearingImpaired: boolean;
-  delivery: 'text' | 'burnIn';
+  delivery: "text" | "burnIn";
   streamIndex: number | null;
 };
 
@@ -28,7 +28,7 @@ type SubtitleService = {
  * @returns The track identifier.
  */
 const trackId = (path: string): string =>
-  createHash('sha256').update(path).digest('hex').slice(0, 16);
+  createHash("sha256").update(path).digest("hex").slice(0, 16);
 
 export type { SubtitleService, SubtitleTrack };
 

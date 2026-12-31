@@ -1,22 +1,22 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 
-const JOB_RUN_STATUSES = ['queued', 'running', 'completed', 'failed', 'stopped'] as const;
+const JOB_RUN_STATUSES = ["queued", "running", "completed", "failed", "stopped"] as const;
 
 const JOB_RUN_FILTERS = [
-  'queued',
-  'running',
-  'completed',
-  'withIssues',
-  'failed',
-  'stopped',
+  "queued",
+  "running",
+  "completed",
+  "withIssues",
+  "failed",
+  "stopped",
 ] as const;
 
 const JOB_RUN_KEPT_FOR_DAYS = 30;
 
-const JOB_RUN_SORTS = ['newest', 'oldest', 'longest'] as const;
+const JOB_RUN_SORTS = ["newest", "oldest", "longest"] as const;
 
-const JOB_RUN_NO_SUBJECT = 'server';
+const JOB_RUN_NO_SUBJECT = "server";
 
 const JobRunStatusSchema = z.enum(JOB_RUN_STATUSES);
 
@@ -61,10 +61,10 @@ const JobRunQuerySchema = z.object({
   kind: z.string().nullable().default(null),
   status: JobRunStatusSchema.nullable().default(null),
   subject: z.string().nullable().default(null),
-  search: z.string().default(''),
+  search: z.string().default(""),
   sinceMs: z.number().int().nonnegative().nullable().default(null),
   untilMs: z.number().int().nonnegative().nullable().default(null),
-  sort: JobRunSortSchema.default('newest'),
+  sort: JobRunSortSchema.default("newest"),
   offset: z.number().int().nonnegative().default(0),
   limit: z.number().int().positive().max(1000).default(200),
   runningFirst: z.boolean().default(false),
@@ -89,14 +89,14 @@ const JobStatsSchema = z.object({
 });
 
 const JobStartedEventSchema = z.object({
-  event: z.literal('started'),
+  event: z.literal("started"),
   kind: z.string(),
   jobId: z.string(),
   subject: z.string().nullable(),
 });
 
 const JobProgressEventSchema = z.object({
-  event: z.literal('progress'),
+  event: z.literal("progress"),
   jobId: z.string(),
   phase: MessageSchema,
   processed: z.number().int().nonnegative(),
@@ -105,7 +105,7 @@ const JobProgressEventSchema = z.object({
 });
 
 const JobCompletedEventSchema = z.object({
-  event: z.literal('completed'),
+  event: z.literal("completed"),
   kind: z.string(),
   label: MessageSchema,
   jobId: z.string(),
@@ -114,7 +114,7 @@ const JobCompletedEventSchema = z.object({
 });
 
 const JobStoppedEventSchema = z.object({
-  event: z.literal('stopped'),
+  event: z.literal("stopped"),
   kind: z.string(),
   label: MessageSchema,
   jobId: z.string(),
@@ -123,7 +123,7 @@ const JobStoppedEventSchema = z.object({
 });
 
 const JobFailedEventSchema = z.object({
-  event: z.literal('failed'),
+  event: z.literal("failed"),
   kind: z.string(),
   label: MessageSchema,
   jobId: z.string(),
@@ -132,7 +132,7 @@ const JobFailedEventSchema = z.object({
   reason: MessageSchema,
 });
 
-const JobEventSchema = z.discriminatedUnion('event', [
+const JobEventSchema = z.discriminatedUnion("event", [
   JobStartedEventSchema,
   JobProgressEventSchema,
   JobCompletedEventSchema,

@@ -1,4 +1,4 @@
-import type { PersonFact } from '@ValenceClient/people/describePersonFacts';
+import type { PersonFact } from "@ValenceClient/people/describePersonFacts";
 
 type APersonFactsProps = {
   facts: readonly PersonFact[];

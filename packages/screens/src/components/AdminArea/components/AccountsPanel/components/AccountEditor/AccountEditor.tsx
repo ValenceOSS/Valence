@@ -1,29 +1,29 @@
-import { useState } from 'react';
-import { Ban as BanIcon, UserCheck as UserCheckIcon } from '@keyline-icons/react/duotone';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { AccountWindow } from '@ValenceScreens/components/AccountWindow/AccountWindow';
-import { HouseholdProfiles } from '@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles';
-import { DeviceList } from '@ValenceScreens/components/DeviceList/DeviceList';
-import { AccountStreamLimits } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits';
-import { t } from '@ValenceI18n/t';
-import { accountEditorGroups } from './accountEditorGroups';
-import { accountEditorPageDetail } from './accountEditorPageDetail';
-import { AccountEditorHead } from './components/AccountEditorHead/AccountEditorHead';
-import { KeptAccountFaceEditor } from './components/KeptAccountFaceEditor/KeptAccountFaceEditor';
-import { AccountLibrariesPage } from './components/AccountLibrariesPage/AccountLibrariesPage';
-import { AccountProfilePage } from './components/AccountProfilePage/AccountProfilePage';
-import { AccountRolesPage } from './components/AccountRolesPage/AccountRolesPage';
-import { AccountSecurityPage } from './components/AccountSecurityPage/AccountSecurityPage';
-import type { AccountEditorPage, AccountEditorProps } from './AccountEditor.types';
+import { useState } from "react";
+import { Ban as BanIcon, UserCheck as UserCheckIcon } from "@keyline-icons/react/duotone";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { AccountWindow } from "@ValenceScreens/components/AccountWindow/AccountWindow";
+import { HouseholdProfiles } from "@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles";
+import { DeviceList } from "@ValenceScreens/components/DeviceList/DeviceList";
+import { AccountStreamLimits } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits";
+import { t } from "@ValenceI18n/t";
+import { accountEditorGroups } from "./accountEditorGroups";
+import { accountEditorPageDetail } from "./accountEditorPageDetail";
+import { AccountEditorHead } from "./components/AccountEditorHead/AccountEditorHead";
+import { KeptAccountFaceEditor } from "./components/KeptAccountFaceEditor/KeptAccountFaceEditor";
+import { AccountLibrariesPage } from "./components/AccountLibrariesPage/AccountLibrariesPage";
+import { AccountProfilePage } from "./components/AccountProfilePage/AccountProfilePage";
+import { AccountRolesPage } from "./components/AccountRolesPage/AccountRolesPage";
+import { AccountSecurityPage } from "./components/AccountSecurityPage/AccountSecurityPage";
+import type { AccountEditorPage, AccountEditorProps } from "./AccountEditor.types";
 
 const PAGES: readonly AccountEditorPage[] = [
-  'profile',
-  'profiles',
-  'signIn',
-  'devices',
-  'streaming',
-  'roles',
-  'libraries',
+  "profile",
+  "profiles",
+  "signIn",
+  "devices",
+  "streaming",
+  "roles",
+  "libraries",
 ];
 
 /**
@@ -72,8 +72,8 @@ const AccountEditor = ({
   onLetBackIn,
 }: AccountEditorProps) => {
   const { may } = useWhatIMayDo();
-  const mayManageAccounts = may('account.manage');
-  const mayGiveRoles = may('account.roles');
+  const mayManageAccounts = may("account.manage");
+  const mayGiveRoles = may("account.roles");
   const [changingFaceOf, setChangingFaceOf] = useState<string | null>(null);
   const isChangingFace = account !== null && changingFaceOf === account.id;
   const [isSendingFace, setIsSendingFace] = useState(false);
@@ -83,7 +83,7 @@ const AccountEditor = ({
   });
   const pages = groups.flatMap((group) => group.items);
   const chosen = pages.find((candidate) => candidate.value === page) ?? pages.at(0);
-  const showing = chosen !== undefined && isPage(chosen.value) ? chosen.value : 'profile';
+  const showing = chosen !== undefined && isPage(chosen.value) ? chosen.value : "profile";
   const readAgain = () => {
     void onChanged();
   };
@@ -98,7 +98,7 @@ const AccountEditor = ({
     <>
       <AccountWindow
         label={
-          account === null ? t('common.account') : t('common.editName', { name: account.name })
+          account === null ? t("common.account") : t("common.editName", { name: account.name })
         }
         isOpen={account !== null}
         onClose={onClose}
@@ -120,16 +120,16 @@ const AccountEditor = ({
             : [
                 account.isBanned
                   ? {
-                      id: 'letBackIn',
-                      label: t('common.letBackIn'),
+                      id: "letBackIn",
+                      label: t("common.letBackIn"),
                       icon: UserCheckIcon,
                       onChoose: () => {
                         onLetBackIn(account);
                       },
                     }
                   : {
-                      id: 'ban',
-                      label: t('screens.adminArea.accountsPanel.ban'),
+                      id: "ban",
+                      label: t("screens.adminArea.accountsPanel.ban"),
                       icon: BanIcon,
                       isDestructive: true,
                       onChoose: () => {
@@ -139,17 +139,17 @@ const AccountEditor = ({
               ]
         }
         showing={showing}
-        startsOnTheList={page === 'profile'}
+        startsOnTheList={page === "profile"}
         onShow={(next) => {
           if (isPage(next)) {
             onPage(next);
           }
         }}
-        title={chosen?.label ?? t('common.profile')}
-        fills={showing === 'devices'}
+        title={chosen?.label ?? t("common.profile")}
+        fills={showing === "devices"}
         detail={accountEditorPageDetail(showing)}
       >
-        {account === null ? null : showing === 'profile' ? (
+        {account === null ? null : showing === "profile" ? (
           <AccountProfilePage
             key={account.id}
             account={account}
@@ -157,9 +157,9 @@ const AccountEditor = ({
             onChangeFace={changeFace}
             onKept={readAgain}
           />
-        ) : showing === 'profiles' ? (
+        ) : showing === "profiles" ? (
           <HouseholdProfiles accountId={account.id} />
-        ) : showing === 'signIn' ? (
+        ) : showing === "signIn" ? (
           <AccountSecurityPage
             account={account}
             held={held}
@@ -168,11 +168,11 @@ const AccountEditor = ({
             onHeld={onHeld}
             onChanged={onChanged}
           />
-        ) : showing === 'devices' ? (
+        ) : showing === "devices" ? (
           <DeviceList key={account.id} accountId={account.id} />
-        ) : showing === 'streaming' ? (
+        ) : showing === "streaming" ? (
           <AccountStreamLimits accountId={account.id} />
-        ) : showing === 'roles' ? (
+        ) : showing === "roles" ? (
           <AccountRolesPage
             accountId={account.id}
             name={account.name}
@@ -199,6 +199,6 @@ const AccountEditor = ({
   );
 };
 
-AccountEditor.displayName = 'AccountEditor';
+AccountEditor.displayName = "AccountEditor";
 
 export { AccountEditor };

@@ -1,11 +1,11 @@
-import { fetchPicks, fetchTracks, trackStreamUrl } from '@ValenceClient/music/fetchMusic';
-import { readMusicPreferences, saveMusicPreferences } from '@ValenceClient/music/musicPreferences';
-import { reportNowPlaying, sendMusicCommand } from '@ValenceClient/music/musicDevices';
-import { createMusicPlayer } from '@ValenceClient/music/createMusicPlayer';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { playersReplaced } from '@ValenceClient/players/playersReplaced';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
+import { fetchPicks, fetchTracks, trackStreamUrl } from "@ValenceClient/music/fetchMusic";
+import { readMusicPreferences, saveMusicPreferences } from "@ValenceClient/music/musicPreferences";
+import { reportNowPlaying, sendMusicCommand } from "@ValenceClient/music/musicDevices";
+import { createMusicPlayer } from "@ValenceClient/music/createMusicPlayer";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { playersReplaced } from "@ValenceClient/players/playersReplaced";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
 
 let made: MusicPlayer | null = null;
 let releaseTheAudio: (() => void) | null = null;

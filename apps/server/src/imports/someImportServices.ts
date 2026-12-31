@@ -1,21 +1,21 @@
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { collection, library as libraryTable, user, viewerProfile } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { createDatabaseFavouriteService } from '@ValenceServer/favourites/createDatabaseFavouriteService';
-import { createDatabaseRatingService } from '@ValenceServer/ratings/createDatabaseRatingService';
-import { createDatabaseSegmentService } from '@ValenceServer/segments/createDatabaseSegmentService';
-import type { JobProgress } from '@ValenceServer/jobs/JobQueue';
-import { aSourceToImport } from './aSourceToImport';
-import { createDatabaseImportStore } from './createDatabaseImportStore';
-import type { ImportServices } from './ImportServices';
-import type { SourceReader } from './SourceReader';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { randomUUID } from "node:crypto";
+import { eq } from "drizzle-orm";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { collection, library as libraryTable, user, viewerProfile } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { createDatabaseFavouriteService } from "@ValenceServer/favourites/createDatabaseFavouriteService";
+import { createDatabaseRatingService } from "@ValenceServer/ratings/createDatabaseRatingService";
+import { createDatabaseSegmentService } from "@ValenceServer/segments/createDatabaseSegmentService";
+import type { JobProgress } from "@ValenceServer/jobs/JobQueue";
+import { aSourceToImport } from "./aSourceToImport";
+import { createDatabaseImportStore } from "./createDatabaseImportStore";
+import type { ImportServices } from "./ImportServices";
+import type { SourceReader } from "./SourceReader";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 type FakePlaylist = {
   id: string;
@@ -62,13 +62,13 @@ const libraryOf = (row: typeof libraryTable.$inferSelect): Library => ({
   id: row.id,
   name: row.name,
   kind:
-    row.kind === 'shows' ||
-    row.kind === 'anime' ||
-    row.kind === 'music' ||
-    row.kind === 'books' ||
-    row.kind === 'audiobooks'
+    row.kind === "shows" ||
+    row.kind === "anime" ||
+    row.kind === "music" ||
+    row.kind === "books" ||
+    row.kind === "audiobooks"
       ? row.kind
-      : 'movies',
+      : "movies",
   path: row.path,
   itemCount: 0,
   lastScannedAt: null,
@@ -78,8 +78,8 @@ const libraryOf = (row: typeof libraryTable.$inferSelect): Library => ({
   requestProfileId: null,
   requestPath: null,
   keepsShowsTogether: true,
-  higherProfileAsks: 'ask',
-  coverShape: 'square',
+  higherProfileAsks: "ask",
+  coverShape: "square",
 });
 
 /**
@@ -122,7 +122,7 @@ const someImportServices = (
       create: async (input) => {
         asked.created.push({ name: input.name, path: input.path });
 
-        if (!input.path.startsWith('/media')) {
+        if (!input.path.startsWith("/media")) {
           return null;
         }
 
@@ -139,7 +139,7 @@ const someImportServices = (
       scan: (libraryId) => {
         asked.scanned.push(libraryId);
 
-        return Promise.resolve({ jobId: `scan-${libraryId}`, state: 'queued' });
+        return Promise.resolve({ jobId: `scan-${libraryId}`, state: "queued" });
       },
       refuseLibrary: (accountId, libraryId) => {
         asked.refused.push([accountId, libraryId]);
@@ -174,14 +174,14 @@ const someImportServices = (
         if (held === undefined) {
           await db
             .insert(viewerProfile)
-            .values({ id, userId, name, colour: 'pink', isOwner: true });
+            .values({ id, userId, name, colour: "pink", isOwner: true });
         }
 
         return {
           id,
           name: held?.name ?? name,
-          colour: 'pink',
-          avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+          colour: "pink",
+          avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
           askStillWatchingAfter: 4,
           showsWhatIamWatching: false,
           discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -210,7 +210,7 @@ const someImportServices = (
         const id = randomUUID();
         const playlist = {
           id,
-          ownerId: viewer.kind === 'account' ? viewer.accountId : '',
+          ownerId: viewer.kind === "account" ? viewer.accountId : "",
           name: input.name,
           isShared: false,
           entries: [],
@@ -240,7 +240,7 @@ const someImportServices = (
       },
       add: (_viewer, playlistId, items) => {
         const playlist = asked.playlists.get(playlistId);
-        const mediaItemIds = items.filter((item) => typeof item === 'string');
+        const mediaItemIds = items.filter((item) => typeof item === "string");
 
         playlist?.entries.push(
           ...mediaItemIds.map((mediaItemId) => ({ id: randomUUID(), mediaItemId })),
@@ -288,7 +288,7 @@ const someImportServices = (
           catalogueUrl: null,
           isPreview: false,
           isSmart: false,
-          holds: ['film', 'series'],
+          holds: ["film", "series"],
           rules: null,
           owner: null,
           isMine: false,
@@ -317,7 +317,7 @@ const someImportServices = (
         .limit(1);
 
       if (taken !== undefined) {
-        return { kind: 'taken', field: 'username' };
+        return { kind: "taken", field: "username" };
       }
 
       const userId = randomUUID();
@@ -329,7 +329,7 @@ const someImportServices = (
         username,
       });
 
-      return { kind: 'created', userId };
+      return { kind: "created", userId };
     },
     setupLinks: {
       issue: (userId, options) =>
@@ -351,15 +351,15 @@ const someImportServices = (
       return true;
     },
     tmdbOfTvdb: (tvdbId) => Promise.resolve(tvdbId === 79126 ? 1438 : null),
-    regions: () => Promise.resolve(['US']),
+    regions: () => Promise.resolve(["US"]),
     serverFolders: [],
-    fetch: () => Promise.reject(new Error('the network is not used')),
+    fetch: () => Promise.reject(new Error("the network is not used")),
     readerFor: () => reader,
     jobs: {
       enqueue: (kind, payload) => {
         asked.enqueued.push({
           kind,
-          runId: typeof payload.runId === 'string' ? payload.runId : '',
+          runId: typeof payload.runId === "string" ? payload.runId : "",
         });
 
         return Promise.resolve(`job-${asked.enqueued.length.toString()}`);
@@ -378,7 +378,7 @@ const someImportServices = (
     recordIssue: (jobId, what, reason) => {
       asked.issues.push({ jobId, what, reason });
     },
-    requestsReach: () => 'off',
+    requestsReach: () => "off",
     log: (message) => {
       asked.logged.push(message);
     },

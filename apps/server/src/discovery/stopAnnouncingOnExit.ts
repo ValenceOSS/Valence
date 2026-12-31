@@ -1,4 +1,4 @@
-const ON_THE_WAY_DOWN = ['SIGTERM', 'SIGINT'] as const;
+const ON_THE_WAY_DOWN = ["SIGTERM", "SIGINT"] as const;
 
 const GOODBYE_WITHIN_MS = 1000;
 

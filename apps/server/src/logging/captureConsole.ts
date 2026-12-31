@@ -1,4 +1,4 @@
-type ConsoleStream = 'stdout' | 'stderr';
+type ConsoleStream = "stdout" | "stderr";
 
 type CapturedConsole = {
   asOwn: (write: () => void) => void;
@@ -15,28 +15,28 @@ type CapturedConsole = {
  */
 const captureConsole = (onLine: (line: string, stream: ConsoleStream) => void): CapturedConsole => {
   let isOwn = false;
-  const partial: Record<ConsoleStream, string> = { stdout: '', stderr: '' };
+  const partial: Record<ConsoleStream, string> = { stdout: "", stderr: "" };
 
   const hear = (stream: ConsoleStream, chunk: string | Uint8Array) => {
     if (isOwn) {
       return;
     }
 
-    const text = typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('utf8');
-    const lines = (partial[stream] + text).split('\n');
+    const text = typeof chunk === "string" ? chunk : Buffer.from(chunk).toString("utf8");
+    const lines = (partial[stream] + text).split("\n");
 
-    partial[stream] = lines.pop() ?? '';
+    partial[stream] = lines.pop() ?? "";
 
     for (const line of lines) {
       const said = line.trimEnd();
 
-      if (said !== '') {
+      if (said !== "") {
         onLine(said, stream);
       }
     }
   };
 
-  for (const stream of ['stdout', 'stderr'] as const) {
+  for (const stream of ["stdout", "stderr"] as const) {
     const target = process[stream];
     const original = target.write.bind(target);
 
@@ -47,7 +47,7 @@ const captureConsole = (onLine: (line: string, stream: ConsoleStream) => void): 
     ): boolean => {
       hear(stream, chunk);
 
-      return typeof encodingOrDone === 'function'
+      return typeof encodingOrDone === "function"
         ? original(chunk, encodingOrDone)
         : original(chunk, encodingOrDone, done);
     };

@@ -1,4 +1,4 @@
-import type { ScanEntry } from '@ValenceScreens/components/AdminArea/scanCoordinator';
+import type { ScanEntry } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 
 /**
  * Everything being done to a library right now, reading it or drawing its previews and thumbnails,

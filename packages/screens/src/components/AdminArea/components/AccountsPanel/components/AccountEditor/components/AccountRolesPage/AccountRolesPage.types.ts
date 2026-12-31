@@ -1,4 +1,4 @@
-import type { Role } from '@ValenceContracts/schemas/Permission';
+import type { Role } from "@ValenceContracts/schemas/Permission";
 
 type AccountRolesPageProps = {
   accountId: string;

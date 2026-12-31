@@ -1,21 +1,21 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { onlineManager, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { forgetBookmark, saveBookmark } from '@ValenceClient/books/fetchBookmarks';
-import { readKeptBookmarks } from '@ValenceClient/books/readKeptBookmarks';
-import { takeOldBookmarks } from '@ValenceClient/books/takeOldBookmarks';
-import { writeKeptBookmarks } from '@ValenceClient/books/writeKeptBookmarks';
-import { randomId } from '@ValenceClient/platform/randomId';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
-import type { BookmarkChange, KeptBookmarks } from '@ValenceClient/books/KeptBookmarks';
-import type { Bookmark } from '@ValenceContracts/schemas/Book';
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { onlineManager, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { forgetBookmark, saveBookmark } from "@ValenceClient/books/fetchBookmarks";
+import { readKeptBookmarks } from "@ValenceClient/books/readKeptBookmarks";
+import { takeOldBookmarks } from "@ValenceClient/books/takeOldBookmarks";
+import { writeKeptBookmarks } from "@ValenceClient/books/writeKeptBookmarks";
+import { randomId } from "@ValenceClient/platform/randomId";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
+import type { BookmarkChange, KeptBookmarks } from "@ValenceClient/books/KeptBookmarks";
+import type { Bookmark } from "@ValenceContracts/schemas/Book";
 
 const TRY_AGAIN_MS = 30_000;
 
 type BookmarkPlace = Pick<
   Bookmark,
-  'chapterId' | 'pageNumber' | 'fraction' | 'pageShown' | 'excerpt' | 'picture'
+  "chapterId" | "pageNumber" | "fraction" | "pageShown" | "excerpt" | "picture"
 >;
 
 type Bookmarks = {
@@ -32,9 +32,9 @@ type Bookmarks = {
  * @returns Whether they are one and the same.
  */
 const isSameChange = (one: BookmarkChange, other: BookmarkChange): boolean =>
-  one.kind === 'add'
-    ? other.kind === 'add' && other.bookmark.id === one.bookmark.id
-    : other.kind === 'remove' && other.bookmarkId === one.bookmarkId;
+  one.kind === "add"
+    ? other.kind === "add" && other.bookmark.id === one.bookmark.id
+    : other.kind === "remove" && other.bookmarkId === one.bookmarkId;
 
 /**
  * A book's bookmarks for the profile reading it, kept on the server and on this device both.
@@ -52,14 +52,14 @@ const isSameChange = (one: BookmarkChange, other: BookmarkChange): boolean =>
  */
 const useBookmarks = (bookId: string, chapterIds: readonly string[]): Bookmarks => {
   const cache = useQueryClient();
-  const hasServer = useServerHas('books.bookmarks');
+  const hasServer = useServerHas("books.bookmarks");
   const { isOffline } = useOfflineMode();
   const [tries, setTries] = useState(0);
   const [kept, setKept] = useState<KeptBookmarks>(() => readKeptBookmarks(bookId));
   const keptNow = useRef(kept);
   const isSending = useRef(false);
   const asked = useQuery({ ...bookQueries.bookmarks(bookId), enabled: hasServer === true });
-  const chapters = chapterIds.join(',');
+  const chapters = chapterIds.join(",");
 
   const keep = useCallback(
     (change: (was: KeptBookmarks) => KeptBookmarks) => {
@@ -75,13 +75,13 @@ const useBookmarks = (bookId: string, chapterIds: readonly string[]): Bookmarks 
   useEffect(() => {
     const old = takeOldBookmarks(
       bookId,
-      chapters.split(',').filter((one) => one !== ''),
+      chapters.split(",").filter((one) => one !== ""),
     );
 
     if (old.length > 0) {
       keep((was) => ({
         ...was,
-        waiting: [...was.waiting, ...old.map((bookmark) => ({ kind: 'add' as const, bookmark }))],
+        waiting: [...was.waiting, ...old.map((bookmark) => ({ kind: "add" as const, bookmark }))],
       }));
     }
   }, [bookId, chapters, keep]);
@@ -139,11 +139,11 @@ const useBookmarks = (bookId: string, chapterIds: readonly string[]): Bookmarks 
         }
 
         const answer =
-          change.kind === 'add'
+          change.kind === "add"
             ? await saveBookmark(change.bookmark)
             : await forgetBookmark(bookId, change.bookmarkId);
 
-        if (answer === 'unreachable') {
+        if (answer === "unreachable") {
           break;
         }
 
@@ -151,18 +151,18 @@ const useBookmarks = (bookId: string, chapterIds: readonly string[]): Bookmarks 
         keep((was) => {
           const waiting = was.waiting.filter((one) => !isSameChange(one, change));
 
-          if (change.kind === 'remove') {
+          if (change.kind === "remove") {
             return { waiting, known: was.known.filter((one) => one.id !== change.bookmarkId) };
           }
 
-          if (answer !== 'done') {
+          if (answer !== "done") {
             return { waiting, known: was.known };
           }
 
           return waiting.length === was.waiting.length
             ? {
                 known: was.known,
-                waiting: [...waiting, { kind: 'remove', bookmarkId: change.bookmark.id }],
+                waiting: [...waiting, { kind: "remove", bookmarkId: change.bookmark.id }],
               }
             : {
                 waiting,
@@ -183,11 +183,11 @@ const useBookmarks = (bookId: string, chapterIds: readonly string[]): Bookmarks 
   }, [asked.dataUpdatedAt, bookId, cache, canSend, keep, kept.waiting.length, tries]);
 
   const bookmarks = useMemo(() => {
-    const order = chapters.split(',');
+    const order = chapters.split(",");
     const removed = new Set(
-      kept.waiting.flatMap((one) => (one.kind === 'remove' ? [one.bookmarkId] : [])),
+      kept.waiting.flatMap((one) => (one.kind === "remove" ? [one.bookmarkId] : [])),
     );
-    const added = kept.waiting.flatMap((one) => (one.kind === 'add' ? [one.bookmark] : []));
+    const added = kept.waiting.flatMap((one) => (one.kind === "add" ? [one.bookmark] : []));
     const addedIds = new Set(added.map((one) => one.id));
     const rank = (bookmark: Bookmark) => {
       const at = order.indexOf(bookmark.chapterId);
@@ -213,7 +213,7 @@ const useBookmarks = (bookId: string, chapterIds: readonly string[]): Bookmarks 
         createdAt: new Date().toISOString(),
       };
 
-      keep((was) => ({ ...was, waiting: [...was.waiting, { kind: 'add', bookmark }] }));
+      keep((was) => ({ ...was, waiting: [...was.waiting, { kind: "add", bookmark }] }));
     },
     [bookId, keep],
   );
@@ -223,17 +223,17 @@ const useBookmarks = (bookId: string, chapterIds: readonly string[]): Bookmarks 
       keep((was) => {
         const unsent = new Set(
           was.waiting.flatMap((one) =>
-            one.kind === 'add' && bookmarkIds.includes(one.bookmark.id) ? [one.bookmark.id] : [],
+            one.kind === "add" && bookmarkIds.includes(one.bookmark.id) ? [one.bookmark.id] : [],
           ),
         );
 
         return {
           ...was,
           waiting: [
-            ...was.waiting.filter((one) => one.kind !== 'add' || !unsent.has(one.bookmark.id)),
+            ...was.waiting.filter((one) => one.kind !== "add" || !unsent.has(one.bookmark.id)),
             ...bookmarkIds
               .filter((one) => !unsent.has(one))
-              .map((bookmarkId) => ({ kind: 'remove' as const, bookmarkId })),
+              .map((bookmarkId) => ({ kind: "remove" as const, bookmarkId })),
           ],
         };
       });

@@ -1,4 +1,4 @@
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type EmptyStateAction = {
   label: string;
@@ -13,8 +13,8 @@ type EmptyStateProps = {
   detail?: string | undefined;
   action?: EmptyStateAction | undefined;
   secondary?: EmptyStateAction | undefined;
-  size?: 'compact' | 'section' | 'page' | undefined;
-  tone?: 'quiet' | 'error' | undefined;
+  size?: "compact" | "section" | "page" | undefined;
+  tone?: "quiet" | "error" | undefined;
   footnote?: string | undefined;
   className?: string | undefined;
 };

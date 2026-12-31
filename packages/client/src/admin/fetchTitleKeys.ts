@@ -1,8 +1,8 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { TitleKeysSchema } from '@ValenceContracts/schemas/TitleList';
-import { searchOfTitleList } from './searchOfTitleList';
-import type { TitleKeys } from '@ValenceContracts/schemas/TitleList';
-import type { TitleListAsk } from './TitleListAsk.types';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { TitleKeysSchema } from "@ValenceContracts/schemas/TitleList";
+import { searchOfTitleList } from "./searchOfTitleList";
+import type { TitleKeys } from "@ValenceContracts/schemas/TitleList";
+import type { TitleListAsk } from "./TitleListAsk.types";
 
 /**
  * Names every title a listing asks for, for selecting all of them rather than the rows read so far.

@@ -1,5 +1,5 @@
-import { holdsEveryWord } from '@ValenceCore/functions/holdsEveryWord';
-import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
+import { holdsEveryWord } from "@ValenceCore/functions/holdsEveryWord";
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
 
 /**
  * Whether a name holds what was typed, whatever the case, accents or punctuation of either, or holds
@@ -12,7 +12,7 @@ import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
 const holdsSearch = (name: string, search: string): boolean => {
   const wanted = searchFormsOf(search);
 
-  if (wanted.joined === '') {
+  if (wanted.joined === "") {
     return name.includes(search.trim());
   }
 

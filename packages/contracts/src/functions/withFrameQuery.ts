@@ -1,4 +1,4 @@
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * The address an upload is sent to, carrying where the picture sits in its shape, so the server cuts
@@ -19,7 +19,7 @@ const withFrameQuery = (address: string, frame: PhotoFrame | null): string => {
     y: frame.y.toString(),
   });
 
-  return `${address}${address.includes('?') ? '&' : '?'}${query.toString()}`;
+  return `${address}${address.includes("?") ? "&" : "?"}${query.toString()}`;
 };
 
 export { withFrameQuery };

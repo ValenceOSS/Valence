@@ -1,33 +1,33 @@
-import { Globe as GlobeIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { useMixFaces } from '@ValenceScreens/music/useMixFaces';
-import { useCardInks } from '@ValenceScreens/music/useCardInks';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { artworkColourOf } from '@ValenceScreens/library/artworkColourOf';
-import type { MixArtworkProps } from './MixArtwork.types';
-import { t } from '@ValenceI18n/t';
+import { Globe as GlobeIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { useMixFaces } from "@ValenceScreens/music/useMixFaces";
+import { useCardInks } from "@ValenceScreens/music/useCardInks";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { artworkColourOf } from "@ValenceScreens/library/artworkColourOf";
+import type { MixArtworkProps } from "./MixArtwork.types";
+import { t } from "@ValenceI18n/t";
 
 const FRAME =
-  '@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[color-mix(in_oklab,var(--color-text)_11%,var(--color-surface))]';
+  "@container relative block aspect-square w-full overflow-hidden rounded-xl bg-[color-mix(in_oklab,var(--color-text)_11%,var(--color-surface))]";
 
 const INK = {
-  light: 'text-on-scrim drop-shadow-[var(--shadow-legible)]',
-  dark: 'text-shade',
+  light: "text-on-scrim drop-shadow-[var(--shadow-legible)]",
+  dark: "text-shade",
 } as const;
 
 const FADE_DOWN = {
   light:
-    'bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-shade)_45%,transparent),transparent)]',
-  dark: 'bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-on-scrim)_55%,transparent),transparent)]',
+    "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-shade)_45%,transparent),transparent)]",
+  dark: "bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-on-scrim)_55%,transparent),transparent)]",
 } as const;
 
 const FADE_UP = {
   light:
-    'bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-shade)_60%,transparent),transparent)]',
-  dark: 'bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-on-scrim)_70%,transparent),transparent)]',
+    "bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-shade)_60%,transparent),transparent)]",
+  dark: "bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-on-scrim)_70%,transparent),transparent)]",
 } as const;
 
 /**
@@ -37,14 +37,14 @@ const FADE_UP = {
  * @returns The name, less a closing mix where it has one.
  */
 const withoutMix = (title: string): string => {
-  const word = ` ${t('screens.mixArtwork.mix')}`;
+  const word = ` ${t("screens.mixArtwork.mix")}`;
 
   return title.toLocaleLowerCase().endsWith(word.toLocaleLowerCase()) && title.length > word.length
     ? title.slice(0, -word.length)
     : title;
 };
 
-const CORNERS = ['100% 100%', '0% 100%', '0% 30%', '100% 0%'] as const;
+const CORNERS = ["100% 100%", "0% 100%", "0% 30%", "100% 0%"] as const;
 
 /**
  * The picture Valence makes for a mix. A station is drawn in the manner of Valence's wallpapers: a
@@ -67,7 +67,7 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
   const corner =
     CORNERS[[...mix.id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0) % CORNERS.length];
   const label = mix.title;
-  const isStation = mix.kind === 'station' || mix.kind === 'radio';
+  const isStation = mix.kind === "station" || mix.kind === "radio";
 
   const pictures = useMixFaces(mix.faces);
   const faces =
@@ -109,7 +109,7 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
           <span className="absolute end-[6cqi] top-[6.25cqi] flex items-center gap-[2cqi] text-text">
             {reachesBeyond ? <Icon of={GlobeIcon} className="size-[6cqi]" /> : null}
             <span className="text-[6cqi] font-bold uppercase leading-none tracking-[0.04em] text-text">
-              {t('screens.mixArtwork.station')}
+              {t("screens.mixArtwork.station")}
             </span>
           </span>
 
@@ -138,43 +138,43 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
 
           <span
             aria-hidden
-            className={cn('absolute inset-x-0 top-0 h-[34cqi]', FADE_DOWN[inks.badge])}
+            className={cn("absolute inset-x-0 top-0 h-[34cqi]", FADE_DOWN[inks.badge])}
           />
           <span
             aria-hidden
-            className={cn('absolute inset-x-0 bottom-0 h-[46cqi]', FADE_UP[inks.name])}
+            className={cn("absolute inset-x-0 bottom-0 h-[46cqi]", FADE_UP[inks.name])}
           />
 
           <span
-            className={cn('absolute start-[6cqi] top-[6cqi] z-10 flex h-[6.5cqi]', INK[inks.mark])}
+            className={cn("absolute start-[6cqi] top-[6cqi] z-10 flex h-[6.5cqi]", INK[inks.mark])}
           >
             <Logo isCurrentColour className="h-full" />
           </span>
 
           <span
             className={cn(
-              'absolute end-[6cqi] top-[6.25cqi] z-10 flex items-center gap-[2cqi]',
+              "absolute end-[6cqi] top-[6.25cqi] z-10 flex items-center gap-[2cqi]",
               INK[inks.badge],
             )}
           >
             {reachesBeyond ? <Icon of={GlobeIcon} className="size-[6cqi]" /> : null}
             <span className="text-[6cqi] font-bold uppercase leading-none tracking-[0.04em]">
-              {badge ?? t('screens.mixArtwork.mix')}
+              {badge ?? t("screens.mixArtwork.mix")}
             </span>
           </span>
 
           <span
             className={cn(
-              'absolute inset-x-[6cqi] bottom-[6cqi] z-10 flex items-end justify-between gap-[3cqi]',
+              "absolute inset-x-[6cqi] bottom-[6cqi] z-10 flex items-end justify-between gap-[3cqi]",
               INK[inks.name],
             )}
           >
             <span className="line-clamp-2 min-w-0 text-[10cqi] font-bold leading-[1.02] tracking-[-0.02em]">
-              {mix.kind === 'daily' ? t('screens.mixArtwork.dailyMix') : withoutMix(mix.title)}
+              {mix.kind === "daily" ? t("screens.mixArtwork.dailyMix") : withoutMix(mix.title)}
             </span>
-            {mix.kind === 'daily' ? (
+            {mix.kind === "daily" ? (
               <span className="text-[16cqi] font-bold leading-none tracking-[-0.04em] tabular-nums">
-                {number.toString().padStart(2, '0')}
+                {number.toString().padStart(2, "0")}
               </span>
             ) : null}
           </span>
@@ -184,6 +184,6 @@ const MixArtwork = ({ mix, number = 1, reachesBeyond = false, badge }: MixArtwor
   );
 };
 
-MixArtwork.displayName = 'MixArtwork';
+MixArtwork.displayName = "MixArtwork";
 
 export { MixArtwork };

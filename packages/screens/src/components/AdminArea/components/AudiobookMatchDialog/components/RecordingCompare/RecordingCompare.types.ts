@@ -2,7 +2,7 @@ import type {
   AudiobookField,
   AudiobookMatchPreview,
   AudiobookSource,
-} from '@ValenceContracts/schemas/AudiobookMatch';
+} from "@ValenceContracts/schemas/AudiobookMatch";
 
 type CoverChoice = {
   source: AudiobookSource;

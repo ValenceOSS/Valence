@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 type Message = {
   code: string | null;
@@ -16,11 +16,11 @@ const MessageSchema: z.ZodType<Message, Message> = z
       return MessageValuesSchema;
     },
   })
-  .meta({ id: 'Message' });
+  .meta({ id: "Message" });
 
 const MessageValuesSchema: z.ZodType<MessageValues, MessageValues> = z
   .record(z.string(), z.union([z.string(), z.number(), z.lazy(() => MessageSchema)]))
-  .meta({ id: 'MessageValues' });
+  .meta({ id: "MessageValues" });
 
 export { MessageSchema, MessageValuesSchema };
 export type { Message, MessageValues };

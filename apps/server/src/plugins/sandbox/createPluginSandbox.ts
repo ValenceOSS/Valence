@@ -1,14 +1,14 @@
-import { saidBySandbox } from '@ValenceServer/plugins/sandbox/saidBySandbox';
-import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { MessageError } from '@ValenceI18n/MessageError';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { t } from '@ValenceI18n/t';
-import { fork } from 'node:child_process';
-import type { ChildProcess } from 'node:child_process';
-import { FromSandboxSchema } from './SandboxProtocol';
-import { sandboxEntryPath } from './sandboxEntryPath';
-import type { FromSandbox, SandboxHandler, ToSandbox } from './SandboxProtocol';
+import { saidBySandbox } from "@ValenceServer/plugins/sandbox/saidBySandbox";
+import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { MessageError } from "@ValenceI18n/MessageError";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { fork } from "node:child_process";
+import type { ChildProcess } from "node:child_process";
+import { FromSandboxSchema } from "./SandboxProtocol";
+import { sandboxEntryPath } from "./sandboxEntryPath";
+import type { FromSandbox, SandboxHandler, ToSandbox } from "./SandboxProtocol";
 
 type SandboxLimits = {
   memoryBytes: number;
@@ -21,7 +21,7 @@ type CreatePluginSandboxOptions<TScope> = {
   code: string;
   methods: readonly string[];
   onHostCall: (method: string, args: string, scope: TScope | null) => Promise<string>;
-  onLog?: (level: 'info' | 'warn' | 'error', message: string) => void;
+  onLog?: (level: "info" | "warn" | "error", message: string) => void;
   onStopped?: (reason: Message) => void;
   limits?: Partial<SandboxLimits>;
   spawn?: () => ChildProcess;
@@ -52,16 +52,16 @@ const LOAD_PATIENCE_MILLISECONDS = 15_000;
 const spawnSandbox = (): ChildProcess => {
   const { entry, readable } = sandboxEntryPath();
 
-  return fork(entry, ['--valence-plugin-sandbox'], {
+  return fork(entry, ["--valence-plugin-sandbox"], {
     execArgv: [
-      '--permission',
+      "--permission",
       ...readable.map((path) => `--allow-fs-read=${path}`),
-      '--max-old-space-size=160',
-      '--disable-warning=ExperimentalWarning',
+      "--max-old-space-size=160",
+      "--disable-warning=ExperimentalWarning",
     ],
-    env: { NODE_ENV: 'production' },
-    stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
-    serialization: 'json',
+    env: { NODE_ENV: "production" },
+    stdio: ["ignore", "ignore", "pipe", "ipc"],
+    serialization: "json",
   });
 };
 
@@ -116,8 +116,8 @@ const createPluginSandbox = <TScope>(
 
     const loading = setTimeout(() => {
       if (!isLoaded) {
-        child.kill('SIGKILL');
-        reject(new Error('The plugin took too long to start.'));
+        child.kill("SIGKILL");
+        reject(new Error("The plugin took too long to start."));
       }
     }, LOAD_PATIENCE_MILLISECONDS);
 
@@ -125,7 +125,7 @@ const createPluginSandbox = <TScope>(
       invoke: (handler, args, scope) =>
         new Promise((resolveCall, rejectCall) => {
           if (!isRunning) {
-            rejectCall(new Error('The plugin is not running.'));
+            rejectCall(new Error("The plugin is not running."));
 
             return;
           }
@@ -134,7 +134,7 @@ const createPluginSandbox = <TScope>(
           const timeout = setTimeout(() => {
             waiting.delete(id);
             scopes.delete(id);
-            rejectCall(new Error('The plugin took too long to answer.'));
+            rejectCall(new Error("The plugin took too long to answer."));
           }, limits.wallMilliseconds);
 
           nextInvocation += 1;
@@ -151,13 +151,13 @@ const createPluginSandbox = <TScope>(
               rejectCall(error);
             },
           });
-          tell({ type: 'invoke', id, handler, args: JSON.stringify(args) });
+          tell({ type: "invoke", id, handler, args: JSON.stringify(args) });
         }),
       stop: () => {
         if (isRunning) {
           isRunning = false;
-          child.kill('SIGKILL');
-          failEverything(toMessage('server.sandbox.pluginSandbox.thePluginWasStopped'));
+          child.kill("SIGKILL");
+          failEverything(toMessage("server.sandbox.pluginSandbox.thePluginWasStopped"));
         }
       },
       isRunning: () => isRunning,
@@ -165,35 +165,35 @@ const createPluginSandbox = <TScope>(
 
     const hear = async (message: FromSandbox): Promise<void> => {
       switch (message.type) {
-        case 'loaded':
+        case "loaded":
           isLoaded = true;
           clearTimeout(loading);
           resolve(sandbox);
 
           return;
-        case 'loadFailed':
+        case "loadFailed":
           clearTimeout(loading);
           sandbox.stop();
           reject(new MessageError(saidBySandbox(message.problem)));
 
           return;
-        case 'answer': {
+        case "answer": {
           const pending = waiting.get(message.id);
 
           waiting.delete(message.id);
 
           if (message.ok) {
-            pending?.resolve(message.value ?? 'null');
+            pending?.resolve(message.value ?? "null");
           } else {
-            pending?.reject(new MessageError(saidBySandbox(message.error ?? { kind: 'failed' })));
+            pending?.reject(new MessageError(saidBySandbox(message.error ?? { kind: "failed" })));
           }
 
           return;
         }
-        case 'hostCall':
+        case "hostCall":
           try {
             tell({
-              type: 'hostAnswer',
+              type: "hostAnswer",
               id: message.id,
               ok: true,
               value: await options.onHostCall(
@@ -204,26 +204,26 @@ const createPluginSandbox = <TScope>(
             });
           } catch (error) {
             if (!(error instanceof PluginRefusalError) && error instanceof Error) {
-              log('error', `Valence could not answer ${message.method}: ${error.message}`);
+              log("error", `Valence could not answer ${message.method}: ${error.message}`);
             }
 
             tell({
-              type: 'hostAnswer',
+              type: "hostAnswer",
               id: message.id,
               ok: false,
               error:
                 error instanceof PluginRefusalError
                   ? error.message
-                  : t('server.sandbox.pluginSandbox.valenceRefusedThat'),
+                  : t("server.sandbox.pluginSandbox.valenceRefusedThat"),
             });
           }
 
           return;
-        case 'log':
+        case "log":
           options.onLog?.(message.level, message.message);
 
           return;
-        case 'stopped':
+        case "stopped":
           isRunning = false;
           options.onStopped?.(saidBySandbox(message.reason));
           failEverything(saidBySandbox(message.reason));
@@ -232,8 +232,8 @@ const createPluginSandbox = <TScope>(
       }
     };
 
-    child.on('message', (raw) => {
-      if (typeof raw !== 'string') {
+    child.on("message", (raw) => {
+      if (typeof raw !== "string") {
         return;
       }
 
@@ -250,30 +250,30 @@ const createPluginSandbox = <TScope>(
       }
     });
 
-    child.on('exit', (code) => {
+    child.on("exit", (code) => {
       const wasRunning = isRunning;
 
       isRunning = false;
       clearTimeout(loading);
-      failEverything(toMessage('server.sandbox.pluginSandbox.thePluginStopped'));
+      failEverything(toMessage("server.sandbox.pluginSandbox.thePluginStopped"));
 
       if (!isLoaded) {
         reject(new Error(`The plugin's process ended before it loaded (${String(code)}).`));
       } else if (wasRunning) {
         options.onStopped?.(
-          toMessage('server.sandbox.pluginSandbox.thePluginsProcessEndedCode', {
+          toMessage("server.sandbox.pluginSandbox.thePluginsProcessEndedCode", {
             code: String(code),
           }),
         );
       }
     });
 
-    child.on('error', () => {
+    child.on("error", () => {
       sandbox.stop();
     });
 
     tell({
-      type: 'load',
+      type: "load",
       code: options.code,
       plugin: options.plugin,
       methods: [...options.methods],

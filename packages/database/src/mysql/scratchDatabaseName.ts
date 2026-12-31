@@ -1,4 +1,4 @@
-import { randomBytes } from 'node:crypto';
+import { randomBytes } from "node:crypto";
 
 /**
  * Names a scratch database for a test, under the prefix the engine test run gave itself so that the
@@ -7,6 +7,6 @@ import { randomBytes } from 'node:crypto';
  * @returns The name.
  */
 const scratchDatabaseName = (): string =>
-  `${process.env.VALENCE_SCRATCH_PREFIX ?? 'valence_test_'}${randomBytes(6).toString('hex')}`;
+  `${process.env.VALENCE_SCRATCH_PREFIX ?? "valence_test_"}${randomBytes(6).toString("hex")}`;
 
 export { scratchDatabaseName };

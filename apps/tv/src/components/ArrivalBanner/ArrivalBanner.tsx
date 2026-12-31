@@ -1,17 +1,17 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { tParts } from '@ValenceI18n/tParts';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { Fragment, useCallback, useEffect, useState } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import { Play } from '@keyline-icons/react-native/fill';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { BANNER_CARD } from '@ValenceTv/theme/BANNER_CARD';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { HWEvent } from 'react-native';
-import type { ArrivalBannerProps } from './ArrivalBanner.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { tParts } from "@ValenceI18n/tParts";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { Fragment, useCallback, useEffect, useState } from "react";
+import { Animated, StyleSheet, Text, View } from "react-native";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import { Play } from "@keyline-icons/react-native/fill";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { BANNER_CARD } from "@ValenceTv/theme/BANNER_CARD";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { HWEvent } from "react-native";
+import type { ArrivalBannerProps } from "./ArrivalBanner.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const STAYS_MS = 10_000;
 
@@ -72,7 +72,7 @@ const ArrivalBanner = ({
 
   const hear = useCallback(
     (event: HWEvent) => {
-      if (event.eventType === 'playPause') {
+      if (event.eventType === "playPause") {
         onWatch();
         onDismiss();
       }
@@ -113,13 +113,13 @@ const ArrivalBanner = ({
         <View style={styles.hint}>
           {tParts(
             isAnInvitation
-              ? 'tv.arrivalBanner.pressPlayToJoin'
-              : 'tv.arrivalBanner.pressPlayToWatch',
+              ? "tv.arrivalBanner.pressPlayToJoin"
+              : "tv.arrivalBanner.pressPlayToWatch",
             {
               play: <Icon of={Play} size={22} colour={tokens.colours.text} />,
             },
           ).map((part, at) =>
-            typeof part === 'string' ? (
+            typeof part === "string" ? (
               <Text key={at.toString()} style={styles.press}>
                 {part.trim()}
               </Text>
@@ -133,23 +133,23 @@ const ArrivalBanner = ({
   );
 };
 
-ArrivalBanner.displayName = 'ArrivalBanner';
+ArrivalBanner.displayName = "ArrivalBanner";
 
 const styles = StyleSheet.create({
   banner: {
-    position: 'absolute',
+    position: "absolute",
     top: 120,
     right: tokens.space.edge,
     width: 720,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.md,
     padding: tokens.space.sm,
     ...BANNER_CARD,
   },
   picture: {
     borderRadius: tokens.radii.lg,
-    overflow: 'hidden',
+    overflow: "hidden",
     backgroundColor: tokens.colours.raised,
   },
   words: { flex: 1, gap: tokens.space.xs },
@@ -157,9 +157,9 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
-    fontWeight: '700',
+    fontWeight: "700",
   },
-  hint: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xs },
+  hint: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs },
   press: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,

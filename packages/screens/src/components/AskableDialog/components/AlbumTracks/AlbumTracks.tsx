@@ -1,14 +1,14 @@
-import { Clock as ClockIcon } from '@keyline-icons/react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { t } from '@ValenceI18n/t';
-import { HoverHighlight } from '@ValenceLabs/core/components/HoverHighlight/HoverHighlight';
-import { useSlidingHighlight } from '@ValenceLabs/core/functions/useSlidingHighlight';
-import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
-import { useStopsPreviewsOnLeaving } from '@ValenceClient/music/useStopsPreviewsOnLeaving';
-import { MissingSongRow } from '@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow';
-import { TRACK_HEADING } from '@ValenceScreens/components/TrackList/TRACK_HEADING';
-import type { AlbumTracksProps } from './AlbumTracks.types';
+import { Clock as ClockIcon } from "@keyline-icons/react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { t } from "@ValenceI18n/t";
+import { HoverHighlight } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight";
+import { useSlidingHighlight } from "@ValenceLabs/core/functions/useSlidingHighlight";
+import { trackRowColumns } from "@ValenceScreens/components/TrackList/trackRowColumns";
+import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
+import { MissingSongRow } from "@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow";
+import { TRACK_HEADING } from "@ValenceScreens/components/TrackList/TRACK_HEADING";
+import type { AlbumTracksProps } from "./AlbumTracks.types";
 
 /**
  * The songs on an album somebody might ask for, laid out as an album of the library's own lays out
@@ -35,7 +35,7 @@ const AlbumTracks = ({ tracks, label, artist, onArtist, onRequest }: AlbumTracks
     <div ref={containerRef} className="relative" onPointerMove={follow} onPointerLeave={clear}>
       <div aria-hidden className={cn(TRACK_HEADING, columns)}>
         <span className="flex size-8 items-center justify-center">#</span>
-        <span>{t('common.title')}</span>
+        <span>{t("common.title")}</span>
         <span />
         <span className="flex justify-end">
           <Icon of={ClockIcon} size={14} />
@@ -48,8 +48,8 @@ const AlbumTracks = ({ tracks, label, artist, onArtist, onRequest }: AlbumTracks
       {discs.map((disc) => (
         <div key={disc} className="flex flex-col">
           {discs.length < 2 ? null : (
-            <p className={'px-3 pb-1 pt-3 text-[0.8125rem] font-medium text-muted'}>
-              {t('screens.albumTracks.discNumber', { number: disc })}
+            <p className={"px-3 pb-1 pt-3 text-[0.8125rem] font-medium text-muted"}>
+              {t("screens.albumTracks.discNumber", { number: disc })}
             </p>
           )}
           <ul className="flex flex-col">
@@ -88,6 +88,6 @@ const AlbumTracks = ({ tracks, label, artist, onArtist, onRequest }: AlbumTracks
   );
 };
 
-AlbumTracks.displayName = 'AlbumTracks';
+AlbumTracks.displayName = "AlbumTracks";
 
 export { AlbumTracks };

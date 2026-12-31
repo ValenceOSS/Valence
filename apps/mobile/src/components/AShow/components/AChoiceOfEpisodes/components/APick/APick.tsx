@@ -1,16 +1,16 @@
-import { Check, Minus } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { APickProps } from './APick.types';
+import { Check, Minus } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { APickProps } from "./APick.types";
 
 const styles = StyleSheet.create({
   mark: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 11,
     borderWidth: 1.5,
     height: 22,
-    justifyContent: 'center',
+    justifyContent: "center",
     width: 22,
   },
 });
@@ -23,25 +23,25 @@ const styles = StyleSheet.create({
  */
 const APick = ({ standing }: APickProps) => {
   const colours = useTheColours();
-  const isMarked = standing !== 'none';
+  const isMarked = standing !== "none";
 
   return (
     <View
       style={[
         styles.mark,
         {
-          backgroundColor: isMarked ? colours.accent : 'transparent',
+          backgroundColor: isMarked ? colours.accent : "transparent",
           borderColor: isMarked ? colours.accent : colours.textMuted,
         },
       ]}
     >
       {isMarked ? (
-        <Icon of={standing === 'all' ? Check : Minus} size={14} colour={colours.accentContrast} />
+        <Icon of={standing === "all" ? Check : Minus} size={14} colour={colours.accentContrast} />
       ) : null}
     </View>
   );
 };
 
-APick.displayName = 'APick';
+APick.displayName = "APick";
 
 export { APick };

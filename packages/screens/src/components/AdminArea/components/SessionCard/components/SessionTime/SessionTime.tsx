@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { useRunningPosition } from '@ValenceScreens/admin/useRunningPosition';
-import type { SessionTimeProps } from './SessionTime.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { useRunningPosition } from "@ValenceScreens/admin/useRunningPosition";
+import type { SessionTimeProps } from "./SessionTime.types";
+import { t } from "@ValenceI18n/t";
 
 const TICK_MS = 1000;
 
@@ -44,26 +44,26 @@ const SessionTime = ({ session, now = Date.now }: SessionTimeProps) => {
           at.durationSeconds > 0 ? formatDuration(at.durationSeconds) : null,
         ]
       : playback !== null
-        ? [t('screens.adminArea.sessionStatsDialog.notReportedYet')]
+        ? [t("screens.adminArea.sessionStatsDialog.notReportedYet")]
         : reading !== null
           ? [
               reading.pageNumber === null
                 ? null
-                : t('common.pageValue', { value: reading.pageNumber + 1 }),
+                : t("common.pageValue", { value: reading.pageNumber + 1 }),
               reading.fraction === null
                 ? null
-                : t('common.percent', { value: Math.round(reading.fraction * 100) }),
+                : t("common.percent", { value: Math.round(reading.fraction * 100) }),
             ]
           : [formatDuration((clock - session.connectedAt) / 1000)];
 
   return (
     <TruncatedText
-      text={said.filter((part) => part !== null).join(' - ')}
+      text={said.filter((part) => part !== null).join(" - ")}
       className="text-[0.8125rem] font-semibold tabular-nums text-text"
     />
   );
 };
 
-SessionTime.displayName = 'SessionTime';
+SessionTime.displayName = "SessionTime";
 
 export { SessionTime };

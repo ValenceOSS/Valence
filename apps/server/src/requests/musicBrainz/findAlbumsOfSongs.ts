@@ -1,15 +1,15 @@
-import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { albumHitOf } from '@ValenceServer/requests/musicBrainz/albumHitOf';
-import { baseTitleOf } from '@ValenceServer/requests/musicBrainz/baseTitleOf';
-import { isCreditedTo } from '@ValenceServer/requests/musicBrainz/isCreditedTo';
-import { rankOfReleaseGroup } from '@ValenceServer/requests/musicBrainz/rankOfReleaseGroup';
-import { escapedForMusicBrainz } from '@ValenceServer/requests/musicBrainz/escapedForMusicBrainz';
-import { MusicBrainzReleaseGroupSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { albumHitOf } from "@ValenceServer/requests/musicBrainz/albumHitOf";
+import { baseTitleOf } from "@ValenceServer/requests/musicBrainz/baseTitleOf";
+import { isCreditedTo } from "@ValenceServer/requests/musicBrainz/isCreditedTo";
+import { rankOfReleaseGroup } from "@ValenceServer/requests/musicBrainz/rankOfReleaseGroup";
+import { escapedForMusicBrainz } from "@ValenceServer/requests/musicBrainz/escapedForMusicBrainz";
+import { MusicBrainzReleaseGroupSchema } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleaseGroupSchema";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_HITS = 100;
 
@@ -21,9 +21,9 @@ const ALBUMS_AT_ONCE = 25;
 
 const SONGS_AT_ONCE = 10;
 
-const CreditSchema = MusicBrainzReleaseGroupSchema.shape['artist-credit'];
+const CreditSchema = MusicBrainzReleaseGroupSchema.shape["artist-credit"];
 
-const UncreditedGroupSchema = MusicBrainzReleaseGroupSchema.omit({ 'artist-credit': true });
+const UncreditedGroupSchema = MusicBrainzReleaseGroupSchema.omit({ "artist-credit": true });
 
 const ReleasesSchema = z.object({
   releases: z
@@ -31,8 +31,8 @@ const ReleasesSchema = z.object({
       z
         .object({
           id: z.string(),
-          'artist-credit': CreditSchema,
-          'release-group': UncreditedGroupSchema,
+          "artist-credit": CreditSchema,
+          "release-group": UncreditedGroupSchema,
         })
         .nullable()
         .catch(null),
@@ -41,7 +41,7 @@ const ReleasesSchema = z.object({
 });
 
 const ReleaseGroupsSchema = z.object({
-  'release-groups': z.array(MusicBrainzReleaseGroupSchema.nullable().catch(null)).catch([]),
+  "release-groups": z.array(MusicBrainzReleaseGroupSchema.nullable().catch(null)).catch([]),
 });
 
 const RecordingsSchema = z.object({
@@ -50,9 +50,9 @@ const RecordingsSchema = z.object({
       z
         .object({
           title: z.string(),
-          'artist-credit': CreditSchema,
+          "artist-credit": CreditSchema,
           releases: z
-            .array(z.object({ 'release-group': UncreditedGroupSchema }).nullable().catch(null))
+            .array(z.object({ "release-group": UncreditedGroupSchema }).nullable().catch(null))
             .catch([]),
         })
         .nullable()
@@ -74,7 +74,7 @@ type Found = MusicCatalogueHit | null | undefined;
  * @param artist - The artist.
  * @returns The clause.
  */
-const clauseFor = (field: 'releasegroup' | 'recording', name: string, artist: string) =>
+const clauseFor = (field: "releasegroup" | "recording", name: string, artist: string) =>
   `(${field}:"${escapedForMusicBrainz(name)}" AND artist:"${escapedForMusicBrainz(artist)}")`;
 
 /**
@@ -98,14 +98,14 @@ const runsOf = <Each>(songs: readonly Each[], size: number): Each[][] =>
  */
 const readAlbums = (answer: JsonValue): Answer => {
   const read = ReleaseGroupsSchema.safeParse(answer);
-  const groups = (read.success ? read.data['release-groups'] : []).flatMap((group) =>
+  const groups = (read.success ? read.data["release-groups"] : []).flatMap((group) =>
     group === null ? [] : [group],
   );
 
   return {
     count: groups.length,
     albumOf: (song) => {
-      const wanted = nameKey(baseTitleOf(song.album ?? ''));
+      const wanted = nameKey(baseTitleOf(song.album ?? ""));
       const found = groups.find(
         (group) => nameKey(baseTitleOf(group.title)) === wanted && isCreditedTo(group, song.artist),
       );
@@ -137,7 +137,7 @@ const readRecordings = (answer: JsonValue): Answer => {
             : recording.releases.flatMap((release) =>
                 release === null
                   ? []
-                  : [{ ...release['release-group'], 'artist-credit': recording['artist-credit'] }],
+                  : [{ ...release["release-group"], "artist-credit": recording["artist-credit"] }],
               ),
         )
         .sort((one, other) => rankOfReleaseGroup(one) - rankOfReleaseGroup(other));
@@ -181,7 +181,7 @@ const searchByName = async (
   web: MusicWeb,
   songs: readonly { at: number; song: PlaylistMissingSong }[],
   search: {
-    index: 'release-group' | 'recording';
+    index: "release-group" | "recording";
     atOnce: number;
     clauseOf: (song: PlaylistMissingSong) => string;
     read: (answer: JsonValue) => Answer;
@@ -191,7 +191,7 @@ const searchByName = async (
   const ask = async (clauses: readonly string[], limit: number): Promise<Answer | null> => {
     const answer = await askMusicBrainz(
       web,
-      `https://musicbrainz.org/ws/2/${search.index}/?query=${encodeURIComponent(clauses.join(' OR '))}&fmt=json&limit=${limit.toString()}`,
+      `https://musicbrainz.org/ws/2/${search.index}/?query=${encodeURIComponent(clauses.join(" OR "))}&fmt=json&limit=${limit.toString()}`,
     );
 
     return answer === null ? null : search.read(answer);
@@ -247,7 +247,7 @@ const findAlbumsOfSongs = async (
   for (const run of runsOf(onReleases, RELEASES_AT_ONCE)) {
     const answer = await askMusicBrainz(
       web,
-      `https://musicbrainz.org/ws/2/release/?query=${encodeURIComponent(run.map(({ releaseId }) => `reid:${releaseId}`).join(' OR '))}&fmt=json&limit=${MOST_HITS.toString()}`,
+      `https://musicbrainz.org/ws/2/release/?query=${encodeURIComponent(run.map(({ releaseId }) => `reid:${releaseId}`).join(" OR "))}&fmt=json&limit=${MOST_HITS.toString()}`,
     );
 
     if (answer === null) {
@@ -271,7 +271,7 @@ const findAlbumsOfSongs = async (
       found[at] =
         release === undefined
           ? null
-          : albumHitOf({ ...release['release-group'], 'artist-credit': release['artist-credit'] });
+          : albumHitOf({ ...release["release-group"], "artist-credit": release["artist-credit"] });
     }
   }
 
@@ -281,9 +281,9 @@ const findAlbumsOfSongs = async (
     web,
     left.filter(({ song }) => song.album !== null),
     {
-      index: 'release-group',
+      index: "release-group",
       atOnce: ALBUMS_AT_ONCE,
-      clauseOf: (song) => clauseFor('releasegroup', baseTitleOf(song.album ?? ''), song.artist),
+      clauseOf: (song) => clauseFor("releasegroup", baseTitleOf(song.album ?? ""), song.artist),
       read: readAlbums,
     },
     found,
@@ -292,9 +292,9 @@ const findAlbumsOfSongs = async (
     web,
     left.filter(({ song }) => song.album === null),
     {
-      index: 'recording',
+      index: "recording",
       atOnce: SONGS_AT_ONCE,
-      clauseOf: (song) => clauseFor('recording', song.title, song.artist),
+      clauseOf: (song) => clauseFor("recording", song.title, song.artist),
       read: readRecordings,
     },
     found,

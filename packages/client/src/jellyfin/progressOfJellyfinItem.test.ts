@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { createJellyfinIdBook } from './createJellyfinIdBook';
-import { progressOfJellyfinItem } from './progressOfJellyfinItem';
-import { aFakeStore } from './testing/aFakeStore';
-import { aJellyfinFilm } from './testing/aJellyfinFilm';
+import { describe, expect, it } from "vitest";
+import { createJellyfinIdBook } from "./createJellyfinIdBook";
+import { progressOfJellyfinItem } from "./progressOfJellyfinItem";
+import { aFakeStore } from "./testing/aFakeStore";
+import { aJellyfinFilm } from "./testing/aJellyfinFilm";
 
-describe('progressOfJellyfinItem', () => {
-  it('reads how far somebody got', () => {
+describe("progressOfJellyfinItem", () => {
+  it("reads how far somebody got", () => {
     expect(
       progressOfJellyfinItem(aJellyfinFilm(), createJellyfinIdBook(aFakeStore())),
     ).toMatchObject({
@@ -15,7 +15,7 @@ describe('progressOfJellyfinItem', () => {
     });
   });
 
-  it('reads something finished, and nothing for something never started', () => {
+  it("reads something finished, and nothing for something never started", () => {
     const book = createJellyfinIdBook(aFakeStore());
 
     expect(

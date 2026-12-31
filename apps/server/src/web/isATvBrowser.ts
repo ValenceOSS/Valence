@@ -1,5 +1,5 @@
-import { chromiumOf } from '@ValenceCore/functions/chromiumOf';
-import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
+import { chromiumOf } from "@ValenceCore/functions/chromiumOf";
+import { tvBrowserOf } from "@ValenceCore/functions/tvBrowserOf";
 
 const OLDEST_CHROMIUM = 84;
 

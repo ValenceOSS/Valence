@@ -24,15 +24,15 @@ const parseAssColour = (raw: string): AssColour | null => {
   const digits =
     found === null
       ? /^\d+$/.test(trimmed)
-        ? Number(trimmed).toString(16).padStart(6, '0')
+        ? Number(trimmed).toString(16).padStart(6, "0")
         : null
-      : (found[1] ?? '').padStart(6, '0');
+      : (found[1] ?? "").padStart(6, "0");
 
   if (digits === null || digits.length > 8) {
     return null;
   }
 
-  const padded = digits.padStart(8, '0');
+  const padded = digits.padStart(8, "0");
   const transparency = padded.slice(0, 2);
   const blue = padded.slice(2, 4);
   const green = padded.slice(4, 6);
@@ -58,7 +58,7 @@ const parseAssAlpha = (raw: string): number | null => {
     return null;
   }
 
-  return 1 - Number.parseInt((found[1] ?? '').slice(-2).padStart(2, '0'), 16) / 255;
+  return 1 - Number.parseInt((found[1] ?? "").slice(-2).padStart(2, "0"), 16) / 255;
 };
 
 export type { AssColour };

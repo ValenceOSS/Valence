@@ -5,12 +5,12 @@
  * @returns Its folder, its name and its stem.
  */
 const pathParts = (path: string): { folder: string; fileName: string; stem: string } => {
-  const at = path.lastIndexOf('/');
+  const at = path.lastIndexOf("/");
   const fileName = path.slice(at + 1);
-  const dot = fileName.lastIndexOf('.');
+  const dot = fileName.lastIndexOf(".");
 
   return {
-    folder: at <= 0 ? '' : path.slice(0, at),
+    folder: at <= 0 ? "" : path.slice(0, at),
     fileName,
     stem: dot > 0 ? fileName.slice(0, dot) : fileName,
   };

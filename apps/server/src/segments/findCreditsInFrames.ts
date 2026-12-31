@@ -1,4 +1,4 @@
-import { CREDITS_BOUNDS } from './SegmentProvider';
+import { CREDITS_BOUNDS } from "./SegmentProvider";
 
 type KeyframeLook = {
   seconds: number;

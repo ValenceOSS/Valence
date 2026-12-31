@@ -1,4 +1,4 @@
-import { settleTheOrientation } from '@ValenceMobile/platform/settleTheOrientation';
+import { settleTheOrientation } from "@ValenceMobile/platform/settleTheOrientation";
 
 /**
  * Turns this phone sideways, for the one screen that is worth turning it for, until that screen

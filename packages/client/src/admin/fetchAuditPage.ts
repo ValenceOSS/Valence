@@ -1,11 +1,11 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { AuditPageSchema } from '@ValenceContracts/schemas/Audit';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { AuditPageSchema } from "@ValenceContracts/schemas/Audit";
 import type {
   AuditAction,
   AuditCategory,
   AuditOrder,
   AuditPage,
-} from '@ValenceContracts/schemas/Audit';
+} from "@ValenceContracts/schemas/Audit";
 
 type AuditFilter = {
   action?: AuditAction;
@@ -30,12 +30,12 @@ const fetchAuditPage = (filter: AuditFilter, cursor?: string): Promise<AuditPage
     ...(filter.action === undefined ? {} : { action: filter.action }),
     ...(filter.category === undefined ? {} : { category: filter.category }),
     ...(filter.actorId === undefined ? {} : { actorId: filter.actorId }),
-    ...(filter.search === undefined || filter.search.trim() === ''
+    ...(filter.search === undefined || filter.search.trim() === ""
       ? {}
       : { search: filter.search.trim() }),
     ...(filter.sinceMs === undefined ? {} : { sinceMs: filter.sinceMs.toString() }),
     ...(filter.untilMs === undefined ? {} : { untilMs: filter.untilMs.toString() }),
-    ...(filter.order === undefined || filter.order === 'newest' ? {} : { order: filter.order }),
+    ...(filter.order === undefined || filter.order === "newest" ? {} : { order: filter.order }),
     ...(cursor === undefined ? {} : { cursor }),
   });
 

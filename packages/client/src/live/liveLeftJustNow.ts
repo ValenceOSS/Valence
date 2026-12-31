@@ -1,5 +1,5 @@
-import { LIVE_LEFT } from '@ValenceClient/live/LIVE_LEFT';
-import type { LiveLeaving } from '@ValenceContracts/schemas/LiveTv';
+import { LIVE_LEFT } from "@ValenceClient/live/LIVE_LEFT";
+import type { LiveLeaving } from "@ValenceContracts/schemas/LiveTv";
 
 const STILL_HELD_FOR_MS = 10_000;
 

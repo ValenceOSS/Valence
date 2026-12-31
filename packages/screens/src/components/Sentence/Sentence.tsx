@@ -1,6 +1,6 @@
-import { Fragment } from 'react';
-import { tParts } from '@ValenceI18n/tParts';
-import type { SentenceProps } from './Sentence.types';
+import { Fragment } from "react";
+import { tParts } from "@ValenceI18n/tParts";
+import type { SentenceProps } from "./Sentence.types";
 
 /**
  * A sentence from the strings file with something other than words in its gaps, such as a link
@@ -11,7 +11,7 @@ import type { SentenceProps } from './Sentence.types';
  */
 const Sentence = (props: SentenceProps) => (
   <>
-    {('counted' in props
+    {("counted" in props
       ? tParts(props.counted, props.fillings, props.count)
       : tParts(props.words, props.fillings)
     ).map((part, at) => (
@@ -20,6 +20,6 @@ const Sentence = (props: SentenceProps) => (
   </>
 );
 
-Sentence.displayName = 'Sentence';
+Sentence.displayName = "Sentence";
 
 export { Sentence };

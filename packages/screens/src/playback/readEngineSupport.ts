@@ -1,9 +1,9 @@
-import { detectEngineSupport } from '@ValenceClient/playback/detectEngineSupport';
-import { needsIdrKeyframes } from '@ValenceClient/playback/needsIdrKeyframes';
-import type { EngineSupport } from '@ValenceClient/playback/EngineSupport';
-import { checkToneMapping } from '@ValenceScreens/playback/engine/checkToneMapping';
-import { loadBrowserDecoders } from '@ValenceScreens/playback/engine/loadBrowserDecoders';
-import { hasAGpuAdapter } from '@ValenceScreens/playback/hasAGpuAdapter';
+import { detectEngineSupport } from "@ValenceClient/playback/detectEngineSupport";
+import { needsIdrKeyframes } from "@ValenceClient/playback/needsIdrKeyframes";
+import type { EngineSupport } from "@ValenceClient/playback/EngineSupport";
+import { checkToneMapping } from "@ValenceScreens/playback/engine/checkToneMapping";
+import { loadBrowserDecoders } from "@ValenceScreens/playback/engine/loadBrowserDecoders";
+import { hasAGpuAdapter } from "@ValenceScreens/playback/hasAGpuAdapter";
 
 const asked: { answer: Promise<EngineSupport> | null } = { answer: null };
 
@@ -34,19 +34,19 @@ const readEngineSupport = (): Promise<EngineSupport> => {
     isSecureContext: window.isSecureContext,
     hasGpu: hasAGpuAdapter,
     canDecodeVideo:
-      typeof VideoDecoder === 'undefined'
+      typeof VideoDecoder === "undefined"
         ? null
         : async (config) => (await VideoDecoder.isConfigSupported(config)).supported === true,
     canDecodeAudio:
-      typeof AudioDecoder === 'undefined'
+      typeof AudioDecoder === "undefined"
         ? null
         : async (config) => (await AudioDecoder.isConfigSupported(config)).supported === true,
     canEncodeAudio:
-      typeof AudioEncoder === 'undefined'
+      typeof AudioEncoder === "undefined"
         ? null
         : async (config) => (await AudioEncoder.isConfigSupported(config)).supported === true,
     canStream:
-      typeof MediaSource === 'undefined'
+      typeof MediaSource === "undefined"
         ? null
         : (mimeType) => MediaSource.isTypeSupported(mimeType),
     checkToneMapping,

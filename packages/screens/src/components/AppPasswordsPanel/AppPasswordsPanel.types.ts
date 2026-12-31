@@ -1,6 +1,6 @@
-import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
+import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
 type AppPasswordsPanelProps = {
-  plugins: PluginContributions['apps'];
+  plugins: PluginContributions["apps"];
 };
 
 export type { AppPasswordsPanelProps };

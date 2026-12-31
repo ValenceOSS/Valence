@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
-import { accumulateWatchTime, watchedBetween, MOST_PER_GAP_SECONDS } from './accumulateWatchTime';
-import type { Beat } from './accumulateWatchTime';
+import { describe, expect, it } from "vitest";
+import { accumulateWatchTime, watchedBetween, MOST_PER_GAP_SECONDS } from "./accumulateWatchTime";
+import type { Beat } from "./accumulateWatchTime";
 
 /**
  * A run of reports thirty seconds apart, playing, moving at ordinary speed.
@@ -12,8 +12,8 @@ const steadily = (count: number, startAt = 0): Beat[] =>
     isPlaying: true,
   }));
 
-describe('watchedBetween', () => {
-  it('counts ordinary playback as the time that passed', () => {
+describe("watchedBetween", () => {
+  it("counts ordinary playback as the time that passed", () => {
     expect(
       watchedBetween(
         { positionSeconds: 0, atMs: 0, isPlaying: true },
@@ -22,7 +22,7 @@ describe('watchedBetween', () => {
     ).toBe(30);
   });
 
-  it('counts nothing while paused, however long it lasts', () => {
+  it("counts nothing while paused, however long it lasts", () => {
     expect(
       watchedBetween(
         { positionSeconds: 100, atMs: 0, isPlaying: false },
@@ -31,7 +31,7 @@ describe('watchedBetween', () => {
     ).toBe(0);
   });
 
-  it('does not count a skipped intro as watched', () => {
+  it("does not count a skipped intro as watched", () => {
     expect(
       watchedBetween(
         { positionSeconds: 30, atMs: 0, isPlaying: true },
@@ -40,7 +40,7 @@ describe('watchedBetween', () => {
     ).toBe(1);
   });
 
-  it('discards a rewind rather than subtracting it', () => {
+  it("discards a rewind rather than subtracting it", () => {
     expect(
       watchedBetween(
         { positionSeconds: 600, atMs: 0, isPlaying: true },
@@ -49,7 +49,7 @@ describe('watchedBetween', () => {
     ).toBe(0);
   });
 
-  it('counts a slow gap by how far the content actually moved', () => {
+  it("counts a slow gap by how far the content actually moved", () => {
     expect(
       watchedBetween(
         { positionSeconds: 0, atMs: 0, isPlaying: true },
@@ -58,7 +58,7 @@ describe('watchedBetween', () => {
     ).toBe(5);
   });
 
-  it('credits a silent client one interval rather than the rest of the film', () => {
+  it("credits a silent client one interval rather than the rest of the film", () => {
     expect(
       watchedBetween(
         { positionSeconds: 0, atMs: 0, isPlaying: true },
@@ -67,7 +67,7 @@ describe('watchedBetween', () => {
     ).toBe(MOST_PER_GAP_SECONDS);
   });
 
-  it('counts nothing for two reports that arrived out of order', () => {
+  it("counts nothing for two reports that arrived out of order", () => {
     expect(
       watchedBetween(
         { positionSeconds: 60, atMs: 60_000, isPlaying: true },
@@ -76,7 +76,7 @@ describe('watchedBetween', () => {
     ).toBe(0);
   });
 
-  it('counts nothing for two reports at the same instant', () => {
+  it("counts nothing for two reports at the same instant", () => {
     expect(
       watchedBetween(
         { positionSeconds: 0, atMs: 0, isPlaying: true },
@@ -86,20 +86,20 @@ describe('watchedBetween', () => {
   });
 });
 
-describe('accumulateWatchTime', () => {
-  it('has nothing to count for a player that never reported', () => {
+describe("accumulateWatchTime", () => {
+  it("has nothing to count for a player that never reported", () => {
     expect(accumulateWatchTime([])).toBe(0);
   });
 
-  it('has nothing to count from a single report, having no gap to measure', () => {
+  it("has nothing to count from a single report, having no gap to measure", () => {
     expect(accumulateWatchTime(steadily(1))).toBe(0);
   });
 
-  it('adds up an uninterrupted stretch', () => {
+  it("adds up an uninterrupted stretch", () => {
     expect(accumulateWatchTime(steadily(5))).toBe(120);
   });
 
-  it('leaves out the part somebody was away for', () => {
+  it("leaves out the part somebody was away for", () => {
     const beats: Beat[] = [
       { positionSeconds: 0, atMs: 0, isPlaying: true },
       { positionSeconds: 30, atMs: 30_000, isPlaying: false },
@@ -110,7 +110,7 @@ describe('accumulateWatchTime', () => {
     expect(accumulateWatchTime(beats)).toBe(60);
   });
 
-  it('counts a rewatched stretch each time it is watched', () => {
+  it("counts a rewatched stretch each time it is watched", () => {
     const beats: Beat[] = [
       { positionSeconds: 0, atMs: 0, isPlaying: true },
       { positionSeconds: 30, atMs: 30_000, isPlaying: true },
@@ -121,7 +121,7 @@ describe('accumulateWatchTime', () => {
     expect(accumulateWatchTime(beats)).toBe(60);
   });
 
-  it('never counts more than the time that actually passed', () => {
+  it("never counts more than the time that actually passed", () => {
     const beats: Beat[] = [
       { positionSeconds: 0, atMs: 0, isPlaying: true },
       { positionSeconds: 3_600, atMs: 30_000, isPlaying: true },
@@ -131,7 +131,7 @@ describe('accumulateWatchTime', () => {
     expect(accumulateWatchTime(beats)).toBeLessThanOrEqual(60);
   });
 
-  it('makes somebody who scrubbed to the end look nothing like somebody who watched it', () => {
+  it("makes somebody who scrubbed to the end look nothing like somebody who watched it", () => {
     const scrubbed: Beat[] = [
       { positionSeconds: 0, atMs: 0, isPlaying: true },
       { positionSeconds: 7_200, atMs: 5_000, isPlaying: true },

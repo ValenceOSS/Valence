@@ -1,28 +1,28 @@
-import { useCallback, useEffect, useState } from 'react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { createImportLibraries } from '@ValenceClient/imports/createImportLibraries';
-import { fetchImportLibraries } from '@ValenceClient/imports/fetchImportLibraries';
-import { linkImportLibrary } from '@ValenceClient/imports/linkImportLibrary';
-import { fetchLibraries } from '@ValenceClient/library/fetchLibrary';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import { saveImportMappings } from '@ValenceClient/imports/saveImportMappings';
+import { useCallback, useEffect, useState } from "react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { createImportLibraries } from "@ValenceClient/imports/createImportLibraries";
+import { fetchImportLibraries } from "@ValenceClient/imports/fetchImportLibraries";
+import { linkImportLibrary } from "@ValenceClient/imports/linkImportLibrary";
+import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import { saveImportMappings } from "@ValenceClient/imports/saveImportMappings";
 import type {
   CreatedImportLibrary,
   MediaImportLibraries,
   PathMapping,
-} from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { Choice } from '@ValenceScreens/components/Choice/Choice';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { PathMappings } from '@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings';
-import { ScanFollower } from '@ValenceScreens/components/ScanFollower/ScanFollower';
-import { libraryNameFor } from '@ValenceScreens/components/ImportWizard/components/LibrariesStep/libraryNameFor';
-import type { LibrariesStepProps } from '@ValenceScreens/components/ImportWizard/components/LibrariesStep/LibrariesStep.types';
+} from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { Choice } from "@ValenceScreens/components/Choice/Choice";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
+import { PathMappings } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings";
+import { ScanFollower } from "@ValenceScreens/components/ScanFollower/ScanFollower";
+import { libraryNameFor } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/libraryNameFor";
+import type { LibrariesStepProps } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/LibrariesStep.types";
 
 /**
  * The key a folder of a library on the old server is chosen by.
@@ -34,9 +34,9 @@ import type { LibrariesStepProps } from '@ValenceScreens/components/ImportWizard
 const keyOf = (sourceLibraryId: string, sourcePath: string): string =>
   `${sourceLibraryId}|${sourcePath}`;
 
-const NEW_LIBRARY = 'new';
+const NEW_LIBRARY = "new";
 
-const LEFT_OUT = 'skip';
+const LEFT_OUT = "skip";
 
 /**
  * Libraries first: where each of the old server's folders is as Valence sees it, and which Valence
@@ -62,8 +62,8 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
     const answer = await fetchImportLibraries(source.id);
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -94,7 +94,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
     return (
       <ErrorState
         size="section"
-        title={t('error.common.thatCouldNotBeDone')}
+        title={t("error.common.thatCouldNotBeDone")}
         detail={problem}
         onTryAgain={() => {
           void load();
@@ -104,7 +104,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
   }
 
   if (read === null) {
-    return <Spinner label={t('screens.importWizard.librariesStep.readingTheLibraries')} />;
+    return <Spinner label={t("screens.importWizard.librariesStep.readingTheLibraries")} />;
   }
 
   const save = async (mappings: PathMapping[]) => {
@@ -114,8 +114,8 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
     setIsSaving(false);
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -126,8 +126,8 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
   const link = async (sourceLibraryId: string, sourcePath: string, libraryId: string) => {
     const answer = await linkImportLibrary(source.id, { sourceLibraryId, sourcePath, libraryId });
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -162,8 +162,8 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
     setIsMaking(false);
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -187,7 +187,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
   return (
     <div className="flex flex-col gap-6">
-      <Card title={t('screens.importWizard.librariesStep.whereAreTheFolders')}>
+      <Card title={t("screens.importWizard.librariesStep.whereAreTheFolders")}>
         <PathMappings
           sourceName={source.name}
           mappings={read.mappings}
@@ -198,7 +198,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
         />
       </Card>
 
-      <Card title={t('common.libraries')}>
+      <Card title={t("common.libraries")}>
         <ul className="flex flex-col gap-5">
           {read.libraries.map((library) => (
             <li key={library.sourceLibraryId} className="flex flex-col gap-2">
@@ -212,7 +212,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
               {library.kind === null ? (
                 <p className="text-sm text-muted">
-                  {t('screens.importWizard.librariesStep.valenceHasNoLibraryLikeThis')}
+                  {t("screens.importWizard.librariesStep.valenceHasNoLibraryLikeThis")}
                 </p>
               ) : (
                 library.locations.map((location) => {
@@ -221,14 +221,14 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
                   return (
                     <div key={key} className="flex flex-col gap-1 ps-2">
                       <span className="font-mono text-xs text-muted">
-                        {t('screens.importWizard.librariesStep.sourcePathBecomesValencePath', {
+                        {t("screens.importWizard.librariesStep.sourcePathBecomesValencePath", {
                           sourcePath: location.sourcePath,
                           valencePath: location.valencePath,
                         })}
                       </span>
 
                       <Choice
-                        label={t('screens.importWizard.librariesStep.comesInto')}
+                        label={t("screens.importWizard.librariesStep.comesInto")}
                         value={location.libraryId ?? (unwanted.has(key) ? LEFT_OUT : NEW_LIBRARY)}
                         options={[
                           ...(location.libraryId === null
@@ -236,7 +236,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
                                 {
                                   id: NEW_LIBRARY,
                                   label: t(
-                                    'screens.importWizard.librariesStep.makeAndScanThisLibrary',
+                                    "screens.importWizard.librariesStep.makeAndScanThisLibrary",
                                   ),
                                 },
                               ]
@@ -250,7 +250,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
                             ? [
                                 {
                                   id: LEFT_OUT,
-                                  label: t('screens.importWizard.librariesStep.leaveItOut'),
+                                  label: t("screens.importWizard.librariesStep.leaveItOut"),
                                 },
                               ]
                             : []),
@@ -279,7 +279,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
                       {location.libraryId === null ? null : (
                         <span>
                           <Badge tone="success">
-                            {t('screens.importWizard.arrImportStep.alreadyInValence')}
+                            {t("screens.importWizard.arrImportStep.alreadyInValence")}
                           </Badge>
                         </span>
                       )}
@@ -300,13 +300,13 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
               void make();
             }}
           >
-            {t('screens.importWizard.librariesStep.makeAndScanTheseLibraries')}
+            {t("screens.importWizard.librariesStep.makeAndScanTheseLibraries")}
           </Button>
         </div>
       </Card>
 
       {made.length === 0 ? null : (
-        <Card title={t('screens.adminArea.describeScanKind.scanning')}>
+        <Card title={t("screens.adminArea.describeScanKind.scanning")}>
           <div className="flex flex-col gap-4">
             {made.map(({ created, name }) =>
               created.problem !== null ? (
@@ -328,21 +328,21 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
       {scanning.size === 0 ? null : (
         <p className="text-sm text-muted">
-          {t('screens.importWizard.librariesStep.waitForTheScansToFinish')}
+          {t("screens.importWizard.librariesStep.waitForTheScansToFinish")}
         </p>
       )}
 
       <div className="flex items-center justify-between gap-3">
-        <Button onClick={onBack}>{t('common.back')}</Button>
+        <Button onClick={onBack}>{t("common.back")}</Button>
 
         <Button variant="primary" disabled={scanning.size > 0} onClick={onContinue}>
-          {t('common.continue')}
+          {t("common.continue")}
         </Button>
       </div>
     </div>
   );
 };
 
-LibrariesStep.displayName = 'LibrariesStep';
+LibrariesStep.displayName = "LibrariesStep";
 
 export { LibrariesStep };

@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { ChevronLeft, Folder, ListMusic, Plus } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View } from 'react-native';
-import { coverAlbumsOf } from '@ValenceClient/music/coverAlbumsOf';
-import { playlistArtworkUrl } from '@ValenceClient/music/fetchPlaylists';
-import { findPlaylistFolder } from '@ValenceClient/music/findPlaylistFolder';
-import { usePlaylistTree } from '@ValenceClient/music/usePlaylistTree';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AMusicTile } from '@ValenceMobile/components/AMusicTile/AMusicTile';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { PartOfAudio } from '@ValenceMobile/music/PartOfAudio';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { ChevronLeft, Folder, ListMusic, Plus } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View } from "react-native";
+import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
+import { playlistArtworkUrl } from "@ValenceClient/music/fetchPlaylists";
+import { findPlaylistFolder } from "@ValenceClient/music/findPlaylistFolder";
+import { usePlaylistTree } from "@ValenceClient/music/usePlaylistTree";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AMusicTile } from "@ValenceMobile/components/AMusicTile/AMusicTile";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { PartOfAudio } from "@ValenceMobile/music/PartOfAudio";
+import { t } from "@ValenceI18n/t";
 
 type PlaylistsPartOptions = {
   onPlaylist: (playlistId: string) => void;
@@ -24,7 +24,7 @@ type PlaylistsPartOptions = {
 };
 
 const styles = StyleSheet.create({
-  inside: { alignItems: 'flex-start', gap: 4 },
+  inside: { alignItems: "flex-start", gap: 4 },
 });
 
 /**
@@ -62,7 +62,7 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
             setOpenId(opened.folder.parentId);
           }}
         >
-          {parent === null ? t('common.playlists') : parent.folder.name}
+          {parent === null ? t("common.playlists") : parent.folder.name}
         </Button>
         <Words size="title">{opened.folder.name}</Words>
       </View>
@@ -71,12 +71,12 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
       ...(opened === null
         ? [
             {
-              key: 'liked',
+              key: "liked",
               draw: (side: number) => (
                 <AMusicTile
                   side={side}
-                  title={t('common.likedSongs')}
-                  detail={t('common.count.songs', { count: (liked.data ?? []).length })}
+                  title={t("common.likedSongs")}
+                  detail={t("common.count.songs", { count: (liked.data ?? []).length })}
                   artwork={null}
                   albumIds={coverAlbumsOf(liked.data ?? [])}
                   onPress={onLiked}
@@ -91,7 +91,7 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
           <AMusicTile
             side={side}
             title={one.folder.name}
-            detail={t('common.count.playlists', { count: one.count })}
+            detail={t("common.count.playlists", { count: one.count })}
             artwork={null}
             standIn={Folder}
             onPress={() => {
@@ -111,7 +111,7 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
               title={playlist.name}
               detail={
                 playlist.isMine || playlist.owner === null
-                  ? t('common.count.songs', { count: playlist.entryCount })
+                  ? t("common.count.songs", { count: playlist.entryCount })
                   : playlist.owner.name
               }
               artwork={ownCover === null ? null : onThisServer(ownCover)}
@@ -127,11 +127,11 @@ const usePlaylistsPart = ({ onPlaylist, onLiked, onNew, isWanted }: PlaylistsPar
       ...(opened === null
         ? [
             {
-              key: 'new',
+              key: "new",
               draw: (side: number) => (
                 <AMusicTile
                   side={side}
-                  title={t('common.newPlaylist')}
+                  title={t("common.newPlaylist")}
                   artwork={null}
                   standIn={Plus}
                   onPress={onNew}

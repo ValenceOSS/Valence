@@ -1,4 +1,4 @@
-import type { BookStanding, SaveBookStanding } from '@ValenceContracts/schemas/BookStanding';
+import type { BookStanding, SaveBookStanding } from "@ValenceContracts/schemas/BookStanding";
 
 type BookStandingStore = {
   list: (profileId: string) => Promise<BookStanding[]>;

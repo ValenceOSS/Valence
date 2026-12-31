@@ -1,15 +1,15 @@
-import { useQuery } from '@tanstack/react-query';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { CatalogueTile } from '@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useHeldBadges } from '@ValenceScreens/library/useHeldBadges';
-import { useLikeThis } from '@ValenceClient/library/useLikeThis';
-import { RailCard } from '@ValenceScreens/components/RailCard/RailCard';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { t } from '@ValenceI18n/t';
-import { useContext } from 'react';
-import { AreSectionsOpen } from '@ValenceScreens/components/DialogSections/AreSectionsOpen';
-import type { LikeThisShelfProps } from './LikeThisShelf.types';
+import { useQuery } from "@tanstack/react-query";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useHeldBadges } from "@ValenceScreens/library/useHeldBadges";
+import { useLikeThis } from "@ValenceClient/library/useLikeThis";
+import { RailCard } from "@ValenceScreens/components/RailCard/RailCard";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { t } from "@ValenceI18n/t";
+import { useContext } from "react";
+import { AreSectionsOpen } from "@ValenceScreens/components/DialogSections/AreSectionsOpen";
+import type { LikeThisShelfProps } from "./LikeThisShelf.types";
 
 /**
  * A row of the films and programmes most like a title, on that title's page: those in the libraries
@@ -30,7 +30,7 @@ const LikeThisShelf = ({
   onPlay,
   onInspect,
   onOpenShow,
-  kind = 'film',
+  kind = "film",
   externalId,
   onAsk,
 }: LikeThisShelfProps) => {
@@ -45,8 +45,8 @@ const LikeThisShelf = ({
   const fromCatalogue = (asked.data?.titles ?? []).filter(
     (title) =>
       !heldIds.has(title.id) &&
-      title.standing.status !== 'library' &&
-      title.standing.status !== 'linked',
+      title.standing.status !== "library" &&
+      title.standing.status !== "linked",
   );
 
   if (alike.length === 0 && fromCatalogue.length === 0) {
@@ -55,7 +55,7 @@ const LikeThisShelf = ({
 
   return (
     <DialogSection>
-      <Rail title={t('common.moreLikeThis')} cards="poster" look={isOpen ? 'title' : 'section'}>
+      <Rail title={t("common.moreLikeThis")} cards="poster" look={isOpen ? "title" : "section"}>
         {alike.map((media) => (
           <RailCard
             key={media.id}
@@ -76,7 +76,7 @@ const LikeThisShelf = ({
               <CatalogueTile
                 key={`${title.kind}:${title.id}`}
                 title={title}
-                subtitle={title.year?.toString() ?? ''}
+                subtitle={title.year?.toString() ?? ""}
                 onAsk={onAsk}
               />
             ))}
@@ -85,6 +85,6 @@ const LikeThisShelf = ({
   );
 };
 
-LikeThisShelf.displayName = 'LikeThisShelf';
+LikeThisShelf.displayName = "LikeThisShelf";
 
 export { LikeThisShelf };

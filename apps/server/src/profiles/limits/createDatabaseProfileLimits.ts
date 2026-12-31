@@ -1,18 +1,18 @@
-import { randomUUID } from 'node:crypto';
-import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
-import { and, desc, eq, isNotNull } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { upsert } from '@ValenceDatabase/upsert';
-import type { AgeExceptionEntry } from '@ValenceServer/library/LibraryService';
+import { randomUUID } from "node:crypto";
+import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
+import { and, desc, eq, isNotNull } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { upsert } from "@ValenceDatabase/upsert";
+import type { AgeExceptionEntry } from "@ValenceServer/library/LibraryService";
 import {
   mediaItem,
   profileAgeCeiling,
   profileLibraryBlock,
   profileTitleException,
   series,
-} from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ProfileLimits } from './ProfileLimits';
+} from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ProfileLimits } from "./ProfileLimits";
 
 /**
  * What an account's owner has narrowed each profile to, kept in the database: the libraries a
@@ -109,12 +109,12 @@ const createDatabaseProfileLimits = (db: AnyValenceDatabase): ProfileLimits => (
     );
 
     return rows.flatMap((row): AgeExceptionEntry[] => {
-      const effect = row.effect === 'deny' ? ('deny' as const) : ('allow' as const);
+      const effect = row.effect === "deny" ? ("deny" as const) : ("allow" as const);
 
       if (row.mediaItemId !== null && row.itemTitle !== null) {
         return [
           {
-            kind: 'item' as const,
+            kind: "item" as const,
             subjectId: row.mediaItemId,
             title: row.itemTitle,
             effect,
@@ -126,7 +126,7 @@ const createDatabaseProfileLimits = (db: AnyValenceDatabase): ProfileLimits => (
       if (row.seriesId !== null && row.seriesTitle !== null) {
         return [
           {
-            kind: 'series' as const,
+            kind: "series" as const,
             subjectId: row.seriesId,
             title: row.seriesTitle,
             effect,
@@ -141,7 +141,7 @@ const createDatabaseProfileLimits = (db: AnyValenceDatabase): ProfileLimits => (
 
   setTitleException: async (profileId, subject, effect) => {
     const exists =
-      subject.kind === 'item'
+      subject.kind === "item"
         ? (
             await db
               .select({ id: mediaItem.id })
@@ -166,19 +166,19 @@ const createDatabaseProfileLimits = (db: AnyValenceDatabase): ProfileLimits => (
         {
           id: randomUUID(),
           profileId,
-          mediaItemId: subject.kind === 'item' ? subject.subjectId : null,
-          seriesId: subject.kind === 'series' ? subject.subjectId : null,
+          mediaItemId: subject.kind === "item" ? subject.subjectId : null,
+          seriesId: subject.kind === "series" ? subject.subjectId : null,
           effect,
           setAt: new Date(),
         },
       ],
       target:
-        subject.kind === 'item'
+        subject.kind === "item"
           ? [profileTitleException.profileId, profileTitleException.mediaItemId]
           : [profileTitleException.profileId, profileTitleException.seriesId],
       set: { effect, setAt: new Date() },
       targetWhere:
-        subject.kind === 'item'
+        subject.kind === "item"
           ? isNotNull(profileTitleException.mediaItemId)
           : isNotNull(profileTitleException.seriesId),
     });
@@ -192,7 +192,7 @@ const createDatabaseProfileLimits = (db: AnyValenceDatabase): ProfileLimits => (
       .where(
         and(
           eq(profileTitleException.profileId, profileId),
-          subject.kind === 'item'
+          subject.kind === "item"
             ? eq(profileTitleException.mediaItemId, subject.subjectId)
             : eq(profileTitleException.seriesId, subject.subjectId),
         ),

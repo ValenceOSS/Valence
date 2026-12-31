@@ -1,3 +1,3 @@
-const UNLOCKED_COOKIE = 'valence_unlocked';
+const UNLOCKED_COOKIE = "valence_unlocked";
 
 export { UNLOCKED_COOKIE };

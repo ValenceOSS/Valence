@@ -1,7 +1,7 @@
-import type { RefusalBody } from '@ValenceI18n/RefusalBody';
-import { FACE_LIMITS } from './whatIsWrongWithThePicture';
-import type { PictureFault, PictureLimits } from './whatIsWrongWithThePicture';
-import { refuse } from '@ValenceI18n/refuse';
+import type { RefusalBody } from "@ValenceI18n/RefusalBody";
+import { FACE_LIMITS } from "./whatIsWrongWithThePicture";
+import type { PictureFault, PictureLimits } from "./whatIsWrongWithThePicture";
+import { refuse } from "@ValenceI18n/refuse";
 
 const STATUS: Record<PictureFault, 400 | 404 | 413> = {
   notAPicture: 400,
@@ -31,13 +31,13 @@ const describePictureFault = (
   const edge = limits.mostPixelsAnEdge.toString();
 
   const said: Record<PictureFault, RefusalBody> = {
-    notAPicture: refuse('server.profiles.describePictureFault.aPictureHasToBeA'),
-    tooLarge: refuse('server.profiles.describePictureFault.aPictureHasToBeMegabytes', {
+    notAPicture: refuse("server.profiles.describePictureFault.aPictureHasToBeA"),
+    tooLarge: refuse("server.profiles.describePictureFault.aPictureHasToBeMegabytes", {
       megabytes,
     }),
-    tooDetailed: refuse('server.profiles.describePictureFault.aPictureHasToBeEdge', { edge }),
-    unreadable: refuse('server.profiles.describePictureFault.thatFileCouldNotBeRead'),
-    notYours: refuse('error.common.noSuchProfileOnThisAccount'),
+    tooDetailed: refuse("server.profiles.describePictureFault.aPictureHasToBeEdge", { edge }),
+    unreadable: refuse("server.profiles.describePictureFault.thatFileCouldNotBeRead"),
+    notYours: refuse("error.common.noSuchProfileOnThisAccount"),
   };
 
   return { ...said[fault], status: STATUS[fault] };

@@ -1,7 +1,7 @@
-import { matchesCondition } from '@ValenceRequests/profiles/matchesCondition';
-import type { Release } from '@ValenceContracts/schemas/Indexer';
-import type { ParsedRelease } from '@ValenceContracts/schemas/ParsedRelease';
-import type { CustomFormat } from '@ValenceContracts/schemas/QualityProfile';
+import { matchesCondition } from "@ValenceRequests/profiles/matchesCondition";
+import type { Release } from "@ValenceContracts/schemas/Indexer";
+import type { ParsedRelease } from "@ValenceContracts/schemas/ParsedRelease";
+import type { CustomFormat } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * The custom formats a release matches, and their scores together, as Sonarr counts them: a format
@@ -13,7 +13,7 @@ import type { CustomFormat } from '@ValenceContracts/schemas/QualityProfile';
  * @returns The formats matched, and their total.
  */
 const formatScoreOf = (
-  release: Pick<Release, 'title' | 'sizeBytes'>,
+  release: Pick<Release, "title" | "sizeBytes">,
   parsed: ParsedRelease,
   formats: readonly CustomFormat[],
 ): { score: number; matched: CustomFormat[] } => {

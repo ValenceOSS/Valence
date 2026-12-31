@@ -1,8 +1,8 @@
-import { BookOpen, Download } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { BookOpen, Download } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
 
-const DOWNLOADS = 'https://getvalence.app/downloads';
-const DOCS = 'https://docs.getvalence.app';
+const DOWNLOADS = "https://getvalence.app/downloads";
+const DOCS = "https://docs.getvalence.app";
 
 const go = (to: string) => () => {
   window.location.href = to;
@@ -26,6 +26,6 @@ const SiteStart = () => (
     </div>
   </section>
 );
-SiteStart.displayName = 'SiteStart';
+SiteStart.displayName = "SiteStart";
 
 export { SiteStart };

@@ -1,30 +1,30 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createPartyClient } from './createPartyClient';
-import type { WatchParty } from '@ValenceContracts/schemas/WatchParty';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
-import type { RealtimeEvent } from '@ValenceContracts/schemas/Realtime';
+import { describe, expect, it, vi } from "vitest";
+import { createPartyClient } from "./createPartyClient";
+import type { WatchParty } from "@ValenceContracts/schemas/WatchParty";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
+import type { RealtimeEvent } from "@ValenceContracts/schemas/Realtime";
 
 const NOW_MS = 1_700_000_000_000;
 
 const party: WatchParty = {
-  id: 'party-1',
-  kind: 'watch',
-  mediaId: 'a-film',
+  id: "party-1",
+  kind: "watch",
+  mediaId: "a-film",
   createdAtMs: NOW_MS,
   everyoneMaySeek: true,
   everyoneMayPlayPause: true,
   hasPassword: false,
   isPlaying: true,
   isHeld: false,
-  timekeeperId: 'dan',
+  timekeeperId: "dan",
   chatIsOn: false,
   members: [
     {
-      connectionId: 'dan',
-      accountId: 'account-dan',
+      connectionId: "dan",
+      accountId: "account-dan",
       profileId: null,
-      name: 'Dan',
-      role: 'host',
+      name: "Dan",
+      role: "host",
       joinedAtMs: NOW_MS,
       isWatching: true,
       isReady: true,
@@ -49,7 +49,7 @@ const createWorld = () => {
     stop: () => {},
     restart: () => {},
     subscribe: (topic, listen) => {
-      if (topic === 'party') {
+      if (topic === "party") {
         heard = listen;
         isSubscribed = true;
       }
@@ -61,7 +61,7 @@ const createWorld = () => {
     identify: () => {},
     onResumed: () => () => {},
     isLive: () => true,
-    connectionId: () => 'sam',
+    connectionId: () => "sam",
     sendParty: (message) => {
       sent.push(message);
     },
@@ -107,18 +107,18 @@ const createWorld = () => {
     answerTheClock: (serverAtMs: number) => {
       told?.(asked[asked.length - 1] ?? 0, serverAtMs);
     },
-    tell: (payload: RealtimeEvent['payload']) => {
-      heard?.({ kind: 'event', topic: 'party', atMs: NOW_MS, folded: 0, payload });
+    tell: (payload: RealtimeEvent["payload"]) => {
+      heard?.({ kind: "event", topic: "party", atMs: NOW_MS, folded: 0, payload });
     },
   };
 };
 
-describe('createPartyClient', () => {
-  it('listens to the party feed on the socket the app already has', () => {
+describe("createPartyClient", () => {
+  it("listens to the party feed on the socket the app already has", () => {
     expect(createWorld().isSubscribed()).toBe(true);
   });
 
-  it('passes on the party the server describes', () => {
+  it("passes on the party the server describes", () => {
     const world = createWorld();
 
     world.tell({ party });
@@ -126,7 +126,7 @@ describe('createPartyClient', () => {
     expect(world.watcher.onParty).toHaveBeenCalledWith(party);
   });
 
-  it('passes on a command that came with it', () => {
+  it("passes on a command that came with it", () => {
     const world = createWorld();
 
     world.tell({
@@ -134,16 +134,16 @@ describe('createPartyClient', () => {
       command: {
         sequence: 4,
         atMs: NOW_MS,
-        byName: 'Dan',
-        byConnectionId: 'dan',
-        command: { kind: 'pause', atSeconds: 12 },
+        byName: "Dan",
+        byConnectionId: "dan",
+        command: { kind: "pause", atSeconds: 12 },
       },
     });
 
     expect(world.watcher.onCommand).toHaveBeenCalledWith(expect.objectContaining({ sequence: 4 }));
   });
 
-  it('says nothing happened where no command came with the party', () => {
+  it("says nothing happened where no command came with the party", () => {
     const world = createWorld();
 
     world.tell({ party });
@@ -151,53 +151,53 @@ describe('createPartyClient', () => {
     expect(world.watcher.onCommand).not.toHaveBeenCalled();
   });
 
-  it('drops a party event it cannot read rather than passing on half of one', () => {
+  it("drops a party event it cannot read rather than passing on half of one", () => {
     const world = createWorld();
 
-    world.tell({ party: { id: 'party-1' } });
+    world.tell({ party: { id: "party-1" } });
 
     expect(world.watcher.onParty).not.toHaveBeenCalled();
   });
 
-  it('asks for a party to listen together in', () => {
+  it("asks for a party to listen together in", () => {
     const world = createWorld();
 
-    world.held.open('a-song', 'listen');
+    world.held.open("a-song", "listen");
 
-    expect(world.sent).toEqual([{ kind: 'partyOpen', mediaId: 'a-song', partyKind: 'listen' }]);
+    expect(world.sent).toEqual([{ kind: "partyOpen", mediaId: "a-song", partyKind: "listen" }]);
   });
 
-  it('says whether what it opens a party around is playing', () => {
+  it("says whether what it opens a party around is playing", () => {
     const world = createWorld();
 
-    world.held.open('a-film', 'watch', false);
+    world.held.open("a-film", "watch", false);
 
     expect(world.sent).toEqual([
-      { kind: 'partyOpen', mediaId: 'a-film', partyKind: 'watch', isPlaying: false },
+      { kind: "partyOpen", mediaId: "a-film", partyKind: "watch", isPlaying: false },
     ]);
   });
 
-  it('asks the server for a party rather than deciding it has one', () => {
+  it("asks the server for a party rather than deciding it has one", () => {
     const world = createWorld();
 
-    world.held.open('a-film');
-    world.held.join('party-2');
+    world.held.open("a-film");
+    world.held.join("party-2");
     world.held.leave();
-    world.held.send({ kind: 'pause', atSeconds: 3 });
-    world.held.setRole('sam', 'coHost');
+    world.held.send({ kind: "pause", atSeconds: 3 });
+    world.held.setRole("sam", "coHost");
     world.held.loosen({ everyoneMaySeek: false });
 
     expect(world.sent.map((message) => message.kind)).toEqual([
-      'partyOpen',
-      'partyJoin',
-      'partyLeave',
-      'partyCommand',
-      'partySetRole',
-      'partyLoosen',
+      "partyOpen",
+      "partyJoin",
+      "partyLeave",
+      "partyCommand",
+      "partySetRole",
+      "partyLoosen",
     ]);
   });
 
-  it('measures the clock rather than assuming two machines agree', () => {
+  it("measures the clock rather than assuming two machines agree", () => {
     const world = createWorld();
 
     world.held.watchClock();
@@ -207,7 +207,7 @@ describe('createPartyClient', () => {
     expect(world.held.offsetMs()).toBeCloseTo(4000, -1);
   });
 
-  it('keeps measuring, since a clock that was right once will not stay right', () => {
+  it("keeps measuring, since a clock that was right once will not stay right", () => {
     const world = createWorld();
 
     world.held.watchClock();
@@ -219,7 +219,7 @@ describe('createPartyClient', () => {
     expect(world.asked).toHaveLength(2);
   });
 
-  it('ignores an answer to a question it did not ask', () => {
+  it("ignores an answer to a question it did not ask", () => {
     const world = createWorld();
 
     world.held.watchClock();
@@ -229,7 +229,7 @@ describe('createPartyClient', () => {
     expect(world.held.offsetMs()).toBeCloseTo(4000, -1);
   });
 
-  it('lets go of the feed and the clock when it stops', () => {
+  it("lets go of the feed and the clock when it stops", () => {
     const world = createWorld();
 
     world.held.watchClock();
@@ -239,24 +239,24 @@ describe('createPartyClient', () => {
     expect(world.isListeningToTheClock()).toBe(false);
   });
 
-  it('passes on the lines of chat that came with the party', () => {
+  it("passes on the lines of chat that came with the party", () => {
     const world = createWorld();
-    const line = { id: 'l1', byName: 'Dan', byConnectionId: 'dan', text: 'popcorn?', atMs: NOW_MS };
+    const line = { id: "l1", byName: "Dan", byConnectionId: "dan", text: "popcorn?", atMs: NOW_MS };
 
     world.tell({ party, chat: [line] });
 
     expect(world.watcher.onChat).toHaveBeenCalledWith([line]);
   });
 
-  it('asks the server to pass a line on rather than showing it itself', () => {
+  it("asks the server to pass a line on rather than showing it itself", () => {
     const world = createWorld();
 
-    world.held.chat('hello');
+    world.held.chat("hello");
     world.held.loosen({ chatIsOn: true });
 
     expect(world.sent).toEqual([
-      { kind: 'partyChat', text: 'hello' },
-      { kind: 'partyLoosen', chatIsOn: true },
+      { kind: "partyChat", text: "hello" },
+      { kind: "partyLoosen", chatIsOn: true },
     ]);
   });
 });

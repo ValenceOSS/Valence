@@ -1,9 +1,9 @@
 type Reach = (
   url: string,
-  init: { headers: Record<string, string>; redirect: 'manual'; signal: AbortSignal },
+  init: { headers: Record<string, string>; redirect: "manual"; signal: AbortSignal },
 ) => Promise<Response>;
 
-type ReleaseLink = { kind: 'magnet'; url: string } | { kind: 'answer'; response: Response };
+type ReleaseLink = { kind: "magnet"; url: string } | { kind: "answer"; response: Response };
 
 const REDIRECTS = new Set([301, 302, 303, 307, 308]);
 
@@ -29,24 +29,24 @@ const fetchReleaseLink = async (
   let current = url;
 
   for (let hop = 0; hop <= MOST_REDIRECTS; hop += 1) {
-    const response = await reach(current, { headers: {}, redirect: 'manual', signal });
-    const location = response.headers.get('location');
+    const response = await reach(current, { headers: {}, redirect: "manual", signal });
+    const location = response.headers.get("location");
 
     if (location === null || !REDIRECTS.has(response.status)) {
-      return { kind: 'answer', response };
+      return { kind: "answer", response };
     }
 
     await response.body?.cancel().catch(() => undefined);
 
-    if (location.toLowerCase().startsWith('magnet:')) {
-      return { kind: 'magnet', url: location };
+    if (location.toLowerCase().startsWith("magnet:")) {
+      return { kind: "magnet", url: location };
     }
 
     current = new URL(location, current).toString();
     onRedirect(new URL(current));
   }
 
-  throw new Error('That went through too many redirects');
+  throw new Error("That went through too many redirects");
 };
 
 export type { ReleaseLink };

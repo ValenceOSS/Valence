@@ -1,4 +1,4 @@
-import type { StatsReading } from '@ValenceScreens/components/VideoPlayer/components/StreamStats/StreamStats.types';
+import type { StatsReading } from "@ValenceScreens/components/VideoPlayer/components/StreamStats/StreamStats.types";
 
 type StreamTrendsProps = {
   history: readonly StatsReading[];

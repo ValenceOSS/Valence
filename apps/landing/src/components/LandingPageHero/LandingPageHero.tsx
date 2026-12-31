@@ -1,9 +1,9 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
-import { cn } from '@ValenceUI/cn';
-import { DitherGradient } from '@ValenceUI/DitherGradient';
-import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
-import type { LandingPageHeroProps } from './LandingPageHero.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/animations/reveal";
+import { cn } from "@ValenceUI/cn";
+import { DitherGradient } from "@ValenceUI/DitherGradient";
+import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import type { LandingPageHeroProps } from "./LandingPageHero.types";
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
 
@@ -33,7 +33,7 @@ const LandingPageHero = ({
   const prefersReducedMotion = useReducedMotionConfig();
   const arrives = {
     variants: revealVariants(prefersReducedMotion),
-    transition: revealTransition(prefersReducedMotion, 'heavy'),
+    transition: revealTransition(prefersReducedMotion, "heavy"),
   };
 
   return (
@@ -45,14 +45,14 @@ const LandingPageHero = ({
         initial="hidden"
         animate="shown"
         className={cn(
-          'grid w-full items-center gap-12 px-6 pb-14 pt-[clamp(9.5rem,11vw,11rem)] sm:px-8 sm:pb-20',
-          aside === undefined ? '' : 'lg:grid-cols-[1.1fr_1fr]',
+          "grid w-full items-center gap-12 px-6 pb-14 pt-[clamp(9.5rem,11vw,11rem)] sm:px-8 sm:pb-20",
+          aside === undefined ? "" : "lg:grid-cols-[1.1fr_1fr]",
         )}
       >
         <div
           className={cn(
-            'flex flex-col gap-5',
-            aside === undefined ? 'items-center text-center' : 'items-start',
+            "flex flex-col gap-5",
+            aside === undefined ? "items-center text-center" : "items-start",
           )}
         >
           {eyebrow === undefined ? null : (
@@ -71,7 +71,7 @@ const LandingPageHero = ({
             {lead}
             {accent === undefined ? null : (
               <>
-                {' '}
+                {" "}
                 <span className="text-text/60">{accent}</span>
               </>
             )}
@@ -91,8 +91,8 @@ const LandingPageHero = ({
             <motion.div
               {...arrives}
               className={cn(
-                'flex flex-wrap gap-3 pt-3',
-                aside === undefined ? 'justify-center' : '',
+                "flex flex-wrap gap-3 pt-3",
+                aside === undefined ? "justify-center" : "",
               )}
             >
               {actions}
@@ -110,6 +110,6 @@ const LandingPageHero = ({
   );
 };
 
-LandingPageHero.displayName = 'LandingPageHero';
+LandingPageHero.displayName = "LandingPageHero";
 
 export { LandingPageHero };

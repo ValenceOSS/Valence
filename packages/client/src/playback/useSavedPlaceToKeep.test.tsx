@@ -1,19 +1,19 @@
-import { renderHook, waitFor } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { describe, expect, it } from 'vitest';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { useSavedPlaceToKeep } from './useSavedPlaceToKeep';
-import type { ReactNode } from 'react';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { renderHook, waitFor } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { describe, expect, it } from "vitest";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { useSavedPlaceToKeep } from "./useSavedPlaceToKeep";
+import type { ReactNode } from "react";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
-const MEDIA_ID = '00000000-0000-4000-8000-000000000001';
+const MEDIA_ID = "00000000-0000-4000-8000-000000000001";
 
 const SAVED: WatchProgress = {
   mediaId: MEDIA_ID,
   positionSeconds: 3000,
   durationSeconds: 7200,
   isFinished: false,
-  updatedAt: '2026-10-01T00:00:00.000Z',
+  updatedAt: "2026-10-01T00:00:00.000Z",
 };
 
 /**
@@ -38,8 +38,8 @@ const aCache = (progress?: WatchProgress[]) => {
   return { cache, wrapper };
 };
 
-describe('useSavedPlaceToKeep', () => {
-  it('keeps the saved place where the player started at the top before it had arrived', async () => {
+describe("useSavedPlaceToKeep", () => {
+  it("keeps the saved place where the player started at the top before it had arrived", async () => {
     const { cache, wrapper } = aCache();
     const { result } = renderHook(() => useSavedPlaceToKeep(MEDIA_ID, 0), { wrapper });
 
@@ -52,14 +52,14 @@ describe('useSavedPlaceToKeep', () => {
     });
   });
 
-  it('keeps nothing where the player started at the top knowing where they were', () => {
+  it("keeps nothing where the player started at the top knowing where they were", () => {
     const { wrapper } = aCache([SAVED]);
     const { result } = renderHook(() => useSavedPlaceToKeep(MEDIA_ID, 0), { wrapper });
 
     expect(result.current()).toBeNull();
   });
 
-  it('keeps nothing where the player started part way through', async () => {
+  it("keeps nothing where the player started part way through", async () => {
     const { cache, wrapper } = aCache();
     const { result } = renderHook(() => useSavedPlaceToKeep(MEDIA_ID, 600), { wrapper });
 

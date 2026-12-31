@@ -1,6 +1,6 @@
-import { sendTitleWork } from '@ValenceClient/admin/sendTitleWork';
-import type { TitleWorkAnswer } from '@ValenceClient/admin/sendTitleWork';
-import type { ExtraChoiceRequest } from '@ValenceContracts/schemas/ExtraChoice';
+import { sendTitleWork } from "@ValenceClient/admin/sendTitleWork";
+import type { TitleWorkAnswer } from "@ValenceClient/admin/sendTitleWork";
+import type { ExtraChoiceRequest } from "@ValenceContracts/schemas/ExtraChoice";
 
 /**
  * Says a file is an extra of a title, such as its trailer, or that it is not an extra at all,
@@ -11,6 +11,6 @@ import type { ExtraChoiceRequest } from '@ValenceContracts/schemas/ExtraChoice';
  * @returns The job reading it again, or why it was refused.
  */
 const chooseExtra = (mediaId: string, choice: ExtraChoiceRequest): Promise<TitleWorkAnswer> =>
-  sendTitleWork(`/api/media/${mediaId}/extra`, choice, 'PUT');
+  sendTitleWork(`/api/media/${mediaId}/extra`, choice, "PUT");
 
 export { chooseExtra };

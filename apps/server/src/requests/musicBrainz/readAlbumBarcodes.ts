@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { releaseFactsAddress } from '@ValenceServer/requests/musicBrainz/releaseFactsAddress';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { releaseFactsAddress } from "@ValenceServer/requests/musicBrainz/releaseFactsAddress";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const BarcodedSchema = z.object({
   releases: z
@@ -22,18 +22,18 @@ const BarcodedSchema = z.object({
  * @returns The barcodes, each once; none where MusicBrainz has none or cannot be asked.
  */
 const readAlbumBarcodes = async (
-  web: Pick<MusicWeb, 'json'>,
+  web: Pick<MusicWeb, "json">,
   releaseGroupId: string,
 ): Promise<string[]> => {
   const read = BarcodedSchema.safeParse(await web.json(releaseFactsAddress(releaseGroupId)));
   const releases = read.success ? read.data.releases : [];
   const dated = releases.toSorted((one, other) =>
-    (one.date || '9999').localeCompare(other.date || '9999'),
+    (one.date || "9999").localeCompare(other.date || "9999"),
   );
 
   return [
     ...new Set(dated.flatMap((release) => (release.barcode ? [release.barcode.trim()] : []))),
-  ].filter((barcode) => barcode !== '');
+  ].filter((barcode) => barcode !== "");
 };
 
 export { readAlbumBarcodes };

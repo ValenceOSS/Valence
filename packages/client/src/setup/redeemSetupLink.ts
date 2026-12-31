@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { sendToServer } from '@ValenceClient/admin/sendToServer';
-import type { Answer } from '@ValenceClient/admin/sendToServer';
-import type { SetupRedemption } from '@ValenceContracts/schemas/SetupLink';
+import { z } from "zod";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
+import type { Answer } from "@ValenceClient/admin/sendToServer";
+import type { SetupRedemption } from "@ValenceContracts/schemas/SetupLink";
 
 const RedeemedSchema = z.object({ isSignedIn: z.boolean() });
 
@@ -19,7 +19,7 @@ const redeemSetupLink = (
 ): Promise<Answer<{ isSignedIn: boolean }>> =>
   sendToServer(
     `/api/setup-links/${encodeURIComponent(token)}`,
-    { method: 'POST', body: chosen },
+    { method: "POST", body: chosen },
     RedeemedSchema,
   );
 

@@ -1,4 +1,4 @@
-import type { ChapterMark } from '@ValenceContracts/schemas/Book';
+import type { ChapterMark } from "@ValenceContracts/schemas/Book";
 
 /**
  * What the chapter somebody has got to in an audiobook's track is called: the chapter the track

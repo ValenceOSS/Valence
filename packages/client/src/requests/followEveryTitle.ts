@@ -1,7 +1,7 @@
-import { askForMedia } from '@ValenceClient/requests/fetchMediaRequests';
-import { askOfEntry } from '@ValenceClient/requests/askOfEntry';
-import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { askForMedia } from "@ValenceClient/requests/fetchMediaRequests";
+import { askOfEntry } from "@ValenceClient/requests/askOfEntry";
+import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 const AT_ONCE = 4;
 

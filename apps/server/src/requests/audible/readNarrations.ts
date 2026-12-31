@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audible's own query terms, which its catalogue reads in English */
-import { z } from 'zod';
-import type { Narration } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { Narration } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_NARRATIONS = 5;
 
@@ -12,7 +12,7 @@ const AudibleProductsSchema = z.object({
     .array(
       z.object({
         asin: z.string(),
-        title: z.string().catch(''),
+        title: z.string().catch(""),
         authors: z.array(NamedSchema).catch([]),
         format_type: z.string().nullish(),
         series: z
@@ -42,9 +42,9 @@ const AudnexusBookSchema = z.object({
 const wordsOf = (text: string): string =>
   text
     .toLowerCase()
-    .split(':')[0]
-    ?.replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim() ?? '';
+    .split(":")[0]
+    ?.replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim() ?? "";
 
 /**
  * The unabridged narrations of a book Audible sells, each with its narrators, how long it lasts and
@@ -67,9 +67,9 @@ const readNarrations = async (
       `https://api.audible.com/1.0/catalog/products?${new URLSearchParams({
         title,
         ...(author === null ? {} : { author }),
-        num_results: '10',
-        products_sort_by: 'Relevance',
-        response_groups: 'contributors,product_desc,product_attrs,series',
+        num_results: "10",
+        products_sort_by: "Relevance",
+        response_groups: "contributors,product_desc,product_attrs,series",
       }).toString()}`,
     ),
   );
@@ -79,13 +79,13 @@ const readNarrations = async (
   }
 
   const wanted = wordsOf(title);
-  const by = author === null ? null : (wordsOf(author).split(' ').at(-1) ?? null);
+  const by = author === null ? null : (wordsOf(author).split(" ").at(-1) ?? null);
   const matching = found.data.products
     .filter(
       (product) =>
-        product.format_type !== 'abridged' &&
+        product.format_type !== "abridged" &&
         wordsOf(product.title) === wanted &&
-        (by === null || product.authors.some((one) => wordsOf(one.name).split(' ').includes(by))),
+        (by === null || product.authors.some((one) => wordsOf(one.name).split(" ").includes(by))),
     )
     .slice(0, MOST_NARRATIONS);
   const asins = matching.map((product) => product.asin);
@@ -97,9 +97,9 @@ const readNarrations = async (
     );
 
     const sold = matching.find((product) => product.asin === asin)?.series ?? [];
-    const inSeries = sold.find((one) => (one.sequence ?? '').trim() !== '') ?? sold[0] ?? null;
+    const inSeries = sold.find((one) => (one.sequence ?? "").trim() !== "") ?? sold[0] ?? null;
 
-    if (read.success && read.data.formatType !== 'abridged') {
+    if (read.success && read.data.formatType !== "abridged") {
       narrations.push({
         asin,
         narrators: read.data.narrators.map((narrator) => narrator.name),
@@ -107,7 +107,7 @@ const readNarrations = async (
         series: read.data.seriesPrimary?.name ?? null,
         seriesAsin: inSeries?.asin ?? null,
         seriesPosition:
-          (inSeries?.sequence ?? '').trim() === '' ? null : (inSeries?.sequence ?? null),
+          (inSeries?.sequence ?? "").trim() === "" ? null : (inSeries?.sequence ?? null),
       });
     }
   }
@@ -115,7 +115,7 @@ const readNarrations = async (
   return narrations.filter(
     (narration, at) =>
       narrations.findIndex(
-        (other) => other.narrators.join('|') === narration.narrators.join('|'),
+        (other) => other.narrators.join("|") === narration.narrators.join("|"),
       ) === at,
   );
 };

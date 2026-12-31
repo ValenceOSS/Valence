@@ -1,4 +1,4 @@
-import { PERSON_MARK } from '@ValenceServer/jellyfin/personJellyfinId';
+import { PERSON_MARK } from "@ValenceServer/jellyfin/personJellyfinId";
 
 /**
  * Reads the catalogue's number for a person back out of the Jellyfin identifier made for them.
@@ -7,7 +7,7 @@ import { PERSON_MARK } from '@ValenceServer/jellyfin/personJellyfinId';
  * @returns The person's number, or nothing where the identifier is not a person's.
  */
 const personOfJellyfinId = (id: string): number | null => {
-  const bare = id.replaceAll('-', '').toLowerCase();
+  const bare = id.replaceAll("-", "").toLowerCase();
 
   if (!bare.startsWith(PERSON_MARK) || bare.length !== 32) {
     return null;

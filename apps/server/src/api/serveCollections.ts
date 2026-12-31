@@ -1,9 +1,9 @@
-import { frameFromQuery } from '@ValenceServer/pictures/frameFromQuery';
-import { tooBigToRead } from '@ValenceServer/api/tooBigToRead';
-import { bodyOf } from '@ValenceI18n/bodyOf';
-import { refuse } from '@ValenceI18n/refuse';
-import { describePictureFault } from '@ValenceServer/profiles/describePictureFault';
-import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
+import { frameFromQuery } from "@ValenceServer/pictures/frameFromQuery";
+import { tooBigToRead } from "@ValenceServer/api/tooBigToRead";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { refuse } from "@ValenceI18n/refuse";
+import { describePictureFault } from "@ValenceServer/profiles/describePictureFault";
+import { ARTWORK_LIMITS } from "@ValenceServer/playlists/ARTWORK_LIMITS";
 import {
   addCollectionEntriesRoute,
   createCollectionRoute,
@@ -14,22 +14,22 @@ import {
   removeCollectionRoute,
   replaceCollectionEntriesRoute,
   updateCollectionRoute,
-} from '@ValenceServer/routes/CollectionRoute';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+} from "@ValenceServer/routes/CollectionRoute";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
-const NOBODY = refuse('error.common.nobodyIsSignedIn');
+const NOBODY = refuse("error.common.nobodyIsSignedIn");
 
-const NOT_ALLOWED = refuse('common.thatIsForAdministrators');
+const NOT_ALLOWED = refuse("common.thatIsForAdministrators");
 
-const NO_SUCH_COLLECTION = refuse('error.collections.noSuchCollection');
+const NO_SUCH_COLLECTION = refuse("error.collections.noSuchCollection");
 
-const NO_PROFILE = refuse('error.music.chooseAProfileFirst');
+const NO_PROFILE = refuse("error.music.chooseAProfileFirst");
 
-const FILLS_ITSELF = refuse('error.collections.aSmartCollectionFillsItself');
+const FILLS_ITSELF = refuse("error.collections.aSmartCollectionFillsItself");
 
-const FOR_A_CHILD = refuse('error.collections.aChildsProfileCannotMakeCollections');
+const FOR_A_CHILD = refuse("error.collections.aChildsProfileCannotMakeCollections");
 
 /**
  * Registers the collection endpoints: reading collections for anybody signed in to an account, and
@@ -53,10 +53,10 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
    */
   const accountOf = async (
     headers: Headers,
-  ): Promise<Extract<Viewer, { kind: 'account' }> | null> => {
+  ): Promise<Extract<Viewer, { kind: "account" }> | null> => {
     const viewer = await viewerOf(headers);
 
-    return viewer?.kind === 'account' ? viewer : null;
+    return viewer?.kind === "account" ? viewer : null;
   };
 
   app.openapi(listCollectionsRoute, async (context) => {
@@ -66,7 +66,7 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOBODY, 401);
     }
 
-    const { mediaId, seriesId, withEmpty } = context.req.valid('query');
+    const { mediaId, seriesId, withEmpty } = context.req.valid("query");
     const containing =
       mediaId !== undefined
         ? { mediaItemId: mediaId }
@@ -74,7 +74,7 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
           ? { seriesId }
           : undefined;
     const mayManage =
-      withEmpty === 'true' && (await requires(context.req.raw.headers, 'library.edit'));
+      withEmpty === "true" && (await requires(context.req.raw.headers, "library.edit"));
 
     return context.json(
       {
@@ -99,8 +99,8 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
 
     const found = await collections?.get(
       viewer,
-      context.req.valid('param').collectionId,
-      await requires(context.req.raw.headers, 'library.edit'),
+      context.req.valid("param").collectionId,
+      await requires(context.req.raw.headers, "library.edit"),
     );
 
     return found === undefined || found === null
@@ -115,7 +115,7 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(NOBODY, 401);
     }
 
-    const { name, description, isOrdered, entries, rules, isPersonal } = context.req.valid('json');
+    const { name, description, isOrdered, entries, rules, isPersonal } = context.req.valid("json");
 
     if (isPersonal === true && viewer.profileId === null) {
       return context.json(NO_PROFILE, 401);
@@ -126,12 +126,12 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
     }
 
     if (isPersonal === true && rules === undefined) {
-      return context.json(refuse('error.collections.aCollectionForYourselfNeedsRules'), 400);
+      return context.json(refuse("error.collections.aCollectionForYourselfNeedsRules"), 400);
     }
 
     if (
       collections === undefined ||
-      (isPersonal !== true && !(await requires(context.req.raw.headers, 'library.edit')))
+      (isPersonal !== true && !(await requires(context.req.raw.headers, "library.edit")))
     ) {
       return context.json(NOT_ALLOWED, 403);
     }
@@ -185,29 +185,29 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
         : { isSmart: owned.isSmart, isPersonal: true, viewer };
     }
 
-    return (await requires(headers, 'library.edit'))
+    return (await requires(headers, "library.edit"))
       ? { isSmart: owned.isSmart, isPersonal: false, viewer }
       : ({ body: NOT_ALLOWED, status: 403 } as const);
   };
 
   app.openapi(updateCollectionRoute, async (context) => {
-    const { collectionId } = context.req.valid('param');
+    const { collectionId } = context.req.valid("param");
     const allowed = await refusalFor(context.req.raw.headers, collectionId);
 
-    if ('body' in allowed || collections === undefined) {
-      return 'body' in allowed
+    if ("body" in allowed || collections === undefined) {
+      return "body" in allowed
         ? context.json(allowed.body, allowed.status)
         : context.json(NOT_ALLOWED, 403);
     }
 
-    const change = context.req.valid('json');
+    const change = context.req.valid("json");
 
     if (change.rules !== undefined && !allowed.isSmart) {
-      return context.json(refuse('error.collections.onlyASmartCollectionHasRules'), 409);
+      return context.json(refuse("error.collections.onlyASmartCollectionHasRules"), 409);
     }
 
     if (change.isShared !== undefined && !allowed.isPersonal) {
-      return context.json(refuse('error.collections.onlyYourOwnCollectionsAreShared'), 409);
+      return context.json(refuse("error.collections.onlyYourOwnCollectionsAreShared"), 409);
     }
 
     const changed = await collections.update(collectionId, change, allowed.viewer);
@@ -216,7 +216,7 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(removeCollectionRoute, async (context) => {
-    const { collectionId } = context.req.valid('param');
+    const { collectionId } = context.req.valid("param");
     const owned = await collections?.ownership(collectionId);
     const isSharedByAnother =
       owned !== undefined &&
@@ -225,12 +225,12 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
       owned.isShared &&
       owned.profileId !== (await accountOf(context.req.raw.headers))?.profileId;
     const allowed =
-      isSharedByAnother && (await requires(context.req.raw.headers, 'library.edit'))
+      isSharedByAnother && (await requires(context.req.raw.headers, "library.edit"))
         ? { isSmart: true }
         : await refusalFor(context.req.raw.headers, collectionId);
 
-    if ('body' in allowed || collections === undefined) {
-      return 'body' in allowed
+    if ("body" in allowed || collections === undefined) {
+      return "body" in allowed
         ? context.json(allowed.body, allowed.status)
         : context.json(NOT_ALLOWED, 403);
     }
@@ -241,11 +241,11 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(addCollectionEntriesRoute, async (context) => {
-    const { collectionId } = context.req.valid('param');
+    const { collectionId } = context.req.valid("param");
     const allowed = await refusalFor(context.req.raw.headers, collectionId);
 
-    if ('body' in allowed || collections === undefined) {
-      return 'body' in allowed
+    if ("body" in allowed || collections === undefined) {
+      return "body" in allowed
         ? context.json(allowed.body, allowed.status)
         : context.json(NOT_ALLOWED, 403);
     }
@@ -254,17 +254,17 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(FILLS_ITSELF, 409);
     }
 
-    const added = await collections.add(collectionId, context.req.valid('json').entries);
+    const added = await collections.add(collectionId, context.req.valid("json").entries);
 
     return added === null ? context.json(NO_SUCH_COLLECTION, 404) : context.json({ added }, 200);
   });
 
   app.openapi(replaceCollectionEntriesRoute, async (context) => {
-    const { collectionId } = context.req.valid('param');
+    const { collectionId } = context.req.valid("param");
     const allowed = await refusalFor(context.req.raw.headers, collectionId);
 
-    if ('body' in allowed || collections === undefined) {
-      return 'body' in allowed
+    if ("body" in allowed || collections === undefined) {
+      return "body" in allowed
         ? context.json(allowed.body, allowed.status)
         : context.json(NOT_ALLOWED, 403);
     }
@@ -273,17 +273,17 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(FILLS_ITSELF, 409);
     }
 
-    return (await collections.replaceEntries(collectionId, context.req.valid('json').entries))
+    return (await collections.replaceEntries(collectionId, context.req.valid("json").entries))
       ? context.body(null, 204)
       : context.json(NO_SUCH_COLLECTION, 404);
   });
 
   app.openapi(moveCollectionEntryRoute, async (context) => {
-    const { collectionId, entryId } = context.req.valid('param');
+    const { collectionId, entryId } = context.req.valid("param");
     const allowed = await refusalFor(context.req.raw.headers, collectionId);
 
-    if ('body' in allowed || collections === undefined) {
-      return 'body' in allowed
+    if ("body" in allowed || collections === undefined) {
+      return "body" in allowed
         ? context.json(allowed.body, allowed.status)
         : context.json(NOT_ALLOWED, 403);
     }
@@ -292,17 +292,17 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
       return context.json(FILLS_ITSELF, 409);
     }
 
-    return (await collections.move(collectionId, entryId, context.req.valid('json').afterEntryId))
+    return (await collections.move(collectionId, entryId, context.req.valid("json").afterEntryId))
       ? context.body(null, 204)
-      : context.json(refuse('error.collections.thatEntryIsNotInThatCollection'), 404);
+      : context.json(refuse("error.collections.thatEntryIsNotInThatCollection"), 404);
   });
 
   app.openapi(dropCollectionEntryRoute, async (context) => {
-    const { collectionId, entryId } = context.req.valid('param');
+    const { collectionId, entryId } = context.req.valid("param");
     const allowed = await refusalFor(context.req.raw.headers, collectionId);
 
-    if ('body' in allowed || collections === undefined) {
-      return 'body' in allowed
+    if ("body" in allowed || collections === undefined) {
+      return "body" in allowed
         ? context.json(allowed.body, allowed.status)
         : context.json(NOT_ALLOWED, 403);
     }
@@ -313,53 +313,53 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
 
     return (await collections.drop(collectionId, entryId))
       ? context.body(null, 204)
-      : context.json(refuse('error.collections.thatEntryIsNotInThatCollection'), 404);
+      : context.json(refuse("error.collections.thatEntryIsNotInThatCollection"), 404);
   });
 
-  app.get('/api/collections/:collectionId/artwork', async (context) => {
+  app.get("/api/collections/:collectionId/artwork", async (context) => {
     const viewer = await accountOf(context.req.raw.headers);
 
     if (viewer === null) {
       return context.json(NOBODY, 401);
     }
 
-    const artwork = await collections?.readArtwork(viewer, context.req.param('collectionId'));
+    const artwork = await collections?.readArtwork(viewer, context.req.param("collectionId"));
 
     if (artwork === undefined || artwork === null) {
-      return context.json(refuse('error.collections.thatCollectionHasNoArtworkOf'), 404);
+      return context.json(refuse("error.collections.thatCollectionHasNoArtworkOf"), 404);
     }
 
     return context.body(artwork.body.slice().buffer, 200, {
-      'content-type': artwork.contentType,
-      'cache-control':
-        context.req.query('v') === undefined
-          ? 'private, max-age=60'
-          : 'private, max-age=31536000, immutable',
+      "content-type": artwork.contentType,
+      "cache-control":
+        context.req.query("v") === undefined
+          ? "private, max-age=60"
+          : "private, max-age=31536000, immutable",
     });
   });
 
   app.put(
-    '/api/collections/:collectionId/artwork',
+    "/api/collections/:collectionId/artwork",
     tooBigToRead(ARTWORK_LIMITS),
     async (context) => {
-      const allowed = await refusalFor(context.req.raw.headers, context.req.param('collectionId'));
+      const allowed = await refusalFor(context.req.raw.headers, context.req.param("collectionId"));
 
-      if ('body' in allowed || collections === undefined) {
-        return 'body' in allowed
+      if ("body" in allowed || collections === undefined) {
+        return "body" in allowed
           ? context.json(allowed.body, allowed.status)
           : context.json(NOT_ALLOWED, 403);
       }
 
       const wrong = await collections.saveArtwork(
-        context.req.param('collectionId'),
+        context.req.param("collectionId"),
         {
           body: new Uint8Array(await context.req.arrayBuffer()),
-          contentType: context.req.header('content-type') ?? '',
+          contentType: context.req.header("content-type") ?? "",
         },
         frameFromQuery(context.req.query()),
       );
 
-      if (wrong === 'missing' || wrong === 'notYours') {
+      if (wrong === "missing" || wrong === "notYours") {
         return context.json(NO_SUCH_COLLECTION, 404);
       }
 
@@ -373,16 +373,16 @@ const serveCollections = (app: OpenAPIHono, context: AppContext): void => {
     },
   );
 
-  app.delete('/api/collections/:collectionId/artwork', async (context) => {
-    const allowed = await refusalFor(context.req.raw.headers, context.req.param('collectionId'));
+  app.delete("/api/collections/:collectionId/artwork", async (context) => {
+    const allowed = await refusalFor(context.req.raw.headers, context.req.param("collectionId"));
 
-    if ('body' in allowed || collections === undefined) {
-      return 'body' in allowed
+    if ("body" in allowed || collections === undefined) {
+      return "body" in allowed
         ? context.json(allowed.body, allowed.status)
         : context.json(NOT_ALLOWED, 403);
     }
 
-    return (await collections.dropArtwork(context.req.param('collectionId')))
+    return (await collections.dropArtwork(context.req.param("collectionId")))
       ? context.body(null, 204)
       : context.json(NO_SUCH_COLLECTION, 404);
   });

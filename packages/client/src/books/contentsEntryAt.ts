@@ -1,4 +1,4 @@
-import type { BookContents } from '@ValenceContracts/schemas/Book';
+import type { BookContents } from "@ValenceContracts/schemas/Book";
 
 /**
  * Which entry of a book's table of contents somebody is reading: the last one that starts at or
@@ -15,7 +15,7 @@ import type { BookContents } from '@ValenceContracts/schemas/Book';
  * @returns Which entry, by position in the contents, or nothing before the first.
  */
 const contentsEntryAt = (
-  contents: BookContents['contents'],
+  contents: BookContents["contents"],
   part: number,
   page: number,
   pageOfAnchor: ReadonlyMap<string, number>,

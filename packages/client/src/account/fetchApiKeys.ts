@@ -1,14 +1,14 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ApiKeySchema, CreatedApiKeySchema } from '@ValenceContracts/schemas/ApiKey';
-import { z } from 'zod';
-import type { ApiKey, CreatedApiKey } from '@ValenceContracts/schemas/ApiKey';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ApiKeySchema, CreatedApiKeySchema } from "@ValenceContracts/schemas/ApiKey";
+import { z } from "zod";
+import type { ApiKey, CreatedApiKey } from "@ValenceContracts/schemas/ApiKey";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 const ApiKeyListSchema = z.object({ keys: z.array(ApiKeySchema) });
 
 const asJson = {
-  credentials: 'same-origin',
-  headers: { accept: 'application/json', 'content-type': 'application/json' },
+  credentials: "same-origin",
+  headers: { accept: "application/json", "content-type": "application/json" },
 } as const;
 
 /**
@@ -16,7 +16,7 @@ const asJson = {
  * themselves — the server keeps only a hash, so a key is readable once at the moment it is made.
  */
 const fetchApiKeys = async (): Promise<ApiKey[]> => {
-  return (await readFromServer('/api/keys', ApiKeyListSchema)).keys;
+  return (await readFromServer("/api/keys", ApiKeyListSchema)).keys;
 };
 
 /**
@@ -33,9 +33,9 @@ const createApiKey = async (input: {
   rateLimit: { max: number; everySeconds: number } | null;
 }): Promise<CreatedApiKey | null> => {
   try {
-    const response = await fetch('/api/keys', {
+    const response = await fetch("/api/keys", {
       ...asJson,
-      method: 'POST',
+      method: "POST",
       body: JSON.stringify({
         name: input.name,
         expiresInDays: input.expiresInDays,
@@ -61,7 +61,7 @@ const setApiKeyEnabled = async (id: string, enabled: boolean): Promise<boolean> 
   try {
     const response = await fetch(`/api/keys/${id}`, {
       ...asJson,
-      method: 'PATCH',
+      method: "PATCH",
       body: JSON.stringify({ enabled }),
     });
 
@@ -81,8 +81,8 @@ const setApiKeyEnabled = async (id: string, enabled: boolean): Promise<boolean> 
 const revokeApiKey = async (id: string): Promise<boolean> => {
   try {
     const response = await fetch(`/api/keys/${id}`, {
-      credentials: 'same-origin',
-      method: 'DELETE',
+      credentials: "same-origin",
+      method: "DELETE",
     });
 
     return response.ok;

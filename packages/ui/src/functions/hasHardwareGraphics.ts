@@ -1,4 +1,4 @@
-import { askForWebGlRenderer } from '@ValenceUI/askForWebGlRenderer';
+import { askForWebGlRenderer } from "@ValenceUI/askForWebGlRenderer";
 
 const DRAWN_IN_SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/iu;
 
@@ -13,7 +13,7 @@ const DRAWN_IN_SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i
  * @returns Whether drawing is done by the graphics card.
  */
 const hasHardwareGraphics = (ask: () => string | null = askForWebGlRenderer): boolean => {
-  if (typeof document === 'undefined') {
+  if (typeof document === "undefined") {
     return false;
   }
 

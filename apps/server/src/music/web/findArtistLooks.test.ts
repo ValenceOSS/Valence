@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
-import { findArtistLooks, youtubeIdIn } from './findArtistLooks';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { MusicWeb } from './createMusicWeb';
+import { describe, expect, it, vi } from "vitest";
+import { findArtistLooks, youtubeIdIn } from "./findArtistLooks";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { MusicWeb } from "./createMusicWeb";
 
 const FACE = new Uint8Array([1]);
 
@@ -17,47 +17,47 @@ const aWeb = (answers: Record<string, JsonValue>) => {
   return web satisfies MusicWeb;
 };
 
-describe('findArtistLooks', () => {
-  it('finds the artist’s photograph and their videos', async () => {
+describe("findArtistLooks", () => {
+  it("finds the artist’s photograph and their videos", async () => {
     const web = aWeb({
-      'search.php': {
+      "search.php": {
         artists: [
           {
-            idArtist: '111',
-            strArtist: 'Sleep Token',
-            strArtistThumb: 'https://img/1.jpg',
-            strArtistFanart: 'https://img/wide.jpg',
-            strMusicBrainzID: 'mbid-sleep-token',
+            idArtist: "111",
+            strArtist: "Sleep Token",
+            strArtistThumb: "https://img/1.jpg",
+            strArtistFanart: "https://img/wide.jpg",
+            strMusicBrainzID: "mbid-sleep-token",
           },
         ],
       },
-      'mvid.php': {
+      "mvid.php": {
         mvids: [
-          { strTrack: 'Caramel', strMusicVid: 'https://www.youtube.com/watch?v=abcdefghijk' },
-          { strTrack: 'Nothing', strMusicVid: null },
+          { strTrack: "Caramel", strMusicVid: "https://www.youtube.com/watch?v=abcdefghijk" },
+          { strTrack: "Nothing", strMusicVid: null },
         ],
       },
     });
 
-    expect(await findArtistLooks(web, '123', 'Sleep Token')).toEqual({
+    expect(await findArtistLooks(web, "123", "Sleep Token")).toEqual({
       picture: FACE,
-      pictureUrl: 'https://img/1.jpg',
+      pictureUrl: "https://img/1.jpg",
       banner: FACE,
-      musicbrainzId: 'mbid-sleep-token',
-      videos: [{ title: 'Caramel', youtubeId: 'abcdefghijk' }],
+      musicbrainzId: "mbid-sleep-token",
+      videos: [{ title: "Caramel", youtubeId: "abcdefghijk" }],
     });
-    expect(web.bytes).toHaveBeenCalledWith('https://img/1.jpg');
-    expect(web.bytes).toHaveBeenCalledWith('https://img/wide.jpg');
+    expect(web.bytes).toHaveBeenCalledWith("https://img/1.jpg");
+    expect(web.bytes).toHaveBeenCalledWith("https://img/wide.jpg");
   });
 
-  it('takes nobody whose name is not the one asked for', async () => {
+  it("takes nobody whose name is not the one asked for", async () => {
     const web = aWeb({
-      'search.php': {
-        artists: [{ idArtist: '1', strArtist: 'Sleep Token Tribute', strArtistThumb: 'x' }],
+      "search.php": {
+        artists: [{ idArtist: "1", strArtist: "Sleep Token Tribute", strArtistThumb: "x" }],
       },
     });
 
-    expect(await findArtistLooks(web, '123', 'Sleep Token')).toEqual({
+    expect(await findArtistLooks(web, "123", "Sleep Token")).toEqual({
       picture: null,
       pictureUrl: null,
       banner: null,
@@ -66,8 +66,8 @@ describe('findArtistLooks', () => {
     });
   });
 
-  it('finds nothing for an artist the site has never heard of', async () => {
-    expect(await findArtistLooks(aWeb({ 'search.php': { artists: null } }), '123', 'x')).toEqual({
+  it("finds nothing for an artist the site has never heard of", async () => {
+    expect(await findArtistLooks(aWeb({ "search.php": { artists: null } }), "123", "x")).toEqual({
       picture: null,
       pictureUrl: null,
       banner: null,
@@ -77,11 +77,11 @@ describe('findArtistLooks', () => {
   });
 });
 
-describe('youtubeIdIn', () => {
-  it('reads a video however the link is written', () => {
-    expect(youtubeIdIn('https://www.youtube.com/watch?v=abcdefghijk')).toBe('abcdefghijk');
-    expect(youtubeIdIn('https://youtu.be/abcdefghijk')).toBe('abcdefghijk');
-    expect(youtubeIdIn('https://www.youtube.com/embed/abcdefghijk')).toBe('abcdefghijk');
-    expect(youtubeIdIn('https://vimeo.com/1')).toBeNull();
+describe("youtubeIdIn", () => {
+  it("reads a video however the link is written", () => {
+    expect(youtubeIdIn("https://www.youtube.com/watch?v=abcdefghijk")).toBe("abcdefghijk");
+    expect(youtubeIdIn("https://youtu.be/abcdefghijk")).toBe("abcdefghijk");
+    expect(youtubeIdIn("https://www.youtube.com/embed/abcdefghijk")).toBe("abcdefghijk");
+    expect(youtubeIdIn("https://vimeo.com/1")).toBeNull();
   });
 });

@@ -1,23 +1,23 @@
-import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { useWatchParty } from './useWatchParty';
-import { profileLetGo } from '@ValenceClient/profiles/profileLetGo';
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useWatchParty } from "./useWatchParty";
+import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
 import type {
   PartyMember,
   SequencedCommand,
   WatchParty,
-} from '@ValenceContracts/schemas/WatchParty';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
-import type { RealtimeEvent } from '@ValenceContracts/schemas/Realtime';
+} from "@ValenceContracts/schemas/WatchParty";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
+import type { RealtimeEvent } from "@ValenceContracts/schemas/Realtime";
 
 const NOW_MS = 1_700_000_000_000;
 
 const member = (over?: Partial<PartyMember>): PartyMember => ({
-  connectionId: 'dan',
-  accountId: 'account-dan',
+  connectionId: "dan",
+  accountId: "account-dan",
   profileId: null,
-  name: 'Dan',
-  role: 'host',
+  name: "Dan",
+  role: "host",
   joinedAtMs: NOW_MS,
   isWatching: true,
   isReady: true,
@@ -28,22 +28,22 @@ const member = (over?: Partial<PartyMember>): PartyMember => ({
 });
 
 const party = (over?: Partial<WatchParty>): WatchParty => ({
-  id: 'party-1',
-  kind: 'watch',
-  mediaId: 'a-film',
+  id: "party-1",
+  kind: "watch",
+  mediaId: "a-film",
   createdAtMs: NOW_MS,
   everyoneMaySeek: true,
   everyoneMayPlayPause: true,
   hasPassword: false,
   isPlaying: true,
   isHeld: false,
-  timekeeperId: 'dan',
+  timekeeperId: "dan",
   chatIsOn: false,
-  members: [member(), member({ connectionId: 'sam', name: 'Sam', role: 'guest' })],
+  members: [member(), member({ connectionId: "sam", name: "Sam", role: "guest" })],
   ...over,
 });
 
-const createWorld = (meConnectionId: string | null = 'sam') => {
+const createWorld = (meConnectionId: string | null = "sam") => {
   let me = meConnectionId;
   const sent: { kind: string; partyId?: string }[] = [];
   const resumed: (() => void)[] = [];
@@ -56,7 +56,7 @@ const createWorld = (meConnectionId: string | null = 'sam') => {
     stop: () => {},
     restart: () => {},
     subscribe: (topic, listen) => {
-      if (topic === 'party') {
+      if (topic === "party") {
         heard = listen;
       }
 
@@ -99,27 +99,27 @@ const createWorld = (meConnectionId: string | null = 'sam') => {
       }
     },
     tell: (told: WatchParty) => {
-      heard?.({ kind: 'event', topic: 'party', atMs: NOW_MS, folded: 0, payload: { party: told } });
+      heard?.({ kind: "event", topic: "party", atMs: NOW_MS, folded: 0, payload: { party: told } });
     },
     challenge: (partyId: string, wasWrong: boolean) => {
       challenged?.(partyId, wasWrong);
     },
     tellRemoved: (byName: string) => {
       heard?.({
-        kind: 'event',
-        topic: 'party',
+        kind: "event",
+        topic: "party",
         atMs: NOW_MS,
         folded: 0,
         payload: {
           party: { ...party({ members: [] }), members: [] },
-          notice: { kind: 'removed', byName },
+          notice: { kind: "removed", byName },
         },
       });
     },
     tellWithCommand: (told: WatchParty, command: SequencedCommand) => {
       heard?.({
-        kind: 'event',
-        topic: 'party',
+        kind: "event",
+        topic: "party",
         atMs: NOW_MS,
         folded: 0,
         payload: { party: told, command },
@@ -127,23 +127,23 @@ const createWorld = (meConnectionId: string | null = 'sam') => {
     },
     tellChat: (told: WatchParty, text: string, id: string) => {
       heard?.({
-        kind: 'event',
-        topic: 'party',
+        kind: "event",
+        topic: "party",
         atMs: NOW_MS,
         folded: 0,
         payload: {
           party: told,
-          chat: [{ id, byName: 'Dan', byConnectionId: 'dan', text, atMs: NOW_MS }],
+          chat: [{ id, byName: "Dan", byConnectionId: "dan", text, atMs: NOW_MS }],
         },
       });
     },
     tellNonsense: () => {
-      heard?.({ kind: 'event', topic: 'party', atMs: NOW_MS, folded: 0, payload: { party: 4 } });
+      heard?.({ kind: "event", topic: "party", atMs: NOW_MS, folded: 0, payload: { party: 4 } });
     },
   };
 };
 
-describe('useWatchParty', () => {
+describe("useWatchParty", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(NOW_MS);
@@ -153,7 +153,7 @@ describe('useWatchParty', () => {
     vi.useRealTimers();
   });
 
-  it('holds whatever the server last said the party is', () => {
+  it("holds whatever the server last said the party is", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -161,42 +161,42 @@ describe('useWatchParty', () => {
       world.tell(party());
     });
 
-    expect(result.current.party?.id).toBe('party-1');
+    expect(result.current.party?.id).toBe("party-1");
   });
 
-  it('knows which member it is when the socket says so only after it first drew', () => {
+  it("knows which member it is when the socket says so only after it first drew", () => {
     const world = createWorld(null);
     const { result } = renderHook(() => useWatchParty(world.client));
 
     expect(result.current.meConnectionId).toBeNull();
 
     act(() => {
-      world.welcome('sam');
+      world.welcome("sam");
       world.tell(party());
     });
 
-    expect(result.current.meConnectionId).toBe('sam');
+    expect(result.current.meConnectionId).toBe("sam");
   });
 
-  it('knows which party it started itself, and not one it joined', () => {
+  it("knows which party it started itself, and not one it joined", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
-      world.tell(party({ id: 'joined' }));
+      world.tell(party({ id: "joined" }));
     });
 
     expect(result.current.startedHere).toBeNull();
 
     act(() => {
-      result.current.open('a-film');
-      world.tell(party({ id: 'started' }));
+      result.current.open("a-film");
+      world.tell(party({ id: "started" }));
     });
 
-    expect(result.current.startedHere).toBe('started');
+    expect(result.current.startedHere).toBe("started");
   });
 
-  it('reads the timekeeper as where they will be now, not where they were when they said so', () => {
+  it("reads the timekeeper as where they will be now, not where they were when they said so", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -208,8 +208,8 @@ describe('useWatchParty', () => {
     expect(result.current.referenceSeconds).toBeCloseTo(100.8, 1);
   });
 
-  it('has no reference of its own to follow when it is the one keeping time', () => {
-    const world = createWorld('dan');
+  it("has no reference of its own to follow when it is the one keeping time", () => {
+    const world = createWorld("dan");
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
@@ -219,7 +219,7 @@ describe('useWatchParty', () => {
     expect(result.current.referenceSeconds).toBeNull();
   });
 
-  it('gets back into the party after a reconnection, since the old connection is gone', () => {
+  it("gets back into the party after a reconnection, since the old connection is gone", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -233,10 +233,10 @@ describe('useWatchParty', () => {
       world.resume();
     });
 
-    expect(world.sent).toContainEqual({ kind: 'partyJoin', partyId: 'party-1' });
+    expect(world.sent).toContainEqual({ kind: "partyJoin", partyId: "party-1" });
   });
 
-  it('does not rejoin a party it was never in', () => {
+  it("does not rejoin a party it was never in", () => {
     const world = createWorld();
 
     renderHook(() => useWatchParty(world.client));
@@ -248,7 +248,7 @@ describe('useWatchParty', () => {
     expect(world.sent).toEqual([]);
   });
 
-  it('does not rejoin a party it chose to leave', () => {
+  it("does not rejoin a party it chose to leave", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -264,10 +264,10 @@ describe('useWatchParty', () => {
       world.resume();
     });
 
-    expect(world.sent.filter((message) => message.kind === 'partyJoin')).toEqual([]);
+    expect(world.sent.filter((message) => message.kind === "partyJoin")).toEqual([]);
   });
 
-  it('leaves its party as the profile is let go of, so whoever is next is not rejoined to it', () => {
+  it("leaves its party as the profile is let go of, so whoever is next is not rejoined to it", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -284,11 +284,11 @@ describe('useWatchParty', () => {
     });
 
     expect(result.current.party).toBeNull();
-    expect(world.sent).toContainEqual({ kind: 'partyLeave' });
-    expect(world.sent.filter((message) => message.kind === 'partyJoin')).toEqual([]);
+    expect(world.sent).toContainEqual({ kind: "partyLeave" });
+    expect(world.sent.filter((message) => message.kind === "partyJoin")).toEqual([]);
   });
 
-  it('says nothing to the server as a profile is let go of outside any party', () => {
+  it("says nothing to the server as a profile is let go of outside any party", () => {
     const world = createWorld();
 
     renderHook(() => useWatchParty(world.client));
@@ -300,7 +300,7 @@ describe('useWatchParty', () => {
     expect(world.sent).toEqual([]);
   });
 
-  it('forgets the party on leaving rather than showing one nobody is in', () => {
+  it("forgets the party on leaving rather than showing one nobody is in", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -315,12 +315,12 @@ describe('useWatchParty', () => {
     expect(result.current.party).toBeNull();
   });
 
-  it('is not put back in a party by an answer that arrives after leaving', () => {
+  it("is not put back in a party by an answer that arrives after leaving", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
-      result.current.join('p1');
+      result.current.join("p1");
       result.current.leave();
     });
 
@@ -331,12 +331,12 @@ describe('useWatchParty', () => {
     expect(result.current.party).toBeNull();
   });
 
-  it('stops asking for a password on leaving', () => {
+  it("stops asking for a password on leaving", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
-      world.challenge('p1', false);
+      world.challenge("p1", false);
     });
 
     act(() => {
@@ -346,18 +346,18 @@ describe('useWatchParty', () => {
     expect(result.current.passwordWanted).toBeNull();
   });
 
-  it('asks to open a party around what is playing', () => {
+  it("asks to open a party around what is playing", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
-      result.current.open('a-film');
+      result.current.open("a-film");
     });
 
-    expect(world.sent).toContainEqual({ kind: 'partyOpen', mediaId: 'a-film' });
+    expect(world.sent).toContainEqual({ kind: "partyOpen", mediaId: "a-film" });
   });
 
-  it('treats a party with nobody in it as no party, which is what being removed leaves', () => {
+  it("treats a party with nobody in it as no party, which is what being removed leaves", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -372,18 +372,18 @@ describe('useWatchParty', () => {
     expect(result.current.party).toBeNull();
   });
 
-  it('says who removed you, so being thrown out is not a mystery', () => {
+  it("says who removed you, so being thrown out is not a mystery", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
-      world.tellRemoved('Dan');
+      world.tellRemoved("Dan");
     });
 
-    expect(result.current.notice).toBe('Dan removed you from the watch party.');
+    expect(result.current.notice).toBe("Dan removed you from the watch party.");
   });
 
-  it('does not try to get back into a party it was removed from', () => {
+  it("does not try to get back into a party it was removed from", () => {
     const world = createWorld();
 
     renderHook(() => useWatchParty(world.client));
@@ -393,58 +393,58 @@ describe('useWatchParty', () => {
     });
 
     act(() => {
-      world.tellRemoved('Dan');
+      world.tellRemoved("Dan");
     });
 
     act(() => {
       world.resume();
     });
 
-    expect(world.sent.filter((message) => message.kind === 'partyJoin')).toEqual([]);
+    expect(world.sent.filter((message) => message.kind === "partyJoin")).toEqual([]);
   });
 
-  it('passes on that a party is asking for a password', () => {
+  it("passes on that a party is asking for a password", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
-      world.challenge('party-1', false);
+      world.challenge("party-1", false);
     });
 
-    expect(result.current.passwordWanted).toEqual({ partyId: 'party-1', wasWrong: false });
+    expect(result.current.passwordWanted).toEqual({ partyId: "party-1", wasWrong: false });
   });
 
-  it('offers the password with the attempt to join', () => {
+  it("offers the password with the attempt to join", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
-      result.current.join('party-1', 'letmein');
+      result.current.join("party-1", "letmein");
     });
 
     expect(world.sent).toContainEqual({
-      kind: 'partyJoin',
-      partyId: 'party-1',
-      password: 'letmein',
+      kind: "partyJoin",
+      partyId: "party-1",
+      password: "letmein",
     });
   });
 
-  it('stops asking once an answer has been sent, so the prompt does not sit there', () => {
+  it("stops asking once an answer has been sent, so the prompt does not sit there", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
     act(() => {
-      world.challenge('party-1', false);
+      world.challenge("party-1", false);
     });
 
     act(() => {
-      result.current.join('party-1', 'letmein');
+      result.current.join("party-1", "letmein");
     });
 
     expect(result.current.passwordWanted).toBeNull();
   });
 
-  it('will not follow a position measured before the last skip, which describes a different film', () => {
+  it("will not follow a position measured before the last skip, which describes a different film", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -452,16 +452,16 @@ describe('useWatchParty', () => {
       world.tellWithCommand(party(), {
         sequence: 1,
         atMs: NOW_MS + 5000,
-        byName: 'Dan',
-        byConnectionId: 'dan',
-        command: { kind: 'seek', atSeconds: 4000 },
+        byName: "Dan",
+        byConnectionId: "dan",
+        command: { kind: "seek", atSeconds: 4000 },
       });
     });
 
     expect(result.current.referenceSeconds).toBeNull();
   });
 
-  it('follows it again once the timekeeper has spoken since', () => {
+  it("follows it again once the timekeeper has spoken since", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -469,16 +469,16 @@ describe('useWatchParty', () => {
       world.tellWithCommand(party(), {
         sequence: 1,
         atMs: NOW_MS - 5000,
-        byName: 'Dan',
-        byConnectionId: 'dan',
-        command: { kind: 'seek', atSeconds: 4000 },
+        byName: "Dan",
+        byConnectionId: "dan",
+        command: { kind: "seek", atSeconds: 4000 },
       });
     });
 
     expect(result.current.referenceSeconds).not.toBeNull();
   });
 
-  it('ignores a party event it cannot read, rather than showing half a party', () => {
+  it("ignores a party event it cannot read, rather than showing half a party", () => {
     const world = createWorld();
     const { result } = renderHook(() => useWatchParty(world.client));
 
@@ -490,47 +490,47 @@ describe('useWatchParty', () => {
       world.tellNonsense();
     });
 
-    expect(result.current.party?.id).toBe('party-1');
+    expect(result.current.party?.id).toBe("party-1");
   });
 
-  describe('chat', () => {
-    it('gathers the lines it is told, once each, in order', () => {
+  describe("chat", () => {
+    it("gathers the lines it is told, once each, in order", () => {
       const world = createWorld();
       const { result } = renderHook(() => useWatchParty(world.client));
       const chatting = party({ chatIsOn: true });
 
       act(() => {
         world.tell(chatting);
-        world.tellChat(chatting, 'popcorn?', 'l1');
-        world.tellChat(chatting, 'yes', 'l2');
-        world.tellChat(chatting, 'yes', 'l2');
+        world.tellChat(chatting, "popcorn?", "l1");
+        world.tellChat(chatting, "yes", "l2");
+        world.tellChat(chatting, "yes", "l2");
       });
 
-      expect(result.current.chat.map((line) => line.text)).toEqual(['popcorn?', 'yes']);
+      expect(result.current.chat.map((line) => line.text)).toEqual(["popcorn?", "yes"]);
     });
 
-    it('forgets them once the host turns chat off', () => {
+    it("forgets them once the host turns chat off", () => {
       const world = createWorld();
       const { result } = renderHook(() => useWatchParty(world.client));
 
       act(() => {
-        world.tellChat(party({ chatIsOn: true }), 'popcorn?', 'l1');
+        world.tellChat(party({ chatIsOn: true }), "popcorn?", "l1");
         world.tell(party({ chatIsOn: false }));
       });
 
       expect(result.current.chat).toEqual([]);
     });
 
-    it('asks the server to pass on what was written, and nothing for nothing', () => {
+    it("asks the server to pass on what was written, and nothing for nothing", () => {
       const world = createWorld();
       const { result } = renderHook(() => useWatchParty(world.client));
 
       act(() => {
-        result.current.write('  hello  ');
-        result.current.write('   ');
+        result.current.write("  hello  ");
+        result.current.write("   ");
       });
 
-      expect(world.sent).toEqual([{ kind: 'partyChat', text: 'hello' }]);
+      expect(world.sent).toEqual([{ kind: "partyChat", text: "hello" }]);
     });
   });
 });

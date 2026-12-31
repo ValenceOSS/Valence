@@ -1,5 +1,5 @@
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * Whether a credit on somebody's timeline opens when chosen: where it is already on this server,
@@ -13,8 +13,8 @@ const opensFromTheTimeline = (
   credit: PersonCredit,
   kinds: ReadonlySet<MediaRequestKind>,
 ): boolean =>
-  credit.standing.status === 'library' ||
-  credit.standing.status === 'linked' ||
+  credit.standing.status === "library" ||
+  credit.standing.status === "linked" ||
   kinds.has(credit.kind);
 
 export { opensFromTheTimeline };

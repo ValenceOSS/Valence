@@ -1,1 +1,1 @@
-export { jsonAsText } from '#dialect/jsonAsText';
+export { jsonAsText } from "#dialect/jsonAsText";

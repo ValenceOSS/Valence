@@ -1,5 +1,5 @@
-import { CatalogueTile } from '@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile';
-import type { AskableBookTileProps } from './AskableBookTile.types';
+import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
+import type { AskableBookTileProps } from "./AskableBookTile.types";
 
 /**
  * One book that can be asked for, drawn as a poster card: who wrote it and when, where it stands with
@@ -14,11 +14,11 @@ const AskableBookTile = ({ title, onAsk }: AskableBookTileProps) => (
     title={title}
     subtitle={[title.subtitle, title.year?.toString() ?? null]
       .filter((part) => part !== null)
-      .join(' · ')}
+      .join(" · ")}
     onAsk={onAsk}
   />
 );
 
-AskableBookTile.displayName = 'AskableBookTile';
+AskableBookTile.displayName = "AskableBookTile";
 
 export { AskableBookTile };

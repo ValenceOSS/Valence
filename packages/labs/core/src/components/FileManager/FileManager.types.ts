@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react';
-import type { Crumb } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { Crumb } from "@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type FileKind =
-  | 'folder'
-  | 'video'
-  | 'audio'
-  | 'image'
-  | 'subtitle'
-  | 'book'
-  | 'text'
-  | 'archive'
-  | 'file';
+  | "folder"
+  | "video"
+  | "audio"
+  | "image"
+  | "subtitle"
+  | "book"
+  | "text"
+  | "archive"
+  | "file";
 
 type FileEntry = {
   id: string;
@@ -26,7 +26,7 @@ type FileEntry = {
   disabled?: boolean | undefined;
 };
 
-type FileManagerView = 'list' | 'grid' | 'columns';
+type FileManagerView = "list" | "grid" | "columns";
 
 type FileColumn = {
   id: string;
@@ -112,7 +112,7 @@ type FileManagerProps = {
   selectionActions?: ((chosen: readonly FileEntry[]) => ReactNode) | undefined;
   footer?: ReactNode | undefined;
   labels?: Partial<FileManagerLabels> | undefined;
-  height?: 'fill' | 'auto' | undefined;
+  height?: "fill" | "auto" | undefined;
   className?: string | undefined;
 };
 

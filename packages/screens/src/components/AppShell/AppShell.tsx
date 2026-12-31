@@ -1,8 +1,8 @@
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { useQuery } from '@tanstack/react-query';
-import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
-import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { useQuery } from "@tanstack/react-query";
+import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
+import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
 import {
   BookOpen as BookOpenIcon,
   Headphones as HeadphonesIcon,
@@ -16,7 +16,7 @@ import {
   Home as HomeIcon,
   Search as SearchIcon,
   Tv as TvIcon,
-} from '@keyline-icons/react/duotone';
+} from "@keyline-icons/react/duotone";
 import {
   BookOpen as BookOpenFilledIcon,
   Headphones as HeadphonesFilledIcon,
@@ -39,46 +39,46 @@ import {
   Search as SearchFilledIcon,
   Settings as SettingsFilledIcon,
   Tv as TvFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useMotionValue, useMotionValueEvent } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { DropdownTile } from '@ValenceLabs/core/components/DropdownTile/DropdownTile';
-import { DropdownTiles } from '@ValenceLabs/core/components/DropdownTiles/DropdownTiles';
-import { MoodBackground } from '@ValenceLabs/core/components/MoodBackground/MoodBackground';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { TabNavItem } from '@ValenceLabs/core/components/Tabs/Tabs.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
-import { usePageScroll } from '@ValenceScreens/scrolling/usePageScroll';
-import { ShellBar } from './components/ShellBar/ShellBar';
-import { useTheme } from '@ValenceClient/shell/useTheme';
-import { THEME_CHOICES } from '@ValenceScreens/theme/themeChoices';
-import { useMotion } from '@ValenceClient/shell/useMotion';
-import { MOTION_CHOICES } from '@ValenceScreens/motion/motionChoices';
-import { BROWSE_SECTIONS } from './AppShell.types';
-import { BrandMark } from '@ValenceScreens/components/BrandMark/BrandMark';
-import { ShellHistory } from './components/ShellHistory/ShellHistory';
-import { AccountFace } from '@ValenceScreens/components/AppShell/components/AccountFace/AccountFace';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { AppShellProps, ShellSection } from './AppShell.types';
-import { t } from '@ValenceI18n/t';
-import { DESKTOP_APP_ADDRESS } from '@ValenceScreens/desktop/DESKTOP_APP_ADDRESS';
-import { desktopAppOffer } from '@ValenceScreens/desktop/desktopAppOffer';
+} from "@keyline-icons/react/fill";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useMotionValue, useMotionValueEvent } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { DropdownTile } from "@ValenceLabs/core/components/DropdownTile/DropdownTile";
+import { DropdownTiles } from "@ValenceLabs/core/components/DropdownTiles/DropdownTiles";
+import { MoodBackground } from "@ValenceLabs/core/components/MoodBackground/MoodBackground";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { TabNavItem } from "@ValenceLabs/core/components/Tabs/Tabs.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
+import { usePageScroll } from "@ValenceScreens/scrolling/usePageScroll";
+import { ShellBar } from "./components/ShellBar/ShellBar";
+import { useTheme } from "@ValenceClient/shell/useTheme";
+import { THEME_CHOICES } from "@ValenceScreens/theme/themeChoices";
+import { useMotion } from "@ValenceClient/shell/useMotion";
+import { MOTION_CHOICES } from "@ValenceScreens/motion/motionChoices";
+import { BROWSE_SECTIONS } from "./AppShell.types";
+import { BrandMark } from "@ValenceScreens/components/BrandMark/BrandMark";
+import { ShellHistory } from "./components/ShellHistory/ShellHistory";
+import { AccountFace } from "@ValenceScreens/components/AppShell/components/AccountFace/AccountFace";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { AppShellProps, ShellSection } from "./AppShell.types";
+import { t } from "@ValenceI18n/t";
+import { DESKTOP_APP_ADDRESS } from "@ValenceScreens/desktop/DESKTOP_APP_ADDRESS";
+import { desktopAppOffer } from "@ValenceScreens/desktop/desktopAppOffer";
 
-const HELP_ADDRESS = 'https://docs.getvalence.app/start/faq';
+const HELP_ADDRESS = "https://docs.getvalence.app/start/faq";
 
 const SOLID_WITHIN = 64;
 
 const SHEET_SOLID_BY = 0.5;
 
-const MARKS_PLACE = 'valence-mark';
+const MARKS_PLACE = "valence-mark";
 
 const TILES_AT_LEAST = 3;
 
@@ -97,8 +97,8 @@ const TILES_AT_LEAST = 3;
  * @returns How solid, from nothing to one.
  */
 const howSolid = (travelled: number): number => {
-  const meets = document.querySelector<HTMLElement>('[data-meets-bar]');
-  const bar = document.querySelector<HTMLElement>('.valence-navbar')?.offsetHeight ?? SOLID_WITHIN;
+  const meets = document.querySelector<HTMLElement>("[data-meets-bar]");
+  const bar = document.querySelector<HTMLElement>(".valence-navbar")?.offsetHeight ?? SOLID_WITHIN;
 
   const reach =
     meets === null
@@ -109,20 +109,20 @@ const howSolid = (travelled: number): number => {
 };
 
 const STOCKED_ONLY: ReadonlySet<ShellSection> = new Set([
-  'shows',
-  'films',
-  'live',
-  'read',
-  'music',
+  "shows",
+  "films",
+  "live",
+  "read",
+  "music",
 ]);
 
 const SURPRISE_LABELS: Record<LibraryKind, string> = {
-  movies: t('common.aFilm2'),
-  shows: t('common.aSeries2'),
-  anime: t('screens.appShell.someAnime'),
-  music: t('screens.appShell.somethingToListenTo'),
-  books: t('screens.appShell.somethingToRead'),
-  audiobooks: t('screens.appShell.somethingToListenTo'),
+  movies: t("common.aFilm2"),
+  shows: t("common.aSeries2"),
+  anime: t("screens.appShell.someAnime"),
+  music: t("screens.appShell.somethingToListenTo"),
+  books: t("screens.appShell.somethingToRead"),
+  audiobooks: t("screens.appShell.somethingToListenTo"),
 };
 
 const SECTION_ICONS: Record<ShellSection, Glyph> = {
@@ -156,18 +156,18 @@ const ACTIVE_SECTION_ICONS: Record<ShellSection, Glyph> = {
 };
 
 const SECTION_LABELS: Record<ShellSection, string> = {
-  home: t('common.home'),
-  shows: t('common.shows'),
-  films: t('common.films'),
-  live: t('common.liveTv'),
-  new: t('common.newPopular'),
-  favourites: t('common.favourites'),
-  read: t('common.books'),
-  music: t('common.audio'),
-  requests: t('common.explore'),
-  calendar: t('common.calendar'),
-  search: t('common.search'),
-  account: t('common.account'),
+  home: t("common.home"),
+  shows: t("common.shows"),
+  films: t("common.films"),
+  live: t("common.liveTv"),
+  new: t("common.newPopular"),
+  favourites: t("common.favourites"),
+  read: t("common.books"),
+  music: t("common.audio"),
+  requests: t("common.explore"),
+  calendar: t("common.calendar"),
+  search: t("common.search"),
+  account: t("common.account"),
 };
 
 /**
@@ -280,12 +280,12 @@ const AppShell = ({
       const covered = Math.min(reached / SHEET_SOLID_BY, 1);
 
       solidity.set(reached);
-      shellRef.current?.style.setProperty('--content-reach', covered.toString());
+      shellRef.current?.style.setProperty("--content-reach", covered.toString());
     },
     [solidity],
   );
 
-  useMotionValueEvent(scrollY, 'change', reach);
+  useMotionValueEvent(scrollY, "change", reach);
 
   useEffect(() => {
     reach(thePageScroller()?.scrollTop ?? window.scrollY);
@@ -300,16 +300,16 @@ const AppShell = ({
   const shown = BROWSE_SECTIONS.filter(
     (id) =>
       (stocked === undefined || !STOCKED_ONLY.has(id) || stocked.includes(id)) &&
-      ((id !== 'requests' && id !== 'calendar') || mayRequest) &&
-      (id !== 'calendar' || showsCalendar),
+      ((id !== "requests" && id !== "calendar") || mayRequest) &&
+      (id !== "calendar" || showsCalendar),
   );
 
   const hrefOf = useHrefOf();
   const places: TabNavItem[] = shown.map((id) => {
     const choices =
-      id === 'films' || id === 'shows' || id === 'read'
+      id === "films" || id === "shows" || id === "read"
         ? libraryChoices[id]
-        : id === 'requests'
+        : id === "requests"
           ? requestsChoices
           : undefined;
 
@@ -335,13 +335,13 @@ const AppShell = ({
       ? []
       : [
           <DropdownItem key="favourites" icon={HeartFilledIcon} onClick={onOpenFavourites}>
-            {t('common.favourites')}
+            {t("common.favourites")}
           </DropdownItem>,
         ]),
     ...(mayRequest && onOpenMyRequests !== undefined
       ? [
           <DropdownItem key="my-requests" icon={CompassFilledIcon} onClick={onOpenMyRequests}>
-            {t('screens.appShell.myRequests')}
+            {t("screens.appShell.myRequests")}
           </DropdownItem>,
         ]
       : []),
@@ -366,7 +366,7 @@ const AppShell = ({
   const accountMenu = (
     <ButtonMenu align="end">
       {hasProfiles ? (
-        <DropdownTiles label={t('common.profiles')}>
+        <DropdownTiles label={t("common.profiles")}>
           {profiles.map((profile) => (
             <DropdownTile
               key={profile.id}
@@ -394,7 +394,7 @@ const AppShell = ({
                   }
                   onClick={onAddProfile}
                 >
-                  {t('screens.appShell.newProfile')}
+                  {t("screens.appShell.newProfile")}
                 </DropdownTile>
               ))}
         </DropdownTiles>
@@ -403,7 +403,7 @@ const AppShell = ({
       {onManageProfiles === undefined ? null : (
         <DropdownGroup look="card">
           <DropdownItem icon={UserCogFilledIcon} onClick={onManageProfiles}>
-            {t('screens.appShell.manageProfiles')}
+            {t("screens.appShell.manageProfiles")}
           </DropdownItem>
         </DropdownGroup>
       )}
@@ -412,12 +412,12 @@ const AppShell = ({
 
       <DropdownGroup look="card">
         <DropdownItem icon={CircleUserFilledIcon} onClick={onOpenAccount}>
-          {isOwnersProfile ? t('screens.appShell.myAccount') : t('screens.appShell.myProfile')}
+          {isOwnersProfile ? t("screens.appShell.myAccount") : t("screens.appShell.myProfile")}
         </DropdownItem>
 
         {isAdministrator ? (
           <DropdownItem icon={SettingsFilledIcon} onClick={onOpenAdmin}>
-            {t('screens.accountDialog.admin')}
+            {t("screens.accountDialog.admin")}
           </DropdownItem>
         ) : null}
 
@@ -425,10 +425,10 @@ const AppShell = ({
           <DropdownItem
             icon={CircleQuestionFilledIcon}
             onClick={() => {
-              window.open(HELP_ADDRESS, '_blank', 'noopener,noreferrer');
+              window.open(HELP_ADDRESS, "_blank", "noopener,noreferrer");
             }}
           >
-            {t('common.help')}
+            {t("common.help")}
           </DropdownItem>
         )}
 
@@ -436,17 +436,17 @@ const AppShell = ({
           <DropdownItem
             icon={LaptopFilledIcon}
             onClick={() => {
-              window.open(DESKTOP_APP_ADDRESS, '_blank', 'noopener,noreferrer');
+              window.open(DESKTOP_APP_ADDRESS, "_blank", "noopener,noreferrer");
             }}
           >
-            {t('screens.appShell.getValenceForSystem', { system: desktopApp })}
+            {t("screens.appShell.getValenceForSystem", { system: desktopApp })}
           </DropdownItem>
         )}
       </DropdownGroup>
 
-      <DropdownGroup look="loose" label={t('common.theme')}>
+      <DropdownGroup look="loose" label={t("common.theme")}>
         <ToggleGroup
-          label={t('common.theme')}
+          label={t("common.theme")}
           tone="card"
           fill
           value={theme}
@@ -460,9 +460,9 @@ const AppShell = ({
         </ToggleGroup>
       </DropdownGroup>
 
-      <DropdownGroup look="loose" label={t('common.movement')}>
+      <DropdownGroup look="loose" label={t("common.movement")}>
         <ToggleGroup
-          label={t('common.movement')}
+          label={t("common.movement")}
           tone="card"
           fill
           value={movement}
@@ -479,7 +479,7 @@ const AppShell = ({
       {onSignOut === undefined ? null : (
         <DropdownGroup look="card">
           <DropdownItem icon={LogOutFilledIcon} tone="error" onClick={onSignOut}>
-            {t('common.signOut')}
+            {t("common.signOut")}
           </DropdownItem>
         </DropdownGroup>
       )}
@@ -492,8 +492,8 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={DownloadFilledIcon}
-          label={t('common.downloads')}
-          aria-current={isDownloadsOpen === true ? 'page' : undefined}
+          label={t("common.downloads")}
+          aria-current={isDownloadsOpen === true ? "page" : undefined}
           onClick={onOpenDownloads}
         />
       )}
@@ -501,8 +501,8 @@ const AppShell = ({
       <Button
         variant="ghost"
         icon={isSearchOpen === true ? SearchIcon : SearchFilledIcon}
-        label={t('common.search')}
-        aria-current={isSearchOpen === true ? 'page' : undefined}
+        label={t("common.search")}
+        aria-current={isSearchOpen === true ? "page" : undefined}
         onClick={onOpenSearch}
       />
 
@@ -510,7 +510,7 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={Dice5FilledIcon}
-          label={t('screens.appShell.chooseSomethingAtRandom')}
+          label={t("screens.appShell.chooseSomethingAtRandom")}
         >
           <ButtonMenu align="center">
             <DropdownGroup>
@@ -519,7 +519,7 @@ const AppShell = ({
                   onSurprise();
                 }}
               >
-                {t('common.anything')}
+                {t("common.anything")}
               </DropdownItem>
 
               {kinds.map((kind) => (
@@ -539,7 +539,7 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={Dice5FilledIcon}
-          label={t('screens.appShell.randomiser')}
+          label={t("screens.appShell.randomiser")}
           onClick={() => {
             onSurprise();
           }}
@@ -550,8 +550,8 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={FullscreenFilledIcon}
-          label={t('screens.posterWall.label')}
-          aria-current={isWallOpen ? 'page' : undefined}
+          label={t("screens.posterWall.label")}
+          aria-current={isWallOpen ? "page" : undefined}
           onClick={onOpenWall}
         />
       )}
@@ -562,8 +562,8 @@ const AppShell = ({
         <Button
           variant="ghost"
           icon={CircleUserIcon}
-          label={t('common.account')}
-          aria-current={isAccountOpen === true ? 'page' : undefined}
+          label={t("common.account")}
+          aria-current={isAccountOpen === true ? "page" : undefined}
         >
           {accountMenu}
         </Button>
@@ -571,9 +571,9 @@ const AppShell = ({
         <Button
           variant="ghost"
           shape="pill"
-          aria-label={t('common.account')}
+          aria-label={t("common.account")}
           tooltip={false}
-          aria-current={isAccountOpen === true ? 'page' : undefined}
+          aria-current={isAccountOpen === true ? "page" : undefined}
           className="ms-1 px-1"
         >
           {face}
@@ -587,8 +587,8 @@ const AppShell = ({
     <div
       ref={shellRef}
       className={cn(
-        'valence-shell relative min-h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] text-text',
-        isFitted ? 'h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] overflow-clip' : '',
+        "valence-shell relative min-h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] text-text",
+        isFitted ? "h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] overflow-clip" : "",
       )}
     >
       {background}
@@ -599,10 +599,10 @@ const AppShell = ({
             <span className="flex items-center gap-3">
               <Button
                 variant="plain"
-                aria-label={t('screens.appShell.valenceBackToTheStart')}
+                aria-label={t("screens.appShell.valenceBackToTheStart")}
                 tooltip={false}
                 onClick={() => {
-                  onSectionChange('home');
+                  onSectionChange("home");
                 }}
                 className="h-auto px-0 coarse:min-h-11"
               >
@@ -628,8 +628,8 @@ const AppShell = ({
           key={section}
           className={
             isFitted
-              ? 'h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] overflow-clip pt-[var(--nav-clearance)]'
-              : 'min-h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] pb-[calc(4rem+var(--floor-clearance,0px))] pt-[var(--nav-clearance)]'
+              ? "h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] overflow-clip pt-[var(--nav-clearance)]"
+              : "min-h-[calc(100*var(--app-svh,1svh)-var(--valence-window-bar))] pb-[calc(4rem+var(--floor-clearance,0px))] pt-[var(--nav-clearance)]"
           }
         >
           {children}
@@ -641,6 +641,6 @@ const AppShell = ({
   );
 };
 
-AppShell.displayName = 'AppShell';
+AppShell.displayName = "AppShell";
 
 export { AppShell };

@@ -1,21 +1,21 @@
-import { getStringAsync, hasStringAsync } from 'expo-clipboard';
-import * as Haptics from 'expo-haptics';
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { AccessibilityInfo, AppState, StyleSheet, View } from 'react-native';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { APinBoxes } from './components/APinBoxes/APinBoxes';
-import { APinPad } from './components/APinPad/APinPad';
-import type { APinEntryProps } from './APinEntry.types';
-import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
+import { getStringAsync, hasStringAsync } from "expo-clipboard";
+import * as Haptics from "expo-haptics";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { AccessibilityInfo, AppState, StyleSheet, View } from "react-native";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { APinBoxes } from "./components/APinBoxes/APinBoxes";
+import { APinPad } from "./components/APinPad/APinPad";
+import type { APinEntryProps } from "./APinEntry.types";
+import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
 
 const FULL_AFTER = 180;
 
 const styles = StyleSheet.create({
   problem: { minHeight: 20 },
-  said: { alignItems: 'center', gap: 16 },
+  said: { alignItems: "center", gap: 16 },
   shortSaid: { gap: 8 },
-  whole: { alignItems: 'center', alignSelf: 'stretch', gap: 18 },
+  whole: { alignItems: "center", alignSelf: "stretch", gap: 18 },
   shortWhole: { gap: 10 },
 });
 
@@ -115,7 +115,7 @@ const APinEntry = ({
       return;
     }
 
-    const copied = (await getStringAsync()).replaceAll(/\s/gu, '');
+    const copied = (await getStringAsync()).replaceAll(/\s/gu, "");
 
     if (copied.length !== digits || /\D/u.test(copied) || copied === pastedAlready.current) {
       return;
@@ -128,8 +128,8 @@ const APinEntry = ({
   useEffect(() => {
     void fromTheClipboard();
 
-    const watching = AppState.addEventListener('change', (state) => {
-      if (state === 'active') {
+    const watching = AppState.addEventListener("change", (state) => {
+      if (state === "active") {
         void fromTheClipboard();
       }
     });
@@ -180,7 +180,7 @@ const APinEntry = ({
         }}
         onClear={() => {
           if (filling.current === null) {
-            onValueChange('');
+            onValueChange("");
           }
         }}
         corner={corner}
@@ -188,9 +188,9 @@ const APinEntry = ({
           ? {
               onPaste: () => {
                 void getStringAsync().then((copied) => {
-                  const pasted = copied.replaceAll(/\D/gu, '').slice(0, digits);
+                  const pasted = copied.replaceAll(/\D/gu, "").slice(0, digits);
 
-                  if (pasted !== '' && filling.current === null) {
+                  if (pasted !== "" && filling.current === null) {
                     take(pasted);
                   }
                 });
@@ -202,6 +202,6 @@ const APinEntry = ({
   );
 };
 
-APinEntry.displayName = 'APinEntry';
+APinEntry.displayName = "APinEntry";
 
 export { APinEntry };

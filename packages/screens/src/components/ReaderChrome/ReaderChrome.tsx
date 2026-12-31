@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState } from "react";
 import {
   Bookmark as BookmarkIcon,
   BookmarkPlus as BookmarkPlusIcon,
@@ -6,18 +6,18 @@ import {
   ChevronRight as ChevronRightIcon,
   Maximize as MaximizeIcon,
   Minimize as MinimizeIcon,
-} from '@keyline-icons/react';
-import { Bookmark as BookmarkFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useFullscreen } from '@ValenceScreens/reading/useFullscreen';
-import type { ReaderChromeProps } from './ReaderChrome.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react";
+import { Bookmark as BookmarkFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useFullscreen } from "@ValenceScreens/reading/useFullscreen";
+import type { ReaderChromeProps } from "./ReaderChrome.types";
+import { t } from "@ValenceI18n/t";
 
 const BAR_MOTION =
-  'transition-[translate,opacity] duration-200 ease-[var(--ease-out)] motion-reduce:transition-opacity';
+  "transition-[translate,opacity] duration-200 ease-[var(--ease-out)] motion-reduce:transition-opacity";
 
 /**
  * What every reader has around its page: the way out, what is being read and where across the top
@@ -80,11 +80,11 @@ const ReaderChrome = ({
     <div ref={holder} className="relative flex min-h-0 flex-1 flex-col bg-surface text-text">
       <header
         className={cn(
-          'absolute inset-x-0 top-0 z-10 grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-3 bg-surface px-3 py-2.5',
+          "absolute inset-x-0 top-0 z-10 grid grid-cols-[1fr_minmax(0,auto)_1fr] items-center gap-3 bg-surface px-3 py-2.5",
           BAR_MOTION,
           isBarShown
-            ? 'translate-y-0 opacity-100'
-            : 'pointer-events-none -translate-y-full opacity-0',
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none -translate-y-full opacity-0",
         )}
       >
         <div className="flex items-center">
@@ -93,7 +93,7 @@ const ReaderChrome = ({
             shape="pill"
             icon={ChevronLeftIcon}
             onClick={onClose}
-            label={t('screens.readerChrome.closeTheReader')}
+            label={t("screens.readerChrome.closeTheReader")}
           />
         </div>
 
@@ -113,7 +113,7 @@ const ReaderChrome = ({
               shape="pill"
               {...(mark.isMarked ? { pressed: true } : {})}
               icon={mark.isMarked ? BookmarkFilledIcon : BookmarkPlusIcon}
-              label={mark.isMarked ? t('common.removeBookmark') : t('common.bookmarkThisPage')}
+              label={mark.isMarked ? t("common.removeBookmark") : t("common.bookmarkThisPage")}
               onClick={mark.onMark}
             />
           )}
@@ -121,7 +121,7 @@ const ReaderChrome = ({
           {bookmarks === undefined ? null : (
             <Popover
               align="end"
-              label={t('common.bookmarks')}
+              label={t("common.bookmarks")}
               open={isListOpen}
               onOpenChange={setIsListOpen}
               padding="none"
@@ -131,7 +131,7 @@ const ReaderChrome = ({
                   variant="ghost"
                   shape="pill"
                   icon={isListOpen ? BookmarkFilledIcon : BookmarkIcon}
-                  label={t('common.bookmarks')}
+                  label={t("common.bookmarks")}
                 />
               }
             >
@@ -146,8 +146,8 @@ const ReaderChrome = ({
               icon={isFullscreen ? MinimizeIcon : MaximizeIcon}
               label={
                 isFullscreen
-                  ? t('screens.readerChrome.leaveFullScreen')
-                  : t('screens.readerChrome.fillTheScreen')
+                  ? t("screens.readerChrome.leaveFullScreen")
+                  : t("screens.readerChrome.fillTheScreen")
               }
               onClick={toggle}
             />
@@ -157,7 +157,7 @@ const ReaderChrome = ({
 
       <div
         data-reader-surface
-        className={cn('relative flex min-h-0 flex-1 overflow-hidden', className)}
+        className={cn("relative flex min-h-0 flex-1 overflow-hidden", className)}
         onClickCapture={(event) => {
           if (
             event.target instanceof Element &&
@@ -176,7 +176,7 @@ const ReaderChrome = ({
                 variant="plain"
                 morph={false}
                 tooltip={false}
-                aria-label={isRightToLeft ? t('common.nextPage') : t('common.previousPage')}
+                aria-label={isRightToLeft ? t("common.nextPage") : t("common.previousPage")}
                 className="h-full w-full items-center justify-start px-4"
                 onClick={isRightToLeft ? onForward : onBack}
               >
@@ -184,8 +184,8 @@ const ReaderChrome = ({
                   of={ChevronLeftIcon}
                   size={28}
                   className={cn(
-                    'text-muted transition-opacity duration-150',
-                    isBarShown ? 'opacity-100' : 'opacity-0',
+                    "text-muted transition-opacity duration-150",
+                    isBarShown ? "opacity-100" : "opacity-0",
                   )}
                 />
               </Button>
@@ -196,7 +196,7 @@ const ReaderChrome = ({
                 variant="plain"
                 morph={false}
                 tooltip={false}
-                aria-label={isRightToLeft ? t('common.previousPage') : t('common.nextPage')}
+                aria-label={isRightToLeft ? t("common.previousPage") : t("common.nextPage")}
                 className="h-full w-full items-center justify-end px-4"
                 onClick={isRightToLeft ? onBack : onForward}
               >
@@ -204,8 +204,8 @@ const ReaderChrome = ({
                   of={ChevronRightIcon}
                   size={28}
                   className={cn(
-                    'text-muted transition-opacity duration-150',
-                    isBarShown ? 'opacity-100' : 'opacity-0',
+                    "text-muted transition-opacity duration-150",
+                    isBarShown ? "opacity-100" : "opacity-0",
                   )}
                 />
               </Button>
@@ -216,11 +216,11 @@ const ReaderChrome = ({
 
       <footer
         className={cn(
-          'absolute inset-x-0 bottom-0 z-10 bg-surface px-6 pt-3 pb-4',
+          "absolute inset-x-0 bottom-0 z-10 bg-surface px-6 pt-3 pb-4",
           BAR_MOTION,
           isBarShown
-            ? 'translate-y-0 opacity-100'
-            : 'pointer-events-none translate-y-full opacity-0',
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-full opacity-0",
         )}
       >
         <div className="mx-auto flex w-full max-w-3xl items-center gap-4">{footer}</div>
@@ -229,6 +229,6 @@ const ReaderChrome = ({
   );
 };
 
-ReaderChrome.displayName = 'ReaderChrome';
+ReaderChrome.displayName = "ReaderChrome";
 
 export { ReaderChrome };

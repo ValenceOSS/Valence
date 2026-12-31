@@ -1,39 +1,39 @@
-import { useState } from 'react';
-import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
-import { useQuery } from '@tanstack/react-query';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { findSubtitles } from '@ValenceClient/library/findSubtitles';
-import { readSubtitleFinding } from '@ValenceClient/library/readSubtitleFinding';
-import { fetchFoundSubtitle } from '@ValenceClient/library/fetchFoundSubtitle';
-import { languageName } from '@ValenceClient/playback/languageName';
-import { SUBTITLE_CRITERION_LABELS } from '@ValenceClient/library/SUBTITLE_CRITERION_LABELS';
-import { SUBTITLE_REASON_LABELS } from '@ValenceClient/library/SUBTITLE_REASON_LABELS';
-import { SUBTITLE_SITE_NAMES } from '@ValenceClient/library/SUBTITLE_SITE_NAMES';
-import { SUBTITLE_LANGUAGES } from '@ValenceContracts/constants/SUBTITLE_LANGUAGES';
-import { SUBTITLE_CRITERIA } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { FoundSubtitle, SubtitleFinding } from '@ValenceContracts/schemas/SubtitleFinding';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
-import type { FindSubtitlesDialogProps } from './FindSubtitlesDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { saidByTheServer } from "@ValenceClient/query/saidByTheServer";
+import { useQuery } from "@tanstack/react-query";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { findSubtitles } from "@ValenceClient/library/findSubtitles";
+import { readSubtitleFinding } from "@ValenceClient/library/readSubtitleFinding";
+import { fetchFoundSubtitle } from "@ValenceClient/library/fetchFoundSubtitle";
+import { languageName } from "@ValenceClient/playback/languageName";
+import { SUBTITLE_CRITERION_LABELS } from "@ValenceClient/library/SUBTITLE_CRITERION_LABELS";
+import { SUBTITLE_REASON_LABELS } from "@ValenceClient/library/SUBTITLE_REASON_LABELS";
+import { SUBTITLE_SITE_NAMES } from "@ValenceClient/library/SUBTITLE_SITE_NAMES";
+import { SUBTITLE_LANGUAGES } from "@ValenceContracts/constants/SUBTITLE_LANGUAGES";
+import { SUBTITLE_CRITERIA } from "@ValenceContracts/schemas/SubtitleFinding";
+import type { FoundSubtitle, SubtitleFinding } from "@ValenceContracts/schemas/SubtitleFinding";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import type { FindSubtitlesDialogProps } from "./FindSubtitlesDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const WAITING_ROWS = 4;
 
-type Check = { label: string; look: 'matches' | 'misses' | 'unknowns' | 'warns' };
+type Check = { label: string; look: "matches" | "misses" | "unknowns" | "warns" };
 
 /**
  * Names a subtitle found on a site by where it came from and its id there, which together are
@@ -42,7 +42,7 @@ type Check = { label: string; look: 'matches' | 'misses' | 'unknowns' | 'warns' 
  * @param subtitle - The subtitle.
  * @returns Its key.
  */
-const keyOf = (subtitle: Pick<FoundSubtitle, 'source' | 'id'>): string =>
+const keyOf = (subtitle: Pick<FoundSubtitle, "source" | "id">): string =>
   `${subtitle.source}:${subtitle.id}`;
 
 /**
@@ -56,11 +56,11 @@ const keyOf = (subtitle: Pick<FoundSubtitle, 'source' | 'id'>): string =>
  */
 const checksOf = (subtitle: FoundSubtitle): Check[] => {
   const warnings = [
-    ...(subtitle.reasons.includes('differentFrameRate')
+    ...(subtitle.reasons.includes("differentFrameRate")
       ? [SUBTITLE_REASON_LABELS.differentFrameRate]
       : []),
-    ...(subtitle.isMachineTranslated ? [t('screens.findSubtitlesDialog.machineTranslated')] : []),
-  ].map((label): Check => ({ label, look: 'warns' }));
+    ...(subtitle.isMachineTranslated ? [t("screens.findSubtitlesDialog.machineTranslated")] : []),
+  ].map((label): Check => ({ label, look: "warns" }));
 
   if (
     subtitle.matches.length === 0 &&
@@ -69,8 +69,8 @@ const checksOf = (subtitle: FoundSubtitle): Check[] => {
   ) {
     return [
       ...subtitle.reasons
-        .filter((reason) => reason !== 'madeForThisFile' && reason !== 'differentFrameRate')
-        .map((reason) => ({ label: SUBTITLE_REASON_LABELS[reason], look: 'matches' as const })),
+        .filter((reason) => reason !== "madeForThisFile" && reason !== "differentFrameRate")
+        .map((reason) => ({ label: SUBTITLE_REASON_LABELS[reason], look: "matches" as const })),
       ...warnings,
     ];
   }
@@ -78,11 +78,11 @@ const checksOf = (subtitle: FoundSubtitle): Check[] => {
   return [
     ...SUBTITLE_CRITERIA.flatMap((criterion): Check[] =>
       subtitle.matches.includes(criterion)
-        ? [{ label: SUBTITLE_CRITERION_LABELS[criterion], look: 'matches' as const }]
-        : subtitle.misses.includes(criterion) && criterion !== 'frameRate'
-          ? [{ label: SUBTITLE_CRITERION_LABELS[criterion], look: 'misses' as const }]
+        ? [{ label: SUBTITLE_CRITERION_LABELS[criterion], look: "matches" as const }]
+        : subtitle.misses.includes(criterion) && criterion !== "frameRate"
+          ? [{ label: SUBTITLE_CRITERION_LABELS[criterion], look: "misses" as const }]
           : subtitle.unknowns.includes(criterion)
-            ? [{ label: SUBTITLE_CRITERION_LABELS[criterion], look: 'unknowns' as const }]
+            ? [{ label: SUBTITLE_CRITERION_LABELS[criterion], look: "unknowns" as const }]
             : [],
     ),
     ...warnings,
@@ -90,11 +90,11 @@ const checksOf = (subtitle: FoundSubtitle): Check[] => {
 };
 
 const CHECK_TONES = {
-  matches: 'success',
-  misses: 'error',
-  unknowns: 'ended',
-  warns: 'warning',
-} as const satisfies Record<Check['look'], BadgeTone>;
+  matches: "success",
+  misses: "error",
+  unknowns: "ended",
+  warns: "warning",
+} as const satisfies Record<Check["look"], BadgeTone>;
 
 /**
  * Lays one subtitle found out as a row to pick: its release name, what it shares with this file
@@ -107,10 +107,10 @@ const CHECK_TONES = {
  */
 const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean) => {
   const checks = checksOf(subtitle);
-  const note = subtitle.reasons.includes('madeForThisFile')
+  const note = subtitle.reasons.includes("madeForThisFile")
     ? SUBTITLE_REASON_LABELS.madeForThisFile
     : isFirst && subtitle.score > 0
-      ? t('screens.chooseSourceDialog.bestMatch')
+      ? t("screens.chooseSourceDialog.bestMatch")
       : undefined;
 
   return {
@@ -135,23 +135,23 @@ const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean) => {
         <span className="flex flex-col items-end gap-1">
           <span className="flex items-center gap-1.5 text-xs text-muted">
             {subtitle.isHearingImpaired ? (
-              <Badge>{t('screens.findSubtitlesDialog.sdh')}</Badge>
+              <Badge>{t("screens.findSubtitlesDialog.sdh")}</Badge>
             ) : null}
             {SUBTITLE_SITE_NAMES[subtitle.source]}
           </span>
           {subtitle.downloads === null ? null : (
             <span className="text-xs tabular-nums text-muted">
-              {t('common.count.downloads', { count: subtitle.downloads })}
+              {t("common.count.downloads", { count: subtitle.downloads })}
             </span>
           )}
         </span>
         <span
           className={cn(
-            'text-sm font-medium tabular-nums',
-            checks.some((check) => check.look === 'warns') ? 'text-warning' : 'text-text',
+            "text-sm font-medium tabular-nums",
+            checks.some((check) => check.look === "warns") ? "text-warning" : "text-text",
           )}
         >
-          {t('client.library.describeFoundSubtitle.scoreMatch', {
+          {t("client.library.describeFoundSubtitle.scoreMatch", {
             score: subtitle.score.toString(),
           })}
         </span>
@@ -168,15 +168,15 @@ const choiceOf = (subtitle: FoundSubtitle, isFirst: boolean) => {
  * @returns What to tell somebody.
  */
 const whyNotOf = ({ state, server }: SubtitleFinding): string =>
-  state === 'notAllowed'
-    ? t('screens.findSubtitlesDialog.serverDoesNotAllowThisServer', { server: server ?? '' })
-    : state === 'notSupported'
-      ? t('screens.findSubtitlesDialog.serverNeedsAnUpdate', { server: server ?? '' })
-      : state === 'unreachable'
-        ? t('screens.adminArea.linkedServersPanel.nameCouldNotBeReached', { name: server ?? '' })
+  state === "notAllowed"
+    ? t("screens.findSubtitlesDialog.serverDoesNotAllowThisServer", { server: server ?? "" })
+    : state === "notSupported"
+      ? t("screens.findSubtitlesDialog.serverNeedsAnUpdate", { server: server ?? "" })
+      : state === "unreachable"
+        ? t("screens.adminArea.linkedServersPanel.nameCouldNotBeReached", { name: server ?? "" })
         : server === null
-          ? t('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')
-          : t('screens.findSubtitlesDialog.serverHasNoSubtitleSite', { server });
+          ? t("screens.findSubtitlesDialog.noSubtitleSiteIsSetUp")
+          : t("screens.findSubtitlesDialog.serverHasNoSubtitleSite", { server });
 
 /**
  * Says which sites a title's subtitles are looked for on, and on which server where it is not this
@@ -186,13 +186,13 @@ const whyNotOf = ({ state, server }: SubtitleFinding): string =>
  * @returns The line.
  */
 const searchesOf = ({ sites, server }: SubtitleFinding): string => {
-  const named = new Intl.ListFormat(undefined, { style: 'long', type: 'conjunction' }).format(
+  const named = new Intl.ListFormat(undefined, { style: "long", type: "conjunction" }).format(
     sites.map((site) => SUBTITLE_SITE_NAMES[site]),
   );
 
   return server === null
-    ? t('screens.findSubtitlesDialog.searchesSites', { sites: named })
-    : t('screens.findSubtitlesDialog.searchesSitesOnServer', { sites: named, server });
+    ? t("screens.findSubtitlesDialog.searchesSites", { sites: named })
+    : t("screens.findSubtitlesDialog.searchesSitesOnServer", { sites: named, server });
 };
 
 /**
@@ -210,22 +210,22 @@ const searchesOf = ({ sites, server }: SubtitleFinding): string => {
  */
 const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogProps) => {
   const finding = useQuery({
-    queryKey: ['subtitles', 'finding', media?.id ?? null],
-    queryFn: () => readSubtitleFinding(media?.id ?? ''),
+    queryKey: ["subtitles", "finding", media?.id ?? null],
+    queryFn: () => readSubtitleFinding(media?.id ?? ""),
     enabled: media !== null,
     retry: false,
     staleTime: 0,
   });
-  const canSearch = finding.data?.state === 'ready' || finding.isError;
+  const canSearch = finding.data?.state === "ready" || finding.isError;
   const preferred = finding.data?.languages ?? [];
   const [chosen, setChosen] = useState<string | null>(null);
-  const language = chosen ?? preferred[0] ?? 'en';
+  const language = chosen ?? preferred[0] ?? "en";
   const [picked, setPicked] = useState<string | null>(null);
   const [isAdding, setIsAdding] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const found = useQuery({
-    queryKey: ['subtitles', 'found', media?.id ?? null, language],
-    queryFn: () => findSubtitles(media?.id ?? '', language),
+    queryKey: ["subtitles", "found", media?.id ?? null, language],
+    queryFn: () => findSubtitles(media?.id ?? "", language),
     enabled: media !== null && canSearch,
     retry: false,
     staleTime: 0,
@@ -236,8 +236,8 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
   }));
   const title =
     media === null
-      ? t('screens.findSubtitlesDialog.findSubtitles')
-      : t('screens.findSubtitlesDialog.findSubtitlesForName', { name: media.name });
+      ? t("screens.findSubtitlesDialog.findSubtitles")
+      : t("screens.findSubtitlesDialog.findSubtitlesForName", { name: media.name });
   const subtitles = found.data?.isSetUp === true ? found.data.subtitles : [];
   const chosenSubtitle =
     subtitles.find((subtitle) => keyOf(subtitle) === picked) ?? subtitles[0] ?? null;
@@ -262,14 +262,14 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
       language,
     })
       .then((answer) => {
-        if ('problem' in answer) {
+        if ("problem" in answer) {
           setProblem(answer.problem);
 
           return;
         }
 
         worked(
-          t('screens.findSubtitlesDialog.savedName', {
+          t("screens.findSubtitlesDialog.savedName", {
             name: languageName(language),
           }),
         );
@@ -291,16 +291,16 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
         }
       }}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
+      <DialogHeader close closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
-        <DialogSubtitle>{t('screens.findSubtitlesDialog.savedBesideTheVideo')}</DialogSubtitle>
+        <DialogSubtitle>{t("screens.findSubtitlesDialog.savedBesideTheVideo")}</DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-4">
           {finding.data !== undefined && !canSearch ? null : (
             <div className="flex items-end justify-between gap-4">
-              <Field label={t('common.language')} className="w-56">
+              <Field label={t("common.language")} className="w-56">
                 <Select
                   value={language}
                   onValueChange={(code) => {
@@ -325,7 +325,7 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
                 )}
                 {subtitles.length === 0 ? null : (
                   <span className="text-sm tabular-nums">
-                    {t('common.count.results', { count: subtitles.length })}
+                    {t("common.count.results", { count: subtitles.length })}
                   </span>
                 )}
               </span>
@@ -337,10 +337,10 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
           ) : found.isError ? (
             <ErrorState
               size="compact"
-              title={t('screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe')}
+              title={t("screens.findSubtitlesDialog.theSubtitleSitesCouldNotBe")}
               {...(saidByTheServer(found.error) === null
                 ? {}
-                : { detail: saidByTheServer(found.error) ?? '' })}
+                : { detail: saidByTheServer(found.error) ?? "" })}
               tryingAgain={found.isFetching}
               onTryAgain={() => {
                 void found.refetch();
@@ -351,22 +351,22 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
               {Array.from({ length: WAITING_ROWS }, (_, at) => (
                 <Skeleton
                   key={at}
-                  {...(at === 0 ? { label: t('screens.findSubtitlesDialog.looking') } : {})}
+                  {...(at === 0 ? { label: t("screens.findSubtitlesDialog.looking") } : {})}
                   className="h-[4.5rem] w-full"
                 />
               ))}
             </div>
           ) : !found.data.isSetUp ? (
             <p className="text-sm text-muted">
-              {t('screens.findSubtitlesDialog.noSubtitleSiteIsSetUp')}
+              {t("screens.findSubtitlesDialog.noSubtitleSiteIsSetUp")}
             </p>
           ) : subtitles.length === 0 ? (
             <p className="text-sm text-muted">
-              {t('screens.findSubtitlesDialog.nothingWasFoundInThatLanguage')}
+              {t("screens.findSubtitlesDialog.nothingWasFoundInThatLanguage")}
             </p>
           ) : (
             <RadioGroup
-              label={t('screens.findSubtitlesDialog.subtitlesFound')}
+              label={t("screens.findSubtitlesDialog.subtitlesFound")}
               hideLabel
               look="rows"
               value={chosenSubtitle === null ? null : keyOf(chosenSubtitle)}
@@ -402,9 +402,9 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
 
       <DialogFooter
         {...(problem === null ? {} : { note: problem })}
-        dismiss={{ label: t('common.cancel'), onChoose: close }}
+        dismiss={{ label: t("common.cancel"), onChoose: close }}
         confirm={{
-          label: t('screens.findSubtitlesDialog.addSubtitles'),
+          label: t("screens.findSubtitlesDialog.addSubtitles"),
           onChoose: add,
           loading: isAdding,
           disabled: chosenSubtitle === null,
@@ -414,6 +414,6 @@ const FindSubtitlesDialog = ({ media, onClose, onFetched }: FindSubtitlesDialogP
   );
 };
 
-FindSubtitlesDialog.displayName = 'FindSubtitlesDialog';
+FindSubtitlesDialog.displayName = "FindSubtitlesDialog";
 
 export { FindSubtitlesDialog };

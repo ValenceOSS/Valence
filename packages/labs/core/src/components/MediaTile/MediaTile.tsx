@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { MEDIA_TILE_SHAPES } from './MEDIA_TILE_SHAPES';
-import type { MediaTileProps } from './MediaTile.types';
+import { useState } from "react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { MEDIA_TILE_SHAPES } from "./MEDIA_TILE_SHAPES";
+import type { MediaTileProps } from "./MediaTile.types";
 
 /**
  * One title as a tile: its picture, upright as a poster, flat as a still or square, with its name
@@ -34,7 +34,7 @@ const MediaTile = ({
   subtitle,
   picture,
   logo,
-  shape = 'poster',
+  shape = "poster",
   badges = [],
   corner,
   overlay,
@@ -50,14 +50,14 @@ const MediaTile = ({
   const shows = picture !== null && picture !== undefined && picture !== missing;
   const said =
     label ??
-    [title, typeof subtitle === 'string' ? subtitle : '', ...badges.map((badge) => badge.label)]
-      .filter((part) => part !== '')
-      .join(', ');
+    [title, typeof subtitle === "string" ? subtitle : "", ...badges.map((badge) => badge.label)]
+      .filter((part) => part !== "")
+      .join(", ");
 
   return (
     <div
       className={cn(
-        'group/tile relative flex w-full flex-col gap-2.5 text-start text-text',
+        "group/tile relative flex w-full flex-col gap-2.5 text-start text-text",
         className,
       )}
     >
@@ -82,7 +82,7 @@ const MediaTile = ({
       )}
       <span
         className={cn(
-          'relative block overflow-hidden rounded-[calc(24px*var(--round))] bg-wash ring-1 ring-border',
+          "relative block overflow-hidden rounded-[calc(24px*var(--round))] bg-wash ring-1 ring-border",
           MEDIA_TILE_SHAPES[shape],
         )}
       >
@@ -136,7 +136,7 @@ const MediaTile = ({
         {corner === undefined || corner === null ? null : (
           <span className="absolute end-2 top-2 z-20 flex">{corner}</span>
         )}
-        {shape !== 'wide' || logo === null || logo === undefined || isLogoMissing ? null : (
+        {shape !== "wide" || logo === null || logo === undefined || isLogoMissing ? null : (
           <img
             src={logo}
             alt=""
@@ -160,13 +160,13 @@ const MediaTile = ({
       </span>
       <span aria-hidden="true" className="flex min-w-0 flex-col gap-0.5 px-0.5">
         <span className="truncate text-sm font-medium">{title}</span>
-        {subtitle === undefined || subtitle === '' ? null : (
+        {subtitle === undefined || subtitle === "" ? null : (
           <span className="truncate text-xs text-muted">{subtitle}</span>
         )}
       </span>
     </div>
   );
 };
-MediaTile.displayName = 'MediaTile';
+MediaTile.displayName = "MediaTile";
 
 export { MediaTile };

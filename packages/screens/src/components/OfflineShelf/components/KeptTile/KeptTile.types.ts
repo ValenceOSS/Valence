@@ -1,4 +1,4 @@
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 
 type KeptTileProps = {
   file: HeldFile;

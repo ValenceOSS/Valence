@@ -4,7 +4,7 @@ type TimeFieldProps = {
   onChange: (minuteOfDay: number) => void;
   error?: string;
   step?: number;
-  hourCycle?: 'h12' | 'h23';
+  hourCycle?: "h12" | "h23";
   className?: string;
 };
 

@@ -1,24 +1,24 @@
-import { useState } from 'react';
-import { AppliedFilters } from '@ValenceUI/AppliedFilters';
+import { useState } from "react";
+import { AppliedFilters } from "@ValenceUI/AppliedFilters";
 
 const GROUPS = [
   {
-    name: 'Genre',
+    name: "Genre",
     options: [
-      { id: 'drama', label: 'Drama' },
-      { id: 'science-fiction', label: 'Science fiction' },
+      { id: "drama", label: "Drama" },
+      { id: "science-fiction", label: "Science fiction" },
     ],
   },
   {
-    name: 'Quality',
+    name: "Quality",
     options: [
-      { id: '4k', label: '4K' },
-      { id: 'hdr', label: 'HDR' },
+      { id: "4k", label: "4K" },
+      { id: "hdr", label: "HDR" },
     ],
   },
 ] as const;
 
-const ALL = ['drama', 'science-fiction', '4k', 'hdr'] as const;
+const ALL = ["drama", "science-fiction", "4k", "hdr"] as const;
 
 /**
  * The filters in force, each removable on its own and all of them clearable at once, starting again
@@ -47,6 +47,6 @@ const AppliedFiltersDemo = () => {
   );
 };
 
-AppliedFiltersDemo.displayName = 'AppliedFiltersDemo';
+AppliedFiltersDemo.displayName = "AppliedFiltersDemo";
 
 export { AppliedFiltersDemo };

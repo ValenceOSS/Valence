@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
-import { liveWindowAt } from '@ValenceClient/live/liveWindowAt';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
+import { liveWindowAt } from "@ValenceClient/live/liveWindowAt";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
 
 /**
  * Whether the server has any live channels, read from the four hours of guide the web and phone

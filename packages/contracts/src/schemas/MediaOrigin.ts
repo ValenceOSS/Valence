@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { FILED_SOURCES } from '@ValenceContracts/constants/FILED_SOURCES';
-import { RECORDED_SOURCES } from '@ValenceContracts/constants/RECORDED_SOURCES';
+import { z } from "zod";
+import { FILED_SOURCES } from "@ValenceContracts/constants/FILED_SOURCES";
+import { RECORDED_SOURCES } from "@ValenceContracts/constants/RECORDED_SOURCES";
 
-const MEDIA_SOURCES = [...FILED_SOURCES, ...RECORDED_SOURCES, 'disk'] as const;
+const MEDIA_SOURCES = [...FILED_SOURCES, ...RECORDED_SOURCES, "disk"] as const;
 
-const MEDIA_LINKS = ['linked', 'alone'] as const;
+const MEDIA_LINKS = ["linked", "alone"] as const;
 
 const MediaOriginSchema = z.object({
   source: z.enum(MEDIA_SOURCES),

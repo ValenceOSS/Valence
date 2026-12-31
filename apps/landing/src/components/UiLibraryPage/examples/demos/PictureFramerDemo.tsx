@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { FramedPicture } from '@ValenceUI/FramedPicture';
-import { PictureFramer } from '@ValenceUI/PictureFramer';
+import { useState } from "react";
+import { FramedPicture } from "@ValenceUI/FramedPicture";
+import { PictureFramer } from "@ValenceUI/PictureFramer";
 
-const ART = '/downloads-header.jpg';
+const ART = "/downloads-header.jpg";
 
 /**
  * A wide picture dragged into a circle, with the square it makes beside it, as a profile picture
@@ -30,6 +30,6 @@ const PictureFramerDemo = () => {
   );
 };
 
-PictureFramerDemo.displayName = 'PictureFramerDemo';
+PictureFramerDemo.displayName = "PictureFramerDemo";
 
 export { PictureFramerDemo };

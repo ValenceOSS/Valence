@@ -1,5 +1,5 @@
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
 type BookGridProps = {
   books: readonly Book[];

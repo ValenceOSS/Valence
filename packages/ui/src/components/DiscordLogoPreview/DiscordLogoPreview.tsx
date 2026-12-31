@@ -1,5 +1,5 @@
-import { DISCORD_PICTURES } from '@ValenceUI/tokens/DISCORD_PICTURES';
-import type { DiscordLogoPreviewProps } from './DiscordLogoPreview.types';
+import { DISCORD_PICTURES } from "@ValenceUI/tokens/DISCORD_PICTURES";
+import type { DiscordLogoPreviewProps } from "./DiscordLogoPreview.types";
 
 /**
  * One of the Valence logos a Discord status can wear, drawn as Discord draws it on a status card,
@@ -13,6 +13,6 @@ const DiscordLogoPreview = ({ logo }: DiscordLogoPreviewProps) => (
   </span>
 );
 
-DiscordLogoPreview.displayName = 'DiscordLogoPreview';
+DiscordLogoPreview.displayName = "DiscordLogoPreview";
 
 export { DiscordLogoPreview };

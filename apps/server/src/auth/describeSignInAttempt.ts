@@ -1,14 +1,14 @@
-import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import type { RequestDevice } from '@ValenceServer/devices/deviceOfRequest';
-import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
-import { t } from '@ValenceI18n/t';
+import { nameTheClient } from "@ValenceCore/functions/nameTheClient";
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import type { RequestDevice } from "@ValenceServer/devices/deviceOfRequest";
+import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
+import { t } from "@ValenceI18n/t";
 
-const SIGN_IN_PATH = '/sign-in';
+const SIGN_IN_PATH = "/sign-in";
 
-const DEVICE_TOKEN_PATH = '/device/token';
+const DEVICE_TOKEN_PATH = "/device/token";
 
-const REFUSED = t('server.auth.describeSignInAttempt.thoseDetailsWereNotAccepted');
+const REFUSED = t("server.auth.describeSignInAttempt.thoseDetailsWereNotAccepted");
 
 type SignInAttempt = {
   path: string;
@@ -51,7 +51,7 @@ const describeSignInAttempt = (
 
   if (attempt.account !== null) {
     return {
-      event: 'auth.succeeded',
+      event: "auth.succeeded",
       data: {
         accountId: attempt.account.id,
         name: attempt.account.name,
@@ -67,10 +67,10 @@ const describeSignInAttempt = (
   }
 
   return {
-    event: 'auth.failed',
+    event: "auth.failed",
     data: {
       identifier:
-        attempt.identifier ?? t('server.auth.describeSignInAttempt.somebodyWhoGaveNoAddress'),
+        attempt.identifier ?? t("server.auth.describeSignInAttempt.somebodyWhoGaveNoAddress"),
       deviceLabel,
       clientLabel,
       address: attempt.address,

@@ -4,23 +4,23 @@ import type {
   SubtitleFinding,
   SubtitleSetup,
   SubtitleSetupChange,
-} from '@ValenceContracts/schemas/SubtitleFinding';
+} from "@ValenceContracts/schemas/SubtitleFinding";
 
 type SubtitleFetch =
-  | { kind: 'fetched'; name: string }
-  | { kind: 'absent' }
-  | { kind: 'notSetUp' }
-  | { kind: 'unavailable' }
-  | { kind: 'otherEpisode' }
-  | { kind: 'readOnly' }
-  | { kind: 'denied' }
-  | { kind: 'notAllowed' }
-  | { kind: 'failed' };
+  | { kind: "fetched"; name: string }
+  | { kind: "absent" }
+  | { kind: "notSetUp" }
+  | { kind: "unavailable" }
+  | { kind: "otherEpisode" }
+  | { kind: "readOnly" }
+  | { kind: "denied" }
+  | { kind: "notAllowed" }
+  | { kind: "failed" };
 
 type WantedFetch =
-  | { kind: 'off' }
-  | { kind: 'absent' }
-  | { kind: 'looked'; added: number; upgraded: number };
+  | { kind: "off" }
+  | { kind: "absent" }
+  | { kind: "looked"; added: number; upgraded: number };
 
 type SubtitleFinder = {
   setup: () => Promise<SubtitleSetup>;

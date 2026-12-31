@@ -1,8 +1,8 @@
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 type ShownOnDiscord = {
-  kind: 'film' | 'episode' | 'track';
+  kind: "film" | "episode" | "track";
   libraryId?: string;
   libraryKind?: LibraryKind | null;
   isPlaying: boolean;
@@ -27,11 +27,11 @@ const mayShowOnDiscord = (
   settings: DiscordPresence,
 ): boolean => {
   const isShared =
-    kind === 'track'
+    kind === "track"
       ? settings.sharesMusic
-      : libraryKind === 'anime'
+      : libraryKind === "anime"
         ? (settings.sharesAnime ?? settings.sharesShows)
-        : kind === 'film'
+        : kind === "film"
           ? settings.sharesFilms
           : settings.sharesShows;
   const isKeptPrivate = libraryId !== undefined && settings.hiddenLibraryIds.includes(libraryId);

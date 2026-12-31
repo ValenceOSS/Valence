@@ -1,4 +1,4 @@
-import { tokens } from '@ValenceTv/theme/tokens';
+import { tokens } from "@ValenceTv/theme/tokens";
 
 const LIST_WIDTH = 600;
 

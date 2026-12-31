@@ -1,7 +1,7 @@
-import { describePlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import { PLAYBACK_DELIVERIES } from './PLAYBACK_DELIVERIES';
-import type { SessionDelivery } from './PLAYBACK_DELIVERIES';
+import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import { PLAYBACK_DELIVERIES } from "./PLAYBACK_DELIVERIES";
+import type { SessionDelivery } from "./PLAYBACK_DELIVERIES";
 
 /**
  * How a session is being served, and what that costs the box.
@@ -18,7 +18,7 @@ import type { SessionDelivery } from './PLAYBACK_DELIVERIES';
  * @returns What to call it, and the longer sentence for a dialog.
  */
 const describeSessionDelivery = (
-  playback: NonNullable<ActiveSession['playback']>,
+  playback: NonNullable<ActiveSession["playback"]>,
 ): SessionDelivery => PLAYBACK_DELIVERIES[describePlaybackMode(playback.plan)];
 
 export type { SessionDelivery };

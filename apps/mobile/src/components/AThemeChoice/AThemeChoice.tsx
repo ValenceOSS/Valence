@@ -1,21 +1,21 @@
-import { StyleSheet, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { Check } from '@keyline-icons/react-native';
-import { readTheme } from '@ValenceClient/shell/theme';
-import { useTheme } from '@ValenceClient/shell/useTheme';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { keepPluginTheme } from '@ValenceClient/plugins/keepPluginTheme';
-import { usePluginThemeChoice } from '@ValenceClient/plugins/usePluginThemeChoice';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { t } from '@ValenceI18n/t';
+import { StyleSheet, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { Check } from "@keyline-icons/react-native";
+import { readTheme } from "@ValenceClient/shell/theme";
+import { useTheme } from "@ValenceClient/shell/useTheme";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { keepPluginTheme } from "@ValenceClient/plugins/keepPluginTheme";
+import { usePluginThemeChoice } from "@ValenceClient/plugins/usePluginThemeChoice";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { t } from "@ValenceI18n/t";
 
 const SCHEMES = [
-  { id: 'system', label: t('common.system') },
-  { id: 'light', label: t('common.light') },
-  { id: 'dark', label: t('common.dark') },
+  { id: "system", label: t("common.system") },
+  { id: "light", label: t("common.light") },
+  { id: "dark", label: t("common.dark") },
 ] as const;
 
 const styles = StyleSheet.create({
@@ -36,14 +36,14 @@ const AThemeChoice = () => {
   const themes = contributions.data?.themes ?? [];
 
   return (
-    <AGroup title={t('common.theme')}>
+    <AGroup title={t("common.theme")}>
       <View style={styles.row}>
         <Words size="small" tone="muted">
-          {t('phone.aThemeChoice.lightDarkOrAsThePhoneIs')}
+          {t("phone.aThemeChoice.lightDarkOrAsThePhoneIs")}
         </Words>
 
         <SegmentedRow
-          label={t('common.theme')}
+          label={t("common.theme")}
           items={SCHEMES}
           value={theme}
           onSelect={(said) => {
@@ -56,20 +56,20 @@ const AThemeChoice = () => {
       {themes.length === 0 ? null : (
         <View style={styles.themes}>
           <Words size="small" tone="muted">
-            {t('common.themesFromPlugins')}
+            {t("common.themesFromPlugins")}
           </Words>
 
           <Button
-            tone={plugin.choice === null ? 'bold' : 'ghost'}
+            tone={plugin.choice === null ? "bold" : "ghost"}
             isWide
             isChosen={plugin.choice === null}
             {...(plugin.choice === null ? { icon: Check } : {})}
             onPress={() => {
-              keepPluginTheme('', null);
+              keepPluginTheme("", null);
               plugin.choose(null);
             }}
           >
-            {t('common.valence')}
+            {t("common.valence")}
           </Button>
 
           {themes.map((each) => {
@@ -79,10 +79,10 @@ const AThemeChoice = () => {
             return (
               <Button
                 key={id}
-                tone={isChosen ? 'bold' : 'ghost'}
+                tone={isChosen ? "bold" : "ghost"}
                 isWide
                 isChosen={isChosen}
-                label={t('phone.aThemeChoice.nameFromPluginName', {
+                label={t("phone.aThemeChoice.nameFromPluginName", {
                   name: each.name,
                   pluginName: each.pluginName,
                 })}
@@ -102,6 +102,6 @@ const AThemeChoice = () => {
   );
 };
 
-AThemeChoice.displayName = 'AThemeChoice';
+AThemeChoice.displayName = "AThemeChoice";
 
 export { AThemeChoice };

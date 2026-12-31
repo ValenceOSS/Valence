@@ -1,30 +1,30 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   Download as ImportIcon,
   FolderPlus as FolderPlusIcon,
   ListFilter as ListFilterIcon,
   Plus as PlusIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { NameDialog } from '@ValenceScreens/components/NameDialog/NameDialog';
-import { usePlaylistFolderEditing } from '@ValenceScreens/music/usePlaylistFolderEditing';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistTreeFolder } from '@ValenceClient/music/PlaylistTree';
-import { PlaylistDialog } from '@ValenceScreens/components/PlaylistDialog/PlaylistDialog';
-import { ImportPlaylistDialog } from '@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog';
-import { PlaylistShelf } from '@ValenceScreens/components/PlaylistShelf/PlaylistShelf';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { useLightTheMusic } from '@ValenceScreens/music/useLightTheMusic';
-import { useLikedSongsTile } from '@ValenceScreens/music/useLikedSongsTile';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { t } from '@ValenceI18n/t';
-import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
+} from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { NameDialog } from "@ValenceScreens/components/NameDialog/NameDialog";
+import { usePlaylistFolderEditing } from "@ValenceScreens/music/usePlaylistFolderEditing";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
+import type { PlaylistTreeFolder } from "@ValenceClient/music/PlaylistTree";
+import { PlaylistDialog } from "@ValenceScreens/components/PlaylistDialog/PlaylistDialog";
+import { ImportPlaylistDialog } from "@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog";
+import { PlaylistShelf } from "@ValenceScreens/components/PlaylistShelf/PlaylistShelf";
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
+import { useLikedSongsTile } from "@ValenceScreens/music/useLikedSongsTile";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { t } from "@ValenceI18n/t";
+import { MusicTopBar } from "@ValenceScreens/components/MusicTopBar/MusicTopBar";
 
 /**
  * Every playlist filed anywhere in some folders, those in the folders inside them too.
@@ -52,15 +52,15 @@ const foldersIn = (folders: readonly PlaylistTreeFolder[]): PlaylistTreeFolder[]
  * Typing narrows them, and the folders, to the names that hold what is typed.
  */
 const PlaylistsView = () => {
-  const [making, setMaking] = useState<'byHand' | 'smart' | null>(null);
+  const [making, setMaking] = useState<"byHand" | "smart" | null>(null);
   const [isImporting, setIsImporting] = useState(false);
-  const canMakeSmart = useServerHas('library.smartLists') === true;
+  const canMakeSmart = useServerHas("library.smartLists") === true;
   const editing = usePlaylistFolderEditing();
   const liked = useLikedSongsTile();
   const { open } = useMusicNavigation();
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const wanted = typed.trim().toLocaleLowerCase();
-  const isSearching = wanted !== '';
+  const isSearching = wanted !== "";
   const holds = (name: string) => name.toLocaleLowerCase().includes(wanted);
   const shown = isSearching
     ? [...editing.tree.playlists, ...filedIn(editing.tree.folders)].filter((playlist) =>
@@ -79,10 +79,10 @@ const PlaylistsView = () => {
   return (
     <div className="flex flex-col gap-6 pb-12">
       <MusicTopBar
-        count={t('common.count.playlists', { count: mine.length })}
+        count={t("common.count.playlists", { count: mine.length })}
         end={
           <GroupedMenu
-            label={t('screens.profileEditor.readProfileForm.new')}
+            label={t("screens.profileEditor.readProfileForm.new")}
             variant="secondary"
             size="sm"
             icon={PlusIcon}
@@ -91,28 +91,28 @@ const PlaylistsView = () => {
               {
                 items: [
                   {
-                    id: 'new-playlist',
-                    label: t('common.newPlaylist'),
+                    id: "new-playlist",
+                    label: t("common.newPlaylist"),
                     icon: PlusIcon,
                     onChoose: () => {
-                      setMaking('byHand');
+                      setMaking("byHand");
                     },
                   },
                   ...(canMakeSmart
                     ? [
                         {
-                          id: 'new-smart-playlist',
-                          label: t('common.newSmartPlaylist'),
+                          id: "new-smart-playlist",
+                          label: t("common.newSmartPlaylist"),
                           icon: ListFilterIcon,
                           onChoose: () => {
-                            setMaking('smart');
+                            setMaking("smart");
                           },
                         },
                       ]
                     : []),
                   {
-                    id: 'new-folder',
-                    label: t('common.newFolder'),
+                    id: "new-folder",
+                    label: t("common.newFolder"),
                     icon: FolderPlusIcon,
                     onChoose: () => {
                       editing.startNewFolder(null);
@@ -123,8 +123,8 @@ const PlaylistsView = () => {
               {
                 items: [
                   {
-                    id: 'import',
-                    label: t('screens.playlistImport.importAPlaylist'),
+                    id: "import",
+                    label: t("screens.playlistImport.importAPlaylist"),
                     icon: ImportIcon,
                     onChoose: () => {
                       setIsImporting(true);
@@ -134,12 +134,12 @@ const PlaylistsView = () => {
               },
             ]}
           >
-            {t('screens.profileEditor.readProfileForm.new')}
+            {t("screens.profileEditor.readProfileForm.new")}
           </GroupedMenu>
         }
       >
         <Field
-          label={t('screens.musicPage.playlistsView.searchPlaylists')}
+          label={t("screens.musicPage.playlistsView.searchPlaylists")}
           hideLabel
           className="w-full sm:w-64 sm:flex-none"
         >
@@ -148,7 +148,7 @@ const PlaylistsView = () => {
             size="sm"
             icon={SearchIcon}
             value={typed}
-            placeholder={t('screens.musicPage.playlistsView.searchPlaylists')}
+            placeholder={t("screens.musicPage.playlistsView.searchPlaylists")}
             onValueChange={setTyped}
           />
         </Field>
@@ -156,16 +156,16 @@ const PlaylistsView = () => {
       {editing.isReading ? (
         <div className={MUSIC_LANES.page}>
           <Skeleton
-            label={t('screens.musicPage.playlistsView.readingYourPlaylists')}
+            label={t("screens.musicPage.playlistsView.readingYourPlaylists")}
             className="h-64 w-full"
           />
         </div>
       ) : isSearching && mine.length + shared.length + folders.length === 0 ? (
-        <EmptyState icon={SearchIcon} title={t('common.nothingMatchesThat')} />
+        <EmptyState icon={SearchIcon} title={t("common.nothingMatchesThat")} />
       ) : (
         <>
           <PlaylistShelf
-            heading={t('common.playlists')}
+            heading={t("common.playlists")}
             layout="page"
             playlists={mine}
             {...(isSearching ? {} : { leading: liked })}
@@ -175,7 +175,7 @@ const PlaylistsView = () => {
           />
 
           <PlaylistShelf
-            heading={t('common.sharedWithYou')}
+            heading={t("common.sharedWithYou")}
             layout="grid"
             playlists={shared}
             playlistMenuFor={moveMenuFor}
@@ -185,12 +185,12 @@ const PlaylistsView = () => {
 
       <PlaylistDialog
         isOpen={making !== null}
-        isSmart={making === 'smart'}
+        isSmart={making === "smart"}
         onClose={() => {
           setMaking(null);
         }}
         onSaved={(playlistId) => {
-          open({ kind: 'playlist', id: playlistId });
+          open({ kind: "playlist", id: playlistId });
         }}
       />
 
@@ -204,13 +204,13 @@ const PlaylistsView = () => {
           setIsImporting(false);
         }}
         onImported={(playlistId) => {
-          open({ kind: 'playlist', id: playlistId });
+          open({ kind: "playlist", id: playlistId });
         }}
       />
     </div>
   );
 };
 
-PlaylistsView.displayName = 'PlaylistsView';
+PlaylistsView.displayName = "PlaylistsView";
 
 export { PlaylistsView };

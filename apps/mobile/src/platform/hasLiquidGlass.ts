@@ -1,4 +1,4 @@
-import { requireOptionalNativeModule } from 'expo';
+import { requireOptionalNativeModule } from "expo";
 
 type TabBar = {
   hasLiquidGlass: () => boolean;
@@ -10,6 +10,6 @@ type TabBar = {
  * @returns Whether it does, and false in a build without the Swift that knows.
  */
 const hasLiquidGlass = (): boolean =>
-  requireOptionalNativeModule<TabBar>('ValenceTabBar')?.hasLiquidGlass() ?? false;
+  requireOptionalNativeModule<TabBar>("ValenceTabBar")?.hasLiquidGlass() ?? false;
 
 export { hasLiquidGlass };

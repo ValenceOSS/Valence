@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { MyPermissionsReadSchema } from '@ValenceContracts/schemas/Permission';
-import type { MyPermissions } from '@ValenceContracts/schemas/Permission';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { MyPermissionsReadSchema } from "@ValenceContracts/schemas/Permission";
+import type { MyPermissions } from "@ValenceContracts/schemas/Permission";
 
 /**
  * What the account signed in may do, as the server resolves it.
@@ -13,6 +13,6 @@ import type { MyPermissions } from '@ValenceContracts/schemas/Permission';
  *   to administering the server.
  */
 const fetchMyPermissions = (): Promise<MyPermissions> =>
-  readFromServer('/api/account/permissions', MyPermissionsReadSchema);
+  readFromServer("/api/account/permissions", MyPermissionsReadSchema);
 
 export { fetchMyPermissions };

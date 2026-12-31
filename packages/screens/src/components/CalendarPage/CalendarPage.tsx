@@ -1,26 +1,26 @@
-import { useMemo, useState } from 'react';
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { ReleaseTimeline } from '@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { localDayOf } from '@ValenceCore/functions/localDayOf';
-import { calendarQueries } from '@ValenceClient/query/calendarQueries';
-import { filterCalendar } from '@ValenceClient/calendar/filterCalendar';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { SEES_EVERY_REQUEST } from '@ValenceContracts/schemas/Permission';
-import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
-import { CalendarSubscribe } from '@ValenceScreens/components/CalendarSubscribe/CalendarSubscribe';
-import { CalendarFilters } from '@ValenceScreens/components/CalendarPage/components/CalendarFilters/CalendarFilters';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import { calendarTimelineRows } from '@ValenceScreens/calendar/calendarTimelineRows';
-import { calendarWindow } from '@ValenceScreens/calendar/calendarWindow';
-import { t } from '@ValenceI18n/t';
-import type { CalendarChoice } from '@ValenceScreens/components/CalendarPage/components/CalendarFilters/CalendarFilters.types';
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { useMemo, useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { ReleaseTimeline } from "@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { localDayOf } from "@ValenceCore/functions/localDayOf";
+import { calendarQueries } from "@ValenceClient/query/calendarQueries";
+import { filterCalendar } from "@ValenceClient/calendar/filterCalendar";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { SEES_EVERY_REQUEST } from "@ValenceContracts/schemas/Permission";
+import { NotOnAKidsProfile } from "@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile";
+import { CalendarSubscribe } from "@ValenceScreens/components/CalendarSubscribe/CalendarSubscribe";
+import { CalendarFilters } from "@ValenceScreens/components/CalendarPage/components/CalendarFilters/CalendarFilters";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import { calendarTimelineRows } from "@ValenceScreens/calendar/calendarTimelineRows";
+import { calendarWindow } from "@ValenceScreens/calendar/calendarWindow";
+import { t } from "@ValenceI18n/t";
+import type { CalendarChoice } from "@ValenceScreens/components/CalendarPage/components/CalendarFilters/CalendarFilters.types";
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
-const EVERYTHING: CalendarChoice = { kinds: 'all', from: 'all', who: 'mine' };
+const EVERYTHING: CalendarChoice = { kinds: "all", from: "all", who: "mine" };
 
 /**
  * The release calendar, filling the window as live TV does: a timeline of when episodes of shows
@@ -38,7 +38,7 @@ const CalendarPage = () => {
   const [focus, setFocus] = useState(today);
   const { from, until } = calendarWindow(focus);
   const maySeeEveryone = SEES_EVERY_REQUEST.some(may);
-  const who = maySeeEveryone ? choice.who : 'mine';
+  const who = maySeeEveryone ? choice.who : "mine";
   const isKids = useIsWatchingKids();
   const asked = useQuery({
     ...calendarQueries.releases(from, until, who),
@@ -53,13 +53,13 @@ const CalendarPage = () => {
 
   const open = (entry: CalendarEntry) => {
     switch (entry.opens.kind) {
-      case 'show':
+      case "show":
         go({ show: entry.opens.showId });
         break;
-      case 'item':
+      case "item":
         go({ inspecting: entry.opens.mediaId });
         break;
-      case 'asking':
+      case "asking":
         go({ asking: askingOf({ kind: entry.opens.requestKind, id: entry.opens.catalogueId }) });
         break;
     }
@@ -73,7 +73,7 @@ const CalendarPage = () => {
     return (
       <ErrorState
         size="page"
-        title={t('screens.calendarPage.theCalendarCouldNotBeRead')}
+        title={t("screens.calendarPage.theCalendarCouldNotBeRead")}
         onTryAgain={() => {
           void asked.refetch();
         }}
@@ -83,14 +83,14 @@ const CalendarPage = () => {
   }
 
   if (asked.isPending) {
-    return <Spinner center="page" label={t('screens.calendarPage.readingTheCalendar')} />;
+    return <Spinner center="page" label={t("screens.calendarPage.readingTheCalendar")} />;
   }
 
   return (
     <main className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance))] min-h-[28rem] flex-col">
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-raised">
         <ReleaseTimeline
-          label={t('common.calendar')}
+          label={t("common.calendar")}
           rows={timelineRows}
           from={from}
           until={until}
@@ -102,17 +102,17 @@ const CalendarPage = () => {
               open(chosen.opens);
             }
           }}
-          todayLabel={t('common.today')}
-          scaleLabel={t('screens.calendarPage.timescale')}
-          weeksLabel={t('screens.calendarPage.weeks')}
-          monthsLabel={t('screens.calendarPage.months')}
+          todayLabel={t("common.today")}
+          scaleLabel={t("screens.calendarPage.timescale")}
+          weeksLabel={t("screens.calendarPage.weeks")}
+          monthsLabel={t("screens.calendarPage.months")}
           focus={focus}
           onPick={(day) => {
             if (day < from || day > until) {
               setFocus(day);
             }
           }}
-          pickLabel={t('screens.calendarPage.goToADate')}
+          pickLabel={t("screens.calendarPage.goToADate")}
           corner={
             <>
               <CalendarFilters
@@ -130,6 +130,6 @@ const CalendarPage = () => {
   );
 };
 
-CalendarPage.displayName = 'CalendarPage';
+CalendarPage.displayName = "CalendarPage";
 
 export { CalendarPage };

@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { HoverHighlight } from '@ValenceLabs/core/components/HoverHighlight/HoverHighlight';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { useSlidingHighlight } from '@ValenceLabs/core/functions/useSlidingHighlight';
-import { ChevronRight as ChevronRightIcon, X as XIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { HowToFix } from '@ValenceScreens/components/HowToFix/HowToFix';
-import { ConcernMark } from '@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark';
-import type { ConcernListProps } from './ConcernList.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { HoverHighlight } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { useSlidingHighlight } from "@ValenceLabs/core/functions/useSlidingHighlight";
+import { ChevronRight as ChevronRightIcon, X as XIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { HowToFix } from "@ValenceScreens/components/HowToFix/HowToFix";
+import { ConcernMark } from "@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark";
+import type { ConcernListProps } from "./ConcernList.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What needs a person in the admin area, as a list. Each concern is pressable and opens
@@ -45,7 +45,7 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
                 morph={false}
                 tooltip={false}
                 className="flex h-auto min-w-0 flex-1 items-center justify-start gap-3 rounded-md px-3 py-2.5 text-start"
-                {...(concern.items === undefined ? {} : { 'aria-expanded': opened === concern.id })}
+                {...(concern.items === undefined ? {} : { "aria-expanded": opened === concern.id })}
                 onClick={() => {
                   if (concern.items === undefined) {
                     onOpenPanel(concern.panel, concern.search);
@@ -69,8 +69,8 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
                   tone="muted"
                   className={
                     concern.items !== undefined && opened === concern.id
-                      ? 'shrink-0 rotate-90 transition-transform'
-                      : 'shrink-0 transition-transform'
+                      ? "shrink-0 rotate-90 transition-transform"
+                      : "shrink-0 transition-transform"
                   }
                 />
               </Button>
@@ -80,7 +80,7 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
               <Button
                 variant="ghost"
                 size="sm"
-                label={t('screens.adminArea.concernsBanner.dismissTitle', {
+                label={t("screens.adminArea.concernsBanner.dismissTitle", {
                   title: concern.title,
                 })}
                 onClick={() => {
@@ -95,7 +95,7 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
                 <motion.div
                   key="items"
                   initial={isStill ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                  animate={isStill ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                  animate={isStill ? { opacity: 1 } : { height: "auto", opacity: 1 }}
                   exit={isStill ? { opacity: 0 } : { height: 0, opacity: 0 }}
                   transition={{ duration: isStill ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
@@ -118,7 +118,7 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
                         onOpenPanel(concern.panel, concern.search);
                       }}
                     >
-                      {t('screens.adminArea.concernsBanner.goToPanel', {
+                      {t("screens.adminArea.concernsBanner.goToPanel", {
                         panel: concern.panel,
                       })}
                     </Button>
@@ -133,6 +133,6 @@ const ConcernList = ({ concerns, onOpenPanel, onDismiss }: ConcernListProps) => 
   );
 };
 
-ConcernList.displayName = 'ConcernList';
+ConcernList.displayName = "ConcernList";
 
 export { ConcernList };

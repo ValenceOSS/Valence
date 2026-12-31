@@ -1,22 +1,22 @@
-import { startRadio } from '@ValenceClient/music/startRadio';
-import { writeMusicView } from '@ValenceClient/music/musicView';
+import { startRadio } from "@ValenceClient/music/startRadio";
+import { writeMusicView } from "@ValenceClient/music/musicView";
 import {
   Eye as EyeIcon,
   ListPlus as ListPlusIcon,
   Radio as RadioIcon,
   Shuffle as ShuffleIcon,
-} from '@keyline-icons/react';
+} from "@keyline-icons/react";
 import {
   Play as PlayFilledIcon,
   SkipForward as SkipForwardFilledIcon,
-} from '@keyline-icons/react/fill';
-import { tracksFor } from '@ValenceClient/music/tracksFor';
-import type { MenuGroup } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
-import type { MusicView } from '@ValenceClient/music/musicView';
-import { playlistGroupFor } from './playlistGroupFor';
-import type { MyPlaylists } from '@ValenceClient/music/useMyPlaylists.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { tracksFor } from "@ValenceClient/music/tracksFor";
+import type { MenuGroup } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
+import type { MusicView } from "@ValenceClient/music/musicView";
+import { playlistGroupFor } from "./playlistGroupFor";
+import type { MyPlaylists } from "@ValenceClient/music/useMyPlaylists.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What can be done to an album, an artist, a playlist or somebody's liked songs from wherever it is
@@ -52,8 +52,8 @@ const musicMenuFor = (
     {
       items: [
         {
-          id: 'play',
-          label: t('common.play'),
+          id: "play",
+          label: t("common.play"),
           icon: PlayFilledIcon,
           onChoose: () => {
             withSongs(({ tracks, source, isOrdered }) => {
@@ -62,8 +62,8 @@ const musicMenuFor = (
           },
         },
         {
-          id: 'shuffle',
-          label: t('common.shuffle'),
+          id: "shuffle",
+          label: t("common.shuffle"),
           icon: ShuffleIcon,
           onChoose: () => {
             withSongs(({ tracks, source }) => {
@@ -75,18 +75,18 @@ const musicMenuFor = (
           },
         },
         {
-          id: 'radio',
-          label: t('screens.musicMenuFor.goToRadio'),
+          id: "radio",
+          label: t("screens.musicMenuFor.goToRadio"),
           icon: RadioIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
-              void startRadio(player, tracks, writeMusicView(view) ?? 'home', name);
+              void startRadio(player, tracks, writeMusicView(view) ?? "home", name);
             });
           },
         },
         {
-          id: 'next',
-          label: t('common.playNext'),
+          id: "next",
+          label: t("common.playNext"),
           icon: SkipForwardFilledIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
@@ -95,8 +95,8 @@ const musicMenuFor = (
           },
         },
         {
-          id: 'queue',
-          label: t('common.addToQueue'),
+          id: "queue",
+          label: t("common.addToQueue"),
           icon: ListPlusIcon,
           onChoose: () => {
             withSongs(({ tracks }) => {
@@ -119,8 +119,8 @@ const musicMenuFor = (
     {
       items: [
         {
-          id: 'open',
-          label: t('common.openName', { name }),
+          id: "open",
+          label: t("common.openName", { name }),
           icon: EyeIcon,
           onChoose: () => {
             open(view);

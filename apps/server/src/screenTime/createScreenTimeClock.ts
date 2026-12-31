@@ -2,15 +2,15 @@ import type {
   ScreenTimeDay,
   ScreenTimeKind,
   ScreenTimeStanding,
-} from '@ValenceContracts/schemas/ScreenTime';
-import type { PresenceEntry } from '@ValenceServer/presence/PresenceService';
-import type { Activity } from './Activity';
-import { bedtimeAt } from './bedtimeAt';
-import { emptyDay } from './emptyDay';
-import { limitsAnything } from './limitsAnything';
-import { SECONDS_COLUMN_OF } from './SECONDS_COLUMN_OF';
-import { standingOf } from './standingOf';
-import type { HeldRules, ScreenTimeStore } from './ScreenTimeStore';
+} from "@ValenceContracts/schemas/ScreenTime";
+import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
+import type { Activity } from "./Activity";
+import { bedtimeAt } from "./bedtimeAt";
+import { emptyDay } from "./emptyDay";
+import { limitsAnything } from "./limitsAnything";
+import { SECONDS_COLUMN_OF } from "./SECONDS_COLUMN_OF";
+import { standingOf } from "./standingOf";
+import type { HeldRules, ScreenTimeStore } from "./ScreenTimeStore";
 
 type LocalClock = { day: string; weekday: number; minuteOfDay: number; secondOfMinute: number };
 
@@ -18,7 +18,7 @@ type ScreenTimeClockNeeds = {
   store: ScreenTimeStore;
   entries: () => PresenceEntry[];
   activityOn: (entry: PresenceEntry) => Activity | null;
-  stop: (activity: Activity, why: 'up' | 'bedtime') => Promise<void>;
+  stop: (activity: Activity, why: "up" | "bedtime") => Promise<void>;
   clock: (at: number) => LocalClock;
   ownerHasPin: (profileId: string) => Promise<boolean>;
   isEpisode?: (mediaId: string) => Promise<boolean>;
@@ -28,13 +28,13 @@ type ScreenTimeClockNeeds = {
 
 type LetFinish = { itemId: string; more: number };
 
-type Refusal = 'up' | 'bedtime';
+type Refusal = "up" | "bedtime";
 
 const MOST_COUNTED_AT_ONCE_MS = 15_000;
 const RULES_KEPT_FOR_MS = 60_000;
 const WARN_WITH_SECONDS = 300;
 
-const PRECEDENCE: readonly ScreenTimeKind[] = ['video', 'music', 'books', 'reading'];
+const PRECEDENCE: readonly ScreenTimeKind[] = ["video", "music", "books", "reading"];
 
 /**
  * Counts the screen time of every profile with rules and holds them to it. Each tick adds the time
@@ -72,7 +72,7 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
    * @returns Whether it may.
    */
   const mayBeOneMore = async (kind: ScreenTimeKind, itemId: string): Promise<boolean> =>
-    kind !== 'video' || needs.isEpisode === undefined || (await needs.isEpisode(itemId));
+    kind !== "video" || needs.isEpisode === undefined || (await needs.isEpisode(itemId));
 
   const refresh = async (force = false) => {
     if (!force && now() - ruledAt < RULES_KEPT_FOR_MS) {
@@ -119,8 +119,8 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
   const refusalOf = (held: HeldRules, local: LocalClock): Refusal =>
     bedtimeAt(held.rules.bedtime, local.minuteOfDay, local.secondOfMinute, lateForSeconds(held))
       ?.holdsInSeconds === 0
-      ? 'bedtime'
-      : 'up';
+      ? "bedtime"
+      : "up";
 
   const standingFor = async (
     profileId: string,
@@ -160,7 +160,7 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
   ) => {
     const letFinish = finishing.get(profileId) ?? new Map<string, LetFinish>();
 
-    if (standing.state === 'free' || standing.state === 'counting') {
+    if (standing.state === "free" || standing.state === "counting") {
       ranOut.delete(profileId);
       finishing.delete(profileId);
 
@@ -183,12 +183,12 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
       if (
         isFirst &&
         activity.isPlaying &&
-        activity.kind !== 'reading' &&
-        held.rules.whenTimeIsUp !== 'stop'
+        activity.kind !== "reading" &&
+        held.rules.whenTimeIsUp !== "stop"
       ) {
         letFinish.set(activity.clientId, {
           itemId: activity.itemId,
-          more: held.rules.whenTimeIsUp === 'oneMore' ? 1 : 0,
+          more: held.rules.whenTimeIsUp === "oneMore" ? 1 : 0,
         });
       } else if (allowed !== undefined && allowed.itemId !== activity.itemId) {
         if (allowed.more > 0 && (await mayBeOneMore(activity.kind, activity.itemId))) {
@@ -233,7 +233,7 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
       for (const profileId of new Set([...finishing.keys(), ...ranOut])) {
         const held = ruled.get(profileId);
 
-        if (held === undefined || refusalOf(held, local) !== 'bedtime') {
+        if (held === undefined || refusalOf(held, local) !== "bedtime") {
           finishing.delete(profileId);
           ranOut.delete(profileId);
         }
@@ -304,7 +304,7 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
     const local = needs.clock(now());
     const standing = await standingFor(profileId, held, local);
 
-    if (standing.state === 'free' || standing.state === 'counting') {
+    if (standing.state === "free" || standing.state === "counting") {
       return null;
     }
 
@@ -379,7 +379,7 @@ const createScreenTimeClock = (needs: ScreenTimeClockNeeds) => {
           })
         : await standingFor(profileId, held, local);
 
-    told.set(profileId, '');
+    told.set(profileId, "");
     needs.tell(profileId, standing);
   };
 

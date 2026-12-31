@@ -1,4 +1,4 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Decides whether two episodes belong to the same programme: by the programme itself where both
@@ -10,8 +10,8 @@ import type { MediaSummary } from '@ValenceContracts/schemas/Library';
  * @returns Whether they are of the same programme, which neither is where it names none.
  */
 const isSameSeries = (
-  left: Pick<MediaSummary, 'seriesId' | 'seriesTitle'>,
-  right: Pick<MediaSummary, 'seriesId' | 'seriesTitle'>,
+  left: Pick<MediaSummary, "seriesId" | "seriesTitle">,
+  right: Pick<MediaSummary, "seriesId" | "seriesTitle">,
 ): boolean => {
   if (left.seriesId !== null && right.seriesId !== null) {
     return left.seriesId === right.seriesId;

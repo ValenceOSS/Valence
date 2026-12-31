@@ -11,9 +11,9 @@ const sameAddress = (left: string, right: string): boolean => {
     try {
       const url = new URL(address);
 
-      return `${url.protocol}//${url.host.toLowerCase()}${url.pathname.replace(/\/+$/, '')}${url.search}`;
+      return `${url.protocol}//${url.host.toLowerCase()}${url.pathname.replace(/\/+$/, "")}${url.search}`;
     } catch {
-      return address.trim().replace(/\/+$/, '').toLowerCase();
+      return address.trim().replace(/\/+$/, "").toLowerCase();
     }
   };
 

@@ -1,5 +1,5 @@
 type APickProps = {
-  standing: 'all' | 'some' | 'none';
+  standing: "all" | "some" | "none";
 };
 
 export type { APickProps };

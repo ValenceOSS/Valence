@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
-import { useVirtualizer } from '@tanstack/react-virtual';
-import { cn } from '@ValenceUI/cn';
-import type { VirtualStripProps } from './VirtualStrip.types';
+import { useEffect, useRef } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { cn } from "@ValenceUI/cn";
+import type { VirtualStripProps } from "./VirtualStrip.types";
 
 const OVERSCAN = 4;
 
@@ -38,7 +38,7 @@ const VirtualStrip = ({
 }: VirtualStripProps) => {
   const scroller = useRef<HTMLDivElement>(null);
   const report = useRef(onIndexChange);
-  const scrollTo = useRef<(index: number, options: { align: 'start' }) => void>(() => {});
+  const scrollTo = useRef<(index: number, options: { align: "start" }) => void>(() => {});
 
   // oxlint-disable-next-line react/incompatible-library -- TanStack Virtual hands back functions it rebuilds every render, so React Compiler will not memoise this component. Nothing here is passed on to something that is memoised, and the alternative is not having a virtualiser.
   const virtualiser = useVirtualizer({
@@ -55,7 +55,7 @@ const VirtualStrip = ({
 
   useEffect(() => {
     if (startAtIndex > 0) {
-      scrollTo.current(Math.min(startAtIndex, count - 1), { align: 'start' });
+      scrollTo.current(Math.min(startAtIndex, count - 1), { align: "start" });
     }
   }, [count, startAtIndex]);
 
@@ -76,7 +76,7 @@ const VirtualStrip = ({
       aria-label={label}
       role="presentation"
       onClick={onClick}
-      className={cn('valence-rail h-full w-full overflow-y-auto', className)}
+      className={cn("valence-rail h-full w-full overflow-y-auto", className)}
     >
       <div
         className="relative w-full"
@@ -100,6 +100,6 @@ const VirtualStrip = ({
   );
 };
 
-VirtualStrip.displayName = 'VirtualStrip';
+VirtualStrip.displayName = "VirtualStrip";
 
 export { VirtualStrip };

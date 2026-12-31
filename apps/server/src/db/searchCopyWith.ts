@@ -1,7 +1,7 @@
-import { sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { PLAIN_LETTERS } from '@ValenceCore/functions/PLAIN_LETTERS';
-import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
+import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { PLAIN_LETTERS } from "@ValenceCore/functions/PLAIN_LETTERS";
+import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
 
 type SearchCopyWriter = {
   joined: (parts: readonly SQL[]) => SQL;
@@ -34,12 +34,12 @@ const searchCopyWith = (
     (text, [letter, spelled]) =>
       sql`replace(${text}, ${sql.raw(`'${letter}'`)}, ${sql.raw(`'${spelled}'`)})`,
     sql`lower(${withoutAccents(
-      replaced(replaced(sql`lower(${whole})`, ampersands, ' and '), apostrophes, ''),
+      replaced(replaced(sql`lower(${whole})`, ampersands, " and "), apostrophes, ""),
     )})`,
   );
-  const tidied = (by: string) => sql`trim(${replaced(replaced(plain, marks, by), spaces, ' ')})`;
+  const tidied = (by: string) => sql`trim(${replaced(replaced(plain, marks, by), spaces, " ")})`;
 
-  return joined([mark, tidied(' '), mark, tidied(''), mark]);
+  return joined([mark, tidied(" "), mark, tidied(""), mark]);
 };
 
 export type { SearchCopyWriter };

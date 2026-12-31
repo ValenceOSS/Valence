@@ -1,5 +1,5 @@
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
-import type { AdminShare } from '@ValenceContracts/schemas/Share';
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import type { AdminShare } from "@ValenceContracts/schemas/Share";
 
 const DAY_MS = 86_400_000;
 
@@ -13,16 +13,16 @@ const DAY_MS = 86_400_000;
  */
 const shareStatusTone = (share: AdminShare, now: number): BadgeTone => {
   if (share.isRevoked) {
-    return 'error';
+    return "error";
   }
 
   if ((share.expiresAt !== null && Date.parse(share.expiresAt) <= now) || share.isSpent) {
-    return 'ended';
+    return "ended";
   }
 
   return share.expiresAt !== null && Date.parse(share.expiresAt) - now <= DAY_MS
-    ? 'warning'
-    : 'success';
+    ? "warning"
+    : "success";
 };
 
 export { shareStatusTone };

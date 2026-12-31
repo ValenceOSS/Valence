@@ -1,4 +1,4 @@
-import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
+import type { FilterGroup } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
 
 type AppliedFiltersProps = {
   groups: readonly FilterGroup[];

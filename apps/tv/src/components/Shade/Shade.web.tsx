@@ -1,5 +1,5 @@
-import { View } from 'react-native';
-import type { ShadeProps } from './Shade.types';
+import { View } from "react-native";
+import type { ShadeProps } from "./Shade.types";
 
 /**
  * Darkens part of a picture so what is written over it stays readable, as one flat colour in a
@@ -16,6 +16,6 @@ const Shade = ({ flat, style }: ShadeProps) => (
   <View style={[style, { backgroundColor: flat }]} pointerEvents="none" />
 );
 
-Shade.displayName = 'Shade';
+Shade.displayName = "Shade";
 
 export { Shade };

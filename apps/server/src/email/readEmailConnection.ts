@@ -1,7 +1,7 @@
-import { parseSmtpFrom } from './parseSmtpFrom';
-import { parseSmtpUrl } from './parseSmtpUrl';
-import type { EmailSettings } from '@ValenceContracts/schemas/EmailSettings';
-import type { EmailConnection, EmailEnvironment } from './EmailConnection';
+import { parseSmtpFrom } from "./parseSmtpFrom";
+import { parseSmtpUrl } from "./parseSmtpUrl";
+import type { EmailSettings } from "@ValenceContracts/schemas/EmailSettings";
+import type { EmailConnection, EmailEnvironment } from "./EmailConnection";
 
 /**
  * The mail server and sender email goes out through: the environment's `SMTP_URL` and `SMTP_FROM`
@@ -15,18 +15,18 @@ const readEmailConnection = (
   settings: EmailSettings,
   environment: EmailEnvironment,
 ): EmailConnection | null => {
-  if (environment.smtpUrl.trim() !== '') {
+  if (environment.smtpUrl.trim() !== "") {
     const server = parseSmtpUrl(environment.smtpUrl);
     const from = parseSmtpFrom(environment.smtpFrom);
 
-    if (server === null || from.address === '') {
+    if (server === null || from.address === "") {
       return null;
     }
 
     return { ...server, fromName: from.name, fromAddress: from.address };
   }
 
-  if (settings.host.trim() === '' || settings.fromAddress.trim() === '') {
+  if (settings.host.trim() === "" || settings.fromAddress.trim() === "") {
     return null;
   }
 

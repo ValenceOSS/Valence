@@ -6,13 +6,13 @@
  * @returns The seconds, or null where it says nothing readable.
  */
 const secondsOfTimeLeft = (timeLeft: string | null | undefined): number | null => {
-  const read = /^(?:(\d+)\.)?(\d+):(\d+):(\d+)/.exec(timeLeft ?? '');
+  const read = /^(?:(\d+)\.)?(\d+):(\d+):(\d+)/.exec(timeLeft ?? "");
 
   if (read === null) {
     return null;
   }
 
-  const [, days = '0', hours = '0', minutes = '0', seconds = '0'] = read;
+  const [, days = "0", hours = "0", minutes = "0", seconds = "0"] = read;
 
   return ((Number(days) * 24 + Number(hours)) * 60 + Number(minutes)) * 60 + Number(seconds);
 };

@@ -1,5 +1,5 @@
-import { useSkinTone } from 'frimousse';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
+import { useSkinTone } from "frimousse";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
 
 /** A Button showing a hand in the skin tone the emoji are drawn in, each press moving on to the next tone. */
 const SkinToneButton = () => {
@@ -28,6 +28,6 @@ const SkinToneButton = () => {
     </Button>
   );
 };
-SkinToneButton.displayName = 'SkinToneButton';
+SkinToneButton.displayName = "SkinToneButton";
 
 export { SkinToneButton };

@@ -1,5 +1,5 @@
-import { sql } from 'drizzle-orm';
-import { openDatabase } from '@ValenceMetrics/db/openDatabase';
+import { sql } from "drizzle-orm";
+import { openDatabase } from "@ValenceMetrics/db/openDatabase";
 
 /**
  * Says whether the site is up and can reach its database, for whatever watches over it.
@@ -13,8 +13,8 @@ const serveHealth = async (): Promise<Response> => {
     .catch(() => false);
 
   return Response.json(
-    { status: isReachable ? 'ok' : 'unavailable' },
-    { status: isReachable ? 200 : 503, headers: { 'Cache-Control': 'no-store' } },
+    { status: isReachable ? "ok" : "unavailable" },
+    { status: isReachable ? 200 : 503, headers: { "Cache-Control": "no-store" } },
   );
 };
 

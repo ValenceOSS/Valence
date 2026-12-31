@@ -1,5 +1,5 @@
-import { guideRules } from '@ValenceTv/focus/guideRules';
-import type { GuideRule } from '@ValenceTv/focus/GuideRule';
+import { guideRules } from "@ValenceTv/focus/guideRules";
+import type { GuideRule } from "@ValenceTv/focus/GuideRule";
 
 /**
  * Every guide or fence an element sits inside, nearest first, each with the element it is drawn as.

@@ -1,19 +1,19 @@
-import { describe, expect, it } from 'vitest';
-import { isDeezerPreview } from './isDeezerPreview';
+import { describe, expect, it } from "vitest";
+import { isDeezerPreview } from "./isDeezerPreview";
 
-describe('isDeezerPreview', () => {
-  it('takes one of Deezer’s previews', () => {
+describe("isDeezerPreview", () => {
+  it("takes one of Deezer’s previews", () => {
     expect(
-      isDeezerPreview('https://cdnt-preview.dzcdn.net/api/1/1/c/9/a.mp3?hdnea=exp=1~hmac=x'),
+      isDeezerPreview("https://cdnt-preview.dzcdn.net/api/1/1/c/9/a.mp3?hdnea=exp=1~hmac=x"),
     ).toBe(true);
   });
 
-  it('refuses anything else', () => {
-    expect(isDeezerPreview('http://cdnt-preview.dzcdn.net/a.mp3')).toBe(false);
-    expect(isDeezerPreview('https://dzcdn.net.example.com/a.mp3')).toBe(false);
-    expect(isDeezerPreview('https://cdnt-preview.dzcdn.net:8443/a.mp3')).toBe(false);
-    expect(isDeezerPreview('https://user:pass@cdnt-preview.dzcdn.net/a.mp3')).toBe(false);
-    expect(isDeezerPreview('https://example.com/a.mp3')).toBe(false);
-    expect(isDeezerPreview('not an address')).toBe(false);
+  it("refuses anything else", () => {
+    expect(isDeezerPreview("http://cdnt-preview.dzcdn.net/a.mp3")).toBe(false);
+    expect(isDeezerPreview("https://dzcdn.net.example.com/a.mp3")).toBe(false);
+    expect(isDeezerPreview("https://cdnt-preview.dzcdn.net:8443/a.mp3")).toBe(false);
+    expect(isDeezerPreview("https://user:pass@cdnt-preview.dzcdn.net/a.mp3")).toBe(false);
+    expect(isDeezerPreview("https://example.com/a.mp3")).toBe(false);
+    expect(isDeezerPreview("not an address")).toBe(false);
   });
 });

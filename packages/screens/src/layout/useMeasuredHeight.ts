@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from "react";
 
 /**
  * Follows how tall an element is drawn, for something that needs its height as a number.
@@ -8,7 +8,7 @@ import { useCallback, useState } from 'react';
 const useMeasuredHeight = () => {
   const [height, setHeight] = useState<number | null>(null);
   const ref = useCallback((element: HTMLElement | null) => {
-    if (element === null || typeof ResizeObserver === 'undefined') {
+    if (element === null || typeof ResizeObserver === "undefined") {
       return undefined;
     }
 

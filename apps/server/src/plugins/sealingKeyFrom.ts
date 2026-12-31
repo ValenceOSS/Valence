@@ -1,4 +1,4 @@
-import { hkdfSync } from 'node:crypto';
+import { hkdfSync } from "node:crypto";
 
 /**
  * A key secrets are sealed with, derived from the server's own secret so an operator has nothing
@@ -9,7 +9,7 @@ import { hkdfSync } from 'node:crypto';
  * @param purpose - What the key seals.
  * @returns A 32-byte key.
  */
-const sealingKeyFrom = (serverSecret: string, purpose = 'valence-plugin-secrets'): Buffer =>
-  Buffer.from(hkdfSync('sha256', serverSecret, 'valence', purpose, 32));
+const sealingKeyFrom = (serverSecret: string, purpose = "valence-plugin-secrets"): Buffer =>
+  Buffer.from(hkdfSync("sha256", serverSecret, "valence", purpose, 32));
 
 export { sealingKeyFrom };

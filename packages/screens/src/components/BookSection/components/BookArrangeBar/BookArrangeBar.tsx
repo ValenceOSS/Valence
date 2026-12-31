@@ -1,24 +1,24 @@
-import { useMemo } from 'react';
-import { ArrowDownWideNarrow as SortIcon } from '@keyline-icons/react';
-import { AppliedFilters } from '@ValenceLabs/core/components/AppliedFilters/AppliedFilters';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
-import { SegmentTrack } from '@ValenceLabs/core/components/SegmentTrack/SegmentTrack';
-import { GridSizeChooser } from '@ValenceScreens/components/GridSizeChooser/GridSizeChooser';
-import { bookFilterGroups } from '@ValenceScreens/components/BookLibrary/bookFilterGroups';
-import { nameBookSort } from '@ValenceScreens/books/nameBookSort';
-import { nameBookStatus } from '@ValenceScreens/books/nameBookStatus';
-import { BOOK_SORTS } from '@ValenceScreens/books/BOOK_SORTS';
-import { BOOK_STATUSES } from '@ValenceScreens/books/BOOK_STATUSES';
-import { saveGridSize } from '@ValenceScreens/library/gridSizePreference';
-import type { BookArrangeBarProps } from './BookArrangeBar.types';
-import { t } from '@ValenceI18n/t';
+import { useMemo } from "react";
+import { ArrowDownWideNarrow as SortIcon } from "@keyline-icons/react";
+import { AppliedFilters } from "@ValenceLabs/core/components/AppliedFilters/AppliedFilters";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { FilterSplit } from "@ValenceLabs/core/components/FilterSplit/FilterSplit";
+import { SegmentTrack } from "@ValenceLabs/core/components/SegmentTrack/SegmentTrack";
+import { GridSizeChooser } from "@ValenceScreens/components/GridSizeChooser/GridSizeChooser";
+import { bookFilterGroups } from "@ValenceScreens/components/BookLibrary/bookFilterGroups";
+import { nameBookSort } from "@ValenceScreens/books/nameBookSort";
+import { nameBookStatus } from "@ValenceScreens/books/nameBookStatus";
+import { BOOK_SORTS } from "@ValenceScreens/books/BOOK_SORTS";
+import { BOOK_STATUSES } from "@ValenceScreens/books/BOOK_STATUSES";
+import { saveGridSize } from "@ValenceScreens/library/gridSizePreference";
+import type { BookArrangeBarProps } from "./BookArrangeBar.types";
+import { t } from "@ValenceI18n/t";
 
-const EVERY_STATUS = 'every';
+const EVERY_STATUS = "every";
 
 /**
  * What narrows and orders a page of books, laid out the way the films page lays out its own: the
@@ -42,8 +42,8 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
         <div className="flex min-w-0 flex-1 items-center gap-3">
           {groups.length === 0 ? null : (
             <FilterSplit
-              label={t('screens.browseArea.filterTitle', { title: lowered })}
-              countLabel={(count) => t('common.countFiltersOn', { count })}
+              label={t("screens.browseArea.filterTitle", { title: lowered })}
+              countLabel={(count) => t("common.countFiltersOn", { count })}
               groups={groups}
               selected={arrangement.chosen}
               onChange={(chosen) => {
@@ -54,11 +54,11 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
 
           <span className="flex-1" />
 
-          <SegmentTrack label={t('screens.browseArea.orderTitle', { title: lowered })}>
+          <SegmentTrack label={t("screens.browseArea.orderTitle", { title: lowered })}>
             <Button variant="ghost" size="xs" icon={SortIcon} tooltip={false}>
               {nameBookSort(arrangement.sort)}
               <ButtonMenu align="end">
-                <DropdownGroup label={t('common.order')}>
+                <DropdownGroup label={t("common.order")}>
                   <DropdownRadioGroup
                     value={arrangement.sort}
                     onValueChange={(id: string) => {
@@ -76,7 +76,7 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
                     ))}
                   </DropdownRadioGroup>
                 </DropdownGroup>
-                <DropdownGroup label={t('common.show')}>
+                <DropdownGroup label={t("common.show")}>
                   <DropdownRadioGroup
                     value={arrangement.status ?? EVERY_STATUS}
                     onValueChange={(id: string) => {
@@ -87,7 +87,7 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
                     }}
                   >
                     <DropdownRadioItem value={EVERY_STATUS} closeOnClick>
-                      {t('screens.bookLibrary.everyStatus')}
+                      {t("screens.bookLibrary.everyStatus")}
                     </DropdownRadioItem>
                     {BOOK_STATUSES.map((one) => (
                       <DropdownRadioItem key={one} value={one} closeOnClick>
@@ -123,14 +123,14 @@ const BookArrangeBar = ({ name, books, keeps, arrangement, onArrange }: BookArra
         onClear={() => {
           onArrange({ ...arrangement, chosen: new Set() });
         }}
-        label={t('ui.appliedFilters.appliedFilters')}
-        removeLabel={(said) => t('ui.appliedFilters.removeSaid', { said })}
-        clearLabel={t('common.clearAll')}
+        label={t("ui.appliedFilters.appliedFilters")}
+        removeLabel={(said) => t("ui.appliedFilters.removeSaid", { said })}
+        clearLabel={t("common.clearAll")}
       />
     </>
   );
 };
 
-BookArrangeBar.displayName = 'BookArrangeBar';
+BookArrangeBar.displayName = "BookArrangeBar";
 
 export { BookArrangeBar };

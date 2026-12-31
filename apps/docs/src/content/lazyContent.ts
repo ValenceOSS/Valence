@@ -1,6 +1,6 @@
-import { lazy } from 'react';
-import type { ComponentType, LazyExoticComponent } from 'react';
-import type { DocContentProps, DocPage } from '@ValenceDocs/content/DocPage.types';
+import { lazy } from "react";
+import type { ComponentType, LazyExoticComponent } from "react";
+import type { DocContentProps, DocPage } from "@ValenceDocs/content/DocPage.types";
 
 const loaded = new Map<string, LazyExoticComponent<ComponentType<DocContentProps>>>();
 

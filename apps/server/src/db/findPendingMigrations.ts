@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const JournalSchema = z.object({
   entries: z.array(z.object({ tag: z.string().min(1), when: z.number().int() })),

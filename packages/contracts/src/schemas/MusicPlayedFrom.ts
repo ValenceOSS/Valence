@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const MUSIC_PLAYED_FROM_KINDS = ['album', 'artist', 'playlist', 'liked', 'mix'] as const;
+const MUSIC_PLAYED_FROM_KINDS = ["album", "artist", "playlist", "liked", "mix"] as const;
 
 const MusicPlayedFromSchema = z.object({
   kind: z.enum(MUSIC_PLAYED_FROM_KINDS),

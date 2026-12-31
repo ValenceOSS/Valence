@@ -1,7 +1,7 @@
-import { drizzle } from 'drizzle-orm/mysql2';
-import { createConnection, createPool } from 'mysql2/promise';
-import { scratchDatabaseName } from './scratchDatabaseName';
-import type { AnyDatabase } from './AnyDatabase';
+import { drizzle } from "drizzle-orm/mysql2";
+import { createConnection, createPool } from "mysql2/promise";
+import { scratchDatabaseName } from "./scratchDatabaseName";
+import type { AnyDatabase } from "./AnyDatabase";
 
 /**
  * A database of its own, on the MySQL or MariaDB that `MYSQL_TEST_URL` names, holding one small
@@ -12,9 +12,9 @@ import type { AnyDatabase } from './AnyDatabase';
 const aPlayground = async (): Promise<AnyDatabase> => {
   const url = process.env.MYSQL_TEST_URL;
 
-  if (url === undefined || url === '') {
+  if (url === undefined || url === "") {
     throw new Error(
-      'MYSQL_TEST_URL is not set. Bring up docker/compose.test.yaml and point it at mysql://root:valence@127.0.0.1:3307 (MySQL) or :3308 (MariaDB).',
+      "MYSQL_TEST_URL is not set. Bring up docker/compose.test.yaml and point it at mysql://root:valence@127.0.0.1:3307 (MySQL) or :3308 (MariaDB).",
     );
   }
 
@@ -27,12 +27,12 @@ const aPlayground = async (): Promise<AnyDatabase> => {
   const pool = createPool({
     uri: url,
     database,
-    timezone: 'Z',
-    flags: ['FOUND_ROWS'],
+    timezone: "Z",
+    flags: ["FOUND_ROWS"],
     maxIdle: 0,
   });
 
-  pool.on('connection', (connection) => {
+  pool.on("connection", (connection) => {
     void connection.query("SET time_zone = '+00:00'");
   });
 

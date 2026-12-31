@@ -1,7 +1,7 @@
-import { X } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { appliedFiltersOf } from './appliedFiltersOf';
-import type { AppliedFiltersProps } from './AppliedFilters.types';
+import { X } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { appliedFiltersOf } from "./appliedFiltersOf";
+import type { AppliedFiltersProps } from "./AppliedFilters.types";
 
 /**
  * The filters that are on, each a pill that takes it off when pressed, followed by one that takes
@@ -20,9 +20,9 @@ const AppliedFilters = ({
   selected,
   onRemove,
   onClear,
-  label = 'Applied filters',
+  label = "Applied filters",
   removeLabel = (said) => `Remove ${said}`,
-  clearLabel = 'Clear all',
+  clearLabel = "Clear all",
 }: AppliedFiltersProps) => {
   const applied = appliedFiltersOf(groups, selected);
 
@@ -57,6 +57,6 @@ const AppliedFilters = ({
     </ul>
   );
 };
-AppliedFilters.displayName = 'AppliedFilters';
+AppliedFilters.displayName = "AppliedFilters";
 
 export { AppliedFilters };

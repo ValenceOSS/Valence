@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { SectionRowProps } from './SectionRow.types';
+import { StyleSheet, View } from "react-native";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { SectionRowProps } from "./SectionRow.types";
 
 /**
  * A row of the parts of a page to move between, the part showing lit: the remote moves along it and
@@ -25,7 +25,7 @@ const SectionRow = <Section extends string>({
       <View key={section.id}>
         <Button
           label={section.label}
-          variant={section.id === chosen ? 'primary' : 'soft'}
+          variant={section.id === chosen ? "primary" : "soft"}
           onPress={() => {
             onChoose(section.id);
           }}
@@ -36,12 +36,12 @@ const SectionRow = <Section extends string>({
   </FocusGuide>
 );
 
-SectionRow.displayName = 'SectionRow';
+SectionRow.displayName = "SectionRow";
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: tokens.space.sm,
     paddingHorizontal: tokens.space.edge,
   },

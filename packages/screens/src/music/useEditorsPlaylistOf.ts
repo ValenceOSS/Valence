@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import type { EditorsPlaylist } from '@ValenceContracts/schemas/MusicEditors';
+import { useQuery } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import type { EditorsPlaylist } from "@ValenceContracts/schemas/MusicEditors";
 
 /**
  * The editors' playlist a playlist follows, while the editors are still showing it.

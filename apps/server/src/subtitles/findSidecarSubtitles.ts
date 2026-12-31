@@ -1,20 +1,20 @@
-import { describeSubtitleLabel } from './describeSubtitleLabel';
-import { TEXT_SUBTITLE_EXTENSIONS } from '@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS';
-import { readLanguage } from '@ValenceCore/functions/describeTrack';
+import { describeSubtitleLabel } from "./describeSubtitleLabel";
+import { TEXT_SUBTITLE_EXTENSIONS } from "@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS";
+import { readLanguage } from "@ValenceCore/functions/describeTrack";
 
-const BITMAP_SUBTITLE_EXTENSIONS = new Set(['sup', 'sub', 'idx']);
+const BITMAP_SUBTITLE_EXTENSIONS = new Set(["sup", "sub", "idx"]);
 
-const SUBTITLE_DIRECTORIES = new Set(['subs', 'subtitles']);
+const SUBTITLE_DIRECTORIES = new Set(["subs", "subtitles"]);
 
-const FORCED_MARKERS = new Set(['forced']);
+const FORCED_MARKERS = new Set(["forced"]);
 
-const HEARING_IMPAIRED_MARKERS = new Set(['sdh', 'cc']);
+const HEARING_IMPAIRED_MARKERS = new Set(["sdh", "cc"]);
 
-const HINDI = 'hi';
+const HINDI = "hi";
 
 const AMBIGUOUS_MARKERS = new Set([HINDI]);
 
-const IGNORED_MARKERS = new Set(['default']);
+const IGNORED_MARKERS = new Set(["default"]);
 
 type SidecarFile = {
   path: string;
@@ -38,10 +38,10 @@ type SidecarSubtitle = {
  * @returns The stem and the extension, the extension lowered.
  */
 const splitName = (name: string): { stem: string; extension: string } => {
-  const dot = name.lastIndexOf('.');
+  const dot = name.lastIndexOf(".");
 
   return dot <= 0
-    ? { stem: name, extension: '' }
+    ? { stem: name, extension: "" }
     : { stem: name.slice(0, dot), extension: name.slice(dot + 1).toLowerCase() };
 };
 
@@ -56,7 +56,7 @@ const splitName = (name: string): { stem: string; extension: string } => {
 const describeTags = (
   tags: string[],
 ): { language: string | null; isForced: boolean; isHearingImpaired: boolean } => {
-  const lowered = tags.map((tag) => tag.toLowerCase()).filter((tag) => tag !== '');
+  const lowered = tags.map((tag) => tag.toLowerCase()).filter((tag) => tag !== "");
 
   const named = lowered.filter(
     (tag) =>
@@ -124,8 +124,8 @@ const findSidecarSubtitles = (
     }
 
     const tags = belongsByName
-      ? fileStem.slice(stem.length).split('.').filter(Boolean)
-      : fileStem.split('.').filter(Boolean);
+      ? fileStem.slice(stem.length).split(".").filter(Boolean)
+      : fileStem.split(".").filter(Boolean);
 
     const { language, isForced, isHearingImpaired } = describeTags(tags);
 

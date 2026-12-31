@@ -1,21 +1,21 @@
-import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { z } from 'zod';
-import { createClientCaller } from '@ValenceRequests/downloads/createClientCaller';
-import { DownloadClientFailure } from '@ValenceRequests/downloads/DownloadClientFailure';
-import { joinClientPath } from '@ValenceRequests/downloads/joinClientPath';
-import { readMagnetHash } from '@ValenceCore/releases/readMagnetHash';
-import { readTorrentHash } from '@ValenceRequests/downloads/readTorrentHash';
+import { isSingleMagnetLink } from "@ValenceRequests/indexers/isSingleMagnetLink";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { z } from "zod";
+import { createClientCaller } from "@ValenceRequests/downloads/createClientCaller";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
+import { joinClientPath } from "@ValenceRequests/downloads/joinClientPath";
+import { readMagnetHash } from "@ValenceCore/releases/readMagnetHash";
+import { readTorrentHash } from "@ValenceRequests/downloads/readTorrentHash";
 import type {
   ClientFetch,
   ClientItem,
   ClientSettings,
   DownloadClientAdapter,
-} from '@ValenceRequests/downloads/DownloadClientAdapter';
-import type { TorrentLayout } from '@ValenceRequests/downloads/TorrentLayout';
-import type { OneFileOf } from '@ValenceRequests/indexers/ReleaseFile';
-import type { QueuedDownloadState } from '@ValenceContracts/schemas/DownloadQueue';
+} from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { TorrentLayout } from "@ValenceRequests/downloads/TorrentLayout";
+import type { OneFileOf } from "@ValenceRequests/indexers/ReleaseFile";
+import type { QueuedDownloadState } from "@ValenceContracts/schemas/DownloadQueue";
 
 const TorrentSchema = z.object({
   hash: z.string(),
@@ -57,32 +57,32 @@ const FILE_PRIORITIES_AT_ONCE = 1000;
 
 const STATES: Readonly<Record<string, QueuedDownloadState>> = {
   // oxlint-disable-next-line valence/no-hard-coded-strings -- qBittorrent's error state, named as ours
-  error: 'failed',
-  missingFiles: 'failed',
-  uploading: 'done',
-  stalledUP: 'done',
-  queuedUP: 'done',
-  forcedUP: 'done',
-  pausedUP: 'done',
-  stoppedUP: 'done',
-  checkingUP: 'processing',
-  downloading: 'downloading',
-  forcedDL: 'downloading',
-  metaDL: 'metadata',
-  forcedMetaDL: 'metadata',
-  stalledDL: 'stalled',
-  pausedDL: 'paused',
-  stoppedDL: 'paused',
-  queuedDL: 'queued',
-  allocating: 'queued',
-  checkingDL: 'processing',
-  checkingResumeData: 'processing',
-  moving: 'processing',
+  error: "failed",
+  missingFiles: "failed",
+  uploading: "done",
+  stalledUP: "done",
+  queuedUP: "done",
+  forcedUP: "done",
+  pausedUP: "done",
+  stoppedUP: "done",
+  checkingUP: "processing",
+  downloading: "downloading",
+  forcedDL: "downloading",
+  metaDL: "metadata",
+  forcedMetaDL: "metadata",
+  stalledDL: "stalled",
+  pausedDL: "paused",
+  stoppedDL: "paused",
+  queuedDL: "queued",
+  allocating: "queued",
+  checkingDL: "processing",
+  checkingResumeData: "processing",
+  moving: "processing",
 };
 
 const PROBLEMS: Readonly<Record<string, Message>> = {
-  error: toMessage('requests.downloads.qbittorrentAdapter.qBittorrentReportsAnErrorWithThis'),
-  missingFiles: toMessage('requests.downloads.qbittorrentAdapter.qBittorrentCannotFindItsFiles'),
+  error: toMessage("requests.downloads.qbittorrentAdapter.qBittorrentReportsAnErrorWithThis"),
+  missingFiles: toMessage("requests.downloads.qbittorrentAdapter.qBittorrentCannotFindItsFiles"),
 };
 
 /**
@@ -97,7 +97,7 @@ const layoutOf = (
   pieceBytes: number,
   listed: readonly z.infer<typeof FileSchema>[],
 ): TorrentLayout | null => {
-  const files: TorrentLayout['files'] = [];
+  const files: TorrentLayout["files"] = [];
   let offsetBytes = 0;
 
   for (const file of listed) {
@@ -124,11 +124,11 @@ const layoutOf = (
  * @returns It as a download.
  */
 const readTorrent = (torrent: z.infer<typeof TorrentSchema>): ClientItem => {
-  const said = STATES[torrent.state] ?? 'queued';
+  const said = STATES[torrent.state] ?? "queued";
   const isWhole =
     torrent.amount_left === undefined ? torrent.progress >= 1 : torrent.amount_left === 0;
-  const state = said === 'done' && !isWhole ? 'processing' : said;
-  const sizeBytes = state === 'metadata' ? null : (torrent.size ?? torrent.total_size ?? null);
+  const state = said === "done" && !isWhole ? "processing" : said;
+  const sizeBytes = state === "metadata" ? null : (torrent.size ?? torrent.total_size ?? null);
 
   return {
     remoteId: torrent.hash.toLowerCase(),
@@ -141,7 +141,7 @@ const readTorrent = (torrent: z.infer<typeof TorrentSchema>): ClientItem => {
     downloadBytesPerSecond: torrent.dlspeed ?? null,
     uploadBytesPerSecond: torrent.upspeed ?? null,
     secondsLeft:
-      state === 'downloading' && torrent.eta !== undefined && torrent.eta < NEVER_SECONDS
+      state === "downloading" && torrent.eta !== undefined && torrent.eta < NEVER_SECONDS
         ? torrent.eta
         : null,
     seeds: torrent.num_seeds ?? null,
@@ -149,7 +149,7 @@ const readTorrent = (torrent: z.infer<typeof TorrentSchema>): ClientItem => {
     uploadedBytes: torrent.uploaded ?? null,
     seedingSeconds: torrent.seeding_time ?? null,
     path:
-      torrent.content_path === undefined || torrent.content_path === ''
+      torrent.content_path === undefined || torrent.content_path === ""
         ? null
         : torrent.content_path,
   };
@@ -178,10 +178,10 @@ const createQbittorrentAdapter = (
   let cookie: string | null = null;
 
   const login = async (): Promise<void> => {
-    const response = await call(joinClientPath(settings.url, '/api/v2/auth/login'), {
-      method: 'POST',
+    const response = await call(joinClientPath(settings.url, "/api/v2/auth/login"), {
+      method: "POST",
       headers: {
-        'content-type': 'application/x-www-form-urlencoded',
+        "content-type": "application/x-www-form-urlencoded",
         referer: settings.url,
       },
       body: new URLSearchParams({
@@ -192,36 +192,36 @@ const createQbittorrentAdapter = (
 
     if (response.status === 403) {
       throw new DownloadClientFailure(
-        toMessage('requests.downloads.qbittorrentAdapter.nameHasBannedThisAddressAfter', {
+        toMessage("requests.downloads.qbittorrentAdapter.nameHasBannedThisAddressAfter", {
           name: settings.name,
         }),
-        'DownloadClientLoginRefused',
+        "DownloadClientLoginRefused",
       );
     }
 
     const said = await response.text();
 
-    if (!response.ok || said.trim() === 'Fails.') {
+    if (!response.ok || said.trim() === "Fails.") {
       throw new DownloadClientFailure(
-        toMessage('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
-        'DownloadClientLoginRefused',
+        toMessage("common.nameRefusedTheUsernameOrPassword", { name: settings.name }),
+        "DownloadClientLoginRefused",
       );
     }
 
     cookie =
-      /(?:^|[\s,])([\w-]*SID[\w-]*=[^;,\s]+)/.exec(response.headers.get('set-cookie') ?? '')?.[1] ??
-      '';
+      /(?:^|[\s,])([\w-]*SID[\w-]*=[^;,\s]+)/.exec(response.headers.get("set-cookie") ?? "")?.[1] ??
+      "";
   };
 
   const ask = async (path: string, form?: URLSearchParams | FormData): Promise<Response> => {
     const send = () =>
       call(joinClientPath(settings.url, path), {
-        method: form === undefined ? 'GET' : 'POST',
+        method: form === undefined ? "GET" : "POST",
         headers: {
           referer: settings.url,
-          ...(cookie === null || cookie === '' ? {} : { cookie }),
+          ...(cookie === null || cookie === "" ? {} : { cookie }),
           ...(form instanceof URLSearchParams
-            ? { 'content-type': 'application/x-www-form-urlencoded' }
+            ? { "content-type": "application/x-www-form-urlencoded" }
             : {}),
         },
         ...(form === undefined ? {} : { body: form instanceof FormData ? form : form.toString() }),
@@ -240,8 +240,8 @@ const createQbittorrentAdapter = (
 
     if (response.status === 403) {
       throw new DownloadClientFailure(
-        toMessage('common.nameRefusedTheUsernameOrPassword', { name: settings.name }),
-        'DownloadClientLoginRefused',
+        toMessage("common.nameRefusedTheUsernameOrPassword", { name: settings.name }),
+        "DownloadClientLoginRefused",
       );
     }
 
@@ -253,7 +253,7 @@ const createQbittorrentAdapter = (
 
     if (!response.ok) {
       throw new DownloadClientFailure(
-        toMessage('requests.downloads.clientAnsweredStatus', {
+        toMessage("requests.downloads.clientAnsweredStatus", {
           name: settings.name,
           status: response.status,
         }),
@@ -274,7 +274,7 @@ const createQbittorrentAdapter = (
 
     if (!response.ok) {
       throw new DownloadClientFailure(
-        toMessage('requests.downloads.clientAnsweredStatus', {
+        toMessage("requests.downloads.clientAnsweredStatus", {
           name: settings.name,
           status: response.status,
         }),
@@ -302,7 +302,7 @@ const createQbittorrentAdapter = (
       if (response.status !== 404) {
         if (!response.ok) {
           throw new DownloadClientFailure(
-            toMessage('requests.downloads.clientAnsweredStatus', {
+            toMessage("requests.downloads.clientAnsweredStatus", {
               name: settings.name,
               status: response.status,
             }),
@@ -330,7 +330,7 @@ const createQbittorrentAdapter = (
 
     if (wanted === undefined) {
       throw new DownloadClientFailure(
-        toMessage('requests.downloads.qbittorrentAdapter.theTorrentDoesNotHoldTheFile'),
+        toMessage("requests.downloads.qbittorrentAdapter.theTorrentDoesNotHoldTheFile"),
       );
     }
 
@@ -340,75 +340,75 @@ const createQbittorrentAdapter = (
 
     for (let at = 0; at < others.length; at += FILE_PRIORITIES_AT_ONCE) {
       await answered(
-        '/api/v2/torrents/filePrio',
+        "/api/v2/torrents/filePrio",
         new URLSearchParams({
           hash,
-          id: others.slice(at, at + FILE_PRIORITIES_AT_ONCE).join('|'),
-          priority: '0',
+          id: others.slice(at, at + FILE_PRIORITIES_AT_ONCE).join("|"),
+          priority: "0",
         }),
       );
     }
 
     await answered(
-      '/api/v2/torrents/filePrio',
-      new URLSearchParams({ hash, id: wanted.index.toString(), priority: '1' }),
+      "/api/v2/torrents/filePrio",
+      new URLSearchParams({ hash, id: wanted.index.toString(), priority: "1" }),
     );
 
-    const folder = only.path.includes('/')
-      ? only.path.slice(0, only.path.lastIndexOf('/') + 1)
-      : '';
+    const folder = only.path.includes("/")
+      ? only.path.slice(0, only.path.lastIndexOf("/") + 1)
+      : "";
 
     if (`${folder}${only.name}` !== only.path) {
       await ask(
-        '/api/v2/torrents/renameFile',
+        "/api/v2/torrents/renameFile",
         new URLSearchParams({ hash, oldPath: only.path, newPath: `${folder}${only.name}` }),
       );
     }
 
     await eitherOf(
-      ['/api/v2/torrents/start', '/api/v2/torrents/resume'],
+      ["/api/v2/torrents/start", "/api/v2/torrents/resume"],
       new URLSearchParams({ hashes: hash }),
     );
   };
 
   return {
-    version: async () => (await (await answered('/api/v2/app/version')).text()).trim(),
+    version: async () => (await (await answered("/api/v2/app/version")).text()).trim(),
 
     add: async (file, _title, category) => {
-      if (file.kind === 'found') {
+      if (file.kind === "found") {
         throw new DownloadClientFailure(
-          toMessage('common.nameTakesNoSoulseekReleases', { name: settings.name }),
+          toMessage("common.nameTakesNoSoulseekReleases", { name: settings.name }),
         );
       }
 
-      if (file.kind === 'link') {
+      if (file.kind === "link") {
         throw new DownloadClientFailure(
-          toMessage('common.nameTakesNoDirectDownloads', { name: settings.name }),
+          toMessage("common.nameTakesNoDirectDownloads", { name: settings.name }),
         );
       }
 
-      if (file.kind === 'nzb') {
+      if (file.kind === "nzb") {
         throw new DownloadClientFailure(
-          toMessage('common.nameTakesTorrentsNotNZBs', { name: settings.name }),
+          toMessage("common.nameTakesTorrentsNotNZBs", { name: settings.name }),
         );
       }
 
-      const hash = file.kind === 'magnet' ? readMagnetHash(file.url) : readTorrentHash(file.bytes);
+      const hash = file.kind === "magnet" ? readMagnetHash(file.url) : readTorrentHash(file.bytes);
 
-      if (hash === null || (file.kind === 'magnet' && !isSingleMagnetLink(file.url))) {
+      if (hash === null || (file.kind === "magnet" && !isSingleMagnetLink(file.url))) {
         throw new DownloadClientFailure(
-          toMessage('requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent'),
+          toMessage("requests.downloads.qbittorrentAdapter.theReleaseIsNotATorrent"),
         );
       }
 
       const made = await ask(
-        '/api/v2/torrents/createCategory',
-        new URLSearchParams({ category, savePath: '' }),
+        "/api/v2/torrents/createCategory",
+        new URLSearchParams({ category, savePath: "" }),
       );
 
       if (!made.ok && made.status !== 409) {
         throw new DownloadClientFailure(
-          toMessage('requests.downloads.qbittorrentAdapter.nameWouldNotMakeTheCategory', {
+          toMessage("requests.downloads.qbittorrentAdapter.nameWouldNotMakeTheCategory", {
             name: settings.name,
             category,
           }),
@@ -417,30 +417,30 @@ const createQbittorrentAdapter = (
 
       const form = new FormData();
 
-      if (file.kind === 'magnet') {
-        form.append('urls', file.url);
+      if (file.kind === "magnet") {
+        form.append("urls", file.url);
       } else {
         form.append(
-          'torrents',
-          new Blob([file.bytes.slice()], { type: 'application/x-bittorrent' }),
-          'release.torrent',
+          "torrents",
+          new Blob([file.bytes.slice()], { type: "application/x-bittorrent" }),
+          "release.torrent",
         );
       }
 
-      form.append('category', category);
+      form.append("category", category);
 
-      const only = file.kind === 'torrent' ? file.onlyFile : undefined;
+      const only = file.kind === "torrent" ? file.onlyFile : undefined;
 
       if (only !== undefined) {
-        form.append('stopped', 'true');
-        form.append('paused', 'true');
+        form.append("stopped", "true");
+        form.append("paused", "true");
       }
 
-      const response = await ask('/api/v2/torrents/add', form);
+      const response = await ask("/api/v2/torrents/add", form);
 
       if (response.status === 409) {
         await answered(
-          '/api/v2/torrents/setCategory',
+          "/api/v2/torrents/setCategory",
           new URLSearchParams({ hashes: hash, category }),
         );
 
@@ -451,9 +451,9 @@ const createQbittorrentAdapter = (
         return hash;
       }
 
-      if (!response.ok || (await response.text()).trim() === 'Fails.') {
+      if (!response.ok || (await response.text()).trim() === "Fails.") {
         throw new DownloadClientFailure(
-          toMessage('requests.downloads.qbittorrentAdapter.nameWouldNotTakeTheTorrent', {
+          toMessage("requests.downloads.qbittorrentAdapter.nameWouldNotTakeTheTorrent", {
             name: settings.name,
           }),
         );
@@ -484,7 +484,7 @@ const createQbittorrentAdapter = (
         .map(readTorrent),
 
     speeds: async () => {
-      const transfer = TransferSchema.parse(await (await answered('/api/v2/transfer/info')).json());
+      const transfer = TransferSchema.parse(await (await answered("/api/v2/transfer/info")).json());
 
       return {
         downloadBytesPerSecond: transfer.dl_info_speed,
@@ -494,20 +494,20 @@ const createQbittorrentAdapter = (
 
     pause: (hash) =>
       eitherOf(
-        ['/api/v2/torrents/stop', '/api/v2/torrents/pause'],
+        ["/api/v2/torrents/stop", "/api/v2/torrents/pause"],
         new URLSearchParams({ hashes: hash }),
       ),
 
     resume: (hash) =>
       eitherOf(
-        ['/api/v2/torrents/start', '/api/v2/torrents/resume'],
+        ["/api/v2/torrents/start", "/api/v2/torrents/resume"],
         new URLSearchParams({ hashes: hash }),
       ),
 
     remove: async (hash, deleteData) => {
       await answered(
-        '/api/v2/torrents/delete',
-        new URLSearchParams({ hashes: hash, deleteFiles: deleteData ? 'true' : 'false' }),
+        "/api/v2/torrents/delete",
+        new URLSearchParams({ hashes: hash, deleteFiles: deleteData ? "true" : "false" }),
       );
     },
 
@@ -538,7 +538,7 @@ const createQbittorrentAdapter = (
     },
 
     recheck: async (hash) => {
-      await answered('/api/v2/torrents/recheck', new URLSearchParams({ hashes: hash }));
+      await answered("/api/v2/torrents/recheck", new URLSearchParams({ hashes: hash }));
     },
 
     skip: async (hash, indices) => {
@@ -547,8 +547,8 @@ const createQbittorrentAdapter = (
       }
 
       await answered(
-        '/api/v2/torrents/filePrio',
-        new URLSearchParams({ hash, id: indices.join('|'), priority: '0' }),
+        "/api/v2/torrents/filePrio",
+        new URLSearchParams({ hash, id: indices.join("|"), priority: "0" }),
       );
     },
 
@@ -558,8 +558,8 @@ const createQbittorrentAdapter = (
       }
 
       await answered(
-        '/api/v2/torrents/filePrio',
-        new URLSearchParams({ hash, id: indices.join('|'), priority: '1' }),
+        "/api/v2/torrents/filePrio",
+        new URLSearchParams({ hash, id: indices.join("|"), priority: "1" }),
       );
     },
   };

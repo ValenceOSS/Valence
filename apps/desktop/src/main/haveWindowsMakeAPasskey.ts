@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { aClientData } from '@ValenceDesktop/main/aClientData';
-import { PASSKEY_TIMEOUT } from '@ValenceDesktop/main/passkeyTimeout';
-import { theNativeModule } from '@ValenceDesktop/main/theNativeModule';
-import { whatWindowsSaid } from '@ValenceDesktop/main/whatWindowsSaid';
-import type { MakeReply } from '@ValenceDesktop/main/MakeReply';
-import type { PasskeyCreationOptions } from '@ValenceContracts/schemas/PasskeyCreationOptions';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import { aClientData } from "@ValenceDesktop/main/aClientData";
+import { PASSKEY_TIMEOUT } from "@ValenceDesktop/main/passkeyTimeout";
+import { theNativeModule } from "@ValenceDesktop/main/theNativeModule";
+import { whatWindowsSaid } from "@ValenceDesktop/main/whatWindowsSaid";
+import type { MakeReply } from "@ValenceDesktop/main/MakeReply";
+import type { PasskeyCreationOptions } from "@ValenceContracts/schemas/PasskeyCreationOptions";
+import { t } from "@ValenceI18n/t";
 
 const MadeSchema = z.object({
   credentialId: z.instanceof(Buffer),
@@ -31,12 +31,12 @@ const haveWindowsMakeAPasskey = async (
 
   if (make === undefined) {
     return {
-      kind: 'failed',
-      reason: t('desktop.main.haveWindowsMakeAPasskey.thisBuildCannotAskWindowsTo'),
+      kind: "failed",
+      reason: t("desktop.main.haveWindowsMakeAPasskey.thisBuildCannotAskWindowsTo"),
     };
   }
 
-  const clientData = aClientData('webauthn.create', options.challenge, server);
+  const clientData = aClientData("webauthn.create", options.challenge, server);
   const selection = options.authenticatorSelection;
 
   try {
@@ -44,31 +44,31 @@ const haveWindowsMakeAPasskey = async (
       await make(window, {
         rpId: options.rp.id ?? new URL(server).hostname,
         rpName: options.rp.name,
-        userId: Buffer.from(options.user.id, 'base64url'),
+        userId: Buffer.from(options.user.id, "base64url"),
         userName: options.user.name,
         userDisplayName: options.user.displayName,
         clientDataJson: clientData,
         algorithms: options.pubKeyCredParams.map(({ alg }) => alg),
-        exclude: (options.excludeCredentials ?? []).map(({ id }) => Buffer.from(id, 'base64url')),
-        attachment: selection?.authenticatorAttachment ?? '',
+        exclude: (options.excludeCredentials ?? []).map(({ id }) => Buffer.from(id, "base64url")),
+        attachment: selection?.authenticatorAttachment ?? "",
         residentKey:
-          selection?.residentKey ?? (selection?.requireResidentKey === true ? 'required' : ''),
-        userVerification: selection?.userVerification ?? 'preferred',
-        attestation: options.attestation ?? 'none',
+          selection?.residentKey ?? (selection?.requireResidentKey === true ? "required" : ""),
+        userVerification: selection?.userVerification ?? "preferred",
+        attestation: options.attestation ?? "none",
         timeoutMs: options.timeout ?? PASSKEY_TIMEOUT,
       }),
     );
-    const id = made.credentialId.toString('base64url');
+    const id = made.credentialId.toString("base64url");
 
     return {
-      kind: 'done',
+      kind: "done",
       done: {
         id,
         rawId: id,
-        type: 'public-key',
+        type: "public-key",
         response: {
-          clientDataJSON: Buffer.from(clientData).toString('base64url'),
-          attestationObject: made.attestationObject.toString('base64url'),
+          clientDataJSON: Buffer.from(clientData).toString("base64url"),
+          attestationObject: made.attestationObject.toString("base64url"),
           transports: made.transports,
         },
       },

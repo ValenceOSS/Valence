@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { PlacedDeviceSchema } from '@ValenceContracts/schemas/TranscodeDevice';
-import type { PlacedDevice } from '@ValenceContracts/schemas/TranscodeDevice';
-import { z } from 'zod';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { PlacedDeviceSchema } from "@ValenceContracts/schemas/TranscodeDevice";
+import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
+import { z } from "zod";
 
 const PlacedDevicesSchema = z.object({ devices: z.array(PlacedDeviceSchema) });
 
@@ -12,6 +12,6 @@ const PlacedDevicesSchema = z.object({ devices: z.array(PlacedDeviceSchema) });
  *   how busy it is.
  */
 const fetchTranscodeDevices = async (): Promise<PlacedDevice[]> =>
-  (await readFromServer('/api/admin/hardware/devices', PlacedDevicesSchema)).devices;
+  (await readFromServer("/api/admin/hardware/devices", PlacedDevicesSchema)).devices;
 
 export { fetchTranscodeDevices };

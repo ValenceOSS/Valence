@@ -1,4 +1,4 @@
-import type { ClientKind } from '@ValenceClient/platform/Platform.types';
+import type { ClientKind } from "@ValenceClient/platform/Platform.types";
 
 const TELEVISIONS: RegExp[] = [
   /Tizen/,
@@ -30,6 +30,6 @@ const TELEVISIONS: RegExp[] = [
  * @returns Which kind of client this is.
  */
 const detectClientKind = (userAgent: string): ClientKind =>
-  TELEVISIONS.some((pattern) => pattern.test(userAgent)) ? 'tv' : 'browser';
+  TELEVISIONS.some((pattern) => pattern.test(userAgent)) ? "tv" : "browser";
 
 export { detectClientKind };

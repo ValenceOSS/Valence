@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { DOCS_ADDRESS } from '@ValenceContracts/constants/DOCS_ADDRESS';
+import { useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { DOCS_ADDRESS } from "@ValenceContracts/constants/DOCS_ADDRESS";
 import type {
   ArrImportApplied,
   ArrImportPlan,
@@ -13,33 +13,33 @@ import type {
   ArrLibraryChoice,
   ArrPathMapping,
   ArrWantedOutcome,
-} from '@ValenceContracts/schemas/ArrImport';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { applyArrImport } from '@ValenceClient/requests/applyArrImport';
-import { askForArrWanted } from '@ValenceClient/requests/askForArrWanted';
-import { planArrImport } from '@ValenceClient/requests/planArrImport';
-import { ArrImportOutcome } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportOutcome/ArrImportOutcome';
-import { ArrImportPlanView } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/ArrImportPlanView';
-import { ArrPathMappingsForm } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrPathMappingsForm/ArrPathMappingsForm';
-import { ArrSourcesForm } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrSourcesForm/ArrSourcesForm';
-import { askOf } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/askOf';
-import { wantedBatchesOf } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/wantedBatchesOf';
+} from "@ValenceContracts/schemas/ArrImport";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { applyArrImport } from "@ValenceClient/requests/applyArrImport";
+import { askForArrWanted } from "@ValenceClient/requests/askForArrWanted";
+import { planArrImport } from "@ValenceClient/requests/planArrImport";
+import { ArrImportOutcome } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportOutcome/ArrImportOutcome";
+import { ArrImportPlanView } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/ArrImportPlanView";
+import { ArrPathMappingsForm } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrPathMappingsForm/ArrPathMappingsForm";
+import { ArrSourcesForm } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrSourcesForm/ArrSourcesForm";
+import { askOf } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/askOf";
+import { wantedBatchesOf } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/wantedBatchesOf";
 import type {
   ArrImportStepProps,
   ArrSourceRow,
-} from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep.types';
-import { t } from '@ValenceI18n/t';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
+} from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep.types";
+import { t } from "@ValenceI18n/t";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
-type Phase = 'editing' | 'planning' | 'applying' | 'asking' | 'done';
+type Phase = "editing" | "planning" | "applying" | "asking" | "done";
 
 const STARTING_KINDS: readonly ArrImportSourceKind[] = [
-  'overseerr',
-  'radarr',
-  'sonarr',
-  'lidarr',
-  'prowlarr',
+  "overseerr",
+  "radarr",
+  "sonarr",
+  "lidarr",
+  "prowlarr",
 ];
 
 const SWITCHING_ON = `${DOCS_ADDRESS}/install/requesting#switching-it-on`;
@@ -74,7 +74,7 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
   const availability = useQuery(requestsQueries.availability());
   const nextId = useRef(STARTING_KINDS.length);
   const [rows, setRows] = useState<ArrSourceRow[]>(() =>
-    STARTING_KINDS.map((kind, id) => ({ id, kind, url: '', apiKey: '' })),
+    STARTING_KINDS.map((kind, id) => ({ id, kind, url: "", apiKey: "" })),
   );
   const [mappings, setMappings] = useState<ArrPathMapping[]>(() => [...pathMappings]);
   const [secrets, setSecrets] = useState<Record<string, string>>({});
@@ -82,10 +82,10 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
   const [plan, setPlan] = useState<ArrImportPlan | null>(null);
   const [applied, setApplied] = useState<ArrImportApplied | null>(null);
   const [asked, setAsked] = useState(NOTHING_ASKED);
-  const [phase, setPhase] = useState<Phase>('editing');
+  const [phase, setPhase] = useState<Phase>("editing");
   const [problem, setProblem] = useState<string | null>(null);
-  const isBusy = phase === 'planning' || phase === 'applying' || phase === 'asking';
-  const isLocked = isBusy || phase === 'done';
+  const isBusy = phase === "planning" || phase === "applying" || phase === "asking";
+  const isLocked = isBusy || phase === "done";
 
   const readPlan = () => {
     const read = askOf(rows, mappings, secrets, choices);
@@ -96,12 +96,12 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
       return;
     }
 
-    setPhase('planning');
+    setPhase("planning");
 
     void planArrImport(read.ask).then(({ value, refusal }) => {
       setPlan(value ?? plan);
       setProblem(refusal?.message ?? null);
-      setPhase('editing');
+      setPhase("editing");
     });
   };
 
@@ -114,20 +114,20 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
       return;
     }
 
-    setPhase('applying');
+    setPhase("applying");
 
     const { value, refusal } = await applyArrImport(read.ask);
 
     if (value === null) {
-      setProblem(refusal?.message ?? t('screens.importWizard.arrImportStep.itCouldNotBeBroughtIn'));
-      setPhase('editing');
+      setProblem(refusal?.message ?? t("screens.importWizard.arrImportStep.itCouldNotBeBroughtIn"));
+      setPhase("editing");
 
       return;
     }
 
     setApplied(value);
     setAsked(NOTHING_ASKED);
-    setPhase('asking');
+    setPhase("asking");
 
     let tally = NOTHING_ASKED;
 
@@ -146,7 +146,7 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
               title: one.title,
               problem: verbatimMessage(
                 outcome.refusal?.message ??
-                  t('screens.importWizard.arrImportStep.itCouldNotBeAskedFor'),
+                  t("screens.importWizard.arrImportStep.itCouldNotBeAskedFor"),
               ),
             }))),
         ],
@@ -162,25 +162,25 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
       cache.invalidateQueries({ queryKey: requestsQueries.mediaRequests().queryKey }),
       cache.invalidateQueries({ queryKey: libraryQueries.all().queryKey }),
     ]);
-    setPhase('done');
+    setPhase("done");
   };
 
   if (availability.isPending) {
-    return <Spinner label={t('screens.importWizard.arrImportStep.checkingRequesting')} />;
+    return <Spinner label={t("screens.importWizard.arrImportStep.checkingRequesting")} />;
   }
 
   if (availability.data?.isEnabled !== true) {
     return (
       <div className="flex flex-col gap-4">
-        <Alert title={t('screens.importWizard.arrImportStep.requestingIsNotSwitchedOn')}>
-          <p>{t('screens.importWizard.arrImportStep.switchOnTheRequestsProfile')}</p>
+        <Alert title={t("screens.importWizard.arrImportStep.requestingIsNotSwitchedOn")}>
+          <p>{t("screens.importWizard.arrImportStep.switchOnTheRequestsProfile")}</p>
           <Link href={SWITCHING_ON}>
-            {t('screens.importWizard.arrImportStep.howToSwitchRequestingOn')}
+            {t("screens.importWizard.arrImportStep.howToSwitchRequestingOn")}
           </Link>
         </Alert>
         {onSkip === undefined ? null : (
           <Button variant="secondary" className="self-start" onClick={onSkip}>
-            {t('screens.importWizard.arrImportStep.skipThis')}
+            {t("screens.importWizard.arrImportStep.skipThis")}
           </Button>
         )}
       </div>
@@ -190,13 +190,13 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm text-muted">
-        {t('screens.importWizard.arrImportStep.valenceOnlyReadsFromTheseApps')}{' '}
-        <Link href={ABOUT}>{t('screens.importWizard.arrImportStep.whatIsBroughtAcross')}</Link>
+        {t("screens.importWizard.arrImportStep.valenceOnlyReadsFromTheseApps")}{" "}
+        <Link href={ABOUT}>{t("screens.importWizard.arrImportStep.whatIsBroughtAcross")}</Link>
       </p>
 
-      <Section title={t('screens.importWizard.arrImportStep.yourApps')}>
+      <Section title={t("screens.importWizard.arrImportStep.yourApps")}>
         <p className="mb-3 text-sm text-muted">
-          {t('screens.importWizard.arrImportStep.overseerrFindsTheRest')}
+          {t("screens.importWizard.arrImportStep.overseerrFindsTheRest")}
         </p>
         <ArrSourcesForm
           rows={rows}
@@ -210,7 +210,7 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
             const id = nextId.current;
 
             nextId.current += 1;
-            setRows((current) => [...current, { id, kind, url: '', apiKey: '' }]);
+            setRows((current) => [...current, { id, kind, url: "", apiKey: "" }]);
           }}
           onRemove={(id) => {
             setRows((current) => current.filter((row) => row.id !== id));
@@ -218,9 +218,9 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
         />
       </Section>
 
-      <Section title={t('screens.importWizard.arrImportStep.whereTheirFoldersAre')}>
+      <Section title={t("screens.importWizard.arrImportStep.whereTheirFoldersAre")}>
         <p className="mb-3 text-sm text-muted">
-          {t('screens.importWizard.arrImportStep.mapFoldersExplained')}
+          {t("screens.importWizard.arrImportStep.mapFoldersExplained")}
         </p>
         <ArrPathMappingsForm mappings={mappings} isDisabled={isLocked} onChange={setMappings} />
       </Section>
@@ -241,7 +241,7 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
       )}
 
       {applied === null ? null : (
-        <ArrImportOutcome applied={applied} asked={asked} isAsking={phase === 'asking'} />
+        <ArrImportOutcome applied={applied} asked={asked} isAsking={phase === "asking"} />
       )}
 
       {problem === null ? null : (
@@ -251,7 +251,7 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
       )}
 
       <div className="flex flex-wrap items-center justify-end gap-2">
-        {phase === 'done' ? (
+        {phase === "done" ? (
           <Button
             variant="primary"
             onClick={() => {
@@ -260,36 +260,36 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
               }
             }}
           >
-            {t('common.done')}
+            {t("common.done")}
           </Button>
         ) : (
           <>
             {onSkip === undefined ? null : (
               <Button disabled={isBusy} onClick={onSkip}>
-                {t('screens.importWizard.arrImportStep.skipThis')}
+                {t("screens.importWizard.arrImportStep.skipThis")}
               </Button>
             )}
             <Button
-              variant={plan === null ? 'primary' : 'secondary'}
+              variant={plan === null ? "primary" : "secondary"}
               morph={false}
-              loading={phase === 'planning'}
+              loading={phase === "planning"}
               disabled={isBusy}
               onClick={readPlan}
             >
               {plan === null
-                ? t('screens.importWizard.arrImportStep.readTheSetup')
-                : t('screens.importWizard.arrImportStep.readItAgain')}
+                ? t("screens.importWizard.arrImportStep.readTheSetup")
+                : t("screens.importWizard.arrImportStep.readItAgain")}
             </Button>
             {plan === null ? null : (
               <Button
                 variant="primary"
-                loading={phase === 'applying' || phase === 'asking'}
+                loading={phase === "applying" || phase === "asking"}
                 disabled={isBusy}
                 onClick={() => {
                   void bringIn();
                 }}
               >
-                {t('screens.importWizard.arrImportStep.bringItIn')}
+                {t("screens.importWizard.arrImportStep.bringItIn")}
               </Button>
             )}
           </>
@@ -299,6 +299,6 @@ const ArrImportStep = ({ pathMappings = [], onDone, onSkip }: ArrImportStepProps
   );
 };
 
-ArrImportStep.displayName = 'ArrImportStep';
+ArrImportStep.displayName = "ArrImportStep";
 
 export { ArrImportStep };

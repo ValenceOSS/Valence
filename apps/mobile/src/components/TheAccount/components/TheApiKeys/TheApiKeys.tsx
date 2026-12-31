@@ -1,32 +1,32 @@
-import { Bin, Plus } from '@keyline-icons/react-native';
-import { useCallback, useEffect, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { ASecretToKeep } from '@ValenceMobile/components/ASecretToKeep/ASecretToKeep';
-import { AStepCard } from '@ValenceMobile/components/AStepCard/AStepCard';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Toggle } from '@ValenceMobile/components/Toggle/Toggle';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
+import { Bin, Plus } from "@keyline-icons/react-native";
+import { useCallback, useEffect, useState } from "react";
+import { Alert, StyleSheet, View } from "react-native";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { ASecretToKeep } from "@ValenceMobile/components/ASecretToKeep/ASecretToKeep";
+import { AStepCard } from "@ValenceMobile/components/AStepCard/AStepCard";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import {
   createApiKey,
   fetchApiKeys,
   revokeApiKey,
   setApiKeyEnabled,
-} from '@ValenceClient/account/fetchApiKeys';
-import { describeKeyLastUsed } from '@ValenceClient/account/describeKeyLastUsed';
-import type { ApiKey } from '@ValenceContracts/schemas/ApiKey';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@ValenceClient/account/fetchApiKeys";
+import { describeKeyLastUsed } from "@ValenceClient/account/describeKeyLastUsed";
+import type { ApiKey } from "@ValenceContracts/schemas/ApiKey";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const NOT_ALLOWED = 403;
 
 const styles = StyleSheet.create({
-  key: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 10 },
+  key: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 10 },
   said: { flex: 1, gap: 2 },
   whole: { gap: 12, padding: 16 },
 });
@@ -42,7 +42,7 @@ const TheApiKeys = () => {
   const [keys, setKeys] = useState<ApiKey[] | null>(null);
   const [isReading, setIsReading] = useState(true);
   const [isNotAllowed, setIsNotAllowed] = useState(false);
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const [isMaking, setIsMaking] = useState(false);
   const [made, setMade] = useState<{ name: string; key: string } | null>(null);
   const [hasMade, setHasMade] = useState(false);
@@ -63,7 +63,7 @@ const TheApiKeys = () => {
   }, [read]);
 
   const make = () => {
-    if (name.trim() === '') {
+    if (name.trim() === "") {
       return;
     }
 
@@ -78,7 +78,7 @@ const TheApiKeys = () => {
         if (key !== null) {
           setHasMade(true);
           setMade({ name: key.name, key: key.key });
-          setName('');
+          setName("");
         }
 
         await read();
@@ -95,9 +95,9 @@ const TheApiKeys = () => {
           {isReading ? (
             <ASpinner colour={colours.textMuted} />
           ) : isNotAllowed ? (
-            <Words tone="muted">{t('screens.apiKeyPanel.thisAccountIsNotAllowedTo')}</Words>
+            <Words tone="muted">{t("screens.apiKeyPanel.thisAccountIsNotAllowedTo")}</Words>
           ) : (
-            <Words tone="danger">{t('screens.apiKeyPanel.yourKeysCouldNotBeRead')}</Words>
+            <Words tone="danger">{t("screens.apiKeyPanel.yourKeysCouldNotBeRead")}</Words>
           )}
         </View>
       </AGroup>
@@ -109,8 +109,8 @@ const TheApiKeys = () => {
       {made === null ? null : (
         <AStepCard key="made" isArrived={false}>
           <ASecretToKeep
-            says={t('screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain', { name: made.name })}
-            secrets={[{ name: t('common.aPIKey'), value: made.key }]}
+            says={t("screens.apiKeyPanel.copyNameNowItWillNotBeShownAgain", { name: made.name })}
+            secrets={[{ name: t("common.aPIKey"), value: made.key }]}
             onDone={() => {
               setMade(null);
             }}
@@ -123,12 +123,12 @@ const TheApiKeys = () => {
           <AGroup>
             <View style={styles.whole}>
               <Words size="small" tone="muted">
-                {t('screens.apiKeyPanel.aKeyLetsSomethingThatIs')}
+                {t("screens.apiKeyPanel.aKeyLetsSomethingThatIs")}
               </Words>
 
               <TextField
-                label={t('screens.apiKeyPanel.whatIsThisKeyFor')}
-                placeholder={t('screens.apiKeyPanel.homeAssistant')}
+                label={t("screens.apiKeyPanel.whatIsThisKeyFor")}
+                placeholder={t("screens.apiKeyPanel.homeAssistant")}
                 value={name}
                 onValueChange={setName}
                 onSubmit={make}
@@ -137,9 +137,9 @@ const TheApiKeys = () => {
 
             <AnAccountRow
               icon={Plus}
-              says={t('screens.apiKeyPanel.createKey')}
+              says={t("screens.apiKeyPanel.createKey")}
               isBusy={isMaking}
-              isDisabled={name.trim() === ''}
+              isDisabled={name.trim() === ""}
               onPress={make}
             />
           </AGroup>
@@ -151,7 +151,7 @@ const TheApiKeys = () => {
           <View style={styles.whole}>
             {keys.length === 0 ? (
               <Words size="small" tone="muted">
-                {t('screens.apiKeyPanel.noKeysYet')}
+                {t("screens.apiKeyPanel.noKeysYet")}
               </Words>
             ) : (
               keys.map((key) => (
@@ -162,17 +162,17 @@ const TheApiKeys = () => {
                       {[
                         describeKeyLastUsed(key.lastRequestAt),
                         key.permissions === null
-                          ? t('screens.apiKeyPanel.noPermissions')
-                          : t('common.count.permissions', { count: key.permissions.length }),
-                      ].join(' · ')}
+                          ? t("screens.apiKeyPanel.noPermissions")
+                          : t("common.count.permissions", { count: key.permissions.length }),
+                      ].join(" · ")}
                     </Words>
                   </View>
 
                   <Toggle
                     label={
                       key.enabled
-                        ? t('common.turnNameOff', { name: key.name })
-                        : t('common.turnNameOn', { name: key.name })
+                        ? t("common.turnNameOff", { name: key.name })
+                        : t("common.turnNameOn", { name: key.name })
                     }
                     isOn={key.enabled}
                     onToggle={() => {
@@ -182,16 +182,16 @@ const TheApiKeys = () => {
 
                   <Button
                     tone="bare"
-                    label={t('screens.apiKeyPanel.revokeName', { name: key.name })}
+                    label={t("screens.apiKeyPanel.revokeName", { name: key.name })}
                     onPress={() => {
                       Alert.alert(
-                        t('screens.apiKeyPanel.revokeName', { name: key.name }),
+                        t("screens.apiKeyPanel.revokeName", { name: key.name }),
                         undefined,
                         [
-                          { text: t('common.cancel'), style: 'cancel' },
+                          { text: t("common.cancel"), style: "cancel" },
                           {
-                            text: t('screens.apiKeyPanel.revokeName', { name: key.name }),
-                            style: 'destructive',
+                            text: t("screens.apiKeyPanel.revokeName", { name: key.name }),
+                            style: "destructive",
                             onPress: () => {
                               void revokeApiKey(key.id).then(() => read());
                             },
@@ -212,6 +212,6 @@ const TheApiKeys = () => {
   );
 };
 
-TheApiKeys.displayName = 'TheApiKeys';
+TheApiKeys.displayName = "TheApiKeys";
 
 export { TheApiKeys };

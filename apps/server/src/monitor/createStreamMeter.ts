@@ -1,4 +1,4 @@
-import type { MiddlewareHandler } from 'hono';
+import type { MiddlewareHandler } from "hono";
 
 const SHORTEST_GAP_MS = 500;
 
@@ -24,7 +24,7 @@ const createStreamMeter = (): StreamMeter => {
 
     const body = context.res.body;
 
-    if (context.req.method !== 'GET' || !context.res.ok || body === null) {
+    if (context.req.method !== "GET" || !context.res.ok || body === null) {
       return;
     }
 

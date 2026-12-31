@@ -1,13 +1,13 @@
-import { DeviceEventEmitter, StyleSheet, TextInput, View } from 'react-native';
-import { FIELD_FOCUSED } from '@ValenceMobile/components/Screen/FIELD_FOCUSED';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TextFieldFills, TextFieldProps } from './TextField.types';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
+import { DeviceEventEmitter, StyleSheet, TextInput, View } from "react-native";
+import { FIELD_FOCUSED } from "@ValenceMobile/components/Screen/FIELD_FOCUSED";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TextFieldFills, TextFieldProps } from "./TextField.types";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
 
 const EDGE_IN_THE_DARK = 0.4;
 
@@ -15,7 +15,7 @@ const EDGE_IN_THE_LIGHT = 0.55;
 
 const styles = StyleSheet.create({
   action: { paddingHorizontal: 16, paddingVertical: 14 },
-  divider: { alignSelf: 'stretch', marginVertical: 12, width: StyleSheet.hairlineWidth },
+  divider: { alignSelf: "stretch", marginVertical: 12, width: StyleSheet.hairlineWidth },
   field: {
     borderRadius: 10,
     borderWidth: 1,
@@ -25,28 +25,28 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
   },
   labelled: { gap: 8 },
-  holding: { alignItems: 'center', flexDirection: 'row', padding: 0 },
+  holding: { alignItems: "center", flexDirection: "row", padding: 0 },
   bare: { borderWidth: 0, flex: 1, paddingHorizontal: 0, paddingVertical: 12 },
-  inside: { backgroundColor: 'transparent', borderWidth: 0, flex: 1 },
-  offScreen: { height: 1, opacity: 0, position: 'absolute', width: 1 },
+  inside: { backgroundColor: "transparent", borderWidth: 0, flex: 1 },
+  offScreen: { height: 1, opacity: 0, position: "absolute", width: 1 },
 });
 
 const CONTENT_TYPES = {
-  username: 'username',
-  password: 'password',
-  newPassword: 'newPassword',
-  url: 'URL',
-  oneTimeCode: 'oneTimeCode',
-  none: 'none',
+  username: "username",
+  password: "password",
+  newPassword: "newPassword",
+  url: "URL",
+  oneTimeCode: "oneTimeCode",
+  none: "none",
 } as const;
 
 const AUTOCOMPLETES = {
-  username: 'username',
-  password: 'current-password',
-  newPassword: 'new-password',
-  url: 'url',
-  oneTimeCode: 'one-time-code',
-  none: 'off',
+  username: "username",
+  password: "current-password",
+  newPassword: "new-password",
+  url: "url",
+  oneTimeCode: "one-time-code",
+  none: "off",
 } as const;
 
 /**
@@ -60,17 +60,17 @@ const AUTOCOMPLETES = {
  */
 const whatItFills = (
   fills: TextFieldFills | undefined,
-  keyboard: TextFieldProps['keyboard'],
+  keyboard: TextFieldProps["keyboard"],
   isSecret: boolean,
 ): TextFieldFills =>
   fills ??
-  (keyboard === 'code'
-    ? 'oneTimeCode'
-    : keyboard === 'url'
-      ? 'url'
+  (keyboard === "code"
+    ? "oneTimeCode"
+    : keyboard === "url"
+      ? "url"
       : isSecret
-        ? 'password'
-        : 'none');
+        ? "password"
+        : "none");
 
 /**
  * The only thing on a phone that owns typing.
@@ -109,7 +109,7 @@ const TextField = ({
   onValueChange,
   placeholder,
   isSecret = false,
-  keyboard = 'default',
+  keyboard = "default",
   onSubmit,
   onLeave,
   action,
@@ -135,11 +135,11 @@ const TextField = ({
       autoFocus={hasFocusOnMount}
       autoCapitalize="none"
       autoCorrect={false}
-      keyboardType={keyboard === 'url' ? 'url' : keyboard === 'code' ? 'number-pad' : 'default'}
+      keyboardType={keyboard === "url" ? "url" : keyboard === "code" ? "number-pad" : "default"}
       textContentType={CONTENT_TYPES[holds]}
       autoComplete={AUTOCOMPLETES[holds]}
-      returnKeyType={keyboard === 'search' ? 'search' : 'default'}
-      clearButtonMode={keyboard === 'search' ? 'while-editing' : 'never'}
+      returnKeyType={keyboard === "search" ? "search" : "default"}
+      clearButtonMode={keyboard === "search" ? "while-editing" : "never"}
       onChangeText={onValueChange}
       onFocus={() => {
         DeviceEventEmitter.emit(FIELD_FOCUSED);
@@ -156,8 +156,8 @@ const TextField = ({
       {...(isOffScreen
         ? {
             accessibilityElementsHidden: true,
-            importantForAccessibility: 'no-hide-descendants' as const,
-            pointerEvents: 'none' as const,
+            importantForAccessibility: "no-hide-descendants" as const,
+            pointerEvents: "none" as const,
           }
         : {})}
       value={value}
@@ -203,6 +203,6 @@ const TextField = ({
   );
 };
 
-TextField.displayName = 'TextField';
+TextField.displayName = "TextField";
 
 export { TextField };

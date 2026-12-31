@@ -1,6 +1,6 @@
-import type { SaveChapterTitles } from '@ValenceContracts/schemas/ChapterTitles';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
-import type { ChapterEdits } from './KeptEditsSchema';
+import type { SaveChapterTitles } from "@ValenceContracts/schemas/ChapterTitles";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
+import type { ChapterEdits } from "./KeptEditsSchema";
 
 const SAME_START_SECONDS = 0.05;
 
@@ -50,7 +50,7 @@ const editsWith = (
         : beneath.find((one) => Math.abs(one.startSeconds - startSeconds) <= SAME_START_SECONDS);
 
     return {
-      title: typed === '' ? (under?.title ?? null) : typed,
+      title: typed === "" ? (under?.title ?? null) : typed,
       startSeconds,
       endSeconds: starts[at + 1] ?? Math.max(lastsSeconds, startSeconds),
     };
@@ -62,7 +62,7 @@ const editsWith = (
 
       return (
         under !== undefined &&
-        (chapter.title ?? '') === (under.title ?? '') &&
+        (chapter.title ?? "") === (under.title ?? "") &&
         (at === 0 || Math.abs(chapter.startSeconds - under.startSeconds) <= SAME_START_SECONDS)
       );
     });

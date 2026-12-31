@@ -1,4 +1,4 @@
-import type { Permission } from '@ValenceSDK/manifest/PermissionSchema';
+import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
 
 type PluginPermissionListProps = {
   permissions: readonly Permission[];

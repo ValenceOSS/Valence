@@ -1,5 +1,5 @@
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
 
 /**
  * The quality a picture of this height is named as: the smallest rung tall enough to hold it, so a
@@ -9,6 +9,6 @@ import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
  * @returns The rung.
  */
 const rungOfHeight = (height: number): QualityStepId =>
-  [...QUALITY_STEPS].reverse().find((step) => step.maxHeight >= height)?.id ?? '2160p';
+  [...QUALITY_STEPS].reverse().find((step) => step.maxHeight >= height)?.id ?? "2160p";
 
 export { rungOfHeight };

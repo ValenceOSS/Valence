@@ -1,5 +1,5 @@
-import type { CatalogueTab } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { ArtworkSubject } from '@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker.types';
+import type { CatalogueTab } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { ArtworkSubject } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker.types";
 
 type CataloguePanelProps = {
   tab: CatalogueTab;

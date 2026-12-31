@@ -1,4 +1,4 @@
-import { nameKey } from '@ValenceServer/music/nameKey';
+import { nameKey } from "@ValenceServer/music/nameKey";
 
 /**
  * Reduces a title to what two spellings of it have in common, leaving out punctuation and a
@@ -9,9 +9,9 @@ import { nameKey } from '@ValenceServer/music/nameKey';
  */
 const titleKey = (title: string): string =>
   nameKey(title)
-    .replace(/&/g, 'and')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/&/g, "and")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
-    .replace(/^(the|a|an) /, '');
+    .replace(/^(the|a|an) /, "");
 
 export { titleKey };

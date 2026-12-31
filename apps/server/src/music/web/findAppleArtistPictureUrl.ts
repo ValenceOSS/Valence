@@ -1,6 +1,6 @@
-import { appleArtworkAt } from './appleArtworkAt';
-import { findAppleArtist } from './findAppleArtist';
-import type { MusicWeb } from './createMusicWeb';
+import { appleArtworkAt } from "./appleArtworkAt";
+import { findAppleArtist } from "./findAppleArtist";
+import type { MusicWeb } from "./createMusicWeb";
 
 const PICTURE_EDGE = 1200;
 
@@ -39,7 +39,7 @@ const findAppleArtistPictureUrl = async (
         /<meta[^>]+content="([^"]+)"[^>]+property="og:image"/.exec(page)?.[1] ??
         null);
 
-  return shared === null || !shared.includes('/image/thumb/AMCArtistImages')
+  return shared === null || !shared.includes("/image/thumb/AMCArtistImages")
     ? null
     : appleArtworkAt(shared, PICTURE_EDGE);
 };

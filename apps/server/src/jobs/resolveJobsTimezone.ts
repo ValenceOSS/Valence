@@ -1,6 +1,6 @@
-import { isSchedulableZone } from './isSchedulableZone';
+import { isSchedulableZone } from "./isSchedulableZone";
 
-const FALLBACK = 'UTC';
+const FALLBACK = "UTC";
 
 type ResolveJobsTimezoneOptions = {
   configured: string;

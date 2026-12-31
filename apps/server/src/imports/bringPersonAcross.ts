@@ -1,19 +1,19 @@
-import { eq, isNotNull } from 'drizzle-orm';
-import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
-import type { MediaImportReportPerson } from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { user as userTable } from '#dialect/Schema';
-import { deriveUsername } from '@ValenceServer/auth/deriveUsername';
-import type { ImportServices } from './ImportServices';
-import type { SourceReader, SourceUser } from './SourceReader';
+import { eq, isNotNull } from "drizzle-orm";
+import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
+import type { MediaImportReportPerson } from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { user as userTable } from "#dialect/Schema";
+import { deriveUsername } from "@ValenceServer/auth/deriveUsername";
+import type { ImportServices } from "./ImportServices";
+import type { SourceReader, SourceUser } from "./SourceReader";
 
 type BroughtAcross = {
   userId: string;
-  outcome: NonNullable<MediaImportReportPerson['outcome']>;
+  outcome: NonNullable<MediaImportReportPerson["outcome"]>;
 };
 
-const ACCOUNT_LINK = 'account';
+const ACCOUNT_LINK = "account";
 
 const TRIES = 5;
 
@@ -61,18 +61,18 @@ const bringPersonAcross = async (
   if (context.isYou && context.by !== null) {
     await store.setLink(sourceId, ACCOUNT_LINK, user.id, context.by);
 
-    return { userId: context.by, outcome: 'you' };
+    return { userId: context.by, outcome: "you" };
   }
 
   const remembered = (await store.links(sourceId, ACCOUNT_LINK)).get(user.id);
 
   if (remembered !== undefined && (await exists(services, remembered))) {
-    return { userId: remembered, outcome: 'linked' };
+    return { userId: remembered, outcome: "linked" };
   }
 
   const email = user.email?.trim().toLowerCase() ?? null;
 
-  if (email !== null && email !== '') {
+  if (email !== null && email !== "") {
     const [holder] = await db
       .select({ id: userTable.id })
       .from(userTable)
@@ -82,7 +82,7 @@ const bringPersonAcross = async (
     if (holder !== undefined) {
       await store.setLink(sourceId, ACCOUNT_LINK, user.id, holder.id);
 
-      return { userId: holder.id, outcome: 'linked' };
+      return { userId: holder.id, outcome: "linked" };
     }
   }
 
@@ -90,7 +90,7 @@ const bringPersonAcross = async (
     services.recordIssue(
       jobId,
       user.name,
-      toMessage('server.imports.bringPersonAcross.accountsCannotBeMadeHere'),
+      toMessage("server.imports.bringPersonAcross.accountsCannotBeMadeHere"),
     );
 
     return null;
@@ -104,7 +104,7 @@ const bringPersonAcross = async (
         .where(isNotNull(userTable.username))
     ).flatMap((row) => (row.username === null ? [] : [row.username.toLowerCase()])),
   );
-  let withEmail = email !== null && email !== '';
+  let withEmail = email !== null && email !== "";
   let made: string | null = null;
 
   for (let attempt = 0; attempt < TRIES && made === null; attempt += 1) {
@@ -119,11 +119,11 @@ const bringPersonAcross = async (
       by: context.by,
     });
 
-    if (outcome.kind === 'created') {
+    if (outcome.kind === "created") {
       made = outcome.userId;
-    } else if (outcome.kind === 'taken' && outcome.field === 'username') {
+    } else if (outcome.kind === "taken" && outcome.field === "username") {
       taken.add(username);
-    } else if (outcome.kind === 'taken' && outcome.field === 'email') {
+    } else if (outcome.kind === "taken" && outcome.field === "email") {
       withEmail = false;
     } else {
       break;
@@ -134,7 +134,7 @@ const bringPersonAcross = async (
     services.recordIssue(
       jobId,
       user.name,
-      toMessage('server.imports.bringPersonAcross.theirAccountCouldNotBeMade'),
+      toMessage("server.imports.bringPersonAcross.theirAccountCouldNotBeMade"),
     );
 
     return null;
@@ -152,7 +152,7 @@ const bringPersonAcross = async (
       services.recordIssue(
         jobId,
         user.name,
-        toMessage('server.imports.bringPersonAcross.theirPictureCouldNotBeKept'),
+        toMessage("server.imports.bringPersonAcross.theirPictureCouldNotBeKept"),
       );
     }
   }
@@ -164,11 +164,11 @@ const bringPersonAcross = async (
   if (user.isDisabled) {
     await services.banAccount(
       made,
-      t('server.imports.bringPersonAcross.disabledOnSource', { source: context.sourceName }),
+      t("server.imports.bringPersonAcross.disabledOnSource", { source: context.sourceName }),
     );
   }
 
-  return { userId: made, outcome: 'created' };
+  return { userId: made, outcome: "created" };
 };
 
 export type { BroughtAcross };

@@ -1,12 +1,12 @@
-import { sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
-import type { JsonFieldType } from '@ValenceDatabase/JsonFieldType';
+import { sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
+import type { JsonFieldType } from "@ValenceDatabase/JsonFieldType";
 
 const MYSQL_TYPES: Record<JsonFieldType, SQL> = {
-  text: sql.raw('text'),
-  integer: sql.raw('int'),
-  number: sql.raw('double'),
-  boolean: sql.raw('boolean'),
+  text: sql.raw("text"),
+  integer: sql.raw("int"),
+  number: sql.raw("double"),
+  boolean: sql.raw("boolean"),
 };
 
 /**

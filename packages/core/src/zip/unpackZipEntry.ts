@@ -1,12 +1,12 @@
-import { createReadStream, createWriteStream } from 'node:fs';
-import { mkdir, open, rm, statfs } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import { PassThrough, Transform } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
-import { createInflateRaw } from 'node:zlib';
-import { judgeFreeSpace } from '@ValenceCore/functions/judgeFreeSpace';
-import { zipEntryDataAt } from '@ValenceCore/zip/zipEntryDataAt';
-import type { ZipEntry } from '@ValenceCore/zip/readZipDirectory';
+import { createReadStream, createWriteStream } from "node:fs";
+import { mkdir, open, rm, statfs } from "node:fs/promises";
+import { dirname } from "node:path";
+import { PassThrough, Transform } from "node:stream";
+import { pipeline } from "node:stream/promises";
+import { createInflateRaw } from "node:zlib";
+import { judgeFreeSpace } from "@ValenceCore/functions/judgeFreeSpace";
+import { zipEntryDataAt } from "@ValenceCore/zip/zipEntryDataAt";
+import type { ZipEntry } from "@ValenceCore/zip/readZipDirectory";
 
 const MOST_ENTRY_BYTES = 0xff_ff_ff_ff;
 
@@ -26,7 +26,7 @@ const unpackZipEntry = async (
   entry: ZipEntry,
   toPath: string,
 ): Promise<boolean> => {
-  const file = await open(zipPath, 'r').catch(() => null);
+  const file = await open(zipPath, "r").catch(() => null);
   const at = file === null ? null : await zipEntryDataAt(file, entry).catch(() => null);
 
   await file?.close();
@@ -46,7 +46,7 @@ const unpackZipEntry = async (
       judgeFreeSpace({
         bytes: declared,
         freeBytes: room === null ? null : room.bavail * room.bsize,
-      }) === 'willNotFit'
+      }) === "willNotFit"
     ) {
       return false;
     }
@@ -62,7 +62,7 @@ const unpackZipEntry = async (
       new Transform({
         transform: (chunk: Buffer, _encoding, next) => {
           written += chunk.byteLength;
-          next(written > declared ? new Error('That entry is bigger than it says') : null, chunk);
+          next(written > declared ? new Error("That entry is bigger than it says") : null, chunk);
         },
       }),
       createWriteStream(toPath),

@@ -1,6 +1,6 @@
-import { bookFormatsHeldBy } from '@ValenceContracts/functions/bookFormatsHeldBy';
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { BookFormat } from '@ValenceContracts/schemas/MediaRequest';
+import { bookFormatsHeldBy } from "@ValenceContracts/functions/bookFormatsHeldBy";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { BookFormat } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Orders the kinds of library a request could be filed into, the best first: the one holding most

@@ -1,20 +1,20 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Jellyfin's own field values and kinds, which its apps match on and no person reads */
-import { artworkNameIn } from '@ValenceServer/jellyfin/artworkNameIn';
-import { JELLYFIN_ITEM_DEFAULTS } from '@ValenceServer/jellyfin/JELLYFIN_ITEM_DEFAULTS';
-import { nameOfSeason } from '@ValenceServer/jellyfin/nameOfSeason';
-import { jellyfinIdOf } from '@ValenceServer/jellyfin/jellyfinIdOf';
-import { jellyfinMediaSourceOf } from '@ValenceServer/jellyfin/jellyfinMediaSourceOf';
-import { jellyfinUserDataOf } from '@ValenceServer/jellyfin/jellyfinUserDataOf';
-import { personJellyfinId } from '@ValenceServer/jellyfin/personJellyfinId';
-import { seasonJellyfinId } from '@ValenceServer/jellyfin/seasonJellyfinId';
-import { showIdOfEpisode } from '@ValenceServer/jellyfin/showIdOfEpisode';
-import { showJellyfinId } from '@ValenceServer/jellyfin/showJellyfinId';
-import { showKeyOf } from '@ValenceServer/jellyfin/showKeyOf';
-import { syntheticJellyfinId } from '@ValenceServer/jellyfin/syntheticJellyfinId';
-import { ticksOf } from '@ValenceServer/jellyfin/ticksOf';
-import type { MediaDetail, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { JellyfinItem } from '@ValenceServer/jellyfin/JellyfinDtos';
-import type { JellyfinViewing } from '@ValenceServer/jellyfin/JellyfinViewing';
+import { artworkNameIn } from "@ValenceServer/jellyfin/artworkNameIn";
+import { JELLYFIN_ITEM_DEFAULTS } from "@ValenceServer/jellyfin/JELLYFIN_ITEM_DEFAULTS";
+import { nameOfSeason } from "@ValenceServer/jellyfin/nameOfSeason";
+import { jellyfinIdOf } from "@ValenceServer/jellyfin/jellyfinIdOf";
+import { jellyfinMediaSourceOf } from "@ValenceServer/jellyfin/jellyfinMediaSourceOf";
+import { jellyfinUserDataOf } from "@ValenceServer/jellyfin/jellyfinUserDataOf";
+import { personJellyfinId } from "@ValenceServer/jellyfin/personJellyfinId";
+import { seasonJellyfinId } from "@ValenceServer/jellyfin/seasonJellyfinId";
+import { showIdOfEpisode } from "@ValenceServer/jellyfin/showIdOfEpisode";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import { showKeyOf } from "@ValenceServer/jellyfin/showKeyOf";
+import { syntheticJellyfinId } from "@ValenceServer/jellyfin/syntheticJellyfinId";
+import { ticksOf } from "@ValenceServer/jellyfin/ticksOf";
+import type { MediaDetail, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { JellyfinItem } from "@ValenceServer/jellyfin/JellyfinDtos";
+import type { JellyfinViewing } from "@ValenceServer/jellyfin/JellyfinViewing";
 
 const POSTER_SHAPE = 2 / 3;
 
@@ -82,12 +82,12 @@ const jellyfinItemOfMedia = (
     CanDelete: false,
     CanDownload: true,
     SortName: media.sortTitle ?? media.title,
-    ...field('PremiereDate', media.releaseDate),
-    ...field('ProductionYear', media.year),
-    ...field('CommunityRating', media.rating),
+    ...field("PremiereDate", media.releaseDate),
+    ...field("ProductionYear", media.year),
+    ...field("CommunityRating", media.rating),
     Genres: media.genres ?? [],
-    ...field('Overview', metadata?.overview),
-    ...field('OfficialRating', metadata?.certification),
+    ...field("Overview", metadata?.overview),
+    ...field("OfficialRating", metadata?.certification),
     ...(metadata?.tagline === null || metadata?.tagline === undefined
       ? {}
       : { Taglines: [metadata.tagline] }),
@@ -98,15 +98,15 @@ const jellyfinItemOfMedia = (
             Name: member.name,
             Id:
               member.personId === null
-                ? syntheticJellyfinId('person', member.name)
+                ? syntheticJellyfinId("person", member.name)
                 : personJellyfinId(member.personId),
             Role: member.role,
-            Type: 'Actor' as const,
+            Type: "Actor" as const,
           })),
         }),
     RunTimeTicks: ticksOf(media.durationSeconds),
     IsFolder: false,
-    Type: isEpisode ? 'Episode' : 'Movie',
+    Type: isEpisode ? "Episode" : "Movie",
     ParentId:
       showKey === null
         ? jellyfinIdOf(media.libraryId)
@@ -117,11 +117,11 @@ const jellyfinItemOfMedia = (
           SeriesName: media.seriesTitle ?? media.title,
           SeriesId: showJellyfinId(media.libraryId, showId),
           SeasonId: seasonJellyfinId(showKey, media.seasonNumber ?? null),
-          ...field('SeasonName', seasonName),
-          ...field('IndexNumber', media.episodeNumber),
-          ...field('IndexNumberEnd', media.episodeNumberEnd),
-          ...field('ParentIndexNumber', media.seasonNumber),
-          ...field('SeriesPrimaryImageTag', poster),
+          ...field("SeasonName", seasonName),
+          ...field("IndexNumber", media.episodeNumber),
+          ...field("IndexNumberEnd", media.episodeNumberEnd),
+          ...field("ParentIndexNumber", media.seasonNumber),
+          ...field("SeriesPrimaryImageTag", poster),
           ...(titleBackdrop === undefined
             ? {}
             : {
@@ -138,15 +138,15 @@ const jellyfinItemOfMedia = (
     ...(media.externalId === null || media.externalId === undefined
       ? {}
       : { ProviderIds: { Tmdb: media.externalId } }),
-    LocationType: 'FileSystem',
-    MediaType: 'Video',
-    VideoType: 'VideoFile',
+    LocationType: "FileSystem",
+    MediaType: "Video",
+    VideoType: "VideoFile",
     Width: media.width,
     Height: media.height,
     ImageTags: {
-      ...field('Primary', primary),
-      ...field('Logo', isEpisode ? undefined : logo),
-      ...field('Thumb', isEpisode ? undefined : backdrop),
+      ...field("Primary", primary),
+      ...field("Logo", isEpisode ? undefined : logo),
+      ...field("Thumb", isEpisode ? undefined : backdrop),
     },
     BackdropImageTags: isEpisode
       ? titleBackdrop === undefined

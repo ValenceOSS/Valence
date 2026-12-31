@@ -1,21 +1,21 @@
-import { Bell, Moon, SquarePen } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
+import { Bell, Moon, SquarePen } from "@keyline-icons/react";
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
 
 const NOTES = [
-  { what: 'Dune: Part Two is ready to watch', when: '2 min ago', fresh: true },
-  { what: 'Mum asked for Paddington 2', when: '1 hour ago', fresh: true },
-  { what: 'The Cabin server came back online', when: 'Yesterday', fresh: false },
-  { what: 'Season 3 of Severance finished downloading', when: 'Monday', fresh: false },
+  { what: "Dune: Part Two is ready to watch", when: "2 min ago", fresh: true },
+  { what: "Mum asked for Paddington 2", when: "1 hour ago", fresh: true },
+  { what: "The Cabin server came back online", when: "Yesterday", fresh: false },
+  { what: "Season 3 of Severance finished downloading", when: "Monday", fresh: false },
 ];
 
 const Notes = () => {
@@ -46,10 +46,10 @@ const Notes = () => {
     </Popover>
   );
 };
-Notes.displayName = 'Notes';
+Notes.displayName = "Notes";
 
 const SleepTimer = () => {
-  const [after, setAfter] = useState('30');
+  const [after, setAfter] = useState("30");
   return (
     <Popover
       label="Sleep timer"
@@ -74,11 +74,11 @@ const SleepTimer = () => {
     </Popover>
   );
 };
-SleepTimer.displayName = 'SleepTimer';
+SleepTimer.displayName = "SleepTimer";
 
 const RenameField = () => {
   const [open, setOpen] = useState(false);
-  const [name, setName] = useState('Late night drives');
+  const [name, setName] = useState("Late night drives");
   return (
     <Popover
       label="Rename playlist"
@@ -95,8 +95,8 @@ const RenameField = () => {
         className="po-stack"
         onSubmit={(e) => {
           e.preventDefault();
-          const next = new FormData(e.currentTarget).get('name');
-          if (typeof next === 'string' && next.trim() !== '') setName(next.trim());
+          const next = new FormData(e.currentTarget).get("name");
+          if (typeof next === "string" && next.trim() !== "") setName(next.trim());
           setOpen(false);
         }}
       >
@@ -115,7 +115,7 @@ const RenameField = () => {
     </Popover>
   );
 };
-RenameField.displayName = 'RenameField';
+RenameField.displayName = "RenameField";
 
 const PopoverPage = () => (
   <Section
@@ -139,6 +139,6 @@ const PopoverPage = () => (
     </Demo>
   </Section>
 );
-PopoverPage.displayName = 'PopoverPage';
+PopoverPage.displayName = "PopoverPage";
 
 export { PopoverPage };

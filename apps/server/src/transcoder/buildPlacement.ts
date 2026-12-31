@@ -1,10 +1,10 @@
 import type {
   HardwareDeviceSetting,
   WhenDevicesFull,
-} from '@ValenceContracts/schemas/DevicePlacement';
-import type { TranscodeDevice } from '@ValenceContracts/schemas/TranscodeDevice';
-import type { Placement } from '@ValenceServer/transcoder/TranscoderClient';
-import { orderDevices } from '@ValenceContracts/functions/orderDevices';
+} from "@ValenceContracts/schemas/DevicePlacement";
+import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
+import type { Placement } from "@ValenceServer/transcoder/TranscoderClient";
+import { orderDevices } from "@ValenceContracts/functions/orderDevices";
 
 type PlacementSettings = {
   spreadAcrossDevices: boolean;

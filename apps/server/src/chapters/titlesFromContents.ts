@@ -1,8 +1,8 @@
-import { plainly } from '@ValenceServer/text/plainly';
-import { areChaptersNamed } from './areChaptersNamed';
-import { CHAPTER_WORDS } from './CHAPTER_WORDS';
-import { chapterNumberIn } from './chapterNumberIn';
-import { isUnnamedChapter } from './isUnnamedChapter';
+import { plainly } from "@ValenceServer/text/plainly";
+import { areChaptersNamed } from "./areChaptersNamed";
+import { CHAPTER_WORDS } from "./CHAPTER_WORDS";
+import { chapterNumberIn } from "./chapterNumberIn";
+import { isUnnamedChapter } from "./isUnnamedChapter";
 
 const NOT_READ_ALOUD =
   /^(?:cover|(?:half )?title(?: page)?|copyright.*|(?:table of )?contents|dedication|epigraph|also by.*|other books.*|books by.*|about the (?:author|publisher|translator).*|acknowledge?ments?|newsletter.*|praise(?: for.*)?|index|notes|endnotes|footnotes|bibliography|glossary|landmarks|back cover|front matter|back matter)$/u;
@@ -16,7 +16,7 @@ const NOT_READ_ALOUD =
  */
 const saysChapter = (title: string): boolean =>
   plainly(title)
-    .split(' ')
+    .split(" ")
     .some((word) => CHAPTER_WORDS.has(word));
 
 /**
@@ -37,7 +37,7 @@ const titlesFromContents = (
   bookNames: readonly string[],
 ): string[] | null => {
   const read = entries.filter(
-    ({ title }) => title.trim() !== '' && !NOT_READ_ALOUD.test(plainly(title)),
+    ({ title }) => title.trim() !== "" && !NOT_READ_ALOUD.test(plainly(title)),
   );
   const depths = [...new Set(read.map((entry) => entry.depth))].toSorted((one, two) => one - two);
   const readings = [read, ...depths.map((depth) => read.filter((entry) => entry.depth === depth))]
@@ -95,7 +95,7 @@ const titlesFromContents = (
     });
 
     if (named.filter((title) => title !== null).length * 2 >= current.length) {
-      return named.map((title, at) => title ?? current[at] ?? '');
+      return named.map((title, at) => title ?? current[at] ?? "");
     }
   }
 

@@ -1,8 +1,8 @@
-import { NAME_MAX } from '@ValenceContracts/schemas/ViewerProfile';
+import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
 
-const ELLIPSIS = '…';
+const ELLIPSIS = "…";
 
-const LETTERS = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+const LETTERS = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 
 /**
  * Shortens a name to the most a profile's name may hold, measured as the profile schema measures
@@ -18,7 +18,7 @@ const fitProfileName = (name: string): string => {
     return name;
   }
 
-  let kept = '';
+  let kept = "";
 
   for (const { segment } of LETTERS.segment(name)) {
     if (kept.length + segment.length + ELLIPSIS.length > NAME_MAX) {

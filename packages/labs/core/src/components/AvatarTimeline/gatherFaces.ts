@@ -1,5 +1,5 @@
-import { FACE_SIZES } from './FACE_SIZES';
-import type { FaceOnTimeline, TimelineGroup } from './AvatarTimeline.types';
+import { FACE_SIZES } from "./FACE_SIZES";
+import type { FaceOnTimeline, TimelineGroup } from "./AvatarTimeline.types";
 
 type Gathering = { id: string; x: number; atSeconds: number; index: number }[];
 
@@ -86,7 +86,7 @@ const gatherFaces = (
     const joined = [...found].sort((one, other) => one.index - other.index);
 
     return {
-      key: joined[0]?.id ?? '',
+      key: joined[0]?.id ?? "",
       x: width < half * 2 ? width / 2 : Math.min(Math.max(middle, half), width - half),
       ids: joined.map((face) => face.id),
     };

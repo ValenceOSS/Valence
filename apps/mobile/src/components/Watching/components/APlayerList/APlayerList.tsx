@@ -1,18 +1,18 @@
-import { Check } from '@keyline-icons/react-native/fill';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import type { APlayerListProps } from './APlayerList.types';
+import { Check } from "@keyline-icons/react-native/fill";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import type { APlayerListProps } from "./APlayerList.types";
 
 const styles = StyleSheet.create({
   detail: PLAYER_LOOK.styles.small,
   disabled: { opacity: 0.4 },
   list: { gap: 4, maxWidth: 560, paddingBottom: 24, paddingTop: 14 },
   row: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 14,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -81,6 +81,6 @@ const APlayerList = ({ set, footer }: APlayerListProps) => (
   </View>
 );
 
-APlayerList.displayName = 'APlayerList';
+APlayerList.displayName = "APlayerList";
 
 export { APlayerList };

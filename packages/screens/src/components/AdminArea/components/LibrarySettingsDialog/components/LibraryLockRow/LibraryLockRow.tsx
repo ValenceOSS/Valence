@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { saveLibraryLock } from '@ValenceClient/admin/saveLibraryLock';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import type { LibraryLockRowProps } from './LibraryLockRow.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { saveLibraryLock } from "@ValenceClient/admin/saveLibraryLock";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
+import type { LibraryLockRowProps } from "./LibraryLockRow.types";
+import { t } from "@ValenceI18n/t";
 
-const USUAL_MINUTES = '60';
+const USUAL_MINUTES = "60";
 
 const RELOCK_CHOICES = [
-  { id: '5', label: t('common.count.minutes', { count: 5 }) },
-  { id: '15', label: t('common.count.minutes', { count: 15 }) },
-  { id: '30', label: t('common.count.minutes', { count: 30 }) },
-  { id: USUAL_MINUTES, label: t('common.count.hours', { count: 1 }) },
-  { id: '240', label: t('common.count.hours', { count: 4 }) },
-  { id: '1440', label: t('common.count.hours', { count: 24 }) },
+  { id: "5", label: t("common.count.minutes", { count: 5 }) },
+  { id: "15", label: t("common.count.minutes", { count: 15 }) },
+  { id: "30", label: t("common.count.minutes", { count: 30 }) },
+  { id: USUAL_MINUTES, label: t("common.count.hours", { count: 1 }) },
+  { id: "240", label: t("common.count.hours", { count: 4 }) },
+  { id: "1440", label: t("common.count.hours", { count: 24 }) },
 ];
 
 /**
@@ -36,7 +36,7 @@ const RELOCK_CHOICES = [
 const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
   const cache = useQueryClient();
   const [isSetting, setIsSetting] = useState(false);
-  const [secret, setSecret] = useState('');
+  const [secret, setSecret] = useState("");
   const [minutes, setMinutes] = useState(USUAL_MINUTES);
 
   const save = (lock: string | null) => {
@@ -46,13 +46,13 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
     }).then((saved) => {
       tellOutcome(
         lock === null
-          ? t('screens.adminArea.libraryLockRow.unlockedForGood')
-          : t('screens.adminArea.libraryLockRow.locked'),
-        saved ? null : t('screens.adminArea.libraryLockRow.couldNotSave'),
+          ? t("screens.adminArea.libraryLockRow.unlockedForGood")
+          : t("screens.adminArea.libraryLockRow.locked"),
+        saved ? null : t("screens.adminArea.libraryLockRow.couldNotSave"),
       );
 
       if (saved) {
-        setSecret('');
+        setSecret("");
         setIsSetting(false);
         void cache.invalidateQueries({ queryKey: libraryQueries.key });
       }
@@ -62,11 +62,11 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
   return (
     <>
       <ListRow
-        title={t('screens.adminArea.libraryLockRow.lock')}
+        title={t("screens.adminArea.libraryLockRow.lock")}
         info={
           <SettingInfo
-            name={t('screens.adminArea.libraryLockRow.lock')}
-            detail={t('screens.adminArea.libraryLockRow.lockDetail')}
+            name={t("screens.adminArea.libraryLockRow.lock")}
+            detail={t("screens.adminArea.libraryLockRow.lockDetail")}
           />
         }
       >
@@ -79,11 +79,11 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
                 setIsSetting(true);
               }}
             >
-              {t('common.change')}
+              {t("common.change")}
             </Button>
           ) : null}
           <Switch
-            label={t('screens.adminArea.libraryLockRow.lock')}
+            label={t("screens.adminArea.libraryLockRow.lock")}
             hideLabel
             checked={hasLock || isSetting}
             onCheckedChange={(isOn) => {
@@ -92,7 +92,7 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
               } else if (hasLock) {
                 save(null);
               } else {
-                setSecret('');
+                setSecret("");
                 setIsSetting(false);
               }
             }}
@@ -104,7 +104,7 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
         <div className="flex flex-col gap-3 py-3">
           <div className="flex flex-wrap items-end gap-3">
             <Field
-              label={t('screens.adminArea.libraryLockRow.newSecret')}
+              label={t("screens.adminArea.libraryLockRow.newSecret")}
               className="min-w-0 flex-1"
             >
               <Input
@@ -118,10 +118,10 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
             </Field>
             <div className="flex flex-col gap-1.5">
               <span className="text-sm font-medium text-text">
-                {t('screens.adminArea.libraryLockRow.locksAgainAfter')}
+                {t("screens.adminArea.libraryLockRow.locksAgainAfter")}
               </span>
               <SettingChoice
-                label={t('screens.adminArea.libraryLockRow.locksAgainAfter')}
+                label={t("screens.adminArea.libraryLockRow.locksAgainAfter")}
                 options={RELOCK_CHOICES}
                 selectedId={minutes}
                 onSelect={setMinutes}
@@ -134,11 +134,11 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
               variant="ghost"
               size="sm"
               onClick={() => {
-                setSecret('');
+                setSecret("");
                 setIsSetting(false);
               }}
             >
-              {t('common.cancel')}
+              {t("common.cancel")}
             </Button>
             <Button
               variant="secondary"
@@ -148,7 +148,7 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
                 save(secret);
               }}
             >
-              {t('screens.adminArea.libraryLockRow.lockIt')}
+              {t("screens.adminArea.libraryLockRow.lockIt")}
             </Button>
           </div>
         </div>
@@ -157,6 +157,6 @@ const LibraryLockRow = ({ libraryId, hasLock }: LibraryLockRowProps) => {
   );
 };
 
-LibraryLockRow.displayName = 'LibraryLockRow';
+LibraryLockRow.displayName = "LibraryLockRow";
 
 export { LibraryLockRow };

@@ -1,45 +1,45 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { STILL_WIDTH } from '@ValenceMobile/components/APoster/STILL_WIDTH';
-import { HowFar } from '@ValenceMobile/components/HowFar/HowFar';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AnArtCardProps } from './AnArtCard.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { STILL_WIDTH } from "@ValenceMobile/components/APoster/STILL_WIDTH";
+import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AnArtCardProps } from "./AnArtCard.types";
+import { t } from "@ValenceI18n/t";
 
 const RATIO = 9 / 16;
 
 const styles = StyleSheet.create({
-  fills: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   flag: {
-    alignSelf: 'center',
+    alignSelf: "center",
     borderTopLeftRadius: 6,
     borderTopRightRadius: 6,
     bottom: 0,
     paddingHorizontal: 10,
     paddingVertical: 3,
-    position: 'absolute',
+    position: "absolute",
   },
-  flagWords: { fontSize: 11, fontWeight: '700' },
-  howFar: { alignSelf: 'center', width: '60%' },
-  logo: { bottom: '14%', height: '38%', left: '6%', position: 'absolute', width: '55%' },
+  flagWords: { fontSize: 11, fontWeight: "700" },
+  howFar: { alignSelf: "center", width: "60%" },
+  logo: { bottom: "14%", height: "38%", left: "6%", position: "absolute", width: "55%" },
   name: {
-    bottom: '14%',
-    color: '#ffffff',
+    bottom: "14%",
+    color: "#ffffff",
     fontSize: 17,
-    fontWeight: '800',
-    left: '6%',
-    position: 'absolute',
-    right: '6%',
-    textShadowColor: withAlpha('#000000', 0.6),
+    fontWeight: "800",
+    left: "6%",
+    position: "absolute",
+    right: "6%",
+    textShadowColor: withAlpha("#000000", 0.6),
     textShadowOffset: { height: 1, width: 0 },
     textShadowRadius: 6,
   },
-  picture: { height: '100%', width: '100%' },
-  standIn: { alignItems: 'center', justifyContent: 'center', padding: 8 },
-  tile: { borderRadius: 12, overflow: 'hidden' },
+  picture: { height: "100%", width: "100%" },
+  standIn: { alignItems: "center", justifyContent: "center", padding: 8 },
+  tile: { borderRadius: 12, overflow: "hidden" },
   whole: { gap: 8 },
 });
 
@@ -93,7 +93,7 @@ const AnArtCard = ({
 
         {hasPicture ? (
           <View
-            style={[styles.fills, { backgroundColor: withAlpha('#000000', 0.18) }]}
+            style={[styles.fills, { backgroundColor: withAlpha("#000000", 0.18) }]}
             pointerEvents="none"
           />
         ) : null}
@@ -122,13 +122,13 @@ const AnArtCard = ({
 
       {watched > 0 && watched < 1 ? (
         <View style={styles.howFar}>
-          <HowFar fraction={watched} label={t('common.howFarThroughTitle', { title })} />
+          <HowFar fraction={watched} label={t("common.howFarThroughTitle", { title })} />
         </View>
       ) : null}
     </View>
   );
 };
 
-AnArtCard.displayName = 'AnArtCard';
+AnArtCard.displayName = "AnArtCard";
 
 export { AnArtCard };

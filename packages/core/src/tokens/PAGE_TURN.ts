@@ -1,5 +1,5 @@
-import { easeInQuad } from '@ValenceCore/functions/easeInQuad';
-import { easeOutCubic } from '@ValenceCore/functions/easeOutCubic';
+import { easeInQuad } from "@ValenceCore/functions/easeInQuad";
+import { easeOutCubic } from "@ValenceCore/functions/easeOutCubic";
 
 const PAGE_TURN = {
   startsAfter: 12,

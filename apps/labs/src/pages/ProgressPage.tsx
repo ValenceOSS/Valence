@@ -1,10 +1,10 @@
-import { X } from '@keyline-icons/react';
-import { useEffect, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
+import { X } from "@keyline-icons/react";
+import { useEffect, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 
 const useTicking = () => {
   const [value, setValue] = useState(8);
@@ -111,6 +111,6 @@ const ProgressPage = () => {
     </Section>
   );
 };
-ProgressPage.displayName = 'ProgressPage';
+ProgressPage.displayName = "ProgressPage";
 
 export { ProgressPage };

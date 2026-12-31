@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type ButtonMenuProps = {
   children: ReactNode;
-  side?: 'top' | 'bottom' | undefined;
-  align?: 'start' | 'center' | 'end' | undefined;
+  side?: "top" | "bottom" | undefined;
+  align?: "start" | "center" | "end" | undefined;
   onOpenChange?: ((open: boolean) => void) | undefined;
   maxHeight?: number | undefined;
 };
 
 const ButtonMenu = ({ children }: ButtonMenuProps) => <>{children}</>;
-ButtonMenu.displayName = 'ButtonMenu';
+ButtonMenu.displayName = "ButtonMenu";
 
 export { ButtonMenu };
 export type { ButtonMenuProps };

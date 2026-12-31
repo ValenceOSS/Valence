@@ -1,6 +1,6 @@
-import { clipText } from './clipText';
-import { fitEscaped } from './fitEscaped';
-import type { NoticeDetail, NoticeSection, NoticeWords, WebhookNotice } from './webhookNoticeFor';
+import { clipText } from "./clipText";
+import { fitEscaped } from "./fitEscaped";
+import type { NoticeDetail, NoticeSection, NoticeWords, WebhookNotice } from "./webhookNoticeFor";
 
 type NoticeMarkup = {
   escape: (text: string) => string;
@@ -12,9 +12,9 @@ type NoticeMarkup = {
   small: (escaped: string) => string;
 };
 
-const PARAGRAPH_BREAK = '\n\n';
+const PARAGRAPH_BREAK = "\n\n";
 
-const CUT_SHORT = '…';
+const CUT_SHORT = "…";
 
 const DETAIL_LIMIT = 500;
 
@@ -30,9 +30,9 @@ const SHORTEST_DETAIL = 20;
 const sentenceOf = (words: NoticeWords, markup: NoticeMarkup): string =>
   words
     .map((part) =>
-      typeof part === 'string' ? markup.escape(part) : markup.bold(markup.escape(part.strong)),
+      typeof part === "string" ? markup.escape(part) : markup.bold(markup.escape(part.strong)),
     )
-    .join('');
+    .join("");
 
 /**
  * A detail under its label, quoted or set as code.
@@ -44,7 +44,7 @@ const sentenceOf = (words: NoticeWords, markup: NoticeMarkup): string =>
  */
 const detailOf = (detail: NoticeDetail, markup: NoticeMarkup, room: number): string => {
   const text = clipText(detail.text, room);
-  const written = detail.look === 'code' ? markup.code(text) : markup.quote(markup.escape(text));
+  const written = detail.look === "code" ? markup.code(text) : markup.quote(markup.escape(text));
 
   return detail.label === null
     ? written
@@ -61,7 +61,7 @@ const detailOf = (detail: NoticeDetail, markup: NoticeMarkup, room: number): str
  */
 const fitSections = (sections: NoticeSection[], markup: NoticeMarkup, room: number): string => {
   const lines = sections.flatMap((one, index) => [
-    ...(index === 0 ? [] : ['']),
+    ...(index === 0 ? [] : [""]),
     markup.bold(markup.escape(one.heading)),
     ...one.lines.map((line) => markup.bullet(markup.escape(line))),
   ]);
@@ -72,14 +72,14 @@ const fitSections = (sections: NoticeSection[], markup: NoticeMarkup, room: numb
     const gap = kept.length === 0 ? 0 : 1;
 
     if (used + gap + line.length + 1 + CUT_SHORT.length > room) {
-      return kept.length === 0 ? '' : [...kept, CUT_SHORT].join('\n');
+      return kept.length === 0 ? "" : [...kept, CUT_SHORT].join("\n");
     }
 
     kept.push(line);
     used += gap + line.length;
   }
 
-  return kept.join('\n');
+  return kept.join("\n");
 };
 
 /**
@@ -98,19 +98,19 @@ const noticeBodyOf = (
 ): string => {
   const head = [
     sentenceOf(notice.lead, markup),
-    notice.context.length === 0 ? '' : markup.small(markup.escape(notice.context.join(' · '))),
+    notice.context.length === 0 ? "" : markup.small(markup.escape(notice.context.join(" · "))),
   ]
-    .filter((one) => one !== '')
-    .join('\n');
-  const tags = notice.tags.map(markup.code).join(' | ');
+    .filter((one) => one !== "")
+    .join("\n");
+  const tags = notice.tags.map(markup.code).join(" | ");
   const link =
-    notice.link === null ? '' : markup.link(markup.escape(notice.link.label), notice.link.url);
+    notice.link === null ? "" : markup.link(markup.escape(notice.link.label), notice.link.url);
   const fixedAt = (room: number) => {
     const written = notice.details.map((one) => detailOf(one, markup, room));
 
     return {
       details: written,
-      length: [head, tags, ...written, link].filter((one) => one !== '').join(PARAGRAPH_BREAK)
+      length: [head, tags, ...written, link].filter((one) => one !== "").join(PARAGRAPH_BREAK)
         .length,
     };
   };
@@ -125,11 +125,11 @@ const noticeBodyOf = (
   if (fixedLength > limit) {
     return fitEscaped(
       [
-        notice.lead.map((part) => (typeof part === 'string' ? part : part.strong)).join(''),
+        notice.lead.map((part) => (typeof part === "string" ? part : part.strong)).join(""),
         ...notice.context,
       ]
-        .filter((one) => one !== '')
-        .join('\n'),
+        .filter((one) => one !== "")
+        .join("\n"),
       limit,
       markup.escape,
     );
@@ -140,14 +140,14 @@ const noticeBodyOf = (
   const isEverySectionWhole =
     sections === fitSections(notice.sections, markup, Number.POSITIVE_INFINITY);
   const roomForBody =
-    roomForSections - (sections === '' ? 0 : sections.length + PARAGRAPH_BREAK.length);
+    roomForSections - (sections === "" ? 0 : sections.length + PARAGRAPH_BREAK.length);
   const body =
-    notice.body === '' || !isEverySectionWhole || roomForBody <= CUT_SHORT.length
-      ? ''
+    notice.body === "" || !isEverySectionWhole || roomForBody <= CUT_SHORT.length
+      ? ""
       : fitEscaped(notice.body, roomForBody, markup.escape);
 
   return [head, body, tags, ...details, sections, link]
-    .filter((one) => one !== '')
+    .filter((one) => one !== "")
     .join(PARAGRAPH_BREAK);
 };
 

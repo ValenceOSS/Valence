@@ -1,11 +1,11 @@
-import { customType } from 'drizzle-orm/mysql-core';
-import type { json } from 'drizzle-orm/mysql-core';
-import { z } from 'zod';
+import { customType } from "drizzle-orm/mysql-core";
+import type { json } from "drizzle-orm/mysql-core";
+import { z } from "zod";
 
-type JsonData = ReturnType<typeof json>['_']['data'];
+type JsonData = ReturnType<typeof json>["_"]["data"];
 
 const DOCUMENT = customType<{ data: JsonData; driverData: string }>({
-  dataType: () => 'json',
+  dataType: () => "json",
   toDriver: (value) => JSON.stringify(value),
   fromDriver: (value) => z.json().parse(JSON.parse(value)),
 });

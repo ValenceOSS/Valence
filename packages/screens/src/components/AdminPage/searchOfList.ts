@@ -1,4 +1,4 @@
-import type { ListPlace } from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types';
+import type { ListPlace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types";
 
 /**
  * Writes how Media's list is searched, filtered and sorted into the address, leaving out what is as
@@ -9,9 +9,9 @@ import type { ListPlace } from '@ValenceScreens/components/AdminArea/components/
  */
 const searchOfList = (place: ListPlace) => ({
   ...(place.library === null ? {} : { library: place.library }),
-  ...(place.search === '' ? {} : { find: place.search }),
-  ...(place.show === 'all' ? {} : { quick: place.show }),
-  ...(place.sort === 'title' ? {} : { order: place.sort }),
+  ...(place.search === "" ? {} : { find: place.search }),
+  ...(place.show === "all" ? {} : { quick: place.show }),
+  ...(place.sort === "title" ? {} : { order: place.sort }),
   ...(place.isDescending ? { desc: true } : {}),
   ...(place.filters.length === 0 ? {} : { filter: [...place.filters] }),
 });

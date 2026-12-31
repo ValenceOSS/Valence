@@ -1,5 +1,5 @@
-import type { HardwareDeviceSetting } from '@ValenceContracts/schemas/DevicePlacement';
-import type { PlacedDevice } from '@ValenceContracts/schemas/TranscodeDevice';
+import type { HardwareDeviceSetting } from "@ValenceContracts/schemas/DevicePlacement";
+import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
 
 type DeviceRowProps = {
   device: PlacedDevice;

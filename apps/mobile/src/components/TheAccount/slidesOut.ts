@@ -1,5 +1,5 @@
-import { withTiming } from 'react-native-reanimated';
-import type { ExitAnimationsValues, LayoutAnimation } from 'react-native-reanimated';
+import { withTiming } from "react-native-reanimated";
+import type { ExitAnimationsValues, LayoutAnimation } from "react-native-reanimated";
 
 /**
  * How a page of a card slides out to one side as the next slides in, held where it was on the
@@ -13,7 +13,7 @@ import type { ExitAnimationsValues, LayoutAnimation } from 'react-native-reanima
 const slidesOut =
   (isToTheStart: boolean, held: number, duration: number) =>
   (values: ExitAnimationsValues): LayoutAnimation => {
-    'worklet';
+    "worklet";
 
     return {
       initialValues: { transform: [{ translateX: 0 }, { translateY: held }] },

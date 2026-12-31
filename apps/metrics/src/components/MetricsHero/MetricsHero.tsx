@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { revealTransition, revealVariants, staggerVariants } from '@ValenceUI/animations/reveal';
-import { DitherGradient } from '@ValenceUI/DitherGradient';
-import { DITHER_STOPS } from '@ValenceUI/DitherGradient/DITHER_STOPS';
-import { MetricsPlaces } from '@ValenceMetrics/components/MetricsPlaces/MetricsPlaces';
-import type { MetricsHeroProps } from './MetricsHero.types';
+import { useEffect, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/animations/reveal";
+import { DitherGradient } from "@ValenceUI/DitherGradient";
+import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { MetricsPlaces } from "@ValenceMetrics/components/MetricsPlaces/MetricsPlaces";
+import type { MetricsHeroProps } from "./MetricsHero.types";
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
 
@@ -24,7 +24,7 @@ const MetricsHero = ({ title, description, actions }: MetricsHeroProps) => {
   const [isShown, setIsShown] = useState(false);
   const arrives = {
     variants: revealVariants(prefersReducedMotion),
-    transition: revealTransition(prefersReducedMotion, 'heavy'),
+    transition: revealTransition(prefersReducedMotion, "heavy"),
   };
 
   useEffect(() => {
@@ -77,6 +77,6 @@ const MetricsHero = ({ title, description, actions }: MetricsHeroProps) => {
   );
 };
 
-MetricsHero.displayName = 'MetricsHero';
+MetricsHero.displayName = "MetricsHero";
 
 export { MetricsHero };

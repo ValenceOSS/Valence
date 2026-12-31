@@ -1,32 +1,32 @@
-import { bookStatusOf } from '@ValenceClient/books/bookStatusOf';
-import { seriesAuthors } from '@ValenceClient/books/seriesAuthors';
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { isToHear } from '@ValenceClient/books/isToHear';
-import { isToRead } from '@ValenceClient/books/isToRead';
-import { booksPassing } from '@ValenceScreens/components/BookLibrary/booksPassing';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { BookGrid } from '@ValenceScreens/components/BookLibrary/components/BookGrid/BookGrid';
-import { SeriesRail } from '@ValenceScreens/components/BookLibrary/components/SeriesRail/SeriesRail';
-import { SeriesDialog } from '@ValenceScreens/components/SeriesDialog/SeriesDialog';
-import { seriesIn } from '@ValenceClient/books/seriesIn';
-import { seriesKeyOf } from '@ValenceClient/books/seriesKeyOf';
-import type { BookSeries } from '@ValenceClient/books/gatherSeries';
-import type { BookSort } from '@ValenceScreens/books/BOOK_SORTS';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { Book } from '@ValenceContracts/schemas/Book';
-import type { BookLibraryProps } from './BookLibrary.types';
-import { t } from '@ValenceI18n/t';
+import { bookStatusOf } from "@ValenceClient/books/bookStatusOf";
+import { seriesAuthors } from "@ValenceClient/books/seriesAuthors";
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { isToHear } from "@ValenceClient/books/isToHear";
+import { isToRead } from "@ValenceClient/books/isToRead";
+import { booksPassing } from "@ValenceScreens/components/BookLibrary/booksPassing";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { BookGrid } from "@ValenceScreens/components/BookLibrary/components/BookGrid/BookGrid";
+import { SeriesRail } from "@ValenceScreens/components/BookLibrary/components/SeriesRail/SeriesRail";
+import { SeriesDialog } from "@ValenceScreens/components/SeriesDialog/SeriesDialog";
+import { seriesIn } from "@ValenceClient/books/seriesIn";
+import { seriesKeyOf } from "@ValenceClient/books/seriesKeyOf";
+import type { BookSeries } from "@ValenceClient/books/gatherSeries";
+import type { BookSort } from "@ValenceScreens/books/BOOK_SORTS";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { Book } from "@ValenceContracts/schemas/Book";
+import type { BookLibraryProps } from "./BookLibrary.types";
+import { t } from "@ValenceI18n/t";
 
 const WAITING = 6;
 
 type SortFacts = { title: string; author: string | null; added: number; year: number | null };
 
-const IN_ORDER = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
+const IN_ORDER = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 
 /**
  * Things in the order a sort asks for: by title or by the first author, A to Z, by when each was
@@ -44,18 +44,18 @@ const sortedBy = <Thing,>(
 ): Thing[] => {
   const facts = new Map(things.map((thing) => [thing, factsOf(thing)] as const));
   const of = (thing: Thing): SortFacts =>
-    facts.get(thing) ?? { title: '', author: null, added: 0, year: null };
+    facts.get(thing) ?? { title: "", author: null, added: 0, year: null };
   const byTitle = (one: SortFacts, other: SortFacts) => IN_ORDER.compare(one.title, other.title);
 
   return [...things].sort((left, right) => {
     const one = of(left);
     const other = of(right);
 
-    return sort === 'author'
-      ? (one.author ?? '\uffff').localeCompare(other.author ?? '\uffff') || byTitle(one, other)
-      : sort === 'added'
+    return sort === "author"
+      ? (one.author ?? "\uffff").localeCompare(other.author ?? "\uffff") || byTitle(one, other)
+      : sort === "added"
         ? other.added - one.added
-        : sort === 'newest'
+        : sort === "newest"
           ? (other.year ?? -Infinity) - (one.year ?? -Infinity) || byTitle(one, other)
           : byTitle(one, other);
   });
@@ -110,7 +110,7 @@ const BookLibrary = ({
   libraryId,
   title,
   heading,
-  keeps = 'read',
+  keeps = "read",
   arrangement,
   onOpen,
 }: BookLibraryProps) => {
@@ -119,12 +119,12 @@ const BookLibrary = ({
   const { place } = usePlace();
   const { sort, chosen, status, size } = arrangement;
   const books = useMemo(
-    () => (asked.data ?? []).filter(keeps === 'heard' ? isToHear : isToRead),
+    () => (asked.data ?? []).filter(keeps === "heard" ? isToHear : isToRead),
     [asked.data, keeps],
   );
   const standings = useQuery(bookQueries.standings());
-  const heard = useQuery({ ...bookQueries.listening(), enabled: keeps === 'heard' });
-  const read = useQuery({ ...bookQueries.reading(), enabled: keeps !== 'heard' });
+  const heard = useQuery({ ...bookQueries.listening(), enabled: keeps === "heard" });
+  const read = useQuery({ ...bookQueries.reading(), enabled: keeps !== "heard" });
   const statusOf = useMemo(() => {
     const standingOf = new Map((standings.data ?? []).map((one) => [one.bookId, one] as const));
     const placeOf = new Map(
@@ -159,7 +159,7 @@ const BookLibrary = ({
       <Rail title={title} cards="poster">
         <ErrorState
           size="compact"
-          title={t('screens.bookRail.thatShelfCouldNotBeRead')}
+          title={t("screens.bookRail.thatShelfCouldNotBeRead")}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -194,7 +194,7 @@ const BookLibrary = ({
 
       <SeriesRail
         series={series}
-        isHeard={keeps === 'heard'}
+        isHeard={keeps === "heard"}
         className="-mx-[var(--rail-lane)]"
         onOpen={(one) => {
           setOpenSeriesKey(seriesKeyOf(one.name));
@@ -202,21 +202,21 @@ const BookLibrary = ({
       />
 
       {shown.length === 0 ? (
-        <p className="text-sm text-muted">{t('screens.bookLibrary.nothingInThatGenre')}</p>
+        <p className="text-sm text-muted">{t("screens.bookLibrary.nothingInThatGenre")}</p>
       ) : (
         <BookGrid
           books={shown}
-          label={t('phone.theLibrary.theBooks.everyBook')}
+          label={t("phone.theLibrary.theBooks.everyBook")}
           onOpen={onOpen}
           size={size}
-          isHeard={keeps === 'heard'}
+          isHeard={keeps === "heard"}
         />
       )}
 
       <SeriesDialog
         series={openSeries}
         isOpen={openSeries !== null && place.book === null}
-        isHeard={keeps === 'heard'}
+        isHeard={keeps === "heard"}
         onClose={() => {
           setOpenSeriesKey(null);
         }}
@@ -226,6 +226,6 @@ const BookLibrary = ({
   );
 };
 
-BookLibrary.displayName = 'BookLibrary';
+BookLibrary.displayName = "BookLibrary";
 
 export { BookLibrary };

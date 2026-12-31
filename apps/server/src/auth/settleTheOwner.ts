@@ -19,7 +19,7 @@ type Candidate = {
  * @returns The account to record as owner, or null where there is nothing to settle.
  */
 const settleTheOwner = (recorded: string, administrators: readonly Candidate[]): string | null => {
-  if (recorded !== '') {
+  if (recorded !== "") {
     return null;
   }
 

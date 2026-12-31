@@ -1,5 +1,5 @@
 type DotFieldProps = {
-  fadesFrom?: 'top' | 'topEnd';
+  fadesFrom?: "top" | "topEnd";
   className?: string;
 };
 

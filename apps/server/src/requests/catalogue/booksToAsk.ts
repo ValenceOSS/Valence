@@ -1,12 +1,12 @@
-import { audibleBookIdOf } from '@ValenceContracts/functions/audibleBookIdOf';
-import { foldForSearch } from '@ValenceCore/functions/foldForSearch';
-import { rankBySearchScore } from '@ValenceCore/functions/rankBySearchScore';
-import { titleWordsOf } from '@ValenceServer/books/matching/titleWordsOf';
-import { bookAsTitle } from '@ValenceServer/requests/catalogue/discoverShelves';
-import type { SearchField } from '@ValenceCore/functions/scoreSearchMatch';
-import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
-import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
+import { audibleBookIdOf } from "@ValenceContracts/functions/audibleBookIdOf";
+import { foldForSearch } from "@ValenceCore/functions/foldForSearch";
+import { rankBySearchScore } from "@ValenceCore/functions/rankBySearchScore";
+import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
+import { bookAsTitle } from "@ValenceServer/requests/catalogue/discoverShelves";
+import type { SearchField } from "@ValenceCore/functions/scoreSearchMatch";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
+import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
 
 type Candidate = { title: UnstoodTitle; fields: SearchField[] };
 
@@ -31,9 +31,9 @@ const NARRATOR = 0.7;
  */
 const sameBookKey = (title: string, author: string | null): string =>
   `${titleWordsOf(title)}/${
-    foldForSearch(author ?? '')
-      .split(' ')
-      .at(-1) ?? ''
+    foldForSearch(author ?? "")
+      .split(" ")
+      .at(-1) ?? ""
   }`;
 
 /**
@@ -45,7 +45,7 @@ const sameBookKey = (title: string, author: string | null): string =>
  */
 const audibleCandidate = (found: AudiobookFound & { asin: string }): Candidate => ({
   title: {
-    kind: 'book',
+    kind: "book",
     id: audibleBookIdOf(found.asin),
     title: found.title,
     subtitle: found.authors[0] ?? null,

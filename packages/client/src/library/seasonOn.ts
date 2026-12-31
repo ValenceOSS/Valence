@@ -1,4 +1,4 @@
-import type { Season } from '@ValenceContracts/constants/SEASONS';
+import type { Season } from "@ValenceContracts/constants/SEASONS";
 
 const OCTOBER = 9;
 
@@ -19,11 +19,11 @@ const seasonOn = (day: Date): Season | null => {
   const month = day.getMonth();
 
   if (month === OCTOBER) {
-    return 'halloween';
+    return "halloween";
   }
 
   if (month === NOVEMBER || (month === DECEMBER && day.getDate() <= LAST_DAY_OF_CHRISTMAS)) {
-    return 'christmas';
+    return "christmas";
   }
 
   return null;

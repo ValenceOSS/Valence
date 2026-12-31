@@ -1,4 +1,4 @@
-import type { LiveGuideOffsetScope } from '@ValenceContracts/schemas/LiveGuideOffset';
+import type { LiveGuideOffsetScope } from "@ValenceContracts/schemas/LiveGuideOffset";
 import type {
   LiveGuide,
   LiveHealth,
@@ -9,9 +9,9 @@ import type {
   XtreamAccount,
   XtreamCategories,
   XtreamLogin,
-} from '@ValenceContracts/schemas/LiveTv';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { StoredLiveChannel } from './LiveTvStore';
+} from "@ValenceContracts/schemas/LiveTv";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { StoredLiveChannel } from "./LiveTvStore";
 
 type LiveTvService = {
   sources: () => Promise<LiveSource[]>;

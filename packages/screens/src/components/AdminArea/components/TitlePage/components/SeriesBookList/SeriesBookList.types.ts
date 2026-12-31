@@ -1,9 +1,9 @@
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 type SeriesBookListProps = {
   request: Pick<
     MediaRequest,
-    'books' | 'items' | 'approval' | 'companionsWanted' | 'keepsOneNarrator' | 'followsNewSeasons'
+    "books" | "items" | "approval" | "companionsWanted" | "keepsOneNarrator" | "followsNewSeasons"
   >;
   isBusy: boolean;
   onFollowCompanion: (asin: string, isFollowed: boolean) => void;

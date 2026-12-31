@@ -1,5 +1,5 @@
-import { TITLE_STATUSES } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { CatalogueEntry, TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
+import { TITLE_STATUSES } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { CatalogueEntry, TitleStatus } from "@ValenceContracts/schemas/AdminCatalogue";
 
 /**
  * How many titles stand at each status, every status counted even where none do.

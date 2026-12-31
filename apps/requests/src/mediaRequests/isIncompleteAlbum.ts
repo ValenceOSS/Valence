@@ -1,4 +1,4 @@
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 /**
  * Whether an album was filed with fewer tracks than its longest edition has, so a complete copy is
@@ -8,7 +8,7 @@ import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestIt
  * @returns Whether it is short.
  */
 const isIncompleteAlbum = (
-  item: Pick<RequestItemRecord, 'trackCount' | 'filedTrackCount'>,
+  item: Pick<RequestItemRecord, "trackCount" | "filedTrackCount">,
 ): boolean =>
   (item.trackCount ?? null) !== null &&
   (item.filedTrackCount ?? null) !== null &&

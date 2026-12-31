@@ -1,5 +1,5 @@
-import { isSignedBy } from './isSignedBy';
-import { readSignatureFile } from './readSignatureFile';
+import { isSignedBy } from "./isSignedBy";
+import { readSignatureFile } from "./readSignatureFile";
 
 /**
  * Which trusted key signed a plugin catalogue, reading its signature file first; nothing in the

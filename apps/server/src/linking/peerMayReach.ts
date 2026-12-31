@@ -1,5 +1,5 @@
-import type { FederationOutcome, LinkSharing } from '@ValenceContracts/schemas/LinkSharing';
-import type { PeerItem } from './PeerItem';
+import type { FederationOutcome, LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
+import type { PeerItem } from "./PeerItem";
 
 /**
  * Whether a linked server may reach one of this server's titles: it has to be in a library shared
@@ -14,20 +14,20 @@ import type { PeerItem } from './PeerItem';
 const peerMayReach = (
   sharing: LinkSharing,
   item: PeerItem,
-): Extract<FederationOutcome, 'allowed' | 'notShared' | 'aboveTheAge'> => {
+): Extract<FederationOutcome, "allowed" | "notShared" | "aboveTheAge"> => {
   if (!sharing.libraryIds.includes(item.libraryId)) {
-    return 'notShared';
+    return "notShared";
   }
 
   if (sharing.maximumAge === null || item.isNeverRated) {
-    return 'allowed';
+    return "allowed";
   }
 
   if (item.certificationAge === null) {
-    return sharing.allowsUnrated ? 'allowed' : 'aboveTheAge';
+    return sharing.allowsUnrated ? "allowed" : "aboveTheAge";
   }
 
-  return item.certificationAge <= sharing.maximumAge ? 'allowed' : 'aboveTheAge';
+  return item.certificationAge <= sharing.maximumAge ? "allowed" : "aboveTheAge";
 };
 
 export { peerMayReach };

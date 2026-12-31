@@ -1,5 +1,5 @@
-import type { CalendarFeed } from '@ValenceContracts/schemas/CalendarFeed';
-import type { CalendarFeedOwner } from '@ValenceServer/calendarFeed/CalendarFeedOwner';
+import type { CalendarFeed } from "@ValenceContracts/schemas/CalendarFeed";
+import type { CalendarFeedOwner } from "@ValenceServer/calendarFeed/CalendarFeedOwner";
 
 type CalendarFeedService = {
   read: (owner: CalendarFeedOwner) => Promise<CalendarFeed | null>;

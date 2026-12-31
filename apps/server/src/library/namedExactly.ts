@@ -1,8 +1,8 @@
-import { like, or, sql } from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
-import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
-import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
+import { like, or, sql } from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
+import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 
 type Named = { copy: Column | SQL; shown: Column | SQL };
 
@@ -19,7 +19,7 @@ const namedExactly = (search: string, { copy, shown }: Named): SQL | undefined =
   const typed = searchFormsOf(search);
   const { between } = SEARCH_PUNCTUATION;
 
-  return typed.joined === ''
+  return typed.joined === ""
     ? sql`${shown} = ${search.trim()}`
     : or(
         ...[...new Set([typed.parted, typed.joined])].map((form) =>

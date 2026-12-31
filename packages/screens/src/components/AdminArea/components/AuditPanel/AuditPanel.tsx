@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { nameTheAddress } from '@ValenceClient/format/nameTheAddress';
+import { useEffect, useMemo, useState } from "react";
+import { nameTheAddress } from "@ValenceClient/format/nameTheAddress";
 import {
   Archive as ArchiveIcon,
   ClipboardList as ClipboardListIcon,
@@ -18,48 +18,48 @@ import {
   Users as UsersIcon,
   Webhook as WebhookIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react/fill';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
-import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
-import { FilterSplit } from '@ValenceLabs/core/components/FilterSplit/FilterSplit';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { LOG_RANGES, logRangeStart } from '@ValenceClient/admin/logRanges';
-import type { LogRangeId } from '@ValenceClient/admin/logRanges';
-import { AUDIT_CATEGORIES } from '@ValenceContracts/schemas/Audit';
-import type { AuditCategory, AuditEntry, AuditOrder } from '@ValenceContracts/schemas/Audit';
-import { identifyDevice } from '@ValenceCore/functions/identifyDevice';
-import { nameTheClient } from '@ValenceCore/functions/nameTheClient';
-import { nameTheDevice } from '@ValenceCore/functions/nameTheDevice';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { AUDIT_ACTION_NAMES } from '@ValenceScreens/admin/AUDIT_ACTION_NAMES';
-import { AUDIT_CATEGORY_NAMES } from '@ValenceScreens/admin/AUDIT_CATEGORY_NAMES';
-import { describeAuditDetail } from '@ValenceScreens/admin/describeAuditDetail';
-import { useAnchoredNow } from '@ValenceScreens/admin/useAnchoredNow';
-import { useTicking } from '@ValenceScreens/clock/useTicking';
-import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
+} from "@keyline-icons/react/fill";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { DeviceLabel } from "@ValenceScreens/components/DeviceLabel/DeviceLabel";
+import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import type { FilterGroup } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
+import { FilterSplit } from "@ValenceLabs/core/components/FilterSplit/FilterSplit";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { LOG_RANGES, logRangeStart } from "@ValenceClient/admin/logRanges";
+import type { LogRangeId } from "@ValenceClient/admin/logRanges";
+import { AUDIT_CATEGORIES } from "@ValenceContracts/schemas/Audit";
+import type { AuditCategory, AuditEntry, AuditOrder } from "@ValenceContracts/schemas/Audit";
+import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
+import { nameTheClient } from "@ValenceCore/functions/nameTheClient";
+import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { AUDIT_ACTION_NAMES } from "@ValenceScreens/admin/AUDIT_ACTION_NAMES";
+import { AUDIT_CATEGORY_NAMES } from "@ValenceScreens/admin/AUDIT_CATEGORY_NAMES";
+import { describeAuditDetail } from "@ValenceScreens/admin/describeAuditDetail";
+import { useAnchoredNow } from "@ValenceScreens/admin/useAnchoredNow";
+import { useTicking } from "@ValenceScreens/clock/useTicking";
+import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
 
 const TYPING_MS = 350;
 
 const PAGE_SIZE = 25;
 
-const EVERY_TIME: LogRangeId = 'all';
+const EVERY_TIME: LogRangeId = "all";
 
-const CATEGORY = 'category:';
+const CATEGORY = "category:";
 
-const PERSON = 'person:';
+const PERSON = "person:";
 
 /**
  * Names who did something, for a row of the log: the account by the name it had, nobody at all for
@@ -69,13 +69,13 @@ const PERSON = 'person:';
  * @returns Who to show.
  */
 const whoDid = (entry: AuditEntry): string => {
-  if (entry.actorName !== '') {
+  if (entry.actorName !== "") {
     return entry.actorName;
   }
 
-  return entry.actorId === null && entry.action.startsWith('auth.')
-    ? t('screens.adminArea.auditPanel.nobodySignedIn')
-    : t('screens.adminArea.auditPanel.somebodySinceRemoved');
+  return entry.actorId === null && entry.action.startsWith("auth.")
+    ? t("screens.adminArea.auditPanel.nobodySignedIn")
+    : t("screens.adminArea.auditPanel.somebodySinceRemoved");
 };
 
 /**
@@ -97,13 +97,13 @@ const whereFrom = (entry: AuditEntry): { device: string | null; address: string 
     identity.name === null &&
     identity.model === null &&
     identity.system === null &&
-    identity.form !== 'tv'
+    identity.form !== "tv"
   ) {
     return { device: null, address };
   }
 
   return {
-    device: t('common.deviceThroughClient', {
+    device: t("common.deviceThroughClient", {
       device: translateMessage(nameTheDevice(identity)),
       client: translateMessage(nameTheClient(identity)),
     }),
@@ -148,16 +148,16 @@ const iconOfAction = (action: string) => {
  * read further back a page at a time.
  */
 const AuditPanel = () => {
-  const [typed, setTyped] = useState('');
-  const [search, setSearch] = useState('');
+  const [typed, setTyped] = useState("");
+  const [search, setSearch] = useState("");
   const [category, setCategory] = useState<AuditCategory | null>(null);
   const [actorId, setActorId] = useState<string | null>(null);
   const [range, setRange] = useState<LogRangeId>(EVERY_TIME);
-  const [order, setOrder] = useState<AuditOrder>('newest');
-  const narrowing = `${order}:${range}:${search}:${category ?? ''}:${actorId ?? ''}`;
+  const [order, setOrder] = useState<AuditOrder>("newest");
+  const narrowing = `${order}:${range}:${search}:${category ?? ""}:${actorId ?? ""}`;
   const [paging, setPaging] = useState({ narrowing, page: 0 });
   const tablePage = paging.narrowing === narrowing ? paging.page : 0;
-  const [anchor] = useAnchoredNow(`${range}:${search}:${category ?? ''}:${actorId ?? ''}`);
+  const [anchor] = useAnchoredNow(`${range}:${search}:${category ?? ""}:${actorId ?? ""}`);
   const now = useTicking(A_CAPTION_AGES_EVERY);
 
   useEffect(() => {
@@ -176,7 +176,7 @@ const AuditPanel = () => {
       order,
       ...(category === null ? {} : { category }),
       ...(actorId === null ? {} : { actorId }),
-      ...(search === '' ? {} : { search }),
+      ...(search === "" ? {} : { search }),
       ...(since === null ? {} : { sinceMs: since }),
     }),
     placeholderData: keepPreviousData,
@@ -188,12 +188,12 @@ const AuditPanel = () => {
     [jobs.data],
   );
   const entries = asked.data?.pages.flatMap((page) => page.entries) ?? [];
-  const isNarrowed = search !== '' || category !== null || actorId !== null || range !== EVERY_TIME;
+  const isNarrowed = search !== "" || category !== null || actorId !== null || range !== EVERY_TIME;
 
   const groups = useMemo<FilterGroup[]>(
     () => [
       {
-        name: t('screens.adminArea.addLibraryDialog.type'),
+        name: t("screens.adminArea.addLibraryDialog.type"),
         isSingle: true,
         options: AUDIT_CATEGORIES.map((id) => ({
           id: `${CATEGORY}${id}`,
@@ -201,7 +201,7 @@ const AuditPanel = () => {
         })),
       },
       {
-        name: t('common.person'),
+        name: t("common.person"),
         isSingle: true,
         options: (people.data ?? []).map((person) => ({
           id: `${PERSON}${person.id}`,
@@ -223,8 +223,8 @@ const AuditPanel = () => {
   const columns = useMemo<DataTableColumn<AuditEntry>[]>(
     () => [
       {
-        id: 'at',
-        header: t('screens.observabilityPage.jobHistory.when'),
+        id: "at",
+        header: t("screens.observabilityPage.jobHistory.when"),
         accessorFn: (entry) => entry.at,
         cell: ({ row }) => (
           <Tooltip label={new Date(row.original.at).toLocaleString()}>
@@ -235,9 +235,9 @@ const AuditPanel = () => {
         ),
       },
       {
-        id: 'actor',
+        id: "actor",
         enableSorting: false,
-        header: t('common.person'),
+        header: t("common.person"),
         accessorFn: whoDid,
         cell: ({ row }) => {
           const account = (people.data ?? []).find((one) => one.id === row.original.actorId);
@@ -248,12 +248,12 @@ const AuditPanel = () => {
                 <span className="flex shrink-0 [&>*]:!size-6">
                   <AccountFace account={account} />
                 </span>
-              ) : row.original.actorName === '' ? (
+              ) : row.original.actorName === "" ? (
                 <span aria-hidden className="size-6 shrink-0" />
               ) : (
                 <span
                   aria-hidden
-                  title={t('screens.adminArea.auditPanel.thisAccountNoLongerExists')}
+                  title={t("screens.adminArea.auditPanel.thisAccountNoLongerExists")}
                   className="flex size-6 shrink-0 items-center justify-center rounded-full bg-wash-hover text-[0.6875rem] font-semibold text-muted"
                 >
                   {row.original.actorName.charAt(0).toUpperCase()}
@@ -261,7 +261,7 @@ const AuditPanel = () => {
               )}
               <span
                 className={
-                  row.original.actorName === '' ? 'truncate text-muted' : 'truncate text-text'
+                  row.original.actorName === "" ? "truncate text-muted" : "truncate text-text"
                 }
               >
                 {whoDid(row.original)}
@@ -271,9 +271,9 @@ const AuditPanel = () => {
         },
       },
       {
-        id: 'action',
+        id: "action",
         enableSorting: false,
-        header: t('screens.adminArea.auditPanel.action'),
+        header: t("screens.adminArea.auditPanel.action"),
         accessorFn: (entry) => AUDIT_ACTION_NAMES[entry.action],
         cell: ({ row }) => (
           <span className="flex min-w-0 flex-col gap-0.5">
@@ -296,28 +296,28 @@ const AuditPanel = () => {
         ),
       },
       {
-        id: 'target',
+        id: "target",
         enableSorting: false,
         meta: { hidesOnPhones: true },
-        header: t('screens.adminArea.auditPanel.item'),
-        accessorFn: (entry) => entry.target ?? '',
+        header: t("screens.adminArea.auditPanel.item"),
+        accessorFn: (entry) => entry.target ?? "",
         cell: ({ row }) => {
           const detail = describeAuditDetail(row.original, jobLabels);
 
           return (row.original.target === null || row.original.target === row.original.actorName) &&
             detail.length > 0 ? (
             <span className="block max-w-[min(36rem,50vw)] truncate text-text">
-              {detail.join(' · ')}
+              {detail.join(" · ")}
             </span>
           ) : (
             <span className="flex max-w-[min(36rem,50vw)] min-w-0 flex-col gap-0.5">
-              <Tooltip label={row.original.target ?? '—'}>
-                <span className="truncate text-text">{row.original.target ?? '—'}</span>
+              <Tooltip label={row.original.target ?? "—"}>
+                <span className="truncate text-text">{row.original.target ?? "—"}</span>
               </Tooltip>
 
               {detail.length === 0 ? null : (
-                <Tooltip label={detail.join(' · ')}>
-                  <span className="truncate text-xs text-muted">{detail.join(' · ')}</span>
+                <Tooltip label={detail.join(" · ")}>
+                  <span className="truncate text-xs text-muted">{detail.join(" · ")}</span>
                 </Tooltip>
               )}
             </span>
@@ -325,18 +325,18 @@ const AuditPanel = () => {
         },
       },
       {
-        id: 'where',
+        id: "where",
         enableSorting: false,
         meta: { hidesOnPhones: true },
-        header: t('common.device'),
-        accessorFn: (entry) => entry.address ?? '',
+        header: t("common.device"),
+        accessorFn: (entry) => entry.address ?? "",
         cell: ({ row }) => {
           const { device, address } = whereFrom(row.original);
-          const viaKey = row.original.detail?.['apiKey'];
+          const viaKey = row.original.detail?.["apiKey"];
 
           const tool =
-            device === null && row.original.userAgent !== null && row.original.userAgent !== ''
-              ? (row.original.userAgent.split(' ')[0]?.replace('/', ' ') ?? null)
+            device === null && row.original.userAgent !== null && row.original.userAgent !== ""
+              ? (row.original.userAgent.split(" ")[0]?.replace("/", " ") ?? null)
               : null;
 
           if (viaKey === undefined && tool !== null) {
@@ -362,7 +362,7 @@ const AuditPanel = () => {
                 <span className="flex min-w-0 items-center gap-1.5 text-text">
                   <Icon of={KeyIcon} size={14} tone="muted" className="shrink-0" />
                   <span className="truncate">
-                    {t('screens.adminArea.auditPanel.apiKeyName', { name: viaKey })}
+                    {t("screens.adminArea.auditPanel.apiKeyName", { name: viaKey })}
                   </span>
                 </span>
                 {address === null ? null : (
@@ -403,12 +403,12 @@ const AuditPanel = () => {
 
   return (
     <Card
-      title={t('screens.adminArea.adminSections.auditLog')}
+      title={t("screens.adminArea.adminSections.auditLog")}
       padding="none"
       actions={
         <PanelCardInfo
-          label={t('screens.adminArea.auditPanel.aboutTheAuditLog')}
-          detail={t('screens.adminArea.auditPanel.everySignInAndChange')}
+          label={t("screens.adminArea.auditPanel.aboutTheAuditLog")}
+          detail={t("screens.adminArea.auditPanel.everySignInAndChange")}
         />
       }
     >
@@ -418,8 +418,8 @@ const AuditPanel = () => {
             size="sm"
             icon={SearchIcon}
             type="search"
-            aria-label={t('screens.adminArea.auditPanel.searchTheAuditLog')}
-            placeholder={t('screens.adminArea.auditPanel.searchByWhoWhatOrAddress')}
+            aria-label={t("screens.adminArea.auditPanel.searchTheAuditLog")}
+            placeholder={t("screens.adminArea.auditPanel.searchByWhoWhatOrAddress")}
             value={typed}
             onValueChange={setTyped}
           />
@@ -427,16 +427,16 @@ const AuditPanel = () => {
 
         <FilterSplit
           size="sm"
-          label={t('screens.adminArea.auditPanel.filterTheAuditLog')}
+          label={t("screens.adminArea.auditPanel.filterTheAuditLog")}
           groups={groups}
           selected={chosen}
           scope={{
-            label: t('screens.observabilityPage.timeRangeMenu.timeRange'),
+            label: t("screens.observabilityPage.timeRangeMenu.timeRange"),
             options: LOG_RANGES.map((one) => ({
               id: one.id,
               label:
                 one.id === EVERY_TIME
-                  ? t('screens.adminArea.preTranscodingCard.anyTime')
+                  ? t("screens.adminArea.preTranscodingCard.anyTime")
                   : one.label,
             })),
             value: range,
@@ -458,8 +458,8 @@ const AuditPanel = () => {
       {asked.isError ? (
         <ErrorState
           size="compact"
-          title={t('screens.adminArea.auditPanel.theAuditLogCouldNotBeRead')}
-          tryAgainLabel={t('common.tryAgain')}
+          title={t("screens.adminArea.auditPanel.theAuditLogCouldNotBeRead")}
+          tryAgainLabel={t("common.tryAgain")}
           tryingAgain={asked.isFetching}
           onTryAgain={() => {
             void asked.refetch();
@@ -469,13 +469,13 @@ const AuditPanel = () => {
         <Spinner
           center="area"
           size="sm"
-          label={t('screens.adminArea.auditPanel.readingTheAuditLog')}
+          label={t("screens.adminArea.auditPanel.readingTheAuditLog")}
         />
       ) : (
         <DataTable
           height="fill"
           look="flush"
-          label={t('screens.adminArea.adminSections.auditLog')}
+          label={t("screens.adminArea.adminSections.auditLog")}
           columns={columns}
           rows={entries}
           pageSize={PAGE_SIZE}
@@ -489,14 +489,14 @@ const AuditPanel = () => {
             }
           }}
           getRowId={(entry) => entry.id}
-          sorting={{ id: 'at', descending: order === 'newest' }}
+          sorting={{ id: "at", descending: order === "newest" }}
           onSortingChange={(next) => {
-            setOrder(next !== null && !next.descending ? 'oldest' : 'newest');
+            setOrder(next !== null && !next.descending ? "oldest" : "newest");
           }}
           empty={
             isNarrowed
-              ? t('screens.adminArea.auditPanel.nothingMatchesThat')
-              : t('screens.adminArea.auditPanel.nothingHasBeenChangedYet')
+              ? t("screens.adminArea.auditPanel.nothingMatchesThat")
+              : t("screens.adminArea.auditPanel.nothingHasBeenChangedYet")
           }
         />
       )}
@@ -504,6 +504,6 @@ const AuditPanel = () => {
   );
 };
 
-AuditPanel.displayName = 'AuditPanel';
+AuditPanel.displayName = "AuditPanel";
 
 export { AuditPanel };

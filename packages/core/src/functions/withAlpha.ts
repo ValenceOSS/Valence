@@ -1,4 +1,4 @@
-import { channelsOf } from '@ValenceCore/functions/channelsOf';
+import { channelsOf } from "@ValenceCore/functions/channelsOf";
 
 /**
  * A colour made see-through by so much, from the forms Valence writes its colours in — a hex
@@ -13,10 +13,10 @@ const withAlpha = (colour: string, alpha: number): string => {
   const channels = channelsOf(colour);
 
   if (channels === null) {
-    return 'transparent';
+    return "transparent";
   }
 
-  return `rgba(${channels.join(', ')}, ${Math.min(Math.max(alpha, 0), 1).toString()})`;
+  return `rgba(${channels.join(", ")}, ${Math.min(Math.max(alpha, 0), 1).toString()})`;
 };
 
 export { withAlpha };

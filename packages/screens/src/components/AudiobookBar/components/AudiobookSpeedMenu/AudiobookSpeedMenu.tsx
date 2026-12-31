@@ -1,11 +1,11 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownRadioGroup } from '@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup';
-import { DropdownRadioItem } from '@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem';
-import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
-import type { AudiobookSpeedMenuProps } from './AudiobookSpeedMenu.types';
-import { t } from '@ValenceI18n/t';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
+import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
+import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
+import type { AudiobookSpeedMenuProps } from "./AudiobookSpeedMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says a speed the way the menu lists it.
@@ -27,12 +27,12 @@ const AudiobookSpeedMenu = ({ state, player }: AudiobookSpeedMenuProps) => (
     size="sm"
     morph={false}
     tooltip={false}
-    aria-label={t('common.speed')}
+    aria-label={t("common.speed")}
     className="shrink-0 px-2 text-xs font-semibold tabular-nums"
   >
     {speedLabel(state.speed)}
     <ButtonMenu align="end">
-      <DropdownGroup label={t('common.speed')}>
+      <DropdownGroup label={t("common.speed")}>
         <DropdownRadioGroup
           value={state.speed.toString()}
           onValueChange={(id: string) => {
@@ -50,6 +50,6 @@ const AudiobookSpeedMenu = ({ state, player }: AudiobookSpeedMenuProps) => (
   </Button>
 );
 
-AudiobookSpeedMenu.displayName = 'AudiobookSpeedMenu';
+AudiobookSpeedMenu.displayName = "AudiobookSpeedMenu";
 
 export { AudiobookSpeedMenu };

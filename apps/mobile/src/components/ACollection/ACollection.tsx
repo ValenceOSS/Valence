@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
-import { Layers } from '@keyline-icons/react-native';
-import { arrangeCollection } from '@ValenceClient/collections/arrangeCollection';
-import { collectionCoverPath } from '@ValenceClient/collections/collectionCoverPath';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { ACard } from '@ValenceMobile/components/ACard/ACard';
-import { howWideACell } from '@ValenceMobile/components/APosterGrid/howWideACell';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { CollectionOrderSchema } from '@ValenceContracts/schemas/Collection';
-import type { CollectionOrder } from '@ValenceContracts/schemas/Collection';
-import type { ACollectionProps } from './ACollection.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { Layers } from "@keyline-icons/react-native";
+import { arrangeCollection } from "@ValenceClient/collections/arrangeCollection";
+import { collectionCoverPath } from "@ValenceClient/collections/collectionCoverPath";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { ACard } from "@ValenceMobile/components/ACard/ACard";
+import { howWideACell } from "@ValenceMobile/components/APosterGrid/howWideACell";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { CollectionOrderSchema } from "@ValenceContracts/schemas/Collection";
+import type { CollectionOrder } from "@ValenceContracts/schemas/Collection";
+import type { ACollectionProps } from "./ACollection.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 
 const COVER_WIDE = 132;
 
@@ -35,12 +35,12 @@ const styles = StyleSheet.create({
   cover: {
     aspectRatio: 2 / 3,
     borderRadius: 10,
-    overflow: 'hidden',
+    overflow: "hidden",
     width: COVER_WIDE,
   },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
-  picture: { height: '100%', width: '100%' },
-  top: { alignItems: 'center', gap: 10 },
+  grid: { flexDirection: "row", flexWrap: "wrap", gap: GAP },
+  picture: { height: "100%", width: "100%" },
+  top: { alignItems: "center", gap: 10 },
 });
 
 /**
@@ -71,16 +71,16 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
   if (asked.data === undefined) {
     return (
       <Screen centres onBack={onBack}>
-        <ANothingHere of={Layers} title={t('common.thisCollectionCouldNotBeRead')} />
+        <ANothingHere of={Layers} title={t("common.thisCollectionCouldNotBeRead")} />
       </Screen>
     );
   }
 
   const { collection, entries } = asked.data;
-  const arrangement = order ?? (collection.isOrdered ? 'position' : 'year');
+  const arrangement = order ?? (collection.isOrdered ? "position" : "year");
   const cover = collectionCoverPath(collection);
   const wide = howWideACell(width - SCREEN_EDGE_DRAWN * 2, ACROSS, GAP * DRAWN_LARGER);
-  const count = t('common.count.titles', { count: collection.entryCount });
+  const count = t("common.count.titles", { count: collection.entryCount });
 
   return (
     <Screen scrolls onBack={onBack}>
@@ -97,9 +97,9 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
 
         <Words tone="muted">
           {collection.isSmart
-            ? `${count} · ${t('common.fillsItselfFromItsRules')}`
+            ? `${count} · ${t("common.fillsItselfFromItsRules")}`
             : collection.isOrdered
-              ? t('common.countTitlesInOrder', { count })
+              ? t("common.countTitlesInOrder", { count })
               : count}
         </Words>
       </View>
@@ -117,7 +117,7 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
                 setIsAllOfIt(true);
               }}
             >
-              {t('common.more')}
+              {t("common.more")}
             </Button>
           )}
         </>
@@ -126,18 +126,18 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
       {entries.length === 0 ? (
         <ANothingHere
           of={Layers}
-          title={t('common.nothingInThisCollectionYet')}
-          {...(collection.isSmart ? { detail: t('common.noTitleKeepsItsRulesYet') } : {})}
+          title={t("common.nothingInThisCollectionYet")}
+          {...(collection.isSmart ? { detail: t("common.noTitleKeepsItsRulesYet") } : {})}
         />
       ) : (
         <>
           <SegmentedRow
-            label={t('common.arrangeIt')}
+            label={t("common.arrangeIt")}
             value={arrangement}
             items={[
-              ...(collection.isOrdered ? [{ id: 'position', label: t('common.itsOwnOrder') }] : []),
-              { id: 'year', label: t('common.byYear') },
-              { id: 'title', label: t('common.byName') },
+              ...(collection.isOrdered ? [{ id: "position", label: t("common.itsOwnOrder") }] : []),
+              { id: "year", label: t("common.byYear") },
+              { id: "title", label: t("common.byName") },
             ]}
             onSelect={(id) => {
               const chosen = CollectionOrderSchema.safeParse(id);
@@ -153,7 +153,7 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
               <ACard
                 key={entry.id}
                 media={entry.media}
-                asProgramme={entry.kind === 'series'}
+                asProgramme={entry.kind === "series"}
                 wide={wide}
                 onLookAt={onLookAt}
                 onLookAtShow={onLookAtShow}
@@ -166,6 +166,6 @@ const ACollection = ({ collectionId, onLookAt, onLookAtShow, onBack }: ACollecti
   );
 };
 
-ACollection.displayName = 'ACollection';
+ACollection.displayName = "ACollection";
 
 export { ACollection };

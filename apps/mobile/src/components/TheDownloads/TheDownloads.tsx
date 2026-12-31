@@ -1,52 +1,52 @@
-import { holdsSearch } from '@ValenceCore/functions/holdsSearch';
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { Disc, Download as DownloadIcon, Film, Headphones, Tv } from '@keyline-icons/react-native';
+import { holdsSearch } from "@ValenceCore/functions/holdsSearch";
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { Disc, Download as DownloadIcon, Film, Headphones, Tv } from "@keyline-icons/react-native";
 import {
   Bin as BinFilled,
   Pause as PauseFilled,
   Play as PlayFilled,
   RotateCcw as RotateCcwFilled,
   Download as DownloadFilled,
-} from '@keyline-icons/react-native/fill';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Alert } from 'react-native';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { forgetDownload } from '@ValenceClient/downloads/fetchDownloads';
+} from "@keyline-icons/react-native/fill";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert } from "react-native";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { forgetDownload } from "@ValenceClient/downloads/fetchDownloads";
 import {
   dropAFile,
   keepAFile,
   pauseAFile,
   posterForAFile,
-} from '@ValenceClient/downloads/keepingFiles';
-import { useHeldFiles } from '@ValenceClient/downloads/useHeldFiles';
-import { standingOfKeptListening } from '@ValenceClient/downloads/standingOfKeptListening';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { AKeptListeningRow } from './components/AKeptListeningRow/AKeptListeningRow';
-import { downloadQueries } from '@ValenceClient/query/downloadQueries';
-import { ASplitButton } from '@ValenceMobile/components/ASplitButton/ASplitButton';
-import { ADownloadCard } from './components/ADownloadCard/ADownloadCard';
-import { AShowRow } from './components/AShowRow/AShowRow';
-import { AStorageSummary } from './components/AStorageSummary/AStorageSummary';
-import { DOWNLOAD_KIND_COLOURS } from './DOWNLOAD_KIND_COLOURS';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { heldStillOf } from '@ValenceMobile/platform/heldStillOf';
-import { factsOfADownload } from '@ValenceClient/downloads/factsOfADownload';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
-import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import type { Download } from '@ValenceContracts/schemas/Download';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
-import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import type { TheDownloadsProps } from './TheDownloads.types';
+} from "@ValenceClient/downloads/keepingFiles";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
+import { standingOfKeptListening } from "@ValenceClient/downloads/standingOfKeptListening";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { AKeptListeningRow } from "./components/AKeptListeningRow/AKeptListeningRow";
+import { downloadQueries } from "@ValenceClient/query/downloadQueries";
+import { ASplitButton } from "@ValenceMobile/components/ASplitButton/ASplitButton";
+import { ADownloadCard } from "./components/ADownloadCard/ADownloadCard";
+import { AShowRow } from "./components/AShowRow/AShowRow";
+import { AStorageSummary } from "./components/AStorageSummary/AStorageSummary";
+import { DOWNLOAD_KIND_COLOURS } from "./DOWNLOAD_KIND_COLOURS";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { heldStillOf } from "@ValenceMobile/platform/heldStillOf";
+import { factsOfADownload } from "@ValenceClient/downloads/factsOfADownload";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { ACardHead } from "@ValenceMobile/components/ACardHead/ACardHead";
+import { GROUPS_SEE_THROUGH } from "@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import type { Download } from "@ValenceContracts/schemas/Download";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
+import type { KeptListening } from "@ValenceContracts/schemas/KeptListening";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import type { TheDownloadsProps } from "./TheDownloads.types";
 
 type ARow = {
   id: string;
@@ -85,7 +85,7 @@ const showKeyOf = (episode: ARow): string =>
  * @returns The programme's name.
  */
 const showTitleOf = (episode: ARow | undefined): string =>
-  episode?.download?.seriesTitle ?? episode?.held?.seriesTitle ?? episode?.title ?? '';
+  episode?.download?.seriesTitle ?? episode?.held?.seriesTitle ?? episode?.title ?? "";
 
 /**
  * What an episode itself is called, without its programme's name.
@@ -163,7 +163,7 @@ const TheDownloads = ({
   onBack,
   header,
   onScrolled,
-  searchingFor = '',
+  searchingFor = "",
   isBare = false,
   kind,
   onOpenKind,
@@ -205,13 +205,13 @@ const TheDownloads = ({
 
   const forget = (row: ARow) => {
     Alert.alert(
-      t('common.forgetTitle', { title: row.title }),
-      t('phone.theDownloads.itComesOffThisPhoneAnd'),
+      t("common.forgetTitle", { title: row.title }),
+      t("phone.theDownloads.itComesOffThisPhoneAnd"),
       [
-        { text: t('common.keepIt'), style: 'cancel' },
+        { text: t("common.keepIt"), style: "cancel" },
         {
-          text: t('phone.theDownloads.forgetIt'),
-          style: 'destructive',
+          text: t("phone.theDownloads.forgetIt"),
+          style: "destructive",
           onPress: () => {
             void dropAFile(row.id)
               .then(async () => (row.download === null ? true : forgetDownload(row.id)))
@@ -232,47 +232,47 @@ const TheDownloads = ({
       ? posterForAFile(row.held.downloadId)
       : mediaId === null
         ? null
-        : onThisServer(artworkUrl(mediaId, 'poster', { size: 'small' }));
+        : onThisServer(artworkUrl(mediaId, "poster", { size: "small" }));
   };
 
   const drawRow = (row: ARow) => {
     const { download, held: file } = row;
     const fraction =
-      file !== null && file.state !== 'here'
+      file !== null && file.state !== "here"
         ? file.ofBytes === null || file.ofBytes === 0
           ? 0
           : file.bytes / file.ofBytes
-        : download?.state === 'preparing'
+        : download?.state === "preparing"
           ? download.progress
           : null;
     const says =
-      file?.state === 'here'
-        ? t('common.onThisPhone')
-        : file?.state === 'fetching'
+      file?.state === "here"
+        ? t("common.onThisPhone")
+        : file?.state === "fetching"
           ? [
-              t('common.downloading'),
+              t("common.downloading"),
               file.ofBytes === null
                 ? null
-                : t('common.doneOfTotal', {
+                : t("common.doneOfTotal", {
                     done: formatBytes(file.bytes),
                     total: formatBytes(file.ofBytes),
                   }),
               file.bytesPerSecond === null ? null : `${formatBytes(file.bytesPerSecond)}/s`,
             ]
               .filter((part) => part !== null)
-              .join(' · ')
-          : file?.state === 'paused'
-            ? t('common.paused')
-            : file?.state === 'failed'
-              ? (file.failure ?? t('common.downloadFailed'))
-              : download?.state === 'preparing'
-                ? t('common.theServerIsPreparingIt')
-                : download?.state === 'ready'
-                  ? t('phone.theDownloads.readyToFetch')
-                  : download?.state === 'failed'
+              .join(" · ")
+          : file?.state === "paused"
+            ? t("common.paused")
+            : file?.state === "failed"
+              ? (file.failure ?? t("common.downloadFailed"))
+              : download?.state === "preparing"
+                ? t("common.theServerIsPreparingIt")
+                : download?.state === "ready"
+                  ? t("phone.theDownloads.readyToFetch")
+                  : download?.state === "failed"
                     ? (translateMessageIfAny(download.failure) ??
-                      t('phone.theDownloads.couldNotBePrepared'))
-                    : t('common.waiting');
+                      t("phone.theDownloads.couldNotBePrepared"))
+                    : t("common.waiting");
 
     const facts = factsOfADownload(download, file);
     const mediaId = file?.mediaId ?? download?.mediaId ?? null;
@@ -281,7 +281,7 @@ const TheDownloads = ({
         ? artworkOf(row)
         : file?.hasStill === true
           ? heldStillOf(file.downloadId)
-          : onThisServer(artworkUrl(mediaId, 'backdrop', { size: 'small' }));
+          : onThisServer(artworkUrl(mediaId, "backdrop", { size: "small" }));
 
     return (
       <ADownloadCard
@@ -291,54 +291,54 @@ const TheDownloads = ({
         isWide={show !== undefined}
         facts={facts}
         says={says}
-        isFailed={file?.state === 'failed' || download?.state === 'failed'}
+        isFailed={file?.state === "failed" || download?.state === "failed"}
         fraction={fraction}
-        progressLabel={t('common.howFarTitleHasDownloaded', { title: row.title })}
+        progressLabel={t("common.howFarTitleHasDownloaded", { title: row.title })}
       >
         <ASplitButton
           parts={[
-            ...(file?.state === 'here'
+            ...(file?.state === "here"
               ? [
                   {
                     icon: PlayFilled,
-                    tone: 'bold' as const,
-                    label: t('phone.theDownloads.watchTitle', { title: row.title }),
+                    tone: "bold" as const,
+                    label: t("phone.theDownloads.watchTitle", { title: row.title }),
                     onPress: () => {
                       onWatch(file);
                     },
                   },
                 ]
               : []),
-            ...(file?.state === 'fetching' || file?.state === 'paused'
+            ...(file?.state === "fetching" || file?.state === "paused"
               ? [
                   {
-                    icon: file.state === 'paused' ? PlayFilled : PauseFilled,
+                    icon: file.state === "paused" ? PlayFilled : PauseFilled,
                     label:
-                      file.state === 'paused'
-                        ? t('common.carryOnFetchingTitle', { title: row.title })
-                        : t('common.pauseTitle', { title: row.title }),
+                      file.state === "paused"
+                        ? t("common.carryOnFetchingTitle", { title: row.title })
+                        : t("common.pauseTitle", { title: row.title }),
                     onPress: () => {
-                      void pauseAFile(row.id, file.state !== 'paused');
+                      void pauseAFile(row.id, file.state !== "paused");
                     },
                   },
                 ]
               : []),
-            ...(file?.state === 'failed'
+            ...(file?.state === "failed"
               ? [
                   {
                     icon: RotateCcwFilled,
-                    label: t('phone.theDownloads.tryTitleAgain', { title: row.title }),
+                    label: t("phone.theDownloads.tryTitleAgain", { title: row.title }),
                     onPress: () => {
                       void pauseAFile(row.id, false);
                     },
                   },
                 ]
               : []),
-            ...(file === null && download?.state === 'ready'
+            ...(file === null && download?.state === "ready"
               ? [
                   {
                     icon: DownloadFilled,
-                    label: t('phone.theDownloads.keepTitleOnThisPhone', { title: row.title }),
+                    label: t("phone.theDownloads.keepTitleOnThisPhone", { title: row.title }),
                     onPress: () => {
                       void keepAFile(download);
                     },
@@ -347,8 +347,8 @@ const TheDownloads = ({
               : []),
             {
               icon: BinFilled,
-              tone: 'danger' as const,
-              label: t('phone.theDownloads.forgetTitle', { title: row.title }),
+              tone: "danger" as const,
+              label: t("phone.theDownloads.forgetTitle", { title: row.title }),
               onPress: () => {
                 forget(row);
               },
@@ -367,15 +367,15 @@ const TheDownloads = ({
       0,
     );
 
-  const hereOfRows = (kept: ARow[]) => kept.filter((row) => row.held?.state === 'here').length;
+  const hereOfRows = (kept: ARow[]) => kept.filter((row) => row.held?.state === "here").length;
 
   const isKeptHere = (one: KeptListening) =>
     standingOfKeptListening(listening, one, platformInUse().listeningFiles.canPlay).state ===
-    'here';
+    "here";
 
   const hereOfKept = (kept: KeptListening[]) => kept.filter(isKeptHere).length;
 
-  const comingRows = shown.filter((row) => row.held?.state !== 'here');
+  const comingRows = shown.filter((row) => row.held?.state !== "here");
   const comingKept = listeningShown.filter((one) => !isKeptHere(one));
 
   const drawKept = (kept: KeptListening) => (
@@ -389,40 +389,40 @@ const TheDownloads = ({
 
   const sections = [
     {
-      id: 'films' as const,
+      id: "films" as const,
       icon: Film,
-      title: t('common.films'),
+      title: t("common.films"),
       lineFrom: ROW_WORDS_FROM,
       rows: shown.filter((row) => !isAnEpisode(row)).map(drawRow),
       bytes: bytesOfRows(shown.filter((row) => !isAnEpisode(row))),
       here: hereOfRows(shown.filter((row) => !isAnEpisode(row))),
     },
     {
-      id: 'shows' as const,
+      id: "shows" as const,
       icon: Tv,
-      title: t('common.shows'),
+      title: t("common.shows"),
       lineFrom: ROW_WORDS_FROM,
       rows: shown.filter(isAnEpisode).map(drawRow),
       bytes: bytesOfRows(shown.filter(isAnEpisode)),
       here: hereOfRows(shown.filter(isAnEpisode)),
     },
     {
-      id: 'music' as const,
+      id: "music" as const,
       icon: Disc,
-      title: t('common.music'),
+      title: t("common.music"),
       lineFrom: 16,
-      rows: listeningShown.filter((kept) => kept.kind !== 'audiobook').map(drawKept),
-      bytes: bytesOfKept(listeningShown.filter((kept) => kept.kind !== 'audiobook')),
-      here: hereOfKept(listeningShown.filter((kept) => kept.kind !== 'audiobook')),
+      rows: listeningShown.filter((kept) => kept.kind !== "audiobook").map(drawKept),
+      bytes: bytesOfKept(listeningShown.filter((kept) => kept.kind !== "audiobook")),
+      here: hereOfKept(listeningShown.filter((kept) => kept.kind !== "audiobook")),
     },
     {
-      id: 'audiobooks' as const,
+      id: "audiobooks" as const,
       icon: Headphones,
-      title: t('screens.adminArea.cataloguePanel.audiobooks'),
+      title: t("screens.adminArea.cataloguePanel.audiobooks"),
       lineFrom: 16,
-      rows: listeningShown.filter((kept) => kept.kind === 'audiobook').map(drawKept),
-      bytes: bytesOfKept(listeningShown.filter((kept) => kept.kind === 'audiobook')),
-      here: hereOfKept(listeningShown.filter((kept) => kept.kind === 'audiobook')),
+      rows: listeningShown.filter((kept) => kept.kind === "audiobook").map(drawKept),
+      bytes: bytesOfKept(listeningShown.filter((kept) => kept.kind === "audiobook")),
+      here: hereOfKept(listeningShown.filter((kept) => kept.kind === "audiobook")),
     },
   ].filter((section) => section.rows.length > 0 && (kind === undefined || section.id === kind));
   const opens = kind === undefined ? onOpenKind : undefined;
@@ -431,21 +431,21 @@ const TheDownloads = ({
       ? rows.some((row) => isAnEpisode(row) && showKeyOf(row) === show)
       : kind === undefined
         ? rows.length + listening.here.length > 0
-        : (kind === 'films' || kind === 'shows'
-            ? rows.filter((row) => isAnEpisode(row) === (kind === 'shows')).length
+        : (kind === "films" || kind === "shows"
+            ? rows.filter((row) => isAnEpisode(row) === (kind === "shows")).length
             : listening.here.filter(
-                (kept) => (kept.kind === 'audiobook') === (kind === 'audiobooks'),
+                (kept) => (kept.kind === "audiobook") === (kind === "audiobooks"),
               ).length) > 0;
 
   const contents = (
     <>
       {hasAny && sections.length === 0 ? (
-        <Words tone="muted">{t('phone.theDownloads.noDownloadIsCalledThat')}</Words>
+        <Words tone="muted">{t("phone.theDownloads.noDownloadIsCalledThat")}</Words>
       ) : !hasAny ? (
         <ANothingHere
           of={DownloadIcon}
-          title={t('phone.theDownloads.nothingDownloadedYet')}
-          detail={t('phone.theDownloads.downloadSomethingFromItsPage')}
+          title={t("phone.theDownloads.nothingDownloadedYet")}
+          detail={t("phone.theDownloads.downloadSomethingFromItsPage")}
         />
       ) : opens !== undefined ? (
         <>
@@ -461,9 +461,9 @@ const TheDownloads = ({
               <AnAccountRow
                 key={section.id}
                 icon={section.icon}
-                iconColour={DOWNLOAD_KIND_COLOURS[isDark ? 'dark' : 'light'][section.id]}
+                iconColour={DOWNLOAD_KIND_COLOURS[isDark ? "dark" : "light"][section.id]}
                 says={section.title}
-                value={[section.here.toString(), formatBytes(section.bytes)].join(' · ')}
+                value={[section.here.toString(), formatBytes(section.bytes)].join(" · ")}
                 onPress={() => {
                   opens(section.id);
                 }}
@@ -472,7 +472,7 @@ const TheDownloads = ({
           </AGroup>
           {comingRows.length + comingKept.length === 0 ? null : (
             <AGroup
-              title={t('phone.theDownloads.stillToDownload')}
+              title={t("phone.theDownloads.stillToDownload")}
               lineFrom={comingRows.length > 0 ? ROW_WORDS_FROM : 16}
             >
               {comingRows.map(drawRow)}
@@ -480,13 +480,13 @@ const TheDownloads = ({
             </AGroup>
           )}
         </>
-      ) : kind === 'shows' && show !== undefined ? (
+      ) : kind === "shows" && show !== undefined ? (
         <AGroup lineFrom={EPISODE_WORDS_FROM}>
           {(byShow(shown.filter(isAnEpisode)).find(([key]) => key === show)?.[1] ?? []).map((row) =>
             drawRow({ ...row, shownAs: episodeTitleOf(row) }),
           )}
         </AGroup>
-      ) : kind === 'shows' && onOpenShow !== undefined ? (
+      ) : kind === "shows" && onOpenShow !== undefined ? (
         <AGroup lineFrom={SHOW_WORDS_FROM}>
           {byShow(shown.filter(isAnEpisode)).map(([key, episodes]) => (
             <AShowRow
@@ -494,16 +494,16 @@ const TheDownloads = ({
               show={showTitleOf(episodes[0])}
               artwork={episodes[0] === undefined ? null : artworkOf(episodes[0])}
               facts={[
-                t('common.count.episodes', { count: episodes.length }),
+                t("common.count.episodes", { count: episodes.length }),
                 formatBytes(bytesOfRows(episodes)),
-              ].join(' · ')}
+              ].join(" · ")}
               onPress={() => {
                 onOpenShow(key);
               }}
             />
           ))}
         </AGroup>
-      ) : kind === 'shows' ? (
+      ) : kind === "shows" ? (
         byShow(shown.filter(isAnEpisode)).map(([key, episodes]) => (
           <AGroup key={key} title={showTitleOf(episodes[0])} lineFrom={ROW_WORDS_FROM}>
             {episodes.map((row) => drawRow({ ...row, shownAs: episodeTitleOf(row) }))}
@@ -533,13 +533,13 @@ const TheDownloads = ({
         {...(onBack === undefined ? {} : { onBack })}
         {...(onScrolled === undefined ? {} : { onScrolled })}
       >
-        {header ?? <ACardHead title={t('common.downloads')} />}
+        {header ?? <ACardHead title={t("common.downloads")} />}
         {contents}
       </Screen>
     </GROUPS_SEE_THROUGH.Provider>
   );
 };
 
-TheDownloads.displayName = 'TheDownloads';
+TheDownloads.displayName = "TheDownloads";
 
 export { TheDownloads };

@@ -1,16 +1,16 @@
-import { useEffect, useEffectEvent, useState } from 'react';
-import { UserSearch } from '@keyline-icons/react';
-import { UserSearch as UserSearchFilled } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { PLAYER_MENU_OFFSET } from '@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET';
-import { OnScreenPerson } from '@ValenceScreens/components/VideoPlayer/components/OnScreenPerson/OnScreenPerson';
-import { OnScreenSong } from '@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong';
-import type { Moment } from '@ValenceClient/playback/onScreenAt';
-import type { OnScreenMenuProps } from './OnScreenMenu.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useEffectEvent, useState } from "react";
+import { UserSearch } from "@keyline-icons/react";
+import { UserSearch as UserSearchFilled } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET";
+import { OnScreenPerson } from "@ValenceScreens/components/VideoPlayer/components/OnScreenPerson/OnScreenPerson";
+import { OnScreenSong } from "@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong";
+import type { Moment } from "@ValenceClient/playback/onScreenAt";
+import type { OnScreenMenuProps } from "./OnScreenMenu.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Who was in the scene and which song was playing as it was opened. It stays as it was while the film
@@ -49,8 +49,8 @@ const OnScreenMenu = ({
   return (
     <div className="max-sm:hidden">
       <Popover
-        label={t('common.whosOnScreen')}
-        title={t('common.whosOnScreen')}
+        label={t("common.whosOnScreen")}
+        title={t("common.whosOnScreen")}
         open={isOpen}
         onOpenChange={(next) => {
           setHeld(next ? now : null);
@@ -66,7 +66,7 @@ const OnScreenMenu = ({
             size="lg"
             shape="pill"
             icon={isOpen ? UserSearchFilled : UserSearch}
-            label={t('common.whosOnScreen')}
+            label={t("common.whosOnScreen")}
             pressed={isOpen}
             disabled={isDisabled}
           />
@@ -75,7 +75,7 @@ const OnScreenMenu = ({
         {people.length === 0 && song === null ? (
           <EmptyState
             icon={UserSearch}
-            title={t('common.whosOnScreen.nobodyInThisScene')}
+            title={t("common.whosOnScreen.nobodyInThisScene")}
             size="section"
           />
         ) : (
@@ -100,6 +100,6 @@ const OnScreenMenu = ({
   );
 };
 
-OnScreenMenu.displayName = 'OnScreenMenu';
+OnScreenMenu.displayName = "OnScreenMenu";
 
 export { OnScreenMenu };

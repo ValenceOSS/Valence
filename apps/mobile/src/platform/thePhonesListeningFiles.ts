@@ -4,16 +4,16 @@ import {
   documentDirectory,
   getInfoAsync,
   makeDirectoryAsync,
-} from 'expo-file-system/legacy';
-import { AppState } from 'react-native';
-import { canThisPhonePlay } from '@ValenceMobile/music/canThisPhonePlay';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import type { DownloadResumable } from 'expo-file-system/legacy';
-import type { ListeningFiles } from '@ValenceClient/platform/Platform.types';
-import { t } from '@ValenceI18n/t';
+} from "expo-file-system/legacy";
+import { AppState } from "react-native";
+import { canThisPhonePlay } from "@ValenceMobile/music/canThisPhonePlay";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import type { DownloadResumable } from "expo-file-system/legacy";
+import type { ListeningFiles } from "@ValenceClient/platform/Platform.types";
+import { t } from "@ValenceI18n/t";
 
-const FOLDER = `${documentDirectory ?? ''}listening/`;
+const FOLDER = `${documentDirectory ?? ""}listening/`;
 
 const TRIES_AFTER_LEAVING = 3;
 
@@ -31,11 +31,11 @@ const pathOf = (name: string): string => `${FOLDER}${name}`;
  * @returns When it is.
  */
 const theAppIsBack = (): Promise<void> =>
-  AppState.currentState === 'active'
+  AppState.currentState === "active"
     ? Promise.resolve()
     : new Promise((settle) => {
-        const hearing = AppState.addEventListener('change', (state) => {
-          if (state === 'active') {
+        const hearing = AppState.addEventListener("change", (state) => {
+          if (state === "active") {
             hearing.remove();
             settle();
           }
@@ -54,8 +54,8 @@ const thePhonesListeningFiles = (): ListeningFiles => {
   const transfers = new Map<string, DownloadResumable>();
   let timesLeft = 0;
 
-  AppState.addEventListener('change', (state) => {
-    if (state !== 'active') {
+  AppState.addEventListener("change", (state) => {
+    if (state !== "active") {
       timesLeft += 1;
     }
   });
@@ -66,7 +66,7 @@ const thePhonesListeningFiles = (): ListeningFiles => {
 
       const address = onThisServer(from);
       const cookie = await theCookiesThisPhoneHolds(address);
-      let done: Awaited<ReturnType<DownloadResumable['downloadAsync']>> | null = null;
+      let done: Awaited<ReturnType<DownloadResumable["downloadAsync"]>> | null = null;
       let wasStopped = false;
 
       for (let tried = 0; tried <= TRIES_AFTER_LEAVING; tried += 1) {
@@ -112,7 +112,7 @@ const thePhonesListeningFiles = (): ListeningFiles => {
         return {
           bytes: 0,
           isComplete: false,
-          failure: t('phone.platform.thePhonesHeldFiles.theFileCouldNotBeFetched'),
+          failure: t("phone.platform.thePhonesHeldFiles.theFileCouldNotBeFetched"),
         };
       }
 
@@ -123,7 +123,7 @@ const thePhonesListeningFiles = (): ListeningFiles => {
         : {
             bytes: 0,
             isComplete: false,
-            failure: t('phone.platform.thePhonesHeldFiles.theFileArrivedIncomplete'),
+            failure: t("phone.platform.thePhonesHeldFiles.theFileArrivedIncomplete"),
           };
     },
 

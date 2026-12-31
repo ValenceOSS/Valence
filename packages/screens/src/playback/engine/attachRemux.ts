@@ -1,11 +1,11 @@
-import { ALL_FORMATS, EncodedPacketSink, Input, UrlSource } from 'mediabunny';
-import { soundDecodedHere } from './soundDecodedHere';
-import { createMediaFeed } from './createMediaFeed';
-import { createThroughputMeter } from './createThroughputMeter';
-import type { DeliveredFormat } from '@ValenceScreens/playback/attachShaka';
-import type { EngineStats } from './EngineStats';
-import type { EngineFault } from '@ValenceContracts/schemas/EngineFault';
-import { faultOf } from './faultOf';
+import { ALL_FORMATS, EncodedPacketSink, Input, UrlSource } from "mediabunny";
+import { soundDecodedHere } from "./soundDecodedHere";
+import { createMediaFeed } from "./createMediaFeed";
+import { createThroughputMeter } from "./createThroughputMeter";
+import type { DeliveredFormat } from "@ValenceScreens/playback/attachShaka";
+import type { EngineStats } from "./EngineStats";
+import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
+import { faultOf } from "./faultOf";
 
 const NEAR_THE_END_SECONDS = 0.25;
 
@@ -57,7 +57,7 @@ const attachRemux = async ({
   const throughput = createThroughputMeter();
   const input = new Input({
     source: new UrlSource(url, {
-      requestInit: { credentials: 'same-origin' },
+      requestInit: { credentials: "same-origin" },
       fetchFn: throughput.fetchFn,
     }),
     formats: ALL_FORMATS,
@@ -72,7 +72,7 @@ const attachRemux = async ({
   if (video === null || audio === null) {
     input.dispose();
 
-    throw new Error('The file has no picture and sound to repackage.');
+    throw new Error("The file has no picture and sound to repackage.");
   }
 
   const [pictureCodec, channels, sampleRate, isHdrFilm, container] = await Promise.all([
@@ -100,26 +100,26 @@ const attachRemux = async ({
 
     if (!feed.holds(at) && at < duration - NEAR_THE_END_SECONDS) {
       void feed.startAt(at).catch((error: Error | null) => {
-        fail(faultOf('seeking', error instanceof Error ? error : null));
+        fail(faultOf("seeking", error instanceof Error ? error : null));
       });
     }
   };
 
   await feed.startAt(startSeconds);
   element.currentTime = startSeconds;
-  element.addEventListener('seeking', onSeeking);
+  element.addEventListener("seeking", onSeeking);
 
   return {
     readDelivered: () => ({
       videoCodec: pictureCodec,
       audioCodec: feed.sound.parameter,
-      mimeType: 'video/mp4',
+      mimeType: "video/mp4",
       width: video.squarePixelWidth,
       height: video.squarePixelHeight,
       frameRate,
       bitrateKbps: feed.bitrateAt(element.currentTime),
-      audioSampleRate: feed.sound.kind === 'carried' ? sampleRate : 48_000,
-      audioChannels: feed.sound.kind === 'carried' ? channels : feed.sound.numberOfChannels,
+      audioSampleRate: feed.sound.kind === "carried" ? sampleRate : 48_000,
+      audioChannels: feed.sound.kind === "carried" ? channels : feed.sound.numberOfChannels,
     }),
 
     readEstimatedKbps: throughput.readKbps,
@@ -127,14 +127,14 @@ const attachRemux = async ({
     setBrightness: () => undefined,
 
     readEngine: () => ({
-      route: 'remux',
+      route: "remux",
       gpu: null,
       hdrSignal: null,
       isHdrFilm,
       filmPeakNits: null,
       container,
-      sound: feed.sound.kind === 'carried' ? 'carried' : feed.sound.codec,
-      soundChannels: feed.sound.kind === 'carried' ? channels : feed.sound.numberOfChannels,
+      sound: feed.sound.kind === "carried" ? "carried" : feed.sound.codec,
+      soundChannels: feed.sound.kind === "carried" ? channels : feed.sound.numberOfChannels,
       decodedFrames: 0,
       drawnFrames: 0,
       skippedFrames: 0,
@@ -143,7 +143,7 @@ const attachRemux = async ({
 
     detach: async () => {
       life.isOver = true;
-      element.removeEventListener('seeking', onSeeking);
+      element.removeEventListener("seeking", onSeeking);
       await feed.stop();
       input.dispose();
     },

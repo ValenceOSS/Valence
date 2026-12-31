@@ -1,12 +1,12 @@
-import { randomUUID } from 'node:crypto';
-import { and, count, desc, eq, inArray, isNull, lt, or } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
+import { randomUUID } from "node:crypto";
+import { and, count, desc, eq, inArray, isNull, lt, or } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
 import {
   DEFAULT_NOTIFICATION_PREFERENCE,
   NotificationEventSchema,
   NotificationPictureSchema,
   PhonePushSchema,
-} from '@ValenceContracts/schemas/Notification';
+} from "@ValenceContracts/schemas/Notification";
 import {
   notification,
   notificationPreference,
@@ -14,12 +14,12 @@ import {
   pushSubscription,
   user,
   viewerProfile,
-} from '#dialect/Schema';
-import { toIso } from '@ValenceCore/functions/toIso';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Notification } from '@ValenceContracts/schemas/Notification';
-import { keptSince } from './keptSince';
-import type { NotificationRecipient, NotificationStore } from './NotificationStore';
+} from "#dialect/Schema";
+import { toIso } from "@ValenceCore/functions/toIso";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Notification } from "@ValenceContracts/schemas/Notification";
+import { keptSince } from "./keptSince";
+import type { NotificationRecipient, NotificationStore } from "./NotificationStore";
 
 /**
  * Notifications and their read state, held in the database, along with the preferences saying which
@@ -116,7 +116,7 @@ const createDatabaseNotificationStore = (db: AnyValenceDatabase): NotificationSt
 
       return rows
         .filter((row) => {
-          const chosen = transport === 'inApp' ? row.inApp : row.push;
+          const chosen = transport === "inApp" ? row.inApp : row.push;
 
           return chosen ?? DEFAULT_NOTIFICATION_PREFERENCE[transport];
         })

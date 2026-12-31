@@ -1,20 +1,20 @@
 const SMALL_WORDS: ReadonlySet<string> = new Set([
-  'a',
-  'an',
-  'and',
-  'as',
-  'at',
-  'but',
-  'by',
-  'for',
-  'in',
-  'nor',
-  'of',
-  'on',
-  'or',
-  'the',
-  'to',
-  'with',
+  "a",
+  "an",
+  "and",
+  "as",
+  "at",
+  "but",
+  "by",
+  "for",
+  "in",
+  "nor",
+  "of",
+  "on",
+  "or",
+  "the",
+  "to",
+  "with",
 ]);
 
 /**
@@ -32,11 +32,11 @@ const readableTitle = (title: string): string => {
 
   return title
     .toLowerCase()
-    .split(' ')
+    .split(" ")
     .map((word, at) =>
       at > 0 && SMALL_WORDS.has(word) ? word : `${word.charAt(0).toUpperCase()}${word.slice(1)}`,
     )
-    .join(' ');
+    .join(" ");
 };
 
 export { readableTitle };

@@ -1,5 +1,5 @@
-import NetInfo from '@react-native-community/netinfo';
-import type { Reachability } from '@ValenceClient/platform/Platform.types';
+import NetInfo from "@react-native-community/netinfo";
+import type { Reachability } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Whether this television thinks it can reach anything at all.

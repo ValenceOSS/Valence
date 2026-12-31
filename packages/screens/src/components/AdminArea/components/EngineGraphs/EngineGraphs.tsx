@@ -1,15 +1,15 @@
-import { TrendChart } from '@ValenceLabs/graphs/components/TrendChart/TrendChart';
-import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { FormattedBytes } from '@ValenceScreens/components/FormattedBytes/FormattedBytes';
-import { t } from '@ValenceI18n/t';
-import type { EngineGraphsProps, EngineReading } from './EngineGraphs.types';
+import { TrendChart } from "@ValenceLabs/graphs/components/TrendChart/TrendChart";
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
+import { t } from "@ValenceI18n/t";
+import type { EngineGraphsProps, EngineReading } from "./EngineGraphs.types";
 
 const ENGINES = [
-  { key: 'render', label: t('screens.adminArea.engineGraphs.threeD') },
-  { key: 'copy', label: t('common.copy') },
-  { key: 'video', label: t('screens.adminArea.engineGraphs.video') },
-  { key: 'videoEnhance', label: t('screens.adminArea.engineGraphs.videoEnhance') },
+  { key: "render", label: t("screens.adminArea.engineGraphs.threeD") },
+  { key: "copy", label: t("common.copy") },
+  { key: "video", label: t("screens.adminArea.engineGraphs.video") },
+  { key: "videoEnhance", label: t("screens.adminArea.engineGraphs.videoEnhance") },
 ] as const satisfies readonly { key: keyof EngineReading; label: string }[];
 
 /**
@@ -35,7 +35,7 @@ const EngineGraphs = ({ history }: EngineGraphsProps) => {
   return (
     <div className="flex flex-col gap-2 px-2.5 pb-1 pt-1">
       <span className="block text-[13px] font-medium text-muted">
-        {t('screens.adminArea.engineGraphs.engines')}
+        {t("screens.adminArea.engineGraphs.engines")}
       </span>
 
       <div className="grid grid-cols-2 gap-3">
@@ -59,7 +59,7 @@ const EngineGraphs = ({ history }: EngineGraphsProps) => {
           <div className="col-span-2 flex min-w-0 flex-col gap-1">
             <span className="flex items-baseline justify-between gap-2 text-xs">
               <span className="truncate text-muted">
-                {t('screens.adminArea.engineGraphs.memoryOnTheCard')}
+                {t("screens.adminArea.engineGraphs.memoryOnTheCard")}
               </span>
               <span className="font-medium tabular-nums text-text">
                 <FormattedBytes bytes={latest?.memoryBytes ?? 0} />
@@ -68,17 +68,17 @@ const EngineGraphs = ({ history }: EngineGraphsProps) => {
             <TrendChart
               values={memory}
               ceiling={Math.max(...memory, 1) * 1.25}
-              label={t('screens.adminArea.engineGraphs.memoryOnTheCard')}
+              label={t("screens.adminArea.engineGraphs.memoryOnTheCard")}
             />
           </div>
         ) : null}
       </div>
 
-      <ListNote>{t('screens.adminArea.engineGraphs.onlyValencesOwnWork')}</ListNote>
+      <ListNote>{t("screens.adminArea.engineGraphs.onlyValencesOwnWork")}</ListNote>
     </div>
   );
 };
 
-EngineGraphs.displayName = 'EngineGraphs';
+EngineGraphs.displayName = "EngineGraphs";
 
 export { EngineGraphs };

@@ -1,9 +1,9 @@
-import { createHash } from 'node:crypto';
-import { createMiddleware } from 'hono/factory';
+import { createHash } from "node:crypto";
+import { createMiddleware } from "hono/factory";
 
 const JSON_TYPE = /^application\/(?:[\w.-]+\+)?json(?:[;\s]|$)/i;
 
-const ASKED_AGAIN = 'private, no-cache';
+const ASKED_AGAIN = "private, no-cache";
 
 const WEAKNESS = /^W\//;
 
@@ -26,30 +26,30 @@ const answerOnlyWhatChanged = () =>
     const answer = context.res;
 
     if (
-      context.req.method !== 'GET' ||
+      context.req.method !== "GET" ||
       answer.status !== 200 ||
-      answer.headers.has('ETag') ||
-      !JSON_TYPE.test(answer.headers.get('content-type') ?? '')
+      answer.headers.has("ETag") ||
+      !JSON_TYPE.test(answer.headers.get("content-type") ?? "")
     ) {
       return;
     }
 
     const body = await answer.text();
-    const tag = `W/"${createHash('sha1').update(body).digest('base64url')}"`;
-    const held = (context.req.header('if-none-match') ?? '')
-      .split(',')
-      .map((one) => one.trim().replace(WEAKNESS, ''));
+    const tag = `W/"${createHash("sha1").update(body).digest("base64url")}"`;
+    const held = (context.req.header("if-none-match") ?? "")
+      .split(",")
+      .map((one) => one.trim().replace(WEAKNESS, ""));
     const headers = new Headers(answer.headers);
 
-    headers.set('ETag', tag);
+    headers.set("ETag", tag);
 
-    if (!headers.has('Cache-Control')) {
-      headers.set('Cache-Control', ASKED_AGAIN);
+    if (!headers.has("Cache-Control")) {
+      headers.set("Cache-Control", ASKED_AGAIN);
     }
 
-    if (held.includes(tag.replace(WEAKNESS, ''))) {
-      headers.delete('content-type');
-      headers.delete('content-length');
+    if (held.includes(tag.replace(WEAKNESS, ""))) {
+      headers.delete("content-type");
+      headers.delete("content-length");
       context.res = new Response(null, { status: 304, headers });
 
       return;

@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Switch } from '@ValenceUI/Switch';
-import { RoleTile } from '@ValenceScreens/components/RoleTile/RoleTile';
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
-import { notify } from '@ValenceUI/notify';
-import { assignRole, removeRole } from '@ValenceClient/admin/fetchRoles';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { t } from '@ValenceI18n/t';
-import type { AccountRolesPageProps } from './AccountRolesPage.types';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { SettingList } from "@ValenceUI/SettingList";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { Switch } from "@ValenceUI/Switch";
+import { RoleTile } from "@ValenceScreens/components/RoleTile/RoleTile";
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
+import { notify } from "@ValenceUI/notify";
+import { assignRole, removeRole } from "@ValenceClient/admin/fetchRoles";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { t } from "@ValenceI18n/t";
+import type { AccountRolesPageProps } from "./AccountRolesPage.types";
 
 /**
  * Which roles somebody else's account holds, one switch each with the role's mark as the role editor
@@ -50,7 +50,7 @@ const AccountRolesPage = ({ accountId, name, roles, onChanged }: AccountRolesPag
   if (roles.length === 0) {
     return (
       <p className="text-sm text-text-muted">
-        {t('screens.adminArea.accountsPanel.thereAreNoRolesYet')}
+        {t("screens.adminArea.accountsPanel.thereAreNoRolesYet")}
       </p>
     );
   }
@@ -64,8 +64,8 @@ const AccountRolesPage = ({ accountId, name, roles, onChanged }: AccountRolesPag
             title={role.name}
             description={
               role.permissions.includes(ADMINISTRATOR)
-                ? t('common.everything')
-                : t('common.count.permissions', { count: role.permissions.length })
+                ? t("common.everything")
+                : t("common.count.permissions", { count: role.permissions.length })
             }
             icon={
               <RoleTile
@@ -75,7 +75,7 @@ const AccountRolesPage = ({ accountId, name, roles, onChanged }: AccountRolesPag
             }
           >
             <Switch
-              label={t('screens.adminArea.accountsPanel.whetherNameHoldsName2', {
+              label={t("screens.adminArea.accountsPanel.whetherNameHoldsName2", {
                 name,
                 name2: role.name,
               })}
@@ -93,6 +93,6 @@ const AccountRolesPage = ({ accountId, name, roles, onChanged }: AccountRolesPag
   );
 };
 
-AccountRolesPage.displayName = 'AccountRolesPage';
+AccountRolesPage.displayName = "AccountRolesPage";
 
 export { AccountRolesPage };

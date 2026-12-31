@@ -1,15 +1,15 @@
-import { useQuery } from '@tanstack/react-query';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useHasLinkedServers } from '@ValenceClient/linking/useHasLinkedServers';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useProfileSetting } from '@ValenceScreens/profiles/useProfileSetting';
-import { STILL_WATCHING_CHOICES } from '@ValenceClient/profiles/STILL_WATCHING_CHOICES';
-import { STILL_WATCHING_OFF } from '@ValenceContracts/schemas/StillWatching';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useHasLinkedServers } from "@ValenceClient/linking/useHasLinkedServers";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useProfileSetting } from "@ValenceScreens/profiles/useProfileSetting";
+import { STILL_WATCHING_CHOICES } from "@ValenceClient/profiles/STILL_WATCHING_CHOICES";
+import { STILL_WATCHING_OFF } from "@ValenceContracts/schemas/StillWatching";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What happens while the profile watching watches, wherever it does: how patient Valence is about
@@ -19,28 +19,28 @@ import { t } from '@ValenceI18n/t';
 const WhileWatchingRows = () => {
   const profile = useQuery(profileQueries.watching()).data ?? null;
   const keep = useProfileSetting();
-  const canShowOnScreen = useServerHas('playback.onScreen') === true;
-  const canSkipIntros = useServerHas('playback.skipsIntros') === true;
+  const canShowOnScreen = useServerHas("playback.onScreen") === true;
+  const canSkipIntros = useServerHas("playback.skipsIntros") === true;
   const hasLinkedServers = useHasLinkedServers();
 
   return (
     <>
       <ListRow
-        title={t('common.askIfYouAreStillWatching')}
-        description={t('screens.accountArea.short.stillWatching')}
+        title={t("common.askIfYouAreStillWatching")}
+        description={t("screens.accountArea.short.stillWatching")}
       >
         <ToggleGroup
           size="sm"
           fill
           className="w-64 max-w-full"
-          label={t('common.askIfYouAreStillWatching')}
+          label={t("common.askIfYouAreStillWatching")}
           value={
             profile === null || profile.askStillWatchingAfter === STILL_WATCHING_OFF
-              ? 'off'
+              ? "off"
               : profile.askStillWatchingAfter.toString()
           }
           onValueChange={(chosen) => {
-            keep({ askStillWatchingAfter: chosen === 'off' ? STILL_WATCHING_OFF : Number(chosen) });
+            keep({ askStillWatchingAfter: chosen === "off" ? STILL_WATCHING_OFF : Number(chosen) });
           }}
         >
           {STILL_WATCHING_CHOICES.map((one) => (
@@ -53,11 +53,11 @@ const WhileWatchingRows = () => {
 
       {hasLinkedServers ? (
         <ListRow
-          title={t('screens.accountArea.profileSettings.preferTheBestCopy')}
-          description={t('screens.accountArea.short.bestVersion')}
+          title={t("screens.accountArea.profileSettings.preferTheBestCopy")}
+          description={t("screens.accountArea.short.bestVersion")}
         >
           <Switch
-            label={t('screens.accountArea.profileSettings.preferTheBestCopy')}
+            label={t("screens.accountArea.profileSettings.preferTheBestCopy")}
             hideLabel
             checked={profile?.prefersBestCopy ?? false}
             disabled={profile === null}
@@ -70,11 +70,11 @@ const WhileWatchingRows = () => {
 
       {canSkipIntros ? (
         <ListRow
-          title={t('screens.accountArea.profileSettings.skipIntrosAutomatically')}
-          description={t('screens.accountArea.short.skipIntros')}
+          title={t("screens.accountArea.profileSettings.skipIntrosAutomatically")}
+          description={t("screens.accountArea.short.skipIntros")}
         >
           <Switch
-            label={t('screens.accountArea.profileSettings.skipIntrosAutomatically')}
+            label={t("screens.accountArea.profileSettings.skipIntrosAutomatically")}
             hideLabel
             checked={profile?.skipsIntros ?? false}
             disabled={profile === null}
@@ -87,11 +87,11 @@ const WhileWatchingRows = () => {
 
       {canShowOnScreen ? (
         <ListRow
-          title={t('common.whosOnScreen')}
-          description={t('common.whosOnScreen.showWhenPaused')}
+          title={t("common.whosOnScreen")}
+          description={t("common.whosOnScreen.showWhenPaused")}
         >
           <Switch
-            label={t('common.whosOnScreen')}
+            label={t("common.whosOnScreen")}
             hideLabel
             checked={profile?.showsOnScreen ?? true}
             disabled={profile === null}
@@ -105,6 +105,6 @@ const WhileWatchingRows = () => {
   );
 };
 
-WhileWatchingRows.displayName = 'WhileWatchingRows';
+WhileWatchingRows.displayName = "WhileWatchingRows";
 
 export { WhileWatchingRows };

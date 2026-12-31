@@ -1,5 +1,5 @@
-import { Platform } from 'react-native';
-import { totalMemory } from 'expo-device';
+import { Platform } from "react-native";
+import { totalMemory } from "expo-device";
 
 const ENOUGH_MEMORY = 5 * 1024 ** 3;
 
@@ -11,6 +11,6 @@ const ENOUGH_MEMORY = 5 * 1024 ** 3;
  * @returns Whether to play them.
  */
 const keepsUpWithPreviews = (): boolean =>
-  Platform.OS !== 'android' || (totalMemory ?? ENOUGH_MEMORY) >= ENOUGH_MEMORY;
+  Platform.OS !== "android" || (totalMemory ?? ENOUGH_MEMORY) >= ENOUGH_MEMORY;
 
 export { keepsUpWithPreviews };

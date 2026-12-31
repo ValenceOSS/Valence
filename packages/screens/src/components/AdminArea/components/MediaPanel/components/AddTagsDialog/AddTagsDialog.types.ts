@@ -1,4 +1,4 @@
-import type { BulkTarget, BulkTitleEditOutcome } from '@ValenceContracts/schemas/BulkTitleEdit';
+import type { BulkTarget, BulkTitleEditOutcome } from "@ValenceContracts/schemas/BulkTitleEdit";
 
 type AddTagsDialogProps = {
   targets: readonly BulkTarget[] | null;

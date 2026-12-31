@@ -1,14 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import * as Keyline from '@keyline-icons/react-native/fill';
-import { glyphFor } from '@ValenceSDK/surface/glyphFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PluginRowProps } from './PluginRow.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import * as Keyline from "@keyline-icons/react-native/fill";
+import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PluginRowProps } from "./PluginRow.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const PICTURE = 72;
 
@@ -19,15 +19,15 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
-  acted: { alignItems: 'center', flexDirection: 'row', gap: tokens.space.sm },
+  acted: { alignItems: "center", flexDirection: "row", gap: tokens.space.sm },
   actedRow: { flex: 1 },
   focused: { backgroundColor: tokens.colours.text, borderRadius: tokens.radii.lg },
   label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body },
   picture: { borderRadius: tokens.radii.sm, height: PICTURE, width: PICTURE },
   row: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: tokens.radii.lg,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: tokens.space.sm,
     paddingHorizontal: tokens.space.sm,
     paddingVertical: tokens.space.xs,
@@ -114,6 +114,6 @@ const PluginRow = ({ row, pluginId, onAct, isActing = false }: PluginRowProps) =
   );
 };
 
-PluginRow.displayName = 'PluginRow';
+PluginRow.displayName = "PluginRow";
 
 export { PluginRow };

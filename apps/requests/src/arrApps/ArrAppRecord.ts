@@ -1,7 +1,7 @@
-import type { ArrApp } from '@ValenceContracts/schemas/ArrApp';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
-type ArrAppRecord = Omit<ArrApp, 'hasApiKey'> & { apiKey: string };
+type ArrAppRecord = Omit<ArrApp, "hasApiKey"> & { apiKey: string };
 
 type ArrAppStore = RecordStore<ArrAppRecord>;
 

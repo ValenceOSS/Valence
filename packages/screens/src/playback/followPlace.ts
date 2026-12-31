@@ -68,10 +68,10 @@ const followPlace = (element: HTMLMediaElement, startSeconds: number): FollowedP
     place.atSeconds = element.currentTime;
   };
 
-  element.addEventListener('error', noteWhereRefused);
-  element.addEventListener('emptied', holdWhereItWas);
-  element.addEventListener('timeupdate', noteWhereItIs);
-  element.addEventListener('seeking', noteWhereItGoes);
+  element.addEventListener("error", noteWhereRefused);
+  element.addEventListener("emptied", holdWhereItWas);
+  element.addEventListener("timeupdate", noteWhereItIs);
+  element.addEventListener("seeking", noteWhereItGoes);
 
   return {
     read: () => place.atSeconds,
@@ -80,10 +80,10 @@ const followPlace = (element: HTMLMediaElement, startSeconds: number): FollowedP
       place.atSeconds = seconds;
     },
     stop: () => {
-      element.removeEventListener('error', noteWhereRefused);
-      element.removeEventListener('emptied', holdWhereItWas);
-      element.removeEventListener('timeupdate', noteWhereItIs);
-      element.removeEventListener('seeking', noteWhereItGoes);
+      element.removeEventListener("error", noteWhereRefused);
+      element.removeEventListener("emptied", holdWhereItWas);
+      element.removeEventListener("timeupdate", noteWhereItIs);
+      element.removeEventListener("seeking", noteWhereItGoes);
     },
   };
 };

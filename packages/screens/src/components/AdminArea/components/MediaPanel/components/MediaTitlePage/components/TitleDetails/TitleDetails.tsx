@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { TitleForm } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/TitleForm/TitleForm';
-import type { TitleDetailsProps } from './TitleDetails.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { TitleForm } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/TitleForm/TitleForm";
+import type { TitleDetailsProps } from "./TitleDetails.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A title's Details tab: reads the title's metadata, saying so while it does and why where it
@@ -19,15 +19,15 @@ import { t } from '@ValenceI18n/t';
 const TitleDetails = ({ mediaId, scope, onShowHistory, onFixMatch, after }: TitleDetailsProps) => {
   const metadata = useQuery(adminQueries.titleMetadata(mediaId, scope));
   if (metadata.isPending) {
-    return <Spinner center="area" size="sm" label={t('common.loading')} />;
+    return <Spinner center="area" size="sm" label={t("common.loading")} />;
   }
 
   if (metadata.isError) {
     return (
       <ErrorState
-        tryAgainLabel={t('common.tryAgain')}
+        tryAgainLabel={t("common.tryAgain")}
         size="compact"
-        title={t('screens.adminArea.titleDetails.theDetailsCouldNotBeRead')}
+        title={t("screens.adminArea.titleDetails.theDetailsCouldNotBeRead")}
         {...(metadata.error.message ? { detail: metadata.error.message } : {})}
         onTryAgain={() => {
           void metadata.refetch();
@@ -49,6 +49,6 @@ const TitleDetails = ({ mediaId, scope, onShowHistory, onFixMatch, after }: Titl
   );
 };
 
-TitleDetails.displayName = 'TitleDetails';
+TitleDetails.displayName = "TitleDetails";
 
 export { TitleDetails };

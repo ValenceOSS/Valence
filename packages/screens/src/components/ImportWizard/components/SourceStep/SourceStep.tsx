@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { connectImportSource } from '@ValenceClient/imports/connectImportSource';
-import { forgetImportSource } from '@ValenceClient/imports/forgetImportSource';
-import { MediaImportKindSchema } from '@ValenceContracts/schemas/MediaImport';
-import type { MediaImportKind } from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import type { SourceStepProps } from '@ValenceScreens/components/ImportWizard/components/SourceStep/SourceStep.types';
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { connectImportSource } from "@ValenceClient/imports/connectImportSource";
+import { forgetImportSource } from "@ValenceClient/imports/forgetImportSource";
+import { MediaImportKindSchema } from "@ValenceContracts/schemas/MediaImport";
+import type { MediaImportKind } from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import type { SourceStepProps } from "@ValenceScreens/components/ImportWizard/components/SourceStep/SourceStep.types";
 
 /**
  * The words that help somebody find what each kind of server asks for.
@@ -19,25 +19,25 @@ import type { SourceStepProps } from '@ValenceScreens/components/ImportWizard/co
  * @returns Its name, an example address, what its key is called and where to find it.
  */
 const wordsFor = (kind: MediaImportKind) =>
-  kind === 'plex'
+  kind === "plex"
     ? {
-        title: t('screens.importWizard.sourceStep.plex'),
-        address: t('screens.importWizard.sourceStep.plexAddressExample'),
-        key: t('screens.importWizard.sourceStep.plexToken'),
-        where: t('screens.importWizard.sourceStep.whereToFindAPlexToken'),
+        title: t("screens.importWizard.sourceStep.plex"),
+        address: t("screens.importWizard.sourceStep.plexAddressExample"),
+        key: t("screens.importWizard.sourceStep.plexToken"),
+        where: t("screens.importWizard.sourceStep.whereToFindAPlexToken"),
       }
-    : kind === 'emby'
+    : kind === "emby"
       ? {
-          title: t('screens.importWizard.sourceStep.emby'),
-          address: t('screens.importWizard.sourceStep.mediaBrowserAddressExample'),
-          key: t('common.aPIKey'),
-          where: t('screens.importWizard.sourceStep.whereToFindAnEmbyKey'),
+          title: t("screens.importWizard.sourceStep.emby"),
+          address: t("screens.importWizard.sourceStep.mediaBrowserAddressExample"),
+          key: t("common.aPIKey"),
+          where: t("screens.importWizard.sourceStep.whereToFindAnEmbyKey"),
         }
       : {
-          title: t('screens.importWizard.sourceStep.jellyfin'),
-          address: t('screens.importWizard.sourceStep.mediaBrowserAddressExample'),
-          key: t('common.aPIKey'),
-          where: t('screens.importWizard.sourceStep.whereToFindAJellyfinKey'),
+          title: t("screens.importWizard.sourceStep.jellyfin"),
+          address: t("screens.importWizard.sourceStep.mediaBrowserAddressExample"),
+          key: t("common.aPIKey"),
+          where: t("screens.importWizard.sourceStep.whereToFindAJellyfinKey"),
         };
 
 /**
@@ -49,9 +49,9 @@ const wordsFor = (kind: MediaImportKind) =>
  * @param onForgotten - Told when a connected server is forgotten.
  */
 const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
-  const [kind, setKind] = useState<MediaImportKind>('jellyfin');
-  const [url, setUrl] = useState('');
-  const [token, setToken] = useState('');
+  const [kind, setKind] = useState<MediaImportKind>("jellyfin");
+  const [url, setUrl] = useState("");
+  const [token, setToken] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
   const [isConnecting, setIsConnecting] = useState(false);
   const words = wordsFor(kind);
@@ -64,8 +64,8 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
 
     setIsConnecting(false);
 
-    if (answer.kind === 'refused') {
-      setProblem(answer.refusal?.message ?? t('error.common.thatCouldNotBeDone'));
+    if (answer.kind === "refused") {
+      setProblem(answer.refusal?.message ?? t("error.common.thatCouldNotBeDone"));
 
       return;
     }
@@ -76,12 +76,12 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
   return (
     <div className="flex flex-col gap-6">
       {sources.length === 0 ? null : (
-        <Card title={t('screens.importWizard.sourceStep.connectedBefore')}>
+        <Card title={t("screens.importWizard.sourceStep.connectedBefore")}>
           <ul className="flex flex-col gap-2">
             {sources.map((source) => (
               <li key={source.id} className="flex items-center justify-between gap-3">
                 <span className="min-w-0 truncate text-sm text-text">
-                  {t('screens.importWizard.sourceStep.nameAtAddress', {
+                  {t("screens.importWizard.sourceStep.nameAtAddress", {
                     name: source.name,
                     address: source.url,
                   })}
@@ -92,13 +92,13 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
                     variant="secondary"
                     onClick={() => {
                       void forgetImportSource(source.id).then((answer) => {
-                        if (answer.kind === 'answered') {
+                        if (answer.kind === "answered") {
                           onForgotten(source.id);
                         }
                       });
                     }}
                   >
-                    {t('common.forget')}
+                    {t("common.forget")}
                   </Button>
 
                   <Button
@@ -107,7 +107,7 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
                       onConnected(source);
                     }}
                   >
-                    {t('screens.importWizard.sourceStep.carryOn')}
+                    {t("screens.importWizard.sourceStep.carryOn")}
                   </Button>
                 </span>
               </li>
@@ -116,10 +116,10 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
         </Card>
       )}
 
-      <Card title={t('common.server')}>
+      <Card title={t("common.server")}>
         <div className="flex flex-col gap-4">
           <RadioGroup
-            label={t('screens.importWizard.sourceStep.whereIsEverythingNow')}
+            label={t("screens.importWizard.sourceStep.whereIsEverythingNow")}
             look="tiles"
             value={kind}
             onValueChange={(chosen) => {
@@ -130,23 +130,23 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
               }
             }}
           >
-            {(['jellyfin', 'emby', 'plex'] as const).map((one) => (
+            {(["jellyfin", "emby", "plex"] as const).map((one) => (
               <Radio
                 key={one}
                 value={one}
                 label={wordsFor(one).title}
                 description={
-                  one === 'plex'
-                    ? t('screens.importWizard.sourceStep.signsInWithPlexToken')
-                    : t('screens.importWizard.sourceStep.signsInWithApiKey')
+                  one === "plex"
+                    ? t("screens.importWizard.sourceStep.signsInWithPlexToken")
+                    : t("screens.importWizard.sourceStep.signsInWithApiKey")
                 }
               />
             ))}
           </RadioGroup>
 
           <Field
-            label={t('common.address')}
-            description={t('screens.importWizard.sourceStep.theAddressValenceCanReachItOn')}
+            label={t("common.address")}
+            description={t("screens.importWizard.sourceStep.theAddressValenceCanReachItOn")}
           >
             <Input
               type="url"
@@ -174,12 +174,12 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
             <Button
               variant="primary"
               loading={isConnecting}
-              disabled={url.trim() === '' || token.trim() === ''}
+              disabled={url.trim() === "" || token.trim() === ""}
               onClick={() => {
                 void connect();
               }}
             >
-              {t('common.connect')}
+              {t("common.connect")}
             </Button>
           </div>
         </div>
@@ -188,6 +188,6 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
   );
 };
 
-SourceStep.displayName = 'SourceStep';
+SourceStep.displayName = "SourceStep";
 
 export { SourceStep };

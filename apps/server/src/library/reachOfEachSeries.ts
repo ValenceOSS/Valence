@@ -1,5 +1,5 @@
-import type { SeriesReach } from '@ValenceServer/library/MetadataProvider';
-import type { Placement } from '@ValenceServer/library/placement/Placement.types';
+import type { SeriesReach } from "@ValenceServer/library/MetadataProvider";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 /**
  * How far each programme on disk reaches, by its folder: its furthest regular season, and the
@@ -9,7 +9,7 @@ import type { Placement } from '@ValenceServer/library/placement/Placement.types
  * @returns The reach of each programme's folder.
  */
 const reachOfEachSeries = (
-  placed: ReadonlyMap<string, Pick<Placement, 'episode' | 'extra'>>,
+  placed: ReadonlyMap<string, Pick<Placement, "episode" | "extra">>,
 ): Map<string, SeriesReach> => {
   const reaches = new Map<string, SeriesReach>();
 

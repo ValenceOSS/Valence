@@ -1,19 +1,19 @@
-import { calendarStateOfItem } from '@ValenceServer/calendar/calendarStateOfItem';
-import { episodeEntryId } from '@ValenceServer/calendar/episodeEntryId';
-import { catalogueTitleKey } from '@ValenceServer/calendar/catalogueTitleKey';
-import { isAskedFor } from '@ValenceContracts/functions/isAskedFor';
-import type { CatalogueArtwork } from '@ValenceServer/calendar/CatalogueArtwork';
-import type { CalendarEntry, CalendarRelease } from '@ValenceContracts/schemas/ReleaseCalendar';
-import type { MediaRequest, ReleaseDates } from '@ValenceContracts/schemas/MediaRequest';
+import { calendarStateOfItem } from "@ValenceServer/calendar/calendarStateOfItem";
+import { episodeEntryId } from "@ValenceServer/calendar/episodeEntryId";
+import { catalogueTitleKey } from "@ValenceServer/calendar/catalogueTitleKey";
+import { isAskedFor } from "@ValenceContracts/functions/isAskedFor";
+import type { CatalogueArtwork } from "@ValenceServer/calendar/CatalogueArtwork";
+import type { CalendarEntry, CalendarRelease } from "@ValenceContracts/schemas/ReleaseCalendar";
+import type { MediaRequest, ReleaseDates } from "@ValenceContracts/schemas/MediaRequest";
 
 const NO_STILLS: ReadonlyMap<string, string> = new Map();
 
 const NO_ARTWORK: ReadonlyMap<string, CatalogueArtwork> = new Map();
 
 const FILM_RELEASES: readonly (readonly [keyof ReleaseDates, CalendarRelease])[] = [
-  ['theatrical', 'cinema'],
-  ['digital', 'digital'],
-  ['physical', 'physical'],
+  ["theatrical", "cinema"],
+  ["digital", "digital"],
+  ["physical", "physical"],
 ];
 
 /**
@@ -40,14 +40,14 @@ const calendarEntriesOfRequests = (
   artwork: ReadonlyMap<string, CatalogueArtwork> = NO_ARTWORK,
 ): CalendarEntry[] =>
   requests.flatMap((request): CalendarEntry[] => {
-    if (request.approval === 'refused' || request.tmdbId === null) {
+    if (request.approval === "refused" || request.tmdbId === null) {
       return [];
     }
 
     const catalogueId = request.tmdbId.toString();
     const pictures = artwork.get(
       catalogueTitleKey({
-        kind: request.kind === 'film' ? 'movie' : 'tv',
+        kind: request.kind === "film" ? "movie" : "tv",
         externalId: catalogueId,
       }),
     );
@@ -56,17 +56,17 @@ const calendarEntriesOfRequests = (
       posterUrl: request.posterUrl,
       backdropUrl: pictures?.backdropUrl ?? null,
       logoUrl: pictures?.logoUrl ?? null,
-      source: 'request' as const,
+      source: "request" as const,
       requestedBy: isAskedFor(request) ? request.requestedBy : null,
     };
 
-    if (request.kind === 'film') {
+    if (request.kind === "film") {
       const film = request.items.find((item) => item.season === null);
-      const state = film === undefined ? 'wanted' : calendarStateOfItem(film.state);
+      const state = film === undefined ? "wanted" : calendarStateOfItem(film.state);
       const opens =
         request.mediaId === null
-          ? { kind: 'asking' as const, requestKind: request.kind, catalogueId }
-          : { kind: 'item' as const, mediaId: request.mediaId };
+          ? { kind: "asking" as const, requestKind: request.kind, catalogueId }
+          : { kind: "item" as const, mediaId: request.mediaId };
 
       return FILM_RELEASES.flatMap(([field, release]) => {
         const date = request.releaseDates[field];
@@ -88,14 +88,14 @@ const calendarEntriesOfRequests = (
       });
     }
 
-    if (request.kind !== 'series') {
+    if (request.kind !== "series") {
       return [];
     }
 
     const opens =
       request.mediaId === null
-        ? { kind: 'asking' as const, requestKind: request.kind, catalogueId }
-        : { kind: 'show' as const, showId: request.mediaId };
+        ? { kind: "asking" as const, requestKind: request.kind, catalogueId }
+        : { kind: "show" as const, showId: request.mediaId };
 
     return request.items.flatMap((item) => {
       const { season, episode, airDate } = item;
@@ -112,7 +112,7 @@ const calendarEntriesOfRequests = (
               ...shared,
               id: episodeEntryId(catalogueId, season, episode),
               date: airDate,
-              release: 'airs' as const,
+              release: "airs" as const,
               episode: {
                 seasonNumber: season,
                 episodeNumber: episode,

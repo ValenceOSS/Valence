@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { RefObject } from "react";
 
 const SCROLL_FRACTION = 0.85;
 
@@ -144,7 +144,7 @@ const usePagedScroller = <Element extends HTMLElement>(watching = 0): PagedScrol
       return;
     }
 
-    track.scrollTo({ left: Math.max(0, page * measureOf(track).step), behavior: 'smooth' });
+    track.scrollTo({ left: Math.max(0, page * measureOf(track).step), behavior: "smooth" });
   };
 
   return { trackRef, pages, ...edges, peek, behind, measure, scrollTo };

@@ -1,6 +1,6 @@
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { SentDownloadRecord } from '@ValenceRequests/downloads/SentDownloadRecord';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownloadRecord";
 
 type DownloadRules = {
   metadataForMs: number | null;
@@ -28,8 +28,8 @@ const roughly = (ms: number): Message => {
   const hours = ms / (60 * 60 * SECOND);
 
   return hours < 48
-    ? toMessage('common.count.hours', { count: Math.max(1, Math.round(hours)) })
-    : toMessage('common.count.days', { count: Math.round(hours / 24) });
+    ? toMessage("common.count.hours", { count: Math.max(1, Math.round(hours)) })
+    : toMessage("common.count.days", { count: Math.round(hours / 24) });
 };
 
 /**
@@ -80,15 +80,15 @@ const roughly = (ms: number): Message => {
 const judgeDownload = (
   download: Pick<
     SentDownloadRecord,
-    | 'protocol'
-    | 'state'
-    | 'problem'
-    | 'sizeBytes'
-    | 'doneBytes'
-    | 'sentAt'
-    | 'startedAt'
-    | 'updatedAt'
-    | 'wasPaused'
+    | "protocol"
+    | "state"
+    | "problem"
+    | "sizeBytes"
+    | "doneBytes"
+    | "sentAt"
+    | "startedAt"
+    | "updatedAt"
+    | "wasPaused"
   >,
   now: Date,
   rules: DownloadRules,
@@ -97,8 +97,8 @@ const judgeDownload = (
   const done = download.doneBytes ?? 0;
 
   if (
-    download.protocol === 'soulseek' &&
-    download.state === 'queued' &&
+    download.protocol === "soulseek" &&
+    download.state === "queued" &&
     !download.wasPaused &&
     done === 0 &&
     rules.metadataForMs !== null &&
@@ -106,42 +106,42 @@ const judgeDownload = (
   ) {
     return {
       isDoomed: true,
-      reason: toMessage('requests.downloads.judgeDownload.nobodyStartedSendingIt'),
+      reason: toMessage("requests.downloads.judgeDownload.nobodyStartedSendingIt"),
     };
   }
 
   if (
-    download.state === 'done' ||
-    download.state === 'paused' ||
-    download.state === 'processing' ||
-    download.state === 'queued' ||
+    download.state === "done" ||
+    download.state === "paused" ||
+    download.state === "processing" ||
+    download.state === "queued" ||
     download.wasPaused
   ) {
     return FINE;
   }
 
-  if (download.state === 'failed') {
-    return { isDoomed: true, reason: download.problem ?? toMessage('common.theDownloadFailed') };
+  if (download.state === "failed") {
+    return { isDoomed: true, reason: download.problem ?? toMessage("common.theDownloadFailed") };
   }
 
   const isWithoutMetadata =
-    download.protocol === 'torrent' &&
-    (download.state === 'metadata' || download.sizeBytes === null) &&
+    download.protocol === "torrent" &&
+    (download.state === "metadata" || download.sizeBytes === null) &&
     done === 0;
 
   if (isWithoutMetadata && rules.metadataForMs !== null && since >= rules.metadataForMs) {
     return {
       isDoomed: true,
-      reason: toMessage('requests.downloads.judgeDownload.itNeverGotItsFileList'),
+      reason: toMessage("requests.downloads.judgeDownload.itNeverGotItsFileList"),
     };
   }
 
-  if (download.state === 'stalled') {
+  if (download.state === "stalled") {
     return rules.stalledForMs !== null &&
       now.getTime() - Date.parse(download.updatedAt) >= rules.stalledForMs
       ? {
           isDoomed: true,
-          reason: toMessage('requests.downloads.judgeDownload.itStalledWithNobodyToFetch'),
+          reason: toMessage("requests.downloads.judgeDownload.itStalledWithNobodyToFetch"),
         }
       : FINE;
   }
@@ -173,7 +173,7 @@ const judgeDownload = (
     ? FINE
     : {
         isDoomed: true,
-        reason: toMessage('requests.downloads.judgeDownload.atTheRateItIsGoing', {
+        reason: toMessage("requests.downloads.judgeDownload.atTheRateItIsGoing", {
           wouldTake: roughly(wouldTake),
         }),
       };

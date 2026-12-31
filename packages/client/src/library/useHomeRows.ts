@@ -1,30 +1,30 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   keepPreviousData,
   useInfiniteQuery,
   useQueries,
   useQuery,
   useQueryClient,
-} from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { streamQueries } from '@ValenceClient/query/streamQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import { rowsFromPlugins } from '@ValenceClient/library/rowsFromPlugins';
-import { homeRows, MIN_ROW, ROW_LIMIT } from '@ValenceClient/library/homeRows';
-import { pickForYou } from '@ValenceClient/library/pickForYou';
-import { tasteOf } from '@ValenceClient/library/tasteOf';
-import { carryingOn } from '@ValenceClient/library/carryingOn';
-import { seasonOn } from '@ValenceClient/library/seasonOn';
-import { railOpensOf } from '@ValenceClient/library/railOpensOf';
-import { isOnContinueWatching } from '@ValenceContracts/schemas/WatchProgress';
-import { addedAtMs } from '@ValenceCore/functions/addedAtMs';
-import type { MediaPage, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ListItemsOptions } from '@ValenceClient/library/fetchLibrary';
-import type { Rail } from '@ValenceClient/library/groupIntoRails';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import { shelfTitle } from '@ValenceClient/library/shelfTitle';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
+} from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { streamQueries } from "@ValenceClient/query/streamQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import { rowsFromPlugins } from "@ValenceClient/library/rowsFromPlugins";
+import { homeRows, MIN_ROW, ROW_LIMIT } from "@ValenceClient/library/homeRows";
+import { pickForYou } from "@ValenceClient/library/pickForYou";
+import { tasteOf } from "@ValenceClient/library/tasteOf";
+import { carryingOn } from "@ValenceClient/library/carryingOn";
+import { seasonOn } from "@ValenceClient/library/seasonOn";
+import { railOpensOf } from "@ValenceClient/library/railOpensOf";
+import { isOnContinueWatching } from "@ValenceContracts/schemas/WatchProgress";
+import { addedAtMs } from "@ValenceCore/functions/addedAtMs";
+import type { MediaPage, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ListItemsOptions } from "@ValenceClient/library/fetchLibrary";
+import type { Rail } from "@ValenceClient/library/groupIntoRails";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
+import { shelfTitle } from "@ValenceClient/library/shelfTitle";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
 
 const FIRST_GENRES = 6;
 
@@ -40,7 +40,7 @@ const ENCORE_BATCH = 12;
 
 const ENCORE_REACH = 20;
 
-const ENCORE_ORDERS = ['newest', 'title'] as const;
+const ENCORE_ORDERS = ["newest", "title"] as const;
 
 const RESUMING_READ = ROW_LIMIT * 2;
 
@@ -65,7 +65,7 @@ const NOTHING: readonly MediaSummary[] = [];
 type Encore = {
   at: number;
   genre: string;
-  order: 'newest' | 'title' | null;
+  order: "newest" | "title" | null;
   decade: number | null;
   page: number;
 };
@@ -131,10 +131,10 @@ const encoreAsked = ({
   order,
   decade,
   page,
-}: Pick<Encore, 'genre' | 'order' | 'decade' | 'page'>): ListItemsOptions => ({
+}: Pick<Encore, "genre" | "order" | "decade" | "page">): ListItemsOptions => ({
   genre,
   limit: ROW_LIMIT,
-  ...(order === null ? { order: 'rated' as const } : { order }),
+  ...(order === null ? { order: "rated" as const } : { order }),
   ...(decade === null ? {} : { yearFrom: decade, yearTo: decade + DECADE_SPAN }),
   ...(page === 0 ? {} : { offset: page * ROW_LIMIT }),
 });
@@ -299,7 +299,7 @@ const useHomeRows = (
         rating.mediaId !== null && rating.stars >= LIKED_STARS ? [rating.mediaId] : [],
       ),
   });
-  const hasShelves = useServerHas('library.homeShelves') === true;
+  const hasShelves = useServerHas("library.homeShelves") === true;
   const facets = useQuery({ ...libraryQueries.facets(), enabled: canAsk && !hasShelves });
 
   const resumingIds = useMemo(
@@ -331,7 +331,7 @@ const useHomeRows = (
     setHasDrawn(false);
   }
 
-  const hasStreams = useServerHas('streams.fromSources');
+  const hasStreams = useServerHas("streams.fromSources");
   const streamed = useQuery(streamQueries.library(canAsk && hasStreams === true));
   const viewable = useMemo(
     () => (streamed.data === undefined ? watchable : [...watchable, streamed.data]),
@@ -344,17 +344,17 @@ const useHomeRows = (
     placeholderData: keepPreviousData,
   });
 
-  const hasUpNext = useServerHas('library.upNext');
+  const hasUpNext = useServerHas("library.upNext");
   const upNext = useQuery({ ...viewingQueries.upNext(), enabled: canAsk && hasUpNext === true });
 
-  const hasLikeness = useServerHas('library.likeness');
+  const hasLikeness = useServerHas("library.likeness");
   const because = useQuery(viewingQueries.becauseYouWatched(canAsk && hasLikeness === true));
 
-  const hasPicking = useServerHas('library.pickedForYou') === true;
+  const hasPicking = useServerHas("library.pickedForYou") === true;
   const picking = useQuery(libraryQueries.pickedForYou(ROW_LIMIT, canAsk && hasPicking));
 
   const [season] = useState(() => seasonOn(new Date()));
-  const hasSeasons = useServerHas('library.seasonalFilms') === true;
+  const hasSeasons = useServerHas("library.seasonalFilms") === true;
   const festive = useQuery(libraryQueries.seasonalFilms(season, ROW_LIMIT, canAsk && hasSeasons));
 
   const liked = useQuery({
@@ -363,10 +363,10 @@ const useHomeRows = (
     placeholderData: keepPreviousData,
   });
 
-  const recent = useQuery(rowOf({ order: 'newest', limit: ROW_LIMIT }));
+  const recent = useQuery(rowOf({ order: "newest", limit: ROW_LIMIT }));
 
   const acclaimed = useQuery(
-    rowOf({ minRating: ACCLAIMED_FROM, order: 'newest', limit: ROW_LIMIT }),
+    rowOf({ minRating: ACCLAIMED_FROM, order: "newest", limit: ROW_LIMIT }),
   );
 
   const isLikedRead =
@@ -399,7 +399,7 @@ const useHomeRows = (
   const genres = useMemo(() => everyGenre.slice(0, genreLimit), [everyGenre, genreLimit]);
 
   const genreQueries = useMemo(
-    () => genres.map((genre) => countedRowOf({ genre, order: 'rated', limit: ROW_LIMIT })),
+    () => genres.map((genre) => countedRowOf({ genre, order: "rated", limit: ROW_LIMIT })),
     [genres, countedRowOf],
   );
 
@@ -419,7 +419,7 @@ const useHomeRows = (
   const decadeQueries = useMemo(
     () =>
       decades.map((decade) =>
-        rowOf({ yearFrom: decade, yearTo: decade + DECADE_SPAN, order: 'rated', limit: ROW_LIMIT }),
+        rowOf({ yearFrom: decade, yearTo: decade + DECADE_SPAN, order: "rated", limit: ROW_LIMIT }),
       ),
     [decades, rowOf],
   );
@@ -435,7 +435,7 @@ const useHomeRows = (
   const aheadQueries = useMemo(
     () => [
       ...everyGenre.slice(genreLimit, genreLimit + GENRE_BATCH * BATCHES_AHEAD).map((genre) => ({
-        ...countedRowOf({ genre, order: 'rated', limit: ROW_LIMIT }),
+        ...countedRowOf({ genre, order: "rated", limit: ROW_LIMIT }),
         enabled: canAsk && areGenresSettled,
       })),
       ...(everyGenre.length > genreLimit
@@ -446,7 +446,7 @@ const useHomeRows = (
               ...rowOf({
                 yearFrom: decade,
                 yearTo: decade + DECADE_SPAN,
-                order: 'rated',
+                order: "rated",
                 limit: ROW_LIMIT,
               }),
               enabled: canAsk && areGenresSettled && areDecadesSettled,
@@ -480,15 +480,15 @@ const useHomeRows = (
 
   const pagesKey = genres
     .map((genre, at) =>
-      [genre, Math.ceil((byGenre[at]?.total ?? 0) / ROW_LIMIT).toString()].join('\t'),
+      [genre, Math.ceil((byGenre[at]?.total ?? 0) / ROW_LIMIT).toString()].join("\t"),
     )
-    .join('\n');
+    .join("\n");
 
   const pagesOf = useMemo(
     () =>
       new Map(
-        pagesKey.split('\n').map((line) => {
-          const [genre = '', pages = '0'] = line.split('\t');
+        pagesKey.split("\n").map((line) => {
+          const [genre = "", pages = "0"] = line.split("\t");
 
           return [genre, Number(pages)] as const;
         }),
@@ -535,7 +535,7 @@ const useHomeRows = (
           return false;
         }
 
-        const key = [one.genre, one.order, one.decade, one.page].join(' ');
+        const key = [one.genre, one.order, one.decade, one.page].join(" ");
 
         if (seen.has(key)) {
           return false;
@@ -619,7 +619,7 @@ const useHomeRows = (
     combine: () => null,
   });
 
-  const hasPluginRows = useServerHas('plugins.homeRows');
+  const hasPluginRows = useServerHas("plugins.homeRows");
   const fromPlugins = useQuery({
     ...pluginQueries.homeRows(),
     enabled: canAsk && hasPluginRows === true,
@@ -629,7 +629,7 @@ const useHomeRows = (
     const leanings = new Set(taste.slice(0, TASTE_DEPTH));
     const candidates = hasShelves
       ? shelves.flatMap((one) =>
-          one.kind === 'genre' && one.genre !== null && leanings.has(one.genre)
+          one.kind === "genre" && one.genre !== null && leanings.has(one.genre)
             ? one.items
             : NOTHING,
         )
@@ -741,7 +741,7 @@ const useHomeRows = (
       (one) => !one.isLoading && !one.isPlaceholderData,
     );
 
-  if (isEveryRowRead && [...readFrom].sort().join(' ') !== [...watchable].sort().join(' ')) {
+  if (isEveryRowRead && [...readFrom].sort().join(" ") !== [...watchable].sort().join(" ")) {
     setReadFrom(watchable);
   }
 

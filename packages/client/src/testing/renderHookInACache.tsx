@@ -1,6 +1,6 @@
-import { renderHook } from '@testing-library/react';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import type { RenderHookOptions, RenderHookResult } from '@testing-library/react';
+import { renderHook } from "@testing-library/react";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import type { RenderHookOptions, RenderHookResult } from "@testing-library/react";
 
 /**
  * Runs a hook that asks the cache questions, inside a cache of its own.

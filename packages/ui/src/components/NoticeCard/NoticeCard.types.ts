@@ -1,11 +1,11 @@
-type NoticeTone = 'info' | 'worked' | 'failed' | 'working' | 'warning';
+type NoticeTone = "info" | "worked" | "failed" | "working" | "warning";
 
 type NoticeCountdown = {
   seconds: number;
   lead?: string;
 };
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type NoticeCardProps = {
   tone: NoticeTone;

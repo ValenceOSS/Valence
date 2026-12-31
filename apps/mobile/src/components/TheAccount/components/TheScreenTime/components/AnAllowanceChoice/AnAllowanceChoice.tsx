@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ChevronsUpDown } from '@keyline-icons/react-native';
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { ADurationWheels } from '@ValenceMobile/components/ADurationWheels/ADurationWheels';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AnAllowanceChoiceProps } from './AnAllowanceChoice.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ChevronsUpDown } from "@keyline-icons/react-native";
+import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
+import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { ADurationWheels } from "@ValenceMobile/components/ADurationWheels/ADurationWheels";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AnAllowanceChoiceProps } from "./AnAllowanceChoice.types";
+import { t } from "@ValenceI18n/t";
 
 const MOST_HOURS = 24;
 
@@ -17,10 +17,10 @@ const FIRST = 60;
 
 const styles = StyleSheet.create({
   button: { flex: 1 },
-  buttons: { flexDirection: 'row', gap: 8 },
+  buttons: { flexDirection: "row", gap: 8 },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 6,
     minHeight: 52,
     paddingHorizontal: 16,
@@ -44,7 +44,7 @@ const AnAllowanceChoice = ({ title, value, onChange }: AnAllowanceChoiceProps) =
   const colours = useTheColours();
   const [isOpen, setIsOpen] = useState(false);
   const [chosen, setChosen] = useState(value ?? FIRST);
-  const said = value === null ? t('common.noLimit') : hoursInWords(value / 60);
+  const said = value === null ? t("common.noLimit") : hoursInWords(value / 60);
 
   const keep = (minutes: number | null) => {
     setIsOpen(false);
@@ -92,7 +92,7 @@ const AnAllowanceChoice = ({ title, value, onChange }: AnAllowanceChoiceProps) =
                   keep(null);
                 }}
               >
-                {t('common.noLimit')}
+                {t("common.noLimit")}
               </Button>
             </View>
             <View style={styles.button}>
@@ -103,7 +103,7 @@ const AnAllowanceChoice = ({ title, value, onChange }: AnAllowanceChoiceProps) =
                   keep(chosen);
                 }}
               >
-                {t('common.done')}
+                {t("common.done")}
               </Button>
             </View>
           </View>
@@ -113,6 +113,6 @@ const AnAllowanceChoice = ({ title, value, onChange }: AnAllowanceChoiceProps) =
   );
 };
 
-AnAllowanceChoice.displayName = 'AnAllowanceChoice';
+AnAllowanceChoice.displayName = "AnAllowanceChoice";
 
 export { AnAllowanceChoice };

@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { theBrowserAudio } from '@ValenceScreens/music/theBrowserAudio';
-import type { ListeningFiles } from '@ValenceClient/platform/Platform.types';
-import { t } from '@ValenceI18n/t';
+import { z } from "zod";
+import { theBrowserAudio } from "@ValenceScreens/music/theBrowserAudio";
+import type { ListeningFiles } from "@ValenceClient/platform/Platform.types";
+import { t } from "@ValenceI18n/t";
 
 const OutcomeSchema = z
   .object({ bytes: z.number(), isComplete: z.boolean(), failure: z.string().nullable() })
-  .catch({ bytes: 0, isComplete: false, failure: t('common.downloadFailed') });
+  .catch({ bytes: 0, isComplete: false, failure: t("common.downloadFailed") });
 
 const ProgressSchema = z.object({
   name: z.string(),

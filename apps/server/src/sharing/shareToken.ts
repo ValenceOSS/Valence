@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from "node:crypto";
 
 const TOKEN_BYTES = 32;
 
@@ -9,7 +9,7 @@ const TOKEN_BYTES = 32;
  *
  * @returns The token, in the form it is given to whoever creates the share.
  */
-const makeShareToken = (): string => randomBytes(TOKEN_BYTES).toString('base64url');
+const makeShareToken = (): string => randomBytes(TOKEN_BYTES).toString("base64url");
 
 /**
  * Hashes a share token for storage. Stored hashed like any other credential: a database somebody has
@@ -19,6 +19,6 @@ const makeShareToken = (): string => randomBytes(TOKEN_BYTES).toString('base64ur
  * @param token - The token as it travels in a link.
  * @returns Its hash, as stored.
  */
-const hashShareToken = (token: string): string => createHash('sha256').update(token).digest('hex');
+const hashShareToken = (token: string): string => createHash("sha256").update(token).digest("hex");
 
 export { makeShareToken, hashShareToken };

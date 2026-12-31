@@ -1,17 +1,17 @@
-import { randomUUID } from 'node:crypto';
-import { eq } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { isDeadlock } from '@ValenceDatabase/isDeadlock';
-import { isUniqueViolation } from '@ValenceDatabase/isUniqueViolation';
-import { ownerKeyOf } from '@ValenceServer/calendarFeed/ownerKeyOf';
-import { calendarFeed } from '#dialect/Schema';
-import { openSecret } from '@ValenceServer/plugins/openSecret';
-import { sealSecret } from '@ValenceServer/plugins/sealSecret';
-import { hashShareToken, makeShareToken } from '@ValenceServer/sharing/shareToken';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { CalendarFeed } from '@ValenceContracts/schemas/CalendarFeed';
-import type { CalendarFeedOwner } from '@ValenceServer/calendarFeed/CalendarFeedOwner';
-import type { CalendarFeedService } from '@ValenceServer/calendarFeed/CalendarFeedService';
+import { randomUUID } from "node:crypto";
+import { eq } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { isDeadlock } from "@ValenceDatabase/isDeadlock";
+import { isUniqueViolation } from "@ValenceDatabase/isUniqueViolation";
+import { ownerKeyOf } from "@ValenceServer/calendarFeed/ownerKeyOf";
+import { calendarFeed } from "#dialect/Schema";
+import { openSecret } from "@ValenceServer/plugins/openSecret";
+import { sealSecret } from "@ValenceServer/plugins/sealSecret";
+import { hashShareToken, makeShareToken } from "@ValenceServer/sharing/shareToken";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { CalendarFeed } from "@ValenceContracts/schemas/CalendarFeed";
+import type { CalendarFeedOwner } from "@ValenceServer/calendarFeed/CalendarFeedOwner";
+import type { CalendarFeedService } from "@ValenceServer/calendarFeed/CalendarFeedService";
 
 /**
  * The links people subscribe to the release calendar by, held in the database: one for each person,

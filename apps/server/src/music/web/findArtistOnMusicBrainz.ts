@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { quotedForMusicBrainz } from './quotedForMusicBrainz';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { quotedForMusicBrainz } from "./quotedForMusicBrainz";
+import type { MusicWeb } from "./createMusicWeb";
 
 const SURE_ENOUGH = 90;
 

@@ -1,8 +1,8 @@
-import { customType } from 'drizzle-orm/mysql-core';
-import type { SQL } from 'drizzle-orm';
+import { customType } from "drizzle-orm/mysql-core";
+import type { SQL } from "drizzle-orm";
 
 const READ_PAST_ACCENTS = customType<{ data: string; driverData: string }>({
-  dataType: () => 'mediumtext character set utf8mb4 collate utf8mb4_unicode_520_ci',
+  dataType: () => "mediumtext character set utf8mb4 collate utf8mb4_unicode_520_ci",
 });
 
 /**
@@ -14,6 +14,6 @@ const READ_PAST_ACCENTS = customType<{ data: string; driverData: string }>({
  * @returns The column builder.
  */
 const searchCopy = <N extends string>(name: N, copy: SQL) =>
-  READ_PAST_ACCENTS(name).generatedAlwaysAs(copy, { mode: 'stored' });
+  READ_PAST_ACCENTS(name).generatedAlwaysAs(copy, { mode: "stored" });
 
 export { searchCopy };

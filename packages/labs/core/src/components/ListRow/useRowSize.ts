@@ -1,5 +1,5 @@
-import { useContext } from 'react';
-import { ListRowAnswerContext } from './ListRowAnswerContext';
+import { useContext } from "react";
+import { ListRowAnswerContext } from "./ListRowAnswerContext";
 
 /**
  * The size a control stands at: as asked, except that a small one answering a ListRow stands at
@@ -7,10 +7,10 @@ import { ListRowAnswerContext } from './ListRowAnswerContext';
  *
  * @param size - The size the control was asked for.
  */
-const useRowSize = <Size extends string>(size: Size): Size | 'md' => {
+const useRowSize = <Size extends string>(size: Size): Size | "md" => {
   const isAnswering = useContext(ListRowAnswerContext);
 
-  return isAnswering && size === 'sm' ? 'md' : size;
+  return isAnswering && size === "sm" ? "md" : size;
 };
 
 export { useRowSize };

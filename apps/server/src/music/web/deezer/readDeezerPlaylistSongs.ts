@@ -1,15 +1,15 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the name Deezer's editors go by, matched against what it sends */
-import { z } from 'zod';
-import { DeezerTrackSchema } from '@ValenceServer/music/web/deezer/DeezerTrackSchema';
-import { songOfDeezerTrack } from '@ValenceServer/music/web/deezer/songOfDeezerTrack';
-import type { DeezerSong } from '@ValenceServer/music/web/deezer/DeezerSong';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { DeezerTrackSchema } from "@ValenceServer/music/web/deezer/DeezerTrackSchema";
+import { songOfDeezerTrack } from "@ValenceServer/music/web/deezer/songOfDeezerTrack";
+import type { DeezerSong } from "@ValenceServer/music/web/deezer/DeezerSong";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const ENOUGH_TRACKS = 20;
 
 const LOOKED_THROUGH = 25;
 
-const EDITORS = 'deezer';
+const EDITORS = "deezer";
 
 const FoundSchema = z.object({
   data: z

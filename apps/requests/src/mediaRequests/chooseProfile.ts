@@ -1,7 +1,7 @@
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { isForLibrary } from '@ValenceContracts/functions/profilesOnOffer';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { isForLibrary } from "@ValenceContracts/functions/profilesOnOffer";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * The quality profile a request is judged by: the one chosen for it, or else the one its library
@@ -17,10 +17,10 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  * @returns The profile, or null where there is none for it.
  */
 const chooseProfile = (
-  request: Pick<MediaRequestRecord, 'kind' | 'profileId' | 'libraryId'>,
+  request: Pick<MediaRequestRecord, "kind" | "profileId" | "libraryId">,
   profiles: readonly QualityProfile[],
 ): QualityProfile | null => {
-  const kind = isMusicRequest(request.kind) ? 'music' : 'video';
+  const kind = isMusicRequest(request.kind) ? "music" : "video";
   const fitting = profiles.filter((profile) => profile.kind === kind);
 
   return (

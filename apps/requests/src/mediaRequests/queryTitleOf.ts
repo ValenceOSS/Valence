@@ -9,9 +9,9 @@
  */
 const queryTitleOf = (title: string): string =>
   title
-    .replace(/["|()[\]{}]/g, ' ')
-    .replace(/(?<![\p{Letter}\p{Number}])[-–—]+|[-–—]+(?![\p{Letter}\p{Number}])/gu, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/["|()[\]{}]/g, " ")
+    .replace(/(?<![\p{Letter}\p{Number}])[-–—]+|[-–—]+(?![\p{Letter}\p{Number}])/gu, " ")
+    .replace(/\s+/g, " ")
     .trim();
 
 export { queryTitleOf };

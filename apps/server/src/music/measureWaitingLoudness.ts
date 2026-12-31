@@ -1,8 +1,8 @@
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import { albumGainOf } from '@ValenceServer/music/albumGainOf';
-import type { MeasuredTrack } from '@ValenceServer/music/albumGainOf';
-import { REPLAYGAIN_REFERENCE_LUFS } from '@ValenceServer/music/REPLAYGAIN_REFERENCE_LUFS';
-import type { MeasuredLoudness } from '@ValenceServer/transcoder/TranscoderClient';
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import { albumGainOf } from "@ValenceServer/music/albumGainOf";
+import type { MeasuredTrack } from "@ValenceServer/music/albumGainOf";
+import { REPLAYGAIN_REFERENCE_LUFS } from "@ValenceServer/music/REPLAYGAIN_REFERENCE_LUFS";
+import type { MeasuredLoudness } from "@ValenceServer/transcoder/TranscoderClient";
 
 type WaitingTrack = { id: string; path: string };
 

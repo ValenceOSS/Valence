@@ -1,49 +1,49 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { t } from '@ValenceI18n/t';
-import { randomUUID } from 'node:crypto';
-import { rm, stat } from 'node:fs/promises';
-import { basename, dirname } from 'node:path';
-import { and, asc, count, eq, inArray, isNotNull, ne, notInArray, or } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { estimateReencodeBytes } from '@ValenceCore/functions/estimateReencodeBytes';
-import { planReencodeSpec } from '@ValenceCore/functions/planReencodeSpec';
-import { renditionLabel } from '@ValenceCore/functions/renditionLabel';
-import { MonitorDisksSchema } from '@ValenceServer/maintenance/DiskUse';
-import { mediaItem, mediaRendition, reencodeRequest } from '#dialect/Schema';
-import { RenditionSchema } from '@ValenceContracts/schemas/Rendition';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { t } from "@ValenceI18n/t";
+import { randomUUID } from "node:crypto";
+import { rm, stat } from "node:fs/promises";
+import { basename, dirname } from "node:path";
+import { and, asc, count, eq, inArray, isNotNull, ne, notInArray, or } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { estimateReencodeBytes } from "@ValenceCore/functions/estimateReencodeBytes";
+import { planReencodeSpec } from "@ValenceCore/functions/planReencodeSpec";
+import { renditionLabel } from "@ValenceCore/functions/renditionLabel";
+import { MonitorDisksSchema } from "@ValenceServer/maintenance/DiskUse";
+import { mediaItem, mediaRendition, reencodeRequest } from "#dialect/Schema";
+import { RenditionSchema } from "@ValenceContracts/schemas/Rendition";
 import {
   REENCODES_STILL_TO_BE_WRITTEN,
   REENCODES_UNDER_WAY,
   ReencodeSchema,
   ReencodeSettingsSchema,
-} from '@ValenceContracts/schemas/Reencode';
-import { MediaFactsSchema } from './MediaFacts';
-import { canWriteInto } from './canWriteInto';
-import { factsFromProbe } from './factsFromProbe';
-import { freeBytesOn } from './freeBytesOn';
-import { keptCopyPathFor } from './keptCopyPathFor';
-import { reencodePathsFor } from './reencodePathsFor';
-import { refuseReencode } from './refuseReencode';
-import { restoreOriginal } from './restoreOriginal';
-import { swapIntoPlace } from './swapIntoPlace';
-import type { MediaFacts } from './MediaFacts';
-import type { ReencodeService } from './ReencodeService';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
+} from "@ValenceContracts/schemas/Reencode";
+import { MediaFactsSchema } from "./MediaFacts";
+import { canWriteInto } from "./canWriteInto";
+import { factsFromProbe } from "./factsFromProbe";
+import { freeBytesOn } from "./freeBytesOn";
+import { keptCopyPathFor } from "./keptCopyPathFor";
+import { reencodePathsFor } from "./reencodePathsFor";
+import { refuseReencode } from "./refuseReencode";
+import { restoreOriginal } from "./restoreOriginal";
+import { swapIntoPlace } from "./swapIntoPlace";
+import type { MediaFacts } from "./MediaFacts";
+import type { ReencodeService } from "./ReencodeService";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type {
   Reencode,
   ReencodeCandidate,
   ReencodeOrigin,
   ReencodeSettings,
-} from '@ValenceContracts/schemas/Reencode';
-import type { Rendition } from '@ValenceContracts/schemas/Rendition';
+} from "@ValenceContracts/schemas/Reencode";
+import type { Rendition } from "@ValenceContracts/schemas/Rendition";
 import type {
   Transcoder,
   TranscoderCapabilities,
-} from '@ValenceServer/transcoder/TranscoderClient';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
+} from "@ValenceServer/transcoder/TranscoderClient";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
 
 const SAMPLE_SECONDS = 60;
 
@@ -80,7 +80,7 @@ type CreateDatabaseReencodeServiceOptions = {
 
 type RequestRow = typeof reencodeRequest.$inferSelect;
 
-type EncodeOutcome = 'done' | 'deferred';
+type EncodeOutcome = "done" | "deferred";
 
 type WhereItGoes = {
   directory: string;
@@ -114,7 +114,7 @@ const whereItGoes = (
   settings: ReencodeSettings,
   requestId: string,
 ): WhereItGoes => {
-  if (settings.mode === 'keep') {
+  if (settings.mode === "keep") {
     return keptCopyPathFor({
       libraryPath: subject.libraryPath,
       originalPath: subject.path,
@@ -142,7 +142,7 @@ const applicableTo = (settings: ReencodeSettings): ReencodeSettings => {
   const ceiling =
     settings.maxBitrateKbps === undefined ? {} : { maxBitrateKbps: settings.maxBitrateKbps };
 
-  if (mode !== 'keep') {
+  if (mode !== "keep") {
     return { mode, quality, videoCodec, audio, ...ceiling };
   }
 
@@ -186,7 +186,7 @@ const settingsOf = (row: RequestRow): ReencodeSettings =>
     audio: row.audio,
     ...(row.container === null ? {} : { container: row.container }),
     ...(row.maxBitrateKbps === null ? {} : { maxBitrateKbps: row.maxBitrateKbps }),
-    ...(row.mode === 'keep' ? { placement: row.placement } : {}),
+    ...(row.mode === "keep" ? { placement: row.placement } : {}),
   });
 
 /**
@@ -267,7 +267,7 @@ const createDatabaseReencodeService = ({
     const rows = await db
       .select({ counted: count() })
       .from(reencodeRequest)
-      .where(eq(reencodeRequest.state, 'awaitingReview'));
+      .where(eq(reencodeRequest.state, "awaitingReview"));
 
     return rows[0]?.counted ?? 0;
   };
@@ -318,12 +318,12 @@ const createDatabaseReencodeService = ({
 
       subjects.set(mediaId, found);
 
-      const { directory, output } = whereItGoes(found, settings, 'probe');
+      const { directory, output } = whereItGoes(found, settings, "probe");
       const known = writable.get(directory) ?? (await canWriteInto(directory));
 
       writable.set(directory, known);
 
-      const isBeside = settings.mode === 'keep' && settings.placement === 'beside';
+      const isBeside = settings.mode === "keep" && settings.placement === "beside";
       const isOccupied = isBeside && (await isThere(output));
       const isKnown = isOccupied && (await isKeptAt(output));
 
@@ -361,7 +361,7 @@ const createDatabaseReencodeService = ({
     const found = await media.findForReencode(row.mediaItemId);
 
     return {
-      title: found?.title ?? t('server.reencode.databaseReencodeService.aFileThatIsNoLonger'),
+      title: found?.title ?? t("server.reencode.databaseReencodeService.aFileThatIsNoLonger"),
       seriesTitle: found?.seriesTitle ?? null,
       durationSeconds: found?.item.durationSeconds ?? 1,
     };
@@ -419,7 +419,7 @@ const createDatabaseReencodeService = ({
    */
   const claimReview = async (
     id: string,
-    decided: 'finished' | 'rejected',
+    decided: "finished" | "rejected",
   ): Promise<RequestRow | null> => {
     const [row] = await db.select().from(reencodeRequest).where(eq(reencodeRequest.id, id));
 
@@ -430,7 +430,7 @@ const createDatabaseReencodeService = ({
     const claimed = await db
       .update(reencodeRequest)
       .set({ state: decided })
-      .where(and(eq(reencodeRequest.id, id), eq(reencodeRequest.state, 'awaitingReview')));
+      .where(and(eq(reencodeRequest.id, id), eq(reencodeRequest.state, "awaitingReview")));
 
     return countAffected(claimed) === 1 ? row : null;
   };
@@ -444,22 +444,22 @@ const createDatabaseReencodeService = ({
   const giveBackReview = async (id: string): Promise<void> => {
     await db
       .update(reencodeRequest)
-      .set({ state: 'awaitingReview' })
+      .set({ state: "awaitingReview" })
       .where(eq(reencodeRequest.id, id));
   };
 
   const failWith = async (id: string, reason: Message): Promise<void> => {
-    onProblem?.('reencode', reason);
+    onProblem?.("reencode", reason);
 
     await db
       .update(reencodeRequest)
-      .set({ state: 'failed', failure: reason, progress: 0, bytesPerSecond: null })
-      .where(and(eq(reencodeRequest.id, id), ne(reencodeRequest.state, 'cancelled')));
+      .set({ state: "failed", failure: reason, progress: 0, bytesPerSecond: null })
+      .where(and(eq(reencodeRequest.id, id), ne(reencodeRequest.state, "cancelled")));
   };
 
   const isStillWanted = async (
     id: string,
-    whileIt: 'encoding' | 'verifying' = 'encoding',
+    whileIt: "encoding" | "verifying" = "encoding",
   ): Promise<boolean> => {
     const rows = await db
       .select({ state: reencodeRequest.state })
@@ -497,13 +497,13 @@ const createDatabaseReencodeService = ({
         .from(reencodeRequest)
         .where(
           and(
-            eq(reencodeRequest.state, 'queued'),
+            eq(reencodeRequest.state, "queued"),
             passedOver.length === 0 ? undefined : notInArray(reencodeRequest.id, [...passedOver]),
           ),
         )
         .orderBy(asc(reencodeRequest.origin), asc(reencodeRequest.askedAt))
         .limit(1)
-        .for('update', { skipLocked: true });
+        .for("update", { skipLocked: true });
 
       if (next === undefined) {
         return undefined;
@@ -511,7 +511,7 @@ const createDatabaseReencodeService = ({
 
       await tx
         .update(reencodeRequest)
-        .set({ state: 'encoding', startedAt: new Date(), failure: null })
+        .set({ state: "encoding", startedAt: new Date(), failure: null })
         .where(eq(reencodeRequest.id, next.id));
 
       const [taken] = await tx
@@ -545,13 +545,13 @@ const createDatabaseReencodeService = ({
       const found = await tx
         .select({ id: reencodeRequest.id, originalPath: reencodeRequest.originalPath })
         .from(reencodeRequest)
-        .where(inArray(reencodeRequest.state, ['encoding', 'verifying']))
-        .for('update');
+        .where(inArray(reencodeRequest.state, ["encoding", "verifying"]))
+        .for("update");
 
       if (found.length > 0) {
         await tx
           .update(reencodeRequest)
-          .set({ state: 'queued', progress: 0, bytesPerSecond: null })
+          .set({ state: "queued", progress: 0, bytesPerSecond: null })
           .where(
             inArray(
               reencodeRequest.id,
@@ -565,8 +565,8 @@ const createDatabaseReencodeService = ({
 
     for (const row of stranded) {
       onProblem?.(
-        'reencode',
-        toMessage('server.reencode.databaseReencodeService.tookOriginalPathBackUpSinceThis', {
+        "reencode",
+        toMessage("server.reencode.databaseReencodeService.tookOriginalPathBackUpSinceThis", {
           originalPath: row.originalPath,
         }),
       );
@@ -583,7 +583,7 @@ const createDatabaseReencodeService = ({
       .from(reencodeRequest)
       .where(
         and(
-          inArray(reencodeRequest.state, ['finished', 'rejected']),
+          inArray(reencodeRequest.state, ["finished", "rejected"]),
           isNotNull(reencodeRequest.asidePath),
         ),
       );
@@ -604,50 +604,50 @@ const createDatabaseReencodeService = ({
     if (found === null) {
       await failWith(
         row.id,
-        toMessage('server.reencode.databaseReencodeService.thatFileIsNoLongerIn'),
+        toMessage("server.reencode.databaseReencodeService.thatFileIsNoLongerIn"),
       );
 
-      return 'done';
+      return "done";
     }
 
-    if (row.mode !== 'keep' && found.isSplit === true) {
+    if (row.mode !== "keep" && found.isSplit === true) {
       await failWith(
         row.id,
-        toMessage('server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral'),
+        toMessage("server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral"),
       );
 
-      return 'done';
+      return "done";
     }
 
     const paths = reencodePathsFor(found.libraryPath, found.path, row.id);
-    const output = row.mode === 'keep' ? row.workingPath : paths.output;
-    const directory = row.mode === 'keep' ? dirname(output) : paths.directory;
+    const output = row.mode === "keep" ? row.workingPath : paths.output;
+    const directory = row.mode === "keep" ? dirname(output) : paths.directory;
 
     if (!(await canWriteInto(directory))) {
       await failWith(
         row.id,
-        toMessage('server.reencode.databaseReencodeService.valenceCannotWriteToTheFolder'),
+        toMessage("server.reencode.databaseReencodeService.valenceCannotWriteToTheFolder"),
       );
 
-      return 'done';
+      return "done";
     }
 
     if (isBeingWatched(row.mediaItemId)) {
-      if (row.origin === 'preTranscode') {
+      if (row.origin === "preTranscode") {
         await db
           .update(reencodeRequest)
-          .set({ state: 'queued', startedAt: null, progress: 0, bytesPerSecond: null })
+          .set({ state: "queued", startedAt: null, progress: 0, bytesPerSecond: null })
           .where(eq(reencodeRequest.id, row.id));
 
-        return 'deferred';
+        return "deferred";
       }
 
       await failWith(
         row.id,
-        toMessage('server.reencode.databaseReencodeService.somebodyStartedWatchingItSoIt'),
+        toMessage("server.reencode.databaseReencodeService.somebodyStartedWatchingItSoIt"),
       );
 
-      return 'done';
+      return "done";
     }
 
     const planned = planReencodeSpec({
@@ -658,10 +658,10 @@ const createDatabaseReencodeService = ({
       forcedAccel: await forcedAccel(),
     });
 
-    if (planned.kind === 'unsupported') {
+    if (planned.kind === "unsupported") {
       await failWith(row.id, planned.reason);
 
-      return 'done';
+      return "done";
     }
 
     let answer = await transcoder.requestRendition({
@@ -675,16 +675,16 @@ const createDatabaseReencodeService = ({
         await transcoder.stopRendition(output);
         await db
           .update(reencodeRequest)
-          .set({ state: 'queued', progress: 0, bytesPerSecond: null })
-          .where(and(eq(reencodeRequest.id, row.id), eq(reencodeRequest.state, 'encoding')));
+          .set({ state: "queued", progress: 0, bytesPerSecond: null })
+          .where(and(eq(reencodeRequest.id, row.id), eq(reencodeRequest.state, "encoding")));
 
-        return 'done';
+        return "done";
       }
 
       if (!(await isStillWanted(row.id))) {
         await transcoder.stopRendition(output).catch(() => false);
 
-        return 'done';
+        return "done";
       }
 
       await wait(ASK_AGAIN_MS);
@@ -705,33 +705,33 @@ const createDatabaseReencodeService = ({
       await failWith(
         row.id,
         answer.failure === null || answer.failure === undefined
-          ? toMessage('server.reencode.databaseReencodeService.theEncodeFailed')
+          ? toMessage("server.reencode.databaseReencodeService.theEncodeFailed")
           : verbatimMessage(answer.failure),
       );
 
-      return 'done';
+      return "done";
     }
 
     if (!(await isStillWanted(row.id))) {
       await transcoder.forgetRendition(output).catch(() => false);
 
-      return 'done';
+      return "done";
     }
 
     await db
       .update(reencodeRequest)
-      .set({ state: 'verifying', progress: 100, bytesPerSecond: null })
+      .set({ state: "verifying", progress: 100, bytesPerSecond: null })
       .where(eq(reencodeRequest.id, row.id));
 
     const facts = await readFacts(output);
 
-    if (row.mode === 'keep') {
+    if (row.mode === "keep") {
       const renditionId = randomUUID();
 
       await db.insert(mediaRendition).values({
         id: renditionId,
         mediaItemId: row.mediaItemId,
-        kind: 'pinned',
+        kind: "pinned",
         path: output,
         label: renditionLabel({
           width: facts.width,
@@ -765,7 +765,7 @@ const createDatabaseReencodeService = ({
       await db
         .update(reencodeRequest)
         .set({
-          state: 'finished',
+          state: "finished",
           renditionId,
           producedBytes: facts.sizeBytes,
           encodedAt: new Date(),
@@ -775,23 +775,23 @@ const createDatabaseReencodeService = ({
 
       await afterChange(row.mediaItemId);
 
-      return 'done';
+      return "done";
     }
 
     while (isBeingWatched(row.mediaItemId)) {
       if (isCancelled()) {
         await db
           .update(reencodeRequest)
-          .set({ state: 'queued', progress: 0, bytesPerSecond: null })
-          .where(and(eq(reencodeRequest.id, row.id), eq(reencodeRequest.state, 'verifying')));
+          .set({ state: "queued", progress: 0, bytesPerSecond: null })
+          .where(and(eq(reencodeRequest.id, row.id), eq(reencodeRequest.state, "verifying")));
 
-        return 'done';
+        return "done";
       }
 
-      if (!(await isStillWanted(row.id, 'verifying'))) {
+      if (!(await isStillWanted(row.id, "verifying"))) {
         await transcoder.forgetRendition(output).catch(() => false);
 
-        return 'done';
+        return "done";
       }
 
       await wait(ASK_AGAIN_MS);
@@ -801,10 +801,10 @@ const createDatabaseReencodeService = ({
       await transcoder.forgetRendition(output).catch(() => false);
       await failWith(
         row.id,
-        toMessage('server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral'),
+        toMessage("server.reencode.refuseReencode.thisFilmIsSplitAcrossSeveral"),
       );
 
-      return 'done';
+      return "done";
     }
 
     await swapIntoPlace({
@@ -818,7 +818,7 @@ const createDatabaseReencodeService = ({
     await db
       .update(reencodeRequest)
       .set({
-        state: 'awaitingReview',
+        state: "awaitingReview",
         asidePath: paths.aside,
         producedBytes: facts.sizeBytes,
         encodedAt: new Date(),
@@ -827,7 +827,7 @@ const createDatabaseReencodeService = ({
 
     await afterChange(row.mediaItemId);
 
-    return 'done';
+    return "done";
   };
 
   return {
@@ -848,7 +848,7 @@ const createDatabaseReencodeService = ({
       return {
         candidates,
         nowBytes,
-        afterBytes: settings.mode === 'keep' ? nowBytes + added : added + kept,
+        afterBytes: settings.mode === "keep" ? nowBytes + added : added + kept,
         freeBytes: found === null ? null : await freeBytesFor(found.path),
         committedBytes: await committedBytes(),
         awaitingReview: await awaitingReviewCount(),
@@ -856,7 +856,7 @@ const createDatabaseReencodeService = ({
       };
     },
 
-    start: async (mediaIds, asked, askedBy, origin: ReencodeOrigin = 'admin') => {
+    start: async (mediaIds, asked, askedBy, origin: ReencodeOrigin = "admin") => {
       const settings = applicableTo(asked);
       const { candidates, subjects } = await weigh(mediaIds, settings);
       const started: Reencode[] = [];
@@ -880,8 +880,8 @@ const createDatabaseReencodeService = ({
           refused.push({
             mediaId: candidate.mediaId,
             refusal: {
-              code: 'NotFound',
-              detail: toMessage('server.reencode.databaseReencodeService.thatFileCouldNotBeRead'),
+              code: "NotFound",
+              detail: toMessage("server.reencode.databaseReencodeService.thatFileCouldNotBeRead"),
             },
           });
 
@@ -893,7 +893,7 @@ const createDatabaseReencodeService = ({
           mediaItemId: candidate.mediaId,
           libraryId: found.libraryId,
           mode: settings.mode,
-          state: 'queued',
+          state: "queued",
           quality: settings.quality,
           videoCodec: settings.videoCodec,
           audio: settings.audio,
@@ -906,7 +906,7 @@ const createDatabaseReencodeService = ({
           askedBy,
           container: settings.container ?? null,
           maxBitrateKbps: settings.maxBitrateKbps ?? null,
-          placement: settings.placement ?? 'hidden',
+          placement: settings.placement ?? "hidden",
           origin,
         });
 
@@ -936,7 +936,7 @@ const createDatabaseReencodeService = ({
         .from(reencodeRequest)
         .where(
           or(
-            eq(reencodeRequest.origin, 'admin'),
+            eq(reencodeRequest.origin, "admin"),
             inArray(reencodeRequest.state, [...REENCODES_STILL_TO_BE_WRITTEN]),
           ),
         )
@@ -961,14 +961,14 @@ const createDatabaseReencodeService = ({
 
       await db
         .update(reencodeRequest)
-        .set({ state: 'cancelled', progress: 0, bytesPerSecond: null, reviewedAt: new Date() })
+        .set({ state: "cancelled", progress: 0, bytesPerSecond: null, reviewedAt: new Date() })
         .where(eq(reencodeRequest.id, id));
 
       return true;
     },
 
     confirm: async (id) => {
-      const row = await claimReview(id, 'finished');
+      const row = await claimReview(id, "finished");
 
       if (row === null || row.asidePath === null) {
         return false;
@@ -982,14 +982,14 @@ const createDatabaseReencodeService = ({
 
       await db
         .update(reencodeRequest)
-        .set({ state: 'finished', asidePath: null, samplePath: null, reviewedAt: new Date() })
+        .set({ state: "finished", asidePath: null, samplePath: null, reviewedAt: new Date() })
         .where(eq(reencodeRequest.id, id));
 
       return true;
     },
 
     reject: async (id) => {
-      const row = await claimReview(id, 'rejected');
+      const row = await claimReview(id, "rejected");
 
       if (row === null || row.asidePath === null) {
         return false;
@@ -1012,7 +1012,7 @@ const createDatabaseReencodeService = ({
       await db
         .update(reencodeRequest)
         .set({
-          state: 'rejected',
+          state: "rejected",
           asidePath: null,
           samplePath: null,
           producedBytes: null,
@@ -1050,7 +1050,7 @@ const createDatabaseReencodeService = ({
         keepsChapters: false,
       });
 
-      if (planned.kind === 'unsupported') {
+      if (planned.kind === "unsupported") {
         return false;
       }
 
@@ -1078,7 +1078,7 @@ const createDatabaseReencodeService = ({
         return null;
       }
 
-      const path = side === 'original' ? row.asidePath : row.originalPath;
+      const path = side === "original" ? row.asidePath : row.originalPath;
 
       if (path === null) {
         return null;
@@ -1138,17 +1138,17 @@ const createDatabaseReencodeService = ({
         const waiting = await db
           .select({ counted: count() })
           .from(reencodeRequest)
-          .where(eq(reencodeRequest.state, 'queued'));
+          .where(eq(reencodeRequest.state, "queued"));
 
         onProgress(done, done + 1 + (waiting[0]?.counted ?? 0));
 
         const outcome = await encode(row, isCancelled).catch(async (error: Error) => {
           await failWith(row.id, verbatimMessage(describeFailure(error)));
 
-          return 'done' as const;
+          return "done" as const;
         });
 
-        if (outcome === 'deferred') {
+        if (outcome === "deferred") {
           passedOver.push(row.id);
 
           continue;

@@ -1,6 +1,6 @@
-import type { Bookmark } from '@ValenceContracts/schemas/Book';
-import type { DescribedBookmark } from '@ValenceClient/books/describeBookmark';
-import type { AReaderMarks } from '@ValenceMobile/components/AReader/AReaderMarks';
+import type { Bookmark } from "@ValenceContracts/schemas/Book";
+import type { DescribedBookmark } from "@ValenceClient/books/describeBookmark";
+import type { AReaderMarks } from "@ValenceMobile/components/AReader/AReaderMarks";
 
 type WatchedMarks = AReaderMarks & {
   onMark: jest.Mock;

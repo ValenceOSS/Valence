@@ -9,9 +9,9 @@
  */
 const describeLogTime = (atMs: number): string =>
   new Date(atMs).toLocaleTimeString(undefined, {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
     hour12: false,
   });
 
@@ -23,9 +23,9 @@ const describeLogTime = (atMs: number): string =>
  */
 const describeLogDay = (atMs: number): string =>
   new Date(atMs).toLocaleDateString(undefined, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
+    day: "numeric",
+    month: "short",
+    year: "numeric",
   });
 
 export { describeLogTime, describeLogDay };

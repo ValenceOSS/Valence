@@ -9,15 +9,15 @@ const ARTICLE = /^(?:the|a|an) /u;
  */
 const wordsOf = (title: string): string[] =>
   title
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
     .toLocaleLowerCase()
-    .replaceAll('&', ' and ')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replaceAll("&", " and ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
-    .replace(ARTICLE, '')
-    .split(' ')
-    .filter((word) => word !== '');
+    .replace(ARTICLE, "")
+    .split(" ")
+    .filter((word) => word !== "");
 
 /**
  * How well a catalogue entry fits the title being matched, out of a hundred: how many words their

@@ -1,4 +1,4 @@
-import type { BookStandingStatus } from '@ValenceContracts/schemas/BookStanding';
+import type { BookStandingStatus } from "@ValenceContracts/schemas/BookStanding";
 
 /**
  * Leaves a book where the watching profile chose — finished, put aside for later, or out of the
@@ -13,11 +13,11 @@ const saveBookStanding = async (
   standing: { status: BookStandingStatus; note?: string | null; droppedAt?: number | null } | null,
 ): Promise<boolean> => {
   const response = await fetch(`/api/books/${encodeURIComponent(bookId)}/standing`, {
-    method: standing === null ? 'DELETE' : 'PUT',
-    credentials: 'same-origin',
+    method: standing === null ? "DELETE" : "PUT",
+    credentials: "same-origin",
     ...(standing === null
       ? {}
-      : { headers: { 'content-type': 'application/json' }, body: JSON.stringify(standing) }),
+      : { headers: { "content-type": "application/json" }, body: JSON.stringify(standing) }),
   }).catch(() => null);
 
   return response !== null && response.ok;

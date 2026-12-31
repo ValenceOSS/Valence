@@ -1,4 +1,4 @@
-import { useWindowDimensions } from 'react-native';
+import { useWindowDimensions } from "react-native";
 
 const AT_MOST_OF_THE_HEIGHT = 0.58;
 

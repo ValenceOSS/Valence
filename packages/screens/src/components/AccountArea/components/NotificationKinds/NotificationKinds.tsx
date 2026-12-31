@@ -1,18 +1,18 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { chooseNotificationPreference } from '@ValenceClient/notifications/chooseNotificationPreference';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { useMayRequest } from '@ValenceClient/requests/useMayRequest';
-import type { NotificationEvent } from '@ValenceContracts/schemas/Notification';
-import type { NotificationKindsProps } from './NotificationKinds.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { chooseNotificationPreference } from "@ValenceClient/notifications/chooseNotificationPreference";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { useMayRequest } from "@ValenceClient/requests/useMayRequest";
+import type { NotificationEvent } from "@ValenceContracts/schemas/Notification";
+import type { NotificationKindsProps } from "./NotificationKinds.types";
+import { t } from "@ValenceI18n/t";
 
 const KINDS: readonly {
   event: NotificationEvent;
@@ -22,46 +22,46 @@ const KINDS: readonly {
   isForTheOwner?: true;
 }[] = [
   {
-    event: 'media.added',
-    title: t('screens.accountArea.notificationKinds.newInTheLibrary'),
-    detail: t('screens.accountArea.notificationKinds.newInTheLibraryDetail'),
+    event: "media.added",
+    title: t("screens.accountArea.notificationKinds.newInTheLibrary"),
+    detail: t("screens.accountArea.notificationKinds.newInTheLibraryDetail"),
   },
   {
-    event: 'requests.available',
-    title: t('screens.accountArea.notificationKinds.requestsReady'),
-    detail: t('screens.accountArea.notificationKinds.requestsReadyDetail'),
+    event: "requests.available",
+    title: t("screens.accountArea.notificationKinds.requestsReady"),
+    detail: t("screens.accountArea.notificationKinds.requestsReadyDetail"),
     isForAsking: true,
   },
   {
-    event: 'requests.albumsFound',
-    title: t('screens.accountArea.notificationKinds.albumsFound'),
-    detail: t('screens.accountArea.notificationKinds.albumsFoundDetail'),
+    event: "requests.albumsFound",
+    title: t("screens.accountArea.notificationKinds.albumsFound"),
+    detail: t("screens.accountArea.notificationKinds.albumsFoundDetail"),
     isForAsking: true,
   },
   {
-    event: 'downloads.ready',
-    title: t('screens.accountArea.notificationKinds.downloadsReady'),
-    detail: t('screens.accountArea.notificationKinds.downloadsReadyDetail'),
+    event: "downloads.ready",
+    title: t("screens.accountArea.notificationKinds.downloadsReady"),
+    detail: t("screens.accountArea.notificationKinds.downloadsReadyDetail"),
   },
   {
-    event: 'party.invited',
-    title: t('screens.accountArea.notificationKinds.watchPartyInvites'),
-    detail: t('screens.accountArea.notificationKinds.watchPartyInvitesDetail'),
+    event: "party.invited",
+    title: t("screens.accountArea.notificationKinds.watchPartyInvites"),
+    detail: t("screens.accountArea.notificationKinds.watchPartyInvitesDetail"),
   },
   {
-    event: 'sharing.withdrawn',
-    title: t('screens.accountArea.notificationKinds.shareLinksRevoked'),
-    detail: t('screens.accountArea.notificationKinds.shareLinksRevokedDetail'),
+    event: "sharing.withdrawn",
+    title: t("screens.accountArea.notificationKinds.shareLinksRevoked"),
+    detail: t("screens.accountArea.notificationKinds.shareLinksRevokedDetail"),
   },
   {
-    event: 'plugins.message',
-    title: t('screens.accountArea.notificationKinds.fromPlugins'),
-    detail: t('screens.accountArea.notificationKinds.fromPluginsDetail'),
+    event: "plugins.message",
+    title: t("screens.accountArea.notificationKinds.fromPlugins"),
+    detail: t("screens.accountArea.notificationKinds.fromPluginsDetail"),
   },
   {
-    event: 'profiles.pinLocked',
-    title: t('screens.accountArea.notificationKinds.wrongPins'),
-    detail: t('screens.accountArea.notificationKinds.wrongPinsDetail'),
+    event: "profiles.pinLocked",
+    title: t("screens.accountArea.notificationKinds.wrongPins"),
+    detail: t("screens.accountArea.notificationKinds.wrongPinsDetail"),
     isForTheOwner: true,
   },
 ];
@@ -116,15 +116,15 @@ const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
         });
       }
 
-      failed(t('screens.accountArea.notificationKinds.couldNotSave'));
+      failed(t("screens.accountArea.notificationKinds.couldNotSave"));
     });
   };
 
   return (
-    <Card title={t('screens.accountArea.notificationKinds.whatYouAreToldAbout')}>
+    <Card title={t("screens.accountArea.notificationKinds.whatYouAreToldAbout")}>
       {settings.isError ? (
         <ErrorState
-          title={t('common.thatCouldNotBeRead')}
+          title={t("common.thatCouldNotBeRead")}
           onTryAgain={() => {
             void settings.refetch();
           }}
@@ -132,11 +132,11 @@ const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
       ) : settings.data === undefined ? (
         <Spinner
           center="area"
-          label={t('screens.accountArea.notificationKinds.whatYouAreToldAbout')}
+          label={t("screens.accountArea.notificationKinds.whatYouAreToldAbout")}
           size="sm"
         />
       ) : (
-        <List className={isDimmed ? 'opacity-50' : ''}>
+        <List className={isDimmed ? "opacity-50" : ""}>
           {shown.map((kind) => {
             const chosen = settings.data.preferences.find((one) => one.event === kind.event);
             const isOn = chosen === undefined || chosen.inApp;
@@ -161,6 +161,6 @@ const NotificationKinds = ({ isDimmed = false }: NotificationKindsProps) => {
   );
 };
 
-NotificationKinds.displayName = 'NotificationKinds';
+NotificationKinds.displayName = "NotificationKinds";
 
 export { NotificationKinds };

@@ -1,6 +1,6 @@
-import { ageCeilingOf } from './ageCeilingOf';
-import { ageOfRating } from './ageOfRating';
-import type { SourceCeiling } from './SourceReader';
+import { ageCeilingOf } from "./ageCeilingOf";
+import { ageOfRating } from "./ageOfRating";
+import type { SourceCeiling } from "./SourceReader";
 
 type PlexRestrictions = {
   filterMovies: string | null;
@@ -9,9 +9,9 @@ type PlexRestrictions = {
 };
 
 const PROFILE_RATINGS: Readonly<Record<string, readonly string[]>> = {
-  little_kid: ['G', 'TV-Y', 'TV-G'],
-  older_kid: ['G', 'TV-Y', 'TV-G', 'PG', 'TV-Y7', 'TV-PG'],
-  teen: ['G', 'TV-Y', 'TV-G', 'PG', 'TV-Y7', 'TV-PG', 'PG-13', 'TV-14'],
+  little_kid: ["G", "TV-Y", "TV-G"],
+  older_kid: ["G", "TV-Y", "TV-G", "PG", "TV-Y7", "TV-PG"],
+  teen: ["G", "TV-Y", "TV-G", "PG", "TV-Y7", "TV-PG", "PG-13", "TV-14"],
 };
 
 /**
@@ -32,17 +32,17 @@ const ceilingOfFilter = (filter: string, regions: readonly string[]): SourceCeil
   }
 
   for (const part of decoded.split(/[|&]/)) {
-    const [, operator = '', list = ''] = /^contentRating(!?=)(.*)$/i.exec(part.trim()) ?? [];
+    const [, operator = "", list = ""] = /^contentRating(!?=)(.*)$/i.exec(part.trim()) ?? [];
     const ratings = list
-      .split(',')
+      .split(",")
       .map((one) => one.trim())
-      .filter((one) => one !== '');
+      .filter((one) => one !== "");
 
     if (ratings.length === 0) {
       continue;
     }
 
-    if (operator === '=') {
+    if (operator === "=") {
       return { maximumAge: ageCeilingOf(ratings, regions), allowsUnrated: false };
     }
 
@@ -67,10 +67,10 @@ const plexCeilingOf = (
   regions: readonly string[],
 ): SourceCeiling | null => {
   const found = [restrictions.filterMovies, restrictions.filterTelevision]
-    .flatMap((filter) => (filter === null || filter === '' ? [] : [filter]))
+    .flatMap((filter) => (filter === null || filter === "" ? [] : [filter]))
     .map((filter) => ceilingOfFilter(filter, regions))
     .filter((ceiling) => ceiling !== null);
-  const profile = PROFILE_RATINGS[restrictions.restrictionProfile ?? ''];
+  const profile = PROFILE_RATINGS[restrictions.restrictionProfile ?? ""];
 
   if (profile !== undefined) {
     found.push({ maximumAge: ageCeilingOf(profile, regions), allowsUnrated: false });

@@ -1,10 +1,10 @@
-import { useSyncExternalStore } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { t } from '@ValenceI18n/t';
-import { whichTv } from '@ValenceTv/native/whichTv';
-import { theController } from '@ValenceTv/remote/theController';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useSyncExternalStore } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { t } from "@ValenceI18n/t";
+import { whichTv } from "@ValenceTv/native/whichTv";
+import { theController } from "@ValenceTv/remote/theController";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * Tells somebody on an Xbox how to steer Valence with their controller, until it does. Edge on an
@@ -17,28 +17,28 @@ import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
 const ControllerHint = () => {
   const isHeard = useSyncExternalStore(theController().whenHeard, theController().isHeard);
 
-  if (isHeard || whichTv() !== 'xbox') {
+  if (isHeard || whichTv() !== "xbox") {
     return null;
   }
 
   return (
     <View style={styles.along} pointerEvents="none">
       <View style={styles.hint}>
-        <Text style={styles.words}>{t('tv.controllerHint.holdMenuThenChooseGameControls')}</Text>
+        <Text style={styles.words}>{t("tv.controllerHint.holdMenuThenChooseGameControls")}</Text>
       </View>
     </View>
   );
 };
 
-ControllerHint.displayName = 'ControllerHint';
+ControllerHint.displayName = "ControllerHint";
 
 const styles = StyleSheet.create({
   along: {
-    position: 'absolute',
+    position: "absolute",
     left: 0,
     right: 0,
     bottom: tokens.space.lg,
-    alignItems: 'center',
+    alignItems: "center",
   },
   hint: {
     paddingHorizontal: tokens.space.md,

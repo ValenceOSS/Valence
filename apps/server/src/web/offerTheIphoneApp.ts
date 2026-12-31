@@ -1,8 +1,8 @@
-import { createMiddleware } from 'hono/factory';
-import { linkIntoTheApp } from '@ValenceCore/functions/linkIntoTheApp';
-import { askedOriginOf } from '@ValenceServer/web/askedOriginOf';
-import { isAppAddress } from '@ValenceServer/web/isAppAddress';
-import { withTheAppStoreBanner } from '@ValenceServer/web/withTheAppStoreBanner';
+import { createMiddleware } from "hono/factory";
+import { linkIntoTheApp } from "@ValenceCore/functions/linkIntoTheApp";
+import { askedOriginOf } from "@ValenceServer/web/askedOriginOf";
+import { isAppAddress } from "@ValenceServer/web/isAppAddress";
+import { withTheAppStoreBanner } from "@ValenceServer/web/withTheAppStoreBanner";
 
 /**
  * Has Safari on an iPhone offer the Valence app above every page of the web app, through Apple's
@@ -19,27 +19,27 @@ const offerTheIphoneApp = (appStoreId: string) =>
     await next();
 
     const { path } = context.req;
-    const type = context.res.headers.get('content-type') ?? '';
+    const type = context.res.headers.get("content-type") ?? "";
 
     if (
-      appStoreId === '' ||
-      context.req.method !== 'GET' ||
-      !(path === '/' || isAppAddress(path)) ||
-      !type.startsWith('text/html') ||
-      context.res.headers.has('content-encoding')
+      appStoreId === "" ||
+      context.req.method !== "GET" ||
+      !(path === "/" || isAppAddress(path)) ||
+      !type.startsWith("text/html") ||
+      context.res.headers.has("content-encoding")
     ) {
       return;
     }
 
     const link = linkIntoTheApp(
-      { televisionCode: path === '/device' ? (context.req.query('user_code') ?? null) : null },
+      { televisionCode: path === "/device" ? (context.req.query("user_code") ?? null) : null },
       askedOriginOf(context.req.url, context.req.raw.headers),
     );
     const page = withTheAppStoreBanner(await context.res.text(), appStoreId, link);
     const { status } = context.res;
 
-    context.res.headers.delete('content-length');
-    context.res = new Response(page, { status, headers: { 'content-type': type } });
+    context.res.headers.delete("content-length");
+    context.res = new Response(page, { status, headers: { "content-type": type } });
   });
 
 export { offerTheIphoneApp };

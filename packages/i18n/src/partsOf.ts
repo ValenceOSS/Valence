@@ -1,4 +1,4 @@
-import { GAP } from './GAP';
+import { GAP } from "./GAP";
 
 /**
  * Splits words at their gaps and puts what is given in each, for a sentence whose gap holds an
@@ -15,6 +15,6 @@ const partsOf = <Filling>(
   text
     .split(GAP)
     .map((part, at) => (at % 2 === 1 ? (fillings[part] ?? `{${part}}`) : part))
-    .filter((part) => part !== '');
+    .filter((part) => part !== "");
 
 export { partsOf };

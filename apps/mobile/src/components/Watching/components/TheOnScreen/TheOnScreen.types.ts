@@ -1,5 +1,5 @@
-import type { VideoPlayer } from 'expo-video';
-import type { OnScreen } from '@ValenceContracts/schemas/OnScreen';
+import type { VideoPlayer } from "expo-video";
+import type { OnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 type TheOnScreenProps = {
   onScreen: OnScreen;

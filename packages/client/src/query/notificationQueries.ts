@@ -1,10 +1,10 @@
-import { queryOptions } from '@tanstack/react-query';
+import { queryOptions } from "@tanstack/react-query";
 import {
   fetchNotifications,
   fetchNotificationSettings,
-} from '@ValenceClient/notifications/fetchNotifications';
+} from "@ValenceClient/notifications/fetchNotifications";
 
-const NOTIFICATIONS = ['notifications'] as const;
+const NOTIFICATIONS = ["notifications"] as const;
 
 /**
  * What is waiting to be read.
@@ -16,7 +16,7 @@ const NOTIFICATIONS = ['notifications'] as const;
  */
 const inbox = () =>
   queryOptions({
-    queryKey: [...NOTIFICATIONS, 'inbox'],
+    queryKey: [...NOTIFICATIONS, "inbox"],
     queryFn: () => fetchNotifications(),
   });
 
@@ -27,7 +27,7 @@ const inbox = () =>
  */
 const settings = () =>
   queryOptions({
-    queryKey: [...NOTIFICATIONS, 'settings'],
+    queryKey: [...NOTIFICATIONS, "settings"],
     queryFn: () => fetchNotificationSettings(),
   });
 

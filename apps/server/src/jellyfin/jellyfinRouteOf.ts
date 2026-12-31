@@ -1,4 +1,4 @@
-import { JELLYFIN_BASE_PATH } from '@ValenceServer/jellyfin/JELLYFIN_BASE_PATH';
+import { JELLYFIN_BASE_PATH } from "@ValenceServer/jellyfin/JELLYFIN_BASE_PATH";
 
 const STREAM_FILES = /^(\/videos\/[^/]+\/hls\/)(.*)$/iu;
 
@@ -12,12 +12,12 @@ const STREAM_FILES = /^(\/videos\/[^/]+\/hls\/)(.*)$/iu;
  * @returns The path to match.
  */
 const jellyfinRouteOf = (path: string): string => {
-  const bare = path.slice(JELLYFIN_BASE_PATH.length) || '/';
+  const bare = path.slice(JELLYFIN_BASE_PATH.length) || "/";
   const stream = STREAM_FILES.exec(bare);
 
   return stream === null
     ? bare.toLowerCase()
-    : `${(stream[1] ?? '').toLowerCase()}${stream[2] ?? ''}`;
+    : `${(stream[1] ?? "").toLowerCase()}${stream[2] ?? ""}`;
 };
 
 export { jellyfinRouteOf };

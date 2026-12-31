@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
 import {
   BookOpen,
   Folder,
@@ -8,14 +8,14 @@ import {
   Radio,
   Sparkles,
   User,
-} from '@keyline-icons/react-native';
-import { Heart } from '@keyline-icons/react-native/fill';
-import { Artwork } from '@ValenceTv/components/Artwork/Artwork';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { MusicCoverProps } from './MusicCover.types';
+} from "@keyline-icons/react-native";
+import { Heart } from "@keyline-icons/react-native/fill";
+import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { MusicCoverProps } from "./MusicCover.types";
 
-const LIKED_FROM = '#4f3bd9';
+const LIKED_FROM = "#4f3bd9";
 
 /**
  * The square picture of something to listen to — an album's cover, a playlist's, an artist's
@@ -31,7 +31,7 @@ const LIKED_FROM = '#4f3bd9';
  */
 const MusicCover = ({ kind, art, size, isUrgent = false, crossfadeMs, style }: MusicCoverProps) => {
   const [isMissing, setIsMissing] = useState(false);
-  const isRound = kind === 'artist';
+  const isRound = kind === "artist";
   const shape = {
     width: size,
     height: size,
@@ -39,7 +39,7 @@ const MusicCover = ({ kind, art, size, isUrgent = false, crossfadeMs, style }: M
   };
   const mark = Math.round(size * 0.36);
 
-  if (kind === 'liked') {
+  if (kind === "liked") {
     return (
       <View style={[styles.cover, styles.liked, shape, style]}>
         <Icon of={Heart} size={mark} colour="#ffffff" />
@@ -54,15 +54,15 @@ const MusicCover = ({ kind, art, size, isUrgent = false, crossfadeMs, style }: M
           of={
             isRound
               ? User
-              : kind === 'mix'
+              : kind === "mix"
                 ? Sparkles
-                : kind === 'podcast' || kind === 'episode'
+                : kind === "podcast" || kind === "episode"
                   ? Podcast
-                  : kind === 'station'
+                  : kind === "station"
                     ? Radio
-                    : kind === 'book'
+                    : kind === "book"
                       ? BookOpen
-                      : kind === 'folder'
+                      : kind === "folder"
                         ? Folder
                         : MusicNote
           }
@@ -84,13 +84,13 @@ const MusicCover = ({ kind, art, size, isUrgent = false, crossfadeMs, style }: M
   );
 };
 
-MusicCover.displayName = 'MusicCover';
+MusicCover.displayName = "MusicCover";
 
 const styles = StyleSheet.create({
   cover: {
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
+    overflow: "hidden",
+    alignItems: "center",
+    justifyContent: "center",
     backgroundColor: tokens.colours.raised,
   },
   liked: { backgroundColor: LIKED_FROM },

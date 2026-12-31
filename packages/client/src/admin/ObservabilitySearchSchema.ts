@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { JOB_RUN_FILTERS, JOB_RUN_SORTS } from '@ValenceContracts/schemas/JobRun';
-import { LOG_SORTS } from '@ValenceContracts/schemas/Log';
+import { z } from "zod";
+import { JOB_RUN_FILTERS, JOB_RUN_SORTS } from "@ValenceContracts/schemas/JobRun";
+import { LOG_SORTS } from "@ValenceContracts/schemas/Log";
 
-const OBSERVABILITY_VIEWS = ['jobs', 'logs', 'health', 'run'] as const;
+const OBSERVABILITY_VIEWS = ["jobs", "logs", "health", "run"] as const;
 
-const RANGES = ['15m', '1h', '6h', '24h', '7d', 'all'] as const;
+const RANGES = ["15m", "1h", "6h", "24h", "7d", "all"] as const;
 
 const ObservabilitySearchSchema = z.object({
   view: z.enum(OBSERVABILITY_VIEWS).optional().catch(undefined),

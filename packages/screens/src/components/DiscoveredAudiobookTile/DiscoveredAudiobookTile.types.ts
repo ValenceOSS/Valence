@@ -1,4 +1,4 @@
-import type { DiscoveredAudiobook } from '@ValenceContracts/schemas/AudiobookDiscovery';
+import type { DiscoveredAudiobook } from "@ValenceContracts/schemas/AudiobookDiscovery";
 
 type DiscoveredAudiobookTileProps = {
   book: DiscoveredAudiobook;

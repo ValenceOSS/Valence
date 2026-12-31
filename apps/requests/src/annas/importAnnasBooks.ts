@@ -1,8 +1,8 @@
-import { availableParallelism } from 'node:os';
-import { readAnnasIndexFileOnThread } from '@ValenceRequests/annas/readAnnasIndexFileOnThread';
-import type { AnnasBookRecord } from '@ValenceRequests/annas/AnnasBookRecord';
-import type { AnnasIndexReader } from '@ValenceRequests/annas/AnnasIndexReader';
-import type { AnnasWanted } from '@ValenceRequests/annas/AnnasWanted';
+import { availableParallelism } from "node:os";
+import { readAnnasIndexFileOnThread } from "@ValenceRequests/annas/readAnnasIndexFileOnThread";
+import type { AnnasBookRecord } from "@ValenceRequests/annas/AnnasBookRecord";
+import type { AnnasIndexReader } from "@ValenceRequests/annas/AnnasIndexReader";
+import type { AnnasWanted } from "@ValenceRequests/annas/AnnasWanted";
 
 const CORES_LEFT_FREE = 2;
 
@@ -75,7 +75,7 @@ const importAnnasBooks = async ({
         } catch (error) {
           skipped += 1;
           onNote?.(
-            `passed over ${book.md5}: ${error instanceof Error ? error.message.slice(0, 200) : ''}`,
+            `passed over ${book.md5}: ${error instanceof Error ? error.message.slice(0, 200) : ""}`,
           );
         }
       }
@@ -106,7 +106,7 @@ const importAnnasBooks = async ({
         onNote?.(`finished ${one}: ${read.toString()} records`);
       } catch (error) {
         failedFiles.push(one);
-        onNote?.(`could not read ${one}: ${error instanceof Error ? error.message : ''}`);
+        onNote?.(`could not read ${one}: ${error instanceof Error ? error.message : ""}`);
       }
     }
   };

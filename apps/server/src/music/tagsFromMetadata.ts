@@ -1,9 +1,9 @@
-import { basename, extname } from 'node:path';
-import type { IAudioMetadata, ILyricsTag, IPicture } from 'music-metadata';
-import { isExplicitIn } from './isExplicitIn';
-import { loudnessFromMetadata } from './loudnessFromMetadata';
-import { splitArtists } from './splitArtists';
-import type { TrackPicture, TrackTags } from './TrackTags';
+import { basename, extname } from "node:path";
+import type { IAudioMetadata, ILyricsTag, IPicture } from "music-metadata";
+import { isExplicitIn } from "./isExplicitIn";
+import { loudnessFromMetadata } from "./loudnessFromMetadata";
+import { splitArtists } from "./splitArtists";
+import type { TrackPicture, TrackTags } from "./TrackTags";
 
 /**
  * Names a track from its file where its tags do not, the way a folder of rips is usually named:
@@ -14,9 +14,9 @@ import type { TrackPicture, TrackTags } from './TrackTags';
  */
 const titleFromFileName = (fileName: string): string => {
   const bare = basename(fileName, extname(fileName));
-  const titled = bare.replace(/^\s*(?:\d{1,2}[-.])?\d{1,3}(?:\s*[-._)]\s*|\s+)/, '').trim();
+  const titled = bare.replace(/^\s*(?:\d{1,2}[-.])?\d{1,3}(?:\s*[-._)]\s*|\s+)/, "").trim();
 
-  return titled === '' ? bare : titled;
+  return titled === "" ? bare : titled;
 };
 
 /**
@@ -30,7 +30,7 @@ const lrcStamp = (ms: number): string => {
   const seconds = Math.floor((ms % 60_000) / 1000);
   const hundredths = Math.floor((ms % 1000) / 10);
 
-  return `[${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${String(hundredths).padStart(2, '0')}]`;
+  return `[${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.${String(hundredths).padStart(2, "0")}]`;
 };
 
 /**
@@ -52,10 +52,10 @@ const lyricsFrom = (tagged: readonly ILyricsTag[] | undefined): string | null =>
     return synced.syncText
       .filter((line) => line.timestamp !== undefined)
       .map((line) => `${lrcStamp(line.timestamp ?? 0)}${line.text}`)
-      .join('\n');
+      .join("\n");
   }
 
-  const plain = tagged?.find((entry) => (entry.text ?? '').trim() !== '')?.text;
+  const plain = tagged?.find((entry) => (entry.text ?? "").trim() !== "")?.text;
 
   return plain === undefined ? null : plain;
 };
@@ -69,7 +69,7 @@ const lyricsFrom = (tagged: readonly ILyricsTag[] | undefined): string | null =>
  */
 const coverFrom = (pictures: readonly IPicture[] | undefined): TrackPicture | null => {
   const chosen =
-    pictures?.find((picture) => picture.type?.toLowerCase().includes('front') === true) ??
+    pictures?.find((picture) => picture.type?.toLowerCase().includes("front") === true) ??
     pictures?.[0];
 
   return chosen === undefined ? null : { bytes: chosen.data, contentType: chosen.format };
@@ -85,7 +85,7 @@ const genresFrom = (tagged: readonly string[] | undefined): string[] => {
   const named = (tagged ?? [])
     .flatMap((value) => value.split(/\s*[,;/]\s*/))
     .map((value) => value.trim())
-    .filter((value) => value !== '');
+    .filter((value) => value !== "");
 
   return [...new Set(named)];
 };
@@ -110,13 +110,13 @@ const tagsFromMetadata = (meta: IAudioMetadata, path: string): TrackTags => {
   const albumArtists = splitArtists(
     common.albumArtists ?? (common.albumArtist === undefined ? [] : [common.albumArtist]),
   );
-  const title = common.title?.trim() ?? '';
+  const title = common.title?.trim() ?? "";
 
   return {
-    title: title === '' ? titleFromFileName(path) : title,
+    title: title === "" ? titleFromFileName(path) : title,
     artists,
     albumArtists,
-    album: common.album?.trim() === '' ? null : (common.album?.trim() ?? null),
+    album: common.album?.trim() === "" ? null : (common.album?.trim() ?? null),
     year: common.year ?? null,
     genres: genresFrom(common.genres),
     discNumber: common.discNumber ?? null,

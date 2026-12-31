@@ -1,13 +1,13 @@
-import { MAXIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH';
-import { MINIMUM_USERNAME_LENGTH } from '@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH';
-import { NO_EMAIL_DOMAIN } from '@ValenceContracts/constants/NO_EMAIL_DOMAIN';
+import { MAXIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH";
+import { MINIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH";
+import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
 
 type NamedAccount = {
   name: string;
   email: string;
 };
 
-const FALLBACK_USERNAME = 'viewer';
+const FALLBACK_USERNAME = "viewer";
 
 /**
  * Folds text into what a username may hold: lower case letters, digits, dots and underscores, with
@@ -18,12 +18,12 @@ const FALLBACK_USERNAME = 'viewer';
  */
 const fold = (text: string): string =>
   text
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9_.]+/g, '.')
-    .replace(/\.{2,}/g, '.')
-    .replace(/^\.+|\.+$/g, '')
+    .replace(/[^a-z0-9_.]+/g, ".")
+    .replace(/\.{2,}/g, ".")
+    .replace(/^\.+|\.+$/g, "")
     .slice(0, MAXIMUM_USERNAME_LENGTH);
 
 /**
@@ -36,15 +36,15 @@ const fold = (text: string): string =>
  */
 const deriveUsername = (account: NamedAccount, taken: ReadonlySet<string>): string => {
   const isPlaceholder = account.email.toLowerCase().endsWith(`@${NO_EMAIL_DOMAIN}`);
-  const fromAddress = isPlaceholder ? '' : fold(account.email.split('@')[0] ?? '');
-  const base = [fromAddress, fold(account.name)].find((one) => one !== '') ?? FALLBACK_USERNAME;
+  const fromAddress = isPlaceholder ? "" : fold(account.email.split("@")[0] ?? "");
+  const base = [fromAddress, fold(account.name)].find((one) => one !== "") ?? FALLBACK_USERNAME;
 
   if (base.length >= MINIMUM_USERNAME_LENGTH && !taken.has(base)) {
     return base;
   }
 
   for (let number = 1; ; number += 1) {
-    const suffix = number.toString().padStart(MINIMUM_USERNAME_LENGTH - base.length, '0');
+    const suffix = number.toString().padStart(MINIMUM_USERNAME_LENGTH - base.length, "0");
     const candidate = `${base.slice(0, MAXIMUM_USERNAME_LENGTH - suffix.length)}${suffix}`;
 
     if (!taken.has(candidate)) {

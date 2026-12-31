@@ -1,11 +1,11 @@
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
-import { randomUUID } from 'node:crypto';
-import { AnnouncementDraftSchema } from '@ValenceContracts/schemas/Announcement';
-import { isAnnouncementUp } from '@ValenceContracts/functions/isAnnouncementUp';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { refuse } from '@ValenceI18n/refuse';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
+import { randomUUID } from "node:crypto";
+import { AnnouncementDraftSchema } from "@ValenceContracts/schemas/Announcement";
+import { isAnnouncementUp } from "@ValenceContracts/functions/isAnnouncementUp";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { refuse } from "@ValenceI18n/refuse";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
 /**
  * Registers the announcement an administrator posts for everybody: read by every client, which
@@ -20,10 +20,10 @@ const serveAnnouncement = (app: OpenAPIHono, context: AppContext): void => {
   const { settings, requires, realtime, recordAudit } = context;
 
   const tellEverybody = () => {
-    realtime?.publish('announcement', { changed: true }, { kind: 'everyone' });
+    realtime?.publish("announcement", { changed: true }, { kind: "everyone" });
   };
 
-  app.get('/api/announcement', async (context) => {
+  app.get("/api/announcement", async (context) => {
     const announcement = (await settings.read()).announcement ?? null;
 
     return context.json(
@@ -35,16 +35,16 @@ const serveAnnouncement = (app: OpenAPIHono, context: AppContext): void => {
     );
   });
 
-  app.put('/api/admin/announcement', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.put("/api/admin/announcement", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const body = JsonValueSchema.safeParse(await context.req.json().catch(() => null));
     const draft = AnnouncementDraftSchema.safeParse(body.success ? body.data : null);
 
     if (!draft.success) {
-      return context.json(refuse('error.announcement.thatAnnouncementCouldNotBeRead'), 400);
+      return context.json(refuse("error.announcement.thatAnnouncementCouldNotBeRead"), 400);
     }
 
     const announcement = {
@@ -57,27 +57,27 @@ const serveAnnouncement = (app: OpenAPIHono, context: AppContext): void => {
     tellEverybody();
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'announcement' },
+      { settings: "announcement" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 
     return context.json({ announcement }, 200);
   });
 
-  app.delete('/api/admin/announcement', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.delete("/api/admin/announcement", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     await settings.write({ announcement: null });
     tellEverybody();
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'announcement' },
+      { settings: "announcement" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 

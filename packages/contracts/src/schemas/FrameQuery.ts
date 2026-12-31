@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
+import { z } from "zod";
+import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
 
 const FrameQuerySchema = z.object({
   zoom: z.coerce.number().min(1).max(MOST_FRAME_ZOOM).optional(),

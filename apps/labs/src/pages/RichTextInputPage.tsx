@@ -1,12 +1,12 @@
-import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
-import { useState } from 'react';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { RichTextInput } from '@ValenceLabs/core/components/RichTextInput/RichTextInput';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { CodeBlock } from "@ValenceLabs/core/components/CodeBlock/CodeBlock";
+import { useState } from "react";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { RichTextInput } from "@ValenceLabs/core/components/RichTextInput/RichTextInput";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const START =
-  '**Maintenance tonight** from 10pm.\n> Downloads pause while it runs.\n- Watch history is kept\n- Visit https://valence.example/status for updates';
+  "**Maintenance tonight** from 10pm.\n> Downloads pause while it runs.\n- Watch history is kept\n- Visit https://valence.example/status for updates";
 
 const RichTextInputPage = () => {
   const [message, setMessage] = useState(START);
@@ -57,7 +57,7 @@ const RichTextInputPage = () => {
             <Field label="Read-only">
               <RichTextInput
                 readOnly
-                defaultValue={'||The butler did it.||  *Probably.*'}
+                defaultValue={"||The butler did it.||  *Probably.*"}
                 limit={100}
                 lines={1}
                 aria-label="Read-only"
@@ -78,6 +78,6 @@ const RichTextInputPage = () => {
     </>
   );
 };
-RichTextInputPage.displayName = 'RichTextInputPage';
+RichTextInputPage.displayName = "RichTextInputPage";
 
 export { RichTextInputPage };

@@ -1,17 +1,17 @@
-import { ShareBar } from '@ValenceLabs/core/components/ShareBar/ShareBar';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
+import { ShareBar } from "@ValenceLabs/core/components/ShareBar/ShareBar";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
 
-import { cacheRows } from './cacheRows';
-import type { CacheBreakdownProps } from './CacheBreakdown.types';
-import { t } from '@ValenceI18n/t';
+import { cacheRows } from "./cacheRows";
+import type { CacheBreakdownProps } from "./CacheBreakdown.types";
+import { t } from "@ValenceI18n/t";
 
 const COLOURS = [
-  'var(--color-accent)',
-  'var(--color-success)',
-  'var(--color-highlight)',
-  'var(--color-busy)',
-  'var(--color-error)',
+  "var(--color-accent)",
+  "var(--color-success)",
+  "var(--color-highlight)",
+  "var(--color-busy)",
+  "var(--color-error)",
 ] as const;
 
 /**
@@ -43,16 +43,16 @@ const CacheBreakdown = ({
   const rows = cacheRows(cache, artwork, liveSessions, library, bookPages);
   const kept = rows.filter((row) => row.isLibrary !== true);
   const keptBytes = kept.reduce((sum, row) => sum + (row.bytes ?? 0), 0);
-  const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 });
+  const percent = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
   const colourOf = (index: number) => COLOURS[index % COLOURS.length] ?? COLOURS[0];
 
   return (
     <div className="flex h-full flex-col gap-5">
       <ShareBar
-        label={t('screens.adminArea.cacheBreakdown.howItSplits')}
+        label={t("screens.adminArea.cacheBreakdown.howItSplits")}
         headline={{
           value: formatBytes(keptBytes),
-          caption: t('screens.adminArea.cacheBreakdown.keptByValence'),
+          caption: t("screens.adminArea.cacheBreakdown.keptByValence"),
         }}
         format={(amount) => formatBytes(amount)}
         about={(share) => percent.format(share)}
@@ -71,7 +71,7 @@ const CacheBreakdown = ({
 
       {incoming === null || incoming.count === 0 ? null : (
         <Progress
-          label={t('screens.adminArea.cacheBreakdown.estimatedSizeOfDownloads')}
+          label={t("screens.adminArea.cacheBreakdown.estimatedSizeOfDownloads")}
           value={incoming.doneBytes}
           max={Math.max(incoming.totalBytes, 1)}
           showLabel
@@ -80,18 +80,18 @@ const CacheBreakdown = ({
           thin
           detail={[
             formatBytes(incoming.totalBytes),
-            t('screens.adminArea.cacheBreakdown.stillToDownload', {
+            t("screens.adminArea.cacheBreakdown.stillToDownload", {
               left: formatBytes(incoming.totalBytes - incoming.doneBytes),
               count: incoming.count,
             }),
             ...(incoming.unsizedCount === 0
               ? []
               : [
-                  t('screens.adminArea.cacheBreakdown.withoutASizeYet', {
+                  t("screens.adminArea.cacheBreakdown.withoutASizeYet", {
                     count: incoming.unsizedCount,
                   }),
                 ]),
-          ].join(' · ')}
+          ].join(" · ")}
           className="border-t border-line pt-4"
         />
       )}
@@ -99,6 +99,6 @@ const CacheBreakdown = ({
   );
 };
 
-CacheBreakdown.displayName = 'CacheBreakdown';
+CacheBreakdown.displayName = "CacheBreakdown";
 
 export { CacheBreakdown };

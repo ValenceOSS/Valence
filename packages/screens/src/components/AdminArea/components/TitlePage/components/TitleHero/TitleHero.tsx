@@ -1,13 +1,13 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
-import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
-import type { TitleHeroProps } from './TitleHero.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { TITLE_STATUS_NAMES } from "@ValenceClient/requests/TITLE_STATUS_NAMES";
+import { TITLE_STATUS_TONES } from "@ValenceScreens/requests/TITLE_STATUS_TONES";
+import type { TitleHeroProps } from "./TitleHero.types";
 
 const ART_SHAPES = {
-  poster: 'aspect-[2/3] rounded-xl',
-  square: 'aspect-square rounded-xl',
-  round: 'aspect-square rounded-full',
+  poster: "aspect-[2/3] rounded-xl",
+  square: "aspect-square rounded-xl",
+  round: "aspect-square rounded-full",
 } as const;
 
 /**
@@ -59,7 +59,7 @@ const TitleHero = ({
               alt=""
               src={artUrl}
               className={cn(
-                'w-32 shrink-0 self-start object-cover shadow-[var(--shadow-lifted)] ring-1 ring-line sm:w-48',
+                "w-32 shrink-0 self-start object-cover shadow-[var(--shadow-lifted)] ring-1 ring-line sm:w-48",
                 ART_SHAPES[art],
               )}
             />
@@ -105,6 +105,6 @@ const TitleHero = ({
   );
 };
 
-TitleHero.displayName = 'TitleHero';
+TitleHero.displayName = "TitleHero";
 
 export { TitleHero };

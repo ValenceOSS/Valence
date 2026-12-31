@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { DialogTitleProps } from './DialogTitle.types';
+import { cn } from "@ValenceUI/cn";
+import type { DialogTitleProps } from "./DialogTitle.types";
 
 /**
  * The head of a dialog: what it is, optionally a face or a mark before it, a line explaining it,
@@ -34,28 +34,28 @@ const DialogTitle = ({
   icon,
   below,
   children,
-  size = 'default',
+  size = "default",
   className,
 }: DialogTitleProps) => {
-  const isCompact = size === 'compact';
+  const isCompact = size === "compact";
 
   return (
     <header
       className={cn(
-        'flex shrink-0 flex-col border-b border-[var(--surface-card-line)]',
-        isCompact ? 'gap-1 px-5 py-3' : 'gap-4 px-6 py-5',
+        "flex shrink-0 flex-col border-b border-[var(--surface-card-line)]",
+        isCompact ? "gap-1 px-5 py-3" : "gap-4 px-6 py-5",
         className,
       )}
     >
       <div className="flex items-center justify-between gap-4">
-        <div className={cn('flex min-w-0 items-center', isCompact ? 'gap-2.5' : 'gap-4')}>
+        <div className={cn("flex min-w-0 items-center", isCompact ? "gap-2.5" : "gap-4")}>
           {icon === undefined ? null : <span className="flex shrink-0 items-center">{icon}</span>}
 
           <div className="flex min-w-0 flex-col gap-0.5">
             <h2
               className={cn(
-                'truncate font-semibold text-text',
-                isCompact ? 'shrink-0 text-base' : 'text-2xl tracking-[-0.02em]',
+                "truncate font-semibold text-text",
+                isCompact ? "shrink-0 text-base" : "text-2xl tracking-[-0.02em]",
               )}
             >
               {title}
@@ -64,9 +64,9 @@ const DialogTitle = ({
             {detail === undefined ? null : (
               <p
                 className={cn(
-                  'font-body text-text-muted',
-                  isDetailWrapped ? 'text-pretty' : 'truncate',
-                  isCompact ? 'text-xs' : 'text-sm',
+                  "font-body text-text-muted",
+                  isDetailWrapped ? "text-pretty" : "truncate",
+                  isCompact ? "text-xs" : "text-sm",
                 )}
               >
                 {detail}
@@ -85,6 +85,6 @@ const DialogTitle = ({
   );
 };
 
-DialogTitle.displayName = 'DialogTitle';
+DialogTitle.displayName = "DialogTitle";
 
 export { DialogTitle };

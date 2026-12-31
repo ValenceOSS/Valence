@@ -1,10 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { CatalogueTitle } from './createDatabaseLikenessStore';
-import type { Likeness } from './Likeness';
-import { READ_AGAIN_AFTER_MS, readWaitingLikeness } from './readWaitingLikeness';
-import type { LikenessReading } from './readWaitingLikeness';
+import { describe, expect, it, vi } from "vitest";
+import type { CatalogueTitle } from "./createDatabaseLikenessStore";
+import type { Likeness } from "./Likeness";
+import { READ_AGAIN_AFTER_MS, readWaitingLikeness } from "./readWaitingLikeness";
+import type { LikenessReading } from "./readWaitingLikeness";
 
-const NOW = new Date('2026-10-26T12:00:00.000Z');
+const NOW = new Date("2026-10-26T12:00:00.000Z");
 
 const ALIKE: Likeness = { genres: [18], keywords: [1], cast: [], crew: [], recommendations: [] };
 
@@ -34,40 +34,40 @@ const aReading = (waiting: CatalogueTitle[], overrides: Partial<LikenessReading>
   return { reading, store };
 };
 
-describe('reading what the waiting titles are like', () => {
-  it('keeps what the catalogue says of each title not read for a month', async () => {
+describe("reading what the waiting titles are like", () => {
+  it("keeps what the catalogue says of each title not read for a month", async () => {
     const { reading, store } = aReading([
-      { kind: 'film', catalogueId: '603' },
-      { kind: 'series', catalogueId: '95396' },
+      { kind: "film", catalogueId: "603" },
+      { kind: "series", catalogueId: "95396" },
     ]);
 
     await expect(readWaitingLikeness(reading)).resolves.toEqual({ read: 2, trouble: null });
     expect(store.waiting).toHaveBeenCalledWith(new Date(NOW.getTime() - READ_AGAIN_AFTER_MS));
-    expect(store.keep).toHaveBeenCalledWith({ kind: 'film', catalogueId: '603' }, ALIKE, NOW);
+    expect(store.keep).toHaveBeenCalledWith({ kind: "film", catalogueId: "603" }, ALIKE, NOW);
     expect(store.forgetUnheld).toHaveBeenCalled();
   });
 
-  it('keeps a title the catalogue does not know as alike to nothing', async () => {
-    const { reading, store } = aReading([{ kind: 'film', catalogueId: '1' }], {
+  it("keeps a title the catalogue does not know as alike to nothing", async () => {
+    const { reading, store } = aReading([{ kind: "film", catalogueId: "1" }], {
       read: () => Promise.resolve({ value: null, trouble: null }),
     });
 
     await readWaitingLikeness(reading);
 
     expect(store.keep).toHaveBeenCalledWith(
-      { kind: 'film', catalogueId: '1' },
+      { kind: "film", catalogueId: "1" },
       { genres: [], keywords: [], cast: [], crew: [], recommendations: [] },
       NOW,
     );
   });
 
-  it('stops at the first trouble, keeping nothing for the title that met it', async () => {
-    const trouble = { source: 'TMDB', reason: 'rateLimited' } as const;
+  it("stops at the first trouble, keeping nothing for the title that met it", async () => {
+    const trouble = { source: "TMDB", reason: "rateLimited" } as const;
     const read = vi.fn(() => Promise.resolve({ value: null, trouble }));
     const { reading, store } = aReading(
       Array.from(
         { length: 10 },
-        (_, at) => ({ kind: 'film', catalogueId: at.toString() }) as const,
+        (_, at) => ({ kind: "film", catalogueId: at.toString() }) as const,
       ),
       { read },
     );
@@ -77,20 +77,20 @@ describe('reading what the waiting titles are like', () => {
     expect(read.mock.calls.length).toBeLessThan(10);
   });
 
-  it('stops at a request that fails outright, as at any other trouble', async () => {
-    const { reading, store } = aReading([{ kind: 'film', catalogueId: '603' }], {
-      read: () => Promise.reject(new Error('reset')),
+  it("stops at a request that fails outright, as at any other trouble", async () => {
+    const { reading, store } = aReading([{ kind: "film", catalogueId: "603" }], {
+      read: () => Promise.reject(new Error("reset")),
     });
 
     await expect(readWaitingLikeness(reading)).resolves.toMatchObject({
       read: 0,
-      trouble: { reason: 'unreachable' },
+      trouble: { reason: "unreachable" },
     });
     expect(store.keep).not.toHaveBeenCalled();
   });
 
-  it('stops when the run is cancelled', async () => {
-    const { reading, store } = aReading([{ kind: 'film', catalogueId: '603' }], {
+  it("stops when the run is cancelled", async () => {
+    const { reading, store } = aReading([{ kind: "film", catalogueId: "603" }], {
       isCancelled: () => true,
     });
 
@@ -98,9 +98,9 @@ describe('reading what the waiting titles are like', () => {
     expect(store.keep).not.toHaveBeenCalled();
   });
 
-  it('tells how far it has got', async () => {
+  it("tells how far it has got", async () => {
     const onProgress = vi.fn();
-    const { reading } = aReading([{ kind: 'film', catalogueId: '603' }], { onProgress });
+    const { reading } = aReading([{ kind: "film", catalogueId: "603" }], { onProgress });
 
     await readWaitingLikeness(reading);
 

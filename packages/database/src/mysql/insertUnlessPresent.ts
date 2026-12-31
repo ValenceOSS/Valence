@@ -1,8 +1,8 @@
-import { getTableColumns, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import type { IndexColumn, MySqlInsertValue, MySqlTable } from 'drizzle-orm/mysql-core';
-import type { AnyDatabase } from './AnyDatabase';
-import { upsert } from './upsert';
+import { getTableColumns, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import type { IndexColumn, MySqlInsertValue, MySqlTable } from "drizzle-orm/mysql-core";
+import type { AnyDatabase } from "./AnyDatabase";
+import { upsert } from "./upsert";
 
 /**
  * Writes a row unless one already holds its unique key, leaving that one as it was by setting a
@@ -30,7 +30,7 @@ const insertUnlessPresent = async <T extends MySqlTable>(
   const [kept] = Object.entries(getTableColumns(table));
 
   if (kept === undefined) {
-    throw new Error('insertUnlessPresent needs a table with a column');
+    throw new Error("insertUnlessPresent needs a table with a column");
   }
 
   const [field, column] = kept;

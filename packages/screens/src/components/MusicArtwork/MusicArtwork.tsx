@@ -1,16 +1,16 @@
-import { useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { MusicNote as MusicNoteIcon } from '@keyline-icons/react';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { liquidSpring } from '@ValenceLabs/core/animations/liquidSpring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
-import type { MusicArtworkProps } from './MusicArtwork.types';
+import { useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { MusicNote as MusicNoteIcon } from "@keyline-icons/react";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
+import type { MusicArtworkProps } from "./MusicArtwork.types";
 
-const CORNERS = { square: 'rounded-tile', round: 'rounded-full', row: 'rounded-thumb' } as const;
+const CORNERS = { square: "rounded-tile", round: "rounded-full", row: "rounded-thumb" } as const;
 
 /**
  * An album's cover or an artist's picture, square or round, with a spinner while it is on its way
@@ -36,7 +36,7 @@ const CORNERS = { square: 'rounded-tile', round: 'rounded-full', row: 'rounded-t
 const MusicArtwork = ({
   src: asked,
   label,
-  shape = 'square',
+  shape = "square",
   isLifted = false,
   travelsAs,
   origin,
@@ -60,9 +60,9 @@ const MusicArtwork = ({
             },
           })}
       className={cn(
-        'relative flex aspect-square shrink-0 items-center justify-center overflow-hidden bg-wash text-muted',
+        "relative flex aspect-square shrink-0 items-center justify-center overflow-hidden bg-wash text-muted",
         CORNERS[shape],
-        isLifted && 'shadow-[var(--shadow-raise)]',
+        isLifted && "shadow-[var(--shadow-raise)]",
         className,
       )}
     >
@@ -79,8 +79,8 @@ const MusicArtwork = ({
           loading="lazy"
           draggable={false}
           className={cn(
-            'absolute inset-0 size-full object-cover transition-opacity duration-150 motion-reduce:transition-none ease-[var(--ease-out)]',
-            hasLoaded === src ? 'opacity-100' : 'opacity-0',
+            "absolute inset-0 size-full object-cover transition-opacity duration-150 motion-reduce:transition-none ease-[var(--ease-out)]",
+            hasLoaded === src ? "opacity-100" : "opacity-0",
           )}
           onLoad={() => {
             setHasLoaded(src);
@@ -108,6 +108,6 @@ const MusicArtwork = ({
   );
 };
 
-MusicArtwork.displayName = 'MusicArtwork';
+MusicArtwork.displayName = "MusicArtwork";
 
 export { MusicArtwork };

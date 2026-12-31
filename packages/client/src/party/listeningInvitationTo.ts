@@ -1,4 +1,4 @@
-import { HOME, writeLocation } from '@ValenceClient/navigation/readLocation';
+import { HOME, writeLocation } from "@ValenceClient/navigation/readLocation";
 
 /**
  * The address that puts somebody else in this listening party.
@@ -12,6 +12,6 @@ import { HOME, writeLocation } from '@ValenceClient/navigation/readLocation';
  * @returns The address to send.
  */
 const listeningInvitationTo = (partyId: string, origin: string): string =>
-  `${origin}${writeLocation({ ...HOME, section: 'music', party: partyId })}`;
+  `${origin}${writeLocation({ ...HOME, section: "music", party: partyId })}`;
 
 export { listeningInvitationTo };

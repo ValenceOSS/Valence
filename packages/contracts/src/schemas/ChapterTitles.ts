@@ -1,11 +1,11 @@
-import { z } from 'zod';
-import { VideoChapterListSchema } from './VideoChapter';
+import { z } from "zod";
+import { VideoChapterListSchema } from "./VideoChapter";
 
-const CHAPTER_USES = ['automatic', 'files', 'found'] as const;
+const CHAPTER_USES = ["automatic", "files", "found"] as const;
 
 const ChapterUseSchema = z.enum(CHAPTER_USES);
 
-const CHAPTER_FINDERS = ['contents', 'catalogue', 'heard', 'scenes'] as const;
+const CHAPTER_FINDERS = ["contents", "catalogue", "heard", "scenes"] as const;
 
 const ChapterFinderSchema = z.enum(CHAPTER_FINDERS);
 
@@ -14,15 +14,15 @@ const MOST_CHAPTERS = 5000;
 const ChapterTitlesSchema = z.object({
   chapters: VideoChapterListSchema,
   use: ChapterUseSchema,
-  isEdited: z.boolean().describe('Whether any of the chapters were edited by hand.'),
+  isEdited: z.boolean().describe("Whether any of the chapters were edited by hand."),
   lastsSeconds: z
     .number()
     .nonnegative()
-    .describe('How long the audiobook, film or episode lasts, none where that is not known.'),
+    .describe("How long the audiobook, film or episode lasts, none where that is not known."),
   foundBy: z
     .string()
     .nullable()
-    .describe('How Valence found chapters of its own for this title, where it did.'),
+    .describe("How Valence found chapters of its own for this title, where it did."),
 });
 
 const SaveChapterTitlesSchema = z.object({
@@ -33,7 +33,7 @@ const SaveChapterTitlesSchema = z.object({
         title: z
           .string()
           .max(1000)
-          .describe('Its title, or empty for the one it had before any edits.'),
+          .describe("Its title, or empty for the one it had before any edits."),
         startSeconds: z.number().nonnegative(),
       }),
     )
@@ -41,7 +41,7 @@ const SaveChapterTitlesSchema = z.object({
     .max(MOST_CHAPTERS)
     .nullable()
     .describe(
-      'Every chapter, in order, the first starting where the title does, or null to forget what was edited.',
+      "Every chapter, in order, the first starting where the title does, or null to forget what was edited.",
     ),
 });
 

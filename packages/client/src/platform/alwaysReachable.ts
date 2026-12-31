@@ -1,4 +1,4 @@
-import type { Reachability } from '@ValenceClient/platform/Platform.types';
+import type { Reachability } from "@ValenceClient/platform/Platform.types";
 
 /**
  * What a client answers when it has no way of knowing whether the server is there.

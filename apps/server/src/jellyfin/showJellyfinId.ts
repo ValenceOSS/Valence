@@ -1,5 +1,5 @@
-import { showKeyOf } from '@ValenceServer/jellyfin/showKeyOf';
-import { syntheticJellyfinId } from '@ValenceServer/jellyfin/syntheticJellyfinId';
+import { showKeyOf } from "@ValenceServer/jellyfin/showKeyOf";
+import { syntheticJellyfinId } from "@ValenceServer/jellyfin/syntheticJellyfinId";
 
 /**
  * The Jellyfin identifier of a programme, which is the same every time it is worked out.
@@ -9,6 +9,6 @@ import { syntheticJellyfinId } from '@ValenceServer/jellyfin/syntheticJellyfinId
  * @returns Thirty-two hexadecimal digits.
  */
 const showJellyfinId = (libraryId: string, showId: string): string =>
-  syntheticJellyfinId('show', showKeyOf(libraryId, showId));
+  syntheticJellyfinId("show", showKeyOf(libraryId, showId));
 
 export { showJellyfinId };

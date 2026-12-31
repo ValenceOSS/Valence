@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
-import { DOC_COMPONENTS } from '@ValenceDocs/components/DOC_COMPONENTS/DOC_COMPONENTS';
-import { readHeadings } from '@ValenceDocs/components/DocPageView/components/DocContent/readHeadings';
-import type { ComponentType } from 'react';
-import type { DocContentProps } from '@ValenceDocs/content/DocPage.types';
-import type { PageHeading } from '@ValenceDocs/components/DocPageView/components/DocContent/readHeadings';
+import { useEffect, useRef } from "react";
+import { DOC_COMPONENTS } from "@ValenceDocs/components/DOC_COMPONENTS/DOC_COMPONENTS";
+import { readHeadings } from "@ValenceDocs/components/DocPageView/components/DocContent/readHeadings";
+import type { ComponentType } from "react";
+import type { DocContentProps } from "@ValenceDocs/content/DocPage.types";
+import type { PageHeading } from "@ValenceDocs/components/DocPageView/components/DocContent/readHeadings";
 
 type DocContentComponentProps = {
   Content: ComponentType<DocContentProps>;
@@ -32,7 +32,7 @@ const DocContent = ({ Content, onHeadings }: DocContentComponentProps) => {
   );
 };
 
-DocContent.displayName = 'DocContent';
+DocContent.displayName = "DocContent";
 
 export type { DocContentComponentProps };
 

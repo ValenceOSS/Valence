@@ -1,9 +1,9 @@
-import { Platform } from 'react-native';
-import { requireNativeView } from 'expo';
-import { FlatGlass } from '@ValenceTv/components/Glass/components/FlatGlass/FlatGlass';
-import type { GlassProps } from './Glass.types';
+import { Platform } from "react-native";
+import { requireNativeView } from "expo";
+import { FlatGlass } from "@ValenceTv/components/Glass/components/FlatGlass/FlatGlass";
+import type { GlassProps } from "./Glass.types";
 
-const NativeGlass = requireNativeView<GlassProps>('ValenceGlass');
+const NativeGlass = requireNativeView<GlassProps>("ValenceGlass");
 
 /**
  * The system's Liquid Glass behind what it holds, as the television's own bars and panels are drawn
@@ -16,7 +16,7 @@ const NativeGlass = requireNativeView<GlassProps>('ValenceGlass');
  * @param children - What sits on the glass.
  */
 const Glass = ({ cornerRadius, style, children }: GlassProps) =>
-  Platform.OS === 'android' ? (
+  Platform.OS === "android" ? (
     <FlatGlass cornerRadius={cornerRadius} style={style}>
       {children}
     </FlatGlass>
@@ -26,6 +26,6 @@ const Glass = ({ cornerRadius, style, children }: GlassProps) =>
     </NativeGlass>
   );
 
-Glass.displayName = 'Glass';
+Glass.displayName = "Glass";
 
 export { Glass };

@@ -1,4 +1,4 @@
-import type { Cancel, Schedule } from '@ValenceServer/realtime/createCoalescer';
+import type { Cancel, Schedule } from "@ValenceServer/realtime/createCoalescer";
 
 type Throttled<T> = {
   offer: (jobId: string, progress: T) => void;

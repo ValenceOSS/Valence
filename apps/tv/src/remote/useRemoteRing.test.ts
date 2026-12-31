@@ -1,7 +1,7 @@
-import { renderHook } from '@testing-library/react-native';
-import { useRemoteRing } from '@ValenceTv/remote/useRemoteRing';
-import type * as UseRemoteRing from '@ValenceTv/remote/useRemoteRing';
-import type * as TestingLibrary from '@testing-library/react-native/pure';
+import { renderHook } from "@testing-library/react-native";
+import { useRemoteRing } from "@ValenceTv/remote/useRemoteRing";
+import type * as UseRemoteRing from "@ValenceTv/remote/useRemoteRing";
+import type * as TestingLibrary from "@testing-library/react-native/pure";
 
 type Turn = { degrees: number };
 
@@ -9,8 +9,8 @@ const mockTurns = new Set<(turn: Turn) => void>();
 
 const mockRing = { start: jest.fn(), stop: jest.fn() };
 
-jest.mock('expo', () => ({
-  ...jest.requireActual<object>('expo'),
+jest.mock("expo", () => ({
+  ...jest.requireActual<object>("expo"),
   requireOptionalNativeModule: () => ({
     start: () => {
       mockRing.start();
@@ -42,8 +42,8 @@ beforeEach(() => {
   mockRing.stop.mockClear();
 });
 
-describe('useRemoteRing', () => {
-  it('tells how far the thumb has turned while listening', async () => {
+describe("useRemoteRing", () => {
+  it("tells how far the thumb has turned while listening", async () => {
     const onTurn = jest.fn();
 
     await renderHook(() => {
@@ -56,7 +56,7 @@ describe('useRemoteRing', () => {
     expect(onTurn).toHaveBeenCalledWith(15);
   });
 
-  it('follows nothing while not listening', async () => {
+  it("follows nothing while not listening", async () => {
     const onTurn = jest.fn();
 
     await renderHook(() => {
@@ -69,7 +69,7 @@ describe('useRemoteRing', () => {
     expect(onTurn).not.toHaveBeenCalled();
   });
 
-  it('stops following once it is no longer wanted', async () => {
+  it("stops following once it is no longer wanted", async () => {
     const { rerender } = await renderHook(
       ({ isListening }: { isListening: boolean }) => {
         useRemoteRing(isListening, jest.fn());
@@ -83,7 +83,7 @@ describe('useRemoteRing', () => {
     expect(mockTurns.size).toBe(0);
   });
 
-  it('tells the latest listener without starting the ring again', async () => {
+  it("tells the latest listener without starting the ring again", async () => {
     const first = jest.fn();
     const latest = jest.fn();
     const { rerender } = await renderHook(
@@ -101,19 +101,19 @@ describe('useRemoteRing', () => {
     expect(latest).toHaveBeenCalledWith(-10);
   });
 
-  it('hears nothing where the remote cannot report its ring', async () => {
+  it("hears nothing where the remote cannot report its ring", async () => {
     jest.resetModules();
-    jest.doMock('expo', () => ({
-      ...jest.requireActual<object>('expo'),
+    jest.doMock("expo", () => ({
+      ...jest.requireActual<object>("expo"),
       requireOptionalNativeModule: () => null,
     }));
 
     const { useRemoteRing: withoutTheRing } = jest.requireActual<typeof UseRemoteRing>(
-      '@ValenceTv/remote/useRemoteRing',
+      "@ValenceTv/remote/useRemoteRing",
     );
 
     const { renderHook: renderAfresh } = jest.requireActual<typeof TestingLibrary>(
-      '@testing-library/react-native/pure',
+      "@testing-library/react-native/pure",
     );
 
     const { unmount } = await renderAfresh(() => {

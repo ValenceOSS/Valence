@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { VersionRowProps } from './VersionRow.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { VersionRowProps } from "./VersionRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One version of a film on its Files tab: its file, the name it goes by, saved once typing is done,
@@ -27,8 +27,8 @@ const VersionRow = ({
   onDefault,
   onSplit,
 }: VersionRowProps) => {
-  const [typed, setTyped] = useState(label ?? '');
-  const [saved, setSaved] = useState(label ?? '');
+  const [typed, setTyped] = useState(label ?? "");
+  const [saved, setSaved] = useState(label ?? "");
   const settle = () => {
     if (typed.trim() !== saved) {
       setSaved(typed.trim());
@@ -42,18 +42,18 @@ const VersionRow = ({
         {file}
       </span>
       <Field
-        label={t('screens.adminArea.titleVersions.nameOfVersion', { file })}
+        label={t("screens.adminArea.titleVersions.nameOfVersion", { file })}
         hideLabel
         className="w-56 max-w-full"
       >
         <Input
           size="sm"
-          placeholder={t('screens.adminArea.titleVersions.noName')}
+          placeholder={t("screens.adminArea.titleVersions.noName")}
           value={typed}
           onValueChange={setTyped}
           onBlur={settle}
           onKeyDown={(event) => {
-            if (event.key === 'Enter') {
+            if (event.key === "Enter") {
               settle();
             }
           }}
@@ -63,20 +63,20 @@ const VersionRow = ({
         <Button
           variant="ghost"
           size="sm"
-          aria-label={t('screens.adminArea.titleVersions.splitOffName', { file })}
+          aria-label={t("screens.adminArea.titleVersions.splitOffName", { file })}
           onClick={onSplit}
         >
-          {t('screens.adminArea.titleVersions.splitOff')}
+          {t("screens.adminArea.titleVersions.splitOff")}
         </Button>
       )}
       <span className="flex w-40 shrink-0 justify-end">
         {isDefault ? (
           <Badge size="sm" tone="accent">
-            {t('screens.adminArea.titleVersions.playsByDefault')}
+            {t("screens.adminArea.titleVersions.playsByDefault")}
           </Badge>
         ) : (
           <Button variant="secondary" size="sm" loading={isBusy} onClick={onDefault}>
-            {t('screens.adminArea.titleVersions.playThisByDefault')}
+            {t("screens.adminArea.titleVersions.playThisByDefault")}
           </Button>
         )}
       </span>
@@ -84,6 +84,6 @@ const VersionRow = ({
   );
 };
 
-VersionRow.displayName = 'VersionRow';
+VersionRow.displayName = "VersionRow";
 
 export { VersionRow };

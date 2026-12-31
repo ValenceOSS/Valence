@@ -1,11 +1,11 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 type Match = { name: string; pattern: RegExp };
 
 const OPERATING_SYSTEMS: Match[] = [
-  { name: 'macOS', pattern: /Mac OS X|Macintosh/ },
-  { name: t('common.windows'), pattern: /Windows/ },
-  { name: t('common.linux'), pattern: /Linux|X11/ },
+  { name: "macOS", pattern: /Mac OS X|Macintosh/ },
+  { name: t("common.windows"), pattern: /Windows/ },
+  { name: t("common.linux"), pattern: /Linux|X11/ },
 ];
 
 /**
@@ -23,8 +23,8 @@ const describeThisDesktop = (userAgent: string): string => {
   const os = OPERATING_SYSTEMS.find((candidate) => candidate.pattern.test(userAgent))?.name ?? null;
 
   return os === null
-    ? t('desktop.platform.describeThisDesktop.valenceForDesktop')
-    : t('desktop.platform.describeThisDesktop.valenceOnOs', { os });
+    ? t("desktop.platform.describeThisDesktop.valenceForDesktop")
+    : t("desktop.platform.describeThisDesktop.valenceOnOs", { os });
 };
 
 export { describeThisDesktop };

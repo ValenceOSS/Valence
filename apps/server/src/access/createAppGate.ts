@@ -1,10 +1,10 @@
-import { createMiddleware } from 'hono/factory';
-import { ClientKindSchema } from '@ValenceContracts/schemas/ClientKind';
-import { CLIENT_KIND_HEADER } from '@ValenceContracts/constants/CLIENT_KIND_HEADER';
-import { refuse } from '@ValenceI18n/refuse';
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
+import { createMiddleware } from "hono/factory";
+import { ClientKindSchema } from "@ValenceContracts/schemas/ClientKind";
+import { CLIENT_KIND_HEADER } from "@ValenceContracts/constants/CLIENT_KIND_HEADER";
+import { refuse } from "@ValenceI18n/refuse";
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
 
-const ALWAYS_ANSWERED = new Set(['/api/about', '/api/health']);
+const ALWAYS_ANSWERED = new Set(["/api/about", "/api/health"]);
 
 /**
  * Turns away a request from an app the administrator has turned off, by the app it says it is. What
@@ -23,7 +23,7 @@ const createAppGate = (closedApps: () => Promise<readonly ClientKind[]>) =>
       !ALWAYS_ANSWERED.has(context.req.path) &&
       (await closedApps()).includes(app.data)
     ) {
-      return context.json(refuse('error.access.thisAppIsTurnedOff'), 403);
+      return context.json(refuse("error.access.thisAppIsTurnedOff"), 403);
     }
 
     await next();

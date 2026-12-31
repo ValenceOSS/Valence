@@ -7,10 +7,10 @@
  */
 const loginFrom = (name: string): string =>
   name
-    .normalize('NFKD')
+    .normalize("NFKD")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/gu, '-')
-    .replace(/^-+|-+$/gu, '')
+    .replace(/[^a-z0-9]+/gu, "-")
+    .replace(/^-+|-+$/gu, "")
     .slice(0, 30);
 
 export { loginFrom };

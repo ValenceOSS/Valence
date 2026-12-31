@@ -1,24 +1,24 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { screen, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadEveryPage } from '@ValenceScreens/testing/loadEveryPage';
-import { renderTheApp } from '@ValenceScreens/testing/renderTheApp';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { loadEveryPage } from "@ValenceScreens/testing/loadEveryPage";
+import { renderTheApp } from "@ValenceScreens/testing/renderTheApp";
 
 const fetchMock = vi.fn<(target: string, init?: RequestInit) => Promise<Response>>();
 
-const turnPushOn = vi.fn((key: string) => Promise.resolve(key !== ''));
+const turnPushOn = vi.fn((key: string) => Promise.resolve(key !== ""));
 
 const turnPushOff = vi.fn(() => Promise.resolve(undefined));
 
-vi.mock('@ValenceScreens/notifications/subscribeToPush', () => ({
+vi.mock("@ValenceScreens/notifications/subscribeToPush", () => ({
   canReceivePush: () => true,
   isThisBrowserSubscribed: () => Promise.resolve(false),
   subscribeToPush: (key: string) => turnPushOn(key),
   unsubscribeFromPush: () => turnPushOff(),
 }));
 
-vi.mock('@ValenceClient/realtime/getRealtimeClient', () => ({
+vi.mock("@ValenceClient/realtime/getRealtimeClient", () => ({
   allowRealtimeClientToStart: () => undefined,
   getRealtimeClient: () => ({
     start: () => undefined,
@@ -27,7 +27,7 @@ vi.mock('@ValenceClient/realtime/getRealtimeClient', () => ({
     identify: () => undefined,
     onResumed: () => () => undefined,
     isLive: () => true,
-    connectionId: () => 'me',
+    connectionId: () => "me",
     sendParty: () => undefined,
     askClock: () => undefined,
     onClockTell: () => () => undefined,
@@ -38,41 +38,41 @@ vi.mock('@ValenceClient/realtime/getRealtimeClient', () => ({
 
 const SETUP = {
   isComplete: true,
-  detectedOrigin: 'http://local.dev',
+  detectedOrigin: "http://local.dev",
   isSecureContext: true,
   suggestedTrustedOrigins: [],
 };
 
 const OPERATOR = {
-  id: '00000000-0000-4000-8000-000000000001',
-  name: 'Operator',
-  email: 'operator@valence.test',
+  id: "00000000-0000-4000-8000-000000000001",
+  name: "Operator",
+  email: "operator@valence.test",
   emailVerified: true,
-  role: 'admin',
+  role: "admin",
 };
 
 const A_NOTICE = {
-  id: '11111111-1111-4111-8111-111111111111',
-  event: 'media.added',
-  title: verbatimMessage('Arrival'),
-  body: verbatimMessage('Added to Films'),
+  id: "11111111-1111-4111-8111-111111111111",
+  event: "media.added",
+  title: verbatimMessage("Arrival"),
+  body: verbatimMessage("Added to Films"),
   link: null,
-  createdAt: '2026-08-10T00:00:00.000Z',
+  createdAt: "2026-08-10T00:00:00.000Z",
   readAt: null,
 };
 
 const sentTo = (path: string): string[] =>
   fetchMock.mock.calls
-    .filter((call) => new URL(call[0], 'http://localhost:3000').pathname === path)
-    .map((call) => (typeof call[1]?.body === 'string' ? call[1].body : ''));
+    .filter((call) => new URL(call[0], "http://localhost:3000").pathname === path)
+    .map((call) => (typeof call[1]?.body === "string" ? call[1].body : ""));
 
-const LIBRARY_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+const LIBRARY_ID = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
 
 const A_LIBRARY = {
   id: LIBRARY_ID,
-  name: 'Shows',
-  kind: 'shows',
-  path: '/media',
+  name: "Shows",
+  kind: "shows",
+  path: "/media",
   itemCount: 1,
   lastScannedAt: null,
   defaultAudioLanguage: null,
@@ -83,44 +83,44 @@ const A_LIBRARY = {
 };
 
 const A_SHOW = {
-  id: 'severance',
+  id: "severance",
   libraryId: LIBRARY_ID,
-  title: 'Severance',
+  title: "Severance",
   seasonCount: 1,
   episodeCount: 1,
-  latestAddedAt: '2026-08-10T00:00:00.000Z',
-  coverMediaId: '9c858901-8a57-4791-81fe-4c455b099bc9',
-  seriesId: '5d3e2c1b-0a9f-4e8d-9c7b-6a5f4e3d2c1b',
+  latestAddedAt: "2026-08-10T00:00:00.000Z",
+  coverMediaId: "9c858901-8a57-4791-81fe-4c455b099bc9",
+  seriesId: "5d3e2c1b-0a9f-4e8d-9c7b-6a5f4e3d2c1b",
 };
 
 const A_COLLECTION = {
-  id: '00000000-0000-4000-8000-00000000c011',
-  name: 'Saga',
+  id: "00000000-0000-4000-8000-00000000c011",
+  name: "Saga",
   description: null,
   isOrdered: true,
   hasOwnArtwork: false,
   isSmart: false,
-  holds: ['film', 'series'],
+  holds: ["film", "series"],
   rules: null,
   owner: null,
   isMine: false,
   isShared: false,
   entryCount: 0,
   coverMediaIds: [],
-  updatedAt: '2026-10-02T00:00:00.000Z',
+  updatedAt: "2026-10-02T00:00:00.000Z",
 };
 
 const ok = (body: object | null) =>
   new Response(JSON.stringify(body), {
     status: 200,
-    headers: { 'content-type': 'application/json' },
+    headers: { "content-type": "application/json" },
   });
 
 let mayAdminister = true;
 let mayShare = false;
 
 beforeEach(() => {
-  window.history.replaceState(null, '', '/');
+  window.history.replaceState(null, "", "/");
   fetchMock.mockReset();
   mayAdminister = true;
   mayShare = false;
@@ -128,21 +128,21 @@ beforeEach(() => {
   turnPushOff.mockClear();
 
   fetchMock.mockImplementation((target: string) => {
-    const input = new URL(target, 'http://localhost:3000').pathname;
+    const input = new URL(target, "http://localhost:3000").pathname;
 
-    if (input === '/api/setup/status') {
+    if (input === "/api/setup/status") {
       return Promise.resolve(ok(SETUP));
     }
 
-    if (input === '/api/notifications/read' || input === '/api/notifications/clear') {
+    if (input === "/api/notifications/read" || input === "/api/notifications/clear") {
       return Promise.resolve(ok({ unread: 0 }));
     }
 
-    if (input.startsWith('/api/notifications/preferences')) {
-      return Promise.resolve(ok({ preferences: [], pushPublicKey: 'a-public-key' }));
+    if (input.startsWith("/api/notifications/preferences")) {
+      return Promise.resolve(ok({ preferences: [], pushPublicKey: "a-public-key" }));
     }
 
-    if (input.startsWith('/api/notifications')) {
+    if (input.startsWith("/api/notifications")) {
       return Promise.resolve(ok({ notifications: [A_NOTICE], unread: 1 }));
     }
 
@@ -150,42 +150,42 @@ beforeEach(() => {
       return Promise.resolve(ok({ collection: A_COLLECTION, entries: [] }));
     }
 
-    if (input.endsWith('/shows')) {
+    if (input.endsWith("/shows")) {
       return Promise.resolve(ok({ shows: [A_SHOW] }));
     }
 
-    if (input.startsWith('/api/libraries/') && input.includes('/items')) {
+    if (input.startsWith("/api/libraries/") && input.includes("/items")) {
       return Promise.resolve(ok({ items: [], total: 0 }));
     }
 
-    if (input.startsWith('/api/libraries')) {
+    if (input.startsWith("/api/libraries")) {
       return Promise.resolve(ok([A_LIBRARY]));
     }
 
-    if (input === '/api/account/permissions') {
+    if (input === "/api/account/permissions") {
       return Promise.resolve(
         ok({
           permissions: [
-            ...(mayAdminister ? ['administrator'] : []),
-            ...(mayShare ? ['sharing.link'] : []),
+            ...(mayAdminister ? ["administrator"] : []),
+            ...(mayShare ? ["sharing.link"] : []),
           ],
           isAdministrator: mayAdminister,
         }),
       );
     }
 
-    if (input.startsWith('/api/profiles/everyone')) {
+    if (input.startsWith("/api/profiles/everyone")) {
       return Promise.resolve(ok({ profiles: [] }));
     }
 
-    if (input === '/api/profiles') {
+    if (input === "/api/profiles") {
       return Promise.resolve(ok({ profiles: [] }));
     }
 
     return Promise.resolve(ok({ user: OPERATOR }));
   });
 
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
@@ -194,144 +194,132 @@ afterEach(() => {
 
 beforeAll(loadEveryPage, 60_000);
 
-describe('ValenceShell', () => {
-  it('draws the dock every section sits inside', async () => {
-    renderTheApp();
-
-    expect(await screen.findByRole('navigation', { name: 'Sections' })).toBeInTheDocument();
-  });
-
-  it('says what is waiting on the bell', async () => {
-    renderTheApp();
-
-    expect(await screen.findByRole('button', { name: /Notifications/ })).toBeInTheDocument();
-  });
-
-  it('leaves the bell to the window bar in the desktop app, which holds the inbox there', async () => {
-    document.documentElement.dataset['valenceDesktop'] = 'true';
+describe("ValenceShell", () => {
+  it("leaves the bell to the window bar in the desktop app, which holds the inbox there", async () => {
+    document.documentElement.dataset["valenceDesktop"] = "true";
 
     try {
       renderTheApp();
 
-      expect(await screen.findByRole('navigation', { name: 'Sections' })).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /Notifications/ })).not.toBeInTheDocument();
+      expect(await screen.findByRole("navigation", { name: "Sections" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: /Notifications/ })).not.toBeInTheDocument();
     } finally {
-      delete document.documentElement.dataset['valenceDesktop'];
+      delete document.documentElement.dataset["valenceDesktop"];
     }
   });
 
-  it('offers the admin page to an administrator, from the menu on their face', async () => {
+  it("offers the admin page to an administrator, from the menu on their face", async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
 
-    await screen.findByRole('navigation', { name: 'Sections' });
+    await screen.findByRole("navigation", { name: "Sections" });
 
-    await actor.click(screen.getByRole('button', { name: 'Account' }));
+    await actor.click(screen.getByRole("button", { name: "Account" }));
 
-    expect(await screen.findByRole('menuitem', { name: 'Admin' })).toBeInTheDocument();
+    expect(await screen.findByRole("menuitem", { name: "Admin" })).toBeInTheDocument();
   });
 
-  it('offers it from what the server says this account may do, not from the session', async () => {
+  it("offers it from what the server says this account may do, not from the session", async () => {
     const actor = userEvent.setup();
 
     mayAdminister = false;
 
     renderTheApp();
 
-    await screen.findByRole('navigation', { name: 'Sections' });
+    await screen.findByRole("navigation", { name: "Sections" });
 
-    await actor.click(screen.getByRole('button', { name: 'Account' }));
+    await actor.click(screen.getByRole("button", { name: "Account" }));
 
-    expect(await screen.findByRole('menuitem', { name: 'My account' })).toBeInTheDocument();
-    expect(screen.queryByRole('menuitem', { name: 'Admin' })).not.toBeInTheDocument();
+    expect(await screen.findByRole("menuitem", { name: "My account" })).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "Admin" })).not.toBeInTheDocument();
   });
 
-  it('keeps the server shut to somebody who is not an administrator, however they reached it', async () => {
+  it("keeps the server shut to somebody who is not an administrator, however they reached it", async () => {
     mayAdminister = false;
 
-    window.history.replaceState(null, '', '/admin');
+    window.history.replaceState(null, "", "/admin");
 
     renderTheApp();
 
     expect(
-      await screen.findByRole('navigation', { name: 'Sections' }, { timeout: 15_000 }),
+      await screen.findByRole("navigation", { name: "Sections" }, { timeout: 15_000 }),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('dialog', { name: 'The server' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "The server" })).not.toBeInTheDocument();
   });
 
-  it('asks what is waiting again when the bell is opened', async () => {
+  it("asks what is waiting again when the bell is opened", async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
 
-    await actor.click(await screen.findByRole('button', { name: /Notifications/ }));
+    await actor.click(await screen.findByRole("button", { name: /Notifications/ }));
 
     await waitFor(() => {
-      expect(sentTo('/api/notifications').length).toBeGreaterThan(1);
+      expect(sentTo("/api/notifications").length).toBeGreaterThan(1);
     });
   });
 
-  it('takes a notice off the bell once it is opened', async () => {
+  it("takes a notice off the bell once it is opened", async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
 
-    await actor.click(await screen.findByRole('button', { name: /Notifications/ }));
-    await actor.click(await screen.findByRole('button', { name: /Arrival/ }));
+    await actor.click(await screen.findByRole("button", { name: /Notifications/ }));
+    await actor.click(await screen.findByRole("button", { name: /Arrival/ }));
 
     await waitFor(() => {
-      expect(sentTo('/api/notifications/clear')).toContain(JSON.stringify({ id: A_NOTICE.id }));
+      expect(sentTo("/api/notifications/clear")).toContain(JSON.stringify({ id: A_NOTICE.id }));
     });
   });
 
-  it('takes an opened notice off the bell at once, rather than waiting to be told again', async () => {
+  it("takes an opened notice off the bell at once, rather than waiting to be told again", async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
 
-    await actor.click(await screen.findByRole('button', { name: /Notifications/ }));
-    await actor.click(await screen.findByRole('button', { name: /Arrival/ }));
+    await actor.click(await screen.findByRole("button", { name: /Notifications/ }));
+    await actor.click(await screen.findByRole("button", { name: /Arrival/ }));
 
     await waitFor(() => {
-      expect(screen.queryByRole('button', { name: /Arrival/ })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: /Arrival/ })).not.toBeInTheDocument();
     });
   });
 
-  it('marks everything read at once', async () => {
+  it("marks everything read at once", async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
 
-    await actor.click(await screen.findByRole('button', { name: /Notifications/ }));
-    await actor.click(await screen.findByRole('button', { name: /Mark all read/ }));
+    await actor.click(await screen.findByRole("button", { name: /Notifications/ }));
+    await actor.click(await screen.findByRole("button", { name: /Mark all read/ }));
 
     await waitFor(() => {
-      expect(sentTo('/api/notifications/read')).toContain(JSON.stringify({}));
+      expect(sentTo("/api/notifications/read")).toContain(JSON.stringify({}));
     });
   });
 
-  it('subscribes this browser to push when the bell offers it and it is turned on', async () => {
+  it("subscribes this browser to push when the bell offers it and it is turned on", async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
 
-    await actor.click(await screen.findByRole('button', { name: /Notifications/ }));
-    await actor.click(await screen.findByRole('switch'));
+    await actor.click(await screen.findByRole("button", { name: /Notifications/ }));
+    await actor.click(await screen.findByRole("switch"));
 
     await waitFor(() => {
-      expect(turnPushOn).toHaveBeenCalledWith('a-public-key');
+      expect(turnPushOn).toHaveBeenCalledWith("a-public-key");
     });
   });
 
-  it('unsubscribes rather than subscribing again once push is already on', async () => {
+  it("unsubscribes rather than subscribing again once push is already on", async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
 
-    await actor.click(await screen.findByRole('button', { name: /Notifications/ }));
+    await actor.click(await screen.findByRole("button", { name: /Notifications/ }));
 
-    const toggle = await screen.findByRole('switch');
+    const toggle = await screen.findByRole("switch");
 
     await actor.click(toggle);
 
@@ -346,97 +334,97 @@ describe('ValenceShell', () => {
     });
   });
 
-  it('opens the programme the address names, by looking through the libraries for it', async () => {
-    window.history.replaceState(null, '', '/?show=severance');
+  it("opens the programme the address names, by looking through the libraries for it", async () => {
+    window.history.replaceState(null, "", "/?show=severance");
 
     renderTheApp();
 
-    expect(await screen.findByRole('dialog', { name: /Severance/ })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: /Severance/ })).toBeInTheDocument();
   });
 
-  it('offers to share a programme to an account that may hand out links', async () => {
+  it("offers to share a programme to an account that may hand out links", async () => {
     mayShare = true;
-    window.history.replaceState(null, '', '/?show=severance');
+    window.history.replaceState(null, "", "/?show=severance");
 
     renderTheApp();
 
-    const dialog = await screen.findByRole('dialog', { name: /Severance/ });
+    const dialog = await screen.findByRole("dialog", { name: /Severance/ });
 
-    expect(await within(dialog).findByRole('button', { name: 'Share' })).toBeInTheDocument();
+    expect(await within(dialog).findByRole("button", { name: "Share" })).toBeInTheDocument();
   });
 
-  it('offers no way to share to an account that may not, such as a shared demo', async () => {
+  it("offers no way to share to an account that may not, such as a shared demo", async () => {
     mayAdminister = false;
-    window.history.replaceState(null, '', '/?show=severance');
+    window.history.replaceState(null, "", "/?show=severance");
 
     renderTheApp();
 
-    const dialog = await screen.findByRole('dialog', { name: /Severance/ });
+    const dialog = await screen.findByRole("dialog", { name: /Severance/ });
 
-    expect(await within(dialog).findByRole('heading', { name: /Severance/ })).toBeInTheDocument();
-    expect(within(dialog).queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
+    expect(await within(dialog).findByRole("heading", { name: /Severance/ })).toBeInTheDocument();
+    expect(within(dialog).queryByRole("button", { name: "Share" })).not.toBeInTheDocument();
   });
 
-  it('takes the programme out of the address when its dialog is closed', async () => {
+  it("takes the programme out of the address when its dialog is closed", async () => {
     const actor = userEvent.setup();
 
-    window.history.replaceState(null, '', '/?show=severance');
+    window.history.replaceState(null, "", "/?show=severance");
 
     renderTheApp();
 
-    const dialog = await screen.findByRole('dialog', { name: /Severance/ });
+    const dialog = await screen.findByRole("dialog", { name: /Severance/ });
 
-    await actor.click(within(dialog).getByRole('button', { name: /Close/ }));
+    await actor.click(within(dialog).getByRole("button", { name: /Close/ }));
 
     await waitFor(() => {
-      expect(window.location.search).not.toContain('show=');
+      expect(window.location.search).not.toContain("show=");
     });
   });
 
-  it('opens the collection the address names, and takes it out again when closed', async () => {
+  it("opens the collection the address names, and takes it out again when closed", async () => {
     const actor = userEvent.setup();
 
-    window.history.replaceState(null, '', `/?collection=${A_COLLECTION.id}`);
+    window.history.replaceState(null, "", `/?collection=${A_COLLECTION.id}`);
 
     renderTheApp();
 
-    const dialog = await screen.findByRole('dialog', { name: 'Saga' });
+    const dialog = await screen.findByRole("dialog", { name: "Saga" });
 
-    await actor.click(within(dialog).getByRole('button', { name: /Close/ }));
+    await actor.click(within(dialog).getByRole("button", { name: /Close/ }));
 
     await waitFor(() => {
-      expect(window.location.search).not.toContain('collection=');
+      expect(window.location.search).not.toContain("collection=");
     });
   });
 
-  it('raises search as a sheet over the page somebody was on rather than leaving it', async () => {
+  it("raises search as a sheet over the page somebody was on rather than leaving it", async () => {
     const actor = userEvent.setup();
 
     renderTheApp();
 
-    await screen.findByRole('navigation', { name: 'Sections' });
+    await screen.findByRole("navigation", { name: "Sections" });
 
-    await actor.click(screen.getByRole('button', { name: 'Search' }));
+    await actor.click(screen.getByRole("button", { name: "Search" }));
 
     await waitFor(() => {
-      expect(window.location.search).toContain('search=open');
+      expect(window.location.search).toContain("search=open");
     });
-    expect(window.location.pathname).toBe('/');
-    expect(await screen.findByRole('dialog', { name: 'Search' })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/");
+    expect(await screen.findByRole("dialog", { name: "Search" })).toBeInTheDocument();
   });
 });
 
 const A_FILM = {
-  id: 'aa0e8400-e29b-41d4-a716-446655440000',
+  id: "aa0e8400-e29b-41d4-a716-446655440000",
   libraryId: LIBRARY_ID,
-  title: 'Arrival',
+  title: "Arrival",
   year: 2016,
   durationSeconds: 7200,
   width: 1920,
   height: 1080,
-  videoCodec: 'hevc',
-  videoRange: 'SDR',
-  addedAt: '2026-08-10T00:00:00.000Z',
+  videoCodec: "hevc",
+  videoRange: "SDR",
+  addedAt: "2026-08-10T00:00:00.000Z",
   hasPoster: true,
   hasBackdrop: true,
   hasLogo: false,
@@ -444,20 +432,20 @@ const A_FILM = {
 };
 
 const A_BOOK = {
-  id: '4f2504e0-4f89-41d3-9a0c-0305e82c3399',
-  libraryId: '4f2504e0-4f89-41d3-9a0c-0305e82c3302',
-  title: 'Persuasion',
-  layout: 'reflow',
-  direction: 'leftToRight',
+  id: "4f2504e0-4f89-41d3-9a0c-0305e82c3399",
+  libraryId: "4f2504e0-4f89-41d3-9a0c-0305e82c3302",
+  title: "Persuasion",
+  layout: "reflow",
+  direction: "leftToRight",
   year: 1817,
   overview: null,
   genres: null,
-  authors: ['Jane Austen'],
+  authors: ["Jane Austen"],
   rating: null,
   hasCover: false,
   chapterCount: 1,
-  addedAt: '2026-09-18T00:00:00.000Z',
-  updatedAt: '2026-09-18T00:00:00.000Z',
+  addedAt: "2026-09-18T00:00:00.000Z",
+  updatedAt: "2026-09-18T00:00:00.000Z",
 };
 
 /**
@@ -468,27 +456,27 @@ const serveLibraries = (libraries: object[], films: object[] = []) => {
   const underneath = fetchMock.getMockImplementation();
 
   fetchMock.mockImplementation((target: string, init?: RequestInit) => {
-    const url = new URL(target, 'http://localhost:3000');
+    const url = new URL(target, "http://localhost:3000");
 
     if (
-      url.pathname === '/api/library-items' ||
-      (url.pathname.startsWith('/api/libraries/') && url.pathname.includes('/items'))
+      url.pathname === "/api/library-items" ||
+      (url.pathname.startsWith("/api/libraries/") && url.pathname.includes("/items"))
     ) {
-      const found = url.searchParams.get('kind') === 'films' ? films : [];
+      const found = url.searchParams.get("kind") === "films" ? films : [];
 
       return Promise.resolve(ok({ items: found, total: found.length }));
     }
 
-    if (url.pathname === '/api/libraries') {
+    if (url.pathname === "/api/libraries") {
       return Promise.resolve(ok(libraries));
     }
 
-    if (url.pathname.startsWith('/api/libraries/') && url.pathname.endsWith('/books')) {
+    if (url.pathname.startsWith("/api/libraries/") && url.pathname.endsWith("/books")) {
       return Promise.resolve(ok({ books: [A_BOOK] }));
     }
 
-    if (url.pathname === '/api/library-facets') {
-      return Promise.resolve(ok({ genres: ['Drama', 'Comedy'], decades: [], maxRating: 10 }));
+    if (url.pathname === "/api/library-facets") {
+      return Promise.resolve(ok({ genres: ["Drama", "Comedy"], decades: [], maxRating: 10 }));
     }
 
     return underneath === undefined ? Promise.resolve(ok({})) : underneath(target, init);
@@ -497,103 +485,103 @@ const serveLibraries = (libraries: object[], films: object[] = []) => {
 
 const A_BOOK_LIBRARY = {
   ...A_LIBRARY,
-  id: '4f2504e0-4f89-41d3-9a0c-0305e82c3302',
-  name: 'Books',
-  kind: 'books',
+  id: "4f2504e0-4f89-41d3-9a0c-0305e82c3302",
+  name: "Books",
+  kind: "books",
   itemCount: 2,
 };
 
 const A_FILM_LIBRARY = {
   ...A_LIBRARY,
-  id: '5f2504e0-4f89-41d3-9a0c-0305e82c3303',
-  name: 'Films',
-  kind: 'movies',
+  id: "5f2504e0-4f89-41d3-9a0c-0305e82c3303",
+  name: "Films",
+  kind: "movies",
 };
 
-describe('choosing a library from the bar', () => {
-  it('goes to that library from any page, not only from the place it belongs to', async () => {
+describe("choosing a library from the bar", () => {
+  it("goes to that library from any page, not only from the place it belongs to", async () => {
     const actor = userEvent.setup();
-    const anime = { ...A_LIBRARY, id: '6f2504e0-4f89-41d3-9a0c-0305e82c3304', name: 'Anime' };
+    const anime = { ...A_LIBRARY, id: "6f2504e0-4f89-41d3-9a0c-0305e82c3304", name: "Anime" };
 
     serveLibraries([A_LIBRARY, anime]);
     renderTheApp();
 
-    const bar = await screen.findByRole('navigation', { name: 'Sections' });
+    const bar = await screen.findByRole("navigation", { name: "Sections" });
 
-    await actor.click(await within(bar).findByRole('button', { name: 'Shows' }));
-    await actor.click(await screen.findByRole('menuitemradio', { name: /Anime/ }));
+    await actor.click(await within(bar).findByRole("button", { name: "Shows" }));
+    await actor.click(await screen.findByRole("menuitemradio", { name: /Anime/ }));
 
     await waitFor(() => {
-      expect(window.location.pathname).toBe('/shows');
+      expect(window.location.pathname).toBe("/shows");
     });
-    expect(new URLSearchParams(window.location.search).get('library')).toBe(anime.id);
+    expect(new URLSearchParams(window.location.search).get("library")).toBe(anime.id);
   });
 });
 
-describe('the places a server with little in it offers', () => {
-  it('offers programmes once a library of them holds something', async () => {
+describe("the places a server with little in it offers", () => {
+  it("offers programmes once a library of them holds something", async () => {
     serveLibraries([A_LIBRARY]);
 
     renderTheApp();
 
-    const bar = await screen.findByRole('navigation', { name: 'Sections' });
+    const bar = await screen.findByRole("navigation", { name: "Sections" });
 
     await waitFor(() => {
-      expect(within(bar).queryByRole('button', { name: 'Films' })).not.toBeInTheDocument();
+      expect(within(bar).queryByRole("button", { name: "Films" })).not.toBeInTheDocument();
     });
 
-    expect(within(bar).getByRole('link', { name: 'Shows' })).toBeInTheDocument();
+    expect(within(bar).getByRole("link", { name: "Shows" })).toBeInTheDocument();
   });
 
-  it('offers no programmes while their library is empty', async () => {
+  it("offers no programmes while their library is empty", async () => {
     serveLibraries([{ ...A_LIBRARY, itemCount: 0 }]);
 
     renderTheApp();
 
-    const bar = await screen.findByRole('navigation', { name: 'Sections' });
+    const bar = await screen.findByRole("navigation", { name: "Sections" });
 
     await waitFor(() => {
-      expect(within(bar).queryByRole('button', { name: 'Shows' })).not.toBeInTheDocument();
+      expect(within(bar).queryByRole("button", { name: "Shows" })).not.toBeInTheDocument();
     });
   });
 
-  it('offers films once there is a film to find', async () => {
+  it("offers films once there is a film to find", async () => {
     serveLibraries([A_FILM_LIBRARY], [A_FILM]);
 
     renderTheApp();
 
-    const bar = await screen.findByRole('navigation', { name: 'Sections' });
+    const bar = await screen.findByRole("navigation", { name: "Sections" });
 
     await waitFor(() => {
-      expect(within(bar).queryByRole('button', { name: 'Books' })).not.toBeInTheDocument();
+      expect(within(bar).queryByRole("button", { name: "Books" })).not.toBeInTheDocument();
     });
 
-    expect(within(bar).getByRole('link', { name: 'Films' })).toBeInTheDocument();
+    expect(within(bar).getByRole("link", { name: "Films" })).toBeInTheDocument();
   });
 
-  it('offers books once a library of them holds one', async () => {
+  it("offers books once a library of them holds one", async () => {
     serveLibraries([A_BOOK_LIBRARY]);
 
     renderTheApp();
 
-    const bar = await screen.findByRole('navigation', { name: 'Sections' });
+    const bar = await screen.findByRole("navigation", { name: "Sections" });
 
     await waitFor(() => {
-      expect(within(bar).queryByRole('button', { name: 'Shows' })).not.toBeInTheDocument();
+      expect(within(bar).queryByRole("button", { name: "Shows" })).not.toBeInTheDocument();
     });
 
-    expect(within(bar).getByRole('link', { name: 'Books' })).toBeInTheDocument();
+    expect(within(bar).getByRole("link", { name: "Books" })).toBeInTheDocument();
   });
 
-  it('offers no books while their library is empty', async () => {
+  it("offers no books while their library is empty", async () => {
     serveLibraries([{ ...A_BOOK_LIBRARY, itemCount: 0 }]);
 
     renderTheApp();
 
-    const bar = await screen.findByRole('navigation', { name: 'Sections' });
+    const bar = await screen.findByRole("navigation", { name: "Sections" });
 
     await waitFor(() => {
-      expect(within(bar).queryByRole('button', { name: 'Books' })).not.toBeInTheDocument();
+      expect(within(bar).queryByRole("button", { name: "Books" })).not.toBeInTheDocument();
     });
   });
 });

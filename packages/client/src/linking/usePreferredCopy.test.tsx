@@ -1,40 +1,40 @@
-import { waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { aLibrary } from '@ValenceClient/testing/aLibrary';
-import { aLinkedServerFace } from '@ValenceClient/testing/aLinkedServerFace';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import { usePreferredCopy } from './usePreferredCopy';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { aLibrary } from "@ValenceClient/testing/aLibrary";
+import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import { usePreferredCopy } from "./usePreferredCopy";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const watcher = vi.hoisted(() => ({ prefersBestCopy: true }));
 
 const FILMS = aLinkedServerFace();
 
-vi.mock('@ValenceClient/library/fetchLibrary', () => ({
+vi.mock("@ValenceClient/library/fetchLibrary", () => ({
   fetchLibraries: () =>
     Promise.resolve([
-      aLibrary({ id: 'mine' }),
-      aLibrary({ id: 'theirs', linkedServerId: FILMS.id }),
+      aLibrary({ id: "mine" }),
+      aLibrary({ id: "theirs", linkedServerId: FILMS.id }),
     ]),
   fetchLibraryItems: vi.fn(),
   fetchMediaDetail: vi.fn(),
 }));
 
-vi.mock('@ValenceClient/linking/fetchLinkedServerFaces', () => ({
+vi.mock("@ValenceClient/linking/fetchLinkedServerFaces", () => ({
   fetchLinkedServerFaces: () => Promise.resolve([FILMS]),
 }));
 
-vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
+vi.mock("@ValenceClient/profiles/fetchProfileList", () => ({
   fetchProfileList: () =>
     Promise.resolve({
-      chosenProfileId: 'profile-1',
+      chosenProfileId: "profile-1",
       profiles: [
         {
-          id: 'profile-1',
-          name: 'Dan',
-          colour: '#e8503a',
-          avatar: { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+          id: "profile-1",
+          name: "Dan",
+          colour: "#e8503a",
+          avatar: { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
           askStillWatchingAfter: 3,
           showsWhatIamWatching: false,
           discordPresence: DEFAULT_DISCORD_PRESENCE,
@@ -42,29 +42,29 @@ vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
           isOwner: true,
           hasPin: false,
           mayRequest: true,
-          createdAt: '2026-08-01T00:00:00.000Z',
-          updatedAt: '2026-08-01T00:00:00.000Z',
+          createdAt: "2026-08-01T00:00:00.000Z",
+          updatedAt: "2026-08-01T00:00:00.000Z",
         },
       ],
     }),
 }));
 
-const COPIES = [{ id: 'sharper', height: 2160, libraryId: 'theirs' }];
+const COPIES = [{ id: "sharper", height: 2160, libraryId: "theirs" }];
 
 beforeEach(() => {
   watcher.prefersBestCopy = true;
 });
 
-describe('usePreferredCopy', () => {
-  it('picks a sharper copy on a linked server for somebody who prefers the best', async () => {
+describe("usePreferredCopy", () => {
+  it("picks a sharper copy on a linked server for somebody who prefers the best", async () => {
     const { result } = renderHookInACache(() => usePreferredCopy({ height: 1080 }, COPIES));
 
     await waitFor(() => {
-      expect(result.current).toBe('sharper');
+      expect(result.current).toBe("sharper");
     });
   });
 
-  it('picks nothing for somebody who has not asked', async () => {
+  it("picks nothing for somebody who has not asked", async () => {
     watcher.prefersBestCopy = false;
 
     const { result } = renderHookInACache(() => usePreferredCopy({ height: 1080 }, COPIES));
@@ -76,7 +76,7 @@ describe('usePreferredCopy', () => {
     expect(result.current).toBeNull();
   });
 
-  it('picks nothing while the title is still being read', () => {
+  it("picks nothing while the title is still being read", () => {
     const { result } = renderHookInACache(() => usePreferredCopy(null, COPIES));
 
     expect(result.current).toBeNull();

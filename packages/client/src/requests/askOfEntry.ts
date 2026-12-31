@@ -1,5 +1,5 @@
-import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaRequestAsk } from '@ValenceContracts/schemas/MediaRequest';
+import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaRequestAsk } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * What following a title nobody asked for asks for: the film, the series — every season, or the
@@ -12,7 +12,7 @@ import type { MediaRequestAsk } from '@ValenceContracts/schemas/MediaRequest';
  * @returns What to ask for, or nothing where it cannot be.
  */
 const askOfEntry = (
-  entry: Pick<CatalogueEntry, 'kind' | 'catalogueId' | 'libraryId'>,
+  entry: Pick<CatalogueEntry, "kind" | "catalogueId" | "libraryId">,
   seasons: number[] | null = null,
 ): MediaRequestAsk | null => {
   const { catalogueId } = entry;
@@ -23,23 +23,23 @@ const askOfEntry = (
 
   const tmdbId = Number(catalogueId);
   const followed = {
-    origin: 'monitored' as const,
+    origin: "monitored" as const,
     ...(entry.libraryId === null ? {} : { libraryId: entry.libraryId }),
   };
 
   switch (entry.kind) {
-    case 'film':
-      return Number.isInteger(tmdbId) && tmdbId > 0 ? { kind: 'film', tmdbId, ...followed } : null;
-    case 'series':
+    case "film":
+      return Number.isInteger(tmdbId) && tmdbId > 0 ? { kind: "film", tmdbId, ...followed } : null;
+    case "series":
       return Number.isInteger(tmdbId) && tmdbId > 0
-        ? { kind: 'series', tmdbId, seasons, ...followed }
+        ? { kind: "series", tmdbId, seasons, ...followed }
         : null;
-    case 'artist':
-    case 'album':
+    case "artist":
+    case "album":
       return { kind: entry.kind, musicBrainzId: catalogueId, ...followed };
-    case 'song':
-    case 'book':
-    case 'bookSeries':
+    case "song":
+    case "book":
+    case "bookSeries":
       return null;
   }
 };

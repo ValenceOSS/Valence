@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ANoticeBlockProps } from './ANoticeBlock.types';
+import { StyleSheet, View } from "react-native";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ANoticeBlockProps } from "./ANoticeBlock.types";
 
 const styles = StyleSheet.create({
   notice: { borderRadius: 14, borderWidth: 1, gap: 4, padding: 14 },
@@ -18,12 +18,12 @@ const styles = StyleSheet.create({
 const ANoticeBlock = ({ tone, title, text }: ANoticeBlockProps) => {
   const colours = useTheColours();
   const ink =
-    tone === 'danger' ? colours.danger : tone === 'warning' ? colours.highlight : colours.accent;
+    tone === "danger" ? colours.danger : tone === "warning" ? colours.highlight : colours.accent;
 
   return (
     <View
       accessible
-      accessibilityRole={tone === 'danger' || tone === 'warning' ? 'alert' : 'summary'}
+      accessibilityRole={tone === "danger" || tone === "warning" ? "alert" : "summary"}
       style={[
         styles.notice,
         { backgroundColor: withAlpha(ink, 0.1), borderColor: withAlpha(ink, 0.4) },
@@ -35,6 +35,6 @@ const ANoticeBlock = ({ tone, title, text }: ANoticeBlockProps) => {
   );
 };
 
-ANoticeBlock.displayName = 'ANoticeBlock';
+ANoticeBlock.displayName = "ANoticeBlock";
 
 export { ANoticeBlock };

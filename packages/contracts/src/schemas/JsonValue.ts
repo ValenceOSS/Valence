@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 type JsonPrimitive = string | number | boolean | null;
 

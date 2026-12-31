@@ -86,7 +86,7 @@ Every field is explained on the [manifest page](/plugins/manifest).
 `src/plugin.ts` calls `definePlugin` once with your handlers. A page handler's `render` returns a surface: a title and a list of [building blocks](/plugins/building-blocks).
 
 ```ts
-import { definePlugin } from '@ValenceSDK/host/definePlugin';
+import { definePlugin } from "@ValenceSDK/host/definePlugin";
 
 definePlugin({
   pages: {
@@ -94,21 +94,21 @@ definePlugin({
       render: async ({ valence, viewer }) => {
         const key = `visits:${viewer.profileId}`;
         const seen = await valence.storage.get(key);
-        const visits = typeof seen === 'number' ? seen + 1 : 1;
+        const visits = typeof seen === "number" ? seen + 1 : 1;
 
         await valence.storage.set(key, visits);
 
         return {
-          title: 'Hello',
+          title: "Hello",
           blocks: [
-            { type: 'heading', text: 'Hello from your first plugin' },
-            { type: 'text', text: `You have opened this page ${visits.toString()} times.` },
-            { type: 'button', label: 'Start again', action: { id: 'reset' }, tone: 'secondary' },
+            { type: "heading", text: "Hello from your first plugin" },
+            { type: "text", text: `You have opened this page ${visits.toString()} times.` },
+            { type: "button", label: "Start again", action: { id: "reset" }, tone: "secondary" },
           ],
         };
       },
       act: async ({ valence, viewer }, request) => {
-        if (request.action.id === 'reset') {
+        if (request.action.id === "reset") {
           await valence.storage.delete(`visits:${viewer.profileId}`);
         }
       },

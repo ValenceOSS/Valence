@@ -1,15 +1,15 @@
-import { MissingSongDialog } from '@ValenceScreens/components/MissingSongDialog/MissingSongDialog';
-import { useMayRequestSongs } from '@ValenceClient/requests/useMayRequestSongs';
-import type { CatalogueTrack } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import { useMe } from '@ValenceClient/requests/useMe';
-import { SpacedTime } from '@ValenceUI/SpacedTime';
-import { askableReadAgainIn } from '@ValenceClient/requests/askableReadAgainIn';
-import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { useEffect, useState } from 'react';
-import { Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
+import { MissingSongDialog } from "@ValenceScreens/components/MissingSongDialog/MissingSongDialog";
+import { useMayRequestSongs } from "@ValenceClient/requests/useMayRequestSongs";
+import type { CatalogueTrack } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import { useMe } from "@ValenceClient/requests/useMe";
+import { SpacedTime } from "@ValenceUI/SpacedTime";
+import { askableReadAgainIn } from "@ValenceClient/requests/askableReadAgainIn";
+import { DEFAULT_RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { useEffect, useState } from "react";
+import { Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
 import {
   BookOpen as BookOpenIcon,
   ChevronDown as ChevronDownIcon,
@@ -20,106 +20,106 @@ import {
   Plus as PlusIcon,
   Send as SendIcon,
   SquarePlay as SquarePlayIcon,
-} from '@keyline-icons/react';
-import { DownloadProgressReadout } from '@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { Dialog } from '@ValenceUI/Dialog';
-import { EmbeddedVideo } from '@ValenceUI/EmbeddedVideo';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { Icon } from '@ValenceUI/Icon';
-import { ProgressBar } from '@ValenceUI/ProgressBar';
-import { ReadMore } from '@ValenceUI/ReadMore';
-import { Spinner } from '@ValenceUI/Spinner';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { saidByTheServer } from '@ValenceClient/query/saidByTheServer';
-import { askableWhileReading } from '@ValenceClient/requests/askableWhileReading';
+} from "@keyline-icons/react";
+import { DownloadProgressReadout } from "@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { ConfirmDialog } from "@ValenceUI/ConfirmDialog";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { Dialog } from "@ValenceUI/Dialog";
+import { EmbeddedVideo } from "@ValenceUI/EmbeddedVideo";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { Icon } from "@ValenceUI/Icon";
+import { ProgressBar } from "@ValenceUI/ProgressBar";
+import { ReadMore } from "@ValenceUI/ReadMore";
+import { Spinner } from "@ValenceUI/Spinner";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { saidByTheServer } from "@ValenceClient/query/saidByTheServer";
+import { askableWhileReading } from "@ValenceClient/requests/askableWhileReading";
 import {
   askForMedia,
   joinMediaRequest,
   removeMediaRequest,
-} from '@ValenceClient/requests/fetchMediaRequests';
-import { describeOthersStillWanting } from '@ValenceClient/requests/describeOthersStillWanting';
-import { describeWhoElseAsked } from '@ValenceClient/requests/describeWhoElseAsked';
-import { describeMyProfileAsk } from '@ValenceClient/requests/describeMyProfileAsk';
-import { mayJoinRequest } from '@ValenceClient/requests/mayJoinRequest';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
-import { askingFor } from '@ValenceClient/requests/askingFor';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { useRequestableBookFormats } from '@ValenceClient/requests/useRequestableBookFormats';
-import { firstBookFormatsOf } from '@ValenceClient/requests/firstBookFormatsOf';
-import { asinOfBookId } from '@ValenceContracts/functions/asinOfBookId';
-import { seasonsWithItemsOf } from '@ValenceClient/requests/seasonsWithItemsOf';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { CastGrid } from '@ValenceScreens/components/CastGrid/CastGrid';
-import type { CastMember } from '@ValenceScreens/components/CastGrid/CastGrid.types';
-import { AgeRating } from '@ValenceUI/AgeRating';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
-import { SlidingList } from '@ValenceScreens/components/SlidingList/SlidingList';
-import { AlbumTracks } from '@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks';
-import { useOpenByName } from '@ValenceScreens/music/useOpenByName';
-import { useLoadedImage } from '@ValenceScreens/music/useLoadedImage';
-import { catalogueArtistPictureUrl } from '@ValenceClient/music/catalogueArtistPictureUrl';
-import { Checkbox } from '@ValenceUI/Checkbox';
-import { ChooseQualityDialog } from '@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog';
-import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
-import { describeAskableFacts } from '@ValenceClient/requests/describeAskableFacts';
-import { describeStanding } from '@ValenceClient/requests/describeStanding';
-import { readAsking } from './readAsking';
-import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
-import { catalogueTrailerUrl } from '@ValenceScreens/library/catalogueTrailerUrl';
-import { groupReleases } from '@ValenceClient/requests/groupReleases';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { DialogSections } from '@ValenceScreens/components/DialogSections/DialogSections';
-import { TrailerBackdrop } from '@ValenceScreens/components/TrailerBackdrop/TrailerBackdrop';
-import { TitleLogo } from '@ValenceScreens/components/TitleLogo/TitleLogo';
-import { catalogueTrailerStreamUrl } from '@ValenceClient/requests/catalogueTrailerStreamUrl';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { iconOfQuality } from '@ValenceScreens/library/iconOfQuality';
-import { BookAboutSections } from '@ValenceScreens/components/BookAboutSections/BookAboutSections';
-import { TitleHero } from '@ValenceScreens/components/TitleHero/TitleHero';
-import { TintedGround } from '@ValenceScreens/components/TintedGround/TintedGround';
-import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { nameTheReleaseDay } from '@ValenceClient/calendar/nameTheReleaseDay';
-import { ArtworkCloseButton } from '@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton';
-import { ArtworkBackButton } from '@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton';
-import { RoundActions } from '@ValenceScreens/components/RoundActions/RoundActions';
-import type { RoundAction } from '@ValenceScreens/components/RoundActions/RoundActions.types';
-import { PlayWithRestart } from '@ValenceScreens/components/PlayWithRestart/PlayWithRestart';
-import { PLAY_FACE } from '@ValenceUI/tokens/PLAY_FACE';
-import { useArtworkTint } from '@ValenceScreens/library/useArtworkTint';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import { DialogArrival } from '@ValenceScreens/components/DialogArrival/DialogArrival';
-import { DialogHeadline } from '@ValenceScreens/components/DialogHeadline/DialogHeadline';
-import { DialogHeadlinePart } from '@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart';
-import { askLinkedServer } from '@ValenceClient/linking/askLinkedServer';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
+} from "@ValenceClient/requests/fetchMediaRequests";
+import { describeOthersStillWanting } from "@ValenceClient/requests/describeOthersStillWanting";
+import { describeWhoElseAsked } from "@ValenceClient/requests/describeWhoElseAsked";
+import { describeMyProfileAsk } from "@ValenceClient/requests/describeMyProfileAsk";
+import { mayJoinRequest } from "@ValenceClient/requests/mayJoinRequest";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { isAskedByMe } from "@ValenceContracts/functions/isAskedByMe";
+import { askingFor } from "@ValenceClient/requests/askingFor";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { useRequestableBookFormats } from "@ValenceClient/requests/useRequestableBookFormats";
+import { firstBookFormatsOf } from "@ValenceClient/requests/firstBookFormatsOf";
+import { asinOfBookId } from "@ValenceContracts/functions/asinOfBookId";
+import { seasonsWithItemsOf } from "@ValenceClient/requests/seasonsWithItemsOf";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { CastGrid } from "@ValenceScreens/components/CastGrid/CastGrid";
+import type { CastMember } from "@ValenceScreens/components/CastGrid/CastGrid.types";
+import { AgeRating } from "@ValenceUI/AgeRating";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { Skeleton } from "@ValenceUI/Skeleton";
+import { ReleaseTypeChooser } from "@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser";
+import { SlidingList } from "@ValenceScreens/components/SlidingList/SlidingList";
+import { AlbumTracks } from "@ValenceScreens/components/AskableDialog/components/AlbumTracks/AlbumTracks";
+import { useOpenByName } from "@ValenceScreens/music/useOpenByName";
+import { useLoadedImage } from "@ValenceScreens/music/useLoadedImage";
+import { catalogueArtistPictureUrl } from "@ValenceClient/music/catalogueArtistPictureUrl";
+import { Checkbox } from "@ValenceUI/Checkbox";
+import { ChooseQualityDialog } from "@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog";
+import { SeasonChooser } from "@ValenceScreens/components/SeasonChooser/SeasonChooser";
+import { describeAskableFacts } from "@ValenceClient/requests/describeAskableFacts";
+import { describeStanding } from "@ValenceClient/requests/describeStanding";
+import { readAsking } from "./readAsking";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
+import { catalogueTrailerUrl } from "@ValenceScreens/library/catalogueTrailerUrl";
+import { groupReleases } from "@ValenceClient/requests/groupReleases";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { DialogSections } from "@ValenceScreens/components/DialogSections/DialogSections";
+import { TrailerBackdrop } from "@ValenceScreens/components/TrailerBackdrop/TrailerBackdrop";
+import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
+import { catalogueTrailerStreamUrl } from "@ValenceClient/requests/catalogueTrailerStreamUrl";
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import { iconOfQuality } from "@ValenceScreens/library/iconOfQuality";
+import { BookAboutSections } from "@ValenceScreens/components/BookAboutSections/BookAboutSections";
+import { TitleHero } from "@ValenceScreens/components/TitleHero/TitleHero";
+import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGround";
+import { MusicHeader } from "@ValenceScreens/components/MusicHeader/MusicHeader";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { nameTheReleaseDay } from "@ValenceClient/calendar/nameTheReleaseDay";
+import { ArtworkCloseButton } from "@ValenceScreens/components/ArtworkCloseButton/ArtworkCloseButton";
+import { ArtworkBackButton } from "@ValenceScreens/components/ArtworkBackButton/ArtworkBackButton";
+import { RoundActions } from "@ValenceScreens/components/RoundActions/RoundActions";
+import type { RoundAction } from "@ValenceScreens/components/RoundActions/RoundActions.types";
+import { PlayWithRestart } from "@ValenceScreens/components/PlayWithRestart/PlayWithRestart";
+import { PLAY_FACE } from "@ValenceUI/tokens/PLAY_FACE";
+import { useArtworkTint } from "@ValenceScreens/library/useArtworkTint";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
+import { DialogArrival } from "@ValenceScreens/components/DialogArrival/DialogArrival";
+import { DialogHeadline } from "@ValenceScreens/components/DialogHeadline/DialogHeadline";
+import { DialogHeadlinePart } from "@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart";
+import { askLinkedServer } from "@ValenceClient/linking/askLinkedServer";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
 import type {
   BookFormat,
   MediaRequestAsk,
   ReleaseType,
-} from '@ValenceContracts/schemas/MediaRequest';
-import { useMayStream } from '@ValenceClient/streams/useMayStream';
-import { usePlayFromSource } from '@ValenceClient/streams/usePlayFromSource';
-import { screenOfProfile } from '@ValenceClient/streams/screenOfProfile';
-import { detectFromBrowser } from '@ValenceClient/playback/detectFromBrowser';
-import { ChooseSourceDialog } from '@ValenceScreens/components/ChooseSourceDialog/ChooseSourceDialog';
-import type { DialogConfirmation } from '@ValenceUI/DialogFooter.types';
-import type { AskableDialogProps } from './AskableDialog.types';
-import { STATUS_LOOK } from '@ValenceClient/status/STATUS_LOOK';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/MediaRequest";
+import { useMayStream } from "@ValenceClient/streams/useMayStream";
+import { usePlayFromSource } from "@ValenceClient/streams/usePlayFromSource";
+import { screenOfProfile } from "@ValenceClient/streams/screenOfProfile";
+import { detectFromBrowser } from "@ValenceClient/playback/detectFromBrowser";
+import { ChooseSourceDialog } from "@ValenceScreens/components/ChooseSourceDialog/ChooseSourceDialog";
+import type { DialogConfirmation } from "@ValenceUI/DialogFooter.types";
+import type { AskableDialogProps } from "./AskableDialog.types";
+import { STATUS_LOOK } from "@ValenceClient/status/STATUS_LOOK";
+import { t } from "@ValenceI18n/t";
 
 const FOLLOWED_EVERY_MS = 5000;
 
-const ARRIVING_SONG_ROWS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const ARRIVING_SONG_ROWS = ["one", "two", "three", "four", "five", "six", "seven", "eight"];
 
 type Choosing = { asked: MediaRequestAsk; onAsked: () => void };
 
@@ -129,17 +129,17 @@ const BOOK_FORMAT_CHOICES: readonly {
   label: () => string;
   icon: IconGlyph;
 }[] = [
-  { id: 'ebook', formats: ['ebook'], label: () => t('common.ebook'), icon: BookOpenIcon },
+  { id: "ebook", formats: ["ebook"], label: () => t("common.ebook"), icon: BookOpenIcon },
   {
-    id: 'audiobook',
-    formats: ['audiobook'],
-    label: () => t('common.audiobook'),
+    id: "audiobook",
+    formats: ["audiobook"],
+    label: () => t("common.audiobook"),
     icon: HeadphonesIcon,
   },
   {
-    id: 'both',
-    formats: ['ebook', 'audiobook'],
-    label: () => t('screens.bookDialog.ebookAndAudiobook'),
+    id: "both",
+    formats: ["ebook", "audiobook"],
+    label: () => t("screens.bookDialog.ebookAndAudiobook"),
     icon: LayersIcon,
   },
 ];
@@ -185,7 +185,7 @@ const AskableDialog = ({
   const cache = useQueryClient();
   const named = readAsking(asking);
   const found = useQuery({
-    ...requestsQueries.askable(named?.kind ?? 'film', named?.id ?? null),
+    ...requestsQueries.askable(named?.kind ?? "film", named?.id ?? null),
     refetchInterval: (query) =>
       askableReadAgainIn(query.state.data, query.state.dataUpdateCount, FOLLOWED_EVERY_MS),
   });
@@ -209,14 +209,14 @@ const AskableDialog = ({
   const maySongs = useMayRequestSongs();
   const title = found.data ?? null;
   const isAudibleListing =
-    title?.kind === 'book' &&
+    title?.kind === "book" &&
     asinOfBookId(title.id) !== null &&
-    offeredFormats.includes('audiobook');
+    offeredFormats.includes("audiobook");
   const bookFormats: BookFormat[] = isAudibleListing
-    ? ['audiobook']
+    ? ["audiobook"]
     : firstBookFormatsOf(offeredFormats);
   const artistPicture = useLoadedImage(
-    isPage && title?.kind === 'album' && title.subtitle !== null
+    isPage && title?.kind === "album" && title.subtitle !== null
       ? catalogueArtistPictureUrl(title.subtitle)
       : null,
   );
@@ -226,7 +226,7 @@ const AskableDialog = ({
       : null;
   const told = useQuery(
     bookQueries.details(
-      title === null || title.kind !== 'book'
+      title === null || title.kind !== "book"
         ? null
         : {
             title: title.title,
@@ -235,30 +235,30 @@ const AskableDialog = ({
           },
     ),
   ).data;
-  const isToldBetter = told !== undefined && told !== null && told.source !== 'openlibrary';
+  const isToldBetter = told !== undefined && told !== null && told.source !== "openlibrary";
   const overview =
     isToldBetter && told.overview !== null ? told.overview : (title?.overview ?? null);
   const genres = isToldBetter && told.subjects.length > 0 ? told.subjects : (title?.genres ?? []);
   const heldKind = title?.kind ?? null;
   const isMore = named?.isMore === true;
   const heldId =
-    !isMore && (title?.standing.status === 'library' || title?.standing.status === 'linked')
+    !isMore && (title?.standing.status === "library" || title?.standing.status === "linked")
       ? title.standing.mediaId
       : null;
-  const isElsewhere = title?.standing.status === 'linked';
+  const isElsewhere = title?.standing.status === "linked";
   const kinds = useRequestableKinds();
   const isUnrequestable = title !== null && !kinds.has(title.kind);
   const isAskable =
     !isUnrequestable &&
-    (title?.standing.status === 'askable' ||
-      (isMore && title?.standing.status === 'library') ||
+    (title?.standing.status === "askable" ||
+      (isMore && title?.standing.status === "library") ||
       (isElsewhere && title.standing.requestId === null));
   const requestsTrack =
-    maySongs && isAskable && title.kind === 'album'
+    maySongs && isAskable && title.kind === "album"
       ? (track: CatalogueTrack) => {
           setAskingSong({
             title: track.title,
-            artist: title.subtitle ?? '',
+            artist: title.subtitle ?? "",
             album: title.title,
             releaseId: null,
           });
@@ -273,7 +273,7 @@ const AskableDialog = ({
   const requestId = title?.standing.requestId ?? null;
   const requests = useQuery({ ...requestsQueries.mediaRequests(), enabled: requestId !== null });
   const request = requests.data?.find((one) => one.id === requestId) ?? null;
-  const progress = useQuery(requestsQueries.requestProgress(request?.state === 'downloading'));
+  const progress = useQuery(requestsQueries.requestProgress(request?.state === "downloading"));
   const going = request === null ? null : progressOfRequest(request, progress.data ?? []);
   const asMe = useMe();
   const [isCancelling, setIsCancelling] = useState(false);
@@ -282,17 +282,17 @@ const AskableDialog = ({
   const trailerKey = title?.trailerKey ?? null;
   const tint = useArtworkTint(
     title?.backdropUrl ??
-      (title?.kind === 'book' || title?.kind === 'bookSeries' ? title.posterUrl : null),
+      (title?.kind === "book" || title?.kind === "bookSeries" ? title.posterUrl : null),
   );
   const mayStream = useMayStream();
   const isStreamable =
     mayStream &&
-    title?.kind === 'film' &&
+    title?.kind === "film" &&
     !isMore &&
-    (title.standing.status === 'askable' ||
-      title.standing.status === 'requested' ||
-      title.standing.status === 'linked');
-  const [device] = useState(() => detectFromBrowser(window, document.createElement('video')));
+    (title.standing.status === "askable" ||
+      title.standing.status === "requested" ||
+      title.standing.status === "linked");
+  const [device] = useState(() => detectFromBrowser(window, document.createElement("video")));
   const streaming = usePlayFromSource(
     isStreamable ? Number(title.id) : null,
     screenOfProfile(device, title?.runtimeMinutes ?? null),
@@ -303,37 +303,37 @@ const AskableDialog = ({
   const isMusic = title !== null && isMusicRequest(title.kind);
   const offered = useQuery(
     requestsQueries.profilesOnOffer(
-      title?.kind ?? 'film',
+      title?.kind ?? "film",
       isAskable && !isMusic,
-      title !== null && (title.kind === 'film' || title.kind === 'series')
+      title !== null && (title.kind === "film" || title.kind === "series")
         ? Number(title.id)
         : undefined,
     ),
   );
   const choices = offered.data?.forcedId === null && !isMusic ? offered.data.choices : [];
   const formatChoices =
-    title?.kind === 'book'
+    title?.kind === "book"
       ? BOOK_FORMAT_CHOICES.filter(
           (choice) =>
             choice.formats.every((format) => offeredFormats.includes(format)) &&
-            (!isAudibleListing || choice.id === 'audiobook'),
+            (!isAudibleListing || choice.id === "audiobook"),
         )
       : [];
   const mayCancel =
     request !== null &&
     isAskedByMe(request, asMe) &&
-    request.state !== 'filed' &&
-    request.state !== 'available';
+    request.state !== "filed" &&
+    request.state !== "available";
   const standing = title === null ? null : describeStanding(title.standing);
   const whoElse = title === null ? null : describeWhoElseAsked(title.standing.askedBy ?? [], asMe);
   const myProfileAsk = request === null ? null : describeMyProfileAsk(request, asMe);
   const isJoinable = title !== null && !isUnrequestable && mayJoinRequest(title.standing, asMe);
   const isAddingSeasons =
     !isUnrequestable &&
-    title?.kind === 'series' &&
-    title.standing.status === 'requested' &&
+    title?.kind === "series" &&
+    title.standing.status === "requested" &&
     request !== null &&
-    request.approval !== 'refused';
+    request.approval !== "refused";
   const askedSeasons =
     request === null ? [] : (request.seasons ?? seasonsWithItemsOf(request.items));
   const isFollowedAlready =
@@ -343,8 +343,8 @@ const AskableDialog = ({
   const isReady =
     title !== null &&
     (seasons === null || seasons.length > 0) &&
-    (title.kind !== 'artist' || releaseTypes.length > 0) &&
-    (title.kind !== 'book' || bookFormats.length > 0);
+    (title.kind !== "artist" || releaseTypes.length > 0) &&
+    (title.kind !== "book" || bookFormats.length > 0);
 
   const send = (asked: MediaRequestAsk, onAsked: () => void = () => undefined) => {
     setIsAsking(true);
@@ -353,7 +353,7 @@ const AskableDialog = ({
     void askForMedia(asked)
       .then(({ value, refusal }) => {
         if (value === null) {
-          setProblem(refusal?.message ?? t('common.thatCouldNotBeRequested'));
+          setProblem(refusal?.message ?? t("common.thatCouldNotBeRequested"));
 
           return;
         }
@@ -373,7 +373,7 @@ const AskableDialog = ({
     void joinMediaRequest(requestId)
       .then(({ value, refusal }) => {
         if (value === null) {
-          setProblem(refusal?.message ?? t('common.thatCouldNotBeRequested'));
+          setProblem(refusal?.message ?? t("common.thatCouldNotBeRequested"));
 
           return;
         }
@@ -381,7 +381,7 @@ const AskableDialog = ({
         void cache.invalidateQueries({ queryKey: requestsQueries.key });
       })
       .catch(() => {
-        setProblem(t('common.thatCouldNotBeRequested'));
+        setProblem(t("common.thatCouldNotBeRequested"));
       })
       .finally(() => {
         setIsAsking(false);
@@ -409,7 +409,7 @@ const AskableDialog = ({
         : isAddingSeasons
           ? {
               asked: {
-                kind: 'series',
+                kind: "series",
                 tmdbId: Number(title.id),
                 seasons: adding,
                 followsNewSeasons: addsFollowing,
@@ -426,8 +426,8 @@ const AskableDialog = ({
       ? undefined
       : isElsewhere && title.standing.mediaId !== null
         ? {
-            label: t('common.watchOnName', {
-              name: title.standing.fromServer ?? t('common.linkedServers'),
+            label: t("common.watchOnName", {
+              name: title.standing.fromServer ?? t("common.linkedServers"),
             }),
             onChoose: () => {
               if (title.standing.mediaId !== null) {
@@ -438,9 +438,9 @@ const AskableDialog = ({
         : isAskable
           ? {
               label:
-                title.kind === 'artist'
-                  ? t('screens.askableDialog.watchThisArtist')
-                  : t('common.request'),
+                title.kind === "artist"
+                  ? t("screens.askableDialog.watchThisArtist")
+                  : t("common.request"),
               isDisabled: !isReady,
               isLoading: isAsking,
               onChoose: () => {
@@ -451,13 +451,13 @@ const AskableDialog = ({
             }
           : isAddingSeasons
             ? {
-                label: t('common.addSeasons'),
+                label: t("common.addSeasons"),
                 isDisabled: !hasMoreToAdd,
                 isLoading: isAsking,
                 onChoose: () => {
                   ask(
                     {
-                      kind: 'series',
+                      kind: "series",
                       tmdbId: Number(title.id),
                       seasons: adding,
                       followsNewSeasons: addsFollowing,
@@ -471,7 +471,7 @@ const AskableDialog = ({
               }
             : isJoinable && title.standing.requestId !== null
               ? {
-                  label: t('common.iWantThisToo'),
+                  label: t("common.iWantThisToo"),
                   isLoading: isAsking,
                   onChoose: () => {
                     if (title.standing.requestId !== null) {
@@ -484,13 +484,13 @@ const AskableDialog = ({
   const note =
     problem ??
     (isStreamable ? streaming.problem : null) ??
-    (isUnrequestable && title.standing.status === 'askable'
-      ? t('common.noLibraryTakesRequestsForThis')
+    (isUnrequestable && title.standing.status === "askable"
+      ? t("common.noLibraryTakesRequestsForThis")
       : null);
 
   const mainAction: (DialogConfirmation & { icon: IconGlyph }) | null = isStreamable
     ? {
-        label: t('common.play'),
+        label: t("common.play"),
         icon: PlayFilledIcon,
         isLoading: streaming.isFinding || streaming.isStarting,
         onChoose: streaming.start,
@@ -507,8 +507,8 @@ const AskableDialog = ({
       ? []
       : [
           {
-            id: 'trailer',
-            label: t('common.watchTheTrailer'),
+            id: "trailer",
+            label: t("common.watchTheTrailer"),
             icon: SquarePlayIcon,
             onChoose: () => {
               setIsWatchingTrailer(true);
@@ -518,8 +518,8 @@ const AskableDialog = ({
     ...(isStreamable
       ? [
           {
-            id: 'sources',
-            label: t('common.sources'),
+            id: "sources",
+            label: t("common.sources"),
             icon: ListVideoIcon,
             onChoose: streaming.openPicker,
           },
@@ -528,7 +528,7 @@ const AskableDialog = ({
     ...(isStreamable && requestAction !== undefined
       ? [
           {
-            id: 'request',
+            id: "request",
             label: requestAction.label,
             icon: PlusIcon,
             isDisabled: requestAction.isDisabled === true || requestAction.isLoading === true,
@@ -541,8 +541,8 @@ const AskableDialog = ({
     ...(title !== null && isElsewhere && isAskable
       ? [
           {
-            id: 'request-here',
-            label: t('common.requestHere'),
+            id: "request-here",
+            label: t("common.requestHere"),
             icon: PlusIcon,
             isDisabled: !isReady || isAsking,
             onChoose: () => {
@@ -571,13 +571,13 @@ const AskableDialog = ({
           },
         ]
       : []),
-    ...(title === null || !isAskable || (title.kind !== 'film' && title.kind !== 'series')
+    ...(title === null || !isAskable || (title.kind !== "film" && title.kind !== "series")
       ? []
       : (faces.data ?? [])
           .filter((server) => server.takesRequests && server.isReachable)
           .map((server) => ({
             id: `ask-${server.id}`,
-            label: t('common.askName', { name: server.name }),
+            label: t("common.askName", { name: server.name }),
             icon: SendIcon,
             isDisabled: !isReady || askingElsewhere === server.id,
             onChoose: () => {
@@ -589,7 +589,7 @@ const AskableDialog = ({
               )
                 .then((sent) => {
                   tellOutcome(
-                    t('screens.askableDialog.askedNameForTitle', {
+                    t("screens.askableDialog.askedNameForTitle", {
                       name: server.name,
                       title: title.title,
                     }),
@@ -604,8 +604,8 @@ const AskableDialog = ({
     ...(mayCancel
       ? [
           {
-            id: 'cancel',
-            label: t('common.cancelRequest'),
+            id: "cancel",
+            label: t("common.cancelRequest"),
             icon: CircleXIcon,
             onChoose: () => {
               setIsCancelling(true);
@@ -641,7 +641,7 @@ const AskableDialog = ({
                 groups={[
                   formatChoices.length > 1
                     ? {
-                        name: t('screens.adminArea.profileEditor.formats'),
+                        name: t("screens.adminArea.profileEditor.formats"),
                         items: formatChoices.map((choice) => ({
                           id: choice.id,
                           label: choice.label(),
@@ -662,7 +662,7 @@ const AskableDialog = ({
                         })),
                       }
                     : {
-                        name: t('common.quality'),
+                        name: t("common.quality"),
                         items: choices.map((choice) => ({
                           id: choice.id,
                           label: choice.name,
@@ -696,7 +696,7 @@ const AskableDialog = ({
 
         {actions.length === 0 ? null : (
           <RoundActions
-            label={t('screens.askableDialog.moreToDoWithThis')}
+            label={t("screens.askableDialog.moreToDoWithThis")}
             actions={actions}
 
             className="md:ms-auto"
@@ -709,7 +709,7 @@ const AskableDialog = ({
     <>
       {found.isError ? (
         <CouldNotRead
-          said={t('screens.askableDialog.thisTitleCouldNotBeRead')}
+          said={t("screens.askableDialog.thisTitleCouldNotBeRead")}
           why={saidByTheServer(found.error)}
           isTryingAgain={found.isFetching}
           onTryAgain={() => {
@@ -721,9 +721,9 @@ const AskableDialog = ({
           aria-busy
           className="flex min-h-[24rem] flex-col items-center justify-center gap-3 text-text-muted"
         >
-          <Spinner size="lg" label={t('screens.askableDialog.fetchingItsDetails')} />
+          <Spinner size="lg" label={t("screens.askableDialog.fetchingItsDetails")} />
           <span aria-hidden className="text-sm font-medium">
-            {t('screens.askableDialog.fetchingItsDetails')}
+            {t("screens.askableDialog.fetchingItsDetails")}
           </span>
         </div>
       ) : (
@@ -734,14 +734,14 @@ const AskableDialog = ({
                 <>
                   <>
                     <MusicHeader
-                      eyebrow={arriving.kind === 'artist' ? t('common.artist') : t('common.album')}
+                      eyebrow={arriving.kind === "artist" ? t("common.artist") : t("common.album")}
                       title={arriving.title}
                       backdrop={arriving.posterUrl}
                       artwork={
                         <MusicArtwork
                           src={arriving.posterUrl}
-                          label={t('common.theCoverOfTitle', { title: arriving.title })}
-                          shape={arriving.kind === 'artist' ? 'round' : 'square'}
+                          label={t("common.theCoverOfTitle", { title: arriving.title })}
+                          shape={arriving.kind === "artist" ? "round" : "square"}
                           className="w-full"
                         />
                       }
@@ -752,7 +752,7 @@ const AskableDialog = ({
                           )}
                           {arriving.year === null ? null : (
                             <span>
-                              {arriving.subtitle === null ? '' : '· '}
+                              {arriving.subtitle === null ? "" : "· "}
                               {arriving.year.toString()}
                             </span>
                           )}
@@ -763,7 +763,7 @@ const AskableDialog = ({
                   </>
                   <div aria-busy className="flex flex-col gap-2 px-1 pb-8 pt-10 sm:px-2">
                     <Skeleton
-                      label={t('screens.askableDialog.fetchingItsDetails')}
+                      label={t("screens.askableDialog.fetchingItsDetails")}
                       className="h-6 w-24"
                     />
                     {ARRIVING_SONG_ROWS.map((row) => (
@@ -778,31 +778,31 @@ const AskableDialog = ({
                   <>
                     <MusicHeader
                       eyebrow={
-                        title.kind === 'artist'
-                          ? t('common.artist')
-                          : (title.albumFacts?.type ?? t('common.album'))
+                        title.kind === "artist"
+                          ? t("common.artist")
+                          : (title.albumFacts?.type ?? t("common.album"))
                       }
                       title={title.title}
                       backdrop={artistPicture ?? title.posterUrl}
-                      backdropLook={artistPicture === null ? 'melted' : 'behind'}
+                      backdropLook={artistPicture === null ? "melted" : "behind"}
                       artwork={
                         <MusicArtwork
                           src={title.posterUrl}
-                          label={t('common.theCoverOfTitle', { title: title.title })}
-                          shape={title.kind === 'artist' ? 'round' : 'square'}
+                          label={t("common.theCoverOfTitle", { title: title.title })}
+                          shape={title.kind === "artist" ? "round" : "square"}
                           className="w-full"
                         />
                       }
                       details={
                         <>
-                          {title.subtitle === null ? null : title.kind === 'album' ? (
+                          {title.subtitle === null ? null : title.kind === "album" ? (
                             <Button
                               variant="link"
                               size="none"
                               hasTooltip={false}
                               className="font-semibold text-text"
                               onClick={() => {
-                                openByName({ kind: 'artist', artist: title.subtitle ?? '' });
+                                openByName({ kind: "artist", artist: title.subtitle ?? "" });
                               }}
                             >
                               {title.subtitle}
@@ -819,13 +819,13 @@ const AskableDialog = ({
                               : nameTheReleaseDay(title.albumFacts.releasedOn),
                             title.tracks.length === 0
                               ? null
-                              : t('common.count.songs', { count: title.tracks.length }),
+                              : t("common.count.songs", { count: title.tracks.length }),
                             albumSeconds === 0 ? null : formatDuration(albumSeconds),
                           ]
                             .filter((fact) => fact !== null)
                             .map((fact, at, facts) => (
                               <span key={fact}>
-                                {at === 0 && title.subtitle === null ? '' : '· '}
+                                {at === 0 && title.subtitle === null ? "" : "· "}
                                 {albumSeconds !== 0 && at === facts.length - 1 ? (
                                   <SpacedTime time={fact} />
                                 ) : (
@@ -848,7 +848,7 @@ const AskableDialog = ({
                       <div className="flex flex-col gap-2 px-2 pb-4 sm:px-3">
                         {going === null ? null : (
                           <ProgressBar
-                            label={t('common.howFarTitleHasDownloaded', { title: title.title })}
+                            label={t("common.howFarTitleHasDownloaded", { title: title.title })}
                             value={Math.round(going.progress * 1000) / 10}
                             className="max-w-md"
                             readout={<DownloadProgressReadout progress={going} />}
@@ -866,13 +866,13 @@ const AskableDialog = ({
                         <AlbumTracks
                           tracks={title.tracks}
                           label={title.label}
-                          artist={title.subtitle ?? ''}
+                          artist={title.subtitle ?? ""}
                           onRequest={requestsTrack}
                           {...(title.subtitle === null
                             ? {}
                             : {
                                 onArtist: () => {
-                                  openByName({ kind: 'artist', artist: title.subtitle ?? '' });
+                                  openByName({ kind: "artist", artist: title.subtitle ?? "" });
                                 },
                               })}
                         />
@@ -883,11 +883,11 @@ const AskableDialog = ({
                   <TitleHero
                     preview={
                       <TrailerBackdrop
-                        label={t('common.titleTheTrailer', { title: title.title })}
+                        label={t("common.titleTheTrailer", { title: title.title })}
                         trailerUrl={
                           title.backdropUrl === null ||
                           title.trailerKey === null ||
-                          (title.kind !== 'film' && title.kind !== 'series')
+                          (title.kind !== "film" && title.kind !== "series")
                             ? null
                             : catalogueTrailerStreamUrl(title.kind, title.id)
                         }
@@ -898,8 +898,8 @@ const AskableDialog = ({
                             <ArtworkBackButton
                               label={
                                 backLabel === undefined
-                                  ? t('common.back')
-                                  : t('common.backToName', { name: backLabel })
+                                  ? t("common.back")
+                                  : t("common.backToName", { name: backLabel })
                               }
                               onBack={onBack}
                             />
@@ -933,13 +933,13 @@ const AskableDialog = ({
                           <DialogHeadlinePart className="hidden w-32 sm:flex">
                             <MusicArtwork
                               src={title.posterUrl}
-                              label={t('common.theCoverOfTitle', { title: title.title })}
-                              shape={title.kind === 'artist' ? 'round' : 'square'}
+                              label={t("common.theCoverOfTitle", { title: title.title })}
+                              shape={title.kind === "artist" ? "round" : "square"}
                               isLifted
                               className="w-full"
                             />
                           </DialogHeadlinePart>
-                        ) : (title.kind === 'book' || title.kind === 'bookSeries') &&
+                        ) : (title.kind === "book" || title.kind === "bookSeries") &&
                           title.posterUrl !== null ? (
                           <DialogHeadlinePart className="hidden w-32 sm:flex">
                             <img
@@ -963,8 +963,8 @@ const AskableDialog = ({
                             isTitle
                             className={
                               title.logoUrl === null || unlettered === title.id
-                                ? 'text-[clamp(1.75rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim'
-                                : 'flex'
+                                ? "text-[clamp(1.75rem,5vw,3.25rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-on-scrim"
+                                : "flex"
                             }
                           >
                             {title.logoUrl === null || unlettered === title.id ? (
@@ -984,7 +984,7 @@ const AskableDialog = ({
                           {going === null ? null : (
                             <DialogHeadlinePart>
                               <ProgressBar
-                                label={t('common.howFarTitleHasDownloaded', {
+                                label={t("common.howFarTitleHasDownloaded", {
                                   title: title.title,
                                 })}
                                 value={Math.round(going.progress * 1000) / 10}
@@ -1030,15 +1030,15 @@ const AskableDialog = ({
                             describeAskableFacts({ ...title, genres: [] }),
                             told?.pages === null || told?.pages === undefined
                               ? null
-                              : t('common.count.pages', { count: told.pages }),
+                              : t("common.count.pages", { count: told.pages }),
                           ]
-                            .filter((fact) => fact !== null && fact !== '')
-                            .join(' · ')}
+                            .filter((fact) => fact !== null && fact !== "")
+                            .join(" · ")}
                         </span>
 
                         {title.certification === null ||
                         title.certification === undefined ||
-                        title.certification === '' ||
+                        title.certification === "" ||
                         title.certificationRegion === null ||
                         title.certificationRegion === undefined ? null : (
                           <span className="flex">
@@ -1073,12 +1073,12 @@ const AskableDialog = ({
                   <DialogHeadlinePart className="flex flex-col gap-3 text-sm leading-relaxed">
                     {title.cast.length === 0 ? null : (
                       <p>
-                        <span className="text-text-muted">{t('common.cast')}: </span>
+                        <span className="text-text-muted">{t("common.cast")}: </span>
                         <span className="text-text">
                           {title.cast
                             .slice(0, 3)
                             .map((member) => member.name)
-                            .join(', ')}
+                            .join(", ")}
                         </span>
                       </p>
                     )}
@@ -1086,25 +1086,25 @@ const AskableDialog = ({
                     {(title.narrators ?? []).length === 0 ? null : (
                       <p>
                         <span className="text-text-muted">
-                          {t('screens.askableDialog.readBy')}:{' '}
+                          {t("screens.askableDialog.readBy")}:{" "}
                         </span>
                         <span className="text-text">
-                          {(title.narrators ?? []).slice(0, 3).join(', ')}
+                          {(title.narrators ?? []).slice(0, 3).join(", ")}
                         </span>
                       </p>
                     )}
 
                     {genres.length === 0 ? null : (
                       <p>
-                        <span className="text-text-muted">{t('common.genres')}: </span>
-                        <span className="text-text">{genres.join(', ')}</span>
+                        <span className="text-text-muted">{t("common.genres")}: </span>
+                        <span className="text-text">{genres.join(", ")}</span>
                       </p>
                     )}
 
                     {told?.publishers[0] === undefined ? null : (
                       <p>
                         <span className="text-text-muted">
-                          {t('screens.bookDialog.publisher')}:{' '}
+                          {t("screens.bookDialog.publisher")}:{" "}
                         </span>
                         <span className="text-text">{told.publishers[0]}</span>
                       </p>
@@ -1112,7 +1112,7 @@ const AskableDialog = ({
 
                     {told?.languages[0] === undefined ? null : (
                       <p>
-                        <span className="text-text-muted">{t('common.language')}: </span>
+                        <span className="text-text-muted">{t("common.language")}: </span>
                         <span className="text-text">{told.languages[0]}</span>
                       </p>
                     )}
@@ -1120,16 +1120,16 @@ const AskableDialog = ({
                     {told?.rating === null || told?.rating === undefined ? null : (
                       <p>
                         <span className="text-text-muted">
-                          {t('screens.bookDialog.readersRating')}:{' '}
+                          {t("screens.bookDialog.readersRating")}:{" "}
                         </span>
                         <span className="text-text">
-                          {t('screens.bookDialog.ratingOutOfFive', {
+                          {t("screens.bookDialog.ratingOutOfFive", {
                             rating: told.rating.average.toFixed(1),
                           })}
                         </span>
                         <span className="text-text-muted">
-                          {' · '}
-                          {t('screens.bookDialog.count.ratings', { count: told.rating.count })}
+                          {" · "}
+                          {t("screens.bookDialog.count.ratings", { count: told.rating.count })}
                         </span>
                       </p>
                     )}
@@ -1138,11 +1138,11 @@ const AskableDialog = ({
 
                 <DialogSections isOpen className="flex flex-col gap-10 px-1 pb-8 pt-10 sm:px-2">
                   {title.tracks.length === 0 || (isPage && isMusicRequest(title.kind)) ? null : (
-                    <DialogSection heading={t('common.songs2')}>
+                    <DialogSection heading={t("common.songs2")}>
                       <AlbumTracks
                         tracks={title.tracks}
                         label={title.label}
-                        artist={title.subtitle ?? ''}
+                        artist={title.subtitle ?? ""}
                         onRequest={requestsTrack}
                       />
                     </DialogSection>
@@ -1160,7 +1160,7 @@ const AskableDialog = ({
                         isFollowedAlready={isFollowedAlready}
                       />
                     </DialogSection>
-                  ) : !isAskable ? null : title.kind === 'series' ? (
+                  ) : !isAskable ? null : title.kind === "series" ? (
                     <DialogSection>
                       <SeasonChooser
                         tmdbId={Number(title.id)}
@@ -1170,19 +1170,19 @@ const AskableDialog = ({
                         onFollowsNew={setFollowsNew}
                       />
                     </DialogSection>
-                  ) : title.kind === 'artist' ? (
+                  ) : title.kind === "artist" ? (
                     <DialogSection>
                       <ReleaseTypeChooser value={releaseTypes} onChange={setReleaseTypes} />
                     </DialogSection>
-                  ) : title.kind === 'book' &&
+                  ) : title.kind === "book" &&
                     title.series !== null &&
                     title.series !== undefined ? (
                     <DialogSection>
                       <Checkbox
-                        label={t('screens.askableDialog.everyBookInSeries', {
+                        label={t("screens.askableDialog.everyBookInSeries", {
                           series: title.series.name,
                         })}
-                        description={t('screens.askableDialog.andItsNewBooks')}
+                        description={t("screens.askableDialog.andItsNewBooks")}
                         checked={isWholeSeries}
                         onCheckedChange={setIsWholeSeries}
                       />
@@ -1198,19 +1198,19 @@ const AskableDialog = ({
                           <span className="group flex items-center gap-3 py-2">
                             <MusicArtwork
                               src={album.coverUrl}
-                              label={t('common.theCoverOfTitle', { title: album.title })}
+                              label={t("common.theCoverOfTitle", { title: album.title })}
                               className="size-12 shrink-0"
                             />
                             <span className="flex min-w-0 flex-1 flex-col">
                               <span className="truncate text-sm text-text">{album.title}</span>
                               <span className="text-xs text-text-muted">
                                 {album.firstReleased?.slice(0, 4) ??
-                                  t('screens.askableDialog.noYearGiven')}
+                                  t("screens.askableDialog.noYearGiven")}
                               </span>
                             </span>
-                            {!kinds.has('album') ? null : askedAlbums.has(album.id) ? (
+                            {!kinds.has("album") ? null : askedAlbums.has(album.id) ? (
                               <Badge size="sm" tone={STATUS_LOOK.queued.tone}>
-                                {t('common.requested')}
+                                {t("common.requested")}
                               </Badge>
                             ) : (
                               <Button
@@ -1218,12 +1218,12 @@ const AskableDialog = ({
                                 size="xs"
                                 isLoading={isAsking}
                                 onClick={() => {
-                                  ask({ kind: 'album', musicBrainzId: album.id }, () => {
+                                  ask({ kind: "album", musicBrainzId: album.id }, () => {
                                     setAskedAlbums(new Set([...askedAlbums, album.id]));
                                   });
                                 }}
                               >
-                                {t('common.request')}
+                                {t("common.request")}
                               </Button>
                             )}
                           </span>
@@ -1238,7 +1238,7 @@ const AskableDialog = ({
                         members={title.cast.map((member) => ({
                           personId: member.personId,
                           name: member.name,
-                          role: member.role ?? '',
+                          role: member.role ?? "",
                           imageUrl: member.photoUrl,
                         }))}
                         {...(onOpenPerson === undefined
@@ -1254,12 +1254,12 @@ const AskableDialog = ({
                     </DialogSection>
                   )}
 
-                  {told === undefined || told === null || title.kind !== 'book' ? null : (
+                  {told === undefined || told === null || title.kind !== "book" ? null : (
                     <BookAboutSections
                       known={told}
                       author={title.authors[0] ?? title.subtitle}
                       onOpenBook={(bookId) => {
-                        onOpen('book', bookId);
+                        onOpen("book", bookId);
                       }}
                       {...(onAsk === undefined
                         ? {}
@@ -1291,7 +1291,7 @@ const AskableDialog = ({
       />
       <Dialog
         label={
-          title === null ? t('common.trailer') : t('common.titleTheTrailer', { title: title.title })
+          title === null ? t("common.trailer") : t("common.titleTheTrailer", { title: title.title })
         }
         isOpen={isWatchingTrailer && trailerKey !== null}
         className="sm:w-[min(64rem,94vw)]"
@@ -1304,8 +1304,8 @@ const AskableDialog = ({
             <EmbeddedVideo
               label={
                 title === null
-                  ? t('common.trailer')
-                  : t('common.titleTheTrailer', { title: title.title })
+                  ? t("common.trailer")
+                  : t("common.titleTheTrailer", { title: title.title })
               }
               src={catalogueTrailerUrl(trailerKey)}
             />
@@ -1353,14 +1353,14 @@ const AskableDialog = ({
       <ConfirmDialog
         title={
           title === null
-            ? t('common.cancelThisRequest')
-            : t('common.cancelTitle', { title: title.title })
+            ? t("common.cancelThisRequest")
+            : t("common.cancelTitle", { title: title.title })
         }
         detail={
           (request === null ? null : describeOthersStillWanting(askersOf(request), asMe)) ??
-          t('common.itWillNotBeFetchedAnd')
+          t("common.itWillNotBeFetchedAnd")
         }
-        confirmLabel={t('common.cancelRequest')}
+        confirmLabel={t("common.cancelRequest")}
         isDestructive
         isOpen={isCancelling}
         onClose={() => {
@@ -1395,7 +1395,7 @@ const AskableDialog = ({
 
   return (
     <Dialog
-      label={title?.title ?? t('screens.askableDialog.somethingToAskFor')}
+      label={title?.title ?? t("screens.askableDialog.somethingToAskFor")}
       isOpen={named !== null && heldId === null}
       onClose={onClose}
       size="stage"
@@ -1407,6 +1407,6 @@ const AskableDialog = ({
   );
 };
 
-AskableDialog.displayName = 'AskableDialog';
+AskableDialog.displayName = "AskableDialog";
 
 export { AskableDialog };

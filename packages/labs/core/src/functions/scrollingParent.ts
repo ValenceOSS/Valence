@@ -12,7 +12,7 @@ const scrollingParent = (element: Element): Element => {
     const { overflowY } = getComputedStyle(parent);
 
     if (
-      (overflowY === 'auto' || overflowY === 'scroll') &&
+      (overflowY === "auto" || overflowY === "scroll") &&
       parent.scrollHeight > parent.clientHeight
     ) {
       return parent;

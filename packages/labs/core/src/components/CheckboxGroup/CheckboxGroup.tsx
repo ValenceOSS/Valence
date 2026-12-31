@@ -1,16 +1,16 @@
-import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group';
-import { useId } from 'react';
-import type { CheckboxGroupProps } from '@ValenceLabs/core/components/Checkbox/Checkbox.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { fieldLabelStyles } from '@ValenceLabs/core/components/Field/fieldLabelStyles';
-import { fieldNoteStyles } from '@ValenceLabs/core/components/Field/fieldNoteStyles';
-import '@ValenceLabs/core/components/Checkbox/checkbox.css';
+import { CheckboxGroup as BaseCheckboxGroup } from "@base-ui/react/checkbox-group";
+import { useId } from "react";
+import type { CheckboxGroupProps } from "@ValenceLabs/core/components/Checkbox/Checkbox.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { fieldLabelStyles } from "@ValenceLabs/core/components/Field/fieldLabelStyles";
+import { fieldNoteStyles } from "@ValenceLabs/core/components/Field/fieldNoteStyles";
+import "@ValenceLabs/core/components/Checkbox/checkbox.css";
 
 /** Checkboxes that choose several of a set, with a "select all" Checkbox (given parent) that ticks, clears or shows a mix of the rest. */
 const CheckboxGroup = ({
   label,
   description,
-  look = 'stack',
+  look = "stack",
   className,
   children,
   ...rest
@@ -20,10 +20,10 @@ const CheckboxGroup = ({
   return (
     <BaseCheckboxGroup
       {...rest}
-      className={cn('grid gap-2', className)}
+      className={cn("grid gap-2", className)}
       data-look={look}
-      {...(label === undefined ? {} : { 'aria-labelledby': labelId })}
-      {...(description === undefined ? {} : { 'aria-describedby': descId })}
+      {...(label === undefined ? {} : { "aria-labelledby": labelId })}
+      {...(description === undefined ? {} : { "aria-describedby": descId })}
     >
       {label === undefined ? null : (
         <span id={labelId} className={fieldLabelStyles()}>
@@ -38,8 +38,8 @@ const CheckboxGroup = ({
       <span
         data-slot="check-items"
         className={cn(
-          'grid',
-          look === 'grid' ? 'grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2' : 'gap-2.5',
+          "grid",
+          look === "grid" ? "grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2" : "gap-2.5",
         )}
       >
         {children}
@@ -47,6 +47,6 @@ const CheckboxGroup = ({
     </BaseCheckboxGroup>
   );
 };
-CheckboxGroup.displayName = 'CheckboxGroup';
+CheckboxGroup.displayName = "CheckboxGroup";
 
 export { CheckboxGroup };

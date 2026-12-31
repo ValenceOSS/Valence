@@ -1,6 +1,6 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { GUIDE_SIZES } from '@ValenceLabs/core/components/ProgrammeGuide/GUIDE_SIZES';
-import type { GuideProgrammeBlockProps } from '@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { GUIDE_SIZES } from "@ValenceLabs/core/components/ProgrammeGuide/GUIDE_SIZES";
+import type { GuideProgrammeBlockProps } from "@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types";
 
 /**
  * One programme on a guide's row, as a tile pressed to watch its channel: its title, and under it
@@ -36,9 +36,9 @@ const GuideProgrammeBlock = ({
 
   return (
     <div
-      data-playing={isPlaying ? '' : undefined}
-      data-on={isOn && !isPlaying ? '' : undefined}
-      data-over={isOver ? '' : undefined}
+      data-playing={isPlaying ? "" : undefined}
+      data-on={isOn && !isPlaying ? "" : undefined}
+      data-over={isOver ? "" : undefined}
       className="group/programme absolute inset-y-0 flex min-w-0 flex-col items-start justify-center gap-0.5 overflow-clip rounded-[calc(32px*var(--round))] bg-wash text-text [box-shadow:var(--guide-edge)] [transition:background-color_0.2s_ease,opacity_0.2s_ease] has-[button:hover]:bg-wash-hover data-on:bg-wash-hover data-on:has-[button:hover]:bg-[color-mix(in_oklab,var(--color-text)_20%,transparent)] data-over:opacity-50 data-playing:bg-accent data-playing:text-(--guide-on-accent) data-playing:[box-shadow:var(--guide-playing-shadow)] data-playing:[color-scheme:dark] data-playing:has-[button:hover]:bg-accent motion-reduce:transition-none"
       style={{ left: `${left.toString()}px`, width: `${width.toString()}px` }}
     >
@@ -46,7 +46,7 @@ const GuideProgrammeBlock = ({
         variant="plain"
         morph={false}
         tooltip={false}
-        aria-label={[label, meta].filter(Boolean).join(', ')}
+        aria-label={[label, meta].filter(Boolean).join(", ")}
         onClick={onPress}
         className="absolute inset-0 z-0 rounded-[calc(32px*var(--round))]"
       />
@@ -57,7 +57,7 @@ const GuideProgrammeBlock = ({
       >
         {label}
       </span>
-      {meta === '' ? null : (
+      {meta === "" ? null : (
         <span
           aria-hidden="true"
           className="pointer-events-none sticky max-w-full min-w-0 truncate px-3 text-[11px] text-muted tabular-nums group-data-playing/programme:text-(--guide-on-accent-soft)"
@@ -69,6 +69,6 @@ const GuideProgrammeBlock = ({
     </div>
   );
 };
-GuideProgrammeBlock.displayName = 'GuideProgrammeBlock';
+GuideProgrammeBlock.displayName = "GuideProgrammeBlock";
 
 export { GuideProgrammeBlock };

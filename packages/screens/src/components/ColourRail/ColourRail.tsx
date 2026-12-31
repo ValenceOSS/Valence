@@ -1,8 +1,8 @@
-import { ListGroup } from '@ValenceLabs/core/components/ListGroup/ListGroup';
-import { ColourChoice } from '@ValenceScreens/components/ColourChoice/ColourChoice';
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { t } from '@ValenceI18n/t';
-import type { ColourRailProps } from './ColourRail.types';
+import { ListGroup } from "@ValenceLabs/core/components/ListGroup/ListGroup";
+import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { t } from "@ValenceI18n/t";
+import type { ColourRailProps } from "./ColourRail.types";
 
 const OFFERED_COLOURS = [
   PROFILE_COLOURS[0],
@@ -24,10 +24,10 @@ const OFFERED_COLOURS = [
  * @param onChange - Told of each colour chosen.
  */
 const ColourRail = ({ value, onChange }: ColourRailProps) => (
-  <ListGroup title={t('common.colour')}>
+  <ListGroup title={t("common.colour")}>
     <ColourChoice
       className="w-full p-1"
-      label={t('common.colour')}
+      label={t("common.colour")}
       value={value}
       presets={OFFERED_COLOURS}
       onChange={onChange}
@@ -35,6 +35,6 @@ const ColourRail = ({ value, onChange }: ColourRailProps) => (
   </ListGroup>
 );
 
-ColourRail.displayName = 'ColourRail';
+ColourRail.displayName = "ColourRail";
 
 export { ColourRail };

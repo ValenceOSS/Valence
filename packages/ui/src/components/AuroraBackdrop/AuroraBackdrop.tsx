@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { FoldGradient } from '@ValenceUI/FoldGradient';
-import { AURORA } from '@ValenceUI/tokens/AURORA';
+import { useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { FoldGradient } from "@ValenceUI/FoldGradient";
+import { AURORA } from "@ValenceUI/tokens/AURORA";
 
 const LIGHT = {
   colors: [...AURORA.colours],
@@ -25,7 +25,7 @@ const AuroraBackdrop = () => {
   const isStill = useReducedMotionConfig() === true;
   const [isDrawnInSoftware] = useState(
     () =>
-      typeof document !== 'undefined' && document.documentElement.dataset.graphics === 'software',
+      typeof document !== "undefined" && document.documentElement.dataset.graphics === "software",
   );
 
   return (
@@ -45,6 +45,6 @@ const AuroraBackdrop = () => {
   );
 };
 
-AuroraBackdrop.displayName = 'AuroraBackdrop';
+AuroraBackdrop.displayName = "AuroraBackdrop";
 
 export { AuroraBackdrop };

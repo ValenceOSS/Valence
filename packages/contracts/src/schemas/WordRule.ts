@@ -1,7 +1,7 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const WordRuleSchema = z.object({
-  field: z.literal('genres'),
+  field: z.literal("genres"),
   find: z.string().trim().min(1).max(64),
   replace: z.string().trim().max(64),
 });

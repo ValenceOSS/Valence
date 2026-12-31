@@ -1,20 +1,20 @@
-import { ArrReleaseSchema } from '@ValenceRequests/arrApps/schemas/ArrReleaseSchema';
-import { dirname } from 'node:path';
-import { z } from 'zod';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Fulfilment } from '@ValenceContracts/schemas/ArrApp';
-import { ArrAppFailure } from '@ValenceRequests/arrApps/ArrAppFailure';
-import type { ArrCaller } from '@ValenceRequests/arrApps/createArrCaller';
-import type { HandOffHandler, ItemSighting } from '@ValenceRequests/arrApps/handOff/HandOffHandler';
-import { ArrAcknowledgementSchema } from '@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema';
-import { ArrCommandSchema } from '@ValenceRequests/arrApps/schemas/ArrCommandSchema';
-import { ArrFileSchema } from '@ValenceRequests/arrApps/schemas/ArrFileSchema';
-import { ArrIdSchema } from '@ValenceRequests/arrApps/schemas/ArrIdSchema';
-import { LidarrAlbumSchema } from '@ValenceRequests/arrApps/schemas/LidarrAlbumSchema';
-import type { LidarrAlbum } from '@ValenceRequests/arrApps/schemas/LidarrAlbumSchema';
-import { LidarrArtistSchema } from '@ValenceRequests/arrApps/schemas/LidarrArtistSchema';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { ArrReleaseSchema } from "@ValenceRequests/arrApps/schemas/ArrReleaseSchema";
+import { dirname } from "node:path";
+import { z } from "zod";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Fulfilment } from "@ValenceContracts/schemas/ArrApp";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import type { HandOffHandler, ItemSighting } from "@ValenceRequests/arrApps/handOff/HandOffHandler";
+import { ArrAcknowledgementSchema } from "@ValenceRequests/arrApps/schemas/ArrAcknowledgementSchema";
+import { ArrCommandSchema } from "@ValenceRequests/arrApps/schemas/ArrCommandSchema";
+import { ArrFileSchema } from "@ValenceRequests/arrApps/schemas/ArrFileSchema";
+import { ArrIdSchema } from "@ValenceRequests/arrApps/schemas/ArrIdSchema";
+import { LidarrAlbumSchema } from "@ValenceRequests/arrApps/schemas/LidarrAlbumSchema";
+import type { LidarrAlbum } from "@ValenceRequests/arrApps/schemas/LidarrAlbumSchema";
+import { LidarrArtistSchema } from "@ValenceRequests/arrApps/schemas/LidarrArtistSchema";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 const LidarrAlbumsSchema = z.array(LidarrAlbumSchema);
 
@@ -22,7 +22,7 @@ const LidarrArtistsSchema = z.array(LidarrArtistSchema);
 
 const ArrFilesSchema = z.array(ArrFileSchema);
 
-const SETTLED = new Set<RequestItemRecord['state']>(['filed', 'available']);
+const SETTLED = new Set<RequestItemRecord["state"]>(["filed", "available"]);
 
 /**
  * The metadata profile an artist is added with, which Lidarr will not add one without.
@@ -32,7 +32,7 @@ const SETTLED = new Set<RequestItemRecord['state']>(['filed', 'available']);
  */
 const metadataProfileOf = (handOff: Fulfilment): number => {
   if (handOff.metadataProfileId === null) {
-    throw new ArrAppFailure(toMessage('requests.arrApps.handOff.lidarrNeedsAMetadataProfile'));
+    throw new ArrAppFailure(toMessage("requests.arrApps.handOff.lidarrNeedsAMetadataProfile"));
   }
 
   return handOff.metadataProfileId;
@@ -59,10 +59,10 @@ const isWhole = (album: LidarrAlbum): boolean => {
  * @param caller - How to ask Lidarr.
  * @returns The hand-off.
  */
-const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffHandler => {
+const createLidarrHandOff = (caller: Pick<ArrCaller, "read" | "send">): HandOffHandler => {
   const musicBrainzIdOf = (request: MediaRequestRecord): string => {
     if (request.musicBrainzId === null) {
-      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.itHasNoMusicBrainzIdToHandOver'));
+      throw new ArrAppFailure(toMessage("requests.arrApps.handOff.itHasNoMusicBrainzIdToHandOver"));
     }
 
     return request.musicBrainzId;
@@ -74,17 +74,17 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
     }
 
     await caller.send(
-      'PUT',
-      '/album/monitor',
+      "PUT",
+      "/album/monitor",
       { albumIds: albums.map((album) => album.id), monitored: true },
       ArrAcknowledgementSchema,
     );
 
     if (handOff.searchesOnAdd) {
       await caller.send(
-        'POST',
-        '/command',
-        { name: 'AlbumSearch', albumIds: albums.map((album) => album.id) },
+        "POST",
+        "/command",
+        { name: "AlbumSearch", albumIds: albums.map((album) => album.id) },
         ArrCommandSchema,
       );
     }
@@ -92,7 +92,7 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
   const placeAlbum = async (request: MediaRequestRecord, handOff: Fulfilment) => {
     const releaseGroup = musicBrainzIdOf(request);
-    const [kept] = await caller.read('/album', LidarrAlbumsSchema, {
+    const [kept] = await caller.read("/album", LidarrAlbumsSchema, {
       foreignAlbumId: releaseGroup,
     });
 
@@ -102,23 +102,23 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
       return kept.artistId;
     }
 
-    const [found] = await caller.read('/album/lookup', LidarrAlbumsSchema, {
+    const [found] = await caller.read("/album/lookup", LidarrAlbumsSchema, {
       term: `lidarr:${releaseGroup}`,
     });
 
     if (found?.artist === null || found?.artist === undefined) {
-      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.lidarrCannotFindIt'));
+      throw new ArrAppFailure(toMessage("requests.arrApps.handOff.lidarrCannotFindIt"));
     }
 
     const { artist } = found;
-    const known = (await caller.read('/artist', LidarrArtistsSchema)).find(
+    const known = (await caller.read("/artist", LidarrArtistsSchema)).find(
       (one) => one.foreignArtistId === artist.foreignArtistId,
     );
 
     return (
       await caller.send(
-        'POST',
-        '/album',
+        "POST",
+        "/album",
         {
           foreignAlbumId: releaseGroup,
           title: found.title,
@@ -132,8 +132,8 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
             metadataProfileId: metadataProfileOf(handOff),
             rootFolderPath: handOff.rootFolderPath,
             monitored: known?.monitored ?? true,
-            monitorNewItems: 'none',
-            addOptions: { monitor: 'none', searchForMissingAlbums: false },
+            monitorNewItems: "none",
+            addOptions: { monitor: "none", searchForMissingAlbums: false },
           },
           addOptions: { searchForNewAlbum: handOff.searchesOnAdd },
         },
@@ -144,15 +144,15 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
   const placeArtist = async (request: MediaRequestRecord, handOff: Fulfilment) => {
     const artistId = musicBrainzIdOf(request);
-    const kept = (await caller.read('/artist', LidarrArtistsSchema)).find(
+    const kept = (await caller.read("/artist", LidarrArtistsSchema)).find(
       (one) => one.foreignArtistId === artistId,
     );
 
     if (kept !== undefined) {
       if (!kept.monitored) {
         await caller.send(
-          'PUT',
-          '/artist/editor',
+          "PUT",
+          "/artist/editor",
           { artistIds: [kept.id], monitored: true },
           ArrAcknowledgementSchema,
         );
@@ -160,9 +160,9 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
       if (handOff.searchesOnAdd) {
         await caller.send(
-          'POST',
-          '/command',
-          { name: 'ArtistSearch', artistId: kept.id },
+          "POST",
+          "/command",
+          { name: "ArtistSearch", artistId: kept.id },
           ArrCommandSchema,
         );
       }
@@ -170,18 +170,18 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
       return kept.id;
     }
 
-    const [found] = await caller.read('/artist/lookup', LidarrArtistsSchema, {
+    const [found] = await caller.read("/artist/lookup", LidarrArtistsSchema, {
       term: `lidarr:${artistId}`,
     });
 
     if (found === undefined) {
-      throw new ArrAppFailure(toMessage('requests.arrApps.handOff.lidarrCannotFindIt'));
+      throw new ArrAppFailure(toMessage("requests.arrApps.handOff.lidarrCannotFindIt"));
     }
 
     return (
       await caller.send(
-        'POST',
-        '/artist',
+        "POST",
+        "/artist",
         {
           foreignArtistId: artistId,
           artistName: found.artistName,
@@ -189,8 +189,8 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
           metadataProfileId: metadataProfileOf(handOff),
           rootFolderPath: handOff.rootFolderPath,
           monitored: true,
-          monitorNewItems: 'all',
-          addOptions: { monitor: 'all', searchForMissingAlbums: handOff.searchesOnAdd },
+          monitorNewItems: "all",
+          addOptions: { monitor: "all", searchForMissingAlbums: handOff.searchesOnAdd },
         },
         ArrIdSchema,
       )
@@ -199,33 +199,33 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
   return {
     place: (request, _items, handOff) =>
-      request.kind === 'artist' ? placeArtist(request, handOff) : placeAlbum(request, handOff),
+      request.kind === "artist" ? placeArtist(request, handOff) : placeAlbum(request, handOff),
 
     search: async (_request, handOffId) => {
       await caller.send(
-        'POST',
-        '/command',
-        { name: 'ArtistSearch', artistId: handOffId },
+        "POST",
+        "/command",
+        { name: "ArtistSearch", artistId: handOffId },
         ArrCommandSchema,
       );
     },
 
     releases: async (request, items, handOffId) => {
       const wanted = new Set(
-        request.kind === 'album'
-          ? [request.musicBrainzId ?? '']
+        request.kind === "album"
+          ? [request.musicBrainzId ?? ""]
           : items.flatMap((item) =>
-              item.musicBrainzId === null || item.state === 'available' || item.state === 'filed'
+              item.musicBrainzId === null || item.state === "available" || item.state === "filed"
                 ? []
                 : [item.musicBrainzId],
             ),
       );
       const albums = (
-        await caller.read('/album', LidarrAlbumsSchema, { artistId: handOffId.toString() })
+        await caller.read("/album", LidarrAlbumsSchema, { artistId: handOffId.toString() })
       ).filter((album) => wanted.has(album.foreignAlbumId));
       const found = await Promise.all(
         albums.map((album) =>
-          caller.read('/release', ArrReleaseSchema.array(), { albumId: album.id.toString() }),
+          caller.read("/release", ArrReleaseSchema.array(), { albumId: album.id.toString() }),
         ),
       );
 
@@ -237,13 +237,13 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
       const albums =
         kept.length === 0
           ? []
-          : await caller.read('/album', LidarrAlbumsSchema, { artistId: handOffId.toString() });
+          : await caller.read("/album", LidarrAlbumsSchema, { artistId: handOffId.toString() });
 
       return kept.flatMap((record) => {
         const album = albums.find((one) => one.id === record.albumId);
         const itemIds = items
           .filter((item) =>
-            request.kind === 'album'
+            request.kind === "album"
               ? album !== undefined && album.foreignAlbumId === request.musicBrainzId
               : album !== undefined && item.musicBrainzId === album.foreignAlbumId,
           )
@@ -255,20 +255,20 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
 
     monitor: async (request, items, handOffId, isMonitored) => {
       const wanted = new Set(
-        request.kind === 'album'
-          ? [request.musicBrainzId ?? '']
+        request.kind === "album"
+          ? [request.musicBrainzId ?? ""]
           : items.flatMap((item) => (item.musicBrainzId === null ? [] : [item.musicBrainzId])),
       );
       const albumIds = (
-        await caller.read('/album', LidarrAlbumsSchema, { artistId: handOffId.toString() })
+        await caller.read("/album", LidarrAlbumsSchema, { artistId: handOffId.toString() })
       )
         .filter((album) => wanted.has(album.foreignAlbumId))
         .map((album) => album.id);
 
       if (albumIds.length > 0) {
         await caller.send(
-          'PUT',
-          '/album/monitor',
+          "PUT",
+          "/album/monitor",
           { albumIds, monitored: isMonitored },
           ArrAcknowledgementSchema,
         );
@@ -279,11 +279,11 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
       Promise.resolve(
         request.musicBrainzId === null
           ? null
-          : `/${request.kind === 'album' ? 'album' : 'artist'}/${request.musicBrainzId}`,
+          : `/${request.kind === "album" ? "album" : "artist"}/${request.musicBrainzId}`,
       ),
 
     watch: async (_request, items, handOff, handOffId, queue) => {
-      const albums = await caller.read('/album', LidarrAlbumsSchema, {
+      const albums = await caller.read("/album", LidarrAlbumsSchema, {
         artistId: handOffId.toString(),
       });
       const albumOf = (item: RequestItemRecord) =>
@@ -308,18 +308,18 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
           const album = albumOf(item);
 
           if (SETTLED.has(item.state)) {
-            return { itemId: item.id, kind: 'unchanged' };
+            return { itemId: item.id, kind: "unchanged" };
           }
 
           if (album !== undefined && isWhole(album)) {
-            const [file] = await caller.read('/trackfile', ArrFilesSchema, {
+            const [file] = await caller.read("/trackfile", ArrFilesSchema, {
               albumId: album.id.toString(),
             });
 
             if (file !== undefined) {
               return {
                 itemId: item.id,
-                kind: 'imported',
+                kind: "imported",
                 path: file.path,
                 folder: dirname(file.path),
               };
@@ -330,8 +330,8 @@ const createLidarrHandOff = (caller: Pick<ArrCaller, 'read' | 'send'>): HandOffH
             album === undefined ? undefined : queue.find((record) => record.albumId === album.id);
 
           return queued === undefined
-            ? { itemId: item.id, kind: 'missing' }
-            : { itemId: item.id, kind: 'queued', record: queued };
+            ? { itemId: item.id, kind: "missing" }
+            : { itemId: item.id, kind: "queued", record: queued };
         }),
       );
     },

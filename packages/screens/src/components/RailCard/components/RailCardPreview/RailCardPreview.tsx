@@ -1,7 +1,7 @@
-import { MediaPreview } from '@ValenceScreens/components/MediaPreview/MediaPreview';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useEffect, useRef } from 'react';
-import type { RailCardPreviewProps } from './RailCardPreview.types';
+import { MediaPreview } from "@ValenceScreens/components/MediaPreview/MediaPreview";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useEffect, useRef } from "react";
+import type { RailCardPreviewProps } from "./RailCardPreview.types";
 
 const STILL_FADES_MS = 700;
 
@@ -62,7 +62,7 @@ const RailCardPreview = ({
           if (coversOpening) {
             stillRef.current?.animate([{ opacity: 1 }, { opacity: 0 }], {
               duration: STILL_FADES_MS,
-              fill: 'forwards',
+              fill: "forwards",
             });
           }
 
@@ -70,8 +70,8 @@ const RailCardPreview = ({
             timerRef.current = null;
             markRef.current?.animate([{ opacity: 1 }, { opacity: 0 }], {
               duration: MARK_FADES_MS,
-              easing: 'ease-out',
-              fill: 'forwards',
+              easing: "ease-out",
+              fill: "forwards",
             });
           }, MARK_STAYS_PLAYING_MS);
         }}
@@ -83,7 +83,7 @@ const RailCardPreview = ({
           src={stillUrl}
           alt=""
           aria-hidden="true"
-          className={cn('absolute inset-0 size-full object-cover', !coversOpening && 'opacity-0')}
+          className={cn("absolute inset-0 size-full object-cover", !coversOpening && "opacity-0")}
         />
       )}
 
@@ -101,6 +101,6 @@ const RailCardPreview = ({
   );
 };
 
-RailCardPreview.displayName = 'RailCardPreview';
+RailCardPreview.displayName = "RailCardPreview";
 
 export { RailCardPreview };

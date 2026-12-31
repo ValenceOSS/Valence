@@ -1,7 +1,7 @@
-import { SongRulesSchema } from '@ValenceContracts/schemas/SmartRules';
-import { songRuleOf } from './songRuleOf';
-import type { SongRules } from '@ValenceContracts/schemas/SmartRules';
-import type { SmartDraft } from './SmartDraft';
+import { SongRulesSchema } from "@ValenceContracts/schemas/SmartRules";
+import { songRuleOf } from "./songRuleOf";
+import type { SongRules } from "@ValenceContracts/schemas/SmartRules";
+import type { SmartDraft } from "./SmartDraft";
 
 /**
  * The rules a smart playlist being edited says, where every one of them is complete.
@@ -19,7 +19,7 @@ const songRulesOf = (draft: SmartDraft): SongRules | null => {
   const parsed = SongRulesSchema.safeParse({
     rules,
     order: draft.order,
-    limit: draft.limit.trim() === '' ? null : Number(draft.limit),
+    limit: draft.limit.trim() === "" ? null : Number(draft.limit),
   });
 
   return parsed.success ? parsed.data : null;

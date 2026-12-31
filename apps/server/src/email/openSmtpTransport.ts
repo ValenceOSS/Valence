@@ -1,6 +1,6 @@
-import { createTransport } from 'nodemailer';
-import type { SmtpServer } from './EmailConnection';
-import type { MailTransport } from './MailTransport';
+import { createTransport } from "nodemailer";
+import type { SmtpServer } from "./EmailConnection";
+import type { MailTransport } from "./MailTransport";
 
 const CONNECTION_TIMEOUT_MS = 10_000;
 
@@ -19,10 +19,10 @@ const openSmtpTransport = (server: SmtpServer): MailTransport => {
   const transport = createTransport({
     host: server.host,
     port: server.port,
-    secure: server.security === 'tls',
-    requireTLS: server.security === 'starttls',
-    ignoreTLS: server.security === 'none',
-    ...(server.username === '' ? {} : { auth: { user: server.username, pass: server.password } }),
+    secure: server.security === "tls",
+    requireTLS: server.security === "starttls",
+    ignoreTLS: server.security === "none",
+    ...(server.username === "" ? {} : { auth: { user: server.username, pass: server.password } }),
     connectionTimeout: CONNECTION_TIMEOUT_MS,
     greetingTimeout: GREETING_TIMEOUT_MS,
     socketTimeout: SOCKET_TIMEOUT_MS,

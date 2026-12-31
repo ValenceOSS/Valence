@@ -1,17 +1,17 @@
-import { Check } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ASheetChoiceProps } from './ASheetChoice.types';
+import { Check } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ASheetChoiceProps } from "./ASheetChoice.types";
 
 const styles = StyleSheet.create({
   row: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 14,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -50,6 +50,6 @@ const ASheetChoice = ({ label, detail, isChosen, onPress }: ASheetChoiceProps) =
   );
 };
 
-ASheetChoice.displayName = 'ASheetChoice';
+ASheetChoice.displayName = "ASheetChoice";
 
 export { ASheetChoice };

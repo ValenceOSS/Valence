@@ -9,7 +9,7 @@
  * @param kind - Whether it is for films or episodes.
  * @returns The score on Bazarr's scale.
  */
-const bazarrMinimumOf = (old: number, kind: 'film' | 'episode'): number =>
-  old >= 100 ? 100 : old >= 80 ? 98 : old >= 60 ? 90 : old > 0 ? (kind === 'film' ? 70 : 90) : 0;
+const bazarrMinimumOf = (old: number, kind: "film" | "episode"): number =>
+  old >= 100 ? 100 : old >= 80 ? 98 : old >= 60 ? 90 : old > 0 ? (kind === "film" ? 70 : 90) : 0;
 
 export { bazarrMinimumOf };

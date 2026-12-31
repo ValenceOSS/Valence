@@ -1,9 +1,9 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { theDeviceHints } from '@ValenceClient/platform/theDeviceHints';
-import { getRealtimeClient } from '@ValenceClient/realtime/getRealtimeClient';
-import type { RealtimeClient } from '@ValenceClient/realtime/createRealtimeClient';
-import { emitPresenceEvent } from './presenceEvents';
-import { PresenceEventSchema } from '@ValenceClient/presence/PresenceEventSchema';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { theDeviceHints } from "@ValenceClient/platform/theDeviceHints";
+import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
+import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
+import { emitPresenceEvent } from "./presenceEvents";
+import { PresenceEventSchema } from "@ValenceClient/presence/PresenceEventSchema";
 
 /**
  * Puts this tab in the administrator's list of open sessions, and carries an instruction to stop or
@@ -21,7 +21,7 @@ import { PresenceEventSchema } from '@ValenceClient/presence/PresenceEventSchema
  * @returns The function that stops watching.
  */
 const watchPresence = (client: RealtimeClient = getRealtimeClient()): (() => void) => {
-  const release = client.subscribe('presence', (event) => {
+  const release = client.subscribe("presence", (event) => {
     const parsed = PresenceEventSchema.safeParse(event.payload);
 
     if (parsed.success) {

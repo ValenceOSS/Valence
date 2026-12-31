@@ -1,4 +1,4 @@
-import type { SurfaceBlock } from './SurfaceBlockSchema';
+import type { SurfaceBlock } from "./SurfaceBlockSchema";
 
 /**
  * How many blocks a surface holds and how deeply its sections nest, which is what keeps a plugin
@@ -10,7 +10,7 @@ import type { SurfaceBlock } from './SurfaceBlockSchema';
 const measureSurface = (blocks: readonly SurfaceBlock[]): { blocks: number; depth: number } =>
   blocks.reduce(
     (sum, block) => {
-      if (block.type === 'section') {
+      if (block.type === "section") {
         const inner = measureSurface(block.children);
 
         return {
@@ -20,7 +20,7 @@ const measureSurface = (blocks: readonly SurfaceBlock[]): { blocks: number; dept
       }
 
       return {
-        blocks: sum.blocks + 1 + (block.type === 'list' ? block.rows.length : 0),
+        blocks: sum.blocks + 1 + (block.type === "list" ? block.rows.length : 0),
         depth: Math.max(sum.depth, 1),
       };
     },

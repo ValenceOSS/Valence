@@ -1,13 +1,13 @@
-import { useEffect, useRef } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { ChevronLeft as ChevronLeftIcon } from '@keyline-icons/react';
-import { BubbleWord } from '@ValenceLabs/core/components/BubbleWord/BubbleWord';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
-import { t } from '@ValenceI18n/t';
-import type { SetupStepFrameProps } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame.types';
+import { useEffect, useRef } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { ChevronLeft as ChevronLeftIcon } from "@keyline-icons/react";
+import { BubbleWord } from "@ValenceLabs/core/components/BubbleWord/BubbleWord";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { t } from "@ValenceI18n/t";
+import type { SetupStepFrameProps } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame.types";
 
 /**
  * One step of first-run setup, set as the way in sets its titles: the way back small above, the
@@ -55,10 +55,10 @@ const SetupStepFrame = ({
           className="text-4xl font-semibold text-balance text-text outline-none sm:text-5xl"
         >
           <span className="sr-only">{title}</span>
-          {title.split(' ').map((word, at, words) => (
+          {title.split(" ").map((word, at, words) => (
             <span key={`${word}-${at.toString()}`} aria-hidden>
-              {at === 0 ? null : ' '}
-              <BubbleWord word={word} from={words.slice(0, at).join('').length} isShown />
+              {at === 0 ? null : " "}
+              <BubbleWord word={word} from={words.slice(0, at).join("").length} isShown />
             </span>
           ))}
         </motion.h1>
@@ -80,7 +80,7 @@ const SetupStepFrame = ({
         <motion.footer {...part} className="flex flex-wrap items-center justify-end gap-3">
           {onBack === undefined ? null : (
             <Button icon={ChevronLeftIcon} morph={false} disabled={isBackDisabled} onClick={onBack}>
-              {t('common.back')}
+              {t("common.back")}
             </Button>
           )}
           {actions}
@@ -90,6 +90,6 @@ const SetupStepFrame = ({
   );
 };
 
-SetupStepFrame.displayName = 'SetupStepFrame';
+SetupStepFrame.displayName = "SetupStepFrame";
 
 export { SetupStepFrame };

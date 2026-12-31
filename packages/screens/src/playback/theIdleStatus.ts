@@ -1,7 +1,7 @@
-import { isTheDesktopClient } from '@ValenceScreens/desktop/theDesktopShell';
-import { discordLookOf } from '@ValenceScreens/playback/discordLookOf';
-import type { DiscordPresence } from '@ValenceContracts/schemas/DiscordPresence';
-import type { WhatIsBeingDone } from '@ValenceScreens/desktop/theDesktopShell';
+import { isTheDesktopClient } from "@ValenceScreens/desktop/theDesktopShell";
+import { discordLookOf } from "@ValenceScreens/playback/discordLookOf";
+import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
+import type { WhatIsBeingDone } from "@ValenceScreens/desktop/theDesktopShell";
 
 /**
  * What Discord is told while nothing that may be shown is playing: that somebody is browsing, where
@@ -13,7 +13,7 @@ import type { WhatIsBeingDone } from '@ValenceScreens/desktop/theDesktopShell';
  */
 const theIdleStatus = (isAllowed: boolean, presence: DiscordPresence): WhatIsBeingDone | null =>
   isAllowed && presence.showsBrowsing && isTheDesktopClient()
-    ? { kind: 'browsing', look: discordLookOf(presence) }
+    ? { kind: "browsing", look: discordLookOf(presence) }
     : null;
 
 export { theIdleStatus };

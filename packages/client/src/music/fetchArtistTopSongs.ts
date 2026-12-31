@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { ArtistTopSongsSchema } from '@ValenceContracts/schemas/ArtistTopSongs';
-import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { ArtistTopSongsSchema } from "@ValenceContracts/schemas/ArtistTopSongs";
+import type { ArtistTopSongs } from "@ValenceContracts/schemas/ArtistTopSongs";
 
 /**
  * Reads an artist's most played songs on Deezer, with the library's copy of each it has and

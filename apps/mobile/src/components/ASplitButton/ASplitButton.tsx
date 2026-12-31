@@ -1,18 +1,18 @@
-import { StyleSheet, View } from 'react-native';
-import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { ASplitButtonProps } from './ASplitButton.types';
+import { StyleSheet, View } from "react-native";
+import { AMenu } from "@ValenceMobile/components/AMenu/AMenu";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { ASplitButtonProps } from "./ASplitButton.types";
 
 const OUTSIDE = 12;
 
 const JOIN = 4;
 
 const styles = StyleSheet.create({
-  part: { alignItems: 'center', height: 36, justifyContent: 'center', width: 40 },
-  parts: { flexDirection: 'row', gap: 2 },
+  part: { alignItems: "center", height: 36, justifyContent: "center", width: 40 },
+  parts: { flexDirection: "row", gap: 2 },
 });
 
 /**
@@ -37,9 +37,9 @@ const ASplitButton = ({ parts }: ASplitButtonProps) => {
               styles.part,
               {
                 backgroundColor:
-                  part.tone === 'bold'
+                  part.tone === "bold"
                     ? colours.text
-                    : part.tone === 'danger'
+                    : part.tone === "danger"
                       ? withAlpha(colours.danger, 0.18)
                       : withAlpha(colours.text, 0.12),
                 borderBottomLeftRadius: at === 0 ? OUTSIDE : JOIN,
@@ -53,9 +53,9 @@ const ASplitButton = ({ parts }: ASplitButtonProps) => {
               of={part.icon}
               size={18}
               colour={
-                part.tone === 'bold'
+                part.tone === "bold"
                   ? colours.surface
-                  : part.tone === 'danger'
+                  : part.tone === "danger"
                     ? colours.danger
                     : colours.text
               }
@@ -89,6 +89,6 @@ const ASplitButton = ({ parts }: ASplitButtonProps) => {
   );
 };
 
-ASplitButton.displayName = 'ASplitButton';
+ASplitButton.displayName = "ASplitButton";
 
 export { ASplitButton };

@@ -1,15 +1,15 @@
-@import 'tailwindcss';
-@import './reset.css';
-@import './palette.css';
-@import './surfaces.css';
-@import './utilities.css';
-@import './fonts.css';
-@source '..';
-@source '../../../graphs/src';
+@import "tailwindcss";
+@import "./reset.css";
+@import "./palette.css";
+@import "./surfaces.css";
+@import "./utilities.css";
+@import "./fonts.css";
+@source "..";
+@source "../../../graphs/src";
 
 @font-face {
-  font-family: 'Clash Grotesk';
-  src: url('./fonts/ClashGrotesk-Variable.woff2') format('woff2');
+  font-family: "Clash Grotesk";
+  src: url("./fonts/ClashGrotesk-Variable.woff2") format("woff2");
   font-weight: 200 700;
   font-display: swap;
 }
@@ -29,8 +29,8 @@
   --color-busy: light-dark(oklch(0.6 0.16 50), oklch(0.76 0.15 55));
   --color-inbound: light-dark(oklch(0.58 0.11 195), oklch(0.8 0.12 195));
   --color-outbound: light-dark(oklch(0.56 0.2 330), oklch(0.74 0.18 330));
-  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Clash Grotesk', 'Outfit', sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Clash Grotesk", "Outfit", sans-serif;
   --text-xs: 12px;
   --text-sm: 13px;
   --text-base: 14px;
@@ -49,10 +49,10 @@
   --glass-shadow: 0 1px 2px rgb(0 0 0/0.25), 0 8px 20px -8px rgb(0 0 0/0.5);
   color-scheme: light dark;
 }
-:root[data-theme='light'] {
+:root[data-theme="light"] {
   color-scheme: light;
 }
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   color-scheme: dark;
 }
 @supports not (corner-shape: squircle) {
@@ -71,9 +71,9 @@
     :where(.dot, .pg-ring, .ci-chip, .sb-avatar, .sb-logo) {
       corner-shape: round;
     }
-    [class*='spin'],
-    [class*='spin']::before,
-    [class*='spin']::after,
+    [class*="spin"],
+    [class*="spin"]::before,
+    [class*="spin"]::after,
     .po-notes li[data-fresh]::before {
       corner-shape: round;
     }

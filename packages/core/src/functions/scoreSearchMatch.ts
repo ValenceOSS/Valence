@@ -1,5 +1,5 @@
-import { foldForSearch } from '@ValenceCore/functions/foldForSearch';
-import { typoDistance } from '@ValenceCore/functions/typoDistance';
+import { foldForSearch } from "@ValenceCore/functions/foldForSearch";
+import { typoDistance } from "@ValenceCore/functions/typoDistance";
 
 type SearchField = { text: string | null | undefined; weight: number };
 
@@ -38,7 +38,7 @@ const slipsAllowed = (word: string): number => (word.length <= 4 ? 0 : word.leng
 const wordsOf = (text: string): string[] =>
   foldForSearch(text)
     .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word !== '');
+    .filter((word) => word !== "");
 
 /**
  * How well one word typed answers one word of a name: the word itself, the start of it as somebody
@@ -93,9 +93,9 @@ const scoreSearchMatch = (search: string, fields: readonly SearchField[]): numbe
   }
 
   const named = fields.flatMap((field) => {
-    const words = wordsOf(field.text ?? '');
+    const words = wordsOf(field.text ?? "");
 
-    return words.length === 0 ? [] : [{ words, phrase: words.join(' '), weight: field.weight }];
+    return words.length === 0 ? [] : [{ words, phrase: words.join(" "), weight: field.weight }];
   });
   let total = 0;
 
@@ -114,7 +114,7 @@ const scoreSearchMatch = (search: string, fields: readonly SearchField[]): numbe
     total += best;
   }
 
-  const phrase = typed.join(' ');
+  const phrase = typed.join(" ");
   const bonus = Math.max(
     0,
     ...named.map(

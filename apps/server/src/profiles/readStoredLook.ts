@@ -2,8 +2,8 @@ import {
   NameStyleSchema,
   ProfileBorderSchema,
   ProfileThemeSchema,
-} from '@ValenceContracts/schemas/ProfileLook';
-import type { ProfileLook } from '@ValenceContracts/schemas/ProfileLook';
+} from "@ValenceContracts/schemas/ProfileLook";
+import type { ProfileLook } from "@ValenceContracts/schemas/ProfileLook";
 
 /**
  * Reads the look a profile has kept, forgetting any part of it that can no longer be read rather

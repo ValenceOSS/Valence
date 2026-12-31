@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet } from 'react-native';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import type { FadeInProps } from './FadeIn.types';
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet } from "react-native";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import type { FadeInProps } from "./FadeIn.types";
 
 const ARRIVES_MS = 320;
 
@@ -68,7 +68,7 @@ const FadeIn = ({ children, isFilling = true, isShown = true, delayMs = 0 }: Fad
   );
 };
 
-FadeIn.displayName = 'FadeIn';
+FadeIn.displayName = "FadeIn";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },

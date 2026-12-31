@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the API description is written for developers, in English, like the OpenAPI document it is */
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import type { OpenAPIHono } from "@hono/zod-openapi";
 
-const API_DOCUMENT_VERSION = '1';
+const API_DOCUMENT_VERSION = "1";
 
 /**
  * Registers the API's own description, which is public, so it carries a version of its own rather
@@ -10,12 +10,12 @@ const API_DOCUMENT_VERSION = '1';
  * @param app - The application to register it on.
  */
 const serveReference = (app: OpenAPIHono): void => {
-  app.doc('/api/openapi.json', {
-    openapi: '3.1.0',
+  app.doc("/api/openapi.json", {
+    openapi: "3.1.0",
     info: {
-      title: 'Valence API',
+      title: "Valence API",
       version: API_DOCUMENT_VERSION,
-      description: 'Self-hosted streaming platform API.',
+      description: "Self-hosted streaming platform API.",
     },
   });
 };

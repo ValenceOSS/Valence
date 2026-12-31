@@ -1,12 +1,12 @@
-import { stat } from 'node:fs/promises';
-import { extname } from 'node:path';
-import { parseFile, updateFile } from 'music-metadata/node';
-import { z } from 'zod';
-import { readJson } from '@ValenceCore/functions/readJson';
-import type { IAudioMetadata, TagPatch } from 'music-metadata';
-import type { AskedTags } from '@ValenceRequests/mediaRequests/AskedTags';
+import { stat } from "node:fs/promises";
+import { extname } from "node:path";
+import { parseFile, updateFile } from "music-metadata/node";
+import { z } from "zod";
+import { readJson } from "@ValenceCore/functions/readJson";
+import type { IAudioMetadata, TagPatch } from "music-metadata";
+import type { AskedTags } from "@ValenceRequests/mediaRequests/AskedTags";
 
-const ORIGINAL = 'VALENCE_ORIGINAL';
+const ORIGINAL = "VALENCE_ORIGINAL";
 
 const ORIGINAL_KEYS: Readonly<Record<string, string>> = {
   mp3: `TXXX:${ORIGINAL}`,
@@ -36,7 +36,7 @@ type Original = z.infer<typeof OriginalSchema>;
 const keptOriginalOf = (meta: IAudioMetadata): Original => {
   for (const tags of Object.values(meta.native)) {
     for (const tag of tags) {
-      if (tag.id.split(':').at(-1)?.toUpperCase() === ORIGINAL && typeof tag.value === 'string') {
+      if (tag.id.split(":").at(-1)?.toUpperCase() === ORIGINAL && typeof tag.value === "string") {
         const read = OriginalSchema.safeParse(readJson(tag.value));
 
         return read.success ? read.data : {};
@@ -90,63 +90,63 @@ const tagAsAsked = async (
     const patch: TagPatch = {};
     const was: Original = {};
     const note = (field: string, value: string | number | undefined): void => {
-      if (value !== undefined && value !== '') {
+      if (value !== undefined && value !== "") {
         was[field] = value;
       }
     };
 
     if (asked.title !== null && asked.title !== common.title) {
       patch.title = asked.title;
-      note('title', common.title);
+      note("title", common.title);
     }
 
     if (asked.album !== common.album) {
       patch.album = asked.album;
-      note('album', common.album);
+      note("album", common.album);
     }
 
     if (asked.albumArtist !== null && asked.albumArtist !== common.albumArtist) {
       patch.albumArtist = asked.albumArtist;
-      note('albumArtist', common.albumArtist);
+      note("albumArtist", common.albumArtist);
     }
 
     if (
       asked.date !== null &&
-      asked.date.slice(0, 4) !== (common.date ?? common.year?.toString() ?? '').slice(0, 4)
+      asked.date.slice(0, 4) !== (common.date ?? common.year?.toString() ?? "").slice(0, 4)
     ) {
       patch.date = asked.date;
-      note('date', common.date ?? common.year);
+      note("date", common.date ?? common.year);
     }
 
     if (asked.trackNumber !== null && asked.trackNumber !== common.trackNumber) {
       patch.track = { no: asked.trackNumber, of: null };
-      note('trackNumber', common.trackNumber);
-      note('trackTotal', common.trackTotal);
+      note("trackNumber", common.trackNumber);
+      note("trackTotal", common.trackTotal);
     }
 
     if (asked.discNumber !== null && asked.discNumber !== common.discNumber) {
       patch.disk = { no: asked.discNumber, of: null };
-      note('discNumber', common.discNumber);
-      note('discTotal', common.discTotal);
+      note("discNumber", common.discNumber);
+      note("discTotal", common.discTotal);
     }
 
     if (asked.recordingId !== null && asked.recordingId !== common.mbRecordingId) {
       patch.mbRecordingId = asked.recordingId;
-      note('mbRecordingId', common.mbRecordingId);
+      note("mbRecordingId", common.mbRecordingId);
     }
 
     if (asked.releaseGroupId !== null && asked.releaseGroupId !== common.mbReleaseGroupId) {
       patch.mbReleaseGroupId = asked.releaseGroupId;
-      note('mbReleaseGroupId', common.mbReleaseGroupId);
+      note("mbReleaseGroupId", common.mbReleaseGroupId);
 
       if (common.mbReleaseId !== undefined) {
         patch.mbReleaseId = null;
-        note('mbReleaseId', common.mbReleaseId);
+        note("mbReleaseId", common.mbReleaseId);
       }
 
       if (common.mbReleaseTrackId !== undefined) {
         patch.mbReleaseTrackId = null;
-        note('mbReleaseTrackId', common.mbReleaseTrackId);
+        note("mbReleaseTrackId", common.mbReleaseTrackId);
       }
     }
 

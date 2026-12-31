@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState } from "react";
 
 type ChoosingAPin = {
   typed: string;
@@ -23,13 +23,13 @@ type ChoosingAPin = {
  */
 const useChoosingAPin = (): ChoosingAPin => {
   const [first, setFirst] = useState<string | null>(null);
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const [misses, setMisses] = useState(0);
   const [isMismatched, setIsMismatched] = useState(false);
 
   const reset = useCallback(() => {
     setFirst(null);
-    setTyped('');
+    setTyped("");
     setIsMismatched(false);
   }, []);
 
@@ -46,7 +46,7 @@ const useChoosingAPin = (): ChoosingAPin => {
     type: (digits) => {
       setTyped(digits);
 
-      if (digits !== '') {
+      if (digits !== "") {
         setIsMismatched(false);
       }
     },
@@ -55,7 +55,7 @@ const useChoosingAPin = (): ChoosingAPin => {
         return pin;
       }
 
-      setTyped('');
+      setTyped("");
 
       if (first === null) {
         setFirst(pin);

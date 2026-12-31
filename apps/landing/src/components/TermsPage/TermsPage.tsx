@@ -1,8 +1,8 @@
-import { Link } from '@ValenceUI/Link';
-import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import { ProsePage } from '@ValenceLanding/components/ProsePage/ProsePage';
+import { Link } from "@ValenceUI/Link";
+import { VALENCE_REPOSITORY_URL } from "@ValenceCore/project/VALENCE_REPOSITORY_URL";
+import { ProsePage } from "@ValenceLanding/components/ProsePage/ProsePage";
 
-const SECTION = 'flex flex-col gap-3';
+const SECTION = "flex flex-col gap-3";
 
 /**
  * The terms for using getvalence.app and the software it points to.
@@ -62,13 +62,13 @@ const TermsPage = () => (
     <section className={SECTION}>
       <h2 className="text-xl font-semibold tracking-[-0.02em] text-text">The full licence</h2>
       <p>
-        Read it in full at{' '}
+        Read it in full at{" "}
         <Link href={`${VALENCE_REPOSITORY_URL}/blob/main/LICENSE.md`}>LICENSE.md</Link>.
       </p>
     </section>
   </ProsePage>
 );
 
-TermsPage.displayName = 'TermsPage';
+TermsPage.displayName = "TermsPage";
 
 export { TermsPage };

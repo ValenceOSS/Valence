@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Plus as PlusIcon, Bin as BinIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { PathMapping } from '@ValenceContracts/schemas/MediaImport';
-import { t } from '@ValenceI18n/t';
-import type { PathMappingsProps } from '@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings.types';
+import { useEffect, useState } from "react";
+import { Plus as PlusIcon, Bin as BinIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
+import { t } from "@ValenceI18n/t";
+import type { PathMappingsProps } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings.types";
 
 /**
  * Where the old server's folders are as Valence sees them, typed as pairs: a folder as the old
@@ -31,7 +31,7 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">
-        {t('screens.importWizard.pathMappings.sourceAndValenceMaySeeTheSameFiles', {
+        {t("screens.importWizard.pathMappings.sourceAndValenceMaySeeTheSameFiles", {
           source: sourceName,
         })}
       </p>
@@ -40,11 +40,11 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
         <div key={index} className="flex flex-wrap items-end gap-2">
           <Field
             className="min-w-48 flex-1"
-            label={t('screens.importWizard.pathMappings.onSource', { source: sourceName })}
+            label={t("screens.importWizard.pathMappings.onSource", { source: sourceName })}
           >
             <Input
               value={row.from}
-              placeholder={t('screens.importWizard.pathMappings.sourceFolderExample')}
+              placeholder={t("screens.importWizard.pathMappings.sourceFolderExample")}
               onValueChange={(from) => {
                 change(index, { from });
               }}
@@ -53,11 +53,11 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
 
           <Field
             className="min-w-48 flex-1"
-            label={t('screens.importWizard.pathMappings.inValence')}
+            label={t("screens.importWizard.pathMappings.inValence")}
           >
             <Input
               value={row.to}
-              placeholder={t('screens.importWizard.pathMappings.valenceFolderExample')}
+              placeholder={t("screens.importWizard.pathMappings.valenceFolderExample")}
               onValueChange={(to) => {
                 change(index, { to });
               }}
@@ -66,7 +66,7 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
 
           <Button
             icon={BinIcon}
-            label={t('screens.importWizard.pathMappings.removeThisPair')}
+            label={t("screens.importWizard.pathMappings.removeThisPair")}
             onClick={() => {
               setRows((held) => held.filter((_, at) => at !== index));
             }}
@@ -79,26 +79,26 @@ const PathMappings = ({ sourceName, mappings, isSaving, onSave }: PathMappingsPr
           variant="secondary"
           icon={PlusIcon}
           onClick={() => {
-            setRows((held) => [...held, { from: '', to: '' }]);
+            setRows((held) => [...held, { from: "", to: "" }]);
           }}
         >
-          {t('screens.importWizard.pathMappings.addAFolder')}
+          {t("screens.importWizard.pathMappings.addAFolder")}
         </Button>
 
         <Button
           variant="secondary"
           loading={isSaving}
           onClick={() => {
-            onSave(rows.filter((row) => row.from.trim() !== '' && row.to.trim() !== ''));
+            onSave(rows.filter((row) => row.from.trim() !== "" && row.to.trim() !== ""));
           }}
         >
-          {t('screens.importWizard.pathMappings.saveAndLookAgain')}
+          {t("screens.importWizard.pathMappings.saveAndLookAgain")}
         </Button>
       </div>
     </div>
   );
 };
 
-PathMappings.displayName = 'PathMappings';
+PathMappings.displayName = "PathMappings";
 
 export { PathMappings };

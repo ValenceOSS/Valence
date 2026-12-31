@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import { ProfileRoster } from '@ValenceScreens/components/ProfileRoster/ProfileRoster';
-import { ForgetProfileButton } from '@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton';
-import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PeopleStepProps } from '@ValenceScreens/components/HouseholdOnboarding/components/PeopleStep/PeopleStep.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
+import { ProfileRoster } from "@ValenceScreens/components/ProfileRoster/ProfileRoster";
+import { ForgetProfileButton } from "@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton";
+import type { ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import type { PeopleStepProps } from "@ValenceScreens/components/HouseholdOnboarding/components/PeopleStep/PeopleStep.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks who else watches on this account while it is being set up, so each of them gets a profile
@@ -23,7 +23,7 @@ const PeopleStep = ({ onDone }: PeopleStepProps) => {
   const profiles = list.data?.profiles ?? [];
 
   const add = async (name: string, colour: ProfileColour) => {
-    const refused = await changeProfiles({ path: '', method: 'POST', body: { name, colour } });
+    const refused = await changeProfiles({ path: "", method: "POST", body: { name, colour } });
 
     setProblem(refused);
 
@@ -64,12 +64,12 @@ const PeopleStep = ({ onDone }: PeopleStepProps) => {
         disabled={!list.isSuccess}
         onClick={onDone}
       >
-        {profiles.length > 1 ? t('common.continue') : t('common.notNow')}
+        {profiles.length > 1 ? t("common.continue") : t("common.notNow")}
       </Button>
     </div>
   );
 };
 
-PeopleStep.displayName = 'PeopleStep';
+PeopleStep.displayName = "PeopleStep";
 
 export { PeopleStep };

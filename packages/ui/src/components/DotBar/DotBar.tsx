@@ -1,6 +1,6 @@
-import { cn } from '@ValenceUI/cn';
-import { visibleShares } from './visibleShares';
-import type { DotBarProps } from './DotBar.types';
+import { cn } from "@ValenceUI/cn";
+import { visibleShares } from "./visibleShares";
+import type { DotBarProps } from "./DotBar.types";
 
 const LEAST_SHARE = 0.05;
 
@@ -26,7 +26,7 @@ const DotBar = ({ segments, litId = null, label, onPoint, className }: DotBarPro
     <div
       role="img"
       aria-label={label}
-      className={cn('flex h-12 w-full overflow-hidden rounded-xl', className)}
+      className={cn("flex h-12 w-full overflow-hidden rounded-xl", className)}
       onPointerLeave={() => {
         onPoint?.(null);
       }}
@@ -43,18 +43,18 @@ const DotBar = ({ segments, litId = null, label, onPoint, className }: DotBarPro
             <div
               key={segment.id}
               className={cn(
-                'relative h-full min-w-1 border-y border-e first:rounded-s-xl first:border-s last:rounded-e-xl',
-                'transition-[opacity,box-shadow,filter] duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none',
-                isDim ? 'opacity-40' : 'opacity-100',
+                "relative h-full min-w-1 border-y border-e first:rounded-s-xl first:border-s last:rounded-e-xl",
+                "transition-[opacity,box-shadow,filter] duration-[var(--duration-base)] ease-[var(--ease-out)] motion-reduce:transition-none",
+                isDim ? "opacity-40" : "opacity-100",
               )}
               style={{
                 flexBasis: `${(segment.share * 100).toString()}%`,
-                borderColor: `color-mix(in oklab, ${ink} ${isLit ? '85%' : '50%'}, transparent)`,
-                backgroundColor: `color-mix(in oklab, ${ink} ${isLit ? '45%' : '22%'}, transparent)`,
+                borderColor: `color-mix(in oklab, ${ink} ${isLit ? "85%" : "50%"}, transparent)`,
+                backgroundColor: `color-mix(in oklab, ${ink} ${isLit ? "45%" : "22%"}, transparent)`,
                 backgroundImage: `repeating-linear-gradient(135deg, color-mix(in oklab, ${ink} 20%, transparent) 0 2px, transparent 2px 8px)`,
                 boxShadow: isLit
                   ? `0 0 28px color-mix(in oklab, ${ink} 45%, transparent), inset 0 0 18px color-mix(in oklab, ${ink} 25%, transparent)`
-                  : 'none',
+                  : "none",
                 zIndex: isLit ? 1 : 0,
               }}
               onPointerEnter={() => {
@@ -67,6 +67,6 @@ const DotBar = ({ segments, litId = null, label, onPoint, className }: DotBarPro
   );
 };
 
-DotBar.displayName = 'DotBar';
+DotBar.displayName = "DotBar";
 
 export { DotBar };

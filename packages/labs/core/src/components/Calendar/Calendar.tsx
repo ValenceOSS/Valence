@@ -1,12 +1,12 @@
-import { ChevronLeft, ChevronRight } from '@keyline-icons/react';
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { sameDay } from './sameDay';
-import type { CalendarProps } from './Calendar.types';
-import './calendar.css';
-import { cn } from '@ValenceLabs/core/functions/cn';
+import { ChevronLeft, ChevronRight } from "@keyline-icons/react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { sameDay } from "./sameDay";
+import type { CalendarProps } from "./Calendar.types";
+import "./calendar.css";
+import { cn } from "@ValenceLabs/core/functions/cn";
 
 const dayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -33,12 +33,12 @@ const Calendar = ({
   const [focus, setFocus] = useState(() => dayOf(chosen ?? month ?? today));
   const [shown, setShown] = useState(() => firstOf(chosen ?? month ?? today));
   const grid = useRef<HTMLDivElement>(null);
-  const monthName = useMemo(() => new Intl.DateTimeFormat(locale, { month: 'long' }), [locale]);
-  const shortMonth = useMemo(() => new Intl.DateTimeFormat(locale, { month: 'short' }), [locale]);
-  const weekday = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: 'short' }), [locale]);
-  const fullDay = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: 'full' }), [locale]);
+  const monthName = useMemo(() => new Intl.DateTimeFormat(locale, { month: "long" }), [locale]);
+  const shortMonth = useMemo(() => new Intl.DateTimeFormat(locale, { month: "short" }), [locale]);
+  const weekday = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short" }), [locale]);
+  const fullDay = useMemo(() => new Intl.DateTimeFormat(locale, { dateStyle: "full" }), [locale]);
   const headline = useMemo(
-    () => new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
+    () => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }),
     [locale],
   );
   const out = (d: Date) =>
@@ -60,7 +60,7 @@ const Calendar = ({
   };
   const move = (next: Date) => {
     goTo(next);
-    requestAnimationFrame(() => grid.current?.querySelector<HTMLElement>('[data-focus]')?.focus());
+    requestAnimationFrame(() => grid.current?.querySelector<HTMLElement>("[data-focus]")?.focus());
   };
   const pick = (d: Date) => {
     if (out(d)) return;
@@ -70,28 +70,28 @@ const Calendar = ({
     onValueChange?.(d);
   };
   const keys = (event: KeyboardEvent<HTMLDivElement>) => {
-    const rtl = getComputedStyle(event.currentTarget).direction === 'rtl' ? -1 : 1;
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
     const at = (focus.getDay() - weekStartsOn + 7) % 7;
     const next =
-      event.key === 'ArrowRight'
+      event.key === "ArrowRight"
         ? addDays(focus, rtl)
-        : event.key === 'ArrowLeft'
+        : event.key === "ArrowLeft"
           ? addDays(focus, -rtl)
-          : event.key === 'ArrowDown'
+          : event.key === "ArrowDown"
             ? addDays(focus, 7)
-            : event.key === 'ArrowUp'
+            : event.key === "ArrowUp"
               ? addDays(focus, -7)
-              : event.key === 'Home'
+              : event.key === "Home"
                 ? addDays(focus, -at)
-                : event.key === 'End'
+                : event.key === "End"
                   ? addDays(focus, 6 - at)
-                  : event.key === 'PageDown'
+                  : event.key === "PageDown"
                     ? new Date(
                         focus.getFullYear(),
                         focus.getMonth() + (event.shiftKey ? 12 : 1),
                         focus.getDate(),
                       )
-                    : event.key === 'PageUp'
+                    : event.key === "PageUp"
                       ? new Date(
                           focus.getFullYear(),
                           focus.getMonth() - (event.shiftKey ? 12 : 1),
@@ -106,7 +106,7 @@ const Calendar = ({
   return (
     <div
       className={cn(
-        'inline-flex flex-col gap-2 p-1 font-sans text-text select-none [--cell:36px]',
+        "inline-flex flex-col gap-2 p-1 font-sans text-text select-none [--cell:36px]",
         className,
       )}
       role="group"
@@ -173,7 +173,7 @@ const Calendar = ({
               key={d.getDay()}
               role="columnheader"
               className="grid h-7 place-items-center text-[length:var(--text-xs)] text-muted"
-              aria-label={new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(d)}
+              aria-label={new Intl.DateTimeFormat(locale, { weekday: "long" }).format(d)}
             >
               {weekday.format(d).slice(0, 2)}
             </span>
@@ -205,7 +205,7 @@ const Calendar = ({
                       disabled={out(d)}
                       tabIndex={isFocus ? 0 : -1}
                       aria-label={fullDay.format(d)}
-                      aria-current={sameDay(d, today) ? 'date' : undefined}
+                      aria-current={sameDay(d, today) ? "date" : undefined}
                       onClick={() => pick(d)}
                     >
                       {d.getDate()}
@@ -220,6 +220,6 @@ const Calendar = ({
     </div>
   );
 };
-Calendar.displayName = 'Calendar';
+Calendar.displayName = "Calendar";
 
 export { Calendar };

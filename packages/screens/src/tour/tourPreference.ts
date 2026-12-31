@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'valence.tourSeenBy';
+const STORAGE_KEY = "valence.tourSeenBy";
 
 /**
  * Reads who has been shown the welcome tour on this device. Held on the device rather than on the
@@ -11,7 +11,7 @@ const seenBy = (): string[] => {
   try {
     const held = window.localStorage.getItem(STORAGE_KEY);
 
-    return held === null ? [] : held.split(',').filter((id) => id !== '');
+    return held === null ? [] : held.split(",").filter((id) => id !== "");
   } catch {
     return [];
   }
@@ -32,7 +32,7 @@ const hasSeenTour = (accountId: string): boolean => seenBy().includes(accountId)
  */
 const markTourSeen = (accountId: string): void => {
   try {
-    window.localStorage.setItem(STORAGE_KEY, [...new Set([...seenBy(), accountId])].join(','));
+    window.localStorage.setItem(STORAGE_KEY, [...new Set([...seenBy(), accountId])].join(","));
   } catch {}
 };
 

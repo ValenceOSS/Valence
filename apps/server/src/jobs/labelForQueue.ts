@@ -1,6 +1,6 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { JOB_DEFINITIONS, scheduleQueueNameFor } from './jobDefinitions';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { JOB_DEFINITIONS, scheduleQueueNameFor } from "./jobDefinitions";
 
 /**
  * Names a queue the way an operator would say it, so that something wrong with a job reads as "Check

@@ -1,5 +1,5 @@
-import { parseTrickplayIndex } from '@ValenceClient/playback/fetchTrickplay';
-import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
+import { parseTrickplayIndex } from "@ValenceClient/playback/fetchTrickplay";
+import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
 
 /**
  * Reads the thumbnails a download keeps beside itself, with each sheet found beside the index on

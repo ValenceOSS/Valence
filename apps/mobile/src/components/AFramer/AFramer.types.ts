@@ -1,5 +1,5 @@
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 
 type AFramerProps = {
   uri: string;

@@ -1,48 +1,48 @@
-import { describe, expect, it } from 'vitest';
-import { resolveJobsTimezone } from './resolveJobsTimezone';
+import { describe, expect, it } from "vitest";
+import { resolveJobsTimezone } from "./resolveJobsTimezone";
 
-describe('resolveJobsTimezone', () => {
-  it('takes what the operator set, over anything detected', () => {
+describe("resolveJobsTimezone", () => {
+  it("takes what the operator set, over anything detected", () => {
     expect(
       resolveJobsTimezone({
-        configured: 'America/Phoenix',
-        environment: 'Europe/London',
-        host: 'Asia/Tokyo',
+        configured: "America/Phoenix",
+        environment: "Europe/London",
+        host: "Asia/Tokyo",
       }),
-    ).toBe('America/Phoenix');
+    ).toBe("America/Phoenix");
   });
 
-  it('takes TZ when nothing is configured, which is how a container is told where it lives', () => {
-    expect(resolveJobsTimezone({ configured: '', environment: 'Europe/London', host: 'UTC' })).toBe(
-      'Europe/London',
+  it("takes TZ when nothing is configured, which is how a container is told where it lives", () => {
+    expect(resolveJobsTimezone({ configured: "", environment: "Europe/London", host: "UTC" })).toBe(
+      "Europe/London",
     );
   });
 
-  it('falls back to the host, which is right for a native install', () => {
+  it("falls back to the host, which is right for a native install", () => {
     expect(
-      resolveJobsTimezone({ configured: '', environment: undefined, host: 'Europe/London' }),
-    ).toBe('Europe/London');
+      resolveJobsTimezone({ configured: "", environment: undefined, host: "Europe/London" }),
+    ).toBe("Europe/London");
   });
 
-  it('ends at UTC, which is what the queue assumed before any of this', () => {
-    expect(resolveJobsTimezone({ configured: '', environment: undefined, host: undefined })).toBe(
-      'UTC',
+  it("ends at UTC, which is what the queue assumed before any of this", () => {
+    expect(resolveJobsTimezone({ configured: "", environment: undefined, host: undefined })).toBe(
+      "UTC",
     );
   });
 
-  it('skips a source that names a zone which does not exist', () => {
+  it("skips a source that names a zone which does not exist", () => {
     expect(
       resolveJobsTimezone({
-        configured: 'Not/AZone',
+        configured: "Not/AZone",
         environment: undefined,
-        host: 'Europe/London',
+        host: "Europe/London",
       }),
-    ).toBe('Europe/London');
+    ).toBe("Europe/London");
   });
 
-  it('skips a fixed offset rather than storing a schedule against one', () => {
+  it("skips a fixed offset rather than storing a schedule against one", () => {
     expect(
-      resolveJobsTimezone({ configured: '+01:00', environment: undefined, host: 'Europe/London' }),
-    ).toBe('Europe/London');
+      resolveJobsTimezone({ configured: "+01:00", environment: undefined, host: "Europe/London" }),
+    ).toBe("Europe/London");
   });
 });

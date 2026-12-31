@@ -6,7 +6,7 @@ import {
   ShieldUser as ShieldUserIcon,
   UserPen as UserPenIcon,
   Users as UsersIcon,
-} from '@keyline-icons/react/duotone';
+} from "@keyline-icons/react/duotone";
 import {
   Folders as FoldersFilledIcon,
   Gauge as GaugeFilledIcon,
@@ -15,9 +15,9 @@ import {
   ShieldUser as ShieldUserFilledIcon,
   UserPen as UserPenFilledIcon,
   Users as UsersFilledIcon,
-} from '@keyline-icons/react/fill';
-import { t } from '@ValenceI18n/t';
-import type { SidebarGroupData } from '@ValenceLabs/core/components/Sidebar/Sidebar.types';
+} from "@keyline-icons/react/fill";
+import { t } from "@ValenceI18n/t";
+import type { SidebarGroupData } from "@ValenceLabs/core/components/Sidebar/Sidebar.types";
 
 /**
  * The pages of somebody else's account in the groups an administrator finds them in, laid out as
@@ -32,37 +32,37 @@ const accountEditorGroups = (may: {
   giveRoles: boolean;
 }): SidebarGroupData[] => [
   {
-    id: 'account',
+    id: "account",
     items: [
       {
-        value: 'profile',
-        label: t('common.profile'),
+        value: "profile",
+        label: t("common.profile"),
         icon: UserPenIcon,
         activeIcon: UserPenFilledIcon,
       },
     ],
   },
   {
-    id: 'signing-in',
-    label: t('common.signInAndDevices'),
+    id: "signing-in",
+    label: t("common.signInAndDevices"),
     items: [
       {
-        value: 'profiles',
-        label: t('common.profiles'),
+        value: "profiles",
+        label: t("common.profiles"),
         icon: UsersIcon,
         activeIcon: UsersFilledIcon,
       },
       {
-        value: 'signIn',
-        label: t('common.security'),
+        value: "signIn",
+        label: t("common.security"),
         icon: ShieldCheckIcon,
         activeIcon: ShieldCheckFilledIcon,
       },
       ...(may.manageAccounts
         ? [
             {
-              value: 'devices',
-              label: t('common.devices'),
+              value: "devices",
+              label: t("common.devices"),
               icon: LaptopSmartphoneIcon,
               activeIcon: LaptopSmartphoneFilledIcon,
             },
@@ -71,28 +71,28 @@ const accountEditorGroups = (may: {
     ],
   },
   {
-    id: 'access',
-    label: t('common.access'),
+    id: "access",
+    label: t("common.access"),
     items: [
       {
-        value: 'libraries',
-        label: t('common.libraries'),
+        value: "libraries",
+        label: t("common.libraries"),
         icon: FoldersIcon,
         activeIcon: FoldersFilledIcon,
       },
       ...(may.giveRoles
         ? [
             {
-              value: 'roles',
-              label: t('common.roles'),
+              value: "roles",
+              label: t("common.roles"),
               icon: ShieldUserIcon,
               activeIcon: ShieldUserFilledIcon,
             },
           ]
         : []),
       {
-        value: 'streaming',
-        label: t('client.admin.groupPermissions.streaming'),
+        value: "streaming",
+        label: t("client.admin.groupPermissions.streaming"),
         icon: GaugeIcon,
         activeIcon: GaugeFilledIcon,
       },

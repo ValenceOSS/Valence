@@ -1,20 +1,20 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { useMe } from '@ValenceClient/requests/useMe';
-import { nameOfAskerFor } from '@ValenceClient/requests/nameOfAskerFor';
-import { StyleSheet, View } from 'react-native';
-import { describeCalendarEntry } from '@ValenceClient/calendar/describeCalendarEntry';
-import { describeCalendarState } from '@ValenceClient/calendar/describeCalendarState';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { pictureOnThisServer } from '@ValenceMobile/platform/pictureOnThisServer';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ACalendarEntryProps } from './ACalendarEntry.types';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { useMe } from "@ValenceClient/requests/useMe";
+import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
+import { StyleSheet, View } from "react-native";
+import { describeCalendarEntry } from "@ValenceClient/calendar/describeCalendarEntry";
+import { describeCalendarState } from "@ValenceClient/calendar/describeCalendarState";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ACalendarEntryProps } from "./ACalendarEntry.types";
 
 const styles = StyleSheet.create({
   poster: { borderRadius: 6, height: 66, width: 44 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, padding: 10 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, padding: 10 },
   words: { flex: 1, gap: 3 },
 });
 
@@ -33,7 +33,7 @@ const ACalendarEntry = ({ entry, onOpen }: ACalendarEntryProps) => {
       ? entry.posterUrl === null
         ? null
         : pictureOnThisServer(entry.posterUrl)
-      : onThisServer(artworkUrl(entry.artworkMediaId, 'poster', { size: 'small' }));
+      : onThisServer(artworkUrl(entry.artworkMediaId, "poster", { size: "small" }));
   const state = describeCalendarState(entry.state);
 
   return (
@@ -59,7 +59,7 @@ const ACalendarEntry = ({ entry, onOpen }: ACalendarEntryProps) => {
           <Words size="small" tone="muted" lines={1}>
             {describeCalendarEntry(entry)}
           </Words>
-          <Words size="small" tone={state.tone === 'success' ? 'accent' : 'muted'} lines={1}>
+          <Words size="small" tone={state.tone === "success" ? "accent" : "muted"} lines={1}>
             {entry.requestedBy === null
               ? state.label
               : `${state.label} · ${nameOfAskerFor(entry.requestedBy, me)}`}
@@ -70,6 +70,6 @@ const ACalendarEntry = ({ entry, onOpen }: ACalendarEntryProps) => {
   );
 };
 
-ACalendarEntry.displayName = 'ACalendarEntry';
+ACalendarEntry.displayName = "ACalendarEntry";
 
 export { ACalendarEntry };

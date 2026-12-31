@@ -1,5 +1,5 @@
-import { ContextMenu } from '@base-ui/react/context-menu';
-import { Menu } from '@base-ui/react/menu';
+import { ContextMenu } from "@base-ui/react/context-menu";
+import { Menu } from "@base-ui/react/menu";
 import {
   createContext,
   useContext,
@@ -8,29 +8,29 @@ import {
   useRef,
   useState,
   type ReactNode,
-} from 'react';
-import { useDropdown } from '@ValenceLabs/core/components/Dropdown/useDropdown';
-import { closeAt } from '@ValenceLabs/core/animations/closeAt';
-import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
-import { openAt } from '@ValenceLabs/core/animations/openAt';
-import { openMorph } from '@ValenceLabs/core/animations/openMorph';
-import { subClose } from '@ValenceLabs/core/animations/subClose';
-import { subOpen } from '@ValenceLabs/core/animations/subOpen';
+} from "react";
+import { useDropdown } from "@ValenceLabs/core/components/Dropdown/useDropdown";
+import { closeAt } from "@ValenceLabs/core/animations/closeAt";
+import { closeMorph } from "@ValenceLabs/core/animations/closeMorph";
+import { openAt } from "@ValenceLabs/core/animations/openAt";
+import { openMorph } from "@ValenceLabs/core/animations/openMorph";
+import { subClose } from "@ValenceLabs/core/animations/subClose";
+import { subOpen } from "@ValenceLabs/core/animations/subOpen";
 
-const ParentPopup = createContext('');
-import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteadyAnchor';
-import { useHighlightPill } from '@ValenceLabs/core/components/Dropdown/useHighlightPill';
-import { eventKey } from '@ValenceLabs/core/components/Dropdown/eventKey';
-import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import { dropdownHighlightStyles } from '@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles';
-import { dropdownPopupStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPopupStyles';
-import { dropdownPositionerStyles } from '@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles';
-import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
+const ParentPopup = createContext("");
+import { useSteadyAnchor } from "@ValenceLabs/core/components/Dropdown/useSteadyAnchor";
+import { useHighlightPill } from "@ValenceLabs/core/components/Dropdown/useHighlightPill";
+import { eventKey } from "@ValenceLabs/core/components/Dropdown/eventKey";
+import "@ValenceLabs/core/components/Dropdown/dropdown.css";
+import { dropdownHighlightStyles } from "@ValenceLabs/core/components/Dropdown/dropdownHighlightStyles";
+import { dropdownPopupStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPopupStyles";
+import { dropdownPositionerStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPositionerStyles";
+import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";
 
 type DropdownPopupProps = {
   children: ReactNode;
-  side?: 'top' | 'bottom' | 'inline-start' | 'inline-end' | undefined;
-  align?: 'start' | 'center' | 'end' | undefined;
+  side?: "top" | "bottom" | "inline-start" | "inline-end" | undefined;
+  align?: "start" | "center" | "end" | undefined;
   label?: string | undefined;
   maxHeight?: number | undefined;
 };
@@ -57,13 +57,13 @@ const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopu
     if (open) {
       if (opened.current) return undefined;
       opened.current = true;
-      if (!nested && !point) tr.setAttribute('data-anchor', '');
-      el.style.setProperty('opacity', '0');
+      if (!nested && !point) tr.setAttribute("data-anchor", "");
+      el.style.setProperty("opacity", "0");
       requestAnimationFrame(() => {
-        el.style.removeProperty('opacity');
+        el.style.removeProperty("opacity");
         if (!opened.current) return;
-        el.style.setProperty('overflow-y', 'hidden');
-        const settle = () => el.style.removeProperty('overflow-y');
+        el.style.setProperty("overflow-y", "hidden");
+        const settle = () => el.style.removeProperty("overflow-y");
         if (nested) subOpen(el, tr, parent);
         else if (point) {
           const p = at();
@@ -79,12 +79,12 @@ const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopu
     const p = at();
     const anim = nested ? subClose(el, parent) : point ? closeAt(el, p.x, p.y) : closeMorph(el, tr);
     anim.finished.then(
-      () => tr.removeAttribute('data-anchor'),
+      () => tr.removeAttribute("data-anchor"),
       () => undefined,
     );
     return undefined;
   }, [open, el, trigger, nested, parent, point]);
-  useLayoutEffect(() => () => trigger.current?.removeAttribute('data-anchor'), [trigger]);
+  useLayoutEffect(() => () => trigger.current?.removeAttribute("data-anchor"), [trigger]);
   const Positioner = point && !nested ? ContextMenu.Positioner : Menu.Positioner;
   return (
     <Menu.Portal container={home}>
@@ -94,8 +94,8 @@ const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopu
           ? {}
           : {
               anchor: steady,
-              side: side ?? (nested ? 'inline-end' : 'bottom'),
-              align: align ?? (nested ? 'start' : 'end'),
+              side: side ?? (nested ? "inline-end" : "bottom"),
+              align: align ?? (nested ? "start" : "end"),
               sideOffset: nested ? 12 : 6,
               alignOffset: nested ? -6 : 0,
             })}
@@ -104,12 +104,12 @@ const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopu
           ref={setEl}
           onKeyDownCapture={(e) => {
             const combo = eventKey(e);
-            if (combo === 'enter' || combo === ' ') return;
-            const hit = [...(el?.querySelectorAll<HTMLElement>('[data-shortcut]') ?? [])].find(
+            if (combo === "enter" || combo === " ") return;
+            const hit = [...(el?.querySelectorAll<HTMLElement>("[data-shortcut]") ?? [])].find(
               (x) =>
-                x.closest('.dd-popup') === el &&
+                x.closest(".dd-popup") === el &&
                 x.dataset.shortcut === combo &&
-                !x.hasAttribute('data-disabled'),
+                !x.hasAttribute("data-disabled"),
             );
             if (!hit) return;
             e.preventDefault();
@@ -120,7 +120,7 @@ const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopu
           style={{
             maxHeight:
               maxHeight === undefined
-                ? 'var(--available-height)'
+                ? "var(--available-height)"
                 : `min(${maxHeight.toString()}px, var(--available-height))`,
           }}
           aria-label={label}
@@ -134,6 +134,6 @@ const DropdownPopup = ({ children, side, align, label, maxHeight }: DropdownPopu
     </Menu.Portal>
   );
 };
-DropdownPopup.displayName = 'DropdownPopup';
+DropdownPopup.displayName = "DropdownPopup";
 
 export { DropdownPopup };

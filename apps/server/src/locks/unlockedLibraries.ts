@@ -1,6 +1,6 @@
-import { timingSafeEqual } from 'node:crypto';
-import { unlockToken } from '@ValenceServer/locks/unlockToken';
-import type { LibraryLocks } from '@ValenceContracts/schemas/LibraryLock';
+import { timingSafeEqual } from "node:crypto";
+import { unlockToken } from "@ValenceServer/locks/unlockToken";
+import type { LibraryLocks } from "@ValenceContracts/schemas/LibraryLock";
 
 /**
  * Reads which locked libraries a request may see: those its tokens unlock, for its own account, with
@@ -22,8 +22,8 @@ const unlockedLibraries = (
 ): Set<string> => {
   const unlocked = new Set<string>();
 
-  for (const token of tokens.split(' ')) {
-    const [libraryId = '', until = ''] = token.split('.');
+  for (const token of tokens.split(" ")) {
+    const [libraryId = "", until = ""] = token.split(".");
     const lock = locks[libraryId];
     const untilMs = Number(until);
 

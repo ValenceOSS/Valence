@@ -1,5 +1,5 @@
-import { parseFile } from 'music-metadata';
-import type { IAudioMetadata, IOptions } from 'music-metadata';
+import { parseFile } from "music-metadata";
+import type { IAudioMetadata, IOptions } from "music-metadata";
 
 /**
  * Reads an audio file's format and tags, and where that fails, reads it again without the parts most

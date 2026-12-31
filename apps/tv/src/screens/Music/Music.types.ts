@@ -1,5 +1,5 @@
-import type { View } from 'react-native';
-import type { MusicItem } from '@ValenceTv/music/MusicItem';
+import type { View } from "react-native";
+import type { MusicItem } from "@ValenceTv/music/MusicItem";
 
 type MusicProps = {
   onOpen: (item: MusicItem) => void;

@@ -1,14 +1,14 @@
-import { withAppDelegate, withInfoPlist } from 'expo/config-plugins.js';
-import type { ConfigPlugin } from 'expo/config-plugins.js';
+import { withAppDelegate, withInfoPlist } from "expo/config-plugins.js";
+import type { ConfigPlugin } from "expo/config-plugins.js";
 
-const DECLARED = 'class AppDelegate: ExpoAppDelegate {';
+const DECLARED = "class AppDelegate: ExpoAppDelegate {";
 
-const PROVIDING = 'class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {';
+const PROVIDING = "class AppDelegate: ExpoAppDelegate, ExpoReactNativeFactoryProvider {";
 
 const STARTED_BY_THE_APP =
   /#if os\(iOS\) \|\| os\(tvOS\)\n\s*window = UIWindow\(frame: UIScreen\.main\.bounds\)\n\s*factory\.startReactNative\([\s\S]*?\)\n#endif\n/u;
 
-const SCENE_DELEGATE = 'EXExpoAppSceneDelegate';
+const SCENE_DELEGATE = "EXExpoAppSceneDelegate";
 
 /**
  * Hands the window to the scene rather than the application, which tvOS 27 requires of anything
@@ -35,23 +35,23 @@ const withTheSceneLifecycle: ConfigPlugin = (config) => {
 
     if (!source.includes(DECLARED) || !STARTED_BY_THE_APP.test(source)) {
       throw new Error(
-        'withTheSceneLifecycle: the generated AppDelegate no longer matches what this plugin edits. ' +
-          'Look at what Expo generates now and update the plugin, or the app will not launch on tvOS 27.',
+        "withTheSceneLifecycle: the generated AppDelegate no longer matches what this plugin edits. " +
+          "Look at what Expo generates now and update the plugin, or the app will not launch on tvOS 27.",
       );
     }
 
-    asked.modResults.contents = source.replace(DECLARED, PROVIDING).replace(STARTED_BY_THE_APP, '');
+    asked.modResults.contents = source.replace(DECLARED, PROVIDING).replace(STARTED_BY_THE_APP, "");
 
     return asked;
   });
 
   return withInfoPlist(delegated, (asked) => {
-    asked.modResults['UIApplicationSceneManifest'] = {
+    asked.modResults["UIApplicationSceneManifest"] = {
       UIApplicationSupportsMultipleScenes: false,
       UISceneConfigurations: {
         UIWindowSceneSessionRoleApplication: [
           {
-            UISceneConfigurationName: 'Default Configuration',
+            UISceneConfigurationName: "Default Configuration",
             UISceneDelegateClassName: SCENE_DELEGATE,
           },
         ],

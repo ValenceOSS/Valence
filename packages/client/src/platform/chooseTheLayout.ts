@@ -1,7 +1,7 @@
-import { LAYOUT_COOKIE } from '@ValenceCore/functions/LAYOUT_COOKIE';
-import { LAYOUT_COOKIE_SECONDS } from '@ValenceCore/functions/LAYOUT_COOKIE_SECONDS';
-import { LAYOUT_KEPT_COOKIE } from '@ValenceCore/functions/LAYOUT_KEPT_COOKIE';
-import type { Layout } from '@ValenceCore/functions/Layout';
+import { LAYOUT_COOKIE } from "@ValenceCore/functions/LAYOUT_COOKIE";
+import { LAYOUT_COOKIE_SECONDS } from "@ValenceCore/functions/LAYOUT_COOKIE_SECONDS";
+import { LAYOUT_KEPT_COOKIE } from "@ValenceCore/functions/LAYOUT_KEPT_COOKIE";
+import type { Layout } from "@ValenceCore/functions/Layout";
 
 /**
  * Has this browser shown a layout from now on, whatever it is, and shows it straight away: the TV

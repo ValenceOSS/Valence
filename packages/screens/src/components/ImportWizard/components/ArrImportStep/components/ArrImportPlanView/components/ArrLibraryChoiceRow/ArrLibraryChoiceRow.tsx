@@ -1,9 +1,9 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import type { ArrLibraryChoice } from '@ValenceContracts/schemas/ArrImport';
-import { t } from '@ValenceI18n/t';
-import type { ArrLibraryChoiceRowProps } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import type { ArrLibraryChoice } from "@ValenceContracts/schemas/ArrImport";
+import { t } from "@ValenceI18n/t";
+import type { ArrLibraryChoiceRowProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow.types";
 
 /**
  * One library an app fills, and who fulfils its requests from now on: the app, which keeps doing
@@ -24,9 +24,9 @@ const ArrLibraryChoiceRow = ({
 }: ArrLibraryChoiceRowProps) => {
   const app = library.appName;
   const items: { id: ArrLibraryChoice; label: string }[] = [
-    { id: 'handOff', label: t('screens.importWizard.arrImportStep.handToApp', { app }) },
-    { id: 'takeOver', label: t('screens.importWizard.arrImportStep.valenceDownloads') },
-    { id: 'leave', label: t('screens.importWizard.arrImportStep.leaveAsItIs') },
+    { id: "handOff", label: t("screens.importWizard.arrImportStep.handToApp", { app }) },
+    { id: "takeOver", label: t("screens.importWizard.arrImportStep.valenceDownloads") },
+    { id: "leave", label: t("screens.importWizard.arrImportStep.leaveAsItIs") },
   ];
 
   return (
@@ -34,25 +34,25 @@ const ArrLibraryChoiceRow = ({
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-text">{library.libraryName}</span>
         <span className="text-xs text-muted">
-          {t('screens.importWizard.arrImportStep.filledByAppFrom', {
+          {t("screens.importWizard.arrImportStep.filledByAppFrom", {
             app,
-            folders: library.rootFolders.join(', '),
+            folders: library.rootFolders.join(", "),
           })}
         </span>
         {library.isGuessed ? (
-          <Badge tone="warning">{t('screens.importWizard.arrImportStep.matchedByNameOnly')}</Badge>
+          <Badge tone="warning">{t("screens.importWizard.arrImportStep.matchedByNameOnly")}</Badge>
         ) : null}
       </div>
 
       <ToggleGroup
-        label={t('screens.importWizard.arrImportStep.whoFulfilsLibrary', {
+        label={t("screens.importWizard.arrImportStep.whoFulfilsLibrary", {
           library: library.libraryName,
         })}
         value={choice}
         disabled={isDisabled}
         className="self-start"
         onValueChange={(id) => {
-          onChoose(id === 'takeOver' || id === 'leave' ? id : 'handOff');
+          onChoose(id === "takeOver" || id === "leave" ? id : "handOff");
         }}
       >
         {items.map((item) => (
@@ -63,21 +63,21 @@ const ArrLibraryChoiceRow = ({
       </ToggleGroup>
 
       <p className="text-xs text-muted">
-        {choice === 'handOff'
-          ? t('screens.importWizard.arrImportStep.handOffExplained', { app })
-          : choice === 'takeOver'
+        {choice === "handOff"
+          ? t("screens.importWizard.arrImportStep.handOffExplained", { app })
+          : choice === "takeOver"
             ? library.profileName === null
-              ? t('screens.importWizard.arrImportStep.takeOverExplained', { app })
-              : t('screens.importWizard.arrImportStep.takeOverWithProfileExplained', {
+              ? t("screens.importWizard.arrImportStep.takeOverExplained", { app })
+              : t("screens.importWizard.arrImportStep.takeOverWithProfileExplained", {
                   app,
                   profile: library.profileName,
                 })
-            : t('screens.importWizard.arrImportStep.leaveExplained')}
+            : t("screens.importWizard.arrImportStep.leaveExplained")}
       </p>
     </div>
   );
 };
 
-ArrLibraryChoiceRow.displayName = 'ArrLibraryChoiceRow';
+ArrLibraryChoiceRow.displayName = "ArrLibraryChoiceRow";
 
 export { ArrLibraryChoiceRow };

@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import type { GifCategory, GifPage } from '@ValenceContracts/schemas/Gif';
+import { z } from "zod";
+import type { GifCategory, GifPage } from "@ValenceContracts/schemas/Gif";
 
-const BASE = 'https://api.klipy.com/api/v1';
+const BASE = "https://api.klipy.com/api/v1";
 
 const PER_PAGE = 24;
 
@@ -18,7 +18,7 @@ const SizeSchema = z.object({
 
 const ItemSchema = z.object({
   slug: z.string().min(1),
-  title: z.string().catch(''),
+  title: z.string().catch(""),
   file: z.object({ sm: SizeSchema, md: SizeSchema }),
 });
 
@@ -76,11 +76,11 @@ const readKlipy = (key: string, customer: string, fetchImpl: Fetch = fetch): Kli
   return {
     search: async (query, page) => {
       const answer = PageSchema.safeParse(
-        await read(query === '' ? 'trending' : 'search', {
-          ...(query === '' ? {} : { q: query }),
+        await read(query === "" ? "trending" : "search", {
+          ...(query === "" ? {} : { q: query }),
           page: String(page),
           per_page: String(PER_PAGE),
-          content_filter: 'medium',
+          content_filter: "medium",
         }),
       );
 
@@ -109,7 +109,7 @@ const readKlipy = (key: string, customer: string, fetchImpl: Fetch = fetch): Kli
       return { gifs, hasMore: answer.data.data.has_next };
     },
     categories: async () => {
-      const answer = CategoriesSchema.safeParse(await read('categories', {}));
+      const answer = CategoriesSchema.safeParse(await read("categories", {}));
 
       return answer.success
         ? answer.data.data.categories.map((one) => ({

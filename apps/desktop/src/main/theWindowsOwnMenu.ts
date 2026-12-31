@@ -1,6 +1,6 @@
 type RightClickedWindow = {
   webContents: {
-    on: (event: 'context-menu', listener: (event: { preventDefault: () => void }) => void) => void;
+    on: (event: "context-menu", listener: (event: { preventDefault: () => void }) => void) => void;
   };
 };
 
@@ -15,7 +15,7 @@ type RightClickedWindow = {
  * @param window - The window to answer a right click in.
  */
 const theWindowsOwnMenu = (window: RightClickedWindow): void => {
-  window.webContents.on('context-menu', (event) => {
+  window.webContents.on("context-menu", (event) => {
     event.preventDefault();
   });
 };

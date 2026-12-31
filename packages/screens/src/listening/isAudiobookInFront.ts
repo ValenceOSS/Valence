@@ -1,4 +1,4 @@
-import type { FrontPlayer } from './frontPlayer';
+import type { FrontPlayer } from "./frontPlayer";
 
 /**
  * Whether the foot of the page belongs to the audiobook rather than the music: there has to be a
@@ -11,6 +11,6 @@ import type { FrontPlayer } from './frontPlayer';
  * @returns Whether the audiobook's bar is the one to draw.
  */
 const isAudiobookInFront = (hasBook: boolean, isMusicIdle: boolean, front: FrontPlayer): boolean =>
-  hasBook && (isMusicIdle || front !== 'music');
+  hasBook && (isMusicIdle || front !== "music");
 
 export { isAudiobookInFront };

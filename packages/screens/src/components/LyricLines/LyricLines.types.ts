@@ -1,6 +1,6 @@
-import type { Lyrics } from '@ValenceContracts/schemas/Music';
+import type { Lyrics } from "@ValenceContracts/schemas/Music";
 
-type LyricLinesLook = 'page' | 'immersive' | 'panel';
+type LyricLinesLook = "page" | "immersive" | "panel";
 
 type LyricLinesProps = {
   lyrics: Lyrics;

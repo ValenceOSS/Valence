@@ -1,14 +1,14 @@
-import { useEffect, useRef } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
+import { useEffect, useRef } from "react";
+import { useReducedMotionConfig } from "motion/react";
 import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
-} from '@keyline-icons/react/fill';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { CoverCarouselProps } from './CoverCarousel.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { CoverCarouselProps } from "./CoverCarousel.types";
+import { t } from "@ValenceI18n/t";
 
 const RING_ROOM = 4;
 
@@ -54,7 +54,7 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
     if (left !== null) {
       box.scrollTo({
         left,
-        behavior: hasShown.current && prefersReducedMotion !== true ? 'smooth' : 'auto',
+        behavior: hasShown.current && prefersReducedMotion !== true ? "smooth" : "auto",
       });
     }
 
@@ -75,13 +75,13 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
         <span className="text-sm font-medium text-text">{label}</span>
         <span className="ms-auto flex items-center">
           <ButtonGroup
-            label={t('screens.adminArea.coverCarousel.browseName', { name: label })}
+            label={t("screens.adminArea.coverCarousel.browseName", { name: label })}
             variant="glass"
           >
             <Button
               variant="glass"
               size="sm"
-              label={t('common.previous')}
+              label={t("common.previous")}
               tooltip={false}
               disabled={at === 0}
               onClick={() => {
@@ -92,7 +92,7 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
             <Button
               variant="glass"
               size="sm"
-              label={t('common.next')}
+              label={t("common.next")}
               tooltip={false}
               disabled={at === choices.length - 1}
               onClick={() => {
@@ -110,9 +110,9 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
         aria-label={label}
         className="valence-rail -mx-1 flex snap-x snap-mandatory scroll-px-1 gap-3 overflow-x-auto p-1"
         onKeyDown={(event) => {
-          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();
-            step(event.key === 'ArrowLeft' ? -1 : 1);
+            step(event.key === "ArrowLeft" ? -1 : 1);
           }
         }}
       >
@@ -130,8 +130,8 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
                 }
               }}
               className={cn(
-                'flex w-46 shrink-0 snap-start flex-col items-center gap-2 transition-[opacity,transform] duration-200 motion-reduce:transition-none',
-                isChosen ? 'opacity-100' : 'opacity-60 hover:opacity-90',
+                "flex w-46 shrink-0 snap-start flex-col items-center gap-2 transition-[opacity,transform] duration-200 motion-reduce:transition-none",
+                isChosen ? "opacity-100" : "opacity-60 hover:opacity-90",
               )}
             >
               <Button
@@ -142,8 +142,8 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
                 tooltip={false}
                 morph={false}
                 className={cn(
-                  'h-auto rounded-2xl p-1 ring-2 [&>.v-btn-text]:contents',
-                  isChosen ? 'ring-text' : 'ring-transparent',
+                  "h-auto rounded-2xl p-1 ring-2 [&>.v-btn-text]:contents",
+                  isChosen ? "ring-text" : "ring-transparent",
                 )}
                 onClick={() => {
                   onChoose(one.key);
@@ -153,8 +153,8 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
               </Button>
               <span
                 className={cn(
-                  'w-full truncate text-center text-xs',
-                  isChosen ? 'text-text' : 'text-muted',
+                  "w-full truncate text-center text-xs",
+                  isChosen ? "text-text" : "text-muted",
                 )}
               >
                 {one.caption}
@@ -167,6 +167,6 @@ const CoverCarousel = ({ label, choices, chosen, onChoose }: CoverCarouselProps)
   );
 };
 
-CoverCarousel.displayName = 'CoverCarousel';
+CoverCarousel.displayName = "CoverCarousel";
 
 export { CoverCarousel };

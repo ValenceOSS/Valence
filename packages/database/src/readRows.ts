@@ -1,1 +1,1 @@
-export { readRows } from '#dialect/readRows';
+export { readRows } from "#dialect/readRows";

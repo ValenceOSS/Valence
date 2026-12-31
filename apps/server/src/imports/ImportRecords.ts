@@ -1,26 +1,26 @@
-import { z } from 'zod';
-import { PathMappingSchema } from '@ValenceContracts/schemas/MediaImport';
+import { z } from "zod";
+import { PathMappingSchema } from "@ValenceContracts/schemas/MediaImport";
 import type {
   MediaImportKind,
   MediaImportReport,
   MediaImportRunState,
-} from '@ValenceContracts/schemas/MediaImport';
-import type { Message } from '@ValenceI18n/MessageSchema';
+} from "@ValenceContracts/schemas/MediaImport";
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 const IMPORT_PHASES = [
-  'accounts',
-  'access',
-  'viewing',
-  'collections',
-  'playlists',
-  'markers',
-  'done',
+  "accounts",
+  "access",
+  "viewing",
+  "collections",
+  "playlists",
+  "markers",
+  "done",
 ] as const;
 
 const ImportSourceDetailsSchema = z.object({
-  serverId: z.string().default(''),
-  version: z.string().default('0'),
-  clientId: z.string().default(''),
+  serverId: z.string().default(""),
+  version: z.string().default("0"),
+  clientId: z.string().default(""),
   userTokens: z.record(z.string(), z.string()).default({}),
   pathMappings: z.array(PathMappingSchema).default([]),
 });
@@ -68,7 +68,7 @@ type StoredImportRun = {
 type ImportRunChange = Partial<
   Pick<
     StoredImportRun,
-    'state' | 'cursor' | 'report' | 'failure' | 'jobId' | 'startedAt' | 'finishedAt'
+    "state" | "cursor" | "report" | "failure" | "jobId" | "startedAt" | "finishedAt"
   >
 >;
 

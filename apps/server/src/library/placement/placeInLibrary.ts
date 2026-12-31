@@ -1,8 +1,8 @@
-import { placeEpisodes } from './placeEpisodes';
-import { placeFilms } from './placeFilms';
-import { placeAnime } from './placeAnime';
-import { placedThroughDiscs } from './placedThroughDiscs';
-import type { Placement } from './Placement.types';
+import { placeEpisodes } from "./placeEpisodes";
+import { placeFilms } from "./placeFilms";
+import { placeAnime } from "./placeAnime";
+import { placedThroughDiscs } from "./placedThroughDiscs";
+import type { Placement } from "./Placement.types";
 
 /**
  * Places every file of a library by what kind of library it is, as Jellyfin does: a films library
@@ -17,14 +17,14 @@ import type { Placement } from './Placement.types';
  * @returns Where each file belongs.
  */
 const placeInLibrary = (
-  kind: 'movies' | 'shows' | 'anime',
+  kind: "movies" | "shows" | "anime",
   paths: readonly string[],
   root: string,
   unjoined: ReadonlySet<string> = new Set(),
 ): Map<string, Placement> =>
-  kind === 'anime'
+  kind === "anime"
     ? placedThroughDiscs(placeAnime, paths, root)
-    : kind === 'shows'
+    : kind === "shows"
       ? placedThroughDiscs(placeEpisodes, paths, root)
       : placeFilms(paths, root, unjoined);
 

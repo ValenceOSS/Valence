@@ -1,7 +1,7 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import { z } from 'zod';
-import { EditorsShelfSchema } from '@ValenceContracts/schemas/MusicEditors';
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+import { z } from "zod";
+import { EditorsShelfSchema } from "@ValenceContracts/schemas/MusicEditors";
 
 const KeptSchema = z.object({
   shelves: z.array(EditorsShelfSchema),
@@ -25,7 +25,7 @@ type EditorsShelvesFile = {
  */
 const createEditorsShelvesFile = (file: string): EditorsShelvesFile => ({
   load: async () => {
-    const text = await readFile(file, 'utf8').catch(() => null);
+    const text = await readFile(file, "utf8").catch(() => null);
 
     if (text === null) {
       return null;

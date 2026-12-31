@@ -1,80 +1,80 @@
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Globe as GlobeIcon, Plug as PlugIcon } from '@keyline-icons/react/fill';
-import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
-import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import { SettingInfo } from '@ValenceScreens/components/SettingInfo/SettingInfo';
-import { useZodForm } from '@ValenceClient/forms/useZodForm';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { indexerFormSchema } from './indexerFormSchema';
-import { useQuery } from '@tanstack/react-query';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { LibraryUseList } from '@ValenceScreens/components/AdminArea/components/LibraryUseList/LibraryUseList';
-import { addIndexer, changeIndexer, tryIndexer } from '@ValenceClient/requests/fetchIndexers';
-import { TryItButton } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton';
-import { DefinitionSettingsFields } from './components/DefinitionSettingsFields/DefinitionSettingsFields';
-import { CategoryPicker } from './components/CategoryPicker/CategoryPicker';
-import { formFor } from './readIndexerForm';
-import type { IndexerCategory, IndexerTest } from '@ValenceContracts/schemas/Indexer';
-import type { IndexerForm } from './readIndexerForm';
-import type { IndexerDialogProps } from './IndexerDialog.types';
-import type { TryVerdict } from '@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Globe as GlobeIcon, Plug as PlugIcon } from "@keyline-icons/react/fill";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
+import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
+import { useZodForm } from "@ValenceClient/forms/useZodForm";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { indexerFormSchema } from "./indexerFormSchema";
+import { useQuery } from "@tanstack/react-query";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { LibraryUseList } from "@ValenceScreens/components/AdminArea/components/LibraryUseList/LibraryUseList";
+import { addIndexer, changeIndexer, tryIndexer } from "@ValenceClient/requests/fetchIndexers";
+import { TryItButton } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton";
+import { DefinitionSettingsFields } from "./components/DefinitionSettingsFields/DefinitionSettingsFields";
+import { CategoryPicker } from "./components/CategoryPicker/CategoryPicker";
+import { formFor } from "./readIndexerForm";
+import type { IndexerCategory, IndexerTest } from "@ValenceContracts/schemas/Indexer";
+import type { IndexerForm } from "./readIndexerForm";
+import type { IndexerDialogProps } from "./IndexerDialog.types";
+import type { TryVerdict } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types";
 
-const CUSTOM_URL = 'custom';
+const CUSTOM_URL = "custom";
 
-const KEEPING: readonly { id: IndexerForm['removesWhenDone']; label: string }[] = [
-  { id: 'tracker', label: t('screens.adminArea.indexerDialog.followTheTracker') },
-  { id: 'always', label: t('screens.adminArea.indexerDialog.alwaysDelete') },
-  { id: 'never', label: t('screens.adminArea.indexerDialog.neverDelete') },
+const KEEPING: readonly { id: IndexerForm["removesWhenDone"]; label: string }[] = [
+  { id: "tracker", label: t("screens.adminArea.indexerDialog.followTheTracker") },
+  { id: "always", label: t("screens.adminArea.indexerDialog.alwaysDelete") },
+  { id: "never", label: t("screens.adminArea.indexerDialog.neverDelete") },
 ];
 
 const KINDS = [
-  { id: 'torznab', label: t('common.torznab') },
-  { id: 'newznab', label: t('common.newznab') },
-  { id: 'opds', label: t('screens.adminArea.indexerDialog.oPDS') },
-  { id: 'annas', label: t('screens.adminArea.indexerDialog.annasArchive') },
+  { id: "torznab", label: t("common.torznab") },
+  { id: "newznab", label: t("common.newznab") },
+  { id: "opds", label: t("screens.adminArea.indexerDialog.oPDS") },
+  { id: "annas", label: t("screens.adminArea.indexerDialog.annasArchive") },
 ] as const;
 
-const TABS = ['site', 'searching', 'downloads'] as const;
+const TABS = ["site", "searching", "downloads"] as const;
 
 const INDEXER_FORM_KEYS = [
-  'kind',
-  'name',
-  'url',
-  'apiKey',
-  'priority',
-  'requestsPerMinute',
-  'timeoutSeconds',
-  'isEnabled',
-  'categories',
-  'definitionId',
-  'settings',
-  'removesWhenDone',
-  'seedSeconds',
-  'seedRatio',
-  'libraryIds',
+  "kind",
+  "name",
+  "url",
+  "apiKey",
+  "priority",
+  "requestsPerMinute",
+  "timeoutSeconds",
+  "isEnabled",
+  "categories",
+  "definitionId",
+  "settings",
+  "removesWhenDone",
+  "seedSeconds",
+  "seedRatio",
+  "libraryIds",
 ] as const;
 
 /**
@@ -113,25 +113,25 @@ const IndexerDialog = ({
   const [verdict, setVerdict] = useState<TryVerdict>(null);
   const [definitionId, setDefinitionId] = useState(formFor(indexer, start).definitionId);
   const [kindShown, setKindShown] = useState(formFor(indexer, start).kind);
-  const [tab, setTab] = useState<(typeof TABS)[number]>('site');
+  const [tab, setTab] = useState<(typeof TABS)[number]>("site");
   const [direction, setDirection] = useState(1);
   const [isCustomUrl, setIsCustomUrl] = useState(false);
   const prefersReducedMotion = useReducedMotionConfig();
 
-  const isSite = kindShown === 'cardigann';
+  const isSite = kindShown === "cardigann";
   const detail = useQuery(requestsQueries.definition(isSite && isOpen ? definitionId : null));
   const libraries = useQuery({ ...libraryQueries.all(), enabled: isOpen });
   const asking = (libraries.data ?? []).filter((library) => library.takesRequests);
   const definition = detail.data ?? null;
-  const fallbackUrl = definition?.links[0] ?? '';
+  const fallbackUrl = definition?.links[0] ?? "";
   const schema = useMemo(
     () =>
       indexerFormSchema(
         fallbackUrl,
         Object.fromEntries(
           (definition?.settings ?? [])
-            .filter((setting) => setting.kind !== 'info' && setting.default !== null)
-            .map((setting) => [setting.name, setting.default ?? '']),
+            .filter((setting) => setting.kind !== "info" && setting.default !== null)
+            .map((setting) => [setting.name, setting.default ?? ""]),
         ),
       ),
     [fallbackUrl, definition],
@@ -141,16 +141,16 @@ const IndexerDialog = ({
     const { apiKey, ...rest } = draft;
     const { value, refusal } = await (indexer === null
       ? addIndexer(draft)
-      : changeIndexer(indexer.id, apiKey === '' ? rest : draft));
+      : changeIndexer(indexer.id, apiKey === "" ? rest : draft));
 
     if (value === null) {
-      return refusal?.message ?? t('common.thatCouldNotBeSaved');
+      return refusal?.message ?? t("common.thatCouldNotBeSaved");
     }
 
     worked(
       indexer === null
-        ? t('common.addedName', { name: value.name })
-        : t('common.savedName', { name: value.name }),
+        ? t("common.addedName", { name: value.name })
+        : t("common.savedName", { name: value.name }),
     );
     onSaved(value);
     onClose();
@@ -166,7 +166,7 @@ const IndexerDialog = ({
     form.reset(opened);
     setDefinitionId(opened.definitionId);
     setKindShown(opened.kind);
-    setTab('site');
+    setTab("site");
     setDirection(1);
     setTried(null);
     setVerdict(null);
@@ -174,9 +174,9 @@ const IndexerDialog = ({
     setIsCustomUrl(false);
   }
 
-  const url = values.url === '' && definition !== null ? (definition.links[0] ?? '') : values.url;
+  const url = values.url === "" && definition !== null ? (definition.links[0] ?? "") : values.url;
   const isOwnUrl =
-    isCustomUrl || (definition !== null && url !== '' && !definition.links.includes(url));
+    isCustomUrl || (definition !== null && url !== "" && !definition.links.includes(url));
   const categories: readonly IndexerCategory[] =
     tried?.capabilities?.categories ??
     indexer?.capabilities?.categories ??
@@ -218,7 +218,7 @@ const IndexerDialog = ({
   };
 
   const setSetting = (name: string, value: string | boolean) => {
-    form.set('settings', { ...values.settings, [name]: value });
+    form.set("settings", { ...values.settings, [name]: value });
     setVerdict(null);
     setProblem(null);
   };
@@ -240,8 +240,8 @@ const IndexerDialog = ({
         setTried(value);
 
         if (value === null) {
-          setVerdict('failing');
-          setProblem(refusal?.message ?? t('common.itCouldNotBeTried'));
+          setVerdict("failing");
+          setProblem(refusal?.message ?? t("common.itCouldNotBeTried"));
 
           return;
         }
@@ -252,13 +252,13 @@ const IndexerDialog = ({
           return;
         }
 
-        setVerdict(value.isWorking ? 'working' : 'failing');
+        setVerdict(value.isWorking ? "working" : "failing");
         setProblem(
           value.isWorking
             ? null
-            : (translateMessageIfAny(value.problem) ?? t('common.itDidNotAnswer')),
+            : (translateMessageIfAny(value.problem) ?? t("common.itDidNotAnswer")),
         );
-        form.update('settings', (settings) => ({ ...settings, CAPTCHA: '' }));
+        form.update("settings", (settings) => ({ ...settings, CAPTCHA: "" }));
       })
       .finally(() => {
         setIsTrying(false);
@@ -269,17 +269,17 @@ const IndexerDialog = ({
 
   const title =
     indexer !== null
-      ? t('common.editName', { name: indexer.name })
-      : start?.kind === 'cardigann'
-        ? t('screens.adminArea.indexerDialog.addName', { name: start.name })
-        : t('common.addAnIndexer');
+      ? t("common.editName", { name: indexer.name })
+      : start?.kind === "cardigann"
+        ? t("screens.adminArea.indexerDialog.addName", { name: start.name })
+        : t("common.addAnIndexer");
 
   const isChanged = JSON.stringify(values) !== JSON.stringify(formFor(indexer, start));
 
   const enabledRow = (
-    <ListRow title={t('common.enabled')}>
+    <ListRow title={t("common.enabled")}>
       <Switch
-        label={t('common.enabled')}
+        label={t("common.enabled")}
         hideLabel
         checked={values.isEnabled}
         onCheckedChange={() => {
@@ -290,12 +290,12 @@ const IndexerDialog = ({
   );
 
   const nameRow = (
-    <ListRow title={t('common.name')}>
-      <Field label={t('common.name')} hideLabel className="w-56" error={field('name').error}>
+    <ListRow title={t("common.name")}>
+      <Field label={t("common.name")} hideLabel className="w-56" error={field("name").error}>
         <Input
           size="sm"
-          {...field('name')}
-          placeholder={t('screens.adminArea.indexerDialog.myIndexer')}
+          {...field("name")}
+          placeholder={t("screens.adminArea.indexerDialog.myIndexer")}
           required
         />
       </Field>
@@ -315,7 +315,7 @@ const IndexerDialog = ({
       <Tabs
         value={tab}
         onValueChange={(next) => {
-          const chosen = TABS.find((one) => one === next) ?? 'site';
+          const chosen = TABS.find((one) => one === next) ?? "site";
 
           setDirection(TABS.indexOf(chosen) > TABS.indexOf(tab) ? 1 : -1);
           setTab(chosen);
@@ -324,12 +324,12 @@ const IndexerDialog = ({
         <DialogHeader
           compact
           close
-          closeLabel={t('common.close')}
+          closeLabel={t("common.close")}
           below={
-            <TabList label={t('common.whatToChange')} look="underline" size="sm">
-              <Tab value="site">{isSite ? t('common.site') : t('common.connection')}</Tab>
-              <Tab value="searching">{t('common.searching')}</Tab>
-              <Tab value="downloads">{t('screens.adminArea.indexerDialog.afterDownloading')}</Tab>
+            <TabList label={t("common.whatToChange")} look="underline" size="sm">
+              <Tab value="site">{isSite ? t("common.site") : t("common.connection")}</Tab>
+              <Tab value="searching">{t("common.searching")}</Tab>
+              <Tab value="downloads">{t("screens.adminArea.indexerDialog.afterDownloading")}</Tab>
             </TabList>
           }
         >
@@ -340,8 +340,8 @@ const IndexerDialog = ({
               <DialogSubtitle>
                 {isSite
                   ? (definition?.description ??
-                    t('screens.adminArea.indexerDialog.readingWhatThisSiteNeeds2'))
-                  : t('screens.adminArea.indexerDialog.anyTorznabOrNewznabIndexerA')}
+                    t("screens.adminArea.indexerDialog.readingWhatThisSiteNeeds2"))
+                  : t("screens.adminArea.indexerDialog.anyTorznabOrNewznabIndexerA")}
               </DialogSubtitle>
             </div>
           </div>
@@ -366,7 +366,7 @@ const IndexerDialog = ({
                   transition={revealTransition(prefersReducedMotion)}
                   className="flex flex-col gap-5"
                 >
-                  {tab === 'site' ? (
+                  {tab === "site" ? (
                     isSite ? (
                       detail.isPending ? (
                         <>
@@ -376,7 +376,7 @@ const IndexerDialog = ({
                           </List>
                           <Spinner
                             center="area"
-                            label={t('screens.adminArea.indexerDialog.readingWhatThisSiteNeeds')}
+                            label={t("screens.adminArea.indexerDialog.readingWhatThisSiteNeeds")}
                             size="sm"
                           />
                         </>
@@ -387,7 +387,7 @@ const IndexerDialog = ({
                             {nameRow}
                           </List>
                           <p role="alert" className="text-sm text-error">
-                            {t('screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger')}
+                            {t("screens.adminArea.indexerDialog.thisSitesDefinitionIsNoLonger")}
                           </p>
                         </>
                       ) : (
@@ -400,23 +400,23 @@ const IndexerDialog = ({
                           {enabledRow}
                           {nameRow}
                           <ListRow
-                            title={t('common.address')}
+                            title={t("common.address")}
                             info={
                               <SettingInfo
-                                name={t('common.address')}
+                                name={t("common.address")}
                                 detail={t(
-                                  'screens.adminArea.indexerDialog.whichOfTheSitesAddressesTo',
+                                  "screens.adminArea.indexerDialog.whichOfTheSitesAddressesTo",
                                 )}
                               />
                             }
                           >
                             <SettingChoice
-                              label={t('common.address')}
+                              label={t("common.address")}
                               options={[
                                 ...definition.links.map((link) => ({ id: link, label: link })),
                                 {
                                   id: CUSTOM_URL,
-                                  label: t('screens.adminArea.indexerDialog.customAddress'),
+                                  label: t("screens.adminArea.indexerDialog.customAddress"),
                                 },
                               ]}
                               selectedId={isOwnUrl ? CUSTOM_URL : url}
@@ -431,13 +431,13 @@ const IndexerDialog = ({
                           </ListRow>
                           {isOwnUrl ? (
                             <ListRow
-                              title={t('screens.adminArea.indexerDialog.customAddress')}
+                              title={t("screens.adminArea.indexerDialog.customAddress")}
                               description={t(
-                                'screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed',
+                                "screens.adminArea.indexerDialog.theSitesAddressWhenItIsNotListed",
                               )}
                             >
                               <Field
-                                label={t('screens.adminArea.indexerDialog.customAddress')}
+                                label={t("screens.adminArea.indexerDialog.customAddress")}
                                 hideLabel
                                 className="w-56"
                               >
@@ -448,7 +448,7 @@ const IndexerDialog = ({
                                   onValueChange={(next) => {
                                     change({ url: next });
                                   }}
-                                  placeholder={definition.links[0] ?? ''}
+                                  placeholder={definition.links[0] ?? ""}
                                   autoComplete="off"
                                 />
                               </Field>
@@ -462,18 +462,18 @@ const IndexerDialog = ({
                           {enabledRow}
                           {nameRow}
                           <ListRow
-                            title={t('common.kind')}
+                            title={t("common.kind")}
                             info={
                               <SettingInfo
-                                name={t('common.kind')}
+                                name={t("common.kind")}
                                 detail={t(
-                                  'screens.adminArea.indexerDialog.torznabForTorrentsNewznabForUsenet',
+                                  "screens.adminArea.indexerDialog.torznabForTorrentsNewznabForUsenet",
                                 )}
                               />
                             }
                           >
                             <SettingChoice
-                              label={t('common.kind')}
+                              label={t("common.kind")}
                               options={KINDS}
                               selectedId={values.kind}
                               onSelect={(next) => {
@@ -488,13 +488,13 @@ const IndexerDialog = ({
                         </List>
 
                         <Field
-                          label={t('common.address')}
+                          label={t("common.address")}
                           description={
-                            values.kind === 'opds'
-                              ? t('screens.adminArea.indexerDialog.theCataloguesOPDSFeed')
-                              : values.kind === 'annas'
-                                ? t('screens.adminArea.indexerDialog.theAddressOfAnAnnasArchive')
-                                : t('screens.adminArea.indexerDialog.theIndexersSiteOrTheTorznab')
+                            values.kind === "opds"
+                              ? t("screens.adminArea.indexerDialog.theCataloguesOPDSFeed")
+                              : values.kind === "annas"
+                                ? t("screens.adminArea.indexerDialog.theAddressOfAnAnnasArchive")
+                                : t("screens.adminArea.indexerDialog.theIndexersSiteOrTheTorznab")
                           }
                         >
                           <Input
@@ -504,65 +504,65 @@ const IndexerDialog = ({
                               change({ url: next });
                             }}
                             placeholder={
-                              values.kind === 'opds'
-                                ? 'https://www.gutenberg.org/ebooks.opds/'
-                                : values.kind === 'annas'
-                                  ? 'https://annas-archive.gd/'
-                                  : 'http://jackett:9117/api/v2.0/indexers/all/results/torznab/'
+                              values.kind === "opds"
+                                ? "https://www.gutenberg.org/ebooks.opds/"
+                                : values.kind === "annas"
+                                  ? "https://annas-archive.gd/"
+                                  : "http://jackett:9117/api/v2.0/indexers/all/results/torznab/"
                             }
                             required
                           />
                         </Field>
 
-                        {values.kind === 'opds' ? null : (
+                        {values.kind === "opds" ? null : (
                           <Field
                             label={
-                              values.kind === 'annas'
-                                ? t('screens.adminArea.indexerDialog.accountKey')
-                                : t('common.aPIKey')
+                              values.kind === "annas"
+                                ? t("screens.adminArea.indexerDialog.accountKey")
+                                : t("common.aPIKey")
                             }
-                            error={field('apiKey').error}
+                            error={field("apiKey").error}
                             description={
                               indexer?.hasApiKey === true
-                                ? t('screens.adminArea.indexerDialog.aKeyIsKeptTypeA')
-                                : values.kind === 'annas'
-                                  ? t('screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas')
-                                  : t('screens.adminArea.indexerDialog.leaveThisEmptyForAnIndexer')
+                                ? t("screens.adminArea.indexerDialog.aKeyIsKeptTypeA")
+                                : values.kind === "annas"
+                                  ? t("screens.adminArea.indexerDialog.theSecretKeyOnYourAnnas")
+                                  : t("screens.adminArea.indexerDialog.leaveThisEmptyForAnIndexer")
                             }
                           >
-                            <Input type="password" {...field('apiKey')} autoComplete="off" />
+                            <Input type="password" {...field("apiKey")} autoComplete="off" />
                           </Field>
                         )}
                       </>
                     )
                   ) : null}
 
-                  {tab === 'site' && tried?.captcha !== null && tried?.captcha !== undefined ? (
+                  {tab === "site" && tried?.captcha !== null && tried?.captcha !== undefined ? (
                     <div
                       role="group"
-                      aria-label={t('screens.adminArea.indexerDialog.captcha')}
+                      aria-label={t("screens.adminArea.indexerDialog.captcha")}
                       className="flex flex-col items-start gap-2"
                     >
                       <p className="font-body text-sm text-muted">
-                        {t('screens.adminArea.indexerDialog.typeTheCharactersInThePicture')}
+                        {t("screens.adminArea.indexerDialog.typeTheCharactersInThePicture")}
                       </p>
                       <img
                         src={tried.captcha.image}
-                        alt={t('screens.adminArea.indexerDialog.theCharactersToType')}
+                        alt={t("screens.adminArea.indexerDialog.theCharactersToType")}
                         className="rounded border border-[var(--surface-line)]"
                       />
                       <Field
-                        label={t('screens.adminArea.indexerDialog.charactersInThePicture')}
+                        label={t("screens.adminArea.indexerDialog.charactersInThePicture")}
                         hideLabel
                       >
                         <Input
                           value={
-                            typeof values.settings['CAPTCHA'] === 'string'
-                              ? values.settings['CAPTCHA']
-                              : ''
+                            typeof values.settings["CAPTCHA"] === "string"
+                              ? values.settings["CAPTCHA"]
+                              : ""
                           }
                           onValueChange={(next) => {
-                            setSetting('CAPTCHA', next);
+                            setSetting("CAPTCHA", next);
                           }}
                           autoComplete="off"
                         />
@@ -570,79 +570,79 @@ const IndexerDialog = ({
                     </div>
                   ) : null}
 
-                  {tab === 'searching' ? (
+                  {tab === "searching" ? (
                     <>
                       <List>
                         <ListRow
-                          title={t('common.priority')}
+                          title={t("common.priority")}
                           info={
                             <SettingInfo
-                              name={t('common.priority')}
-                              detail={t('screens.adminArea.indexerDialog.n1IsSearchedFirst')}
+                              name={t("common.priority")}
+                              detail={t("screens.adminArea.indexerDialog.n1IsSearchedFirst")}
                             />
                           }
                         >
                           <Field
-                            label={t('common.priority')}
+                            label={t("common.priority")}
                             hideLabel
                             className="w-28"
-                            error={field('priority').error}
+                            error={field("priority").error}
                           >
                             <Input
                               size="sm"
                               type="number"
                               min={1}
                               max={50}
-                              {...field('priority')}
+                              {...field("priority")}
                             />
                           </Field>
                         </ListRow>
                         <ListRow
-                          title={t('screens.adminArea.indexerDialog.searchesPerMinute')}
+                          title={t("screens.adminArea.indexerDialog.searchesPerMinute")}
                           info={
                             <SettingInfo
-                              name={t('screens.adminArea.indexerDialog.searchesPerMinute')}
-                              detail={t('screens.adminArea.indexerDialog.leaveEmptyForNoLimit')}
+                              name={t("screens.adminArea.indexerDialog.searchesPerMinute")}
+                              detail={t("screens.adminArea.indexerDialog.leaveEmptyForNoLimit")}
                             />
                           }
                         >
                           <Field
-                            label={t('screens.adminArea.indexerDialog.searchesPerMinute')}
+                            label={t("screens.adminArea.indexerDialog.searchesPerMinute")}
                             hideLabel
                             className="w-28"
-                            error={field('requestsPerMinute').error}
+                            error={field("requestsPerMinute").error}
                           >
                             <Input
                               size="sm"
                               type="number"
                               min={1}
                               max={600}
-                              {...field('requestsPerMinute')}
-                              placeholder={t('common.noLimit')}
+                              {...field("requestsPerMinute")}
+                              placeholder={t("common.noLimit")}
                             />
                           </Field>
                         </ListRow>
                         <ListRow
-                          title={t('screens.adminArea.indexerDialog.timeoutSeconds')}
+                          title={t("screens.adminArea.indexerDialog.timeoutSeconds")}
                           info={
                             <SettingInfo
-                              name={t('screens.adminArea.indexerDialog.timeoutSeconds')}
-                              detail={t('screens.adminArea.indexerDialog.howLongToWaitForAn')}
+                              name={t("screens.adminArea.indexerDialog.timeoutSeconds")}
+                              detail={t("screens.adminArea.indexerDialog.howLongToWaitForAn")}
                             />
                           }
                         >
                           <Field
-                            label={t('screens.adminArea.indexerDialog.timeoutSeconds')}
+                            label={t("screens.adminArea.indexerDialog.timeoutSeconds")}
                             hideLabel
                             className="w-28"
-                            error={field('timeoutSeconds').error}
+                            error={field("timeoutSeconds").error}
                           >
                             <Input
                               size="sm"
                               type="number"
                               min={5}
                               max={120}
-                              {...field('timeoutSeconds')}
+                              {...field("timeoutSeconds")}
                             />
                           </Field>
                         </ListRow>
@@ -652,7 +652,7 @@ const IndexerDialog = ({
                             categories={categories}
                             chosen={values.categories}
                             onChange={(next) => {
-                              form.set('categories', next);
+                              form.set("categories", next);
                             }}
                           />
                         )}
@@ -660,20 +660,20 @@ const IndexerDialog = ({
                         {asking.length === 0 ? null : (
                           <div className="flex flex-col">
                             <ListRow
-                              title={t('common.usedFor')}
+                              title={t("common.usedFor")}
                               info={
                                 <SettingInfo
-                                  name={t('common.usedFor')}
+                                  name={t("common.usedFor")}
                                   detail={t(
-                                    'screens.adminArea.indexerDialog.searchItOnlyForWhatIsAsked',
+                                    "screens.adminArea.indexerDialog.searchItOnlyForWhatIsAsked",
                                   )}
                                 />
                               }
                             >
                               <span className="text-sm text-muted tabular-nums">
                                 {values.libraryIds.length === 0
-                                  ? t('common.everyLibrary2')
-                                  : t('common.doneOfTotal', {
+                                  ? t("common.everyLibrary2")
+                                  : t("common.doneOfTotal", {
                                       done: values.libraryIds.length.toString(),
                                       total: asking.length.toString(),
                                     })}
@@ -693,21 +693,21 @@ const IndexerDialog = ({
                     </>
                   ) : null}
 
-                  {tab === 'downloads' ? (
+                  {tab === "downloads" ? (
                     <List>
                       <ListRow
-                        title={t('screens.adminArea.indexerDialog.whenADownloadIsDone')}
+                        title={t("screens.adminArea.indexerDialog.whenADownloadIsDone")}
                         info={
                           <SettingInfo
-                            name={t('screens.adminArea.indexerDialog.whenADownloadIsDone')}
+                            name={t("screens.adminArea.indexerDialog.whenADownloadIsDone")}
                             detail={t(
-                              'screens.adminArea.indexerDialog.publicTrackersDefaultToDeletingThe',
+                              "screens.adminArea.indexerDialog.publicTrackersDefaultToDeletingThe",
                             )}
                           />
                         }
                       >
                         <SettingChoice
-                          label={t('screens.adminArea.indexerDialog.whenADownloadIsDone')}
+                          label={t("screens.adminArea.indexerDialog.whenADownloadIsDone")}
                           options={KEEPING}
                           selectedId={values.removesWhenDone}
                           onSelect={(next) => {
@@ -720,60 +720,60 @@ const IndexerDialog = ({
                         />
                       </ListRow>
 
-                      {values.removesWhenDone === 'never' ? null : (
+                      {values.removesWhenDone === "never" ? null : (
                         <>
                           <ListRow
-                            title={t('screens.adminArea.indexerDialog.seedTimeSeconds')}
+                            title={t("screens.adminArea.indexerDialog.seedTimeSeconds")}
                             info={
                               <SettingInfo
-                                name={t('screens.adminArea.indexerDialog.seedTimeSeconds')}
+                                name={t("screens.adminArea.indexerDialog.seedTimeSeconds")}
                                 detail={t(
-                                  'screens.adminArea.indexerDialog.keepsSeedingUntilThisOrThe',
+                                  "screens.adminArea.indexerDialog.keepsSeedingUntilThisOrThe",
                                 )}
                               />
                             }
                           >
                             <Field
-                              label={t('screens.adminArea.indexerDialog.seedTimeSeconds')}
+                              label={t("screens.adminArea.indexerDialog.seedTimeSeconds")}
                               hideLabel
                               className="w-56"
-                              error={field('seedSeconds').error}
+                              error={field("seedSeconds").error}
                             >
                               <Input
                                 size="sm"
                                 type="number"
                                 min={0}
-                                {...field('seedSeconds')}
+                                {...field("seedSeconds")}
                                 placeholder={t(
-                                  'screens.adminArea.indexerDialog.whatTheTrackerAsks',
+                                  "screens.adminArea.indexerDialog.whatTheTrackerAsks",
                                 )}
                               />
                             </Field>
                           </ListRow>
                           <ListRow
-                            title={t('screens.adminArea.indexerDialog.seedRatio')}
+                            title={t("screens.adminArea.indexerDialog.seedRatio")}
                             info={
                               <SettingInfo
-                                name={t('screens.adminArea.indexerDialog.seedRatio')}
+                                name={t("screens.adminArea.indexerDialog.seedRatio")}
                                 detail={t(
-                                  'screens.adminArea.indexerDialog.keepsSeedingUntilThisOrThe',
+                                  "screens.adminArea.indexerDialog.keepsSeedingUntilThisOrThe",
                                 )}
                               />
                             }
                           >
                             <Field
-                              label={t('screens.adminArea.indexerDialog.seedRatio')}
+                              label={t("screens.adminArea.indexerDialog.seedRatio")}
                               hideLabel
                               className="w-56"
-                              error={field('seedRatio').error}
+                              error={field("seedRatio").error}
                             >
                               <Input
                                 size="sm"
                                 type="number"
                                 min={0}
-                                {...field('seedRatio')}
+                                {...field("seedRatio")}
                                 placeholder={t(
-                                  'screens.adminArea.indexerDialog.whatTheTrackerAsks',
+                                  "screens.adminArea.indexerDialog.whatTheTrackerAsks",
                                 )}
                               />
                             </Field>
@@ -787,13 +787,13 @@ const IndexerDialog = ({
             </AnimatedHeight>
 
             <p role="status" className="sr-only">
-              {verdict === 'working' && tried !== null
+              {verdict === "working" && tried !== null
                 ? (tried.capabilities?.modes ?? []).length === 0
-                  ? t('screens.adminArea.indexerDialog.itAnsweredAndCanSearchByWords')
-                  : t('screens.adminArea.indexerDialog.itAnsweredAndCanSearchValue', {
-                      value: (tried.capabilities?.modes ?? []).map((one) => one.mode).join(', '),
+                  ? t("screens.adminArea.indexerDialog.itAnsweredAndCanSearchByWords")
+                  : t("screens.adminArea.indexerDialog.itAnsweredAndCanSearchValue", {
+                      value: (tried.capabilities?.modes ?? []).map((one) => one.mode).join(", "),
                     })
-                : ''}
+                : ""}
             </p>
           </DialogContent>
 
@@ -801,12 +801,12 @@ const IndexerDialog = ({
             note={problem ?? form.problem ?? undefined}
             {...(onBack === undefined
               ? {}
-              : { dismiss: { label: t('common.back'), onChoose: onBack } })}
+              : { dismiss: { label: t("common.back"), onChoose: onBack } })}
             confirm={{
               label:
                 indexer === null
-                  ? t('screens.adminArea.indexerDialog.addIndexer')
-                  : t('common.save'),
+                  ? t("screens.adminArea.indexerDialog.addIndexer")
+                  : t("common.save"),
               submit: true,
               loading: form.isSubmitting,
               disabled:
@@ -829,6 +829,6 @@ const IndexerDialog = ({
   );
 };
 
-IndexerDialog.displayName = 'IndexerDialog';
+IndexerDialog.displayName = "IndexerDialog";
 
 export { IndexerDialog };

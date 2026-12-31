@@ -1,5 +1,5 @@
-import { createContext } from 'react';
-import type { ToggleGroupSetting } from './ToggleGroup.types';
+import { createContext } from "react";
+import type { ToggleGroupSetting } from "./ToggleGroup.types";
 
 const ToggleGroupContext = createContext<ToggleGroupSetting | null>(null);
 

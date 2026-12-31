@@ -1,6 +1,6 @@
-import type { QueueSource } from '@ValenceClient/music/playQueue';
-import type { MusicPlayedFrom } from '@ValenceContracts/schemas/MusicPlayedFrom';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { QueueSource } from "@ValenceClient/music/playQueue";
+import type { MusicPlayedFrom } from "@ValenceContracts/schemas/MusicPlayedFrom";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 
 /**
  * Where somebody started what is playing, as far as what they played lately is concerned: the
@@ -15,29 +15,29 @@ import type { MusicTrack } from '@ValenceContracts/schemas/Music';
  */
 const playedFromOf = (
   source: QueueSource | null,
-  current: Pick<MusicTrack, 'album'>,
+  current: Pick<MusicTrack, "album">,
 ): MusicPlayedFrom | null => {
   if (source === null) {
     return null;
   }
 
-  if (source.kind === 'liked') {
-    return { kind: 'liked', id: null };
+  if (source.kind === "liked") {
+    return { kind: "liked", id: null };
   }
 
-  if (source.kind === 'search') {
-    return { kind: 'album', id: current.album.id };
+  if (source.kind === "search") {
+    return { kind: "album", id: current.album.id };
   }
 
   if (source.id === null) {
     return null;
   }
 
-  if (source.kind === 'album' || source.kind === 'artist' || source.kind === 'playlist') {
+  if (source.kind === "album" || source.kind === "artist" || source.kind === "playlist") {
     return { kind: source.kind, id: source.id };
   }
 
-  return source.isMix === true ? { kind: 'mix', id: source.id } : null;
+  return source.isMix === true ? { kind: "mix", id: source.id } : null;
 };
 
 export { playedFromOf };

@@ -1,6 +1,6 @@
-import { fetch as streamingFetch } from 'expo/fetch';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { tellThisServerWhoAsks } from '@ValenceMobile/platform/tellThisServerWhoAsks';
+import { fetch as streamingFetch } from "expo/fetch";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { tellThisServerWhoAsks } from "@ValenceMobile/platform/tellThisServerWhoAsks";
 
 /**
  * Asks the server this phone watches for something that arrives a little at a time, so it can be
@@ -23,7 +23,7 @@ const streamFromThisServer = async (path: string, init?: RequestInit): Promise<R
   tellThisServerWhoAsks(headers, address);
 
   const answer = await streamingFetch(new URL(path, address).toString(), {
-    method: init?.method ?? 'GET',
+    method: init?.method ?? "GET",
     headers: Object.fromEntries(headers.entries()),
   });
 

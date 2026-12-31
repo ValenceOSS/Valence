@@ -1,26 +1,26 @@
-import type { Browser } from '@ValenceContracts/schemas/Browser';
+import type { Browser } from "@ValenceContracts/schemas/Browser";
 
 /* oxlint-disable valence/no-hard-coded-strings -- the marks browsers' user agents and brand hints carry, matched rather than shown */
 const MARKED: readonly { browser: Browser; marks: readonly string[]; brands: readonly string[] }[] =
   [
-    { browser: 'edge', marks: ['Edg/', 'EdgA/', 'EdgiOS/'], brands: ['Microsoft Edge'] },
-    { browser: 'duckDuckGo', marks: ['Ddg/', 'DuckDuckGo/'], brands: ['DuckDuckGo'] },
+    { browser: "edge", marks: ["Edg/", "EdgA/", "EdgiOS/"], brands: ["Microsoft Edge"] },
+    { browser: "duckDuckGo", marks: ["Ddg/", "DuckDuckGo/"], brands: ["DuckDuckGo"] },
     {
-      browser: 'opera',
-      marks: ['OPR/', 'OPT/', 'OPiOS/', 'Opera'],
-      brands: ['Opera', 'Opera GX'],
+      browser: "opera",
+      marks: ["OPR/", "OPT/", "OPiOS/", "Opera"],
+      brands: ["Opera", "Opera GX"],
     },
-    { browser: 'samsungInternet', marks: ['SamsungBrowser/'], brands: ['Samsung Internet'] },
-    { browser: 'yandex', marks: ['YaBrowser/'], brands: ['Yandex'] },
-    { browser: 'vivaldi', marks: ['Vivaldi/'], brands: ['Vivaldi'] },
-    { browser: 'brave', marks: [], brands: ['Brave'] },
-    { browser: 'firefox', marks: ['Firefox/', 'FxiOS/'], brands: [] },
-    { browser: 'chrome', marks: ['CriOS/'], brands: ['Google Chrome'] },
+    { browser: "samsungInternet", marks: ["SamsungBrowser/"], brands: ["Samsung Internet"] },
+    { browser: "yandex", marks: ["YaBrowser/"], brands: ["Yandex"] },
+    { browser: "vivaldi", marks: ["Vivaldi/"], brands: ["Vivaldi"] },
+    { browser: "brave", marks: [], brands: ["Brave"] },
+    { browser: "firefox", marks: ["Firefox/", "FxiOS/"], brands: [] },
+    { browser: "chrome", marks: ["CriOS/"], brands: ["Google Chrome"] },
   ];
 
-const CHROMIUM_MARKS = ['Chrome/', 'Chromium/'];
+const CHROMIUM_MARKS = ["Chrome/", "Chromium/"];
 
-const SAFARI_MARK = 'Safari/';
+const SAFARI_MARK = "Safari/";
 /* oxlint-enable valence/no-hard-coded-strings */
 
 /**
@@ -49,10 +49,10 @@ const browserOf = (userAgent: string, brands: readonly string[] = []): Browser |
   }
 
   if (CHROMIUM_MARKS.some((mark) => userAgent.includes(mark))) {
-    return 'chromium';
+    return "chromium";
   }
 
-  return userAgent.includes(SAFARI_MARK) ? 'safari' : null;
+  return userAgent.includes(SAFARI_MARK) ? "safari" : null;
 };
 
 export { browserOf };

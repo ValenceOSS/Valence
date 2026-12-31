@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { notifyLocally, setUnreadBadge } from './theDesktopsNotifications';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { notifyLocally, setUnreadBadge } from "./theDesktopsNotifications";
 
 const ShownNotification = vi.fn();
 
@@ -8,10 +8,10 @@ afterEach(() => {
   ShownNotification.mockClear();
 });
 
-describe('notifyLocally', () => {
-  it('shows a notice with the title and the body it was given', () => {
+describe("notifyLocally", () => {
+  it("shows a notice with the title and the body it was given", () => {
     vi.stubGlobal(
-      'Notification',
+      "Notification",
       class {
         constructor(title: string, options: { body: string }) {
           ShownNotification(title, options.body);
@@ -19,12 +19,12 @@ describe('notifyLocally', () => {
       },
     );
 
-    notifyLocally({ title: 'Arrival', body: 'Added to Films' });
+    notifyLocally({ title: "Arrival", body: "Added to Films" });
 
-    expect(ShownNotification).toHaveBeenCalledWith('Arrival', 'Added to Films');
+    expect(ShownNotification).toHaveBeenCalledWith("Arrival", "Added to Films");
   });
 
-  it('brings the window forward and leads to where the notice points once it is pressed', () => {
+  it("brings the window forward and leads to where the notice points once it is pressed", () => {
     const onOpen = vi.fn();
     const shown: { onclick: (() => void) | null }[] = [];
 
@@ -38,10 +38,10 @@ describe('notifyLocally', () => {
 
     const focused = vi.fn();
 
-    vi.stubGlobal('Notification', FakeNotification);
-    vi.stubGlobal('focus', focused);
+    vi.stubGlobal("Notification", FakeNotification);
+    vi.stubGlobal("focus", focused);
 
-    notifyLocally({ title: 'Arrival', body: 'Added to Films', onOpen });
+    notifyLocally({ title: "Arrival", body: "Added to Films", onOpen });
 
     shown[0]?.onclick?.();
 
@@ -49,25 +49,25 @@ describe('notifyLocally', () => {
     expect(onOpen).toHaveBeenCalledOnce();
   });
 
-  it('leads nowhere where nothing was asked to happen on a press', () => {
+  it("leads nowhere where nothing was asked to happen on a press", () => {
     vi.stubGlobal(
-      'Notification',
+      "Notification",
       class {
         onclick: (() => void) | null = null;
       },
     );
 
     expect(() => {
-      notifyLocally({ title: 'Arrival', body: 'Added to Films' });
+      notifyLocally({ title: "Arrival", body: "Added to Films" });
     }).not.toThrow();
   });
 });
 
-describe('setUnreadBadge', () => {
-  it('asks the process that owns the icon to draw the count', () => {
+describe("setUnreadBadge", () => {
+  it("asks the process that owns the icon to draw the count", () => {
     const setBadge = vi.fn();
 
-    vi.stubGlobal('valence', { notifications: { setBadge } });
+    vi.stubGlobal("valence", { notifications: { setBadge } });
 
     setUnreadBadge(3);
 

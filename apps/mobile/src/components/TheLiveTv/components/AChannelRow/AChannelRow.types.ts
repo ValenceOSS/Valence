@@ -1,4 +1,4 @@
-import type { LiveChannel, LiveProgramme } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveChannel, LiveProgramme } from "@ValenceContracts/schemas/LiveTv";
 
 type AChannelRowProps = {
   channel: LiveChannel;

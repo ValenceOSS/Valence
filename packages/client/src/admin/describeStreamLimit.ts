@@ -1,6 +1,6 @@
-import { KBPS_IN_A_MBPS } from '@ValenceCore/tokens/KBPS_IN_A_MBPS';
-import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
-import { t } from '@ValenceI18n/t';
+import { KBPS_IN_A_MBPS } from "@ValenceCore/tokens/KBPS_IN_A_MBPS";
+import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says in one line what an account is limited to while it streams: how many of its streams are
@@ -21,7 +21,7 @@ const describeStreamLimit = (
     ...(limit.maxStreams === null
       ? []
       : [
-          t('client.admin.describeStreamLimit.streamsOfMost', {
+          t("client.admin.describeStreamLimit.streamsOfMost", {
             now: now.toString(),
             most: limit.maxStreams.toString(),
           }),
@@ -29,13 +29,13 @@ const describeStreamLimit = (
     ...(limit.maxBitrateKbps === null
       ? []
       : [
-          t('client.admin.describeStreamLimit.upToMbps', {
+          t("client.admin.describeStreamLimit.upToMbps", {
             mbps: (limit.maxBitrateKbps / KBPS_IN_A_MBPS).toString(),
           }),
         ]),
   ];
 
-  return said.length === 0 ? null : said.join(' · ');
+  return said.length === 0 ? null : said.join(" · ");
 };
 
 export { describeStreamLimit };

@@ -1,13 +1,13 @@
-import { upsert } from '@ValenceDatabase/upsert';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { eq, inArray } from 'drizzle-orm';
-import { z } from 'zod';
-import { indexerDefinition, setting } from '#dialect/Schema';
-import type { RequestsDatabase } from '#dialect/RequestsDatabase';
-import type { DefinitionStore } from '@ValenceRequests/definitions/DefinitionRecord';
+import { upsert } from "@ValenceDatabase/upsert";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { eq, inArray } from "drizzle-orm";
+import { z } from "zod";
+import { indexerDefinition, setting } from "#dialect/Schema";
+import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { DefinitionStore } from "@ValenceRequests/definitions/DefinitionRecord";
 
-const STATE_KEY = 'definitions';
+const STATE_KEY = "definitions";
 
 const StateSchema = z.object({
   updatedAt: z.string().nullable().default(null),
@@ -38,7 +38,7 @@ const createDatabaseDefinitionStore = (db: RequestsDatabase): DefinitionStore =>
           isUpstream: indexerDefinition.isUpstream,
         })
         .from(indexerDefinition)
-    ).map((row) => ({ ...row, protocol: 'torrent' as const })),
+    ).map((row) => ({ ...row, protocol: "torrent" as const })),
 
   get: async (id) => {
     const [row] = await db.select().from(indexerDefinition).where(eq(indexerDefinition.id, id));
@@ -54,7 +54,7 @@ const createDatabaseDefinitionStore = (db: RequestsDatabase): DefinitionStore =>
           categories: row.categories,
           yaml: row.yaml,
           sha: row.sha,
-          protocol: 'torrent' as const,
+          protocol: "torrent" as const,
           fetchedAt: row.fetchedAt.toISOString(),
         };
   },

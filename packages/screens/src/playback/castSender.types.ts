@@ -27,7 +27,7 @@ type CastRemotePlayerController = {
   removeEventListener: (event: string, listener: () => void) => void;
 };
 
-type CastConnectionState = 'NO_DEVICES_AVAILABLE' | 'NOT_CONNECTED' | 'CONNECTING' | 'CONNECTED';
+type CastConnectionState = "NO_DEVICES_AVAILABLE" | "NOT_CONNECTED" | "CONNECTING" | "CONNECTED";
 
 type CastContext = {
   setOptions: (options: { receiverApplicationId: string; autoJoinPolicy: string }) => void;
@@ -66,7 +66,7 @@ declare global {
 }
 
 type ScriptHost = {
-  createElement: (tag: 'script') => HTMLScriptElement;
+  createElement: (tag: "script") => HTMLScriptElement;
   head: { append: (node: HTMLScriptElement) => void };
 };
 

@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
-import { Rail } from '@ValenceLabs/core/components/Rail/Rail';
-import { describeAirDate } from '@ValenceCore/functions/describeAirDate';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import type { ComingUpProps } from './ComingUp.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
+import { describeAirDate } from "@ValenceCore/functions/describeAirDate";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import type { ComingUpProps } from "./ComingUp.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A row of the programmes in the library that have an episode still to come, soonest first, each
@@ -28,19 +28,19 @@ const ComingUp = ({ onOpenShow }: ComingUpProps) => {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <Rail title={t('common.comingUp')} cards="poster">
+    <Rail title={t("common.comingUp")} cards="poster">
       {coming.map(({ show, episode }) => (
         <MediaTile
           key={show.id}
           shape="poster"
           title={show.title}
           label={show.title}
-          subtitle={t('common.sSeasonNumberEEpisodeNumberAirDate', {
+          subtitle={t("common.sSeasonNumberEEpisodeNumberAirDate", {
             seasonNumber: episode.seasonNumber.toString(),
             episodeNumber: episode.episodeNumber.toString(),
             airDate: describeAirDate(episode.airDate, today),
           })}
-          picture={artworkUrl(show.coverMediaId, 'poster', { size: 'small' })}
+          picture={artworkUrl(show.coverMediaId, "poster", { size: "small" })}
           onPress={() => {
             onOpenShow(show.seriesId ?? show.id);
           }}
@@ -50,6 +50,6 @@ const ComingUp = ({ onOpenShow }: ComingUpProps) => {
   );
 };
 
-ComingUp.displayName = 'ComingUp';
+ComingUp.displayName = "ComingUp";
 
 export { ComingUp };

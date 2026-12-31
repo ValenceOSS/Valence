@@ -1,5 +1,5 @@
-import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
-import type { Platform } from './Platform';
+import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
+import type { Platform } from "./Platform";
 
 type NativeTranscoder = { label: string; url: string };
 
@@ -12,16 +12,16 @@ type NativeTranscoder = { label: string; url: string };
  * @returns The page to link to, or nothing.
  */
 const nativeTranscoderFor = (platform: Platform): NativeTranscoder | null => {
-  if (platform === 'mac') {
+  if (platform === "mac") {
     return {
-      label: 'Hardware transcoding on a Mac',
+      label: "Hardware transcoding on a Mac",
       url: `${DOCS_URL}/install/hardware-transcoding-on-a-mac`,
     };
   }
 
-  if (platform === 'windows') {
+  if (platform === "windows") {
     return {
-      label: 'Hardware transcoding on Windows',
+      label: "Hardware transcoding on Windows",
       url: `${DOCS_URL}/install/hardware-transcoding-on-windows`,
     };
   }

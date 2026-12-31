@@ -11,7 +11,7 @@ type ArrTitle = {
  * @param title - The title.
  * @returns The folder's name.
  */
-const folderOf = (title: Pick<ArrTitle, 'title' | 'year'>): string =>
+const folderOf = (title: Pick<ArrTitle, "title" | "year">): string =>
   title.year === null ? title.title : `${title.title} (${title.year.toString()})`;
 
 export { folderOf };

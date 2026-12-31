@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useVirtualizer, useWindowVirtualizer } from '@tanstack/react-virtual';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { scrollMarginIn } from '@ValenceLabs/core/functions/scrollMarginIn';
-import { scrollerAbove } from '@ValenceLabs/core/functions/scrollerAbove';
-import type { VirtualStackProps } from './VirtualStack.types';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useVirtualizer, useWindowVirtualizer } from "@tanstack/react-virtual";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { scrollMarginIn } from "@ValenceLabs/core/functions/scrollMarginIn";
+import { scrollerAbove } from "@ValenceLabs/core/functions/scrollerAbove";
+import type { VirtualStackProps } from "./VirtualStack.types";
 
 const OVERSCAN = 4;
 
@@ -56,7 +56,7 @@ const VirtualStack = ({
     setScroller(scrolledBy);
     setScrollMargin(scrollMarginIn(lane, scrolledBy));
 
-    if (typeof ResizeObserver === 'undefined') {
+    if (typeof ResizeObserver === "undefined") {
       return;
     }
 
@@ -95,7 +95,7 @@ const VirtualStack = ({
       }));
 
   return (
-    <div ref={laneRef} className={cn('relative w-full', className)}>
+    <div ref={laneRef} className={cn("relative w-full", className)}>
       <div
         className="relative w-full"
         style={{ height: `${virtualiser.getTotalSize().toString()}px` }}
@@ -119,6 +119,6 @@ const VirtualStack = ({
   );
 };
 
-VirtualStack.displayName = 'VirtualStack';
+VirtualStack.displayName = "VirtualStack";
 
 export { VirtualStack };

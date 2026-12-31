@@ -1,1 +1,1 @@
-export { incoming } from '#dialect/incoming';
+export { incoming } from "#dialect/incoming";

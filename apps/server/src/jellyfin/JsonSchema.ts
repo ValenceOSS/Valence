@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 type Json = string | number | boolean | null | Json[] | { [name: string]: Json };
 

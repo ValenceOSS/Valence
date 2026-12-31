@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import type { ServerFeature } from '@ValenceContracts/schemas/ServerFeature';
+import { useQuery } from "@tanstack/react-query";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import type { ServerFeature } from "@ValenceContracts/schemas/ServerFeature";
 
 /**
  * Whether the server this client is connected to has a feature, for hiding anything that depends on

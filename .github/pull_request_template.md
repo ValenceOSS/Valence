@@ -17,5 +17,5 @@ the driver version, and whether hardware encoding was in play.
 
 - [ ] Branch is named `type/short-description`
 - [ ] Commits follow [Conventional Commits](https://www.conventionalcommits.org/)
-- [ ] Every new function and component has a co-located test
+- [ ] Every new behaviour has a test, and no test only checks that a prop or class arrives
 - [ ] Documentation updated in this pull request, where behaviour changed

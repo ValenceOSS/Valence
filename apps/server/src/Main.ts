@@ -1,175 +1,175 @@
-import { z } from '@hono/zod-openapi';
-import { createBookDetails } from '@ValenceServer/books/about/createBookDetails';
-import { readAudibleAbout } from '@ValenceServer/books/about/readAudibleAbout';
-import { readHardcoverAbout } from '@ValenceServer/books/about/readHardcoverAbout';
-import { bookAsTitle } from '@ValenceServer/requests/catalogue/discoverShelves';
-import { createBookIdResolver } from '@ValenceServer/books/about/createBookIdResolver';
-import { readHardcoverName } from '@ValenceServer/books/about/readHardcoverName';
-import { readAudibleMatches } from '@ValenceServer/books/matching/readAudibleMatches';
-import type { BookAboutFound } from '@ValenceServer/books/about/BookAboutFound';
-import type { AudibleMarket } from '@ValenceServer/books/discover/audibleMarketOf';
-import { audibleMarketOf } from '@ValenceServer/books/discover/audibleMarketOf';
-import { checkFollowedSeries } from '@ValenceServer/books/discover/checkFollowedSeries';
-import { createDatabaseAudiobookPreferenceStore } from '@ValenceServer/books/discover/createDatabaseAudiobookPreferenceStore';
-import { createPacedFetch } from '@ValenceServer/books/discover/createPacedFetch';
-import { readHardcoverTrending } from '@ValenceServer/books/discover/readHardcoverTrending';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
-import { bookKeyOf } from '@ValenceServer/books/discover/bookKeyOf';
-import { isSameBook } from '@ValenceServer/books/discover/isSameBook';
-import { createAudiobookDiscovery } from '@ValenceServer/books/discover/createAudiobookDiscovery';
-import { readAudibleBooks } from '@ValenceServer/books/discover/readAudibleBooks';
-import { readAudibleSeriesBooks } from '@ValenceServer/books/discover/readAudibleSeriesBooks';
-import { readAudibleSimilar } from '@ValenceServer/books/discover/readAudibleSimilar';
-import type { AudibleBook } from '@ValenceServer/books/discover/AudibleBook';
-import type { AudiobookDiscoveryService } from '@ValenceServer/books/discover/AudiobookDiscoveryService';
-import type { AudiobookDiscovery } from '@ValenceContracts/schemas/AudiobookDiscovery';
-import type { ImportedList } from '@ValenceServer/playlists/import/ImportedSong';
-import { createPlaylistImports } from '@ValenceServer/playlists/import/createPlaylistImports';
-import { createDatabasePlaylistImportStore } from '@ValenceServer/playlists/import/createDatabasePlaylistImportStore';
-import { readLastFmTracks } from '@ValenceServer/playlists/import/readLastFmTracks';
-import { readListenBrainzPlaylist } from '@ValenceServer/playlists/import/readListenBrainzPlaylist';
-import { readListenBrainzPlaylists } from '@ValenceServer/playlists/import/readListenBrainzPlaylists';
-import { readPlaylistFile } from '@ValenceServer/playlists/import/readPlaylistFile';
-import { readSpotifyPlaylist } from '@ValenceServer/playlists/import/readSpotifyPlaylist';
-import { readYouTubePlaylist } from '@ValenceServer/playlists/import/readYouTubePlaylist';
-import { createDatabasePodcastStore } from '@ValenceServer/podcasts/createDatabasePodcastStore';
-import { createPodcasts } from '@ValenceServer/podcasts/createPodcasts';
+import { z } from "@hono/zod-openapi";
+import { createBookDetails } from "@ValenceServer/books/about/createBookDetails";
+import { readAudibleAbout } from "@ValenceServer/books/about/readAudibleAbout";
+import { readHardcoverAbout } from "@ValenceServer/books/about/readHardcoverAbout";
+import { bookAsTitle } from "@ValenceServer/requests/catalogue/discoverShelves";
+import { createBookIdResolver } from "@ValenceServer/books/about/createBookIdResolver";
+import { readHardcoverName } from "@ValenceServer/books/about/readHardcoverName";
+import { readAudibleMatches } from "@ValenceServer/books/matching/readAudibleMatches";
+import type { BookAboutFound } from "@ValenceServer/books/about/BookAboutFound";
+import type { AudibleMarket } from "@ValenceServer/books/discover/audibleMarketOf";
+import { audibleMarketOf } from "@ValenceServer/books/discover/audibleMarketOf";
+import { checkFollowedSeries } from "@ValenceServer/books/discover/checkFollowedSeries";
+import { createDatabaseAudiobookPreferenceStore } from "@ValenceServer/books/discover/createDatabaseAudiobookPreferenceStore";
+import { createPacedFetch } from "@ValenceServer/books/discover/createPacedFetch";
+import { readHardcoverTrending } from "@ValenceServer/books/discover/readHardcoverTrending";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
+import { bookKeyOf } from "@ValenceServer/books/discover/bookKeyOf";
+import { isSameBook } from "@ValenceServer/books/discover/isSameBook";
+import { createAudiobookDiscovery } from "@ValenceServer/books/discover/createAudiobookDiscovery";
+import { readAudibleBooks } from "@ValenceServer/books/discover/readAudibleBooks";
+import { readAudibleSeriesBooks } from "@ValenceServer/books/discover/readAudibleSeriesBooks";
+import { readAudibleSimilar } from "@ValenceServer/books/discover/readAudibleSimilar";
+import type { AudibleBook } from "@ValenceServer/books/discover/AudibleBook";
+import type { AudiobookDiscoveryService } from "@ValenceServer/books/discover/AudiobookDiscoveryService";
+import type { AudiobookDiscovery } from "@ValenceContracts/schemas/AudiobookDiscovery";
+import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
+import { createPlaylistImports } from "@ValenceServer/playlists/import/createPlaylistImports";
+import { createDatabasePlaylistImportStore } from "@ValenceServer/playlists/import/createDatabasePlaylistImportStore";
+import { readLastFmTracks } from "@ValenceServer/playlists/import/readLastFmTracks";
+import { readListenBrainzPlaylist } from "@ValenceServer/playlists/import/readListenBrainzPlaylist";
+import { readListenBrainzPlaylists } from "@ValenceServer/playlists/import/readListenBrainzPlaylists";
+import { readPlaylistFile } from "@ValenceServer/playlists/import/readPlaylistFile";
+import { readSpotifyPlaylist } from "@ValenceServer/playlists/import/readSpotifyPlaylist";
+import { readYouTubePlaylist } from "@ValenceServer/playlists/import/readYouTubePlaylist";
+import { createDatabasePodcastStore } from "@ValenceServer/podcasts/createDatabasePodcastStore";
+import { createPodcasts } from "@ValenceServer/podcasts/createPodcasts";
 import {
   lookupApplePodcast,
   readApplePodcastChart,
   searchApplePodcasts,
-} from '@ValenceServer/podcasts/readApplePodcasts';
-import { readPodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
-import type { PodcastFeed } from '@ValenceServer/podcasts/readPodcastFeed';
-import type { PodcastShow } from '@ValenceContracts/schemas/Podcast';
-import { createPublicOnlyFetch } from '@ValenceServer/live/createPublicOnlyFetch';
-import { createAudiobookCatalogue } from '@ValenceServer/books/matching/createAudiobookCatalogue';
-import { createDatabaseRadioStore } from '@ValenceServer/radio/createDatabaseRadioStore';
-import { createRadioRelay } from '@ValenceServer/radio/createRadioRelay';
-import { readRadioBrowse } from '@ValenceServer/radio/readRadioBrowse';
-import { readRadioBrowser } from '@ValenceServer/radio/readRadioBrowser';
-import type { RadioOptions } from '@ValenceServer/radio/RadioOptions';
-import type { RadioBrowse, RadioStation } from '@ValenceContracts/schemas/RadioStation';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import { createDatabaseBookStandings } from '@ValenceServer/books/standings/createDatabaseBookStandings';
-import { hasMusicLibrary } from '@ValenceServer/music/hasMusicLibrary';
-import { createDatabaseMusicPreferences } from '@ValenceServer/music/preferences/createDatabaseMusicPreferences';
-import { discographyOf } from '@ValenceServer/music/discography/discographyOf';
-import { readAheadAtOnce } from '@ValenceServer/music/web/readAheadAtOnce';
-import type { ArtistDiscography } from '@ValenceContracts/schemas/ArtistDiscography';
-import { findNamedOnMusicBrainz } from '@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz';
-import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
-import { createAlbumWarmer } from '@ValenceServer/music/warming/createAlbumWarmer';
-import { createAppleTold } from '@ValenceServer/music/web/apple/createAppleTold';
-import { createDiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
-import { MusicChartsSchema } from '@ValenceServer/requests/catalogue/MusicChartsSchema';
-import { readAppleChart } from '@ValenceServer/requests/apple/readAppleChart';
-import { readDeezerPlaylistSongs } from '@ValenceServer/music/web/deezer/readDeezerPlaylistSongs';
-import { readDeezerPlaylist } from '@ValenceServer/music/web/deezer/readDeezerPlaylist';
-import { readApplePlaylist } from '@ValenceServer/music/web/apple/readApplePlaylist';
-import { readAppleEditorsShelves } from '@ValenceServer/music/web/apple/readAppleEditorsShelves';
-import { readDeezerEditorsShelf } from '@ValenceServer/music/web/deezer/readDeezerEditorsShelf';
-import { createEditorsShelves } from '@ValenceServer/music/editors/createEditorsShelves';
-import { createEditorsShelvesFile } from '@ValenceServer/music/editors/createEditorsShelvesFile';
-import { leadArtistsOf } from '@ValenceServer/music/editors/leadArtistsOf';
-import { createFlagCovers } from '@ValenceServer/music/editors/createFlagCovers';
-import { createCityPictures } from '@ValenceServer/music/editors/createCityPictures';
-import { readLastFmSimilarArtists } from '@ValenceServer/music/web/lastFm/readLastFmSimilarArtists';
-import { findAppleOnMusicBrainz } from '@ValenceServer/requests/apple/findAppleOnMusicBrainz';
-import { readAppleCharts } from '@ValenceServer/requests/apple/readAppleCharts';
-import type { MusicCharts } from '@ValenceServer/requests/catalogue/MusicCharts';
-import { matchFreshReleases } from '@ValenceServer/requests/catalogue/matchFreshReleases';
-import { readFreshReleases } from '@ValenceServer/requests/listenBrainz/readFreshReleases';
-import { buildSuggestedMixes } from '@ValenceServer/music/mixes/buildSuggestedMixes';
-import { findDeezerArtist } from '@ValenceServer/music/web/deezer/findDeezerArtist';
-import { readDeezerAlbumSongs } from '@ValenceServer/music/web/deezer/readDeezerAlbumSongs';
-import { readDeezerRelatedArtists } from '@ValenceServer/music/web/deezer/readDeezerRelatedArtists';
-import { readDeezerTopSongs } from '@ValenceServer/music/web/deezer/readDeezerTopSongs';
-import { findMusicReleases } from '@ValenceServer/requests/catalogue/findMusicReleases';
-import type { FoundRelease } from '@ValenceServer/requests/catalogue/FoundRelease';
-import { findArtistOnMusicBrainz } from '@ValenceServer/music/web/findArtistOnMusicBrainz';
-import { createDatabaseMediaOriginStore } from '@ValenceServer/origins/createDatabaseMediaOriginStore';
-import { createSetupCode } from '@ValenceServer/setup/createSetupCode';
-import { createSetupCodeNotice } from '@ValenceServer/setup/createSetupCodeNotice';
-import { setupCodePath } from '@ValenceServer/setup/setupCodePath';
-import { auditExpiry } from '@ValenceServer/audit/auditExpiry';
-import { createFanartProvider } from '@ValenceServer/fanart/createFanartProvider';
-import { createNfoWriter } from '@ValenceServer/nfo/createNfoWriter';
-import { readLocalPicture } from '@ValenceServer/library/readLocalPicture';
-import { BrandSettingsSchema, NO_BRAND } from '@ValenceContracts/schemas/Brand';
-import { readLibraryLocks } from '@ValenceServer/locks/readLibraryLocks';
-import { createDatabaseViewingState } from '@ValenceServer/plugins/host/createDatabaseViewingState';
-import { measurePictureFraming } from '@ValenceServer/requests/trailers/measurePictureFraming';
-import { createTrailerAddresses } from '@ValenceServer/requests/trailers/createTrailerAddresses';
-import { askYtDlp } from '@ValenceServer/requests/trailers/askYtDlp';
-import { withJoinedInputs } from '@ValenceServer/transcoder/withJoinedInputs';
-import { createPartsOf } from '@ValenceServer/library/createPartsOf';
-import { createPartsOfMany } from '@ValenceServer/library/createPartsOfMany';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { createFilePictureStore } from '@ValenceServer/pictures/createFilePictureStore';
-import { brandLogoAddress } from '@ValenceServer/brand/brandLogoAddress';
-import { BRAND_LOGO_LIMITS } from '@ValenceServer/brand/BRAND_LOGO_LIMITS';
-import { selectEncoder } from '@ValenceCore/functions/selectEncoder';
-import { readPlacement } from '@ValenceServer/transcoder/readPlacement';
-import { sendPlacement } from '@ValenceServer/transcoder/sendPlacement';
-import { VideoChapterListSchema } from '@ValenceContracts/schemas/VideoChapter';
-import { createFetchedSubtitleStore } from '@ValenceServer/subtitles/finding/createFetchedSubtitleStore';
-import { createFetchedSubtitleService } from '@ValenceServer/subtitles/finding/createFetchedSubtitleService';
-import { createSubtitleFinder } from '@ValenceServer/subtitles/finding/createSubtitleFinder';
+} from "@ValenceServer/podcasts/readApplePodcasts";
+import { readPodcastFeed } from "@ValenceServer/podcasts/readPodcastFeed";
+import type { PodcastFeed } from "@ValenceServer/podcasts/readPodcastFeed";
+import type { PodcastShow } from "@ValenceContracts/schemas/Podcast";
+import { createPublicOnlyFetch } from "@ValenceServer/live/createPublicOnlyFetch";
+import { createAudiobookCatalogue } from "@ValenceServer/books/matching/createAudiobookCatalogue";
+import { createDatabaseRadioStore } from "@ValenceServer/radio/createDatabaseRadioStore";
+import { createRadioRelay } from "@ValenceServer/radio/createRadioRelay";
+import { readRadioBrowse } from "@ValenceServer/radio/readRadioBrowse";
+import { readRadioBrowser } from "@ValenceServer/radio/readRadioBrowser";
+import type { RadioOptions } from "@ValenceServer/radio/RadioOptions";
+import type { RadioBrowse, RadioStation } from "@ValenceContracts/schemas/RadioStation";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import { createDatabaseBookStandings } from "@ValenceServer/books/standings/createDatabaseBookStandings";
+import { hasMusicLibrary } from "@ValenceServer/music/hasMusicLibrary";
+import { createDatabaseMusicPreferences } from "@ValenceServer/music/preferences/createDatabaseMusicPreferences";
+import { discographyOf } from "@ValenceServer/music/discography/discographyOf";
+import { readAheadAtOnce } from "@ValenceServer/music/web/readAheadAtOnce";
+import type { ArtistDiscography } from "@ValenceContracts/schemas/ArtistDiscography";
+import { findNamedOnMusicBrainz } from "@ValenceServer/requests/musicBrainz/findNamedOnMusicBrainz";
+import { APPLE_ID_PREFIX } from "@ValenceServer/requests/apple/APPLE_ID_PREFIX";
+import { createAlbumWarmer } from "@ValenceServer/music/warming/createAlbumWarmer";
+import { createAppleTold } from "@ValenceServer/music/web/apple/createAppleTold";
+import { createDiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
+import { MusicChartsSchema } from "@ValenceServer/requests/catalogue/MusicChartsSchema";
+import { readAppleChart } from "@ValenceServer/requests/apple/readAppleChart";
+import { readDeezerPlaylistSongs } from "@ValenceServer/music/web/deezer/readDeezerPlaylistSongs";
+import { readDeezerPlaylist } from "@ValenceServer/music/web/deezer/readDeezerPlaylist";
+import { readApplePlaylist } from "@ValenceServer/music/web/apple/readApplePlaylist";
+import { readAppleEditorsShelves } from "@ValenceServer/music/web/apple/readAppleEditorsShelves";
+import { readDeezerEditorsShelf } from "@ValenceServer/music/web/deezer/readDeezerEditorsShelf";
+import { createEditorsShelves } from "@ValenceServer/music/editors/createEditorsShelves";
+import { createEditorsShelvesFile } from "@ValenceServer/music/editors/createEditorsShelvesFile";
+import { leadArtistsOf } from "@ValenceServer/music/editors/leadArtistsOf";
+import { createFlagCovers } from "@ValenceServer/music/editors/createFlagCovers";
+import { createCityPictures } from "@ValenceServer/music/editors/createCityPictures";
+import { readLastFmSimilarArtists } from "@ValenceServer/music/web/lastFm/readLastFmSimilarArtists";
+import { findAppleOnMusicBrainz } from "@ValenceServer/requests/apple/findAppleOnMusicBrainz";
+import { readAppleCharts } from "@ValenceServer/requests/apple/readAppleCharts";
+import type { MusicCharts } from "@ValenceServer/requests/catalogue/MusicCharts";
+import { matchFreshReleases } from "@ValenceServer/requests/catalogue/matchFreshReleases";
+import { readFreshReleases } from "@ValenceServer/requests/listenBrainz/readFreshReleases";
+import { buildSuggestedMixes } from "@ValenceServer/music/mixes/buildSuggestedMixes";
+import { findDeezerArtist } from "@ValenceServer/music/web/deezer/findDeezerArtist";
+import { readDeezerAlbumSongs } from "@ValenceServer/music/web/deezer/readDeezerAlbumSongs";
+import { readDeezerRelatedArtists } from "@ValenceServer/music/web/deezer/readDeezerRelatedArtists";
+import { readDeezerTopSongs } from "@ValenceServer/music/web/deezer/readDeezerTopSongs";
+import { findMusicReleases } from "@ValenceServer/requests/catalogue/findMusicReleases";
+import type { FoundRelease } from "@ValenceServer/requests/catalogue/FoundRelease";
+import { findArtistOnMusicBrainz } from "@ValenceServer/music/web/findArtistOnMusicBrainz";
+import { createDatabaseMediaOriginStore } from "@ValenceServer/origins/createDatabaseMediaOriginStore";
+import { createSetupCode } from "@ValenceServer/setup/createSetupCode";
+import { createSetupCodeNotice } from "@ValenceServer/setup/createSetupCodeNotice";
+import { setupCodePath } from "@ValenceServer/setup/setupCodePath";
+import { auditExpiry } from "@ValenceServer/audit/auditExpiry";
+import { createFanartProvider } from "@ValenceServer/fanart/createFanartProvider";
+import { createNfoWriter } from "@ValenceServer/nfo/createNfoWriter";
+import { readLocalPicture } from "@ValenceServer/library/readLocalPicture";
+import { BrandSettingsSchema, NO_BRAND } from "@ValenceContracts/schemas/Brand";
+import { readLibraryLocks } from "@ValenceServer/locks/readLibraryLocks";
+import { createDatabaseViewingState } from "@ValenceServer/plugins/host/createDatabaseViewingState";
+import { measurePictureFraming } from "@ValenceServer/requests/trailers/measurePictureFraming";
+import { createTrailerAddresses } from "@ValenceServer/requests/trailers/createTrailerAddresses";
+import { askYtDlp } from "@ValenceServer/requests/trailers/askYtDlp";
+import { withJoinedInputs } from "@ValenceServer/transcoder/withJoinedInputs";
+import { createPartsOf } from "@ValenceServer/library/createPartsOf";
+import { createPartsOfMany } from "@ValenceServer/library/createPartsOfMany";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { createFilePictureStore } from "@ValenceServer/pictures/createFilePictureStore";
+import { brandLogoAddress } from "@ValenceServer/brand/brandLogoAddress";
+import { BRAND_LOGO_LIMITS } from "@ValenceServer/brand/BRAND_LOGO_LIMITS";
+import { selectEncoder } from "@ValenceCore/functions/selectEncoder";
+import { readPlacement } from "@ValenceServer/transcoder/readPlacement";
+import { sendPlacement } from "@ValenceServer/transcoder/sendPlacement";
+import { VideoChapterListSchema } from "@ValenceContracts/schemas/VideoChapter";
+import { createFetchedSubtitleStore } from "@ValenceServer/subtitles/finding/createFetchedSubtitleStore";
+import { createFetchedSubtitleService } from "@ValenceServer/subtitles/finding/createFetchedSubtitleService";
+import { createSubtitleFinder } from "@ValenceServer/subtitles/finding/createSubtitleFinder";
 import {
   SUBTITLE_DEFAULTS,
   SubtitleSettingsSchema,
-} from '@ValenceContracts/schemas/SubtitleSettings';
-import { createSubtitleSweep } from '@ValenceServer/subtitles/finding/createSubtitleSweep';
-import { checkServerVersion } from '@ValenceDatabase/checkServerVersion';
-import { SEERR_DEFAULTS } from '@ValenceContracts/schemas/SeerrLink';
-import { MUSICBRAINZ_SERVER_DEFAULTS } from '@ValenceContracts/schemas/MusicBrainzServer';
-import type { MusicBrainzServer } from '@ValenceContracts/schemas/MusicBrainzServer';
-import { rememberFor } from '@ValenceServer/smart/rememberFor';
-import { musicBrainzReachability } from '@ValenceServer/music/web/musicBrainzReachability';
-import { EMAIL_DEFAULTS } from '@ValenceContracts/schemas/EmailSettings';
+} from "@ValenceContracts/schemas/SubtitleSettings";
+import { createSubtitleSweep } from "@ValenceServer/subtitles/finding/createSubtitleSweep";
+import { checkServerVersion } from "@ValenceDatabase/checkServerVersion";
+import { SEERR_DEFAULTS } from "@ValenceContracts/schemas/SeerrLink";
+import { MUSICBRAINZ_SERVER_DEFAULTS } from "@ValenceContracts/schemas/MusicBrainzServer";
+import type { MusicBrainzServer } from "@ValenceContracts/schemas/MusicBrainzServer";
+import { rememberFor } from "@ValenceServer/smart/rememberFor";
+import { musicBrainzReachability } from "@ValenceServer/music/web/musicBrainzReachability";
+import { EMAIL_DEFAULTS } from "@ValenceContracts/schemas/EmailSettings";
 import {
   DEFAULT_RELEASE_TYPES,
   RequestCatalogueSchema,
-} from '@ValenceContracts/schemas/MediaRequest';
-import { LINK_SETTINGS_DEFAULTS } from '@ValenceServer/linking/LinkSettings';
-import { CHAPTER_SETTINGS_DEFAULTS } from '@ValenceContracts/schemas/ChapterSettings';
-import { PRE_ROLL_DEFAULTS } from '@ValenceContracts/schemas/PreRollSettings';
-import { databaseConnectionOf } from '@ValenceDatabase/databaseConnectionOf';
-import { checkDialect } from '@ValenceDatabase/checkDialect';
-import { followUpReading } from '@ValenceServer/library/followUpReading';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { MessageError } from '@ValenceI18n/MessageError';
-import { t } from '@ValenceI18n/t';
-import { docsFor } from '@ValenceCore/functions/docsFor';
-import { fileURLToPath } from 'node:url';
-import { dirname, isAbsolute, join, relative } from 'node:path';
-import { randomUUID } from 'node:crypto';
-import { createTitleEditStore } from '@ValenceServer/metadata/createTitleEditStore';
-import { createTitleListService } from '@ValenceServer/metadata/createTitleListService';
-import { createBulkTitleEditor } from '@ValenceServer/metadata/createBulkTitleEditor';
-import { createOrphanedEdits } from '@ValenceServer/metadata/createOrphanedEdits';
-import { findCandidates } from '@ValenceServer/metadata/findCandidates';
-import { createTitleMetadataService } from '@ValenceServer/metadata/createTitleMetadataService';
-import { seasonSourcesOfFile } from '@ValenceServer/library/seasonSourcesOfFile';
-import { createDatabaseHeldSeasonMatches } from '@ValenceServer/requests/seasonMatches/createDatabaseHeldSeasonMatches';
-import { outlivedSeasonMatches } from '@ValenceServer/requests/seasonMatches/outlivedSeasonMatches';
-import { existsSync, readFileSync } from 'node:fs';
-import { arch, cpus, platform, release, totalmem } from 'node:os';
-import { mkdir, readdir, readFile, rm, stat, unlink, utimes, writeFile } from 'node:fs/promises';
-import { createRetryWhileChanging } from '@ValenceServer/library/createRetryWhileChanging';
-import { serve } from '@hono/node-server';
-import { KEEPS_IDLE_CONNECTIONS_MS } from '@ValenceServer/web/KEEPS_IDLE_CONNECTIONS_MS';
-import { createNodeWebSocket } from '@hono/node-ws';
-import { serveStatic } from '@hono/node-server/serve-static';
-import { keepForAsLongAsItShould } from '@ValenceServer/web/keepForAsLongAsItShould';
-import { serveTheTvLayout } from '@ValenceServer/web/serveTheTvLayout';
-import { offerTheIphoneApp } from '@ValenceServer/web/offerTheIphoneApp';
-import { refuseUnknownAddresses } from '@ValenceServer/api/refuseUnknownAddresses';
-import { isAppAddress } from '@ValenceServer/web/isAppAddress';
-import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+} from "@ValenceContracts/schemas/MediaRequest";
+import { LINK_SETTINGS_DEFAULTS } from "@ValenceServer/linking/LinkSettings";
+import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSettings";
+import { PRE_ROLL_DEFAULTS } from "@ValenceContracts/schemas/PreRollSettings";
+import { databaseConnectionOf } from "@ValenceDatabase/databaseConnectionOf";
+import { checkDialect } from "@ValenceDatabase/checkDialect";
+import { followUpReading } from "@ValenceServer/library/followUpReading";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { MessageError } from "@ValenceI18n/MessageError";
+import { t } from "@ValenceI18n/t";
+import { docsFor } from "@ValenceCore/functions/docsFor";
+import { fileURLToPath } from "node:url";
+import { dirname, isAbsolute, join, relative } from "node:path";
+import { randomUUID } from "node:crypto";
+import { createTitleEditStore } from "@ValenceServer/metadata/createTitleEditStore";
+import { createTitleListService } from "@ValenceServer/metadata/createTitleListService";
+import { createBulkTitleEditor } from "@ValenceServer/metadata/createBulkTitleEditor";
+import { createOrphanedEdits } from "@ValenceServer/metadata/createOrphanedEdits";
+import { findCandidates } from "@ValenceServer/metadata/findCandidates";
+import { createTitleMetadataService } from "@ValenceServer/metadata/createTitleMetadataService";
+import { seasonSourcesOfFile } from "@ValenceServer/library/seasonSourcesOfFile";
+import { createDatabaseHeldSeasonMatches } from "@ValenceServer/requests/seasonMatches/createDatabaseHeldSeasonMatches";
+import { outlivedSeasonMatches } from "@ValenceServer/requests/seasonMatches/outlivedSeasonMatches";
+import { existsSync, readFileSync } from "node:fs";
+import { arch, cpus, platform, release, totalmem } from "node:os";
+import { mkdir, readdir, readFile, rm, stat, unlink, utimes, writeFile } from "node:fs/promises";
+import { createRetryWhileChanging } from "@ValenceServer/library/createRetryWhileChanging";
+import { serve } from "@hono/node-server";
+import { KEEPS_IDLE_CONNECTIONS_MS } from "@ValenceServer/web/KEEPS_IDLE_CONNECTIONS_MS";
+import { createNodeWebSocket } from "@hono/node-ws";
+import { serveStatic } from "@hono/node-server/serve-static";
+import { keepForAsLongAsItShould } from "@ValenceServer/web/keepForAsLongAsItShould";
+import { serveTheTvLayout } from "@ValenceServer/web/serveTheTvLayout";
+import { offerTheIphoneApp } from "@ValenceServer/web/offerTheIphoneApp";
+import { refuseUnknownAddresses } from "@ValenceServer/api/refuseUnknownAddresses";
+import { isAppAddress } from "@ValenceServer/web/isAppAddress";
+import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import {
   and,
   asc,
@@ -184,103 +184,103 @@ import {
   lte,
   or,
   sql,
-} from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { createApp } from './App';
-import { announceOnTheNetwork } from '@ValenceServer/discovery/announceOnTheNetwork';
-import { stopAnnouncingOnExit } from '@ValenceServer/discovery/stopAnnouncingOnExit';
-import { createRealtimeRegistry } from '@ValenceServer/realtime/createRealtimeRegistry';
-import { createSignedInSockets } from '@ValenceServer/realtime/createSignedInSockets';
-import { createRealtimeHandler } from '@ValenceServer/realtime/createRealtimeHandler';
-import { createRealtimeClock } from '@ValenceServer/realtime/createRealtimeClock';
-import { createProgressThrottle } from '@ValenceServer/jobs/createProgressThrottle';
-import { createEntitlements } from '@ValenceServer/realtime/createEntitlements';
-import { watchPermissionChanges } from '@ValenceServer/realtime/watchPermissionChanges';
-import { relayMonitor } from '@ValenceServer/realtime/relayMonitor';
-import { relayDownloads } from '@ValenceServer/requests/relayDownloads';
-import { relayPluginCalls } from '@ValenceServer/requests/relayPluginCalls';
-import { readDevHosts } from '@ValenceCore/network/readDevHosts';
-import { createDatabaseStreamedFilms } from '@ValenceServer/streamSources/createDatabaseStreamedFilms';
-import { createStreamedLinks } from '@ValenceServer/streamSources/createStreamedLinks';
-import { createStreamService } from '@ValenceServer/streamSources/createStreamService';
-import { createStreamOffers } from '@ValenceServer/streamSources/createStreamOffers';
-import { foldStreamedFilms } from '@ValenceServer/streamSources/foldStreamedFilms';
-import { withStreamedInputs } from '@ValenceServer/streamSources/withStreamedInputs';
+} from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { createApp } from "./App";
+import { announceOnTheNetwork } from "@ValenceServer/discovery/announceOnTheNetwork";
+import { stopAnnouncingOnExit } from "@ValenceServer/discovery/stopAnnouncingOnExit";
+import { createRealtimeRegistry } from "@ValenceServer/realtime/createRealtimeRegistry";
+import { createSignedInSockets } from "@ValenceServer/realtime/createSignedInSockets";
+import { createRealtimeHandler } from "@ValenceServer/realtime/createRealtimeHandler";
+import { createRealtimeClock } from "@ValenceServer/realtime/createRealtimeClock";
+import { createProgressThrottle } from "@ValenceServer/jobs/createProgressThrottle";
+import { createEntitlements } from "@ValenceServer/realtime/createEntitlements";
+import { watchPermissionChanges } from "@ValenceServer/realtime/watchPermissionChanges";
+import { relayMonitor } from "@ValenceServer/realtime/relayMonitor";
+import { relayDownloads } from "@ValenceServer/requests/relayDownloads";
+import { relayPluginCalls } from "@ValenceServer/requests/relayPluginCalls";
+import { readDevHosts } from "@ValenceCore/network/readDevHosts";
+import { createDatabaseStreamedFilms } from "@ValenceServer/streamSources/createDatabaseStreamedFilms";
+import { createStreamedLinks } from "@ValenceServer/streamSources/createStreamedLinks";
+import { createStreamService } from "@ValenceServer/streamSources/createStreamService";
+import { createStreamOffers } from "@ValenceServer/streamSources/createStreamOffers";
+import { foldStreamedFilms } from "@ValenceServer/streamSources/foldStreamedFilms";
+import { withStreamedInputs } from "@ValenceServer/streamSources/withStreamedInputs";
 
-import { notStreamed } from '@ValenceServer/visibility/notStreamed';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { readStreamedPath } from '@ValenceServer/streamSources/readStreamedPath';
-import { answerPluginCall } from '@ValenceServer/plugins/downloadClients/answerPluginCall';
-import { createPartyRegistry } from '@ValenceServer/parties/createPartyRegistry';
-import { mayInviteTo } from '@ValenceServer/parties/mayInviteTo';
-import { titleAnInvitationMayName } from '@ValenceServer/parties/titleAnInvitationMayName';
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { createLogger } from '@ValenceServer/logging/createLogger';
-import { createDatabaseLogStore } from '@ValenceServer/logging/createDatabaseLogStore';
-import { createJobHistoryStore } from '@ValenceServer/jobs/createJobHistoryStore';
-import { createResourceHistoryStore } from '@ValenceServer/logging/createResourceHistoryStore';
-import { asJsonLog } from '@ValenceServer/logging/asJsonLog';
-import { createLogScope } from '@ValenceServer/logging/createLogScope';
-import { captureConsole } from '@ValenceServer/logging/captureConsole';
-import type { ConsoleStream } from '@ValenceServer/logging/captureConsole';
-import { createConsoleIntake } from '@ValenceServer/logging/createConsoleIntake';
-import { createTranscoderIntake } from '@ValenceServer/logging/createTranscoderIntake';
-import { withValenceUse } from '@ValenceServer/monitor/withValenceUse';
-import { createStreamMeter } from '@ValenceServer/monitor/createStreamMeter';
-import { createRateAverage } from '@ValenceServer/monitor/createRateAverage';
-import { createRequestsUseWatch } from '@ValenceServer/monitor/createRequestsUseWatch';
-import { createCpuMeter } from '@ValenceCore/functions/createCpuMeter';
-import { watchForStalls } from '@ValenceServer/monitor/watchForStalls';
-import { takeTurns } from '@ValenceServer/monitor/takeTurns';
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { createJobHealthWatch } from '@ValenceServer/jobs/createJobHealthWatch';
-import { labelForQueue } from '@ValenceServer/jobs/labelForQueue';
-import { announcesCompletion } from '@ValenceServer/jobs/announcesCompletion';
-import { createJobEventLog } from '@ValenceServer/logging/createJobEventLog';
-import { traceJobs } from '@ValenceServer/logging/traceJobs';
-import { createPresenceService } from '@ValenceServer/presence/PresenceService';
-import { certificationAgeOf } from '@ValenceServer/library/certificationAgeOf';
-import { mayWatchStreamedFilm } from '@ValenceServer/visibility/mayWatchStreamedFilm';
-import type { MediaProbe } from '@ValenceServer/transcoder/TranscoderClient';
-import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
-import { createAuth } from '@ValenceServer/auth/Auth';
-import { createAccount } from '@ValenceServer/auth/createAccount';
-import { createAccountWithoutPassword } from '@ValenceServer/accounts/createAccountWithoutPassword';
-import type { AccountWithoutPasswordRequest } from '@ValenceServer/accounts/createAccountWithoutPassword';
-import { createDatabaseSetupLinkService } from '@ValenceServer/accounts/setupLinks/createDatabaseSetupLinkService';
-import { createDatabaseChosenProfiles } from '@ValenceServer/profiles/createDatabaseChosenProfiles';
-import { readActing } from '@ValenceServer/profiles/acting/readActing';
-import { householdNameOf } from '@ValenceServer/household/householdNameOf';
-import { askerFieldsOf } from '@ValenceServer/webhooks/askerFieldsOf';
-import { narrowToProfile } from '@ValenceServer/profiles/acting/narrowToProfile';
-import { createDatabaseProfileLimits } from '@ValenceServer/profiles/limits/createDatabaseProfileLimits';
-import { createBucketMounts } from '@ValenceServer/buckets/createBucketMounts';
-import { createRcloneMachinery } from '@ValenceServer/buckets/createRcloneMachinery';
-import { StoredBucketsSchema } from '@ValenceContracts/schemas/Bucket';
-import { placeholderEmailOf } from '@ValenceServer/accounts/placeholderEmailOf';
-import { trustedOriginsFor } from '@ValenceServer/auth/trustedOriginsFor';
-import type { RealtimeSession } from '@ValenceServer/realtime/createRealtimeHandler';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import { createDiscoveredShelves } from '@ValenceServer/requests/catalogue/createDiscoveredShelves';
-import { requestableKindsOf } from '@ValenceContracts/functions/requestableKindsOf';
-import { createDatabaseHiddenService } from '@ValenceServer/hiding/createDatabaseHiddenService';
-import { createDatabaseHomePreferences } from '@ValenceServer/home/createDatabaseHomePreferences';
-import { createDatabaseUploadSessions } from '@ValenceServer/uploads/createDatabaseUploadSessions';
-import { AUTH_PROVIDER } from '#dialect/AUTH_PROVIDER';
-import { createDatabase } from '#dialect/createDatabase';
-import { DIALECT } from '#dialect/DIALECT';
-import { readDatabaseKind } from '#dialect/readDatabaseKind';
-import { createTelemetryService } from '@ValenceServer/telemetry/createTelemetryService';
-import { isTelemetryHeldOff } from '@ValenceServer/telemetry/isTelemetryHeldOff';
-import { detectInstallMethod } from '@ValenceServer/telemetry/detectInstallMethod';
-import { countTelemetryLibrary } from '@ValenceServer/telemetry/countTelemetryLibrary';
-import { openLockSession } from '#dialect/openLockSession';
-import { migrateDatabase } from '@ValenceServer/db/migrateDatabase';
-import { settleTheOwner } from '@ValenceServer/auth/settleTheOwner';
-import { movePhotographsOnce } from '@ValenceServer/profiles/movePhotographsOnce';
-import { dropPrivatePlaylistsOf } from '@ValenceServer/playlists/dropPrivatePlaylistsOf';
+import { notStreamed } from "@ValenceServer/visibility/notStreamed";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { readStreamedPath } from "@ValenceServer/streamSources/readStreamedPath";
+import { answerPluginCall } from "@ValenceServer/plugins/downloadClients/answerPluginCall";
+import { createPartyRegistry } from "@ValenceServer/parties/createPartyRegistry";
+import { mayInviteTo } from "@ValenceServer/parties/mayInviteTo";
+import { titleAnInvitationMayName } from "@ValenceServer/parties/titleAnInvitationMayName";
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { createLogger } from "@ValenceServer/logging/createLogger";
+import { createDatabaseLogStore } from "@ValenceServer/logging/createDatabaseLogStore";
+import { createJobHistoryStore } from "@ValenceServer/jobs/createJobHistoryStore";
+import { createResourceHistoryStore } from "@ValenceServer/logging/createResourceHistoryStore";
+import { asJsonLog } from "@ValenceServer/logging/asJsonLog";
+import { createLogScope } from "@ValenceServer/logging/createLogScope";
+import { captureConsole } from "@ValenceServer/logging/captureConsole";
+import type { ConsoleStream } from "@ValenceServer/logging/captureConsole";
+import { createConsoleIntake } from "@ValenceServer/logging/createConsoleIntake";
+import { createTranscoderIntake } from "@ValenceServer/logging/createTranscoderIntake";
+import { withValenceUse } from "@ValenceServer/monitor/withValenceUse";
+import { createStreamMeter } from "@ValenceServer/monitor/createStreamMeter";
+import { createRateAverage } from "@ValenceServer/monitor/createRateAverage";
+import { createRequestsUseWatch } from "@ValenceServer/monitor/createRequestsUseWatch";
+import { createCpuMeter } from "@ValenceCore/functions/createCpuMeter";
+import { watchForStalls } from "@ValenceServer/monitor/watchForStalls";
+import { takeTurns } from "@ValenceServer/monitor/takeTurns";
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { createJobHealthWatch } from "@ValenceServer/jobs/createJobHealthWatch";
+import { labelForQueue } from "@ValenceServer/jobs/labelForQueue";
+import { announcesCompletion } from "@ValenceServer/jobs/announcesCompletion";
+import { createJobEventLog } from "@ValenceServer/logging/createJobEventLog";
+import { traceJobs } from "@ValenceServer/logging/traceJobs";
+import { createPresenceService } from "@ValenceServer/presence/PresenceService";
+import { certificationAgeOf } from "@ValenceServer/library/certificationAgeOf";
+import { mayWatchStreamedFilm } from "@ValenceServer/visibility/mayWatchStreamedFilm";
+import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
+import { readSessionOnce } from "@ValenceServer/auth/readSessionOnce";
+import { createAuth } from "@ValenceServer/auth/Auth";
+import { createAccount } from "@ValenceServer/auth/createAccount";
+import { createAccountWithoutPassword } from "@ValenceServer/accounts/createAccountWithoutPassword";
+import type { AccountWithoutPasswordRequest } from "@ValenceServer/accounts/createAccountWithoutPassword";
+import { createDatabaseSetupLinkService } from "@ValenceServer/accounts/setupLinks/createDatabaseSetupLinkService";
+import { createDatabaseChosenProfiles } from "@ValenceServer/profiles/createDatabaseChosenProfiles";
+import { readActing } from "@ValenceServer/profiles/acting/readActing";
+import { householdNameOf } from "@ValenceServer/household/householdNameOf";
+import { askerFieldsOf } from "@ValenceServer/webhooks/askerFieldsOf";
+import { narrowToProfile } from "@ValenceServer/profiles/acting/narrowToProfile";
+import { createDatabaseProfileLimits } from "@ValenceServer/profiles/limits/createDatabaseProfileLimits";
+import { createBucketMounts } from "@ValenceServer/buckets/createBucketMounts";
+import { createRcloneMachinery } from "@ValenceServer/buckets/createRcloneMachinery";
+import { StoredBucketsSchema } from "@ValenceContracts/schemas/Bucket";
+import { placeholderEmailOf } from "@ValenceServer/accounts/placeholderEmailOf";
+import { trustedOriginsFor } from "@ValenceServer/auth/trustedOriginsFor";
+import type { RealtimeSession } from "@ValenceServer/realtime/createRealtimeHandler";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import { createDiscoveredShelves } from "@ValenceServer/requests/catalogue/createDiscoveredShelves";
+import { requestableKindsOf } from "@ValenceContracts/functions/requestableKindsOf";
+import { createDatabaseHiddenService } from "@ValenceServer/hiding/createDatabaseHiddenService";
+import { createDatabaseHomePreferences } from "@ValenceServer/home/createDatabaseHomePreferences";
+import { createDatabaseUploadSessions } from "@ValenceServer/uploads/createDatabaseUploadSessions";
+import { AUTH_PROVIDER } from "#dialect/AUTH_PROVIDER";
+import { createDatabase } from "#dialect/createDatabase";
+import { DIALECT } from "#dialect/DIALECT";
+import { readDatabaseKind } from "#dialect/readDatabaseKind";
+import { createTelemetryService } from "@ValenceServer/telemetry/createTelemetryService";
+import { isTelemetryHeldOff } from "@ValenceServer/telemetry/isTelemetryHeldOff";
+import { detectInstallMethod } from "@ValenceServer/telemetry/detectInstallMethod";
+import { countTelemetryLibrary } from "@ValenceServer/telemetry/countTelemetryLibrary";
+import { openLockSession } from "#dialect/openLockSession";
+import { migrateDatabase } from "@ValenceServer/db/migrateDatabase";
+import { settleTheOwner } from "@ValenceServer/auth/settleTheOwner";
+import { movePhotographsOnce } from "@ValenceServer/profiles/movePhotographsOnce";
+import { dropPrivatePlaylistsOf } from "@ValenceServer/playlists/dropPrivatePlaylistsOf";
 import {
   user,
   account,
@@ -308,136 +308,136 @@ import {
   musicTrack,
   apikey,
   series,
-} from '#dialect/Schema';
-import { readEnv } from '@ValenceServer/env/Env';
-import { readServerVersion } from '@ValenceServer/env/readServerVersion';
-import { readImportedAccounts } from '@ValenceServer/arrImport/readImportedAccounts';
-import { createDatabaseSettingsStore } from '@ValenceServer/settings/createDatabaseSettingsStore';
-import { createDatabaseLinkStore } from '@ValenceServer/linking/createDatabaseLinkStore';
-import { createDatabaseLinkSharingStore } from '@ValenceServer/linking/createDatabaseLinkSharingStore';
-import { createPeerClient } from '@ValenceServer/linking/createPeerClient';
-import { createLinkService } from '@ValenceServer/linking/createLinkService';
-import { linkSettingsOf } from '@ValenceServer/linking/linkSettingsOf';
-import { createChangeTeller } from '@ValenceServer/linking/createChangeTeller';
-import { createLiveTvService } from '@ValenceServer/live/createLiveTvService';
-import { createDatabaseLiveTvStore } from '@ValenceServer/live/createDatabaseLiveTvStore';
-import { createLiveRelay } from '@ValenceServer/live/createLiveRelay';
-import { createLiveRoutes } from '@ValenceServer/live/createLiveRoutes';
-import { createIptvOrgCatalogue } from '@ValenceServer/live/createIptvOrgCatalogue';
-import type { LiveTvOptions } from '@ValenceServer/live/LiveTvOptions';
-import { upgradeFaces } from '@ValenceServer/pictures/upgradeFaces';
-import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
-import { upgradePictures } from '@ValenceServer/pictures/upgradePictures';
-import { CROPS } from '@ValenceServer/pictures/CROPS';
-import { forgetRawLocalCopies } from '@ValenceServer/images/forgetRawLocalCopies';
-import { isThere } from '@ValenceServer/pictures/isThere';
-import { moveFile } from '@ValenceServer/pictures/moveFile';
-import { createServerPictures } from '@ValenceServer/linking/createServerPictures';
-import { createCatalogueSync } from '@ValenceServer/linking/catalogue/createCatalogueSync';
-import { readLinkedAddress } from '@ValenceServer/linking/catalogue/readLinkedAddress';
-import { createPersonScope } from '@ValenceServer/linking/content/createPersonScope';
-import { createLinkedAsker } from '@ValenceServer/linking/content/createLinkedAsker';
-import { createLinkedPlayback } from '@ValenceServer/linking/content/createLinkedPlayback';
-import { createLinkedTitleReader } from '@ValenceServer/linking/content/createLinkedTitleReader';
-import { readLinkedBytes } from '@ValenceServer/linking/content/readLinkedBytes';
-import { createLinkedBooks } from '@ValenceServer/linking/content/createLinkedBooks';
-import { createPartyRelayHub } from '@ValenceServer/linking/parties/createPartyRelayHub';
-import { createPartyRelayClient } from '@ValenceServer/linking/parties/createPartyRelayClient';
-import { PEER_MEMBER } from '@ValenceServer/linking/parties/PEER_MEMBER';
-import { LINKED_PARTY } from '@ValenceServer/linking/parties/LINKED_PARTY';
-import { localIdOf } from '@ValenceServer/linking/catalogue/localIdOf';
-import type { PartyBinding } from '@ValenceServer/parties/handlePartyMessage';
-import type { AskedAlong } from '@ValenceContracts/schemas/LinkSharing';
-import { createLinkedSubtitleFinder } from '@ValenceServer/linking/content/createLinkedSubtitleFinder';
-import { createLinkedSubtitles } from '@ValenceServer/linking/content/createLinkedSubtitles';
-import { createLinkedSegments } from '@ValenceServer/linking/content/createLinkedSegments';
-import { createLinkedDownloads } from '@ValenceServer/linking/content/createLinkedDownloads';
-import { linkedRenditions } from '@ValenceServer/linking/content/linkedRenditions';
-import { streamLinkedTrack } from '@ValenceServer/linking/content/streamLinkedTrack';
-import { createPeerSubjectReader } from '@ValenceServer/linking/createPeerSubjectReader';
-import { createCatalogueReader } from '@ValenceServer/linking/catalogue/createCatalogueReader';
-import { createEmailService } from '@ValenceServer/email/createEmailService';
-import { createDatabaseEmailSendStore } from '@ValenceServer/email/createDatabaseEmailSendStore';
-import { emailPasswordReset } from '@ValenceServer/email/emailPasswordReset';
-import { handOverResetLink } from '@ValenceServer/email/handOverResetLink';
-import { createPasswordResetRequests } from '@ValenceServer/passwordReset/createPasswordResetRequests';
-import { findResetAccount } from '@ValenceServer/passwordReset/findResetAccount';
-import { createDatabaseLibraryService } from '@ValenceServer/library/createDatabaseLibraryService';
-import { mediaKindOf } from '@ValenceServer/library/mediaKindOf';
-import { describeQuality } from '@ValenceServer/library/describeQuality';
-import { listeningFor } from '@ValenceServer/music/listeningFor';
-import { createBookDevices } from '@ValenceServer/books/createBookDevices';
-import { createQueuePerKey } from '@ValenceServer/devices/createQueuePerKey';
-import { auditOfAuthRequest } from '@ValenceServer/auth/auditOfAuthRequest';
-import { FAILED_SIGN_IN_FOLD_WITHIN_MS } from '@ValenceServer/audit/FAILED_SIGN_IN_FOLD_WITHIN_MS';
-import { describeSignInAttempt } from '@ValenceServer/auth/describeSignInAttempt';
-import { ARRIVED_TITLES_KEPT } from '@ValenceContracts/schemas/Webhook';
-import { summariseArrivals } from '@ValenceServer/events/summariseArrivals';
-import type { ScannedItem } from '@ValenceServer/library/scanLibrary';
-import type { LibraryKind, ScanResult } from '@ValenceContracts/schemas/Library';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { askersKeptBelow } from '@ValenceServer/requests/arrivals/askersKeptBelow';
-import { askingProfilesOf } from '@ValenceServer/requests/arrivals/askingProfilesOf';
-import { createAnimeDescriber } from '@ValenceServer/requests/anime/createAnimeDescriber';
-import { createMangaTitles } from '@ValenceServer/requests/anilist/createMangaTitles';
-import { createDatabaseJobPauseStore } from '@ValenceServer/jobs/createDatabaseJobPauseStore';
-import { untilReachable } from '@ValenceServer/transcoder/untilReachable';
-import { createDatabaseLikenessStore } from '@ValenceServer/likeness/createDatabaseLikenessStore';
-import { createLikenessService } from '@ValenceServer/likeness/createLikenessService';
-import { readWaitingLikeness } from '@ValenceServer/likeness/readWaitingLikeness';
-import { measureWaitingLoudness } from '@ValenceServer/music/measureWaitingLoudness';
-import { createDatabaseLoudnessStore } from '@ValenceServer/music/createDatabaseLoudnessStore';
-import { createDatabaseAnimeIds } from '@ValenceServer/requests/anime/createDatabaseAnimeIds';
-import type { CourOrder } from '@ValenceContracts/schemas/Anime';
-import { isAllHere } from '@ValenceServer/requests/arrivals/isAllHere';
-import { isNewlyAllHere } from '@ValenceServer/requests/arrivals/isNewlyAllHere';
-import { catalogueForRequest } from '@ValenceServer/requests/catalogueForRequest';
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import type { AnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { reportingTrouble } from '@ValenceServer/sources/reportingTrouble';
-import { createDatabaseRequestedAlbumStore } from '@ValenceServer/requests/albums/createDatabaseRequestedAlbumStore';
-import { tieRequestedAlbum } from '@ValenceServer/requests/albums/tieRequestedAlbum';
-import { createDatabaseHeldEpisodes } from '@ValenceServer/requests/arrivals/createDatabaseHeldEpisodes';
-import { matchArrivals } from '@ValenceServer/requests/arrivals/matchArrivals';
-import { matchDepartures } from '@ValenceServer/requests/arrivals/matchDepartures';
-import type { Departure } from '@ValenceServer/requests/arrivals/matchDepartures';
-import { matchRematches } from '@ValenceServer/requests/arrivals/matchRematches';
-import { createDatabaseLibraryHolds } from '@ValenceServer/requests/arrivals/createDatabaseLibraryHolds';
-import { createDatabaseCatalogueLookup } from '@ValenceServer/requests/catalogue/createDatabaseCatalogueLookup';
-import { heldMusicOf } from '@ValenceServer/requests/arrivals/heldMusicOf';
-import { heldInLibraryOf } from '@ValenceServer/requests/arrivals/heldInLibraryOf';
-import { findOnMusicBrainz } from '@ValenceServer/requests/deezer/findOnMusicBrainz';
-import type { Discovery } from '@ValenceServer/requests/catalogue/Discovery';
-import type { AlbumFacts, CatalogueStudio } from '@ValenceContracts/schemas/CatalogueTitle';
-import { AlbumFactsSchema } from '@ValenceContracts/schemas/CatalogueTitle';
-import { describeAppleAlbum } from '@ValenceServer/music/web/describeAppleAlbum';
-import { describeDeezerAlbum } from '@ValenceServer/music/web/deezer/describeDeezerAlbum';
-import type { DeezerAlbumDetail } from '@ValenceServer/music/web/deezer/describeDeezerAlbum';
-import { readAlbumFacts } from '@ValenceServer/requests/musicBrainz/readAlbumFacts';
-import type { AppleAlbumDetail } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
-import { AppleAlbumDetailSchema } from '@ValenceServer/music/web/AppleAlbumDetailSchema';
-import { answersUnder } from '@ValenceServer/sources/answersUnder';
-import { createSongPreviews } from '@ValenceServer/music/web/createSongPreviews';
-import { SongFoundSchema } from '@ValenceServer/music/web/SongFoundSchema';
-import type { SongFound } from '@ValenceServer/music/web/SongFoundSchema';
-import { answerInTime } from '@ValenceServer/api/answerInTime';
-import { AudibleBookSchema } from '@ValenceServer/books/discover/AudibleBookSchema';
-import { findArtistBio } from '@ValenceServer/music/web/findArtistBio';
-import { appleArtworkAt } from '@ValenceServer/music/web/appleArtworkAt';
-import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
-import { readArtistTopSongs } from '@ValenceServer/music/web/readArtistTopSongs';
-import type { ArtistTopSongs } from '@ValenceContracts/schemas/ArtistTopSongs';
-import { describeAlbumForRequest } from '@ValenceServer/requests/musicBrainz/describeAlbumForRequest';
-import { describeSongForRequest } from '@ValenceServer/requests/musicBrainz/describeSongForRequest';
-import { hasTrackPlaces } from '@ValenceServer/requests/musicBrainz/hasTrackPlaces';
-import { readAlbumBarcodes } from '@ValenceServer/requests/musicBrainz/readAlbumBarcodes';
-import { describeArtistForRequest } from '@ValenceServer/requests/musicBrainz/describeArtistForRequest';
-import { findAlbumsOfSongs } from '@ValenceServer/requests/musicBrainz/findAlbumsOfSongs';
-import { createMissingAlbumMatcher } from '@ValenceServer/requests/missingAlbums/createMissingAlbumMatcher';
-import { searchMusicCatalogue } from '@ValenceServer/requests/musicBrainz/searchMusicCatalogue';
-import type { NotificationPicture } from '@ValenceContracts/schemas/Notification';
+} from "#dialect/Schema";
+import { readEnv } from "@ValenceServer/env/Env";
+import { readServerVersion } from "@ValenceServer/env/readServerVersion";
+import { readImportedAccounts } from "@ValenceServer/arrImport/readImportedAccounts";
+import { createDatabaseSettingsStore } from "@ValenceServer/settings/createDatabaseSettingsStore";
+import { createDatabaseLinkStore } from "@ValenceServer/linking/createDatabaseLinkStore";
+import { createDatabaseLinkSharingStore } from "@ValenceServer/linking/createDatabaseLinkSharingStore";
+import { createPeerClient } from "@ValenceServer/linking/createPeerClient";
+import { createLinkService } from "@ValenceServer/linking/createLinkService";
+import { linkSettingsOf } from "@ValenceServer/linking/linkSettingsOf";
+import { createChangeTeller } from "@ValenceServer/linking/createChangeTeller";
+import { createLiveTvService } from "@ValenceServer/live/createLiveTvService";
+import { createDatabaseLiveTvStore } from "@ValenceServer/live/createDatabaseLiveTvStore";
+import { createLiveRelay } from "@ValenceServer/live/createLiveRelay";
+import { createLiveRoutes } from "@ValenceServer/live/createLiveRoutes";
+import { createIptvOrgCatalogue } from "@ValenceServer/live/createIptvOrgCatalogue";
+import type { LiveTvOptions } from "@ValenceServer/live/LiveTvOptions";
+import { upgradeFaces } from "@ValenceServer/pictures/upgradeFaces";
+import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
+import { upgradePictures } from "@ValenceServer/pictures/upgradePictures";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { forgetRawLocalCopies } from "@ValenceServer/images/forgetRawLocalCopies";
+import { isThere } from "@ValenceServer/pictures/isThere";
+import { moveFile } from "@ValenceServer/pictures/moveFile";
+import { createServerPictures } from "@ValenceServer/linking/createServerPictures";
+import { createCatalogueSync } from "@ValenceServer/linking/catalogue/createCatalogueSync";
+import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAddress";
+import { createPersonScope } from "@ValenceServer/linking/content/createPersonScope";
+import { createLinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";
+import { createLinkedPlayback } from "@ValenceServer/linking/content/createLinkedPlayback";
+import { createLinkedTitleReader } from "@ValenceServer/linking/content/createLinkedTitleReader";
+import { readLinkedBytes } from "@ValenceServer/linking/content/readLinkedBytes";
+import { createLinkedBooks } from "@ValenceServer/linking/content/createLinkedBooks";
+import { createPartyRelayHub } from "@ValenceServer/linking/parties/createPartyRelayHub";
+import { createPartyRelayClient } from "@ValenceServer/linking/parties/createPartyRelayClient";
+import { PEER_MEMBER } from "@ValenceServer/linking/parties/PEER_MEMBER";
+import { LINKED_PARTY } from "@ValenceServer/linking/parties/LINKED_PARTY";
+import { localIdOf } from "@ValenceServer/linking/catalogue/localIdOf";
+import type { PartyBinding } from "@ValenceServer/parties/handlePartyMessage";
+import type { AskedAlong } from "@ValenceContracts/schemas/LinkSharing";
+import { createLinkedSubtitleFinder } from "@ValenceServer/linking/content/createLinkedSubtitleFinder";
+import { createLinkedSubtitles } from "@ValenceServer/linking/content/createLinkedSubtitles";
+import { createLinkedSegments } from "@ValenceServer/linking/content/createLinkedSegments";
+import { createLinkedDownloads } from "@ValenceServer/linking/content/createLinkedDownloads";
+import { linkedRenditions } from "@ValenceServer/linking/content/linkedRenditions";
+import { streamLinkedTrack } from "@ValenceServer/linking/content/streamLinkedTrack";
+import { createPeerSubjectReader } from "@ValenceServer/linking/createPeerSubjectReader";
+import { createCatalogueReader } from "@ValenceServer/linking/catalogue/createCatalogueReader";
+import { createEmailService } from "@ValenceServer/email/createEmailService";
+import { createDatabaseEmailSendStore } from "@ValenceServer/email/createDatabaseEmailSendStore";
+import { emailPasswordReset } from "@ValenceServer/email/emailPasswordReset";
+import { handOverResetLink } from "@ValenceServer/email/handOverResetLink";
+import { createPasswordResetRequests } from "@ValenceServer/passwordReset/createPasswordResetRequests";
+import { findResetAccount } from "@ValenceServer/passwordReset/findResetAccount";
+import { createDatabaseLibraryService } from "@ValenceServer/library/createDatabaseLibraryService";
+import { mediaKindOf } from "@ValenceServer/library/mediaKindOf";
+import { describeQuality } from "@ValenceServer/library/describeQuality";
+import { listeningFor } from "@ValenceServer/music/listeningFor";
+import { createBookDevices } from "@ValenceServer/books/createBookDevices";
+import { createQueuePerKey } from "@ValenceServer/devices/createQueuePerKey";
+import { auditOfAuthRequest } from "@ValenceServer/auth/auditOfAuthRequest";
+import { FAILED_SIGN_IN_FOLD_WITHIN_MS } from "@ValenceServer/audit/FAILED_SIGN_IN_FOLD_WITHIN_MS";
+import { describeSignInAttempt } from "@ValenceServer/auth/describeSignInAttempt";
+import { ARRIVED_TITLES_KEPT } from "@ValenceContracts/schemas/Webhook";
+import { summariseArrivals } from "@ValenceServer/events/summariseArrivals";
+import type { ScannedItem } from "@ValenceServer/library/scanLibrary";
+import type { LibraryKind, ScanResult } from "@ValenceContracts/schemas/Library";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { askersKeptBelow } from "@ValenceServer/requests/arrivals/askersKeptBelow";
+import { askingProfilesOf } from "@ValenceServer/requests/arrivals/askingProfilesOf";
+import { createAnimeDescriber } from "@ValenceServer/requests/anime/createAnimeDescriber";
+import { createMangaTitles } from "@ValenceServer/requests/anilist/createMangaTitles";
+import { createDatabaseJobPauseStore } from "@ValenceServer/jobs/createDatabaseJobPauseStore";
+import { untilReachable } from "@ValenceServer/transcoder/untilReachable";
+import { createDatabaseLikenessStore } from "@ValenceServer/likeness/createDatabaseLikenessStore";
+import { createLikenessService } from "@ValenceServer/likeness/createLikenessService";
+import { readWaitingLikeness } from "@ValenceServer/likeness/readWaitingLikeness";
+import { measureWaitingLoudness } from "@ValenceServer/music/measureWaitingLoudness";
+import { createDatabaseLoudnessStore } from "@ValenceServer/music/createDatabaseLoudnessStore";
+import { createDatabaseAnimeIds } from "@ValenceServer/requests/anime/createDatabaseAnimeIds";
+import type { CourOrder } from "@ValenceContracts/schemas/Anime";
+import { isAllHere } from "@ValenceServer/requests/arrivals/isAllHere";
+import { isNewlyAllHere } from "@ValenceServer/requests/arrivals/isNewlyAllHere";
+import { catalogueForRequest } from "@ValenceServer/requests/catalogueForRequest";
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import type { AnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { reportingTrouble } from "@ValenceServer/sources/reportingTrouble";
+import { createDatabaseRequestedAlbumStore } from "@ValenceServer/requests/albums/createDatabaseRequestedAlbumStore";
+import { tieRequestedAlbum } from "@ValenceServer/requests/albums/tieRequestedAlbum";
+import { createDatabaseHeldEpisodes } from "@ValenceServer/requests/arrivals/createDatabaseHeldEpisodes";
+import { matchArrivals } from "@ValenceServer/requests/arrivals/matchArrivals";
+import { matchDepartures } from "@ValenceServer/requests/arrivals/matchDepartures";
+import type { Departure } from "@ValenceServer/requests/arrivals/matchDepartures";
+import { matchRematches } from "@ValenceServer/requests/arrivals/matchRematches";
+import { createDatabaseLibraryHolds } from "@ValenceServer/requests/arrivals/createDatabaseLibraryHolds";
+import { createDatabaseCatalogueLookup } from "@ValenceServer/requests/catalogue/createDatabaseCatalogueLookup";
+import { heldMusicOf } from "@ValenceServer/requests/arrivals/heldMusicOf";
+import { heldInLibraryOf } from "@ValenceServer/requests/arrivals/heldInLibraryOf";
+import { findOnMusicBrainz } from "@ValenceServer/requests/deezer/findOnMusicBrainz";
+import type { Discovery } from "@ValenceServer/requests/catalogue/Discovery";
+import type { AlbumFacts, CatalogueStudio } from "@ValenceContracts/schemas/CatalogueTitle";
+import { AlbumFactsSchema } from "@ValenceContracts/schemas/CatalogueTitle";
+import { describeAppleAlbum } from "@ValenceServer/music/web/describeAppleAlbum";
+import { describeDeezerAlbum } from "@ValenceServer/music/web/deezer/describeDeezerAlbum";
+import type { DeezerAlbumDetail } from "@ValenceServer/music/web/deezer/describeDeezerAlbum";
+import { readAlbumFacts } from "@ValenceServer/requests/musicBrainz/readAlbumFacts";
+import type { AppleAlbumDetail } from "@ValenceServer/music/web/AppleAlbumDetailSchema";
+import { AppleAlbumDetailSchema } from "@ValenceServer/music/web/AppleAlbumDetailSchema";
+import { answersUnder } from "@ValenceServer/sources/answersUnder";
+import { createSongPreviews } from "@ValenceServer/music/web/createSongPreviews";
+import { SongFoundSchema } from "@ValenceServer/music/web/SongFoundSchema";
+import type { SongFound } from "@ValenceServer/music/web/SongFoundSchema";
+import { answerInTime } from "@ValenceServer/api/answerInTime";
+import { AudibleBookSchema } from "@ValenceServer/books/discover/AudibleBookSchema";
+import { findArtistBio } from "@ValenceServer/music/web/findArtistBio";
+import { appleArtworkAt } from "@ValenceServer/music/web/appleArtworkAt";
+import { missingCoverUrl } from "@ValenceServer/music/web/missingCoverUrl";
+import { readArtistTopSongs } from "@ValenceServer/music/web/readArtistTopSongs";
+import type { ArtistTopSongs } from "@ValenceContracts/schemas/ArtistTopSongs";
+import { describeAlbumForRequest } from "@ValenceServer/requests/musicBrainz/describeAlbumForRequest";
+import { describeSongForRequest } from "@ValenceServer/requests/musicBrainz/describeSongForRequest";
+import { hasTrackPlaces } from "@ValenceServer/requests/musicBrainz/hasTrackPlaces";
+import { readAlbumBarcodes } from "@ValenceServer/requests/musicBrainz/readAlbumBarcodes";
+import { describeArtistForRequest } from "@ValenceServer/requests/musicBrainz/describeArtistForRequest";
+import { findAlbumsOfSongs } from "@ValenceServer/requests/musicBrainz/findAlbumsOfSongs";
+import { createMissingAlbumMatcher } from "@ValenceServer/requests/missingAlbums/createMissingAlbumMatcher";
+import { searchMusicCatalogue } from "@ValenceServer/requests/musicBrainz/searchMusicCatalogue";
+import type { NotificationPicture } from "@ValenceContracts/schemas/Notification";
 import type {
   MediaRequest,
   MediaRequestKind,
@@ -446,28 +446,28 @@ import type {
   RequestCatalogue,
   Requester,
   VideoRequestKind,
-} from '@ValenceContracts/schemas/MediaRequest';
-import { getConnInfo } from '@hono/node-server/conninfo';
-import type { Context } from 'hono';
-import { createForwardingWarning } from '@ValenceServer/web/createForwardingWarning';
-import { createDatabaseMusicPlays } from '@ValenceServer/music/mixes/createDatabaseMusicPlays';
-import { createDatabaseMusicPlayedFrom } from '@ValenceServer/music/recent/createDatabaseMusicPlayedFrom';
-import { createDatabasePlaylistFolders } from '@ValenceServer/playlists/folders/createDatabasePlaylistFolders';
-import { createMixes } from '@ValenceServer/music/mixes/createMixes';
-import { clientAddressOf } from '@ValenceServer/web/clientAddressOf';
-import { trustedProxyCheck } from '@ValenceServer/web/trustedProxyCheck';
-import { createSessionWatch } from '@ValenceServer/presence/createSessionWatch';
-import type { PresenceSession, PresenceViewing } from '@ValenceServer/presence/PresenceService';
-import type { Play, PlayWatchers, Reached } from '@ValenceServer/devices/createPlayTracker';
-import { playbackEventOf } from '@ValenceServer/plugins/service/playbackEventOf';
-import { readSummaries } from '@ValenceServer/library/readSummaries';
-import type { PlaybackMoment } from '@ValenceServer/plugins/service/playbackEventOf';
-import type { MusicNowPlaying } from '@ValenceContracts/schemas/MusicRemote';
-import type { NowListening } from '@ValenceContracts/schemas/BookRemote';
-import type { WebhookPayload, WebhookRequest } from '@ValenceContracts/schemas/Webhook';
-import { createWebhookRequestReader } from '@ValenceServer/webhooks/createWebhookRequestReader';
-import { webhookBrandOf } from '@ValenceServer/webhooks/webhookBrandOf';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+} from "@ValenceContracts/schemas/MediaRequest";
+import { getConnInfo } from "@hono/node-server/conninfo";
+import type { Context } from "hono";
+import { createForwardingWarning } from "@ValenceServer/web/createForwardingWarning";
+import { createDatabaseMusicPlays } from "@ValenceServer/music/mixes/createDatabaseMusicPlays";
+import { createDatabaseMusicPlayedFrom } from "@ValenceServer/music/recent/createDatabaseMusicPlayedFrom";
+import { createDatabasePlaylistFolders } from "@ValenceServer/playlists/folders/createDatabasePlaylistFolders";
+import { createMixes } from "@ValenceServer/music/mixes/createMixes";
+import { clientAddressOf } from "@ValenceServer/web/clientAddressOf";
+import { trustedProxyCheck } from "@ValenceServer/web/trustedProxyCheck";
+import { createSessionWatch } from "@ValenceServer/presence/createSessionWatch";
+import type { PresenceSession, PresenceViewing } from "@ValenceServer/presence/PresenceService";
+import type { Play, PlayWatchers, Reached } from "@ValenceServer/devices/createPlayTracker";
+import { playbackEventOf } from "@ValenceServer/plugins/service/playbackEventOf";
+import { readSummaries } from "@ValenceServer/library/readSummaries";
+import type { PlaybackMoment } from "@ValenceServer/plugins/service/playbackEventOf";
+import type { MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
+import type { NowListening } from "@ValenceContracts/schemas/BookRemote";
+import type { WebhookPayload, WebhookRequest } from "@ValenceContracts/schemas/Webhook";
+import { createWebhookRequestReader } from "@ValenceServer/webhooks/createWebhookRequestReader";
+import { webhookBrandOf } from "@ValenceServer/webhooks/webhookBrandOf";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const MEDIA_SERVICE_START_MS = 60_000;
 
@@ -493,70 +493,70 @@ const heldFetch = async (input: string | URL | Request, init?: RequestInit): Pro
 
 globalThis.fetch = heldFetch;
 
-type ViewingData = Extract<WebhookPayload, { event: 'playback.started' }>['data'];
+type ViewingData = Extract<WebhookPayload, { event: "playback.started" }>["data"];
 
-type SessionData = Extract<WebhookPayload, { event: 'session.started' }>['data'];
-import { runScanPhases } from '@ValenceServer/library/runScanPhases';
-import { withRottenTomatoes } from '@ValenceServer/library/withRottenTomatoes';
-import { createCatalogueMetadataProvider } from '@ValenceServer/library/createCatalogueMetadataProvider';
-import { createFilenameMetadataProvider } from '@ValenceServer/library/createFilenameMetadataProvider';
-import { createMediaFileSystem } from '@ValenceServer/library/createMediaFileSystem';
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import { createTranscoderClient } from '@ValenceServer/transcoder/TranscoderClient';
-import { createImageCache } from '@ValenceServer/images/createImageCache';
-import { createArtworkNames } from '@ValenceServer/images/createArtworkNames';
-import { createDiskUsage } from '@ValenceServer/maintenance/createDiskUsage';
-import { measureArtwork } from '@ValenceServer/images/measureArtwork';
-import { measureBookPages } from '@ValenceServer/books/measureBookPages';
-import { detectLibrarySegments } from '@ValenceServer/segments/detectLibrarySegments';
-import { createDatabaseWatchProgressService } from '@ValenceServer/progress/createDatabaseWatchProgressService';
-import { createDatabaseFavouriteService } from '@ValenceServer/favourites/createDatabaseFavouriteService';
-import { createDatabaseRatingService } from '@ValenceServer/ratings/createDatabaseRatingService';
-import { createPluginMusic } from '@ValenceServer/plugins/host/createPluginMusic';
-import { createAppListening } from '@ValenceServer/music/apps/createAppListening';
-import { getCookie } from 'hono/cookie';
-import { createDatabaseShareService } from '@ValenceServer/sharing/createDatabaseShareService';
-import { createDatabaseCalendarFeedService } from '@ValenceServer/calendarFeed/createDatabaseCalendarFeedService';
-import { guestAtTheDoor } from '@ValenceServer/sharing/guestAtTheDoor';
-import { SHARE_COOKIE } from '@ValenceServer/sharing/createShareGate';
-import { createShareSessions } from '@ValenceServer/sharing/createShareSessions';
-import { createPlaybackSessions } from '@ValenceServer/playback/createPlaybackSessions';
-import { createDatabaseSegmentService } from '@ValenceServer/segments/createDatabaseSegmentService';
-import { createFingerprintSegmentProvider } from '@ValenceServer/segments/createFingerprintSegmentProvider';
-import { createCreditsSegmentProvider } from '@ValenceServer/segments/createCreditsSegmentProvider';
-import { createChapterSegmentProvider } from '@ValenceServer/segments/createChapterSegmentProvider';
-import { createThreadedAudioMatcher } from '@ValenceServer/segments/createThreadedAudioMatcher';
-import { createSidecarSubtitleService } from '@ValenceServer/subtitles/createSidecarSubtitleService';
-import { createDatabaseProfileService } from '@ValenceServer/profiles/createDatabaseProfileService';
-import { createDatabaseHouseholdService } from '@ValenceServer/household/createDatabaseHouseholdService';
-import { createFileSplashscreenStore } from '@ValenceServer/splashscreen/createFileSplashscreenStore';
-import { createChapterNamer } from '@ValenceServer/books/createChapterNamer';
-import { findChapterNames } from '@ValenceServer/books/findChapterNames';
-import { createDatabaseBookService } from '@ValenceServer/books/createDatabaseBookService';
-import { ViewerProfileSchema } from '@ValenceContracts/schemas/ViewerProfile';
-import { createEmbeddedSubtitleService } from '@ValenceServer/subtitles/createEmbeddedSubtitleService';
-import { createLayeredSubtitleService } from '@ValenceServer/subtitles/createLayeredSubtitleService';
-import { createGeneratedSubtitleService } from '@ValenceServer/subtitles/createGeneratedSubtitleService';
-import { openBookFile } from '@ValenceServer/books/openBookFile';
-import { createChapterFinder } from '@ValenceServer/chapters/createChapterFinder';
-import { createDatabaseChapterTitles } from '@ValenceServer/chapters/createDatabaseChapterTitles';
-import { findOnlineChapters } from '@ValenceServer/chapters/findOnlineChapters';
-import { createSubtitleWritingSweep } from '@ValenceServer/subtitles/createSubtitleWritingSweep';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
-import { createFaceFinder } from '@ValenceServer/onScreen/createFaceFinder';
-import { createOnScreenService } from '@ValenceServer/onScreen/createOnScreenService';
-import { createOnScreenStore } from '@ValenceServer/onScreen/createOnScreenStore';
-import { createOnScreenSweep } from '@ValenceServer/onScreen/createOnScreenSweep';
-import { createSongFinder } from '@ValenceServer/onScreen/createSongFinder';
-import { findSoundtrack } from '@ValenceServer/onScreen/findSoundtrack';
-import { newestTitles } from '@ValenceServer/subtitles/newestTitles';
-import { createPlaybackService } from '@ValenceServer/playback/createPlaybackService';
-import { createJobQueue } from '@ValenceServer/jobs/createJobQueue';
-import { createImportService } from '@ValenceServer/imports/createImportService';
-import { createDatabaseImportStore } from '@ValenceServer/imports/createDatabaseImportStore';
-import { createAdministratorGrant } from '@ValenceServer/imports/createAdministratorGrant';
-import { createImportedAccountBan } from '@ValenceServer/imports/createImportedAccountBan';
-import type { FinishedJob, JobProgressEntry } from '@ValenceServer/jobs/createJobQueue';
+type SessionData = Extract<WebhookPayload, { event: "session.started" }>["data"];
+import { runScanPhases } from "@ValenceServer/library/runScanPhases";
+import { withRottenTomatoes } from "@ValenceServer/library/withRottenTomatoes";
+import { createCatalogueMetadataProvider } from "@ValenceServer/library/createCatalogueMetadataProvider";
+import { createFilenameMetadataProvider } from "@ValenceServer/library/createFilenameMetadataProvider";
+import { createMediaFileSystem } from "@ValenceServer/library/createMediaFileSystem";
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import { createTranscoderClient } from "@ValenceServer/transcoder/TranscoderClient";
+import { createImageCache } from "@ValenceServer/images/createImageCache";
+import { createArtworkNames } from "@ValenceServer/images/createArtworkNames";
+import { createDiskUsage } from "@ValenceServer/maintenance/createDiskUsage";
+import { measureArtwork } from "@ValenceServer/images/measureArtwork";
+import { measureBookPages } from "@ValenceServer/books/measureBookPages";
+import { detectLibrarySegments } from "@ValenceServer/segments/detectLibrarySegments";
+import { createDatabaseWatchProgressService } from "@ValenceServer/progress/createDatabaseWatchProgressService";
+import { createDatabaseFavouriteService } from "@ValenceServer/favourites/createDatabaseFavouriteService";
+import { createDatabaseRatingService } from "@ValenceServer/ratings/createDatabaseRatingService";
+import { createPluginMusic } from "@ValenceServer/plugins/host/createPluginMusic";
+import { createAppListening } from "@ValenceServer/music/apps/createAppListening";
+import { getCookie } from "hono/cookie";
+import { createDatabaseShareService } from "@ValenceServer/sharing/createDatabaseShareService";
+import { createDatabaseCalendarFeedService } from "@ValenceServer/calendarFeed/createDatabaseCalendarFeedService";
+import { guestAtTheDoor } from "@ValenceServer/sharing/guestAtTheDoor";
+import { SHARE_COOKIE } from "@ValenceServer/sharing/createShareGate";
+import { createShareSessions } from "@ValenceServer/sharing/createShareSessions";
+import { createPlaybackSessions } from "@ValenceServer/playback/createPlaybackSessions";
+import { createDatabaseSegmentService } from "@ValenceServer/segments/createDatabaseSegmentService";
+import { createFingerprintSegmentProvider } from "@ValenceServer/segments/createFingerprintSegmentProvider";
+import { createCreditsSegmentProvider } from "@ValenceServer/segments/createCreditsSegmentProvider";
+import { createChapterSegmentProvider } from "@ValenceServer/segments/createChapterSegmentProvider";
+import { createThreadedAudioMatcher } from "@ValenceServer/segments/createThreadedAudioMatcher";
+import { createSidecarSubtitleService } from "@ValenceServer/subtitles/createSidecarSubtitleService";
+import { createDatabaseProfileService } from "@ValenceServer/profiles/createDatabaseProfileService";
+import { createDatabaseHouseholdService } from "@ValenceServer/household/createDatabaseHouseholdService";
+import { createFileSplashscreenStore } from "@ValenceServer/splashscreen/createFileSplashscreenStore";
+import { createChapterNamer } from "@ValenceServer/books/createChapterNamer";
+import { findChapterNames } from "@ValenceServer/books/findChapterNames";
+import { createDatabaseBookService } from "@ValenceServer/books/createDatabaseBookService";
+import { ViewerProfileSchema } from "@ValenceContracts/schemas/ViewerProfile";
+import { createEmbeddedSubtitleService } from "@ValenceServer/subtitles/createEmbeddedSubtitleService";
+import { createLayeredSubtitleService } from "@ValenceServer/subtitles/createLayeredSubtitleService";
+import { createGeneratedSubtitleService } from "@ValenceServer/subtitles/createGeneratedSubtitleService";
+import { openBookFile } from "@ValenceServer/books/openBookFile";
+import { createChapterFinder } from "@ValenceServer/chapters/createChapterFinder";
+import { createDatabaseChapterTitles } from "@ValenceServer/chapters/createDatabaseChapterTitles";
+import { findOnlineChapters } from "@ValenceServer/chapters/findOnlineChapters";
+import { createSubtitleWritingSweep } from "@ValenceServer/subtitles/createSubtitleWritingSweep";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
+import { createFaceFinder } from "@ValenceServer/onScreen/createFaceFinder";
+import { createOnScreenService } from "@ValenceServer/onScreen/createOnScreenService";
+import { createOnScreenStore } from "@ValenceServer/onScreen/createOnScreenStore";
+import { createOnScreenSweep } from "@ValenceServer/onScreen/createOnScreenSweep";
+import { createSongFinder } from "@ValenceServer/onScreen/createSongFinder";
+import { findSoundtrack } from "@ValenceServer/onScreen/findSoundtrack";
+import { newestTitles } from "@ValenceServer/subtitles/newestTitles";
+import { createPlaybackService } from "@ValenceServer/playback/createPlaybackService";
+import { createJobQueue } from "@ValenceServer/jobs/createJobQueue";
+import { createImportService } from "@ValenceServer/imports/createImportService";
+import { createDatabaseImportStore } from "@ValenceServer/imports/createDatabaseImportStore";
+import { createAdministratorGrant } from "@ValenceServer/imports/createAdministratorGrant";
+import { createImportedAccountBan } from "@ValenceServer/imports/createImportedAccountBan";
+import type { FinishedJob, JobProgressEntry } from "@ValenceServer/jobs/createJobQueue";
 import {
   READ_CERTIFICATES_AGAIN_JOB,
   SCAN_LIBRARY_JOB,
@@ -627,151 +627,151 @@ import {
   RunPluginScheduleJobSchema,
   RUN_PLUGIN_JOB,
   RunPluginJobSchema,
-} from '@ValenceServer/jobs/JobQueue';
-import { OFFICIAL_PLUGIN_KEYS } from '@ValenceSDK/package/OFFICIAL_PLUGIN_KEYS';
-import { PLUGIN_API_VERSION } from '@ValenceSDK/manifest/PLUGIN_API_VERSION';
-import { createCatalogueClient } from '@ValenceServer/plugins/catalogue/createCatalogueClient';
-import { createTrustedKeys } from '@ValenceServer/plugins/keys/createTrustedKeys';
-import { createPluginFetch } from '@ValenceServer/plugins/network/createPluginFetch';
-import { createPluginService } from '@ValenceServer/plugins/service/createPluginService';
-import { createDatabasePluginStore } from '@ValenceServer/plugins/store/createDatabasePluginStore';
-import { createPluginHost } from '@ValenceServer/plugins/host/createPluginHost';
-import { createDatabaseMediaRefs } from '@ValenceServer/plugins/host/createDatabaseMediaRefs';
-import { sealingKeyFrom } from '@ValenceServer/plugins/sealingKeyFrom';
-import type { PluginService } from '@ValenceServer/plugins/service/createPluginService';
-import type { EventBus } from '@ValenceServer/events/EventBus';
-import { createDatabaseWebhookStore } from '@ValenceServer/webhooks/createDatabaseWebhookStore';
-import { createPushDeliveries } from '@ValenceServer/notifications/createPushDeliveries';
-import { createPushRelay } from '@ValenceServer/notifications/createPushRelay';
-import { createDatabaseNotificationStore } from '@ValenceServer/notifications/createDatabaseNotificationStore';
-import { notifyHousehold } from '@ValenceServer/notifications/notifyHousehold';
-import { noticesOfNewMedia } from '@ValenceServer/notifications/noticesOfNewMedia';
-import { splitDigest } from '@ValenceServer/notifications/splitDigest';
-import { holdBackFrom } from '@ValenceServer/notifications/holdBackFrom';
-import { partsForOne } from '@ValenceServer/notifications/partsForOne';
-import { readDigestWindow } from '@ValenceServer/notifications/readDigestWindow';
-import webPush from 'web-push';
-import type { VapidKeys } from '@ValenceServer/notifications/sendWebPush';
-import { runWebhookDelivery } from '@ValenceServer/webhooks/runWebhookDelivery';
-import { createWebhookEventBus } from '@ValenceServer/events/createWebhookEventBus';
-import { collectScanRuns } from '@ValenceServer/events/collectScanRuns';
-import { createReachabilityWatch } from '@ValenceServer/events/createReachabilityWatch';
-import { readRequestsSetup } from '@ValenceServer/requests/readRequestsSetup';
-import { createRequestsClient } from '@ValenceServer/requests/createRequestsClient';
-import { createRequestsMonitor } from '@ValenceServer/requests/createRequestsMonitor';
-import { createDiskPressureWatch } from '@ValenceServer/events/createDiskPressureWatch';
-import { DiskUseSchema, MonitorDisksSchema } from '@ValenceServer/maintenance/DiskUse';
+} from "@ValenceServer/jobs/JobQueue";
+import { OFFICIAL_PLUGIN_KEYS } from "@ValenceSDK/package/OFFICIAL_PLUGIN_KEYS";
+import { PLUGIN_API_VERSION } from "@ValenceSDK/manifest/PLUGIN_API_VERSION";
+import { createCatalogueClient } from "@ValenceServer/plugins/catalogue/createCatalogueClient";
+import { createTrustedKeys } from "@ValenceServer/plugins/keys/createTrustedKeys";
+import { createPluginFetch } from "@ValenceServer/plugins/network/createPluginFetch";
+import { createPluginService } from "@ValenceServer/plugins/service/createPluginService";
+import { createDatabasePluginStore } from "@ValenceServer/plugins/store/createDatabasePluginStore";
+import { createPluginHost } from "@ValenceServer/plugins/host/createPluginHost";
+import { createDatabaseMediaRefs } from "@ValenceServer/plugins/host/createDatabaseMediaRefs";
+import { sealingKeyFrom } from "@ValenceServer/plugins/sealingKeyFrom";
+import type { PluginService } from "@ValenceServer/plugins/service/createPluginService";
+import type { EventBus } from "@ValenceServer/events/EventBus";
+import { createDatabaseWebhookStore } from "@ValenceServer/webhooks/createDatabaseWebhookStore";
+import { createPushDeliveries } from "@ValenceServer/notifications/createPushDeliveries";
+import { createPushRelay } from "@ValenceServer/notifications/createPushRelay";
+import { createDatabaseNotificationStore } from "@ValenceServer/notifications/createDatabaseNotificationStore";
+import { notifyHousehold } from "@ValenceServer/notifications/notifyHousehold";
+import { noticesOfNewMedia } from "@ValenceServer/notifications/noticesOfNewMedia";
+import { splitDigest } from "@ValenceServer/notifications/splitDigest";
+import { holdBackFrom } from "@ValenceServer/notifications/holdBackFrom";
+import { partsForOne } from "@ValenceServer/notifications/partsForOne";
+import { readDigestWindow } from "@ValenceServer/notifications/readDigestWindow";
+import webPush from "web-push";
+import type { VapidKeys } from "@ValenceServer/notifications/sendWebPush";
+import { runWebhookDelivery } from "@ValenceServer/webhooks/runWebhookDelivery";
+import { createWebhookEventBus } from "@ValenceServer/events/createWebhookEventBus";
+import { collectScanRuns } from "@ValenceServer/events/collectScanRuns";
+import { createReachabilityWatch } from "@ValenceServer/events/createReachabilityWatch";
+import { readRequestsSetup } from "@ValenceServer/requests/readRequestsSetup";
+import { createRequestsClient } from "@ValenceServer/requests/createRequestsClient";
+import { createRequestsMonitor } from "@ValenceServer/requests/createRequestsMonitor";
+import { createDiskPressureWatch } from "@ValenceServer/events/createDiskPressureWatch";
+import { DiskUseSchema, MonitorDisksSchema } from "@ValenceServer/maintenance/DiskUse";
 import {
   findDisksUnderPressure,
   findMountFor,
-} from '@ValenceServer/maintenance/findDisksUnderPressure';
-import { findMediaDisk } from '@ValenceServer/maintenance/findMediaDisk';
-import { createDatabaseMaintenanceService } from '@ValenceServer/maintenance/createDatabaseMaintenanceService';
-import { cleanupImageCache } from '@ValenceServer/maintenance/cleanupImageCache';
-import { narrowEveryPicture } from '@ValenceServer/images/narrowEveryPicture';
-import { sweepBookPages } from '@ValenceServer/maintenance/sweepBookPages';
-import { createDatabaseMusicService } from '@ValenceServer/music/createDatabaseMusicService';
-import { createDatabaseMusicStore } from '@ValenceServer/music/createDatabaseMusicStore';
-import { createMusicArtwork } from '@ValenceServer/music/createMusicArtwork';
-import { createMusicDevices } from '@ValenceServer/music/createMusicDevices';
-import { createVideoDevices } from '@ValenceServer/video/createVideoDevices';
-import { describeBookForRequest } from '@ValenceServer/requests/openLibrary/describeBookForRequest';
-import { describeBookSeriesForRequest } from '@ValenceServer/requests/audible/describeBookSeriesForRequest';
-import { readNarrations } from '@ValenceServer/requests/audible/readNarrations';
-import { describeOpenLibraryBook } from '@ValenceServer/requests/openLibrary/describeOpenLibraryBook';
-import { readOpenLibraryShelves } from '@ValenceServer/requests/openLibrary/readOpenLibraryShelves';
-import { searchOpenLibrary } from '@ValenceServer/requests/openLibrary/searchOpenLibrary';
-import { readOpenLibraryAbout } from '@ValenceServer/requests/openLibrary/readOpenLibraryAbout';
-import type { OpenLibraryAbout } from '@ValenceServer/requests/openLibrary/readOpenLibraryAbout';
-import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import type { OpenLibraryShelf } from '@ValenceServer/requests/openLibrary/readOpenLibraryShelves';
-import { keepCatalogueAnswers } from '@ValenceServer/music/web/keepCatalogueAnswers';
-import { isAnAlbumLookup } from '@ValenceServer/music/web/isAnAlbumLookup';
-import { isAppleMusicLookup } from '@ValenceServer/music/web/isAppleMusicLookup';
-import { createMusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import { enrichMusicLibrary } from '@ValenceServer/music/web/enrichMusicLibrary';
-import { createCataloguePictures } from '@ValenceServer/music/web/createCataloguePictures';
-import { createArtistMerges } from '@ValenceServer/music/createArtistMerges';
-import { createAlbumCorrections } from '@ValenceServer/music/web/createAlbumCorrections';
-import { createArtistStories } from '@ValenceServer/music/web/createArtistStories';
-import { createMusicFileSystem } from '@ValenceServer/music/createMusicFileSystem';
-import { createDatabasePlaylistService } from '@ValenceServer/playlists/createDatabasePlaylistService';
-import { createDatabaseCollectionService } from '@ValenceServer/collections/createDatabaseCollectionService';
-import type { MusicServices } from '@ValenceServer/music/MusicServices';
-import { sweepArtefactCache } from '@ValenceServer/maintenance/sweepArtefactCache';
-import { AudioStreamSchema, MediaItemSchema } from '@ValenceContracts/schemas/MediaItem';
+} from "@ValenceServer/maintenance/findDisksUnderPressure";
+import { findMediaDisk } from "@ValenceServer/maintenance/findMediaDisk";
+import { createDatabaseMaintenanceService } from "@ValenceServer/maintenance/createDatabaseMaintenanceService";
+import { cleanupImageCache } from "@ValenceServer/maintenance/cleanupImageCache";
+import { narrowEveryPicture } from "@ValenceServer/images/narrowEveryPicture";
+import { sweepBookPages } from "@ValenceServer/maintenance/sweepBookPages";
+import { createDatabaseMusicService } from "@ValenceServer/music/createDatabaseMusicService";
+import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
+import { createMusicArtwork } from "@ValenceServer/music/createMusicArtwork";
+import { createMusicDevices } from "@ValenceServer/music/createMusicDevices";
+import { createVideoDevices } from "@ValenceServer/video/createVideoDevices";
+import { describeBookForRequest } from "@ValenceServer/requests/openLibrary/describeBookForRequest";
+import { describeBookSeriesForRequest } from "@ValenceServer/requests/audible/describeBookSeriesForRequest";
+import { readNarrations } from "@ValenceServer/requests/audible/readNarrations";
+import { describeOpenLibraryBook } from "@ValenceServer/requests/openLibrary/describeOpenLibraryBook";
+import { readOpenLibraryShelves } from "@ValenceServer/requests/openLibrary/readOpenLibraryShelves";
+import { searchOpenLibrary } from "@ValenceServer/requests/openLibrary/searchOpenLibrary";
+import { readOpenLibraryAbout } from "@ValenceServer/requests/openLibrary/readOpenLibraryAbout";
+import type { OpenLibraryAbout } from "@ValenceServer/requests/openLibrary/readOpenLibraryAbout";
+import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
+import type { OpenLibraryShelf } from "@ValenceServer/requests/openLibrary/readOpenLibraryShelves";
+import { keepCatalogueAnswers } from "@ValenceServer/music/web/keepCatalogueAnswers";
+import { isAnAlbumLookup } from "@ValenceServer/music/web/isAnAlbumLookup";
+import { isAppleMusicLookup } from "@ValenceServer/music/web/isAppleMusicLookup";
+import { createMusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import { enrichMusicLibrary } from "@ValenceServer/music/web/enrichMusicLibrary";
+import { createCataloguePictures } from "@ValenceServer/music/web/createCataloguePictures";
+import { createArtistMerges } from "@ValenceServer/music/createArtistMerges";
+import { createAlbumCorrections } from "@ValenceServer/music/web/createAlbumCorrections";
+import { createArtistStories } from "@ValenceServer/music/web/createArtistStories";
+import { createMusicFileSystem } from "@ValenceServer/music/createMusicFileSystem";
+import { createDatabasePlaylistService } from "@ValenceServer/playlists/createDatabasePlaylistService";
+import { createDatabaseCollectionService } from "@ValenceServer/collections/createDatabaseCollectionService";
+import type { MusicServices } from "@ValenceServer/music/MusicServices";
+import { sweepArtefactCache } from "@ValenceServer/maintenance/sweepArtefactCache";
+import { AudioStreamSchema, MediaItemSchema } from "@ValenceContracts/schemas/MediaItem";
 import {
   TRICKPLAY_INTERVAL_SECONDS,
   TRICKPLAY_TILE_WIDTH,
   TRICKPLAY_COLUMNS,
   TRICKPLAY_ROWS,
-} from '@ValenceServer/playback/PlaybackService';
-import { cleanupSessions } from '@ValenceServer/maintenance/cleanupSessions';
-import { checkCatalogueConnectivity } from '@ValenceServer/maintenance/checkCatalogueConnectivity';
+} from "@ValenceServer/playback/PlaybackService";
+import { cleanupSessions } from "@ValenceServer/maintenance/cleanupSessions";
+import { checkCatalogueConnectivity } from "@ValenceServer/maintenance/checkCatalogueConnectivity";
 import {
   JOB_DEFINITIONS,
   RESET_LIBRARY_JOB,
   jobDefinitionsFor,
   scheduleQueueNameFor,
-} from '@ValenceServer/jobs/jobDefinitions';
-import { createJobScheduleService } from '@ValenceServer/jobs/createJobScheduleService';
-import { resolveJobsTimezone } from '@ValenceServer/jobs/resolveJobsTimezone';
-import { createDatabaseJobTriggerStore } from '@ValenceServer/jobs/createDatabaseJobTriggerStore';
-import { createMediaStore, markJobComplete } from '@ValenceServer/library/createMediaStore';
-import { readKeyframesAhead } from '@ValenceServer/library/readKeyframesAhead';
-import { createWorkLock } from '@ValenceServer/jobs/createWorkLock';
-import { createDatabaseWorkLock } from '@ValenceServer/jobs/createDatabaseWorkLock';
-import { createLibraryWorkRunner } from '@ValenceServer/jobs/createLibraryWorkRunner';
-import { seedDefaultJobTriggers } from '@ValenceServer/jobs/seedDefaultJobTriggers';
-import { untieRoles } from '@ValenceServer/auth/untieRoles';
-import { seedDefaultRoles } from '@ValenceServer/auth/seedDefaultRoles';
-import { giveAccountsUsernames } from '@ValenceServer/auth/giveAccountsUsernames';
-import { ADMINISTRATOR_ROLE_NAME, DEFAULT_ROLE_NAME } from '@ValenceCore/functions/defaultRoles';
-import { createDatabaseStatisticsService } from '@ValenceServer/statistics/createDatabaseStatisticsService';
-import { withAuditNews } from '@ValenceServer/audit/withAuditNews';
-import { withLinkingNews } from '@ValenceServer/linking/withLinkingNews';
-import { createDatabaseAuditService } from '@ValenceServer/audit/createDatabaseAuditService';
-import { createBackupService } from '@ValenceServer/backups/createBackupService';
-import { RESTORE_COMMAND } from '@ValenceServer/backups/RESTORE_COMMAND';
-import { createLibraryHealthReader } from '@ValenceServer/health/createLibraryHealthReader';
-import { createUpdateChecker } from '@ValenceServer/updates/createUpdateChecker';
-import { takeSnapshot } from '#dialect/takeSnapshot';
-import { SNAPSHOT_TOOL } from '#dialect/SNAPSHOT_TOOL';
-import { probeSnapshotTool } from '#dialect/probeSnapshotTool';
-import { createDatabaseHistoryService } from '@ValenceServer/history/createDatabaseHistoryService';
-import { createDatabaseDeviceNotes } from '@ValenceServer/devices/createDatabaseDeviceNotes';
-import { createAskingDevices } from '@ValenceServer/devices/createAskingDevices';
-import { brandsOf } from '@ValenceServer/web/brandsOf';
-import { deviceOfRequest } from '@ValenceServer/devices/deviceOfRequest';
-import { CALLER_HEADER } from '@ValenceServer/web/CALLER_HEADER';
-import { createDatabaseSignInStore } from '@ValenceServer/accounts/createDatabaseSignInStore';
-import { recordSignIn } from '@ValenceServer/accounts/recordSignIn';
-import { createDatabasePermissionService } from '@ValenceServer/auth/createDatabasePermissionService';
-import { followTheDownloads } from '@ValenceServer/downloads/followTheDownloads';
-import { createDownloadService } from '@ValenceServer/downloads/createDownloadService';
-import { createDatabaseReencodeService } from '@ValenceServer/reencode/createDatabaseReencodeService';
-import { createPreTranscodingService } from '@ValenceServer/preTranscoding/createPreTranscodingService';
-import { PRE_TRANSCODING_DEFAULTS } from '@ValenceContracts/schemas/PreTranscoding';
-import { keepingProfile } from '@ValenceServer/downloads/keepingProfile';
-import { watchADownload } from '@ValenceServer/downloads/watchADownload';
-import { readCertificatesAgain } from '@ValenceServer/library/readCertificatesAgain';
-import { stopPlayingOn } from '@ValenceServer/presence/stopPlayingOn';
-import { localTime } from '@ValenceServer/statistics/localTime';
-import { createDatabaseScreenTimeStore } from '@ValenceServer/screenTime/createDatabaseScreenTimeStore';
-import { createScreenTimeClock } from '@ValenceServer/screenTime/createScreenTimeClock';
-import { activityOf } from '@ValenceServer/screenTime/activityOf';
-import { createEpisodesHeard } from '@ValenceServer/screenTime/createEpisodesHeard';
-import { settleCookieSecurity } from '@ValenceServer/settings/settleCookieSecurity';
-import { readMediaFile } from '@ValenceServer/playback/readMediaFile';
-import { EVERY_APP_ALLOWED } from '@ValenceContracts/schemas/AllowedApps';
-import { readSessionFiles } from '@ValenceServer/playback/readSessionFiles';
-import { isANarrowedKey } from '@ValenceServer/realtime/isANarrowedKey';
-import { isASocketFromHere } from '@ValenceServer/realtime/isASocketFromHere';
-import { isStillSignedIn } from '@ValenceServer/auth/isStillSignedIn';
-import { createBetterAuthApiKeyService } from '@ValenceServer/auth/createBetterAuthApiKeyService';
-import { valenceUserAgent } from '@ValenceCore/network/valenceUserAgent';
-import { requestCatalogueOfAudiobook } from '@ValenceServer/requests/audible/requestCatalogueOfAudiobook';
-import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
+} from "@ValenceServer/jobs/jobDefinitions";
+import { createJobScheduleService } from "@ValenceServer/jobs/createJobScheduleService";
+import { resolveJobsTimezone } from "@ValenceServer/jobs/resolveJobsTimezone";
+import { createDatabaseJobTriggerStore } from "@ValenceServer/jobs/createDatabaseJobTriggerStore";
+import { createMediaStore, markJobComplete } from "@ValenceServer/library/createMediaStore";
+import { readKeyframesAhead } from "@ValenceServer/library/readKeyframesAhead";
+import { createWorkLock } from "@ValenceServer/jobs/createWorkLock";
+import { createDatabaseWorkLock } from "@ValenceServer/jobs/createDatabaseWorkLock";
+import { createLibraryWorkRunner } from "@ValenceServer/jobs/createLibraryWorkRunner";
+import { seedDefaultJobTriggers } from "@ValenceServer/jobs/seedDefaultJobTriggers";
+import { untieRoles } from "@ValenceServer/auth/untieRoles";
+import { seedDefaultRoles } from "@ValenceServer/auth/seedDefaultRoles";
+import { giveAccountsUsernames } from "@ValenceServer/auth/giveAccountsUsernames";
+import { ADMINISTRATOR_ROLE_NAME, DEFAULT_ROLE_NAME } from "@ValenceCore/functions/defaultRoles";
+import { createDatabaseStatisticsService } from "@ValenceServer/statistics/createDatabaseStatisticsService";
+import { withAuditNews } from "@ValenceServer/audit/withAuditNews";
+import { withLinkingNews } from "@ValenceServer/linking/withLinkingNews";
+import { createDatabaseAuditService } from "@ValenceServer/audit/createDatabaseAuditService";
+import { createBackupService } from "@ValenceServer/backups/createBackupService";
+import { RESTORE_COMMAND } from "@ValenceServer/backups/RESTORE_COMMAND";
+import { createLibraryHealthReader } from "@ValenceServer/health/createLibraryHealthReader";
+import { createUpdateChecker } from "@ValenceServer/updates/createUpdateChecker";
+import { takeSnapshot } from "#dialect/takeSnapshot";
+import { SNAPSHOT_TOOL } from "#dialect/SNAPSHOT_TOOL";
+import { probeSnapshotTool } from "#dialect/probeSnapshotTool";
+import { createDatabaseHistoryService } from "@ValenceServer/history/createDatabaseHistoryService";
+import { createDatabaseDeviceNotes } from "@ValenceServer/devices/createDatabaseDeviceNotes";
+import { createAskingDevices } from "@ValenceServer/devices/createAskingDevices";
+import { brandsOf } from "@ValenceServer/web/brandsOf";
+import { deviceOfRequest } from "@ValenceServer/devices/deviceOfRequest";
+import { CALLER_HEADER } from "@ValenceServer/web/CALLER_HEADER";
+import { createDatabaseSignInStore } from "@ValenceServer/accounts/createDatabaseSignInStore";
+import { recordSignIn } from "@ValenceServer/accounts/recordSignIn";
+import { createDatabasePermissionService } from "@ValenceServer/auth/createDatabasePermissionService";
+import { followTheDownloads } from "@ValenceServer/downloads/followTheDownloads";
+import { createDownloadService } from "@ValenceServer/downloads/createDownloadService";
+import { createDatabaseReencodeService } from "@ValenceServer/reencode/createDatabaseReencodeService";
+import { createPreTranscodingService } from "@ValenceServer/preTranscoding/createPreTranscodingService";
+import { PRE_TRANSCODING_DEFAULTS } from "@ValenceContracts/schemas/PreTranscoding";
+import { keepingProfile } from "@ValenceServer/downloads/keepingProfile";
+import { watchADownload } from "@ValenceServer/downloads/watchADownload";
+import { readCertificatesAgain } from "@ValenceServer/library/readCertificatesAgain";
+import { stopPlayingOn } from "@ValenceServer/presence/stopPlayingOn";
+import { localTime } from "@ValenceServer/statistics/localTime";
+import { createDatabaseScreenTimeStore } from "@ValenceServer/screenTime/createDatabaseScreenTimeStore";
+import { createScreenTimeClock } from "@ValenceServer/screenTime/createScreenTimeClock";
+import { activityOf } from "@ValenceServer/screenTime/activityOf";
+import { createEpisodesHeard } from "@ValenceServer/screenTime/createEpisodesHeard";
+import { settleCookieSecurity } from "@ValenceServer/settings/settleCookieSecurity";
+import { readMediaFile } from "@ValenceServer/playback/readMediaFile";
+import { EVERY_APP_ALLOWED } from "@ValenceContracts/schemas/AllowedApps";
+import { readSessionFiles } from "@ValenceServer/playback/readSessionFiles";
+import { isANarrowedKey } from "@ValenceServer/realtime/isANarrowedKey";
+import { isASocketFromHere } from "@ValenceServer/realtime/isASocketFromHere";
+import { isStillSignedIn } from "@ValenceServer/auth/isStillSignedIn";
+import { createBetterAuthApiKeyService } from "@ValenceServer/auth/createBetterAuthApiKeyService";
+import { valenceUserAgent } from "@ValenceCore/network/valenceUserAgent";
+import { requestCatalogueOfAudiobook } from "@ValenceServer/requests/audible/requestCatalogueOfAudiobook";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
 
 const READS_THE_REQUESTS_CONSOLE_EVERY_MS = 10_000;
 
@@ -825,8 +825,8 @@ const SERVER_VERSION = readServerVersion({
   fromEnvironment: env.VALENCE_VERSION,
   readManifest: () =>
     readFileSync(
-      join(import.meta.dirname, '..', '..', '..', '.release-please-manifest.json'),
-      'utf8',
+      join(import.meta.dirname, "..", "..", "..", ".release-please-manifest.json"),
+      "utf8",
     ),
 });
 
@@ -841,7 +841,7 @@ await migrateDatabase({
   db,
   databaseUrl: env.DATABASE_URL,
   tls: connection.tls,
-  migrations: join(import.meta.dirname, '..', 'drizzle', DIALECT),
+  migrations: join(import.meta.dirname, "..", "drizzle", DIALECT),
   backups: {
     folder: env.BACKUP_DIR,
     keep: env.BACKUPS_KEPT,
@@ -857,34 +857,34 @@ const settings = createDatabaseSettingsStore({
   db,
   onFellBack: (fields) => {
     process.stderr.write(
-      `settings: could not read ${fields.join(', ')}, so the default is used until it is saved again; what was stored is kept\n`,
+      `settings: could not read ${fields.join(", ")}, so the default is used until it is saved again; what was stored is kept\n`,
     );
   },
   defaults: {
     trustedOrigins: env.TRUSTED_ORIGINS,
-    cookieSecure: env.COOKIE_SECURE ?? new URL(env.BETTER_AUTH_URL).protocol === 'https:',
+    cookieSecure: env.COOKIE_SECURE ?? new URL(env.BETTER_AUTH_URL).protocol === "https:",
     setupCompletedAt: null,
-    setupFlow: 'finished',
+    setupFlow: "finished",
     catalogueApiKey: env.CATALOGUE_API_KEY,
-    hardwareAccel: '',
+    hardwareAccel: "",
     spreadAcrossDevices: false,
     hardwareDevices: [],
-    whenDevicesFull: 'software',
-    previewQuality: 'high',
+    whenDevicesFull: "software",
+    previewQuality: "high",
     usesKeyframeThumbnails: false,
     showsProfilesBeforeSignIn: true,
     allowedApps: EVERY_APP_ALLOWED,
     seededJobTriggerKinds: [],
     seededRoleNames: [],
-    pushPublicKey: '',
-    pushPrivateKey: '',
+    pushPublicKey: "",
+    pushPrivateKey: "",
     usesPushRelay: false,
-    pushRelayServerId: '',
-    pushRelayCredential: '',
+    pushRelayServerId: "",
+    pushRelayCredential: "",
     pushRelayCredentialExpiresAt: null,
     mediaDigestReadTo: null,
-    jobsTimezone: '',
-    certificationRegion: 'GB',
+    jobsTimezone: "",
+    certificationRegion: "GB",
     fetchesCatalogueTrailers: false,
     playsCatalogueTrailers: false,
     showsCalendar: false,
@@ -895,14 +895,14 @@ const settings = createDatabaseSettingsStore({
     findsFaces: false,
     findsSongs: false,
     fetchesMusicDetails: false,
-    audioDbKey: '',
-    omdbKey: '',
-    fanartKey: '',
-    klipyKey: '',
-    lastFmKey: '',
-    youTubeKey: '',
-    hardcoverKey: '',
-    ownerAccountId: '',
+    audioDbKey: "",
+    omdbKey: "",
+    fanartKey: "",
+    klipyKey: "",
+    lastFmKey: "",
+    youTubeKey: "",
+    hardcoverKey: "",
+    ownerAccountId: "",
     splashscreenFile: null,
     libraryLocks: {},
     buckets: [],
@@ -913,7 +913,7 @@ const settings = createDatabaseSettingsStore({
     announcement: null,
     reencodesAwaitingReviewCap: 5,
     keepsDownloadsForDays: 14,
-    roundness: 'default',
+    roundness: "default",
     language: null,
     hiddenAlerts: [],
     preTranscoding: PRE_TRANSCODING_DEFAULTS,
@@ -923,7 +923,7 @@ const settings = createDatabaseSettingsStore({
     subtitles: SUBTITLE_DEFAULTS,
     pluginTrustedKeys: [],
     telemetryEnabled: false,
-    telemetryInstallId: '',
+    telemetryInstallId: "",
     linking: LINK_SETTINGS_DEFAULTS,
     chapters: CHAPTER_SETTINGS_DEFAULTS,
     preRoll: PRE_ROLL_DEFAULTS,
@@ -936,7 +936,7 @@ const settleOwnershipOnce = async (): Promise<void> => {
   const administrators = await db
     .select({ id: user.id, createdAt: user.createdAt })
     .from(user)
-    .where(eq(user.role, 'admin'));
+    .where(eq(user.role, "admin"));
 
   const owner = settleTheOwner(ownerAccountId, administrators);
 
@@ -946,7 +946,7 @@ const settleOwnershipOnce = async (): Promise<void> => {
 
   await settings.write({ ownerAccountId: owner });
 
-  log.info('auth', `this server is owned by ${owner}`);
+  log.info("auth", `this server is owned by ${owner}`);
 };
 
 await settleOwnershipOnce();
@@ -979,7 +979,7 @@ const deviceNotes = createDatabaseDeviceNotes(db);
 const askingDevices = createAskingDevices();
 const statisticsService = createDatabaseStatisticsService(db);
 const auditService = withAuditNews(createDatabaseAuditService(db), () => {
-  realtime.publish('audit', { changed: true }, { kind: 'everyone' });
+  realtime.publish("audit", { changed: true }, { kind: "everyone" });
 });
 const backupService = createBackupService({
   folder: env.BACKUP_DIR,
@@ -1040,8 +1040,8 @@ const auth = createAuth({
       .limit(1);
 
     void events.publish({
-      event: 'account.created',
-      data: { accountId: userId, name: made?.name ?? t('common.somebody') },
+      event: "account.created",
+      data: { accountId: userId, name: made?.name ?? t("common.somebody") },
     });
   },
   onUserChanged: () => {
@@ -1064,17 +1064,17 @@ const auth = createAuth({
         await events.publish(occurrence);
       }
     })().catch((error: Error) => {
-      log.warn('auth', `a sign-in was not announced: ${error.message}`);
+      log.warn("auth", `a sign-in was not announced: ${error.message}`);
     });
 
     if (audited !== null) {
       const recording =
-        audited.action === 'auth.signInFailed'
+        audited.action === "auth.signInFailed"
           ? { foldWithinMs: FAILED_SIGN_IN_FOLD_WITHIN_MS }
           : {};
 
       void auditService.record(audited, recording).catch((error) => {
-        log.warn('auth', `a sign-in was not written to the audit log: ${String(error)}`);
+        log.warn("auth", `a sign-in was not written to the audit log: ${String(error)}`);
       });
     }
   },
@@ -1090,7 +1090,7 @@ const auth = createAuth({
     await deviceNotes
       .note(sessionId, { deviceId, identity, at: new Date() })
       .catch((error: Error) => {
-        log.warn('auth', `could not note which device signed in: ${error.message}`);
+        log.warn("auth", `could not note which device signed in: ${error.message}`);
       });
   },
   onSessionEnded: (sessionId) => {
@@ -1106,14 +1106,14 @@ const auth = createAuth({
     await auditService
       .record({
         actorId: userId,
-        actorName: account?.name ?? '',
-        action: 'auth.signedOut',
+        actorName: account?.name ?? "",
+        action: "auth.signedOut",
         target: account?.name ?? null,
         address,
         userAgent,
       })
       .catch((error) => {
-        log.warn('auth', `a sign-out was not written to the audit log: ${String(error)}`);
+        log.warn("auth", `a sign-out was not written to the audit log: ${String(error)}`);
       });
   },
   onSignedIn: async (userId, at) => {
@@ -1229,7 +1229,7 @@ const log = createLogger({
   schedule: createRealtimeClock(),
   writeLine: (line, level) => {
     theConsole.asOwn(() => {
-      if (level === 'error' || level === 'warn') {
+      if (level === "error" || level === "warn") {
         process.stderr.write(line);
 
         return;
@@ -1239,7 +1239,7 @@ const log = createLogger({
     });
 
     hearConsole = (line, stream) => {
-      log[stream === 'stderr' ? 'warn' : 'info']('console', line, { isQuiet: true });
+      log[stream === "stderr" ? "warn" : "info"]("console", line, { isQuiet: true });
     };
   },
   windowMs: LOG_WINDOW_MS,
@@ -1247,7 +1247,7 @@ const log = createLogger({
   dedupeWindowMs: LOG_DEDUPE_WINDOW_MS,
   ambient: () => logScope.current(),
   onRecord: (record) => {
-    realtime.publish('logs', asJsonLog(record), { kind: 'everyone' });
+    realtime.publish("logs", asJsonLog(record), { kind: "everyone" });
   },
 });
 
@@ -1261,9 +1261,9 @@ const setupCodeNotice = createSetupCodeNotice({
   log,
 });
 
-process.on('unhandledRejection', (reason) => {
+process.on("unhandledRejection", (reason) => {
   log.error(
-    'server',
+    "server",
     `nothing was waiting to hear that this failed, so it is only logged: ${reason instanceof Error ? (reason.stack ?? reason.message) : String(reason)}`,
   );
 });
@@ -1276,7 +1276,7 @@ const emailService = createEmailService({
 });
 
 const fetchedSubtitles = createFetchedSubtitleStore(
-  env.SUBTITLE_DIR ?? join(dirname(env.PROFILE_IMAGE_DIR), 'subtitles'),
+  env.SUBTITLE_DIR ?? join(dirname(env.PROFILE_IMAGE_DIR), "subtitles"),
 );
 
 const subtitleFinder = createSubtitleFinder({
@@ -1291,7 +1291,7 @@ const subtitleFinder = createSubtitleFinder({
 
     const answer = await requestsClient.filedOrigins([path]);
 
-    return answer.kind === 'answered' ? (answer.value[path]?.release ?? null) : null;
+    return answer.kind === "answered" ? (answer.value[path]?.release ?? null) : null;
   },
 });
 
@@ -1299,7 +1299,7 @@ const requestPasswordReset = createPasswordResetRequests({
   findAccount: (ask) => findResetAccount(db, ask),
   request: async (email, redirectTo) => {
     await auth.api.requestPasswordReset({ body: { email, redirectTo } }).catch((error) => {
-      log.warn('auth', `password reset could not be asked for: ${String(error)}`);
+      log.warn("auth", `password reset could not be asked for: ${String(error)}`);
     });
   },
 });
@@ -1354,7 +1354,7 @@ const describeViewing = async (viewing: PresenceViewing): Promise<ViewingData | 
   const shelf = (await libraryService.list(asTheServer)).find((one) => one.id === item.libraryId);
   const kind = mediaKindOf(
     { seriesTitle: item.metadata.seriesTitle ?? null },
-    shelf?.kind ?? 'movies',
+    shelf?.kind ?? "movies",
   );
 
   return {
@@ -1371,14 +1371,14 @@ const describeViewing = async (viewing: PresenceViewing): Promise<ViewingData | 
       seasonNumber: item.metadata.seasonNumber ?? null,
       episodeNumber: item.metadata.episodeNumber ?? null,
       year: item.year ?? null,
-      posterUrl: await libraryService.readArtworkUrl(viewing.mediaId, 'poster'),
+      posterUrl: await libraryService.readArtworkUrl(viewing.mediaId, "poster"),
       libraryId: item.libraryId,
-      libraryName: shelf?.name ?? t('common.aLibrary'),
+      libraryName: shelf?.name ?? t("common.aLibrary"),
       overview: item.metadata.overview ?? null,
       durationSeconds: item.durationSeconds,
       genres: item.metadata.genres ?? [],
       rating: item.metadata.rating ?? null,
-      quality: kind === 'song' ? null : describeQuality(item.width, item.height, item.videoRange),
+      quality: kind === "song" ? null : describeQuality(item.width, item.height, item.videoRange),
     },
     deviceLabel: viewing.deviceLabel,
     clientLabel: viewing.clientLabel,
@@ -1417,7 +1417,7 @@ const describeListening = async ({
     fromServer: null,
     item: {
       itemId: track.id,
-      kind: 'song',
+      kind: "song",
       title: track.title,
       seriesTitle: null,
       seasonNumber: null,
@@ -1425,7 +1425,7 @@ const describeListening = async ({
       year: null,
       posterUrl: null,
       libraryId: track.libraryId,
-      libraryName: shelf?.name ?? t('common.aLibrary'),
+      libraryName: shelf?.name ?? t("common.aLibrary"),
       overview: null,
       durationSeconds: track.durationSeconds,
       genres: [],
@@ -1435,7 +1435,7 @@ const describeListening = async ({
     deviceLabel: device.deviceLabel,
     clientLabel: device.clientLabel,
     // oxlint-disable-next-line valence/no-hard-coded-strings -- a playback mode a subscriber matches on, not words a person reads
-    mode: listening.delivery === 'encoded' ? 'Transcode' : 'DirectPlay',
+    mode: listening.delivery === "encoded" ? "Transcode" : "DirectPlay",
   };
 };
 
@@ -1465,12 +1465,12 @@ const sessions = createSessionWatch({
   now: () => Date.now(),
   onStarted: (session) => {
     void describeSession(session).then((described) => {
-      void events.publish({ event: 'session.started', data: described });
+      void events.publish({ event: "session.started", data: described });
     });
   },
   onEnded: ({ lastedSeconds, ...session }) => {
     void describeSession(session).then((described) => {
-      void events.publish({ event: 'session.ended', data: { ...described, lastedSeconds } });
+      void events.publish({ event: "session.ended", data: { ...described, lastedSeconds } });
     });
   },
 });
@@ -1497,7 +1497,7 @@ const tellPluginsOfPlaying = (
  */
 const pluginsHearPlays = <Report>(
   itemOf: (report: Report) => string,
-): Pick<PlayWatchers<Report>, 'onPaused' | 'onResumed' | 'onProgress'> => {
+): Pick<PlayWatchers<Report>, "onPaused" | "onResumed" | "onProgress"> => {
   const tell =
     (topic: PlaybackMoment) =>
     ({ device, report }: Play<Report>, reached: Reached): void => {
@@ -1513,26 +1513,26 @@ const pluginsHearPlays = <Report>(
     };
 
   return {
-    onPaused: tell('playback.paused'),
-    onResumed: tell('playback.resumed'),
-    onProgress: tell('playback.progress'),
+    onPaused: tell("playback.paused"),
+    onResumed: tell("playback.resumed"),
+    onProgress: tell("playback.progress"),
   };
 };
 
 const presence = createPresenceService({
   onPlaybackPaused: (viewing) => {
-    tellPluginsOfPlaying('playback.paused', viewing);
+    tellPluginsOfPlaying("playback.paused", viewing);
   },
   onPlaybackResumed: (viewing) => {
-    tellPluginsOfPlaying('playback.resumed', viewing);
+    tellPluginsOfPlaying("playback.resumed", viewing);
   },
   onPlaybackProgress: (viewing) => {
-    tellPluginsOfPlaying('playback.progress', viewing);
+    tellPluginsOfPlaying("playback.progress", viewing);
   },
   onPlaybackStarted: (viewing) => {
     void describeViewing(viewing).then((described) => {
       if (described !== null) {
-        void events.publish({ event: 'playback.started', data: described });
+        void events.publish({ event: "playback.started", data: described });
       }
     });
   },
@@ -1540,7 +1540,7 @@ const presence = createPresenceService({
     void describeViewing(viewing).then((described) => {
       if (described !== null) {
         void events.publish({
-          event: 'playback.stopped',
+          event: "playback.stopped",
           data: {
             ...described,
             positionSeconds: viewing.positionSeconds,
@@ -1559,17 +1559,17 @@ const presence = createPresenceService({
 });
 
 presence.watch(() => {
-  realtime.publish('sessions', { changed: true }, { kind: 'everyone' });
+  realtime.publish("sessions", { changed: true }, { kind: "everyone" });
 });
 
 const permissions = watchPermissionChanges(storedPermissions, {
   accountChanged: (userId) => {
     void realtime.recheck(userId);
-    realtime.publish('profile', { changed: true }, { kind: 'accounts', accountIds: [userId] });
+    realtime.publish("profile", { changed: true }, { kind: "accounts", accountIds: [userId] });
   },
   everyoneChanged: () => {
     void realtime.recheckAll();
-    realtime.publish('profile', { changed: true }, { kind: 'everyone' });
+    realtime.publish("profile", { changed: true }, { kind: "everyone" });
   },
 });
 
@@ -1606,13 +1606,13 @@ const promoteToAdmin = async (email: string): Promise<string | null> => {
   const promoted = await db.transaction(async (transaction) => {
     const matching = sql`lower(${user.email}) = lower(${email})`;
 
-    await transaction.update(user).set({ role: 'admin' }).where(matching);
+    await transaction.update(user).set({ role: "admin" }).where(matching);
 
     return transaction.select({ id: user.id }).from(user).where(matching);
   });
 
   if (promoted.length === 0) {
-    log.warn('auth', `no account at ${email} to make an administrator`);
+    log.warn("auth", `no account at ${email} to make an administrator`);
 
     return null;
   }
@@ -1622,7 +1622,7 @@ const promoteToAdmin = async (email: string): Promise<string | null> => {
   );
 
   if (administrator === undefined) {
-    log.warn('auth', 'there is no Administrator role to give');
+    log.warn("auth", "there is no Administrator role to give");
 
     return promoted[0]?.id ?? null;
   }
@@ -1634,7 +1634,7 @@ const promoteToAdmin = async (email: string): Promise<string | null> => {
   return promoted[0]?.id ?? null;
 };
 await movePhotographsOnce({
-  from: join(env.IMAGE_CACHE_DIR, 'profiles'),
+  from: join(env.IMAGE_CACHE_DIR, "profiles"),
   to: env.PROFILE_IMAGE_DIR,
   files: {
     list: async (directory) => {
@@ -1649,7 +1649,7 @@ await movePhotographsOnce({
     move: moveFile,
   },
   onProblem: (name, reason) => {
-    log.error('server', `profiles: ${name} could not be moved — ${reason.message}`);
+    log.error("server", `profiles: ${name} could not be moved — ${reason.message}`);
   },
 });
 
@@ -1666,8 +1666,8 @@ const upgradedFaces = await upgradeFaces(
         .from(viewerProfile)
     ).map((row) => ({
       photoPath: row.photoPath,
-      frame: row.look?.kind === 'photo' ? row.look.frame : null,
-      tone: toneOfFilter(row.look?.kind === 'photo' ? row.look.filter : undefined),
+      frame: row.look?.kind === "photo" ? row.look.frame : null,
+      tone: toneOfFilter(row.look?.kind === "photo" ? row.look.filter : undefined),
     })),
     ...(
       await db
@@ -1679,7 +1679,7 @@ const upgradedFaces = await upgradeFaces(
   ),
   (name, reason) => {
     log.error(
-      'server',
+      "server",
       `profiles: ${name} could not be read, so it will not be shown until a new picture is uploaded — ${reason.message}`,
     );
   },
@@ -1693,26 +1693,26 @@ void Promise.all([
     const coloured = profiles + accounts;
 
     if (coloured > 0) {
-      log.info('server', `profiles: ${coloured.toString()} colour(s) taken from their pictures`);
+      log.info("server", `profiles: ${coloured.toString()} colour(s) taken from their pictures`);
     }
   })
   .catch((error: Error) => {
     log.warn(
-      'server',
+      "server",
       `profiles: colours could not be taken from their pictures — ${error.message}`,
     );
   });
 
 if (upgradedFaces.moved + upgradedFaces.processed > 0) {
   log.info(
-    'server',
+    "server",
     `profiles: ${upgradedFaces.moved.toString()} picture(s) kept as originals, ${upgradedFaces.processed.toString()} processed`,
   );
 }
 
-const collectionArtworkDir = join(env.PROFILE_IMAGE_DIR, '..', 'collections');
+const collectionArtworkDir = join(env.PROFILE_IMAGE_DIR, "..", "collections");
 
-const playlistArtworkDir = join(env.PROFILE_IMAGE_DIR, '..', 'playlists');
+const playlistArtworkDir = join(env.PROFILE_IMAGE_DIR, "..", "playlists");
 
 const keptSettings = await settings.read();
 
@@ -1745,12 +1745,12 @@ const keptUploads = [
 
 for (const { directory, pictures } of keptUploads) {
   const upgraded = await upgradePictures(directory, pictures, (name, reason) => {
-    log.error('server', `pictures: ${name} could not be cleaned — ${reason.message}`);
+    log.error("server", `pictures: ${name} could not be cleaned — ${reason.message}`);
   });
 
   if (upgraded.moved + upgraded.processed > 0) {
     log.info(
-      'server',
+      "server",
       `pictures: ${upgraded.moved.toString()} upload(s) in ${directory} kept as originals, ${upgraded.processed.toString()} cleaned`,
     );
   }
@@ -1763,7 +1763,7 @@ const brandLogo = createFilePictureStore({
   keep: async (file) => {
     await settings.write({ brandLogoFile: file });
   },
-  prefix: 'brand-logo',
+  prefix: "brand-logo",
   address: brandLogoAddress,
   limits: BRAND_LOGO_LIMITS,
 });
@@ -1798,11 +1798,11 @@ const matchBookCovers = (libraryId?: string): void => {
     .matchCovers(libraryId)
     .then((matched) => {
       if (matched > 0) {
-        log.info('catalogue', `matched ${matched.toString()} covers on Open Library`);
+        log.info("catalogue", `matched ${matched.toString()} covers on Open Library`);
       }
     })
     .catch((error: Error) => {
-      log.warn('catalogue', `matching covers on Open Library failed: ${error.message}`);
+      log.warn("catalogue", `matching covers on Open Library failed: ${error.message}`);
     });
 };
 
@@ -1831,7 +1831,7 @@ const streamedFilms = createDatabaseStreamedFilms(db);
  */
 const startedPlugins = (): PluginService => {
   if (running.plugins === null) {
-    throw new MessageError(toMessage('server.main.pluginsHaveNotStartedYet'));
+    throw new MessageError(toMessage("server.main.pluginsHaveNotStartedYet"));
   }
 
   return running.plugins;
@@ -1843,12 +1843,12 @@ const streamedLinks = createStreamedLinks({
   titleOf: async (mediaItemId) => {
     const path = await streamedFilms.pathOf(mediaItemId);
     const tmdbId = path === null ? null : readStreamedPath(path);
-    const described = tmdbId === null ? null : await describeForRequest(tmdbId, 'film');
+    const described = tmdbId === null ? null : await describeForRequest(tmdbId, "film");
 
     return tmdbId === null || described === null
       ? null
       : {
-          kind: 'film',
+          kind: "film",
           catalogueId: tmdbId.toString(),
           tmdbId: tmdbId.toString(),
           imdbId: described.imdbId ?? null,
@@ -1893,7 +1893,7 @@ const transcoder = withStreamedInputs(
 const TELEMETRY_AFTER_START_SECONDS = 300;
 
 const databaseKind = readDatabaseKind(env.DATABASE_URL, connection.tls).catch(
-  (): 'postgres' | 'mysql' => DIALECT,
+  (): "postgres" | "mysql" => DIALECT,
 );
 
 const telemetry = createTelemetryService({
@@ -1905,7 +1905,7 @@ const telemetry = createTelemetryService({
     installMethod: () =>
       detectInstallMethod({
         exists: (path) => existsSync(path),
-        readFile: (path) => readFileSync(path, 'utf8'),
+        readFile: (path) => readFileSync(path, "utf8"),
         nodeEnv: env.NODE_ENV,
       }),
     os: () => ({ platform: platform(), release: release(), arch: arch() }),
@@ -1917,11 +1917,11 @@ const telemetry = createTelemetryService({
   database: () => databaseKind,
   library: () => countTelemetryLibrary(db),
   log: (line) => {
-    log.info('server', line);
+    log.info("server", line);
   },
 });
 
-const musicArtworkDir = join(env.IMAGE_CACHE_DIR, 'music');
+const musicArtworkDir = join(env.IMAGE_CACHE_DIR, "music");
 
 const musicLibrary = createDatabaseMusicService(db);
 
@@ -1929,9 +1929,9 @@ const musicStore = createDatabaseMusicStore(db);
 
 const musicArtwork = createMusicArtwork(musicArtworkDir);
 
-const AUDIO_DB_FREE_KEY = '123';
+const AUDIO_DB_FREE_KEY = "123";
 
-const diskAnswers = createDiskAnswers(join(env.IMAGE_CACHE_DIR, 'answers'));
+const diskAnswers = createDiskAnswers(join(env.IMAGE_CACHE_DIR, "answers"));
 
 const APPLE_CATALOGUE_KEPT_MS = 6 * 60 * 60 * 1000;
 
@@ -1952,8 +1952,8 @@ const appleKeptWeb = keepCatalogueAnswers(
     userAgent: valenceUserAgent(SERVER_VERSION, true),
     musicBrainzServer: () =>
       musicBrainzServerHeld.get(
-        'musicbrainz',
-        'server',
+        "musicbrainz",
+        "server",
         async () => (await settings.read()).musicBrainz,
       ),
     onMirrorHeard: (server, isReachable) => {
@@ -1962,10 +1962,10 @@ const appleKeptWeb = keepCatalogueAnswers(
       }
 
       if (isReachable) {
-        log.info('music', `your MusicBrainz server at ${server.address} answers again`);
+        log.info("music", `your MusicBrainz server at ${server.address} answers again`);
       } else {
         log.warn(
-          'music',
+          "music",
           server.fallsBack
             ? `your MusicBrainz server at ${server.address} could not be reached, so musicbrainz.org is asked instead; it is tried again every minute`
             : `your MusicBrainz server at ${server.address} could not be reached, and musicbrainz.org may not be asked instead`,
@@ -1974,28 +1974,28 @@ const appleKeptWeb = keepCatalogueAnswers(
     },
     onLongWait: (host, waitedMs, ahead, level) => {
       log.warn(
-        'music',
+        "music",
         `a ${level} lookup at ${host} waited ${Math.round(waitedMs / 1000).toString()} s for its turn, with ${ahead.toString()} queued ahead of it`,
       );
     },
     spacingMs: {
-      'musicbrainz.org': 1000,
-      'coverartarchive.org': 250,
-      'www.theaudiodb.com': 2100,
-      'webservice.fanart.tv': 250,
-      'flagcdn.com': 250,
-      'upload.wikimedia.org': 250,
-      'lrclib.net': 250,
-      'api.deezer.com': 110,
-      'api.listenbrainz.org': 1000,
-      'ws.audioscrobbler.com': 250,
-      'openlibrary.org': 1000,
-      'covers.openlibrary.org': 250,
-      'itunes.apple.com': 3000,
-      'music.apple.com': 1000,
-      'www.wikidata.org': 250,
-      'en.wikipedia.org': 250,
-      'graphql.anilist.co': 2100,
+      "musicbrainz.org": 1000,
+      "coverartarchive.org": 250,
+      "www.theaudiodb.com": 2100,
+      "webservice.fanart.tv": 250,
+      "flagcdn.com": 250,
+      "upload.wikimedia.org": 250,
+      "lrclib.net": 250,
+      "api.deezer.com": 110,
+      "api.listenbrainz.org": 1000,
+      "ws.audioscrobbler.com": 250,
+      "openlibrary.org": 1000,
+      "covers.openlibrary.org": 250,
+      "itunes.apple.com": 3000,
+      "music.apple.com": 1000,
+      "www.wikidata.org": 250,
+      "en.wikipedia.org": 250,
+      "graphql.anilist.co": 2100,
     },
   }),
   {
@@ -2017,7 +2017,7 @@ const musicWebNow = musicWeb.urgent ?? musicWeb;
 
 const askedWeb = createMusicWeb({
   userAgent: valenceUserAgent(SERVER_VERSION, true),
-  spacingMs: { 'openlibrary.org': 1000, 'covers.openlibrary.org': 250 },
+  spacingMs: { "openlibrary.org": 1000, "covers.openlibrary.org": 250 },
 });
 
 /**
@@ -2046,14 +2046,14 @@ const lookUpMusic = async (libraryId: string, jobId: string, isAgain: boolean): 
     store: musicStore,
     web: musicWeb,
     artwork: musicArtwork,
-    audioDbKey: current.audioDbKey === '' ? AUDIO_DB_FREE_KEY : current.audioDbKey,
+    audioDbKey: current.audioDbKey === "" ? AUDIO_DB_FREE_KEY : current.audioDbKey,
     fanartKey: current.fanartKey,
     looksUpArtwork: shelf?.looksUpArtwork ?? true,
     isAgain,
     onProgress: (done, total) => {
       jobs.reportProgress(
         jobId,
-        toMessage('server.main.doneOfTotalLookedUp', {
+        toMessage("server.main.doneOfTotalLookedUp", {
           done: done.toString(),
           total: total.toString(),
         }),
@@ -2065,7 +2065,7 @@ const lookUpMusic = async (libraryId: string, jobId: string, isAgain: boolean): 
   });
 
   log.info(
-    'scanner',
+    "scanner",
     `music looked up on the web: ${found.covers.toString()} covers, ${found.pictures.toString()} photographs, ${found.videos.toString()} videos, ${found.lyrics.toString()} lyrics`,
   );
 };
@@ -2098,7 +2098,7 @@ const describeBookListening = async ({
     fromServer: null,
     item: {
       itemId: heard.id,
-      kind: 'book',
+      kind: "book",
       title: heard.title,
       seriesTitle: null,
       seasonNumber: null,
@@ -2106,7 +2106,7 @@ const describeBookListening = async ({
       year: heard.year,
       posterUrl: heard.posterUrl ?? null,
       libraryId: heard.libraryId,
-      libraryName: shelf?.name ?? t('common.aLibrary'),
+      libraryName: shelf?.name ?? t("common.aLibrary"),
       overview: heard.overview,
       durationSeconds: report.durationSeconds,
       genres: heard.genres ?? [],
@@ -2115,7 +2115,7 @@ const describeBookListening = async ({
     },
     deviceLabel: device.deviceLabel,
     clientLabel: device.clientLabel,
-    mode: 'DirectPlay',
+    mode: "DirectPlay",
   };
 };
 
@@ -2124,7 +2124,7 @@ const inTurnPerDevice = createQueuePerKey();
 const bookDevices = createBookDevices({
   presence,
   onChanged: () => {
-    realtime.publish('sessions', { changed: true }, { kind: 'everyone' });
+    realtime.publish("sessions", { changed: true }, { kind: "everyone" });
   },
   plays: {
     now: () => Date.now(),
@@ -2134,7 +2134,7 @@ const bookDevices = createBookDevices({
         const described = await describeBookListening(play);
 
         if (described !== null) {
-          await events.publish({ event: 'playback.started', data: described });
+          await events.publish({ event: "playback.started", data: described });
         }
       });
     },
@@ -2143,7 +2143,7 @@ const bookDevices = createBookDevices({
         const described = await describeBookListening(play);
 
         if (described !== null) {
-          await events.publish({ event: 'playback.stopped', data: { ...described, ...reached } });
+          await events.publish({ event: "playback.stopped", data: { ...described, ...reached } });
         }
       });
     },
@@ -2154,15 +2154,15 @@ const videoDevices = createVideoDevices({
   presence,
   onChanged: (accountId) => {
     realtime.publish(
-      'playback',
-      { kind: 'videoDevicesChanged' },
-      { kind: 'accounts', accountIds: [accountId] },
+      "playback",
+      { kind: "videoDevicesChanged" },
+      { kind: "accounts", accountIds: [accountId] },
     );
   },
 });
 
 const cataloguePictureCache = createImageCache({
-  directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'pictures'),
+  directory: join(env.IMAGE_CACHE_DIR, "music-catalogue", "pictures"),
 });
 
 const musicPlays = createDatabaseMusicPlays(db);
@@ -2175,28 +2175,28 @@ const musicPlaylists = createDatabasePlaylistService(db, musicLibrary, playlistA
 const appleTold = createAppleTold(diskAnswers);
 
 const cataloguePictures = createCataloguePictures({
-  directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'found'),
+  directory: join(env.IMAGE_CACHE_DIR, "music-catalogue", "found"),
   appleArtistIdOf: (name) => appleTold.artistIdOf(name),
   web: musicWeb.soon ?? musicWeb,
   readImage: (url) => cataloguePictureCache.read(url),
 });
 
 const flagCovers = createFlagCovers({
-  directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'flags'),
+  directory: join(env.IMAGE_CACHE_DIR, "music-catalogue", "flags"),
   web: musicWeb.soon ?? musicWeb,
   onMade: (country) => {
-    log.info('music', `chart covers: drew the tiled flag for ${country}`);
+    log.info("music", `chart covers: drew the tiled flag for ${country}`);
   },
 });
 
 const cityPictures = createCityPictures({
-  directory: join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'cities'),
+  directory: join(env.IMAGE_CACHE_DIR, "music-catalogue", "cities"),
   web: musicWeb.soon ?? musicWeb,
   onMade: (place, address) => {
-    log.info('music', `chart covers: kept a photograph of ${place} from ${address}`);
+    log.info("music", `chart covers: kept a photograph of ${place} from ${address}`);
   },
   onMissing: (place) => {
-    log.warn('music', `chart covers: Wikipedia has no photograph of ${place}`);
+    log.warn("music", `chart covers: Wikipedia has no photograph of ${place}`);
   },
 });
 
@@ -2213,7 +2213,7 @@ const chartPicture = async (chart: {
 }): Promise<Uint8Array | null> =>
   chart.isCity
     ? cityPictures.read(chart.place).catch(() => null)
-    : flagCovers.read(chart.country ?? 'GL').catch(() => null);
+    : flagCovers.read(chart.country ?? "GL").catch(() => null);
 
 const SONG_PREVIEWS_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -2231,21 +2231,21 @@ const pictureLeadOf = async (title: string, list: ImportedList): Promise<string 
   const leads = leadArtistsOf(list, LEADS_TRIED);
 
   if (leads[0] === undefined) {
-    log.warn('music', `catalogue playlists: found no main artist for "${title}"`);
+    log.warn("music", `catalogue playlists: found no main artist for "${title}"`);
 
     return null;
   }
 
   for (const lead of leads) {
     if ((await cataloguePictures.artistPicture(lead, null).catch(() => null)) !== null) {
-      log.info('music', `catalogue playlists: "${title}" is led by ${lead}`);
+      log.info("music", `catalogue playlists: "${title}" is led by ${lead}`);
 
       return lead;
     }
   }
 
   log.warn(
-    'music',
+    "music",
     `catalogue playlists: found no photograph of any of the main artists of "${title}"`,
   );
 
@@ -2282,7 +2282,7 @@ const songPreviews = createSongPreviews({
   searchWeb: musicWeb,
   kept: createAnswerKeeper<SongFound | null>(SONG_PREVIEWS_KEPT_MS, {
     stored: {
-      answers: answersUnder('deezer-songs-matched', diskAnswers),
+      answers: answersUnder("deezer-songs-matched", diskAnswers),
       schema: SongFoundSchema.nullable(),
       livesForMs: SONG_PREVIEWS_KEPT_MS,
     },
@@ -2363,7 +2363,7 @@ const readTopSongs = async (viewer: Viewer, artist: string): Promise<ArtistTopSo
         song.album === null
           ? null
           : missingCoverUrl({ releaseId: null, title: song.album, artist, type: song.albumType }),
-      track: trackOf.get(found[at] ?? '') ?? null,
+      track: trackOf.get(found[at] ?? "") ?? null,
     })),
   };
 };
@@ -2377,13 +2377,13 @@ const musicServices: MusicServices = {
     music: musicLibrary,
     plays: musicPlays,
     onMade: (profileId, made) => {
-      log.info('music', `mixes: made ${made.toString()} mixes for profile ${profileId}`);
+      log.info("music", `mixes: made ${made.toString()} mixes for profile ${profileId}`);
     },
     onSuggested: (accountId, profileId) => {
       realtime.publish(
-        'playback',
-        { kind: 'mixesReady', profileId },
-        { kind: 'accounts', accountIds: [accountId] },
+        "playback",
+        { kind: "mixesReady", profileId },
+        { kind: "accounts", accountIds: [accountId] },
       );
     },
     household: async (accountId) =>
@@ -2403,7 +2403,7 @@ const musicServices: MusicServices = {
           related: async (artist) => {
             const { lastFmKey } = await settings.read();
 
-            return lastFmKey === ''
+            return lastFmKey === ""
               ? (await readDeezerRelatedArtists(musicWeb, artist.id, DEEZER_RELATED)).map(
                   (one) => one.name,
                 )
@@ -2414,7 +2414,7 @@ const musicServices: MusicServices = {
           genreSongs: async (appleGenre) => {
             const country = (await settings.read()).certificationRegion.toLowerCase();
 
-            return (await readAppleChart(musicWeb, country, appleGenre, 'songs')).map((song) => ({
+            return (await readAppleChart(musicWeb, country, appleGenre, "songs")).map((song) => ({
               title: song.title,
               artist: song.artist,
               album: song.album,
@@ -2426,7 +2426,7 @@ const musicServices: MusicServices = {
             (await discovery.musicReleases())
               .filter((release) => release.isOut)
               .map((release) => ({
-                artist: release.title.subtitle ?? '',
+                artist: release.title.subtitle ?? "",
                 title: release.title.title,
               })),
         },
@@ -2436,16 +2436,16 @@ const musicServices: MusicServices = {
     readApple: (country) => readAppleEditorsShelves(musicWebNow, country),
     readDeezer: () => readDeezerEditorsShelf(musicWebNow, EDITORS_PLAYLISTS),
     readCountry: async () => (await settings.read()).certificationRegion,
-    file: createEditorsShelvesFile(join(env.IMAGE_CACHE_DIR, 'music-catalogue', 'editors.json')),
+    file: createEditorsShelvesFile(join(env.IMAGE_CACHE_DIR, "music-catalogue", "editors.json")),
     onRead: (shelves, playlists) => {
       log.info(
-        'music',
+        "music",
         `catalogue playlists: read ${shelves.toString()} rows of ${playlists.toString()} playlists`,
       );
     },
     readLeadArtist: async (playlist) => {
       const list =
-        playlist.source === 'apple'
+        playlist.source === "apple"
           ? learnCoversOf(await readApplePlaylist(musicWeb.soon ?? musicWeb, playlist.url))
           : await readDeezerPlaylist(musicWeb.soon ?? musicWeb, playlist.url);
 
@@ -2469,7 +2469,7 @@ const musicServices: MusicServices = {
     readAlbums: async (musicBrainzId) =>
       (
         await described.keep(`artist:${musicBrainzId}`, () =>
-          describeMusicForRequest(musicBrainzId, 'artist', ALBUM_PAGES_SHOWN),
+          describeMusicForRequest(musicBrainzId, "artist", ALBUM_PAGES_SHOWN),
         )
       )?.albums ?? null,
     readBio: async (musicBrainzId) =>
@@ -2492,7 +2492,7 @@ const musicServices: MusicServices = {
     store: createDatabasePlaylistImportStore(db),
     listenBrainz: (user) => readListenBrainzPlaylists(musicWebNow, user),
     coverOf: async (source) => {
-      if (source.kind !== 'apple' && source.kind !== 'deezer') {
+      if (source.kind !== "apple" && source.kind !== "deezer") {
         return null;
       }
 
@@ -2505,7 +2505,7 @@ const musicServices: MusicServices = {
       if (shown.chart !== null) {
         const picture = await chartPicture(shown.chart);
 
-        return picture === null ? null : { body: picture, contentType: 'image/jpeg' };
+        return picture === null ? null : { body: picture, contentType: "image/jpeg" };
       }
 
       const face =
@@ -2518,19 +2518,19 @@ const musicServices: MusicServices = {
         : { body: new Uint8Array(face.body), contentType: face.contentType };
     },
     read: async (source) => {
-      if (source.kind === 'file') {
+      if (source.kind === "file") {
         return readPlaylistFile(source.fileName, source.text);
       }
 
-      if (source.kind === 'listenbrainz') {
+      if (source.kind === "listenbrainz") {
         return readListenBrainzPlaylist(musicWebNow, source.playlistId);
       }
 
-      if (source.kind === 'spotify') {
+      if (source.kind === "spotify") {
         return readSpotifyPlaylist(musicWebNow, source.url);
       }
 
-      if (source.kind === 'apple') {
+      if (source.kind === "apple") {
         return cataloguePictures.whileListRead(
           (async () => {
             const list = learnCoversOf(await readApplePlaylist(musicWebNow, source.url));
@@ -2546,7 +2546,7 @@ const musicServices: MusicServices = {
         );
       }
 
-      if (source.kind === 'deezer') {
+      if (source.kind === "deezer") {
         const list = await readDeezerPlaylist(musicWebNow, source.url);
 
         if (list !== null) {
@@ -2558,14 +2558,14 @@ const musicServices: MusicServices = {
 
       const { lastFmKey, youTubeKey } = await settings.read();
 
-      if (source.kind === 'youtube') {
-        return youTubeKey === ''
-          ? 'noKey'
+      if (source.kind === "youtube") {
+        return youTubeKey === ""
+          ? "noKey"
           : readYouTubePlaylist(musicWebNow, youTubeKey, source.url);
       }
 
-      return lastFmKey === ''
-        ? 'noKey'
+      return lastFmKey === ""
+        ? "noKey"
         : readLastFmTracks(musicWebNow, lastFmKey, source.user, source.list);
     },
   }),
@@ -2573,11 +2573,11 @@ const musicServices: MusicServices = {
     presence,
     onChanged: (accountId) => {
       realtime.publish(
-        'playback',
-        { kind: 'musicDevicesChanged' },
-        { kind: 'accounts', accountIds: [accountId] },
+        "playback",
+        { kind: "musicDevicesChanged" },
+        { kind: "accounts", accountIds: [accountId] },
       );
-      realtime.publish('sessions', { changed: true }, { kind: 'everyone' });
+      realtime.publish("sessions", { changed: true }, { kind: "everyone" });
     },
     plays: {
       now: () => Date.now(),
@@ -2593,7 +2593,7 @@ const musicServices: MusicServices = {
           const described = await describeListening(play);
 
           if (described !== null) {
-            await events.publish({ event: 'playback.started', data: described });
+            await events.publish({ event: "playback.started", data: described });
           }
         });
       },
@@ -2611,7 +2611,7 @@ const musicServices: MusicServices = {
           const described = await describeListening(play);
 
           if (described !== null) {
-            await events.publish({ event: 'playback.stopped', data: { ...described, ...reached } });
+            await events.publish({ event: "playback.stopped", data: { ...described, ...reached } });
           }
         });
       },
@@ -2624,7 +2624,7 @@ const musicServices: MusicServices = {
       return streamLinkedTrack(linkedAsker, linked, rendition, range);
     }
 
-    return rendition.kind === 'original'
+    return rendition.kind === "original"
       ? transcoder.readFile(file.path, range)
       : transcoder.readAudioRendition(file.path, rendition.kbps, range);
   },
@@ -2656,7 +2656,7 @@ const makeEveryonesMixes = async (): Promise<void> => {
 
   for (const profile of profiles) {
     await musicServices.mixes?.prepare({
-      kind: 'account',
+      kind: "account",
       accountId: profile.accountId,
       profileId: profile.id,
       isAdministrator: (await permissions.resolve(profile.accountId)).has(ADMINISTRATOR),
@@ -2671,7 +2671,7 @@ const makeEveryonesMixes = async (): Promise<void> => {
 const keepMakingMixes = (): void => {
   void makeEveryonesMixes()
     .catch((error: Error) => {
-      log.warn('playback', `making today's mixes failed: ${error.message}`);
+      log.warn("playback", `making today's mixes failed: ${error.message}`);
     })
     .finally(() => {
       setTimeout(keepMakingMixes, A_DAY_MS - (Date.now() % A_DAY_MS) + MIXES_MADE_AFTER_MS);
@@ -2768,16 +2768,16 @@ const runDetectSegments = async (
     markComplete: (mediaId) => markJobComplete(db, mediaId, DETECT_SEGMENTS_JOB),
     markCreditsComplete: (mediaId) => markJobComplete(db, mediaId, DETECTED_CREDITS_MARK),
     onProblem: (provider, reason) => {
-      log.warn('scanner', `segments: ${provider}: ${reason.message}`);
+      log.warn("scanner", `segments: ${provider}: ${reason.message}`);
     },
     onProgress: (processed, total) => {
-      jobs.reportProgress(jobId, toMessage('server.jobs.phase.segments'), processed, total);
+      jobs.reportProgress(jobId, toMessage("server.jobs.phase.segments"), processed, total);
     },
     isCancelled: () => jobs.isCancelled(jobId),
   });
 
   if (marked > 0) {
-    log.info('scanner', `marked segments on ${marked.toString()} item(s)`);
+    log.info("scanner", `marked segments on ${marked.toString()} item(s)`);
   }
 };
 
@@ -2815,7 +2815,7 @@ const librariesAcrossProcesses = createDatabaseWorkLock({
 const webhookSubscriptions = createDatabaseWebhookStore(db);
 
 const linkStore = withLinkingNews(createDatabaseLinkStore(db), () => {
-  realtime.publish('linking', { changed: true }, { kind: 'everyone' });
+  realtime.publish("linking", { changed: true }, { kind: "everyone" });
 });
 
 const linkPeers = createPeerClient();
@@ -2824,7 +2824,7 @@ const linkService = createLinkService({
   store: linkStore,
   settings: linkSettingsOf(settings),
   address: env.BETTER_AUTH_URL,
-  defaultName: t('common.valence'),
+  defaultName: t("common.valence"),
   peers: linkPeers,
 });
 
@@ -2841,14 +2841,14 @@ const linkedAsker = createLinkedAsker({
 
 const linkedTitleOf = createLinkedTitleReader(db);
 
-const serverPictures = createServerPictures(join(env.PROFILE_IMAGE_DIR, 'servers'));
+const serverPictures = createServerPictures(join(env.PROFILE_IMAGE_DIR, "servers"));
 
-const livePictures = createServerPictures(join(env.PROFILE_IMAGE_DIR, 'live'), false);
+const livePictures = createServerPictures(join(env.PROFILE_IMAGE_DIR, "live"), false);
 
 for (const pictures of [serverPictures, livePictures]) {
   await pictures.upgrade((name, reason) => {
     log.error(
-      'server',
+      "server",
       `pictures: ${name} could not be read, so it will not be shown until a new picture is uploaded — ${reason.message}`,
     );
   });
@@ -2868,7 +2868,7 @@ const catalogueSync = createCatalogueSync({
   peers: linkPeers,
   pictures: serverPictures,
   warn: (message) => {
-    log.warn('server', message);
+    log.warn("server", message);
   },
 });
 
@@ -2888,8 +2888,8 @@ const radio: RadioOptions = {
   }),
   search: (search) =>
     radioFound.keep(JSON.stringify(search), () => readRadioBrowser(musicWebNow, search)),
-  browse: () => radioBrowsed.keep('browse', () => readRadioBrowse(musicWebNow)),
-  iconDirectory: join(env.PROFILE_IMAGE_DIR, '..', 'radio-icons'),
+  browse: () => radioBrowsed.keep("browse", () => readRadioBrowse(musicWebNow)),
+  iconDirectory: join(env.PROFILE_IMAGE_DIR, "..", "radio-icons"),
 };
 
 const AUDIOBOOKS_KEPT_MS = 24 * 60 * 60 * 1000;
@@ -2904,7 +2904,7 @@ const AUDIBLE_MATCHES_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
 const audibleFound = createAnswerKeeper<AudibleBook | null>(AUDIOBOOKS_KEPT_MS, {
   stored: {
-    answers: answersUnder('audible-found', diskAnswers),
+    answers: answersUnder("audible-found", diskAnswers),
     schema: AudibleBookSchema.nullable(),
     livesForMs: AUDIBLE_MATCHES_KEPT_MS,
   },
@@ -2912,7 +2912,7 @@ const audibleFound = createAnswerKeeper<AudibleBook | null>(AUDIOBOOKS_KEPT_MS, 
 
 const audibleLists = createAnswerKeeper<AudibleBook[]>(AUDIOBOOKS_KEPT_MS, {
   stored: {
-    answers: answersUnder('audible-lists', diskAnswers),
+    answers: answersUnder("audible-lists", diskAnswers),
     schema: z.array(AudibleBookSchema),
     livesForMs: AUDIOBOOKS_KEPT_MS,
   },
@@ -2975,7 +2975,7 @@ const findOnAudible = async (title: string, author: string | null): Promise<Audi
   return audibleFound.keep(`${market.host}:find:${bookKeyOf(title, author)}`, async () => {
     const tries = [
       ...new Set(
-        [title, ...title.split(':')].map((part) => part.trim()).filter((part) => part !== ''),
+        [title, ...title.split(":")].map((part) => part.trim()).filter((part) => part !== ""),
       ),
     ];
 
@@ -2985,7 +2985,7 @@ const findOnAudible = async (title: string, author: string | null): Promise<Audi
         title: tried,
         ...(author === null ? {} : { author }),
         limit: 10,
-        order: 'relevance',
+        order: "relevance",
       });
       const same = found.find((book) =>
         isSameBook({ title, author }, { title: book.title, author: book.authors[0] }),
@@ -3030,7 +3030,7 @@ const audiobookDiscovery: AudiobookDiscoveryService = {
           lists(`similar:${asin}`, () => readAudibleSimilar(musicWebNow, market, asin)),
         byAuthor: (name) =>
           lists(`author:${name}`, () =>
-            readAudibleBooks(musicWebNow, { market, author: name, limit: 40, order: 'relevance' }),
+            readAudibleBooks(musicWebNow, { market, author: name, limit: 40, order: "relevance" }),
           ),
         byNarrator: (name) =>
           lists(`narrator:${name}`, () =>
@@ -3038,17 +3038,17 @@ const audiobookDiscovery: AudiobookDiscoveryService = {
               market,
               narrator: name,
               limit: 40,
-              order: 'relevance',
+              order: "relevance",
             }),
           ),
         trending: async () => {
-          if (hardcoverKey === '') {
-            return lists('trending', () =>
-              readAudibleBooks(musicWebNow, { market, order: 'bestSellers', limit: 50 }),
+          if (hardcoverKey === "") {
+            return lists("trending", () =>
+              readAudibleBooks(musicWebNow, { market, order: "bestSellers", limit: 50 }),
             );
           }
 
-          const reading = await hardcoverTrending.keep('trending', () =>
+          const reading = await hardcoverTrending.keep("trending", () =>
             readHardcoverTrending(hardcoverFetch, hardcoverKey, Date.now()),
           );
           const found = await Promise.all(
@@ -3060,7 +3060,7 @@ const audiobookDiscovery: AudiobookDiscoveryService = {
         openLibraryByAuthor: (name) =>
           openLibraryAuthors.keep(name, async () =>
             (await searchOpenLibrary(musicWebNow, name)).filter(
-              (book) => book.author !== null && bookKeyOf('', book.author) === bookKeyOf('', name),
+              (book) => book.author !== null && bookKeyOf("", book.author) === bookKeyOf("", name),
             ),
           ),
         now: Date.now(),
@@ -3113,7 +3113,7 @@ const podcasts = createPodcasts({
   chart: async (genre) => {
     const country = (await settings.read()).certificationRegion;
 
-    return podcastsFound.keep(`chart:${country}:${genre ?? 'all'}`, () =>
+    return podcastsFound.keep(`chart:${country}:${genre ?? "all"}`, () =>
       readApplePodcastChart(musicWebNow, country, genre),
     );
   },
@@ -3127,7 +3127,7 @@ const liveTvService = createLiveTvService({
   fetcher: liveRoutes.readings,
   userAgent: valenceUserAgent(SERVER_VERSION),
   warn: (message) => {
-    log.warn('server', message);
+    log.warn("server", message);
   },
 });
 
@@ -3180,8 +3180,8 @@ const partyBinding: PartyBinding = {
   registry: parties,
   tell: (connectionIds, payload) => {
     partyRelay.tell(connectionIds.filter(partyRelay.isPeer), payload);
-    realtime.publish('party', payload, {
-      kind: 'connections',
+    realtime.publish("party", payload, {
+      kind: "connections",
       connectionIds: connectionIds.filter((id) => !partyRelay.isPeer(id)),
     });
   },
@@ -3199,7 +3199,7 @@ const partyRelayClient = createPartyRelayClient({
   people: linkPeople,
   linkedTitleOf,
   warn: (message) => {
-    log.warn('server', message);
+    log.warn("server", message);
   },
 });
 
@@ -3209,13 +3209,13 @@ const webhookEvents = createWebhookEventBus({
   subscriptions: webhookSubscriptions,
   enqueue: async (subscriptionId, payload) => {
     if (openDeliveries === null) {
-      throw new Error('the delivery queue was not open yet');
+      throw new Error("the delivery queue was not open yet");
     }
 
     await openDeliveries(subscriptionId, payload);
   },
   onProblem: (reason) => {
-    log.error('server', `events: ${reason}`);
+    log.error("server", `events: ${reason}`);
   },
 });
 
@@ -3242,7 +3242,7 @@ const phones = {
 const readPushKeys = async (): Promise<VapidKeys> => {
   const held = await settings.read();
 
-  if (held.pushPublicKey !== '' && held.pushPrivateKey !== '') {
+  if (held.pushPublicKey !== "" && held.pushPrivateKey !== "") {
     return { publicKey: held.pushPublicKey, privateKey: held.pushPrivateKey };
   }
 
@@ -3261,52 +3261,52 @@ const placeDevices = (): Promise<void> =>
     () => settings.read(),
     transcoder,
     (line) => {
-      log.warn('transcoder', line);
+      log.warn("transcoder", line);
     },
   );
 
 const transcoderWatch = createReachabilityWatch({
   onLost: () => {
-    log.warn('transcoder', 'transcoder: stopped answering');
+    log.warn("transcoder", "transcoder: stopped answering");
 
     void events.publish({
-      event: 'transcoder.unreachable',
+      event: "transcoder.unreachable",
       data: {
-        reason: t('server.main.transcoderDidNotAnswer', {
+        reason: t("server.main.transcoderDidNotAnswer", {
           address: env.TRANSCODER_URL,
         }),
       },
     });
   },
   onRegained: () => {
-    log.info('transcoder', 'transcoder: answering again');
+    log.info("transcoder", "transcoder: answering again");
 
     void placeDevices();
 
-    void events.publish({ event: 'transcoder.reachable', data: {} });
+    void events.publish({ event: "transcoder.reachable", data: {} });
   },
 });
 
 const requestsSetup = readRequestsSetup(env.REQUESTS_URL, env.REQUESTS_SECRET);
 
-if (requestsSetup.kind === 'incomplete') {
+if (requestsSetup.kind === "incomplete") {
   log.warn(
-    'requests',
+    "requests",
     `requesting is left off, since ${requestsSetup.missing} is missing or too short; it needs REQUESTS_URL and a REQUESTS_SECRET of at least 32 characters`,
   );
 }
 
 const requestsClient =
-  requestsSetup.kind === 'on'
+  requestsSetup.kind === "on"
     ? createRequestsClient({ address: requestsSetup.address, secret: requestsSetup.secret, fetch })
     : null;
 
 if (requestsClient !== null) {
-  const requestsConsole = createConsoleIntake(log, 'requests');
+  const requestsConsole = createConsoleIntake(log, "requests");
 
   setInterval(() => {
     void requestsClient.readConsole().then((answer) => {
-      if (answer.kind === 'answered') {
+      if (answer.kind === "answered") {
         requestsConsole.take(answer.value.lines);
       }
     });
@@ -3346,12 +3346,12 @@ const tellRequestsWhoIsWho = async () => {
     profiles.map((profile) => ({ profileId: profile.profileId, name: profile.name })),
   );
 
-  if (told.kind === 'answered' && told.value > 0) {
-    log.info('requests', `renamed whoever asked in ${told.value.toString()} requests`);
+  if (told.kind === "answered" && told.value > 0) {
+    log.info("requests", `renamed whoever asked in ${told.value.toString()} requests`);
   }
 
-  if (told.kind !== 'answered') {
-    log.warn('requests', 'the requests service was not told what accounts are called now');
+  if (told.kind !== "answered") {
+    log.warn("requests", "the requests service was not told what accounts are called now");
   }
 };
 
@@ -3362,7 +3362,7 @@ const tellRequestsWhoIsWho = async () => {
 const tellRequestsWhoIsWhoLater = () => {
   void tellRequestsWhoIsWho().catch((error: Error) => {
     log.warn(
-      'requests',
+      "requests",
       `the requests service was not told what accounts are called now — ${error.message}`,
     );
   });
@@ -3375,7 +3375,7 @@ setInterval(() => {
 }, MEASURES_STREAMING_EVERY_MS).unref();
 
 const requestsUse =
-  requestsSetup.kind === 'on' && requestsClient !== null
+  requestsSetup.kind === "on" && requestsClient !== null
     ? createRequestsUseWatch({ read: () => requestsClient.readUse() })
     : null;
 
@@ -3406,52 +3406,52 @@ const valenceUseNow = () => ({
 });
 
 const requests =
-  requestsSetup.kind === 'on' && requestsClient !== null
+  requestsSetup.kind === "on" && requestsClient !== null
     ? createRequestsMonitor({
         address: requestsSetup.address,
         client: requestsClient,
         onLost: (reason, problemCode) => {
-          log.warn('requests', `the requests service stopped answering — ${reason.message}`);
+          log.warn("requests", `the requests service stopped answering — ${reason.message}`);
 
           void events.publish({
-            event: 'requests.unreachable',
+            event: "requests.unreachable",
             data: { reason: reason.message, docs: docsFor(problemCode) },
           });
         },
         onRegained: () => {
-          log.info('requests', 'the requests service is answering again');
+          log.info("requests", "the requests service is answering again");
 
-          void events.publish({ event: 'requests.reachable', data: {} });
+          void events.publish({ event: "requests.reachable", data: {} });
         },
         onAnswering: tellRequestsWhoIsWhoLater,
         onVpnDown: (reason, problemCode) => {
-          log.warn('requests', `the VPN is down — ${reason.message}`);
+          log.warn("requests", `the VPN is down — ${reason.message}`);
 
           void events.publish({
-            event: 'requests.vpnDown',
+            event: "requests.vpnDown",
             data: { reason: reason.message, docs: docsFor(problemCode) },
           });
         },
         onVpnUp: (vpn) => {
-          log.info('requests', 'the VPN is up');
+          log.info("requests", "the VPN is up");
 
           void events.publish({
-            event: 'requests.vpnUp',
+            event: "requests.vpnUp",
             data: { publicAddress: vpn.publicAddress, country: vpn.country },
           });
         },
         onIndexerFailing: ({ name, problem, problemCode }) => {
-          log.warn('requests', `the indexer ${name} keeps failing — ${problem.message}`);
+          log.warn("requests", `the indexer ${name} keeps failing — ${problem.message}`);
 
           void events.publish({
-            event: 'requests.indexerFailing',
+            event: "requests.indexerFailing",
             data: { name, problem: problem.message, docs: docsFor(problemCode) },
           });
         },
         onIndexerWorking: ({ name }) => {
-          log.info('requests', `the indexer ${name} is working again`);
+          log.info("requests", `the indexer ${name} is working again`);
 
-          void events.publish({ event: 'requests.indexerWorking', data: { name } });
+          void events.publish({ event: "requests.indexerWorking", data: { name } });
         },
       })
     : null;
@@ -3460,14 +3460,14 @@ const jobDefinitions = jobDefinitionsFor(requests !== null);
 
 const diskWatch = createDiskPressureWatch({
   onLow: (disk) => {
-    log.warn('server', `disk: ${disk.mountPoint} is running out of room`);
+    log.warn("server", `disk: ${disk.mountPoint} is running out of room`);
 
-    void events.publish({ event: 'disk.low', data: disk });
+    void events.publish({ event: "disk.low", data: disk });
   },
   onRecovered: (disk) => {
-    log.info('server', `disk: ${disk.mountPoint} has room again`);
+    log.info("server", `disk: ${disk.mountPoint} has room again`);
 
-    void events.publish({ event: 'disk.recovered', data: disk });
+    void events.publish({ event: "disk.recovered", data: disk });
   },
 });
 
@@ -3482,10 +3482,10 @@ const pathsValenceWritesTo = async (): Promise<string[]> => [
 
 const catalogueWatch = createReachabilityWatch({
   onLost: () => {
-    void events.publish({ event: 'catalogue.unreachable', data: {} });
+    void events.publish({ event: "catalogue.unreachable", data: {} });
   },
   onRegained: () => {
-    void events.publish({ event: 'catalogue.reachable', data: {} });
+    void events.publish({ event: "catalogue.reachable", data: {} });
   },
 });
 
@@ -3494,27 +3494,27 @@ const jobHealth = createJobHealthWatch({
     const label = labelForQueue(kind);
 
     log.error(
-      'jobs',
+      "jobs",
       everSucceeded
         ? `${label.message} has failed every time it has run since it last worked — ${failures.toString()} attempts, most recently: ${reason.message}`
         : `${label.message} has never once succeeded — ${failures.toString()} attempts, most recently: ${reason.message}`,
     );
 
     void events.publish({
-      event: 'job.stalled',
+      event: "job.stalled",
       data: { kind, label: label.message, failures, everSucceeded, reason: reason.message },
     });
   },
   onWorking: (kind) => {
     const label = labelForQueue(kind);
 
-    log.info('jobs', `${label.message} has run without failing.`);
+    log.info("jobs", `${label.message} has run without failing.`);
 
-    void events.publish({ event: 'job.working', data: { kind, label: label.message } });
+    void events.publish({ event: "job.working", data: { kind, label: label.message } });
   },
 });
 
-const SCHEDULE_TRIGGER_SUFFIX = '.scheduled';
+const SCHEDULE_TRIGGER_SUFFIX = ".scheduled";
 
 /**
  * Names the library a job was about, so that a delivery says "Movies" rather than the identifier the
@@ -3566,39 +3566,39 @@ const announceFinishedJob = (finished: FinishedJob): void => {
     };
 
     if (reason === null && finished.wasStopped) {
-      realtime.publish('jobs', { event: 'stopped', ...about }, { kind: 'everyone' });
+      realtime.publish("jobs", { event: "stopped", ...about }, { kind: "everyone" });
 
       return;
     }
 
     await events.publish(
       reason === null
-        ? { event: 'job.completed', data: { ...about, label: about.label.message } }
+        ? { event: "job.completed", data: { ...about, label: about.label.message } }
         : {
-            event: 'job.failed',
+            event: "job.failed",
             data: { ...about, label: about.label.message, reason: reason.message },
           },
     );
 
     realtime.publish(
-      'jobs',
-      reason === null ? { event: 'completed', ...about } : { event: 'failed', ...about, reason },
+      "jobs",
+      reason === null ? { event: "completed", ...about } : { event: "failed", ...about, reason },
       {
-        kind: 'everyone',
+        kind: "everyone",
       },
     );
   })().catch((error: Error) => {
-    log.error('jobs', `could not say that ${kind} finished: ${error.message}`);
+    log.error("jobs", `could not say that ${kind} finished: ${error.message}`);
   });
 };
 
 const interrupted = await jobHistory.interruptRunning(
-  toMessage('server.main.theServerRestartedWhileThisWas'),
+  toMessage("server.main.theServerRestartedWhileThisWas"),
 );
 
 if (interrupted > 0) {
   log.warn(
-    'jobs',
+    "jobs",
     `${interrupted.toString()} job run(s) were still marked as running when the server started, so they were marked as stopped`,
   );
 }
@@ -3619,7 +3619,7 @@ const jobProgress = createProgressThrottle<JobProgressEntry>({
         progress: { phase: entry.phase, processed: entry.processed, total: entry.total },
       })
       .catch(() => {});
-    realtime.publish('jobs', { event: 'progress', ...entry }, { kind: 'everyone' });
+    realtime.publish("jobs", { event: "progress", ...entry }, { kind: "everyone" });
   },
 });
 
@@ -3650,7 +3650,7 @@ const jobs = createJobQueue({
         const parsed = ScanLibraryJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a scan job carried data Valence could not read.');
+          log.error("jobs", "job queue: a scan job carried data Valence could not read.");
 
           return;
         }
@@ -3670,7 +3670,7 @@ const jobs = createJobQueue({
         await runLibraryWork(SCAN_LIBRARY_JOB, libraryId, payload, async () => {
           const libraries = await libraryService.list(asTheServer);
           const scanned = libraries.find((entry) => entry.id === libraryId);
-          const isMusic = scanned?.kind === 'music';
+          const isMusic = scanned?.kind === "music";
 
           await runScanPhases({
             work: {
@@ -3689,7 +3689,7 @@ const jobs = createJobQueue({
             onScanned: async (result) => {
               jobs.reportProgress(
                 jobId,
-                toMessage('server.main.addedAddedUpdatedUpdatedRemovedRemoved', {
+                toMessage("server.main.addedAddedUpdatedUpdatedRemovedRemoved", {
                   added: result.added.toString(),
                   updated: result.updated.toString(),
                   removed: result.removed.toString(),
@@ -3698,10 +3698,10 @@ const jobs = createJobQueue({
                 1,
               );
 
-              const libraryName = scanned?.name ?? t('common.aLibrary');
+              const libraryName = scanned?.name ?? t("common.aLibrary");
               const arrived = await sayWhatAScanChanged(
                 libraryId,
-                { name: libraryName, kind: scanned?.kind ?? 'movies' },
+                { name: libraryName, kind: scanned?.kind ?? "movies" },
                 result,
               );
 
@@ -3725,8 +3725,8 @@ const jobs = createJobQueue({
 
         if (!parsed.success) {
           log.error(
-            'jobs',
-            'job queue: a request’s folder scan carried data Valence could not read.',
+            "jobs",
+            "job queue: a request’s folder scan carried data Valence could not read.",
           );
 
           return;
@@ -3741,14 +3741,14 @@ const jobs = createJobQueue({
           );
 
           if (result === null || scanned === undefined) {
-            log.warn('requests', `${filed.title} was filed into a library that is not there now`);
+            log.warn("requests", `${filed.title} was filed into a library that is not there now`);
 
             return;
           }
 
           await sayWhatAScanChanged(filed.libraryId, scanned, result);
 
-          if (scanned.kind === 'music') {
+          if (scanned.kind === "music") {
             await lookUpMusic(filed.libraryId, jobId, false);
           } else {
             await followUpReading(libraryService, filed.libraryId, scanned.kind);
@@ -3759,7 +3759,7 @@ const jobs = createJobQueue({
           if (request === null) {
             jobs.reportProgress(
               jobId,
-              toMessage('server.jobs.phase.added', { count: result.added }),
+              toMessage("server.jobs.phase.added", { count: result.added }),
               1,
               1,
             );
@@ -3768,9 +3768,9 @@ const jobs = createJobQueue({
             return;
           }
 
-          const catalogueId = request.musicBrainzId ?? request.tmdbId?.toString() ?? '';
+          const catalogueId = request.musicBrainzId ?? request.tmdbId?.toString() ?? "";
           const mediaId =
-            request.kind === 'song'
+            request.kind === "song"
               ? null
               : isMusicRequest(request.kind)
                 ? request.musicBrainzId === null
@@ -3782,7 +3782,7 @@ const jobs = createJobQueue({
                       filed.folder,
                     )
                 : isBookRequest(request.kind) ||
-                    request.kind === 'bookSeries' ||
+                    request.kind === "bookSeries" ||
                     request.tmdbId === null
                   ? null
                   : await libraryService.findByCatalogueId(
@@ -3794,8 +3794,8 @@ const jobs = createJobQueue({
           jobs.reportProgress(
             jobId,
             mediaId === null
-              ? toMessage('server.main.notFound')
-              : toMessage('server.jobs.phase.found'),
+              ? toMessage("server.main.notFound")
+              : toMessage("server.jobs.phase.found"),
             1,
             1,
           );
@@ -3803,11 +3803,11 @@ const jobs = createJobQueue({
           if (mediaId === null) {
             if (
               !isBookRequest(request.kind) &&
-              request.kind !== 'bookSeries' &&
-              request.kind !== 'song'
+              request.kind !== "bookSeries" &&
+              request.kind !== "song"
             ) {
               log.warn(
-                'requests',
+                "requests",
                 `${filed.title} was filed, but reading ${filed.folder} did not find it as the catalogue’s ${catalogueId}`,
               );
             }
@@ -3823,12 +3823,12 @@ const jobs = createJobQueue({
       },
       [CHECK_EDITED_METADATA_JOB]: async (jobId) => {
         const asked = await titleMetadataService.noteCatalogueChanges((done, total) => {
-          jobs.reportProgress(jobId, toMessage('server.main.askingTheCatalogue'), done, total);
+          jobs.reportProgress(jobId, toMessage("server.main.askingTheCatalogue"), done, total);
         });
 
         jobs.reportProgress(
           jobId,
-          toMessage('server.main.editedTitlesChecked', { count: asked }),
+          toMessage("server.main.editedTitlesChecked", { count: asked }),
           asked,
           asked,
         );
@@ -3844,13 +3844,13 @@ const jobs = createJobQueue({
         for (const one of waiting) {
           jobs.reportProgress(
             jobId,
-            toMessage('server.main.askingTheCatalogue'),
+            toMessage("server.main.askingTheCatalogue"),
             done,
             waiting.length,
           );
 
           const { value: described, trouble } = await troubleWatch.during(() =>
-            describeForRequest(Number(one.tmdbId), 'series', 'auto', true),
+            describeForRequest(Number(one.tmdbId), "series", "auto", true),
           );
 
           if (trouble === null) {
@@ -3870,7 +3870,7 @@ const jobs = createJobQueue({
 
         jobs.reportProgress(
           jobId,
-          toMessage('server.main.animeLookedUp', { count: lookedUp }),
+          toMessage("server.main.animeLookedUp", { count: lookedUp }),
           done,
           done,
         );
@@ -3887,7 +3887,7 @@ const jobs = createJobQueue({
                   (await catalogueProvider.readLikeness?.(title.catalogueId, title.kind)) ?? null,
               ),
             onProgress: (done, total) => {
-              jobs.reportProgress(jobId, toMessage('server.main.askingTheCatalogue'), done, total);
+              jobs.reportProgress(jobId, toMessage("server.main.askingTheCatalogue"), done, total);
             },
             isCancelled: () => jobs.isCancelled(jobId),
             now: () => new Date(),
@@ -3897,14 +3897,14 @@ const jobs = createJobQueue({
 
           if (outcome.trouble !== null) {
             log.warn(
-              'catalogue',
+              "catalogue",
               `similar titles: stopped after ${read.toString()}, ${outcome.trouble.reason}`,
             );
           }
 
           jobs.reportProgress(
             jobId,
-            toMessage('server.main.titlesRead', { count: read }),
+            toMessage("server.main.titlesRead", { count: read }),
             read,
             read,
           );
@@ -3913,7 +3913,7 @@ const jobs = createJobQueue({
         }
 
         if (read > 0) {
-          realtime.publish('media', { event: 'likeness' }, { kind: 'everyone' });
+          realtime.publish("media", { event: "likeness" }, { kind: "everyone" });
         }
       },
       [READ_KEYFRAMES_AHEAD_JOB]: async (jobId) => {
@@ -3938,7 +3938,7 @@ const jobs = createJobQueue({
               )
               .where(
                 and(
-                  inArray(library.kind, ['movies', 'shows', 'anime']),
+                  inArray(library.kind, ["movies", "shows", "anime"]),
                   isNull(mediaItemJob.mediaItemId),
                   isStillThere(),
                 ),
@@ -3959,20 +3959,20 @@ const jobs = createJobQueue({
           readAhead: async (path, signal) => readAhead(path, jobId, signal),
           markRead: async (id) => markJobComplete(db, id, READ_KEYFRAMES_AHEAD_JOB),
           onUnreadable: (path) => {
-            log.warn('scanner', `keyframes ahead: ${path} could not be read`);
+            log.warn("scanner", `keyframes ahead: ${path} could not be read`);
           },
           onFailed: (path, failure) => {
-            log.warn('scanner', `keyframes ahead: passed over ${path}: ${failure.message}`);
+            log.warn("scanner", `keyframes ahead: passed over ${path}: ${failure.message}`);
           },
           onProgress: (done, total) => {
-            jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), done, total);
+            jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), done, total);
           },
           isCancelled: () => jobs.isCancelled(jobId),
         });
 
         log.info(
-          'scanner',
-          `keyframes ahead: ${outcome.read.toString()} read, ${outcome.kept.toString()} already kept, ${outcome.skipped.toString()} skipped, ${outcome.unreadable.toString()} unreadable${outcome.isHeldBack ? ', the rest held back while somebody watches' : ''}`,
+          "scanner",
+          `keyframes ahead: ${outcome.read.toString()} read, ${outcome.kept.toString()} already kept, ${outcome.skipped.toString()} skipped, ${outcome.unreadable.toString()} unreadable${outcome.isHeldBack ? ", the rest held back while somebody watches" : ""}`,
         );
       },
       [MEASURE_LOUDNESS_JOB]: async (jobId) => {
@@ -3988,7 +3988,7 @@ const jobs = createJobQueue({
           onProgress: (done, total) => {
             jobs.reportProgress(
               jobId,
-              toMessage('server.main.doneOfTotalSongsMeasured', {
+              toMessage("server.main.doneOfTotalSongsMeasured", {
                 done: done.toString(),
                 total: total.toString(),
               }),
@@ -4001,7 +4001,7 @@ const jobs = createJobQueue({
         });
 
         log.info(
-          'scanner',
+          "scanner",
           `music loudness: ${outcome.measured.toString()} songs measured, ${outcome.unheard.toString()} with nothing to hear, ${outcome.albums.toString()} albums levelled`,
         );
       },
@@ -4014,10 +4014,10 @@ const jobs = createJobQueue({
 
         const followed = await requestsClient.followedRequests();
 
-        if (followed.kind !== 'answered') {
+        if (followed.kind !== "answered") {
           log.warn(
-            'requests',
-            'refreshing requests: the requests service would not say what it follows',
+            "requests",
+            "refreshing requests: the requests service would not say what it follows",
           );
 
           return;
@@ -4029,7 +4029,7 @@ const jobs = createJobQueue({
         for (const request of followed.value) {
           jobs.reportProgress(
             jobId,
-            toMessage('server.main.askingTheCatalogue'),
+            toMessage("server.main.askingTheCatalogue"),
             done,
             followed.value.length,
           );
@@ -4044,7 +4044,7 @@ const jobs = createJobQueue({
               describeAudiobookForRequest: describeAudiobook,
               describeBookSeriesForRequest: describeBookSeries,
             },
-            { ...request, asAnime: into?.kind === 'anime' },
+            { ...request, asAnime: into?.kind === "anime" },
           );
 
           if (catalogue !== null) {
@@ -4052,7 +4052,7 @@ const jobs = createJobQueue({
               catalogue,
               ...(into === undefined ? {} : { libraryPath: into.requestPath ?? into.path }),
               held:
-                request.kind === 'series' && request.tmdbId !== null && into !== undefined
+                request.kind === "series" && request.tmdbId !== null && into !== undefined
                   ? heldInLibraryOf(
                       await arrivalLookup.seriesFiles(request.tmdbId.toString()),
                       into.id,
@@ -4067,7 +4067,7 @@ const jobs = createJobQueue({
 
         jobs.reportProgress(
           jobId,
-          toMessage('server.main.doneBroughtUpToDate', { done: done.toString() }),
+          toMessage("server.main.doneBroughtUpToDate", { done: done.toString() }),
           done,
           done,
         );
@@ -4076,7 +4076,7 @@ const jobs = createJobQueue({
         const parsed = ReadAgainJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a re-read job carried data Valence could not read.');
+          log.error("jobs", "job queue: a re-read job carried data Valence could not read.");
 
           return;
         }
@@ -4091,9 +4091,9 @@ const jobs = createJobQueue({
           }
 
           realtime.publish(
-            'media',
-            { event: 'changed', mediaIds: read.mediaIds },
-            { kind: 'everyone' },
+            "media",
+            { event: "changed", mediaIds: read.mediaIds },
+            { kind: "everyone" },
           );
           void tellLinkedOfChange({ libraryId }).catch(() => undefined);
           await followRematchedRequests(read.heldAs);
@@ -4105,8 +4105,8 @@ const jobs = createJobQueue({
 
         if (!parsed.success) {
           log.error(
-            'jobs',
-            'job queue: a preview regeneration job carried data Valence could not read.',
+            "jobs",
+            "job queue: a preview regeneration job carried data Valence could not read.",
           );
 
           return;
@@ -4124,7 +4124,7 @@ const jobs = createJobQueue({
         const parsed = RegenerateTrickplayJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a trickplay job carried data Valence could not read.');
+          log.error("jobs", "job queue: a trickplay job carried data Valence could not read.");
 
           return;
         }
@@ -4137,7 +4137,7 @@ const jobs = createJobQueue({
         const parsed = FetchLogosJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a logo job carried data Valence could not read.');
+          log.error("jobs", "job queue: a logo job carried data Valence could not read.");
 
           return;
         }
@@ -4150,7 +4150,7 @@ const jobs = createJobQueue({
         const parsed = ClearLibraryPartsJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a clearing job carried data Valence could not read.');
+          log.error("jobs", "job queue: a clearing job carried data Valence could not read.");
 
           return;
         }
@@ -4164,8 +4164,8 @@ const jobs = createJobQueue({
 
         if (!parsed.success) {
           log.error(
-            'jobs',
-            'job queue: a segment detection job carried data Valence could not read.',
+            "jobs",
+            "job queue: a segment detection job carried data Valence could not read.",
           );
 
           return;
@@ -4186,17 +4186,17 @@ const jobs = createJobQueue({
               .recordIssue({
                 jobRunId: jobId,
                 path: url,
-                reason: toMessage('error.image.thatArtworkCouldNotBeRead'),
+                reason: toMessage("error.image.thatArtworkCouldNotBeRead"),
               })
               .catch(() => {});
           },
           onProgress: (processed, total) => {
-            jobs.reportProgress(jobId, toMessage('server.jobs.phase.artwork'), processed, total);
+            jobs.reportProgress(jobId, toMessage("server.jobs.phase.artwork"), processed, total);
           },
         });
 
         log.info(
-          'jobs',
+          "jobs",
           `card artwork: ${made.toString()} ready, ${failed.toString()} could not be made`,
         );
       },
@@ -4204,14 +4204,14 @@ const jobs = createJobQueue({
         const read = await musicServices.editors?.renew({
           isCancelled: () => jobs.isCancelled(jobId),
           onProgress: (done, total) => {
-            jobs.reportProgress(jobId, toMessage('server.jobs.phase.playlists'), done, total);
+            jobs.reportProgress(jobId, toMessage("server.jobs.phase.playlists"), done, total);
           },
         });
 
         log.info(
-          'music',
+          "music",
           read === undefined || read.playlists === 0
-            ? 'catalogue playlists: the catalogues showed no playlists'
+            ? "catalogue playlists: the catalogues showed no playlists"
             : `catalogue playlists: read ${read.playlists.toString()} playlists in ${read.shelves.toString()} rows, ${read.withLeads.toString()} with a main artist`,
         );
       },
@@ -4235,19 +4235,19 @@ const jobs = createJobQueue({
             ),
           );
         log.info(
-          'music',
-          'chart covers: threw away every chart cover and the covers of followed catalogue playlists',
+          "music",
+          "chart covers: threw away every chart cover and the covers of followed catalogue playlists",
         );
 
         const read = await musicServices.editors?.renew({
           isCancelled: () => jobs.isCancelled(jobId),
           onProgress: (done, total) => {
-            jobs.reportProgress(jobId, toMessage('server.jobs.phase.covers'), done, total);
+            jobs.reportProgress(jobId, toMessage("server.jobs.phase.covers"), done, total);
           },
         });
 
         log.info(
-          'music',
+          "music",
           `chart covers: drew the covers of ${(read?.playlists ?? 0).toString()} catalogue playlists again`,
         );
       },
@@ -4255,7 +4255,7 @@ const jobs = createJobQueue({
         const forgotten = musicServices.mixes?.forgetEveryone() ?? 0;
 
         log.info(
-          'music',
+          "music",
           `mixes: forgot ${forgotten.toString()} profiles' mixes, to be made again when next looked at`,
         );
 
@@ -4265,14 +4265,14 @@ const jobs = createJobQueue({
         const shelves = await db
           .select({ id: library.id })
           .from(library)
-          .where(eq(library.kind, 'music'));
+          .where(eq(library.kind, "music"));
 
         for (const shelf of shelves) {
           await jobs.enqueue(SCAN_LIBRARY_JOB, { libraryId: shelf.id, force: true });
         }
 
         log.info(
-          'music',
+          "music",
           `music artwork: queued a full scan of ${shelves.length.toString()} music libraries`,
         );
       },
@@ -4316,7 +4316,7 @@ const jobs = createJobQueue({
             return [...albums, ...artists].map((row) => row.path);
           },
           onProblem: (path, reason) => {
-            log.error('server', `image cache: ${path}: ${reason.message}`);
+            log.error("server", `image cache: ${path}: ${reason.message}`);
             void jobHistory.recordIssue({ jobRunId: jobId, path, reason }).catch(() => {});
           },
           onProgress: (phase, processed, total) => {
@@ -4350,16 +4350,16 @@ const jobs = createJobQueue({
           listChapterIds: async () =>
             (await db.select({ id: bookChapter.id }).from(bookChapter)).map((row) => row.id),
           onProblem: (path, reason) => {
-            log.error('server', `book pages: ${path}: ${reason.message}`);
+            log.error("server", `book pages: ${path}: ${reason.message}`);
             void jobHistory.recordIssue({ jobRunId: jobId, path, reason }).catch(() => {});
           },
           onProgress: (processed, total) => {
-            jobs.reportProgress(jobId, toMessage('server.jobs.phase.books'), processed, total);
+            jobs.reportProgress(jobId, toMessage("server.jobs.phase.books"), processed, total);
           },
         });
 
         log.info(
-          'server',
+          "server",
           `image cache cleanup: removed ${removed.toString()} file(s) and ${pagesRemoved.toString()} book chapter(s) or page(s)`,
         );
         void bookPageUsage.refresh();
@@ -4367,7 +4367,7 @@ const jobs = createJobQueue({
       [REENCODE_JOB]: async (jobId) => {
         const finished = await reencodeService.work(
           (processed, total) => {
-            jobs.reportProgress(jobId, toMessage('server.jobs.phase.encoding'), processed, total);
+            jobs.reportProgress(jobId, toMessage("server.jobs.phase.encoding"), processed, total);
           },
           () => jobs.isCancelled(jobId),
         );
@@ -4380,7 +4380,7 @@ const jobs = createJobQueue({
         const fetched = await subtitleSweep.run((done, total) => {
           jobs.reportProgress(
             jobId,
-            toMessage('server.jobs.phase.checked', { count: done }),
+            toMessage("server.jobs.phase.checked", { count: done }),
             done,
             total,
           );
@@ -4388,7 +4388,7 @@ const jobs = createJobQueue({
 
         jobs.reportProgress(
           jobId,
-          toMessage('server.jobs.phase.subtitlesFetched', { count: fetched }),
+          toMessage("server.jobs.phase.subtitlesFetched", { count: fetched }),
           1,
           1,
         );
@@ -4397,7 +4397,7 @@ const jobs = createJobQueue({
         const started = await subtitleWritingSweep.run((done, total) => {
           jobs.reportProgress(
             jobId,
-            toMessage('server.jobs.phase.checked', { count: done }),
+            toMessage("server.jobs.phase.checked", { count: done }),
             done,
             total,
           );
@@ -4405,7 +4405,7 @@ const jobs = createJobQueue({
 
         jobs.reportProgress(
           jobId,
-          toMessage('server.jobs.phase.subtitlesBeingWritten', { count: started }),
+          toMessage("server.jobs.phase.subtitlesBeingWritten", { count: started }),
           1,
           1,
         );
@@ -4417,7 +4417,7 @@ const jobs = createJobQueue({
           onProgress: (done, total) => {
             jobs.reportProgress(
               jobId,
-              toMessage('server.jobs.phase.checked', { count: done }),
+              toMessage("server.jobs.phase.checked", { count: done }),
               done,
               total,
             );
@@ -4426,7 +4426,7 @@ const jobs = createJobQueue({
 
         jobs.reportProgress(
           jobId,
-          toMessage('server.jobs.phase.titlesLookedThrough', { count: looked }),
+          toMessage("server.jobs.phase.titlesLookedThrough", { count: looked }),
           1,
           1,
         );
@@ -4438,7 +4438,7 @@ const jobs = createJobQueue({
           onProgress: (done, total) => {
             jobs.reportProgress(
               jobId,
-              toMessage('server.jobs.phase.checked', { count: done }),
+              toMessage("server.jobs.phase.checked", { count: done }),
               done,
               total,
             );
@@ -4446,7 +4446,7 @@ const jobs = createJobQueue({
         });
 
         log.info(
-          'scanner',
+          "scanner",
           `chapters: titles found for ${named.toString()} audiobooks, ${split.toString()} films and episodes split at their scenes`,
         );
       },
@@ -4505,7 +4505,7 @@ const jobs = createJobQueue({
           },
           transcoder,
           onProblem: (what, reason) => {
-            log.error('server', `artefact cache: ${what}: ${reason.message}`);
+            log.error("server", `artefact cache: ${what}: ${reason.message}`);
 
             const jobRunId = jobIdInScope();
 
@@ -4516,7 +4516,7 @@ const jobs = createJobQueue({
         });
 
         log.info(
-          'server',
+          "server",
           `artefact cache cleanup: removed ${swept.removed.toString()} directory(ies), freed ${swept.freedBytes.toString()} byte(s), kept ${swept.kept.toString()}, skipped ${swept.tooNew.toString()} as too new`,
         );
       },
@@ -4525,7 +4525,7 @@ const jobs = createJobQueue({
         const { looked, rated } = await readCertificatesAgain(db, region);
 
         log.info(
-          'server',
+          "server",
           `certificates: read ${looked.toString()} again in ${region}, ${rated.toString()} of them certificated here`,
         );
       },
@@ -4533,7 +4533,7 @@ const jobs = createJobQueue({
         const parsed = ImportJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: an import plan carried data Valence could not read.');
+          log.error("jobs", "job queue: an import plan carried data Valence could not read.");
 
           return;
         }
@@ -4544,7 +4544,7 @@ const jobs = createJobQueue({
         const parsed = ImportJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: an import carried data Valence could not read.');
+          log.error("jobs", "job queue: an import carried data Valence could not read.");
 
           return;
         }
@@ -4556,13 +4556,13 @@ const jobs = createJobQueue({
           new Date(Date.now() - HISTORY_KEPT_FOR_DAYS * 86_400_000),
         );
 
-        log.info('server', `history: forgot ${forgotten.toString()} old viewings`);
+        log.info("server", `history: forgot ${forgotten.toString()} old viewings`);
       },
       [PREPARE_DOWNLOAD_JOB]: async (jobId, payload) => {
         const parsed = PrepareDownloadJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a download job carried data Valence could not read.');
+          log.error("jobs", "job queue: a download job carried data Valence could not read.");
 
           return;
         }
@@ -4572,7 +4572,7 @@ const jobs = createJobQueue({
           report: (percent, item) => {
             jobs.reportProgress(
               jobId,
-              toMessage('server.jobs.phase.preparing'),
+              toMessage("server.jobs.phase.preparing"),
               percent,
               100,
               item,
@@ -4592,7 +4592,7 @@ const jobs = createJobQueue({
           new Date(Date.now() - days * 86_400_000),
         );
 
-        log.info('playback', `downloads: cleared out ${cleared.toString()} old download(s)`);
+        log.info("playback", `downloads: cleared out ${cleared.toString()} old download(s)`);
       },
       [CLEANUP_SESSIONS_JOB]: async (jobId) => {
         const removed = await cleanupSessions({
@@ -4609,10 +4609,10 @@ const jobs = createJobQueue({
           },
         });
 
-        log.info('server', `session cleanup: removed ${removed.toString()} row(s)`);
+        log.info("server", `session cleanup: removed ${removed.toString()} row(s)`);
       },
       [CHECK_CATALOGUE_CONNECTIVITY_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 0, 1);
 
         const reachable = await checkCatalogueConnectivity({
           readApiKey: async () => (await settings.read()).catalogueApiKey,
@@ -4621,57 +4621,57 @@ const jobs = createJobQueue({
         jobs.reportProgress(
           jobId,
           reachable
-            ? toMessage('server.jobs.phase.reachable')
-            : toMessage('server.jobs.phase.unreachable'),
+            ? toMessage("server.jobs.phase.reachable")
+            : toMessage("server.jobs.phase.unreachable"),
           1,
           1,
         );
-        log.info('catalogue', `catalogue connectivity: ${reachable ? 'reachable' : 'unreachable'}`);
+        log.info("catalogue", `catalogue connectivity: ${reachable ? "reachable" : "unreachable"}`);
 
         catalogueWatch.record(reachable);
       },
       [SYNC_LINKED_CATALOGUES_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 0, 1);
 
         const outcomes = await catalogueSync.syncAll();
 
         await tellOfLinkedArrivals();
 
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 1, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 1, 1);
         log.info(
-          'jobs',
+          "jobs",
           `linking: read ${outcomes.reduce((sum, one) => sum + one.kept, 0).toString()} shared titles from ${outcomes.length.toString()} linked servers`,
         );
       },
       [REFRESH_LIVE_TV_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 0, 1);
 
         const read = await liveTvService.refreshAll();
 
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 1, 1);
-        log.info('jobs', `live tv: read ${read.toString()} sources again`);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 1, 1);
+        log.info("jobs", `live tv: read ${read.toString()} sources again`);
       },
       [CHECK_LIVE_CHANNELS_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 0, 1);
 
         const counts = await liveTvService.checkAll();
 
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 1, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 1, 1);
         log.info(
-          'jobs',
+          "jobs",
           `live tv: ${counts.onAir.toString()} channels on air, ${counts.offAir.toString()} off air, ${counts.refused.toString()} refused, ${(counts.gone + counts.unreachable + counts.notAStream).toString()} not working`,
         );
       },
       [CHECK_TRANSCODER_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 0, 1);
 
         const reachable = await transcoder.isReachable();
 
         jobs.reportProgress(
           jobId,
           reachable
-            ? toMessage('server.jobs.phase.reachable')
-            : toMessage('server.jobs.phase.unreachable'),
+            ? toMessage("server.jobs.phase.reachable")
+            : toMessage("server.jobs.phase.unreachable"),
           1,
           1,
         );
@@ -4683,47 +4683,47 @@ const jobs = createJobQueue({
           return;
         }
 
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checking'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checking"), 0, 1);
 
         const reachable = await requests.check();
 
         jobs.reportProgress(
           jobId,
           reachable
-            ? toMessage('server.jobs.phase.reachable')
-            : toMessage('server.jobs.phase.unreachable'),
+            ? toMessage("server.jobs.phase.reachable")
+            : toMessage("server.jobs.phase.unreachable"),
           1,
           1,
         );
       },
       [TAKE_BACKUP_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), 0, 1);
 
-        const taken = await backupService.take('onSchedule');
+        const taken = await backupService.take("onSchedule");
 
-        if (taken === 'missing') {
-          log.warn('server', `backups: ${SNAPSHOT_TOOL} is not installed, so no backup was taken`);
+        if (taken === "missing") {
+          log.warn("server", `backups: ${SNAPSHOT_TOOL} is not installed, so no backup was taken`);
 
           return;
         }
 
-        log.info('server', `backups: took ${taken.name}`);
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 1, 1);
+        log.info("server", `backups: took ${taken.name}`);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), 1, 1);
       },
       [SEND_TELEMETRY_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), 0, 1);
 
         await telemetry.send();
 
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 1, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), 1, 1);
       },
       [CHECK_DISK_SPACE_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), 0, 1);
 
         const reading = MonitorDisksSchema.safeParse(await transcoder.readMonitor());
 
         if (!reading.success) {
-          log.warn('server', 'disk: the monitor did not say what the filesystems hold');
+          log.warn("server", "disk: the monitor did not say what the filesystems hold");
 
           return;
         }
@@ -4736,29 +4736,29 @@ const jobs = createJobQueue({
 
         jobs.reportProgress(
           jobId,
-          toMessage('server.jobs.phase.checked', { count: mounts.length }),
+          toMessage("server.jobs.phase.checked", { count: mounts.length }),
           1,
           1,
         );
       },
       [CHECK_FOLLOWED_SERIES_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), 0, 1);
 
         const told = await checkFollowedSeries({
           store: audiobookPreferences,
           series: async (seriesAsin) => audibleSeries(seriesAsin, musicWeb),
           tell: async (news) => {
-            await events.publish({ event: 'audiobooks.seriesNews', data: news });
+            await events.publish({ event: "audiobooks.seriesNews", data: news });
           },
           onEach: (done, of) => {
-            jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), done, of);
+            jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), done, of);
           },
         });
 
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.checked', { count: told }), 1, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.checked", { count: told }), 1, 1);
       },
       [SEND_MEDIA_DIGEST_JOB]: async (jobId) => {
-        jobs.reportProgress(jobId, toMessage('server.jobs.phase.reading'), 0, 1);
+        jobs.reportProgress(jobId, toMessage("server.jobs.phase.reading"), 0, 1);
 
         const now = new Date();
         const { since, announce } = readDigestWindow(
@@ -4769,7 +4769,7 @@ const jobs = createJobQueue({
         await settings.write({ mediaDigestReadTo: now.toISOString() });
 
         if (!announce) {
-          log.info('server', 'digest: first run, noting where to read from next time');
+          log.info("server", "digest: first run, noting where to read from next time");
 
           return;
         }
@@ -4796,13 +4796,13 @@ const jobs = createJobQueue({
               isNull(mediaItem.extraKind),
               isNull(mediaItem.parentId),
               isStillThere(),
-              notStreamed(db, 'item'),
+              notStreamed(db, "item"),
             ),
           );
 
         jobs.reportProgress(
           jobId,
-          toMessage('server.jobs.phase.arrived', { count: arrived.length }),
+          toMessage("server.jobs.phase.arrived", { count: arrived.length }),
           1,
           1,
         );
@@ -4814,8 +4814,8 @@ const jobs = createJobQueue({
         const requested = requestsClient === null ? null : await requestsClient.listRequests();
         const askedFor = new Map<string, Set<string>>();
 
-        for (const request of requested?.kind === 'answered' ? requested.value : []) {
-          if (request.origin !== 'monitored' && request.mediaId !== null) {
+        for (const request of requested?.kind === "answered" ? requested.value : []) {
+          if (request.origin !== "monitored" && request.mediaId !== null) {
             for (const asker of askersOf(request)) {
               askedFor.set(asker.id, (askedFor.get(asker.id) ?? new Set()).add(request.mediaId));
             }
@@ -4827,7 +4827,7 @@ const jobs = createJobQueue({
 
         for (const { id } of await db.select({ id: user.id }).from(user)) {
           const isLimited =
-            !(await storedPermissions.resolve(id)).has('administrator') &&
+            !(await storedPermissions.resolve(id)).has("administrator") &&
             ((await libraryService.refusedLibraries(id)).length > 0 ||
               (await libraryService.ceilingsFor(id)).length > 0);
 
@@ -4839,7 +4839,7 @@ const jobs = createJobQueue({
         const ownDigests = await Promise.all(
           limited.map(async (accountId) => {
             const viewer: Viewer = {
-              kind: 'account',
+              kind: "account",
               accountId,
               profileId: null,
               isAdministrator: false,
@@ -4865,7 +4865,7 @@ const jobs = createJobQueue({
           for (const notice of noticesOfNewMedia(part.items, now)) {
             await notifyHousehold({
               store: notifications,
-              event: 'media.added',
+              event: "media.added",
               title: notice.title,
               body: notice.body,
               link: notice.link,
@@ -4875,39 +4875,39 @@ const jobs = createJobQueue({
               ...(part.only === undefined ? {} : { only: part.only }),
               ...(part.except === undefined ? {} : { except: part.except }),
               onProblem: (reason) => {
-                log.error('server', `digest: ${reason}`);
+                log.error("server", `digest: ${reason}`);
               },
               announce: (userIds) => {
                 realtime.publish(
-                  'notifications',
-                  { event: 'media.added' },
-                  { kind: 'accounts', accountIds: [...userIds] },
+                  "notifications",
+                  { event: "media.added" },
+                  { kind: "accounts", accountIds: [...userIds] },
                 );
               },
             });
           }
         }
 
-        realtime.publish('media', { added: arrived.length }, { kind: 'everyone' });
+        realtime.publish("media", { added: arrived.length }, { kind: "everyone" });
       },
       [PRUNE_WEBHOOK_DELIVERIES_JOB]: async () => {
         const forgotten = await webhookSubscriptions.pruneDeliveries(
           new Date(Date.now() - WEBHOOK_DELIVERIES_KEPT_FOR_DAYS * 86_400_000),
         );
 
-        log.info('server', `webhooks: forgot ${forgotten.toString()} old deliveries`);
+        log.info("server", `webhooks: forgot ${forgotten.toString()} old deliveries`);
       },
       [PRUNE_LOGS_JOB]: async () => {
         await log.flush();
 
         const forgotten = await logStore.forgetExpired(Date.now());
 
-        log.info('server', `logs: forgot ${forgotten.toString()} old records`);
+        log.info("server", `logs: forgot ${forgotten.toString()} old records`);
       },
       [PRUNE_JOB_HISTORY_JOB]: async () => {
         await jobHistory.forgetExpired(Date.now());
 
-        log.info('server', 'job history: forgot runs older than 30 days');
+        log.info("server", "job history: forgot runs older than 30 days");
       },
       [PRUNE_AUDIT_JOB]: async () => {
         const forgotten = await auditService.prune(new Date());
@@ -4915,22 +4915,22 @@ const jobs = createJobQueue({
           auditExpiry(new Date()).signIns,
         );
 
-        log.info('server', `audit log: forgot ${forgotten.toString()} old entries`);
+        log.info("server", `audit log: forgot ${forgotten.toString()} old entries`);
         log.info(
-          'server',
+          "server",
           `linked servers: forgot ${forgottenFromLinks.toString()} old record entries`,
         );
       },
       [PRUNE_RESOURCE_HISTORY_JOB]: async () => {
         await resourceHistory.forgetExpired(Date.now());
 
-        log.info('server', 'resource history: forgot samples older than 7 days');
+        log.info("server", "resource history: forgot samples older than 7 days");
       },
       [RUN_PLUGIN_SCHEDULE_JOB]: async (_jobId, payload) => {
         const parsed = RunPluginScheduleJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a plugin schedule carried data Valence could not read.');
+          log.error("jobs", "job queue: a plugin schedule carried data Valence could not read.");
 
           return;
         }
@@ -4941,7 +4941,7 @@ const jobs = createJobQueue({
         const parsed = RunPluginJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a plugin job carried data Valence could not read.');
+          log.error("jobs", "job queue: a plugin job carried data Valence could not read.");
 
           return;
         }
@@ -4952,7 +4952,7 @@ const jobs = createJobQueue({
         const parsed = DeliverWebhookJobSchema.safeParse(payload);
 
         if (!parsed.success) {
-          log.error('jobs', 'job queue: a delivery job carried data Valence could not read.');
+          log.error("jobs", "job queue: a delivery job carried data Valence could not read.");
 
           return;
         }
@@ -4984,7 +4984,7 @@ const jobs = createJobQueue({
       ),
       [scheduleTriggerKind(DETECT_SEGMENTS_JOB)]: scheduleAcrossLibraries(
         (id) => libraryService.detectSegments(id),
-        ['shows', 'anime'],
+        ["shows", "anime"],
       ),
       [scheduleTriggerKind(RESET_LIBRARY_JOB)]: scheduleAcrossLibraries((id) =>
         libraryService.reset(id),
@@ -4993,12 +4993,12 @@ const jobs = createJobQueue({
     logScope,
   ),
   onProblem: (message) => {
-    log.error('jobs', `job queue: ${message}`);
+    log.error("jobs", `job queue: ${message}`);
   },
   onStarted: async (entry) => {
     jobsStartedSinceLooked.add(nameOfJob(entry));
     jobEventLog.started(entry);
-    realtime.publish('jobs', { event: 'started', ...entry }, { kind: 'everyone' });
+    realtime.publish("jobs", { event: "started", ...entry }, { kind: "everyone" });
 
     await jobHistory
       .recordStarted({ id: entry.jobId, kind: entry.kind, subject: entry.subject })
@@ -5015,7 +5015,7 @@ const jobs = createJobQueue({
     void jobHistory
       .recordFinished({
         id: finished.jobId,
-        status: finished.reason !== null ? 'failed' : finished.wasStopped ? 'stopped' : 'completed',
+        status: finished.reason !== null ? "failed" : finished.wasStopped ? "stopped" : "completed",
         errorMessage: finished.reason,
       })
       .catch(() => {});
@@ -5038,7 +5038,7 @@ const runLibraryWork = createLibraryWorkRunner({
       jobs.enqueueAfter(kind, payload, seconds, singletonKey),
   },
   onDeferred: (kind, libraryId) => {
-    log.info('jobs', `${kind}: another process has ${libraryId}, asking again shortly`);
+    log.info("jobs", `${kind}: another process has ${libraryId}, asking again shortly`);
   },
 });
 
@@ -5059,7 +5059,7 @@ const maintenance = createDatabaseMaintenanceService({ jobs });
 const readJobsTimezone = async (): Promise<string> =>
   resolveJobsTimezone({
     configured: (await settings.read()).jobsTimezone,
-    environment: process.env['TZ'],
+    environment: process.env["TZ"],
     host: Intl.DateTimeFormat().resolvedOptions().timeZone,
   });
 
@@ -5074,7 +5074,7 @@ const catalogueProvider = createCatalogueMetadataProvider({
   readApiKey: async () => (await settings.read()).catalogueApiKey,
   readWantsTrailers: async () => (await settings.read()).fetchesCatalogueTrailers,
   onProblem: (reason) => {
-    log.error('catalogue', `catalogue: ${reason}`);
+    log.error("catalogue", `catalogue: ${reason}`);
   },
 });
 
@@ -5097,20 +5097,20 @@ const remember = (held: Map<string, ScannedItem[]>, libraryId: string, items: Sc
 
 const SCAN_GIVES_UP_AFTER_MILLISECONDS = 600_000;
 
-const LONE_SCAN = t('server.main.aScanOnItsOwn');
+const LONE_SCAN = t("server.main.aScanOnItsOwn");
 
 const scanRuns = collectScanRuns({
   givesUpAfterMilliseconds: SCAN_GIVES_UP_AFTER_MILLISECONDS,
   onFinished: (report) => {
-    void events.publish({ event: 'library.scanned', data: report });
+    void events.publish({ event: "library.scanned", data: report });
   },
 });
 
-const artworkUploads = join(dirname(env.PROFILE_IMAGE_DIR), 'artwork');
+const artworkUploads = join(dirname(env.PROFILE_IMAGE_DIR), "artwork");
 
 const artworkNames = createArtworkNames(
   `${env.BETTER_AUTH_SECRET}:artwork-names`,
-  join(env.IMAGE_CACHE_DIR, 'names'),
+  join(env.IMAGE_CACHE_DIR, "names"),
 );
 
 /**
@@ -5177,7 +5177,7 @@ const libraryService = createDatabaseLibraryService({
     withRottenTomatoes(catalogueProvider, {
       readApiKey: async () => (await settings.read()).omdbKey,
       onProblem: (reason) => {
-        log.error('catalogue', `ratings: ${reason}`);
+        log.error("catalogue", `ratings: ${reason}`);
       },
     }),
     createFilenameMetadataProvider(),
@@ -5188,7 +5188,7 @@ const libraryService = createDatabaseLibraryService({
     findChapterNames(
       reportingTrouble((address) =>
         fetch(address, {
-          headers: { 'User-Agent': 'Valence' },
+          headers: { "User-Agent": "Valence" },
           signal: AbortSignal.timeout(10_000),
         }),
       ),
@@ -5207,7 +5207,7 @@ const libraryService = createDatabaseLibraryService({
   usesKeyframeThumbnails: async () => (await settings.read()).usesKeyframeThumbnails,
   certificationRegion: async () => (await settings.read()).certificationRegion,
   onProblem: (path, reason) => {
-    log.warn('scanner', `skipped ${path}: ${reason.message}`);
+    log.warn("scanner", `skipped ${path}: ${reason.message}`);
 
     const jobRunId = jobIdInScope();
 
@@ -5221,7 +5221,7 @@ const libraryService = createDatabaseLibraryService({
     remember(arrivals, libraryId, [item]);
     subtitleSweep.arrived(item.itemId);
     void foldStreamedFilms(db, [item.itemId]).catch((error: Error) => {
-      log.warn('scanner', `could not fold a streamed film into the library: ${error.message}`);
+      log.warn("scanner", `could not fold a streamed film into the library: ${error.message}`);
     });
     void jobs.enqueue(FETCH_SUBTITLES_JOB, {}, FETCH_SUBTITLES_JOB);
   },
@@ -5229,11 +5229,11 @@ const libraryService = createDatabaseLibraryService({
     remember(departures, libraryId, items);
   },
   onArtworkChanged: (mediaIds) => {
-    realtime.publish('media', { event: 'artwork', mediaIds }, { kind: 'everyone' });
+    realtime.publish("media", { event: "artwork", mediaIds }, { kind: "everyone" });
   },
   onDeleted: (libraryId, removed) => {
     void settleDeletion(libraryId, removed).catch((error) => {
-      log.warn('scanner', `deleted files were not followed up: ${String(error)}`);
+      log.warn("scanner", `deleted files were not followed up: ${String(error)}`);
     });
   },
 });
@@ -5245,7 +5245,7 @@ const libraryService = createDatabaseLibraryService({
  */
 const refreshWhatAirs = () => {
   void libraryService.refreshWhatAirs().catch((error: Error) => {
-    log.warn('catalogue', `could not look up what airs next: ${error.message}`);
+    log.warn("catalogue", `could not look up what airs next: ${error.message}`);
   });
 };
 
@@ -5257,7 +5257,7 @@ const collectionService = createDatabaseCollectionService({
   library: libraryService,
   artworkDirectory: collectionArtworkDir,
   onChanged: () => {
-    realtime.publish('media', { event: 'collections' }, { kind: 'everyone' });
+    realtime.publish("media", { event: "collections" }, { kind: "everyone" });
   },
 });
 
@@ -5282,15 +5282,15 @@ const sayWhatAScanChanged = async (
     void tellLinkedOfChange({ libraryId }).catch(() => undefined);
     void jobs.enqueue(READ_LIKENESS_JOB, {}, READ_LIKENESS_JOB);
 
-    if (scanned.kind !== 'music') {
+    if (scanned.kind !== "music") {
       void jobs.enqueue(FIND_CHAPTERS_JOB, {}, FIND_CHAPTERS_JOB);
     }
 
-    if (scanned.kind === 'music') {
+    if (scanned.kind === "music") {
       void jobs.enqueue(MEASURE_LOUDNESS_JOB, {}, MEASURE_LOUDNESS_JOB);
     }
 
-    if (scanned.kind === 'movies' || scanned.kind === 'shows' || scanned.kind === 'anime') {
+    if (scanned.kind === "movies" || scanned.kind === "shows" || scanned.kind === "anime") {
       void jobs.enqueue(READ_KEYFRAMES_AHEAD_JOB, {}, READ_KEYFRAMES_AHEAD_JOB);
     }
   }
@@ -5309,15 +5309,15 @@ const sayWhatAScanChanged = async (
   });
 
   for (const item of arrived) {
-    await events.publish({ event: 'media.added', data: named(item) });
+    await events.publish({ event: "media.added", data: named(item) });
   }
 
   for (const item of departed) {
-    await events.publish({ event: 'media.removed', data: named(item) });
+    await events.publish({ event: "media.removed", data: named(item) });
   }
 
   if (changed > 0) {
-    realtime.publish('media', { added: result.added }, { kind: 'everyone' });
+    realtime.publish("media", { added: result.added }, { kind: "everyone" });
   }
 
   return arrived;
@@ -5336,7 +5336,7 @@ const settleDeletion = async (libraryId: string, removed: number): Promise<void>
 
   await sayWhatAScanChanged(
     libraryId,
-    { name: scanned?.name ?? t('common.aLibrary'), kind: scanned?.kind ?? 'movies' },
+    { name: scanned?.name ?? t("common.aLibrary"), kind: scanned?.kind ?? "movies" },
     { added: 0, updated: 0, removed, failed: 0 },
   );
   await matchDepartedRequests();
@@ -5356,7 +5356,7 @@ const describeAnime = createAnimeDescriber({
   web: musicWeb,
   readEpisodeGroups: (tmdbId) =>
     catalogueProvider.readEpisodeGroups?.(tmdbId) ?? Promise.resolve([]),
-  searchFilms: (query) => catalogueProvider.search?.(query, 'movie') ?? Promise.resolve([]),
+  searchFilms: (query) => catalogueProvider.search?.(query, "movie") ?? Promise.resolve([]),
 });
 
 /**
@@ -5379,10 +5379,10 @@ const describeForRequest = async (
   const described =
     (await catalogueProvider.describeForRequest?.(
       tmdbId.toString(),
-      kind === 'film' ? 'movie' : 'tv',
+      kind === "film" ? "movie" : "tv",
     )) ?? null;
 
-  return described === null || (described.isAnime !== true && !asAnime) || kind !== 'series'
+  return described === null || (described.isAnime !== true && !asAnime) || kind !== "series"
     ? described
     : { ...described, anime: await describeAnime(tmdbId, described, courOrder) };
 };
@@ -5400,7 +5400,7 @@ const describeMusicForRequest = (
   mostPages?: number,
   web: MusicWeb = musicWebNow,
 ): Promise<RequestCatalogue | null> =>
-  kind === 'artist'
+  kind === "artist"
     ? describeArtistForRequest(web, musicBrainzId, mostPages, mostPages === undefined)
     : describeAlbumForRequest(web, musicBrainzId, true);
 
@@ -5419,7 +5419,7 @@ const warmUpChartedArtists = async (artists: readonly { id: string }[]): Promise
   for (const artist of artists) {
     const appleId = artist.id.slice(APPLE_ID_PREFIX.length);
     const key = `apple:artist:${appleId}`;
-    const find = () => findAppleOnMusicBrainz(musicWebIdle, 'artist', appleId);
+    const find = () => findAppleOnMusicBrainz(musicWebIdle, "artist", appleId);
     const isFound = await foundOnMusicBrainz.warm(key, find).catch(() => false);
     const musicBrainzId = isFound
       ? await foundOnMusicBrainz.keep(key, find).catch(() => null)
@@ -5428,7 +5428,7 @@ const warmUpChartedArtists = async (artists: readonly { id: string }[]): Promise
     if (musicBrainzId !== null) {
       await described
         .warm(`artist:${musicBrainzId}`, () =>
-          describeMusicForRequest(musicBrainzId, 'artist', ALBUM_PAGES_SHOWN, musicWebIdle),
+          describeMusicForRequest(musicBrainzId, "artist", ALBUM_PAGES_SHOWN, musicWebIdle),
         )
         .catch(() => false);
     }
@@ -5450,7 +5450,7 @@ const ANSWERS_SWEPT_EVERY_MS = 24 * 60 * 60 * 1000;
 const sweepKeptAnswers = () => {
   void diskAnswers.sweep(IDS_KEPT_MS).then((swept) => {
     if (swept > 0) {
-      log.info('catalogue', `removed ${swept.toString()} answers kept on disk past their time`);
+      log.info("catalogue", `removed ${swept.toString()} answers kept on disk past their time`);
     }
   });
 };
@@ -5592,7 +5592,7 @@ const readDiscography = async (
     links.musicBrainzId ??
     (await foundOnMusicBrainz
       .keep(`named:artist:${links.name}`, () =>
-        findNamedOnMusicBrainz(musicWebNow, 'artist', links.name, null),
+        findNamedOnMusicBrainz(musicWebNow, "artist", links.name, null),
       )
       .catch(() => null));
 
@@ -5602,7 +5602,7 @@ const readDiscography = async (
 
   const catalogue = await described
     .keep(`artist:${musicBrainzId}`, () =>
-      describeMusicForRequest(musicBrainzId, 'artist', ALBUM_PAGES_SHOWN),
+      describeMusicForRequest(musicBrainzId, "artist", ALBUM_PAGES_SHOWN),
     )
     .catch(() => null);
 
@@ -5632,7 +5632,7 @@ void hasMusicLibrary(db)
     }
   })
   .catch((error: Error) => {
-    log.warn('music', `catalogue playlists: could not be read ahead: ${error.message}`);
+    log.warn("music", `catalogue playlists: could not be read ahead: ${error.message}`);
   });
 
 musicServices.preferences = createDatabaseMusicPreferences(
@@ -5642,7 +5642,7 @@ musicServices.preferences = createDatabaseMusicPreferences(
 
 const appleAlbums = createAnswerKeeper<AppleAlbumDetail | null>(CHARTS_LIVE_FOR_MS, {
   stored: {
-    answers: answersUnder('apple-album-notes', diskAnswers),
+    answers: answersUnder("apple-album-notes", diskAnswers),
     schema: AppleAlbumDetailSchema.nullable(),
     livesForMs: DESCRIPTIONS_KEPT_MS,
   },
@@ -5652,7 +5652,7 @@ const deezerAlbums = createAnswerKeeper<DeezerAlbumDetail | null>(CHARTS_LIVE_FO
 
 const albumFactsKept = createAnswerKeeper<AlbumFacts | null>(CHARTS_LIVE_FOR_MS, {
   stored: {
-    answers: answersUnder('album-facts', diskAnswers),
+    answers: answersUnder("album-facts", diskAnswers),
     schema: AlbumFactsSchema.nullable(),
     livesForMs: DESCRIPTIONS_KEPT_MS,
   },
@@ -5668,10 +5668,10 @@ const readBookDetails = createBookDetails({
   hardcover: async (ask) => {
     const { hardcoverKey } = await settings.read();
 
-    return hardcoverKey === '' ? null : readHardcoverAbout(hardcoverFetch, hardcoverKey, ask);
+    return hardcoverKey === "" ? null : readHardcoverAbout(hardcoverFetch, hardcoverKey, ask);
   },
   openLibrary: async (ask) => {
-    const about = await booksAbout.keep(`${ask.author ?? ''}\n${ask.title}`, () =>
+    const about = await booksAbout.keep(`${ask.author ?? ""}\n${ask.title}`, () =>
       readOpenLibraryAbout(askedWeb, ask.title, ask.author),
     );
 
@@ -5764,7 +5764,7 @@ const TAUGHT_COVER_EDGE = 1200;
 
 const discovery: Discovery = {
   musicReleases: () =>
-    released.keep('releases', async () => {
+    released.keep("releases", async () => {
       const artists = (await musicLibrary.listArtists(asTheServer, { limit: ARTISTS_READ }))
         .toSorted((one, other) => other.trackCount - one.trackCount)
         .map((artist) => artist.name);
@@ -5793,7 +5793,7 @@ const discovery: Discovery = {
   similarTitles: (externalId, kind) =>
     catalogueProvider.readSimilarTitles?.(externalId, kind) ?? Promise.resolve([]),
   studios: () =>
-    studioed.keep('studios', () => catalogueProvider.studios?.() ?? Promise.resolve([])),
+    studioed.keep("studios", () => catalogueProvider.studios?.() ?? Promise.resolve([])),
   charts: async (genre = 0, asked) => {
     const country = (asked ?? (await settings.read()).certificationRegion).toLowerCase();
     const key = `charts:${country}:${genre.toString()}`;
@@ -5805,7 +5805,7 @@ const discovery: Discovery = {
       if (album.coverUrl !== null) {
         const cover = appleArtworkAt(album.coverUrl, TAUGHT_COVER_EDGE);
 
-        for (const type of [null, 'album'] as const) {
+        for (const type of [null, "album"] as const) {
           void cataloguePictures
             .learnNamedCover({ title: album.title, artist: album.artist, type }, cover)
             .catch(() => undefined);
@@ -5817,7 +5817,7 @@ const discovery: Discovery = {
       const appleArtistId =
         artist.pictureUrl === null
           ? null
-          : new URL(artist.pictureUrl, 'http://charts.invalid').searchParams.get('apple');
+          : new URL(artist.pictureUrl, "http://charts.invalid").searchParams.get("apple");
 
       if (appleArtistId !== null) {
         appleTold.learnArtist(artist.name, appleArtistId);
@@ -5837,10 +5837,10 @@ const discovery: Discovery = {
     logoed.keep(`${kind}:${tmdbId}`, () =>
       catalogueProvider.readLogoUrl === undefined
         ? Promise.resolve(null)
-        : catalogueProvider.readLogoUrl({ externalId: tmdbId, isSeries: kind === 'tv' }),
+        : catalogueProvider.readLogoUrl({ externalId: tmdbId, isSeries: kind === "tv" }),
     ),
   describeMusic: (musicBrainzId, kind) => keptRead(readsNow.description(musicBrainzId, kind)),
-  bookShelves: () => shelved.keep('books', () => readOpenLibraryShelves(musicWeb)),
+  bookShelves: () => shelved.keep("books", () => readOpenLibraryShelves(musicWeb)),
   searchBooks: async (query) => mangaTitles.retitled(await searchOpenLibrary(askedWeb, query)),
   searchAudiobooks: async (query) => {
     const market = await audibleMarket();
@@ -5851,7 +5851,7 @@ const discovery: Discovery = {
   },
   describeAudiobook: readAudiobook,
   aboutBook: (title, author) =>
-    booksAbout.keep(`${author ?? ''}\n${title}`, () =>
+    booksAbout.keep(`${author ?? ""}\n${title}`, () =>
       readOpenLibraryAbout(askedWeb, title, author),
     ),
   describeBook: (openLibraryId) => describeOpenLibraryBook(musicWeb, openLibraryId),
@@ -5865,12 +5865,12 @@ const discovery: Discovery = {
     nameOnHardcover: async (id) => {
       const { hardcoverKey } = await settings.read();
 
-      return hardcoverKey === '' ? null : readHardcoverName(hardcoverFetch, hardcoverKey, id);
+      return hardcoverKey === "" ? null : readHardcoverName(hardcoverFetch, hardcoverKey, id);
     },
     searchOpenLibrary: (query) => searchOpenLibrary(askedWeb, query),
   }),
   findBookSeries: (title, author) =>
-    bookSeriesFound.keep(`${author ?? ''}\n${title}`, async () => {
+    bookSeriesFound.keep(`${author ?? ""}\n${title}`, async () => {
       const inSeries = (await readNarrations(musicWeb, title, author)).find(
         (narration) => (narration.seriesAsin ?? null) !== null && narration.series !== null,
       );
@@ -5932,19 +5932,19 @@ const warmedRead = <Answer>([keeper, key, read]: readonly [
 const warmAlbumPage = async (id: string): Promise<boolean> => {
   const appleId = id.startsWith(APPLE_ID_PREFIX) ? id.slice(APPLE_ID_PREFIX.length) : null;
 
-  if (appleId !== null && !(await warmedRead(readsAhead.appleOnMusicBrainz('album', appleId)))) {
+  if (appleId !== null && !(await warmedRead(readsAhead.appleOnMusicBrainz("album", appleId)))) {
     return false;
   }
 
   const musicBrainzId =
-    appleId === null ? id : await keptRead(readsAhead.appleOnMusicBrainz('album', appleId));
+    appleId === null ? id : await keptRead(readsAhead.appleOnMusicBrainz("album", appleId));
 
   if (musicBrainzId === null) {
     return true;
   }
 
   const [isDescribed, isTold] = await Promise.all([
-    warmedRead(readsAhead.description(musicBrainzId, 'album')),
+    warmedRead(readsAhead.description(musicBrainzId, "album")),
     warmedRead(readsAhead.facts(musicBrainzId)),
   ]);
 
@@ -5952,7 +5952,7 @@ const warmAlbumPage = async (id: string): Promise<boolean> => {
     return false;
   }
 
-  const found = await keptRead(readsAhead.description(musicBrainzId, 'album'));
+  const found = await keptRead(readsAhead.description(musicBrainzId, "album"));
 
   if (found === null || found.artist === null) {
     return true;
@@ -5977,7 +5977,7 @@ const warmShownAlbums = createAlbumWarmer({
   shown: async () => {
     if (
       requestsClient === null ||
-      !requestableKindsOf(await libraryService.list(asTheServer)).includes('album')
+      !requestableKindsOf(await libraryService.list(asTheServer)).includes("album")
     ) {
       return [];
     }
@@ -6002,12 +6002,12 @@ const warmShownAlbums = createAlbumWarmer({
 const warmTheAudioHome = () => {
   void warmShownAlbums()
     .then((outcome) => {
-      if (outcome === 'stopped') {
+      if (outcome === "stopped") {
         setTimeout(warmTheAudioHome, WARMS_AGAIN_AFTER_A_REFUSAL_MS).unref();
       }
     })
     .catch((error: Error) => {
-      log.warn('catalogue', `could not read ahead the albums on the audio home: ${error.message}`);
+      log.warn("catalogue", `could not read ahead the albums on the audio home: ${error.message}`);
     });
 };
 
@@ -6018,7 +6018,7 @@ const artistBios = createAnswerKeeper<{ bio: string; sourceUrl: string | null } 
   CHARTS_LIVE_FOR_MS,
   {
     stored: {
-      answers: answersUnder('artist-bio', diskAnswers),
+      answers: answersUnder("artist-bio", diskAnswers),
       schema: z.object({ bio: z.string(), sourceUrl: z.string().nullable() }).nullable(),
       livesForMs: DESCRIPTIONS_KEPT_MS,
     },
@@ -6047,7 +6047,7 @@ const warmArtistPage = async (artistId: string): Promise<boolean> => {
     links.musicBrainzId ??
     ((await foundOnMusicBrainz.warm(key, find)) ? foundOnMusicBrainz.keep(key, find) : undefined);
   const shown = await idOf(`named:artist:${links.name}`, async () =>
-    findNamedOnMusicBrainz(musicWebIdle, 'artist', links.name, null),
+    findNamedOnMusicBrainz(musicWebIdle, "artist", links.name, null),
   );
   const told = await idOf(`artist-name:${links.name}`, async () =>
     findArtistOnMusicBrainz(musicWebIdle, links.name),
@@ -6063,7 +6063,7 @@ const warmArtistPage = async (artistId: string): Promise<boolean> => {
         ? []
         : [
             described.warm(`artist:${musicBrainzId}`, () =>
-              describeMusicForRequest(musicBrainzId, 'artist', ALBUM_PAGES_SHOWN, musicWebIdle),
+              describeMusicForRequest(musicBrainzId, "artist", ALBUM_PAGES_SHOWN, musicWebIdle),
             ),
           ],
     ),
@@ -6093,12 +6093,12 @@ const ARTISTS_WARMED_EVERY_MS = 24 * 60 * 60 * 1000;
 const warmTheLibrarysArtists = () => {
   void warmLibraryArtists()
     .then((outcome) => {
-      if (outcome === 'stopped') {
+      if (outcome === "stopped") {
         setTimeout(warmTheLibrarysArtists, WARMS_AGAIN_AFTER_A_REFUSAL_MS).unref();
       }
     })
     .catch((error: Error) => {
-      log.warn('catalogue', `could not read ahead the library's artists: ${error.message}`);
+      log.warn("catalogue", `could not read ahead the library's artists: ${error.message}`);
     });
 };
 
@@ -6118,7 +6118,7 @@ const updateChecker = createUpdateChecker({
  */
 const checkForUpdates = () => {
   void updateChecker.read().catch((error: Error) => {
-    log.warn('server', `could not check for updates: ${error.message}`);
+    log.warn("server", `could not check for updates: ${error.message}`);
   });
 };
 
@@ -6136,7 +6136,7 @@ const refreshDiscovery = () => {
     .list(asTheServer)
     .then(async (libraries) => discoveredShelves.refresh(new Set(requestableKindsOf(libraries))))
     .catch((error: Error) => {
-      log.warn('catalogue', `could not read the Discover shelves: ${error.message}`);
+      log.warn("catalogue", `could not read the Discover shelves: ${error.message}`);
     });
 };
 
@@ -6173,7 +6173,7 @@ const describeForWebhooks = createWebhookRequestReader(discordIdOf);
 const webhookRequestFor = async (requestId: string): Promise<WebhookRequest | null> => {
   const found = await requestsClient?.findRequest(requestId);
 
-  return found?.kind === 'answered' ? describeForWebhooks(found.value) : null;
+  return found?.kind === "answered" ? describeForWebhooks(found.value) : null;
 };
 
 const LINKS_TO_ARRIVALS: Record<MediaRequestKind, (mediaId: string) => string> = {
@@ -6199,24 +6199,24 @@ const pictureOfArrival = async (
   mediaId: string,
 ): Promise<NotificationPicture | null> => {
   switch (kind) {
-    case 'film':
-      return { kind: 'title', mediaId };
-    case 'series': {
+    case "film":
+      return { kind: "title", mediaId };
+    case "series": {
       const [episode] = await libraryService.itemsForShare({
-        kind: 'series',
+        kind: "series",
         mediaId: null,
         seriesId: mediaId,
       });
 
-      return episode === undefined ? null : { kind: 'title', mediaId: episode.id };
+      return episode === undefined ? null : { kind: "title", mediaId: episode.id };
     }
-    case 'artist':
-    case 'album':
-    case 'song':
-      return { kind: 'album', albumId: mediaId };
-    case 'book':
-    case 'bookSeries':
-      return { kind: 'book', bookId: mediaId };
+    case "artist":
+    case "album":
+    case "song":
+      return { kind: "album", albumId: mediaId };
+    case "book":
+    case "bookSeries":
+      return { kind: "book", bookId: mediaId };
   }
 };
 
@@ -6239,15 +6239,15 @@ const sayARequestArrived = async (
   const before = await requestsClient.findRequest(filed.id);
   const arrived = await requestsClient.requestArrived(filed.id, mediaId);
 
-  if (arrived.kind !== 'answered') {
-    log.warn('requests', `${filed.title} is in the library, but the requests service was not told`);
+  if (arrived.kind !== "answered") {
+    log.warn("requests", `${filed.title} is in the library, but the requests service was not told`);
 
     return;
   }
 
   if (arrived.value.newlyAvailable > 0) {
     await tellOfArrival(
-      before.kind === 'answered' ? before.value : null,
+      before.kind === "answered" ? before.value : null,
       arrived.value.request,
       mediaId,
     );
@@ -6277,14 +6277,14 @@ const forgetOutlivedSeasonMatches = async (requests: readonly MediaRequest[]): P
     originsOf: async (paths) => {
       const answer = await requestsClient?.filedOrigins(paths);
 
-      return answer?.kind === 'answered' ? answer.value : {};
+      return answer?.kind === "answered" ? answer.value : {};
     },
   });
 
   for (const mediaId of outlived) {
     await libraryService.chooseSeasonSource?.(mediaId, null);
     log.info(
-      'requests',
+      "requests",
       `forgot what a season was matched to, since requests replaced its files: ${mediaId}`,
     );
   }
@@ -6303,7 +6303,7 @@ const matchArrivedRequests = async (): Promise<void> => {
 
   const listed = await requestsClient.listRequests();
 
-  if (listed.kind !== 'answered') {
+  if (listed.kind !== "answered") {
     return;
   }
 
@@ -6314,7 +6314,7 @@ const matchArrivedRequests = async (): Promise<void> => {
   })) {
     const arrived = await requestsClient.requestArrivedInLibrary(request.id, arrivals);
 
-    if (arrived.kind !== 'answered') {
+    if (arrived.kind !== "answered") {
       continue;
     }
 
@@ -6344,7 +6344,7 @@ const matchDepartedRequests = async (): Promise<void> => {
 
   const listed = await requestsClient.listRequests();
 
-  if (listed.kind !== 'answered') {
+  if (listed.kind !== "answered") {
     return;
   }
 
@@ -6372,7 +6372,7 @@ const followRematchedRequests = async (
 
   const listed = await requestsClient.listRequests();
 
-  if (listed.kind !== 'answered') {
+  if (listed.kind !== "answered") {
     return;
   }
 
@@ -6395,9 +6395,9 @@ const tellRequestsTheyLeft = async (departed: readonly Departure[]): Promise<voi
   for (const { request, mediaId } of departed) {
     const left = await requestsClient.requestLeft(request.id, { mediaId });
 
-    if (left.kind !== 'answered') {
+    if (left.kind !== "answered") {
       log.warn(
-        'requests',
+        "requests",
         `${request.title} left the library, but the requests service was not told`,
       );
     }
@@ -6422,15 +6422,15 @@ const tellOfLinkedArrivals = async (): Promise<void> => {
 
   const listed = await requestsClient.listRequests();
 
-  if (listed.kind !== 'answered') {
+  if (listed.kind !== "answered") {
     return;
   }
 
   const waiting = listed.value.filter(
     (request) =>
-      (request.kind === 'film' || request.kind === 'series') &&
+      (request.kind === "film" || request.kind === "series") &&
       request.tmdbId !== null &&
-      request.items.some((item) => item.state !== 'available'),
+      request.items.some((item) => item.state !== "available"),
   );
   const elsewhere = await arrivalLookup.elsewhere(
     waiting.flatMap((request) => (request.tmdbId === null ? [] : [request.tmdbId.toString()])),
@@ -6439,7 +6439,7 @@ const tellOfLinkedArrivals = async (): Promise<void> => {
 
   for (const request of waiting) {
     const found = request.tmdbId === null ? undefined : elsewhere.get(request.tmdbId.toString());
-    const key = `${request.id}\n${found?.fromServer ?? ''}`;
+    const key = `${request.id}\n${found?.fromServer ?? ""}`;
     const told = toldElsewhere.get(key);
     const untold = askersOf(request)
       .map((asker) => asker.id)
@@ -6454,18 +6454,18 @@ const tellOfLinkedArrivals = async (): Promise<void> => {
     if (told === undefined && dropsRequestsElsewhere) {
       await requestsClient.refuseRequest(
         request.id,
-        t('server.main.nameHasItAlready', { name: found.fromServer }),
+        t("server.main.nameHasItAlready", { name: found.fromServer }),
       );
     }
 
     await notifyHousehold({
       store: notifications,
-      event: 'requests.available',
-      title: toMessage('server.main.titleIsOnName', {
+      event: "requests.available",
+      title: toMessage("server.main.titleIsOnName", {
         title: request.title,
         name: found.fromServer,
       }),
-      body: toMessage('server.main.youAskedForTitleNameHasIt', {
+      body: toMessage("server.main.youAskedForTitleNameHasIt", {
         title: request.title,
         name: found.fromServer,
       }),
@@ -6475,13 +6475,13 @@ const tellOfLinkedArrivals = async (): Promise<void> => {
       only: untold,
       profilesOf: askingProfilesOf(askersOf(request)),
       onProblem: (reason) => {
-        log.error('requests', `telling those who asked for ${request.title}: ${reason}`);
+        log.error("requests", `telling those who asked for ${request.title}: ${reason}`);
       },
       announce: (userIds) => {
         realtime.publish(
-          'notifications',
-          { event: 'requests.available' },
-          { kind: 'accounts', accountIds: [...userIds] },
+          "notifications",
+          { event: "requests.available" },
+          { kind: "accounts", accountIds: [...userIds] },
         );
       },
     });
@@ -6508,27 +6508,27 @@ const tellOfArrival = async (
   sayRequestsChanged();
 
   if (!isAllHere(filed)) {
-    log.info('requests', `${filed.title} is partly in the library, and more of it is on its way`);
+    log.info("requests", `${filed.title} is partly in the library, and more of it is on its way`);
 
     return;
   }
 
   if (!isNewlyAllHere(before, filed)) {
-    log.info('requests', `more of ${filed.title} is in the library, which was already whole`);
+    log.info("requests", `more of ${filed.title} is in the library, which was already whole`);
 
     return;
   }
 
-  if (filed.origin === 'monitored') {
-    log.info('requests', `${filed.title} is in the library, as it was followed`);
+  if (filed.origin === "monitored") {
+    log.info("requests", `${filed.title} is in the library, as it was followed`);
 
     return;
   }
 
-  log.info('requests', `${filed.title} is in the library, as ${requestedBy.name} asked`);
+  log.info("requests", `${filed.title} is in the library, as ${requestedBy.name} asked`);
 
   await events.publish({
-    event: 'requests.available',
+    event: "requests.available",
     data: {
       title: filed.title,
       requestedBy: requestedBy.name,
@@ -6538,15 +6538,15 @@ const tellOfArrival = async (
     },
   });
   const profiles = requestsClient === null ? null : await requestsClient.listProfiles();
-  const keptBelow = askersKeptBelow(filed, profiles?.kind === 'answered' ? profiles.value : []);
+  const keptBelow = askersKeptBelow(filed, profiles?.kind === "answered" ? profiles.value : []);
   const told = new Set(keptBelow.map((asker) => asker.id));
   const vapid = await readPushKeys();
   const picture = await pictureOfArrival(filed.kind, mediaId);
   const tell = (only: string[], body: Message, askers: readonly Requester[]) =>
     notifyHousehold({
       store: notifications,
-      event: 'requests.available',
-      title: toMessage('server.main.titleIsReady', { title: filed.title }),
+      event: "requests.available",
+      title: toMessage("server.main.titleIsReady", { title: filed.title }),
       body,
       link: LINKS_TO_ARRIVALS[filed.kind](mediaId),
       picture,
@@ -6555,13 +6555,13 @@ const tellOfArrival = async (
       only,
       profilesOf: askingProfilesOf(askers),
       onProblem: (reason) => {
-        log.error('requests', `telling those who asked for ${filed.title}: ${reason}`);
+        log.error("requests", `telling those who asked for ${filed.title}: ${reason}`);
       },
       announce: (userIds) => {
         realtime.publish(
-          'notifications',
-          { event: 'requests.available' },
-          { kind: 'accounts', accountIds: [...userIds] },
+          "notifications",
+          { event: "requests.available" },
+          { kind: "accounts", accountIds: [...userIds] },
         );
       },
     });
@@ -6570,17 +6570,17 @@ const tellOfArrival = async (
     askersOf(filed)
       .map((asker) => asker.id)
       .filter((id) => !told.has(id)),
-    toMessage('server.main.titleWhichYouAskedForIs', { title: filed.title }),
+    toMessage("server.main.titleWhichYouAskedForIs", { title: filed.title }),
     askersOf(filed),
   );
 
   for (const asker of keptBelow) {
     await tell(
       [asker.id],
-      toMessage('server.main.titleIsReadyInProfile', {
+      toMessage("server.main.titleIsReadyInProfile", {
         title: filed.title,
-        current: filed.profileName ?? '',
-        asked: asker.profileName ?? '',
+        current: filed.profileName ?? "",
+        asked: asker.profileName ?? "",
       }),
       [asker],
     );
@@ -6601,7 +6601,7 @@ const tellOfVersion = async (
   mediaId: string,
 ): Promise<void> => {
   const askers = filed.alsoAskedBy.filter((asker) => asker.profileId === profileId);
-  const profile = askers.find((asker) => asker.profileName !== undefined)?.profileName ?? '';
+  const profile = askers.find((asker) => asker.profileName !== undefined)?.profileName ?? "";
 
   if (askers.length === 0) {
     return;
@@ -6609,22 +6609,22 @@ const tellOfVersion = async (
 
   await notifyHousehold({
     store: notifications,
-    event: 'requests.available',
-    title: toMessage('server.main.titleIsReady', { title: filed.title }),
-    body: toMessage('server.main.titleIsNowAlsoInProfile', { title: filed.title, profile }),
+    event: "requests.available",
+    title: toMessage("server.main.titleIsReady", { title: filed.title }),
+    body: toMessage("server.main.titleIsNowAlsoInProfile", { title: filed.title, profile }),
     link: LINKS_TO_ARRIVALS[filed.kind](mediaId),
     vapid: await readPushKeys(),
     phones,
     only: askers.map((asker) => asker.id),
     profilesOf: askingProfilesOf(askers),
     onProblem: (reason) => {
-      log.error('requests', `telling those who asked for ${filed.title} again: ${reason}`);
+      log.error("requests", `telling those who asked for ${filed.title} again: ${reason}`);
     },
     announce: (userIds) => {
       realtime.publish(
-        'notifications',
-        { event: 'requests.available' },
-        { kind: 'accounts', accountIds: [...userIds] },
+        "notifications",
+        { event: "requests.available" },
+        { kind: "accounts", accountIds: [...userIds] },
       );
     },
   });
@@ -6657,7 +6657,7 @@ const findMediaPath = async (mediaId: string): Promise<string | null> => {
  * @param reason - What went wrong.
  */
 const reportSubtitleProblem = (path: string, reason: Message): void => {
-  log.warn('scanner', `subtitles: ${path}: ${reason.message}`);
+  log.warn("scanner", `subtitles: ${path}: ${reason.message}`);
 };
 
 const ownSubtitles = createLayeredSubtitleService([
@@ -6736,7 +6736,7 @@ const chapterFinder = createChapterFinder({
   readContents: async (path) => {
     const opened = await openBookFile(path);
 
-    return opened?.layout === 'reflow' ? opened.readContents() : null;
+    return opened?.layout === "reflow" ? opened.readContents() : null;
   },
   lookUp: async (bookId) => {
     const subject = await bookService.readMatchSubject(bookId);
@@ -6768,7 +6768,7 @@ const chapterFinder = createChapterFinder({
           transcoder.creditFrames?.({ inputPath: path, startSeconds: 0 }) ?? Promise.resolve([]),
   now: () => new Date(),
   onProblem: (path, reason) => {
-    log.warn('scanner', `chapters: ${path}: ${reason}`);
+    log.warn("scanner", `chapters: ${path}: ${reason}`);
   },
 });
 
@@ -6802,7 +6802,7 @@ const segmentProviders = [
     transcoder,
     matcher: audioMatcher,
     onProblem: (path, reason) => {
-      log.warn('scanner', `segments ${path}: ${reason.message}`);
+      log.warn("scanner", `segments ${path}: ${reason.message}`);
 
       const jobRunId = jobIdInScope();
 
@@ -6818,7 +6818,7 @@ const creditProviders = [
     transcoder,
     matcher: audioMatcher,
     onProblem: (path, reason) => {
-      log.warn('scanner', `credits ${path}: ${reason.message}`);
+      log.warn("scanner", `credits ${path}: ${reason.message}`);
 
       const jobRunId = jobIdInScope();
 
@@ -6831,14 +6831,14 @@ const creditProviders = [
 
 const images = createImageCache({
   directory: env.IMAGE_CACHE_DIR,
-  publish: { directory: join(env.IMAGE_CACHE_DIR, 'public'), nameOf: artworkNames.nameOf },
+  publish: { directory: join(env.IMAGE_CACHE_DIR, "public"), nameOf: artworkNames.nameOf },
   fetchImpl: async (url) =>
     (await readLocalPicture(url, artworkUploads)) ??
     (readLinkedAddress(url) === null
       ? fetch(url)
       : ((await linkedAsker.askAt(url)) ?? new Response(null, { status: 502 }))),
   onProblem: (url, reason) => {
-    log.warn('scanner', `artwork ${url}: ${reason.message}`);
+    log.warn("scanner", `artwork ${url}: ${reason.message}`);
 
     const jobRunId = jobIdInScope();
 
@@ -6871,7 +6871,7 @@ const onScreenSweep = createOnScreenSweep({
     transcoder,
     soundtrackOf: (title) => findSoundtrack(musicWeb, title),
     fileOf: async (songs) => {
-      const everybody = { kind: 'server' } as const;
+      const everybody = { kind: "server" } as const;
       const ids = await musicPlaylists.findSongs(everybody, songs);
 
       return Promise.all(
@@ -6886,7 +6886,7 @@ const onScreenSweep = createOnScreenSweep({
   }),
   isThere,
   onProblem: (path, reason) => {
-    log.warn('scanner', `on screen ${path}: ${reason.message}`);
+    log.warn("scanner", `on screen ${path}: ${reason.message}`);
 
     const jobRunId = jobIdInScope();
 
@@ -6898,7 +6898,7 @@ const onScreenSweep = createOnScreenSweep({
   },
 });
 
-const RAW_COPIES_LET_GO = join(env.IMAGE_CACHE_DIR, '.raw-local-copies-let-go');
+const RAW_COPIES_LET_GO = join(env.IMAGE_CACHE_DIR, ".raw-local-copies-let-go");
 
 if (!(await isThere(RAW_COPIES_LET_GO))) {
   void (async () => {
@@ -6908,23 +6908,23 @@ if (!(await isThere(RAW_COPIES_LET_GO))) {
       forget: images.forget,
     });
 
-    await writeFile(RAW_COPIES_LET_GO, '');
+    await writeFile(RAW_COPIES_LET_GO, "");
 
     if (forgottenRawCopies > 0) {
       log.info(
-        'server',
+        "server",
         `image cache: ${forgottenRawCopies.toString()} copied picture(s) from this server let go, to be cleaned`,
       );
     }
   })().catch((error: Error) => {
     log.warn(
-      'server',
+      "server",
       `image cache: copied pictures from this server could not be checked: ${error.message}`,
     );
   });
 }
 
-const bookPagesDir = join(env.IMAGE_CACHE_DIR, 'books');
+const bookPagesDir = join(env.IMAGE_CACHE_DIR, "books");
 
 const artworkUsage = createDiskUsage({ measure: () => measureArtwork(env.IMAGE_CACHE_DIR) });
 
@@ -7001,9 +7001,9 @@ const playbackService = createPlaybackService({
     },
   },
   transcoder,
-  sessionUrlPrefix: '/api/playback/session',
-  directUrlPrefix: '/api/playback',
-  trickplayUrlPrefix: '/api/playback/trickplay',
+  sessionUrlPrefix: "/api/playback/session",
+  directUrlPrefix: "/api/playback",
+  trickplayUrlPrefix: "/api/playback/trickplay",
   forcedAccel: async () => (await settings.read()).hardwareAccel,
   placement: () => readPlacement(() => settings.read(), transcoder),
   previewQuality: async () => (await settings.read()).previewQuality,
@@ -7059,7 +7059,7 @@ const downloadService = createDownloadService({
     },
     titleOf: async (mediaId) => (await libraryService.getMedia(mediaId))?.title ?? null,
     episodesOf: async (seriesId) =>
-      (await libraryService.itemsForShare({ kind: 'series', mediaId: null, seriesId })).map(
+      (await libraryService.itemsForShare({ kind: "series", mediaId: null, seriesId })).map(
         (item) => ({ id: item.id, title: item.title }),
       ),
     seriesOf: async (mediaId) => {
@@ -7080,13 +7080,13 @@ followTheDownloads({
   follow: () => downloadService.follow(),
   onFollowed: async (followed) => {
     realtime.publish(
-      'keeping',
+      "keeping",
       { changed: true },
-      { kind: 'accounts', accountIds: [...new Set(followed.map((one) => one.accountId))] },
+      { kind: "accounts", accountIds: [...new Set(followed.map((one) => one.accountId))] },
     );
 
     for (const { download, problem } of followed) {
-      if (download.state === 'preparing' && !watchedDownloads.has(download.id)) {
+      if (download.state === "preparing" && !watchedDownloads.has(download.id)) {
         watchedDownloads.add(download.id);
         void jobs
           .enqueue(
@@ -7097,55 +7097,55 @@ followTheDownloads({
           .catch(() => {
             watchedDownloads.delete(download.id);
           });
-      } else if (download.state !== 'preparing') {
+      } else if (download.state !== "preparing") {
         watchedDownloads.delete(download.id);
       }
 
-      if (download.state === 'failed') {
+      if (download.state === "failed") {
         log.warn(
-          'playback',
-          `downloads: ${download.title} could not be prepared: ${problem?.message ?? download.failure?.message ?? 'no reason given'}`,
+          "playback",
+          `downloads: ${download.title} could not be prepared: ${problem?.message ?? download.failure?.message ?? "no reason given"}`,
         );
-      } else if (download.state === 'ready') {
-        log.info('playback', `downloads: ${download.title} is ready to keep`);
+      } else if (download.state === "ready") {
+        log.info("playback", `downloads: ${download.title} is ready to keep`);
       }
     }
 
     for (const { accountId, download } of followed.filter((one) => one.isNowReady)) {
       await notifyHousehold({
         store: notifications,
-        event: 'downloads.ready',
-        title: toMessage('server.main.titleIsReadyToKeep', { title: download.title }),
-        body: toMessage('server.main.titleHasBeenPreparedAndThe', { title: download.title }),
+        event: "downloads.ready",
+        title: toMessage("server.main.titleIsReadyToKeep", { title: download.title }),
+        body: toMessage("server.main.titleHasBeenPreparedAndThe", { title: download.title }),
         link: null,
         vapid: await readPushKeys(),
         phones,
         only: [accountId],
         onProblem: (reason) => {
-          log.error('playback', `saying ${download.title} is ready: ${reason}`);
+          log.error("playback", `saying ${download.title} is ready: ${reason}`);
         },
         announce: (userIds) => {
           realtime.publish(
-            'notifications',
-            { event: 'downloads.ready' },
-            { kind: 'accounts', accountIds: [...userIds] },
+            "notifications",
+            { event: "downloads.ready" },
+            { kind: "accounts", accountIds: [...userIds] },
           );
         },
       });
     }
   },
   onProblem: (reason) => {
-    log.error('playback', `following what is being prepared: ${reason}`);
+    log.error("playback", `following what is being prepared: ${reason}`);
   },
 });
 
 const PRE_TRANSCODE_PHASES = {
-  off: 'server.jobs.phase.preTranscodeOff',
-  paused: 'server.jobs.phase.preTranscodePaused',
-  outsideTheWindow: 'server.jobs.phase.preTranscodeOutsideTheWindow',
-  underWay: 'server.jobs.phase.preTranscodeUnderWay',
-  queued: 'server.jobs.phase.preTranscodeQueued',
-  nothingLeft: 'server.jobs.phase.preTranscodeNothingLeft',
+  off: "server.jobs.phase.preTranscodeOff",
+  paused: "server.jobs.phase.preTranscodePaused",
+  outsideTheWindow: "server.jobs.phase.preTranscodeOutsideTheWindow",
+  underWay: "server.jobs.phase.preTranscodeUnderWay",
+  queued: "server.jobs.phase.preTranscodeQueued",
+  nothingLeft: "server.jobs.phase.preTranscodeNothingLeft",
 } as const;
 
 const reencodeService = createDatabaseReencodeService({
@@ -7197,10 +7197,10 @@ const reencodeService = createDatabaseReencodeService({
   afterChange: async (mediaItemId) => {
     await libraryService.rebuildArtefacts(mediaItemId);
 
-    realtime.publish('media', { event: 'changed', mediaId: mediaItemId }, { kind: 'everyone' });
+    realtime.publish("media", { event: "changed", mediaId: mediaItemId }, { kind: "everyone" });
   },
   onProblem: (what, reason) => {
-    log.warn('jobs', `re-encoding ${what}: ${reason.message}`);
+    log.warn("jobs", `re-encoding ${what}: ${reason.message}`);
   },
 });
 
@@ -7231,8 +7231,8 @@ const preTranscodingService = createPreTranscodingService({
 const downloadForPlugins = async (url: string, mostBytes: number): Promise<Uint8Array | null> => {
   try {
     const answer = await createPluginFetch({
-      pluginId: 'catalogue',
-      hosts: 'any',
+      pluginId: "catalogue",
+      hosts: "any",
       mostBytes,
     }).fetchBytes(url);
 
@@ -7251,7 +7251,7 @@ const downloadForPlugins = async (url: string, mostBytes: number): Promise<Uint8
  * @returns The plugins.
  */
 const startPlugins = (
-  requests: Parameters<typeof createPluginHost>[0]['requests'],
+  requests: Parameters<typeof createPluginHost>[0]["requests"],
 ): PluginService => {
   const media = createDatabaseMediaRefs(db);
   const trustedKeys = createTrustedKeys({
@@ -7259,7 +7259,7 @@ const startPlugins = (
     variable: env.VALENCE_PLUGIN_TRUSTED_KEYS,
     settings,
     log: (message) => {
-      log.warn('plugins', message);
+      log.warn("plugins", message);
     },
   });
   const readProfile = async (profileId: string) => {
@@ -7283,7 +7283,7 @@ const startPlugins = (
   ) => {
     await notifyHousehold({
       store: notifications,
-      event: 'plugins.message',
+      event: "plugins.message",
       title: note.title,
       body: note.body,
       link: note.link,
@@ -7292,13 +7292,13 @@ const startPlugins = (
       only: [to.accountId],
       profilesOf: new Map([[to.accountId, [to.profileId]]]),
       onProblem: (reason) => {
-        log.warn('plugins', `a plugin's notification: ${reason}`);
+        log.warn("plugins", `a plugin's notification: ${reason}`);
       },
       announce: (userIds) => {
         realtime.publish(
-          'notifications',
-          { event: 'plugins.message' },
-          { kind: 'accounts', accountIds: [...userIds] },
+          "notifications",
+          { event: "plugins.message" },
+          { kind: "accounts", accountIds: [...userIds] },
         );
       },
     });
@@ -7376,8 +7376,8 @@ const startPlugins = (
         await tellFromPlugins(
           { accountId: profile.accountId, profileId: profile.id },
           {
-            title: toMessage('server.main.nameIsNoLongerConnected', { name: lapse.provider }),
-            body: toMessage('server.main.pluginCanNoLongerUseYourNameConnection', {
+            title: toMessage("server.main.nameIsNoLongerConnected", { name: lapse.provider }),
+            body: toMessage("server.main.pluginCanNoLongerUseYourNameConnection", {
               name: lapse.provider,
               plugin: lapse.plugin,
             }),
@@ -7400,10 +7400,10 @@ const startPlugins = (
       );
     },
     log: (level, message) => {
-      log[level]('plugins', message);
+      log[level]("plugins", message);
     },
     announce: (change) => {
-      realtime.publish('plugins', change, { kind: 'everyone' });
+      realtime.publish("plugins", change, { kind: "everyone" });
     },
   });
 
@@ -7422,7 +7422,7 @@ void settings
   .read()
   .then(async (saved) => bucketMounts.apply(StoredBucketsSchema.catch([]).parse(saved.buckets)))
   .catch((failure) => {
-    log.warn('scanner', `buckets: could not be mounted: ${String(failure)}`);
+    log.warn("scanner", `buckets: could not be mounted: ${String(failure)}`);
   });
 
 const setupLinks = createDatabaseSetupLinkService({ db, address: env.BETTER_AUTH_URL });
@@ -7439,7 +7439,7 @@ const addAccountWithoutPassword = (request: AccountWithoutPasswordRequest) =>
       auth,
       db,
       onMade: (userId, by) => {
-        log.info('auth', `accounts: added ${userId} for ${by ?? 'nobody'}, waiting for setup`);
+        log.info("auth", `accounts: added ${userId} for ${by ?? "nobody"}, waiting for setup`);
       },
     },
     request,
@@ -7470,7 +7470,7 @@ const importService = createImportService({
   grantAdministrator: createAdministratorGrant(db, permissions),
   banAccount: createImportedAccountBan(db),
   tmdbOfTvdb: (tvdbId) => catalogueProvider.seriesOfTvdbId?.(tvdbId) ?? Promise.resolve(null),
-  regions: async () => [(await settings.read()).certificationRegion, 'US', 'GB'],
+  regions: async () => [(await settings.read()).certificationRegion, "US", "GB"],
   fetch,
   jobs,
   recordIssue: (jobRunId, path, reason) => {
@@ -7478,12 +7478,12 @@ const importService = createImportService({
   },
   requestsReach: () =>
     requestsClient === null
-      ? 'off'
+      ? "off"
       : requests?.overview().isReachable === true
-        ? 'reachable'
-        : 'unreachable',
+        ? "reachable"
+        : "unreachable",
   log: (message) => {
-    log.warn('jobs', message);
+    log.warn("jobs", message);
   },
 });
 
@@ -7493,7 +7493,7 @@ const warnOfForwarding = createForwardingWarning({
   isTrustedProxy,
   warn: (address) => {
     log.warn(
-      'server',
+      "server",
       `a request from ${address} said who it was forwarded for, but ${address} is not in TRUSTED_PROXIES, so it was counted as ${address}; if that is your reverse proxy, add it to TRUSTED_PROXIES`,
     );
   },
@@ -7516,7 +7516,7 @@ const callerOf = (context: Context): string | null => {
 };
 
 const NOTHING_PROBED: MediaProbe = {
-  container: '',
+  container: "",
   durationSeconds: 0,
   bitrateKbps: null,
   video: null,
@@ -7548,13 +7548,13 @@ const streamService = createStreamService({
       }
 
       const answer = await requestsClient.search({
-        mode: 'movie',
+        mode: "movie",
         tmdbId: Number(title.tmdbId),
         ...(title.imdbId === null ? {} : { imdbId: title.imdbId }),
         query: title.title,
       });
 
-      return answer.kind === 'answered' ? answer.value.releases : [];
+      return answer.kind === "answered" ? answer.value.releases : [];
     },
   }),
   films: streamedFilms,
@@ -7566,15 +7566,15 @@ const streamService = createStreamService({
   },
   probeRemote: (key) =>
     mediaService.probeRemote === undefined
-      ? Promise.reject(new MessageError(toMessage('server.main.thisMediaServiceCannotPlayRemote')))
+      ? Promise.reject(new MessageError(toMessage("server.main.thisMediaServiceCannotPlayRemote")))
       : mediaService.probeRemote(key),
   probeVersion: async () => (await mediaService.capabilities()).probeVersion,
   describeFilm: (title) =>
     catalogueProvider.describe({
-      path: '',
+      path: "",
       probe: NOTHING_PROBED,
       knownExternalId: title.tmdbId,
-      knownExternalKind: 'movie',
+      knownExternalKind: "movie",
       title: title.title,
       year: title.year,
     }),
@@ -7592,7 +7592,7 @@ const streamService = createStreamService({
       .some(
         (entry) =>
           entry.playback?.mediaId === mediaId &&
-          (viewer.kind !== 'account' ||
+          (viewer.kind !== "account" ||
             entry.accountId !== viewer.accountId ||
             entry.profileId !== viewer.profileId),
       ),
@@ -7608,7 +7608,7 @@ const titleListService = createTitleListService(db, {
 });
 
 const nfoWriter = createNfoWriter(db, undefined, (path, reason) => {
-  log.warn('scanner', `could not write ${path}: ${reason}`);
+  log.warn("scanner", `could not write ${path}: ${reason}`);
 });
 
 const titleMetadataService = createTitleMetadataService({
@@ -7627,7 +7627,7 @@ const titleMetadataService = createTitleMetadataService({
     catalogueProvider.forgetAnswersAbout?.(externalId, kind);
   },
   onChanged: (mediaIds) => {
-    realtime.publish('media', { event: 'metadata', mediaIds }, { kind: 'everyone' });
+    realtime.publish("media", { event: "metadata", mediaIds }, { kind: "everyone" });
     void nfoWriter.writeFor(mediaIds);
   },
 });
@@ -7662,7 +7662,7 @@ const announceAs = (port: number, brand: string | null): void => {
     onTheNetwork.stop = announceOnTheNetwork(
       port,
       (message) => {
-        log.warn('server', message);
+        log.warn("server", message);
       },
       undefined,
       onTheNetwork.brand,
@@ -7679,7 +7679,7 @@ const announceAs = (port: number, brand: string | null): void => {
 
 const screenTimeStore = createDatabaseScreenTimeStore(db);
 const episodesHeard = createEpisodesHeard();
-let householdZone = 'UTC';
+let householdZone = "UTC";
 const screenTimeClock = createScreenTimeClock({
   store: screenTimeStore,
   entries: () => presence.list(),
@@ -7698,13 +7698,13 @@ const screenTimeClock = createScreenTimeClock({
       activity.transcoderSessionId,
     );
 
-    if (!isOwnPlayer && activity.kind === 'video') {
+    if (!isOwnPlayer && activity.kind === "video") {
       presence.stop(
         activity.clientId,
         t(
-          why === 'bedtime'
-            ? 'error.playback.itIsBedtime'
-            : 'error.playback.screenTimeIsUpForToday',
+          why === "bedtime"
+            ? "error.playback.itIsBedtime"
+            : "error.playback.screenTimeIsUpForToday",
         ),
       );
     }
@@ -7739,7 +7739,7 @@ const screenTimeClock = createScreenTimeClock({
     return owner === undefined ? false : owner.hasPin;
   },
   tell: (profileId, standing) => {
-    realtime.publish('screenTime', standing, { kind: 'profiles', profileIds: [profileId] });
+    realtime.publish("screenTime", standing, { kind: "profiles", profileIds: [profileId] });
   },
 });
 
@@ -7754,7 +7754,7 @@ const countScreenTime = (): void => {
       await screenTimeClock.tick();
     } catch (error) {
       log.warn(
-        'playback',
+        "playback",
         `screen time could not be counted: ${error instanceof Error ? error.message : String(error)}`,
       );
     }
@@ -7766,7 +7766,7 @@ const countScreenTime = (): void => {
 countScreenTime();
 
 const app = createApp({
-  stringsFolder: fileURLToPath(new URL('../../../packages/i18n/src/locales', import.meta.url)),
+  stringsFolder: fileURLToPath(new URL("../../../packages/i18n/src/locales", import.meta.url)),
   serverFolders,
   callerOf,
   imports: importService,
@@ -7810,13 +7810,13 @@ const app = createApp({
         }
 
         for (const ask of asks) {
-          if (ask.kind === 'stopped') {
+          if (ask.kind === "stopped") {
             presence.stop(deviceId, ask.reason);
-          } else if (shared.takesTheirControls && ask.kind === 'paused') {
+          } else if (shared.takesTheirControls && ask.kind === "paused") {
             presence.pause(deviceId, ask.reason);
-          } else if (shared.takesTheirControls && ask.kind === 'resumed') {
+          } else if (shared.takesTheirControls && ask.kind === "resumed") {
             presence.resume(deviceId);
-          } else if (shared.takesTheirControls && ask.kind === 'message') {
+          } else if (shared.takesTheirControls && ask.kind === "message") {
             presence.message(deviceId, ask.text);
           }
         }
@@ -7884,7 +7884,7 @@ const app = createApp({
     subjectOf: createPeerSubjectReader(db),
     catalogue: createCatalogueReader(db),
     warn: (message) => {
-      log.warn('server', message);
+      log.warn("server", message);
     },
   },
   queueWebhookDelivery,
@@ -7923,7 +7923,7 @@ const app = createApp({
   shares: shareService,
   calendarFeeds: createDatabaseCalendarFeedService(
     db,
-    sealingKeyFrom(env.BETTER_AUTH_SECRET, 'valence-calendar-feeds'),
+    sealingKeyFrom(env.BETTER_AUTH_SECRET, "valence-calendar-feeds"),
   ),
   shareSessions: createShareSessions(),
   playbackSessions: createPlaybackSessions(),
@@ -7940,22 +7940,22 @@ const app = createApp({
   sayALinkWasWithdrawn: async ({ accountId, profileId, title, byName }) => {
     await notifyHousehold({
       store: notifications,
-      event: 'sharing.withdrawn',
+      event: "sharing.withdrawn",
       ...(profileId === null ? {} : { profilesOf: new Map([[accountId, [profileId]]]) }),
-      title: toMessage('server.main.aLinkYouHandedOutWas'),
-      body: toMessage('server.main.byNameWithdrewYourLinkToTitle', { byName, title }),
+      title: toMessage("server.main.aLinkYouHandedOutWas"),
+      body: toMessage("server.main.byNameWithdrewYourLinkToTitle", { byName, title }),
       link: null,
       vapid: await readPushKeys(),
       phones,
       only: [accountId],
       onProblem: (reason) => {
-        log.error('server', `withdrawn link: ${reason}`);
+        log.error("server", `withdrawn link: ${reason}`);
       },
       announce: (userIds) => {
         realtime.publish(
-          'notifications',
-          { event: 'sharing.withdrawn' },
-          { kind: 'accounts', accountIds: [...userIds] },
+          "notifications",
+          { event: "sharing.withdrawn" },
+          { kind: "accounts", accountIds: [...userIds] },
         );
       },
     });
@@ -7975,7 +7975,7 @@ const app = createApp({
   books: createLinkedBooks(bookService, db, linkedAsker),
   bookDetails: (ask) =>
     bookDetailsKept.keep(
-      [ask.asin ?? '', ask.isHeard ? 'heard' : 'read', ask.author ?? '', ask.title].join('\n'),
+      [ask.asin ?? "", ask.isHeard ? "heard" : "read", ask.author ?? "", ask.title].join("\n"),
       () => readBookDetails(ask),
     ),
   audiobookCatalogue,
@@ -8024,7 +8024,7 @@ const app = createApp({
     const headers = new Headers();
 
     if (range !== null) {
-      headers.set('range', range);
+      headers.set("range", range);
     }
 
     const answered = await linkedAsker.askAt(`${path}/audio`, { headers });
@@ -8032,10 +8032,10 @@ const app = createApp({
     return answered?.ok === true && answered.body !== null
       ? {
           body: answered.body,
-          contentType: answered.headers.get('content-type') ?? 'audio/mpeg',
+          contentType: answered.headers.get("content-type") ?? "audio/mpeg",
           status: answered.status,
-          contentRange: answered.headers.get('content-range'),
-          contentLength: answered.headers.get('content-length'),
+          contentRange: answered.headers.get("content-range"),
+          contentLength: answered.headers.get("content-length"),
         }
       : null;
   },
@@ -8054,25 +8054,25 @@ const app = createApp({
     const found = rows[0];
 
     if (found === undefined) {
-      return { kind: 'missing' };
+      return { kind: "missing" };
     }
 
     const created = await createAccount(auth, { email, password, name: found.name });
 
-    if (created.kind === 'failed') {
-      log.error('auth', `a profile could not be given an account — ${created.reason}`);
+    if (created.kind === "failed") {
+      log.error("auth", `a profile could not be given an account — ${created.reason}`);
 
-      return { kind: 'failed' };
+      return { kind: "failed" };
     }
 
-    if (created.kind === 'taken') {
-      return { kind: 'taken' };
+    if (created.kind === "taken") {
+      return { kind: "taken" };
     }
 
     await profileService.moveTo(profileId, created.account.id);
 
     return {
-      kind: 'promoted',
+      kind: "promoted",
       profile: ViewerProfileSchema.parse({
         id: found.id,
         name: found.name,
@@ -8101,7 +8101,7 @@ const app = createApp({
         await db
           .select({ userId: account.userId })
           .from(account)
-          .where(and(eq(account.providerId, 'credential'), isNotNull(account.password)))
+          .where(and(eq(account.providerId, "credential"), isNotNull(account.password)))
       ).map((row) => row.userId),
     );
     const withPasskeys = new Set(
@@ -8182,7 +8182,7 @@ const app = createApp({
     running.plugins?.profilesRemoved(theirs.map((one) => one.id));
 
     void events.publish({
-      event: 'account.deleted',
+      event: "account.deleted",
       data: { accountId: removed.id, name: removed.name },
     });
 
@@ -8218,7 +8218,7 @@ const app = createApp({
     const [found] = await db.select({ id: user.id }).from(user).where(eq(user.id, userId)).limit(1);
 
     if (found === undefined) {
-      return 'missing';
+      return "missing";
     }
 
     const email =
@@ -8232,7 +8232,7 @@ const app = createApp({
         .limit(1);
 
       if (taken !== undefined && taken.id !== userId) {
-        return 'taken';
+        return "taken";
       }
     }
 
@@ -8244,7 +8244,7 @@ const app = createApp({
         .limit(1);
 
       if (taken !== undefined && taken.id !== userId) {
-        return 'usernameTaken';
+        return "usernameTaken";
       }
     }
 
@@ -8264,7 +8264,7 @@ const app = createApp({
       tellRequestsWhoIsWhoLater();
     }
 
-    return 'changed';
+    return "changed";
   },
   resetAccountPassword: async (userId, password) => {
     const [found] = await db.select({ id: user.id }).from(user).where(eq(user.id, userId)).limit(1);
@@ -8280,7 +8280,7 @@ const app = createApp({
     if (credential === null) {
       await authContext.internalAdapter.linkAccount({
         userId,
-        providerId: 'credential',
+        providerId: "credential",
         accountId: userId,
         password: hashed,
       });
@@ -8288,7 +8288,7 @@ const app = createApp({
       await db
         .update(account)
         .set({ password: hashed })
-        .where(and(eq(account.userId, userId), eq(account.providerId, 'credential')));
+        .where(and(eq(account.userId, userId), eq(account.providerId, "credential")));
     }
 
     await setupLinks.revoke(userId);
@@ -8309,7 +8309,7 @@ const app = createApp({
   hardware: async () => (await transcoder.hardware?.()) ?? null,
   folderReach: async (folders) => (await transcoder.reachFolders?.(folders)) ?? null,
   testHardware: async (accel) => {
-    const encoder = selectEncoder(await transcoder.capabilities(), 'h264', accel, 8);
+    const encoder = selectEncoder(await transcoder.capabilities(), "h264", accel, 8);
 
     if (encoder === null || transcoder.testHardware === undefined) {
       return null;
@@ -8371,7 +8371,7 @@ const app = createApp({
   describeMusicForRequest,
   describeSongForRequest: (asked) =>
     describeSongForRequest(musicWebNow, asked, async (musicBrainzId) => {
-      const [keeper, key, read] = readsNow.description(musicBrainzId, 'album');
+      const [keeper, key, read] = readsNow.description(musicBrainzId, "album");
       const kept = await keeper.keep(key, read);
 
       if (hasTrackPlaces(kept)) {
@@ -8397,9 +8397,9 @@ const app = createApp({
       void (async () => {
         await notifyHousehold({
           store: notifications,
-          event: 'requests.albumsFound',
-          title: toMessage('server.main.albumsForNameAreReadyToRequest', { name: playlist.name }),
-          body: toMessage('server.main.count.foundAlbumsOfAll', {
+          event: "requests.albumsFound",
+          title: toMessage("server.main.albumsForNameAreReadyToRequest", { name: playlist.name }),
+          body: toMessage("server.main.count.foundAlbumsOfAll", {
             found: tally.found,
             count: tally.albums,
           }),
@@ -8411,13 +8411,13 @@ const app = createApp({
             ? {}
             : { profilesOf: new Map([[viewer.accountId, [viewer.profileId]]]) }),
           onProblem: (reason) => {
-            log.warn('requests', `saying a playlist's albums were found: ${reason}`);
+            log.warn("requests", `saying a playlist's albums were found: ${reason}`);
           },
           announce: (userIds) => {
             realtime.publish(
-              'notifications',
-              { event: 'requests.albumsFound' },
-              { kind: 'accounts', accountIds: [...userIds] },
+              "notifications",
+              { event: "requests.albumsFound" },
+              { kind: "accounts", accountIds: [...userIds] },
             );
           },
         });
@@ -8430,12 +8430,12 @@ const app = createApp({
     ask: (youTubeId) =>
       askYtDlp(youTubeId, {
         binary: env.VALENCE_YT_DLP,
-        cookies: env.VALENCE_YT_DLP_COOKIES === '' ? null : env.VALENCE_YT_DLP_COOKIES,
+        cookies: env.VALENCE_YT_DLP_COOKIES === "" ? null : env.VALENCE_YT_DLP_COOKIES,
         runtime: process.execPath,
       }),
     measure: (url) => measurePictureFraming(url, env.VALENCE_FFMPEG),
     onProblem: (youTubeId, why) => {
-      log.warn('requests', `the trailer ${youTubeId} could not be found: ${why}`);
+      log.warn("requests", `the trailer ${youTubeId} could not be found: ${why}`);
     },
   }),
   searchCatalogue: (query, kind) => catalogueProvider.search?.(query, kind) ?? Promise.resolve([]),
@@ -8456,12 +8456,12 @@ const seededRoles = await seedDefaultRoles({
 await untieRoles(permissions);
 
 if (seededRoles.rolesCreated.length > 0) {
-  log.info('server', `roles: created ${seededRoles.rolesCreated.join(', ')}`);
+  log.info("server", `roles: created ${seededRoles.rolesCreated.join(", ")}`);
 }
 
 if (seededRoles.administratorsCarried > 0 || seededRoles.membersAssigned > 0) {
   log.info(
-    'server',
+    "server",
     `roles: carried ${seededRoles.administratorsCarried.toString()} administrator(s) and gave ${seededRoles.membersAssigned.toString()} account(s) the default role`,
   );
 }
@@ -8469,19 +8469,19 @@ if (seededRoles.administratorsCarried > 0 || seededRoles.membersAssigned > 0) {
 const namedAccounts = await nameEveryAccount();
 
 if (namedAccounts > 0) {
-  log.info('server', `accounts: gave ${namedAccounts.toString()} account(s) a username`);
+  log.info("server", `accounts: gave ${namedAccounts.toString()} account(s) a username`);
 }
 
 const seededKinds = await seedDefaultJobTriggers({ schedules, settings });
 
 if (seededKinds.length > 0) {
-  log.info('server', `schedule: default triggers set for ${seededKinds.join(', ')}`);
+  log.info("server", `schedule: default triggers set for ${seededKinds.join(", ")}`);
 }
 
 if (await untilReachable(() => transcoder.isReachable(), MEDIA_SERVICE_START_MS)) {
   void placeDevices();
 } else {
-  log.warn('transcoder', 'the media service did not answer at start-up; jobs start without it');
+  log.warn("transcoder", "the media service did not answer at start-up; jobs start without it");
 }
 
 await jobs.startWorking();
@@ -8496,7 +8496,7 @@ for (const kind of await schedules.sync()) {
   const queueName = scheduleQueueNameFor(kind);
 
   await jobs.enqueue(queueName, {}, queueName);
-  log.info('server', `schedule: running ${kind} on startup`);
+  log.info("server", `schedule: running ${kind} on startup`);
 }
 
 await jobs.enqueue(REENCODE_JOB, {}, REENCODE_JOB);
@@ -8542,12 +8542,12 @@ const realtimeHandler = createRealtimeHandler({
       (await deviceNotes.renamedBy(accountId)).get(deviceId) ?? null,
     noteDevice: (sessionId, seen) => {
       void deviceNotes.note(sessionId, seen).catch((error: Error) => {
-        log.warn('server', `could not note which device a session is on: ${error.message}`);
+        log.warn("server", `could not note which device a session is on: ${error.message}`);
       });
     },
     noteActive: (sessionId, at) => {
       void deviceNotes.noteActive(sessionId, at).catch((error: Error) => {
-        log.warn('server', `could not note when a device was last active: ${error.message}`);
+        log.warn("server", `could not note when a device was last active: ${error.message}`);
       });
     },
   },
@@ -8574,16 +8574,16 @@ const realtimeHandler = createRealtimeHandler({
  * @param member - Who they are, as the household list names somebody from a linked server.
  */
 const askAlongElsewhere = async (
-  party: { id: string; kind: 'watch' | 'listen'; mediaId: string },
+  party: { id: string; kind: "watch" | "listen"; mediaId: string },
   byName: string,
   member: string,
 ): Promise<void> => {
-  const [serverId, personId] = member.slice(PEER_MEMBER.length).split('~');
+  const [serverId, personId] = member.slice(PEER_MEMBER.length).split("~");
 
   if (
     serverId === undefined ||
     personId === undefined ||
-    party.kind !== 'watch' ||
+    party.kind !== "watch" ||
     (await linkSharingStore.readSharing(serverId))?.invitesTheirPeople !== true
   ) {
     return;
@@ -8593,15 +8593,15 @@ const askAlongElsewhere = async (
   const signed =
     pseudonym === null
       ? null
-      : await linkService.signFor(serverId, undefined, { method: 'POST', route: '/parties/asked' });
+      : await linkService.signFor(serverId, undefined, { method: "POST", route: "/parties/asked" });
 
   if (signed === null || pseudonym === null) {
     return;
   }
 
-  await linkPeers.passThrough(signed.address, signed.token, '/parties/asked', {
-    method: 'POST',
-    headers: new Headers({ 'content-type': 'application/json' }),
+  await linkPeers.passThrough(signed.address, signed.token, "/parties/asked", {
+    method: "POST",
+    headers: new Headers({ "content-type": "application/json" }),
     body: new TextEncoder().encode(
       JSON.stringify({ pseudonym, partyId: party.id, mediaId: party.mediaId, byName }),
     ).buffer,
@@ -8635,29 +8635,29 @@ const tellOfBeingAskedAlong = async (serverId: string, ask: AskedAlong): Promise
       .from(mediaItem)
       .where(eq(mediaItem.id, mediaId))
       .limit(1);
-    const byName = t('common.nameFromServer', { name: ask.byName, server: server.name });
+    const byName = t("common.nameFromServer", { name: ask.byName, server: server.name });
 
     await notifyHousehold({
       store: notifications,
-      event: 'party.invited',
-      title: toMessage('server.parties.invite.watchTitle', { name: byName }),
+      event: "party.invited",
+      title: toMessage("server.parties.invite.watchTitle", { name: byName }),
       body:
         found === undefined
-          ? toMessage('server.parties.invite.watching')
-          : toMessage('server.parties.invite.watchingTitle', { title: found.title }),
+          ? toMessage("server.parties.invite.watching")
+          : toMessage("server.parties.invite.watchingTitle", { title: found.title }),
       link: `/watch/${mediaId}?party=${encodeURIComponent(`${LINKED_PARTY}${serverId}~${ask.partyId}`)}`,
       vapid: await readPushKeys(),
       phones,
       only: [accountId],
       profilesOf: new Map([[accountId, [profile.id]]]),
       onProblem: (reason) => {
-        log.error('server', `linked party invite: ${reason}`);
+        log.error("server", `linked party invite: ${reason}`);
       },
       announce: (userIds) => {
         realtime.publish(
-          'notifications',
-          { event: 'party.invited' },
-          { kind: 'accounts', accountIds: [...userIds] },
+          "notifications",
+          { event: "party.invited" },
+          { kind: "accounts", accountIds: [...userIds] },
         );
       },
     });
@@ -8667,7 +8667,7 @@ const tellOfBeingAskedAlong = async (serverId: string, ask: AskedAlong): Promise
 };
 
 const askSomebodyToTheParty = async (
-  party: { id: string; kind: 'watch' | 'listen'; mediaId: string },
+  party: { id: string; kind: "watch" | "listen"; mediaId: string },
   inviter: { name: string; accountId: string; profileId: string | null },
   profileId: string,
 ): Promise<void> => {
@@ -8677,7 +8677,7 @@ const askSomebodyToTheParty = async (
     viewingAccountId: string,
     viewingProfileId: string | null,
   ): Promise<Viewer> => ({
-    kind: 'account',
+    kind: "account",
     accountId: viewingAccountId,
     profileId: viewingProfileId,
     isAdministrator: (await permissions.resolve(viewingAccountId)).has(ADMINISTRATOR),
@@ -8727,30 +8727,30 @@ const askSomebodyToTheParty = async (
     },
   });
 
-  if (naming.kind === 'refused') {
+  if (naming.kind === "refused") {
     return;
   }
 
   const found = naming.title === null ? undefined : { title: naming.title };
 
-  const isListening = party.kind === 'listen';
+  const isListening = party.kind === "listen";
 
   await notifyHousehold({
     store: notifications,
-    event: 'party.invited',
+    event: "party.invited",
     title: toMessage(
-      isListening ? 'server.parties.invite.listenTitle' : 'server.parties.invite.watchTitle',
+      isListening ? "server.parties.invite.listenTitle" : "server.parties.invite.watchTitle",
       { name: byName },
     ),
     body:
       found === undefined
         ? toMessage(
-            isListening ? 'server.parties.invite.listening' : 'server.parties.invite.watching',
+            isListening ? "server.parties.invite.listening" : "server.parties.invite.watching",
           )
         : toMessage(
             isListening
-              ? 'server.parties.invite.listeningTo'
-              : 'server.parties.invite.watchingTitle',
+              ? "server.parties.invite.listeningTo"
+              : "server.parties.invite.watchingTitle",
             { title: found.title },
           ),
     link: isListening ? `/audio?party=${party.id}` : `/watch/${party.mediaId}?party=${party.id}`,
@@ -8759,13 +8759,13 @@ const askSomebodyToTheParty = async (
     only: [accountId],
     profilesOf: new Map([[accountId, [profileId]]]),
     onProblem: (reason) => {
-      log.error('server', `party invite: ${reason}`);
+      log.error("server", `party invite: ${reason}`);
     },
     announce: (userIds) => {
       realtime.publish(
-        'notifications',
-        { event: 'party.invited' },
-        { kind: 'accounts', accountIds: [...userIds] },
+        "notifications",
+        { event: "party.invited" },
+        { kind: "accounts", accountIds: [...userIds] },
       );
     },
   });
@@ -8846,7 +8846,7 @@ void relayMonitor({
   publish: (report) => {
     const reading = withValenceUse(report, valenceUseNow());
 
-    realtime.publish('monitor', reading, { kind: 'everyone' });
+    realtime.publish("monitor", reading, { kind: "everyone" });
     transcoderIntake.take(reading);
     sampleResourcesThrottled(reading);
   },
@@ -8858,7 +8858,7 @@ void relayMonitor({
 if (requestsClient !== null) {
   let isDownloadsHeard = false;
 
-  realtime.onHeard('downloads', (isHeard) => {
+  realtime.onHeard("downloads", (isHeard) => {
     isDownloadsHeard = isHeard;
 
     void requestsClient.watchDownloads(isHeard);
@@ -8867,31 +8867,31 @@ if (requestsClient !== null) {
   void relayDownloads({
     stream: (onFrame, signal) => requestsClient.streamDownloads(onFrame, signal),
     onQueue: (queue) => {
-      realtime.publish('downloads', queue, { kind: 'everyone' });
+      realtime.publish("downloads", queue, { kind: "everyone" });
     },
     onEvent: async (event) => {
       sayRequestsChanged();
 
       switch (event.kind) {
-        case 'started': {
-          log.info('requests', `sent ${event.title} to ${event.clientName}`);
+        case "started": {
+          log.info("requests", `sent ${event.title} to ${event.clientName}`);
 
           void events.publish({
-            event: 'requests.downloadStarted',
+            event: "requests.downloadStarted",
             data: { title: event.title, client: event.clientName },
           });
 
           return;
         }
 
-        case 'failed': {
+        case "failed": {
           log.warn(
-            'requests',
+            "requests",
             `${event.title} failed in ${event.clientName} — ${event.problem.message}`,
           );
 
           void events.publish({
-            event: 'requests.downloadFailed',
+            event: "requests.downloadFailed",
             data: {
               title: event.title,
               client: event.clientName,
@@ -8902,28 +8902,28 @@ if (requestsClient !== null) {
           return;
         }
 
-        case 'sweptUp': {
+        case "sweptUp": {
           log.info(
-            'requests',
+            "requests",
             `${event.title} has seeded enough, so ${event.clientName} was told to clear it up`,
           );
 
           return;
         }
 
-        case 'chosen': {
-          log.info('requests', `chose ${event.releaseTitle} for ${event.title}`);
+        case "chosen": {
+          log.info("requests", `chose ${event.releaseTitle} for ${event.title}`);
 
           void webhookRequestFor(event.requestId)
             .then((request) =>
               events.publish({
-                event: 'requests.chosen',
+                event: "requests.chosen",
                 data: { title: event.title, release: event.releaseTitle, request },
               }),
             )
             .catch((error: Error) => {
               log.warn(
-                'requests',
+                "requests",
                 `could not tell webhooks about ${event.title}: ${error.message}`,
               );
             });
@@ -8931,19 +8931,19 @@ if (requestsClient !== null) {
           return;
         }
 
-        case 'filed': {
-          log.info('requests', `filed ${event.title} into ${event.folder}`);
+        case "filed": {
+          log.info("requests", `filed ${event.title} into ${event.folder}`);
 
           void webhookRequestFor(event.requestId)
             .then((request) =>
               events.publish({
-                event: 'requests.filed',
+                event: "requests.filed",
                 data: { title: event.title, folder: event.folder, request },
               }),
             )
             .catch((error: Error) => {
               log.warn(
-                'requests',
+                "requests",
                 `could not tell webhooks about ${event.title}: ${error.message}`,
               );
             });
@@ -8962,11 +8962,11 @@ if (requestsClient !== null) {
           return;
         }
 
-        case 'imported': {
-          log.info('requests', `filed ${event.title} into ${event.folder}`);
+        case "imported": {
+          log.info("requests", `filed ${event.title} into ${event.folder}`);
 
           void events.publish({
-            event: 'requests.filed',
+            event: "requests.filed",
             data: { title: event.title, folder: event.folder, request: null },
           });
           await jobs.enqueue(SCAN_REQUEST_FOLDER_JOB, {
@@ -8979,8 +8979,8 @@ if (requestsClient !== null) {
           return;
         }
 
-        case 'stuck': {
-          log.warn('requests', `${event.title} is stuck — ${event.problem.message}`);
+        case "stuck": {
+          log.warn("requests", `${event.title} is stuck — ${event.problem.message}`);
         }
       }
     },
@@ -9002,7 +9002,7 @@ if (requestsClient !== null) {
       running.plugins === null
         ? Promise.resolve({
             ok: false,
-            problem: toMessage('server.service.contributionCalls.namePluginIsOffOrGone', {
+            problem: toMessage("server.service.contributionCalls.namePluginIsOffOrGone", {
               name: call.pluginId,
             }),
           })
@@ -9019,11 +9019,11 @@ if (requestsClient !== null) {
   });
 }
 
-const WEB_ROOT = relative(process.cwd(), fileURLToPath(new URL('../../web/dist', import.meta.url)));
+const WEB_ROOT = relative(process.cwd(), fileURLToPath(new URL("../../web/dist", import.meta.url)));
 
 const TV_ROOT = relative(
   process.cwd(),
-  fileURLToPath(new URL('../../tv/web-dist', import.meta.url)),
+  fileURLToPath(new URL("../../tv/web-dist", import.meta.url)),
 );
 
 const nodeWebSocket = createNodeWebSocket({ app });
@@ -9084,13 +9084,13 @@ const realtimeOrigins = trustedOriginsFor({
 });
 
 app.get(
-  '/api/realtime',
+  "/api/realtime",
   nodeWebSocket.upgradeWebSocket(async (context) => {
     if (
       !isASocketFromHere({
-        origin: context.req.header('origin'),
-        host: context.req.header('host'),
-        forwardedHost: context.req.header('x-forwarded-host'),
+        origin: context.req.header("origin"),
+        host: context.req.header("host"),
+        forwardedHost: context.req.header("x-forwarded-host"),
         trusted: await realtimeOrigins(),
       })
     ) {
@@ -9146,8 +9146,8 @@ app.get(
             viaShare: who?.shareId ?? null,
             address,
             sessionId: signedIn?.session.id ?? null,
-            userAgent: context.req.header('user-agent') ?? null,
-            brands: brandsOf(context.req.header('sec-ch-ua')),
+            userAgent: context.req.header("user-agent") ?? null,
+            brands: brandsOf(context.req.header("sec-ch-ua")),
           },
           {
             send: (raw) => {
@@ -9184,9 +9184,9 @@ app.get(
       },
 
       onMessage: (event: { data: string | ArrayBuffer | Uint8Array }) => {
-        if (typeof event.data === 'string') {
+        if (typeof event.data === "string") {
           void session?.receive(event.data).catch((error: Error) => {
-            log.warn('server', `could not act on a message from a client: ${error.message}`);
+            log.warn("server", `could not act on a message from a client: ${error.message}`);
           });
         }
       },
@@ -9205,13 +9205,13 @@ app.get(
 
 refuseUnknownAddresses(app);
 
-app.use('*', offerTheIphoneApp(env.IOS_APP_STORE_ID));
+app.use("*", offerTheIphoneApp(env.IOS_APP_STORE_ID));
 
-app.use('*', serveTheTvLayout(TV_ROOT));
+app.use("*", serveTheTvLayout(TV_ROOT));
 
-app.use('/*', keepForAsLongAsItShould(serveStatic({ root: WEB_ROOT, precompressed: true })));
+app.use("/*", keepForAsLongAsItShould(serveStatic({ root: WEB_ROOT, precompressed: true })));
 
-app.get('*', async (context, next) =>
+app.get("*", async (context, next) =>
   isAppAddress(context.req.path)
     ? keepForAsLongAsItShould(serveStatic({ path: `${WEB_ROOT}/index.html` }))(context, next)
     : next(),
@@ -9227,11 +9227,11 @@ watchForStalls({
   },
   onStall: (stalledMs, ran) => {
     log.warn(
-      'server',
+      "server",
       `The server answered nothing for ${(stalledMs / 1000).toFixed(1)} s, ${
         ran.length === 0
-          ? 'while no job ran, so a request most likely held it up'
-          : `while ${ran.join(', ')} ran`
+          ? "while no job ran, so a request most likely held it up"
+          : `while ${ran.join(", ")} ran`
       }`,
     );
   },
@@ -9248,16 +9248,16 @@ await setupCodeNotice.prepare();
 const server = serve(serving, (info) => {
   const origin = `http://localhost:${info.port.toString()}`;
 
-  log.info('server', `Valence listening on ${origin}`);
+  log.info("server", `Valence listening on ${origin}`);
 
   if (persisted.setupCompletedAt === null) {
-    log.info('server', `First-run setup at ${origin}`);
+    log.info("server", `First-run setup at ${origin}`);
   }
 
   void setupCodeNotice.start();
 
-  log.info('server', `API description at ${origin}/api/openapi.json`);
-  log.info('server', `Media service dialled at ${env.TRANSCODER_URL}`);
+  log.info("server", `API description at ${origin}/api/openapi.json`);
+  log.info("server", `Media service dialled at ${env.TRANSCODER_URL}`);
 
   if (env.ANNOUNCE_ON_NETWORK) {
     void settings
@@ -9265,7 +9265,7 @@ const server = serve(serving, (info) => {
       .then(({ brand }) => brand.name)
       .catch((error: Error) => {
         log.warn(
-          'server',
+          "server",
           `The brand could not be read for the network announcement, so it says Valence: ${String(error)}`,
         );
 
@@ -9276,7 +9276,7 @@ const server = serve(serving, (info) => {
           info.port,
           onTheNetwork.renamedTo === null ? brand : onTheNetwork.renamedTo.name,
         );
-        log.info('server', 'Announced on the local network, for clients there to find');
+        log.info("server", "Announced on the local network, for clients there to find");
       });
     stopAnnouncingOnExit((done) => {
       if (onTheNetwork.stop === null) {

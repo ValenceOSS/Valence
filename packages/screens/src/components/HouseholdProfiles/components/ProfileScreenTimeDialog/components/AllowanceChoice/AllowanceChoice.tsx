@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import type { KeyboardEvent } from 'react';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import type { AllowanceChoiceProps } from './AllowanceChoice.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import type { KeyboardEvent } from "react";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
+import type { AllowanceChoiceProps } from "./AllowanceChoice.types";
+import { t } from "@ValenceI18n/t";
 
 const USUAL: readonly number[] = [30, 60, 90, 120, 180, 240];
 
-const NO_LIMIT = 'none';
+const NO_LIMIT = "none";
 
-const CUSTOM = 'custom';
+const CUSTOM = "custom";
 
 const WHOLE = /^\d+$/u;
 
@@ -32,7 +32,7 @@ const STARTS_FROM = 60;
 const countOf = (text: string): number | null => {
   const trimmed = text.trim();
 
-  return trimmed === '' ? null : WHOLE.test(trimmed) ? Number(trimmed) : Number.NaN;
+  return trimmed === "" ? null : WHOLE.test(trimmed) ? Number(trimmed) : Number.NaN;
 };
 
 /**
@@ -102,7 +102,7 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
    * @param event - The key pressed.
    */
   const keepOnEnter = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'Enter') {
+    if (event.key === "Enter") {
       event.preventDefault();
       commit();
     }
@@ -122,24 +122,24 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
           }}
           className="w-full"
         >
-          <SelectItem value={NO_LIMIT}>{t('common.noLimit')}</SelectItem>
+          <SelectItem value={NO_LIMIT}>{t("common.noLimit")}</SelectItem>
           {USUAL.map((each) => (
             <SelectItem key={each} value={String(each)}>
               {hoursInWords(each / 60)}
             </SelectItem>
           ))}
-          <SelectItem value={CUSTOM}>{t('screens.adminArea.addLibraryDialog.custom')}</SelectItem>
+          <SelectItem value={CUSTOM}>{t("screens.adminArea.addLibraryDialog.custom")}</SelectItem>
         </Select>
       </Field>
 
       {isCustom ? (
         <div className="grid grid-cols-2 gap-2">
           <Input
-            aria-label={t('common.fieldHours', { field: label })}
+            aria-label={t("common.fieldHours", { field: label })}
             aria-invalid={isWrong || undefined}
             inputMode="numeric"
             allow={/^\d*$/u}
-            unit={t('core.partsOfTimeLeft.hours')}
+            unit={t("core.partsOfTimeLeft.hours")}
             autoFocus={isTyping}
             value={hours}
             onValueChange={(next) => {
@@ -150,11 +150,11 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
             onKeyDown={keepOnEnter}
           />
           <Input
-            aria-label={t('common.fieldMinutes', { field: label })}
+            aria-label={t("common.fieldMinutes", { field: label })}
             aria-invalid={isWrong || undefined}
             inputMode="numeric"
             allow={/^\d*$/u}
-            unit={t('core.partsOfTimeLeft.minutes')}
+            unit={t("core.partsOfTimeLeft.minutes")}
             value={minutes}
             onValueChange={(next) => {
               setIsEdited(true);
@@ -168,13 +168,13 @@ const AllowanceChoice = ({ label, value, onChange }: AllowanceChoiceProps) => {
 
       {isWrong ? (
         <p role="alert" className="text-[0.8125rem] font-medium text-error">
-          {t('screens.householdProfiles.anAllowanceFrom5MinTo24H')}
+          {t("screens.householdProfiles.anAllowanceFrom5MinTo24H")}
         </p>
       ) : null}
     </div>
   );
 };
 
-AllowanceChoice.displayName = 'AllowanceChoice';
+AllowanceChoice.displayName = "AllowanceChoice";
 
 export { AllowanceChoice };

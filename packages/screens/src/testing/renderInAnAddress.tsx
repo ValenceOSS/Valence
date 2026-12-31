@@ -1,7 +1,7 @@
-import { render } from '@testing-library/react';
-import { AddressScope } from '@ValenceScreens/testing/AddressScope';
-import type { ReactElement } from 'react';
-import type { RenderOptions, RenderResult } from '@testing-library/react';
+import { render } from "@testing-library/react";
+import { AddressScope } from "@ValenceScreens/testing/AddressScope";
+import type { ReactElement } from "react";
+import type { RenderOptions, RenderResult } from "@testing-library/react";
 
 /**
  * Renders something from the web application, inside a cache and a router of its own.

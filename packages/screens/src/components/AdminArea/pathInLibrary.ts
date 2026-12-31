@@ -11,9 +11,9 @@ const pathInLibrary = (path: string, libraryPath: string | null): string => {
     return path;
   }
 
-  const inside = path.slice(libraryPath.length).replace(/^[\\/]+/, '');
+  const inside = path.slice(libraryPath.length).replace(/^[\\/]+/, "");
 
-  return inside === '' ? path : inside;
+  return inside === "" ? path : inside;
 };
 
 export { pathInLibrary };

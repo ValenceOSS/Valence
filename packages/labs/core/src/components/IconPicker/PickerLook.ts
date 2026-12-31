@@ -1,9 +1,9 @@
-import { createContext } from 'react';
+import { createContext } from "react";
 
 const PickerLook = createContext<{
-  kind: 'icons' | 'emoji';
+  kind: "icons" | "emoji";
   colour: string;
   chosen: string | null;
-}>({ kind: 'emoji', colour: 'currentColor', chosen: null });
+}>({ kind: "emoji", colour: "currentColor", chosen: null });
 
 export { PickerLook };

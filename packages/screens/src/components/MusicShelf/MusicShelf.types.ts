@@ -1,14 +1,14 @@
-import type { ReactNode } from 'react';
-import type { MediaGridSize } from '@ValenceScreens/components/MediaGrid/MediaGrid.types';
+import type { ReactNode } from "react";
+import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 
-type MusicShelfLayout = 'rail' | 'grid' | 'page';
+type MusicShelfLayout = "rail" | "grid" | "page";
 
 type MusicShelfTile = { key: string; tile: ReactNode };
 
 type MusicShelfProps = {
   heading: string;
   layout?: MusicShelfLayout;
-  size?: 'regular' | 'large';
+  size?: "regular" | "large";
   count?: number;
   about?: string | undefined;
   gridSize?: MediaGridSize;

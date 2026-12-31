@@ -13,22 +13,22 @@ import {
   startQueue,
   upcomingIn,
   weavePicks,
-} from '@ValenceClient/music/playQueue';
-import { playedFromOf } from '@ValenceClient/music/playedFromOf';
-import { playableQuality } from '@ValenceClient/music/playableQuality';
-import { gainFor } from '@ValenceCore/functions/gainFor';
-import { levelledVolume } from '@ValenceClient/music/levelledVolume';
-import type { PlayQueue, QueueSource } from '@ValenceClient/music/playQueue';
-import type { LiveStation } from '@ValenceClient/music/LiveStation';
-import type { PlayingEpisode } from '@ValenceClient/music/PlayingEpisode';
-import { MOST_CROSSFADE_SECONDS } from '@ValenceClient/music/musicPreferences';
-import type { MusicLevelling, MusicPreferences } from '@ValenceClient/music/musicPreferences';
-import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { MusicCommand, MusicNowPlaying } from '@ValenceContracts/schemas/MusicRemote';
-import { t } from '@ValenceI18n/t';
-import { MOST_TRACKS_PLAYED_REMOTELY } from '@ValenceContracts/constants/MOST_TRACKS_PLAYED_REMOTELY';
-import { MOST_TRACKS_QUEUED_REMOTELY } from '@ValenceContracts/constants/MOST_TRACKS_QUEUED_REMOTELY';
-import { inGroupsOf } from '@ValenceCore/functions/inGroupsOf';
+} from "@ValenceClient/music/playQueue";
+import { playedFromOf } from "@ValenceClient/music/playedFromOf";
+import { playableQuality } from "@ValenceClient/music/playableQuality";
+import { gainFor } from "@ValenceCore/functions/gainFor";
+import { levelledVolume } from "@ValenceClient/music/levelledVolume";
+import type { PlayQueue, QueueSource } from "@ValenceClient/music/playQueue";
+import type { LiveStation } from "@ValenceClient/music/LiveStation";
+import type { PlayingEpisode } from "@ValenceClient/music/PlayingEpisode";
+import { MOST_CROSSFADE_SECONDS } from "@ValenceClient/music/musicPreferences";
+import type { MusicLevelling, MusicPreferences } from "@ValenceClient/music/musicPreferences";
+import type { AudioQuality, MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { MusicCommand, MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
+import { t } from "@ValenceI18n/t";
+import { MOST_TRACKS_PLAYED_REMOTELY } from "@ValenceContracts/constants/MOST_TRACKS_PLAYED_REMOTELY";
+import { MOST_TRACKS_QUEUED_REMOTELY } from "@ValenceContracts/constants/MOST_TRACKS_QUEUED_REMOTELY";
+import { inGroupsOf } from "@ValenceCore/functions/inGroupsOf";
 
 type AudioLike = {
   src: string;
@@ -131,7 +131,7 @@ const RESTART_AFTER_SECONDS = 3;
 
 const REPORT_EVERY_MS = 1000;
 
-const COULD_NOT_PLAY = t('common.thatTrackWouldNotPlay');
+const COULD_NOT_PLAY = t("common.thatTrackWouldNotPlay");
 
 const RADIO_RUNS_LOW_AT = 3;
 
@@ -139,11 +139,11 @@ const MOST_RECONNECTS = 3;
 
 const RECONNECT_AFTER_MS = 2000;
 
-const RECONNECTING = t('client.music.reconnectingToTheStation');
+const RECONNECTING = t("client.music.reconnectingToTheStation");
 
-const STATION_LOST = t('client.music.theStationStoppedAnswering');
+const STATION_LOST = t("client.music.theStationStoppedAnswering");
 
-const EPISODE_LOST = t('client.music.thatEpisodeWouldNotPlay');
+const EPISODE_LOST = t("client.music.thatEpisodeWouldNotPlay");
 
 /**
  * Where an episode is played from: straight from where it is published where that is served
@@ -153,7 +153,7 @@ const EPISODE_LOST = t('client.music.thatEpisodeWouldNotPlay');
  * @returns The address to play it from.
  */
 const episodeSource = (episode: PlayingEpisode): string =>
-  episode.audioUrl.startsWith('https://')
+  episode.audioUrl.startsWith("https://")
     ? episode.audioUrl
     : `/api/podcasts/audio?${new URLSearchParams({ url: episode.audioUrl }).toString()}`;
 
@@ -231,7 +231,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
   let lastReportMs = Number.NEGATIVE_INFINITY;
   let resumeAt: number | null = null;
   let mirrored: MusicNowPlaying | null = null;
-  let mirroredQueue = '';
+  let mirroredQueue = "";
   let volumeTimer: ReturnType<typeof setTimeout> | null = null;
   let linedUp: LinedUp | null = null;
   let reconnects = 0;
@@ -275,8 +275,8 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
       };
     }
 
-    if ((linedUp?.src ?? '') !== (was?.src ?? '') || linedUp?.volume !== was?.volume) {
-      lineUp(linedUp?.src ?? '', linedUp?.volume ?? 0);
+    if ((linedUp?.src ?? "") !== (was?.src ?? "") || linedUp?.volume !== was?.volume) {
+      lineUp(linedUp?.src ?? "", linedUp?.volume ?? 0);
     }
   };
 
@@ -289,11 +289,11 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     state = { ...state, ...next };
 
     if (
-      'queue' in next ||
-      'quality' in next ||
-      'remote' in next ||
-      'volume' in next ||
-      'levelling' in next
+      "queue" in next ||
+      "quality" in next ||
+      "remote" in next ||
+      "volume" in next ||
+      "levelling" in next
     ) {
       lineUpNext();
     }
@@ -356,14 +356,14 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     order: queue.order.slice(0, queue.at + MOST_TRACKS_PLAYED_REMOTELY),
   });
 
-  const enqueueRemotely = (tracks: readonly MusicTrack[], where: 'next' | 'last'): boolean => {
+  const enqueueRemotely = (tracks: readonly MusicTrack[], where: "next" | "last"): boolean => {
     const groups = inGroupsOf(
       tracks.map((track) => track.id),
       MOST_TRACKS_QUEUED_REMOTELY,
     );
 
-    return (where === 'next' ? groups.reverse() : groups).every((trackIds) =>
-      remotely({ kind: 'enqueue', trackIds, where }),
+    return (where === "next" ? groups.reverse() : groups).every((trackIds) =>
+      remotely({ kind: "enqueue", trackIds, where }),
     );
   };
 
@@ -411,7 +411,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
   const keepTheRadioGoing = (queue: PlayQueue): void => {
     if (
-      queue.source?.kind !== 'radio' ||
+      queue.source?.kind !== "radio" ||
       isToppingUp ||
       queue.order.length - 1 - queue.at > RADIO_RUNS_LOW_AT
     ) {
@@ -426,7 +426,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
       .then((picks) => {
         const now = state.queue;
 
-        if (now === null || now.source?.kind !== 'radio') {
+        if (now === null || now.source?.kind !== "radio") {
           return;
         }
 
@@ -466,7 +466,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     return true;
   };
 
-  audio.addEventListener('loadedmetadata', () => {
+  audio.addEventListener("loadedmetadata", () => {
     if (resumeAt !== null) {
       audio.currentTime = resumeAt;
       resumeAt = null;
@@ -477,7 +477,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     });
   });
 
-  audio.addEventListener('timeupdate', () => {
+  audio.addEventListener("timeupdate", () => {
     change({ positionSeconds: audio.currentTime });
 
     if (state.isPlaying) {
@@ -485,7 +485,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     }
   });
 
-  audio.addEventListener('playing', () => {
+  audio.addEventListener("playing", () => {
     if (state.live !== null) {
       reconnects = 0;
       change({ problem: null });
@@ -495,20 +495,20 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     tell(true);
   });
 
-  audio.addEventListener('pause', () => {
+  audio.addEventListener("pause", () => {
     change({ isPlaying: false });
     tell(true);
   });
 
-  audio.addEventListener('waiting', () => {
+  audio.addEventListener("waiting", () => {
     change({ isLoading: true });
   });
 
-  audio.addEventListener('canplay', () => {
+  audio.addEventListener("canplay", () => {
     change({ isLoading: false });
   });
 
-  audio.addEventListener('seeked', () => {
+  audio.addEventListener("seeked", () => {
     tell(true);
   });
 
@@ -551,7 +551,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     }, RECONNECT_AFTER_MS * reconnects);
   };
 
-  audio.addEventListener('ended', () => {
+  audio.addEventListener("ended", () => {
     if (state.live !== null) {
       reconnect(state.live);
 
@@ -568,7 +568,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     moveOn();
   });
 
-  audio.addEventListener('advanced', () => {
+  audio.addEventListener("advanced", () => {
     const arrived = linedUp;
     const track = arrived === null ? null : currentOf(arrived.queue);
 
@@ -592,7 +592,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     tell(true);
   });
 
-  audio.addEventListener('error', () => {
+  audio.addEventListener("error", () => {
     if (state.live !== null) {
       reconnect(state.live);
 
@@ -607,8 +607,8 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
     const { queue, playingQuality } = state;
 
-    if (queue !== null && playingQuality === 'lossless') {
-      const quality = 'high';
+    if (queue !== null && playingQuality === "lossless") {
+      const quality = "high";
       const track = currentOf(queue);
 
       if (track !== null) {
@@ -650,7 +650,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
       const started = startQueue(tracks, startAt, {
         ...(options.isOrdered === undefined ? {} : { isOrdered: options.isOrdered }),
         isShuffled: options.isShuffled ?? state.queue?.isShuffled ?? false,
-        repeat: state.queue?.repeat ?? 'off',
+        repeat: state.queue?.repeat ?? "off",
         source: options.source ?? null,
         random,
       });
@@ -661,7 +661,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
       if (state.remote !== null) {
         void command(state.remote.clientId, {
-          kind: 'play',
+          kind: "play",
           trackIds: idsOf(queue, queue.at),
           index: 0,
           positionSeconds: options.positionSeconds ?? 0,
@@ -688,7 +688,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     },
 
     pause: () => {
-      if (remotely({ kind: 'pause' })) {
+      if (remotely({ kind: "pause" })) {
         return;
       }
 
@@ -696,7 +696,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     },
 
     resume: () => {
-      if (remotely({ kind: 'resume' })) {
+      if (remotely({ kind: "resume" })) {
         return;
       }
 
@@ -728,7 +728,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     },
 
     next: () => {
-      if (remotely({ kind: 'next' })) {
+      if (remotely({ kind: "next" })) {
         return;
       }
 
@@ -740,7 +740,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     },
 
     previous: () => {
-      if (remotely({ kind: 'previous' })) {
+      if (remotely({ kind: "previous" })) {
         return;
       }
 
@@ -761,7 +761,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     seek: (seconds) => {
       const at = Math.max(0, seconds);
 
-      if (remotely({ kind: 'seek', positionSeconds: at })) {
+      if (remotely({ kind: "seek", positionSeconds: at })) {
         return;
       }
 
@@ -782,7 +782,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
         volumeTimer = setTimeout(() => {
           volumeTimer = null;
-          void command(remote.clientId, { kind: 'volume', volume: level });
+          void command(remote.clientId, { kind: "volume", volume: level });
         }, VOLUME_SETTLES_MS);
 
         return;
@@ -807,7 +807,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
       change({ isMuted });
 
-      if (remotely({ kind: 'mute', isMuted })) {
+      if (remotely({ kind: "mute", isMuted })) {
         return;
       }
 
@@ -838,7 +838,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     },
 
     playNext: (tracks) => {
-      if (tracks.length > 0 && enqueueRemotely(tracks, 'next')) {
+      if (tracks.length > 0 && enqueueRemotely(tracks, "next")) {
         return;
       }
 
@@ -853,7 +853,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     },
 
     addToQueue: (tracks) => {
-      if (tracks.length > 0 && enqueueRemotely(tracks, 'last')) {
+      if (tracks.length > 0 && enqueueRemotely(tracks, "last")) {
         return;
       }
 
@@ -874,7 +874,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
         return;
       }
 
-      if (at > queue.at && remotely({ kind: 'skipTo', ahead: at - queue.at })) {
+      if (at > queue.at && remotely({ kind: "skipTo", ahead: at - queue.at })) {
         return;
       }
 
@@ -910,7 +910,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
         return;
       }
 
-      if (at > queue.at && remotely({ kind: 'unqueue', ahead: at - queue.at })) {
+      if (at > queue.at && remotely({ kind: "unqueue", ahead: at - queue.at })) {
         change({ queue: removeFromQueue(queue, at) });
 
         return;
@@ -947,7 +947,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     },
 
     stop: () => {
-      if (remotely({ kind: 'stop' })) {
+      if (remotely({ kind: "stop" })) {
         return;
       }
 
@@ -1005,7 +1005,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
     leave: () => {
       mirrored = null;
-      mirroredQueue = '';
+      mirroredQueue = "";
       audio.pause();
       change({
         queue: null,
@@ -1025,7 +1025,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
       if (queue !== null && currentOf(queue) !== null) {
         void command(device.clientId, {
-          kind: 'play',
+          kind: "play",
           trackIds: idsOf(queue, queue.at),
           index: 0,
           positionSeconds: position,
@@ -1034,13 +1034,13 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
       }
 
       if (remote !== null && remote.clientId !== device.clientId) {
-        void command(remote.clientId, { kind: 'stop' });
+        void command(remote.clientId, { kind: "stop" });
       }
 
       audio.pause();
       report(null);
       mirrored = null;
-      mirroredQueue = '';
+      mirroredQueue = "";
       change({
         remote: device,
         isPlaying: false,
@@ -1060,7 +1060,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
       audio.pause();
       report(null);
       mirrored = null;
-      mirroredQueue = '';
+      mirroredQueue = "";
       change({ remote: device, isPlaying: false });
     },
 
@@ -1068,18 +1068,18 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
       const { remote, queue } = state;
 
       if (remote !== null) {
-        void command(remote.clientId, { kind: 'stop' });
+        void command(remote.clientId, { kind: "stop" });
       }
 
       mirrored = null;
-      mirroredQueue = '';
+      mirroredQueue = "";
       change({ remote: null });
 
       const here =
         queue ??
         (state.current === null
           ? null
-          : startQueue([state.current], 0, { repeat: 'off', source: null, random }));
+          : startQueue([state.current], 0, { repeat: "off", source: null, random }));
 
       if (here !== null) {
         load(here, positionSeconds, isPlaying);
@@ -1101,7 +1101,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
       });
 
       const ids = [nowPlaying.trackId, ...nowPlaying.upNext];
-      const key = ids.join(',');
+      const key = ids.join(",");
 
       if (key === mirroredQueue) {
         return;
@@ -1130,7 +1130,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
         }
 
         const queue = startQueue(tracks, 0, {
-          repeat: state.queue?.repeat ?? 'off',
+          repeat: state.queue?.repeat ?? "off",
           source: state.queue?.source ?? null,
           random,
         });
@@ -1140,7 +1140,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
     },
 
     obey: (sent) => {
-      if (sent.kind === 'play') {
+      if (sent.kind === "play") {
         change({ remote: null });
 
         void fetchTracks(sent.trackIds).then((tracks) => {
@@ -1149,7 +1149,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
           }
 
           load(
-            startQueue(tracks, sent.index, { repeat: state.queue?.repeat ?? 'off', random }),
+            startQueue(tracks, sent.index, { repeat: state.queue?.repeat ?? "off", random }),
             sent.positionSeconds,
             sent.isPlaying,
           );
@@ -1158,7 +1158,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
         return;
       }
 
-      if (sent.kind === 'stop') {
+      if (sent.kind === "stop") {
         audio.pause();
         report(null);
         change({ isPlaying: false });
@@ -1166,7 +1166,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
         return;
       }
 
-      if (sent.kind === 'volume') {
+      if (sent.kind === "volume") {
         audio.volume = heard(sent.volume, state.current);
         audio.muted = false;
         change({ volume: sent.volume, isMuted: false });
@@ -1175,7 +1175,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
         return;
       }
 
-      if (sent.kind === 'mute') {
+      if (sent.kind === "mute") {
         audio.muted = sent.isMuted;
         change({ isMuted: sent.isMuted });
         tell(true);
@@ -1183,7 +1183,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
         return;
       }
 
-      if (sent.kind === 'enqueue') {
+      if (sent.kind === "enqueue") {
         void fetchTracks(sent.trackIds).then((tracks) => {
           const { queue } = state;
 
@@ -1198,7 +1198,7 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
           }
 
           change({
-            queue: sent.where === 'next' ? playNext(queue, tracks) : addToQueue(queue, tracks),
+            queue: sent.where === "next" ? playNext(queue, tracks) : addToQueue(queue, tracks),
           });
           tell(true);
         });
@@ -1206,14 +1206,14 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
         return;
       }
 
-      if (sent.kind === 'skipTo' || sent.kind === 'unqueue') {
+      if (sent.kind === "skipTo" || sent.kind === "unqueue") {
         const { queue } = state;
 
         if (queue === null) {
           return;
         }
 
-        if (sent.kind === 'skipTo') {
+        if (sent.kind === "skipTo") {
           load(jumpTo(queue, queue.at + sent.ahead), 0, true);
         } else {
           change({ queue: removeFromQueue(queue, queue.at + sent.ahead) });
@@ -1227,13 +1227,13 @@ const createMusicPlayer = (deps: MusicPlayerDeps): MusicPlayer => {
 
       state = local;
 
-      if (sent.kind === 'pause') {
+      if (sent.kind === "pause") {
         player.pause();
-      } else if (sent.kind === 'resume') {
+      } else if (sent.kind === "resume") {
         player.resume();
-      } else if (sent.kind === 'next') {
+      } else if (sent.kind === "next") {
         player.next();
-      } else if (sent.kind === 'previous') {
+      } else if (sent.kind === "previous") {
         player.previous();
       } else {
         player.seek(sent.positionSeconds);

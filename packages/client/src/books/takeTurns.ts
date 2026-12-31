@@ -16,9 +16,9 @@ type Playable = {
 const takeTurns = (
   one: Playable,
   other: Playable,
-  onTurn: (which: 'one' | 'other') => void = () => {},
+  onTurn: (which: "one" | "other") => void = () => {},
 ): (() => void) => {
-  const watch = (player: Playable, quieting: Playable, which: 'one' | 'other') => {
+  const watch = (player: Playable, quieting: Playable, which: "one" | "other") => {
     let wasPlaying = player.read().isPlaying;
 
     return player.subscribe(() => {
@@ -36,7 +36,7 @@ const takeTurns = (
     });
   };
 
-  const stops = [watch(one, other, 'one'), watch(other, one, 'other')];
+  const stops = [watch(one, other, "one"), watch(other, one, "other")];
 
   return () => {
     stops.forEach((stop) => {

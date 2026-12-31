@@ -1,5 +1,5 @@
-import type { CatalogueDescription } from '@ValenceServer/library/MetadataProvider';
-import type { TitleField, TitleValue } from '@ValenceContracts/schemas/TitleEdit';
+import type { CatalogueDescription } from "@ValenceServer/library/MetadataProvider";
+import type { TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
 
 /**
  * Reads what a catalogue entry would give each field of a title matched to it, for the fields the
@@ -16,7 +16,7 @@ const valuesOfCandidate = (
     words === undefined || words.length === 0 ? null : words;
 
   return {
-    title: description.title === '' ? null : description.title,
+    title: description.title === "" ? null : description.title,
     originalTitle: description.originalTitle ?? null,
     tagline: description.tagline ?? null,
     overview: description.overview,
@@ -45,7 +45,7 @@ const valuesOfCandidate = (
         : description.cast.map((member) => ({
             personId: member.personId,
             name: member.name,
-            role: member.role ?? '',
+            role: member.role ?? "",
             imageUrl: member.photoUrl,
           })),
   };

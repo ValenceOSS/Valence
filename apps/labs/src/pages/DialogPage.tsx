@@ -1,37 +1,37 @@
-import { ScrollArea } from '@ValenceLabs/core/components/ScrollArea/ScrollArea';
-import { SquarePen } from '@keyline-icons/react';
-import { Info, Sparkles } from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogCover } from '@ValenceLabs/core/components/DialogCover/DialogCover';
-import { filmOf } from '@ValenceLabsSite/pages/media/filmOf';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { TextArea } from '@ValenceLabs/core/components/TextArea/TextArea';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { Stepper } from '@ValenceLabs/core/components/Stepper/Stepper';
+import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
+import { SquarePen } from "@keyline-icons/react";
+import { Info, Sparkles } from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogCover } from "@ValenceLabs/core/components/DialogCover/DialogCover";
+import { filmOf } from "@ValenceLabsSite/pages/media/filmOf";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { TextArea } from "@ValenceLabs/core/components/TextArea/TextArea";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { Stepper } from "@ValenceLabs/core/components/Stepper/Stepper";
 
 const LIBRARY_STEPS = [
-  { value: 'kind', label: 'What it holds' },
-  { value: 'folder', label: 'Where it lives' },
-  { value: 'name', label: 'What to call it' },
+  { value: "kind", label: "What it holds" },
+  { value: "folder", label: "Where it lives" },
+  { value: "name", label: "What to call it" },
 ];
 
 const Steps = () => {
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
-  const [kind, setKind] = useState('films');
+  const [kind, setKind] = useState("films");
   const last = at === LIBRARY_STEPS.length - 1;
   const begin = () => {
     setAt(0);
@@ -47,7 +47,7 @@ const Steps = () => {
               label="Adding a library"
               shape="bar"
               steps={LIBRARY_STEPS}
-              current={LIBRARY_STEPS[at]?.value ?? 'kind'}
+              current={LIBRARY_STEPS[at]?.value ?? "kind"}
             />
           }
           close
@@ -87,9 +87,9 @@ const Steps = () => {
               </Button>
             )
           }
-          dismiss={{ label: 'Cancel', onChoose: () => setOpen(false) }}
+          dismiss={{ label: "Cancel", onChoose: () => setOpen(false) }}
           confirm={{
-            label: last ? 'Add library' : 'Continue',
+            label: last ? "Add library" : "Continue",
             onChoose: () => (last ? setOpen(false) : setAt((n) => n + 1)),
           }}
         />
@@ -97,7 +97,7 @@ const Steps = () => {
     </>
   );
 };
-Steps.displayName = 'Steps';
+Steps.displayName = "Steps";
 
 const EditDetails = () => {
   const [open, setOpen] = useState(false);
@@ -152,44 +152,44 @@ const EditDetails = () => {
           </div>
         </DialogContent>
         <DialogFooter
-          dismiss={{ label: 'Cancel', onChoose: () => setOpen(false) }}
-          confirm={{ label: 'Save', onChoose: save, loading: saving }}
+          dismiss={{ label: "Cancel", onChoose: () => setOpen(false) }}
+          confirm={{ label: "Save", onChoose: save, loading: saving }}
         />
       </Dialog>
     </>
   );
 };
-EditDetails.displayName = 'EditDetails';
+EditDetails.displayName = "EditDetails";
 
 const SHEET_RESULTS = [
-  'Arrival',
-  'Blade Runner 2049',
-  'Dune',
-  'Dune: Part Two',
-  'Enemy',
-  'Incendies',
-  'Prisoners',
-  'Sicario',
-  'Contact',
-  'Interstellar',
-  'Gravity',
-  'Moon',
-  'Annihilation',
-  'Ex Machina',
-  'Under the Skin',
-  'Solaris',
-  'Stalker',
-  'Children of Men',
-  'Her',
-  'Gattaca',
-  'Primer',
-  'Coherence',
-  'Sunshine',
-  'The Martian',
-  'First Man',
-  'Ad Astra',
-  'Tenet',
-  'Inception',
+  "Arrival",
+  "Blade Runner 2049",
+  "Dune",
+  "Dune: Part Two",
+  "Enemy",
+  "Incendies",
+  "Prisoners",
+  "Sicario",
+  "Contact",
+  "Interstellar",
+  "Gravity",
+  "Moon",
+  "Annihilation",
+  "Ex Machina",
+  "Under the Skin",
+  "Solaris",
+  "Stalker",
+  "Children of Men",
+  "Her",
+  "Gattaca",
+  "Primer",
+  "Coherence",
+  "Sunshine",
+  "The Martian",
+  "First Man",
+  "Ad Astra",
+  "Tenet",
+  "Inception",
 ] as const;
 
 const SheetDialog = () => {
@@ -228,7 +228,7 @@ const SheetDialog = () => {
     </>
   );
 };
-SheetDialog.displayName = 'SheetDialog';
+SheetDialog.displayName = "SheetDialog";
 
 const StageDialog = () => {
   const [open, setOpen] = useState(false);
@@ -252,7 +252,7 @@ const StageDialog = () => {
     </>
   );
 };
-StageDialog.displayName = 'StageDialog';
+StageDialog.displayName = "StageDialog";
 
 const HeldDialog = () => {
   const [open, setOpen] = useState(false);
@@ -276,16 +276,16 @@ const HeldDialog = () => {
         </DialogContent>
         <DialogFooter
           note="The library folder couldn't be reached."
-          dismiss={{ label: 'Later', onChoose: () => setOpen(false) }}
-          confirm={{ label: 'Try again', onChoose: () => setOpen(false) }}
+          dismiss={{ label: "Later", onChoose: () => setOpen(false) }}
+          confirm={{ label: "Try again", onChoose: () => setOpen(false) }}
         />
       </Dialog>
     </>
   );
 };
-HeldDialog.displayName = 'HeldDialog';
+HeldDialog.displayName = "HeldDialog";
 
-const FILM = filmOf('interstellar');
+const FILM = filmOf("interstellar");
 
 /** A cover dialog telling someone a better copy of a film arrived, the film's backdrop across its top. */
 const Arrived = () => {
@@ -304,14 +304,14 @@ const Arrived = () => {
           </DialogSubtitle>
         </DialogHeader>
         <DialogFooter
-          dismiss={{ label: 'Later', onChoose: () => setOpen(false) }}
-          confirm={{ label: 'Carry on watching', onChoose: () => setOpen(false) }}
+          dismiss={{ label: "Later", onChoose: () => setOpen(false) }}
+          confirm={{ label: "Carry on watching", onChoose: () => setOpen(false) }}
         />
       </Dialog>
     </>
   );
 };
-Arrived.displayName = 'Arrived';
+Arrived.displayName = "Arrived";
 
 /** A cover dialog announcing a new version, with marks floating over a wash of colour instead of a picture. */
 const WhatsNew = () => {
@@ -340,14 +340,14 @@ const WhatsNew = () => {
           </DialogSubtitle>
         </DialogHeader>
         <DialogFooter
-          dismiss={{ label: 'Not now', onChoose: () => setOpen(false) }}
-          confirm={{ label: 'See what’s new', onChoose: () => setOpen(false) }}
+          dismiss={{ label: "Not now", onChoose: () => setOpen(false) }}
+          confirm={{ label: "See what’s new", onChoose: () => setOpen(false) }}
         />
       </Dialog>
     </>
   );
 };
-WhatsNew.displayName = 'WhatsNew';
+WhatsNew.displayName = "WhatsNew";
 
 const DialogPage = () => (
   <>
@@ -408,6 +408,6 @@ const DialogPage = () => (
     </Section>
   </>
 );
-DialogPage.displayName = 'DialogPage';
+DialogPage.displayName = "DialogPage";
 
 export { DialogPage };

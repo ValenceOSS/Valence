@@ -1,4 +1,4 @@
-import { readNumber } from '@ValenceRequests/cardigann/readNumber';
+import { readNumber } from "@ValenceRequests/cardigann/readNumber";
 
 const POWERS: Readonly<Record<string, number>> = { k: 1, m: 2, g: 3, t: 4 };
 
@@ -24,7 +24,7 @@ const readSize = (text: string): number | null => {
     return null;
   }
 
-  const value = readNumber(found[0].replaceAll(/[ \u00a0]/gu, ''));
+  const value = readNumber(found[0].replaceAll(/[ \u00a0]/gu, ""));
 
   if (value === null) {
     return null;

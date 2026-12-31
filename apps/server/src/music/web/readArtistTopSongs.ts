@@ -1,8 +1,8 @@
-import { z } from 'zod';
-import { nameKey } from '@ValenceServer/music/nameKey';
-import { findDeezerArtist } from './deezer/findDeezerArtist';
-import { deezerPreviewUrl } from './deezer/deezerPreviewUrl';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { findDeezerArtist } from "./deezer/findDeezerArtist";
+import { deezerPreviewUrl } from "./deezer/deezerPreviewUrl";
+import type { MusicWeb } from "./createMusicWeb";
 
 const SONGS_ASKED = 60;
 
@@ -13,10 +13,10 @@ const TopSchema = z.object({
     .array(
       z.object({
         id: z.number().int().positive(),
-        title: z.string().catch(''),
-        title_short: z.string().catch(''),
+        title: z.string().catch(""),
+        title_short: z.string().catch(""),
         duration: z.number().nonnegative().nullable().catch(null),
-        preview: z.string().catch(''),
+        preview: z.string().catch(""),
         album: z
           .object({
             title: z.string().nullable().catch(null),
@@ -33,7 +33,7 @@ const TopSchema = z.object({
 type TopSong = {
   title: string;
   album: string | null;
-  albumType: 'single' | 'ep' | null;
+  albumType: "single" | "ep" | null;
   seconds: number | null;
   previewUrl: string | null;
   coverUrl: string | null;
@@ -61,8 +61,8 @@ const readArtistTopSongs = async (web: MusicWeb, artist: string): Promise<TopSon
     ),
   );
   const songs = (read.success ? read.data.data : [])
-    .map((one) => ({ ...one, title: one.title_short === '' ? one.title : one.title_short }))
-    .filter((one) => one.title !== '');
+    .map((one) => ({ ...one, title: one.title_short === "" ? one.title : one.title_short }))
+    .filter((one) => one.title !== "");
 
   return songs
     .filter(
@@ -73,13 +73,13 @@ const readArtistTopSongs = async (web: MusicWeb, artist: string): Promise<TopSon
       title: one.title,
       album: one.album?.title ?? null,
       albumType:
-        one.album?.record_type === 'single'
-          ? 'single'
-          : one.album?.record_type === 'ep'
-            ? 'ep'
+        one.album?.record_type === "single"
+          ? "single"
+          : one.album?.record_type === "ep"
+            ? "ep"
             : null,
       seconds: one.duration,
-      previewUrl: one.preview === '' ? null : deezerPreviewUrl(one.id),
+      previewUrl: one.preview === "" ? null : deezerPreviewUrl(one.id),
       coverUrl: one.album?.cover_xl ?? null,
     }));
 };

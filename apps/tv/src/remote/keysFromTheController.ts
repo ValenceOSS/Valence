@@ -33,10 +33,10 @@ const REPEATS_EVERY_MS = 40;
 const keysOf = (reading: ControllerReading): string[] => {
   const [across = 0, down = 0] = reading.axes;
   const pushed = [
-    ...(across < -STICK_PAST ? ['ArrowLeft'] : []),
-    ...(across > STICK_PAST ? ['ArrowRight'] : []),
-    ...(down < -STICK_PAST ? ['ArrowUp'] : []),
-    ...(down > STICK_PAST ? ['ArrowDown'] : []),
+    ...(across < -STICK_PAST ? ["ArrowLeft"] : []),
+    ...(across > STICK_PAST ? ["ArrowRight"] : []),
+    ...(down < -STICK_PAST ? ["ArrowUp"] : []),
+    ...(down > STICK_PAST ? ["ArrowDown"] : []),
   ];
 
   return [
@@ -65,7 +65,7 @@ const keysFromTheController = (
 ): ControllerKeys => {
   const pressed = new Set(readings.flatMap(keysOf));
   const holding = new Map<string, Held>();
-  const down: ControllerKeys['down'] = [];
+  const down: ControllerKeys["down"] = [];
 
   for (const key of pressed) {
     const held = was.get(key);
@@ -78,7 +78,7 @@ const keysFromTheController = (
 
     const wait = held.presses === 1 ? FIRST_REPEAT_MS : REPEATS_EVERY_MS;
 
-    if (key !== 'Escape' && now - held.at >= wait) {
+    if (key !== "Escape" && now - held.at >= wait) {
       down.push({ key, isRepeat: true });
       holding.set(key, { presses: held.presses + 1, at: now });
     } else {

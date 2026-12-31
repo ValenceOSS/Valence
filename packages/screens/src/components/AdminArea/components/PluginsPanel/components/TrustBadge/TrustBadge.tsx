@@ -1,6 +1,6 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import type { TrustBadgeProps } from './TrustBadge.types';
-import { t } from '@ValenceI18n/t';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import type { TrustBadgeProps } from "./TrustBadge.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Who vouches for a plugin: Valence, a key this server trusts, or nobody.
@@ -14,23 +14,23 @@ const TrustBadge = ({ trust, isAsking = false }: TrustBadgeProps) => (
     soft
     icon={null}
     tone={
-      trust === 'official'
-        ? 'quiet'
-        : trust === 'trusted'
-          ? 'accent'
+      trust === "official"
+        ? "quiet"
+        : trust === "trusted"
+          ? "accent"
           : isAsking
-            ? 'error'
-            : 'warning'
+            ? "error"
+            : "warning"
     }
   >
-    {trust === 'official'
-      ? t('common.official')
-      : trust === 'trusted'
-        ? t('screens.pluginsPanel.trustBadge.keyYouTrust')
-        : t('common.notSigned')}
+    {trust === "official"
+      ? t("common.official")
+      : trust === "trusted"
+        ? t("screens.pluginsPanel.trustBadge.keyYouTrust")
+        : t("common.notSigned")}
   </Badge>
 );
 
-TrustBadge.displayName = 'TrustBadge';
+TrustBadge.displayName = "TrustBadge";
 
 export { TrustBadge };

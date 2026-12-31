@@ -1,11 +1,11 @@
-import { join } from 'node:path';
-import { t } from '@ValenceI18n/t';
-import { mountArguments } from './mountArguments';
-import { rcloneEnvironment } from './rcloneEnvironment';
-import { remoteOf } from './remoteOf';
-import type { BucketMounts } from './BucketMounts';
-import type { MountMachinery, MountProcess } from './MountMachinery';
-import type { BucketState, StoredBucket } from '@ValenceContracts/schemas/Bucket';
+import { join } from "node:path";
+import { t } from "@ValenceI18n/t";
+import { mountArguments } from "./mountArguments";
+import { rcloneEnvironment } from "./rcloneEnvironment";
+import { remoteOf } from "./remoteOf";
+import type { BucketMounts } from "./BucketMounts";
+import type { MountMachinery, MountProcess } from "./MountMachinery";
+import type { BucketState, StoredBucket } from "@ValenceContracts/schemas/Bucket";
 
 const MOUNTED_WITHIN_MS = 30_000;
 
@@ -39,11 +39,11 @@ type CreateBucketMountsOptions = {
  */
 const whyFrom = (said: string): string => {
   const lines = said
-    .split('\n')
+    .split("\n")
     .map((line) => line.trim())
-    .filter((line) => line !== '');
+    .filter((line) => line !== "");
 
-  return (lines.slice(-2).join(' ') || t('server.buckets.rcloneStoppedWithoutSayingWhy')).slice(
+  return (lines.slice(-2).join(" ") || t("server.buckets.rcloneStoppedWithoutSayingWhy")).slice(
     0,
     400,
   );
@@ -76,7 +76,7 @@ const createBucketMounts = ({
   let able: Promise<boolean> | null = null;
 
   const canMount = () => {
-    able ??= Promise.all([machinery.hasFuse(), machinery.run(['version'], {}, TESTED_WITHIN_MS)])
+    able ??= Promise.all([machinery.hasFuse(), machinery.run(["version"], {}, TESTED_WITHIN_MS)])
       .then(([hasFuse, ran]) => hasFuse && ran.ok)
       .catch(() => false);
 
@@ -103,7 +103,7 @@ const createBucketMounts = ({
   };
 
   const start = async (bucket: StoredBucket, key: string): Promise<void> => {
-    const mount: Mount = { key, state: { state: 'mounting' }, running: null, retry: null };
+    const mount: Mount = { key, state: { state: "mounting" }, running: null, retry: null };
     const target = pathOf(bucket.id);
     const isCurrent = () => mounts.get(bucket.id) === mount;
 
@@ -127,7 +127,7 @@ const createBucketMounts = ({
         return;
       }
 
-      mount.state = { state: 'failed', reason: whyFrom(said) };
+      mount.state = { state: "failed", reason: whyFrom(said) };
       mount.running = null;
       void machinery.release(target).catch(() => undefined);
       mount.retry = setTimeout(() => {
@@ -138,12 +138,12 @@ const createBucketMounts = ({
     });
 
     for (let waited = 0; waited < MOUNTED_WITHIN_MS; waited += LOOKS_EVERY_MS) {
-      if (!isCurrent() || mount.state.state !== 'mounting') {
+      if (!isCurrent() || mount.state.state !== "mounting") {
         return;
       }
 
       if (await machinery.isMounted(target).catch(() => false)) {
-        mount.state = { state: 'mounted' };
+        mount.state = { state: "mounted" };
 
         return;
       }
@@ -151,10 +151,10 @@ const createBucketMounts = ({
       await wait(LOOKS_EVERY_MS);
     }
 
-    if (isCurrent() && mount.state.state === 'mounting') {
+    if (isCurrent() && mount.state.state === "mounting") {
       mount.state = {
-        state: 'failed',
-        reason: t('server.buckets.rcloneDidNotMountTheBucketInTime'),
+        state: "failed",
+        reason: t("server.buckets.rcloneDidNotMountTheBucketInTime"),
       };
     }
   };
@@ -185,27 +185,27 @@ const createBucketMounts = ({
       );
     },
 
-    stateOf: (id) => mounts.get(id)?.state ?? { state: 'unavailable' },
+    stateOf: (id) => mounts.get(id)?.state ?? { state: "unavailable" },
 
     test: async (bucket) => {
       const ran = await machinery
         .run(
-          ['lsf', remoteOf(bucket), '--dirs-only', '--max-depth', '1'],
+          ["lsf", remoteOf(bucket), "--dirs-only", "--max-depth", "1"],
           rcloneEnvironment(bucket),
           TESTED_WITHIN_MS,
         )
-        .catch((failure: Error) => ({ ok: false, out: '', said: failure.message }));
+        .catch((failure: Error) => ({ ok: false, out: "", said: failure.message }));
 
       return ran.ok
         ? {
-            kind: 'reached',
+            kind: "reached",
             folders: ran.out
-              .split('\n')
-              .map((line) => line.trim().replace(/\/$/u, ''))
-              .filter((line) => line !== '')
+              .split("\n")
+              .map((line) => line.trim().replace(/\/$/u, ""))
+              .filter((line) => line !== "")
               .slice(0, MOST_FOLDERS_SHOWN),
           }
-        : { kind: 'refused', reason: whyFrom(ran.said) };
+        : { kind: "refused", reason: whyFrom(ran.said) };
     },
   };
 };

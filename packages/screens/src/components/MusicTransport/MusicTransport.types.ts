@@ -1,7 +1,7 @@
-import type { MusicPlayer, MusicPlayerState } from '@ValenceClient/music/createMusicPlayer';
-import type { WhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
+import type { MusicPlayer, MusicPlayerState } from "@ValenceClient/music/createMusicPlayer";
+import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
-type MusicTransportLook = 'bar' | 'immersive';
+type MusicTransportLook = "bar" | "immersive";
 
 type MusicTransportProps = {
   state: MusicPlayerState;

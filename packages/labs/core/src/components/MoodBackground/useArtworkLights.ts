@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { cardTintOf } from '@ValenceCore/functions/cardTintOf';
-import { lightsOfPixels, READ_AT } from '@ValenceCore/pictures/lightsOfPixels';
-import type { MoodLight } from './MoodBackground.types';
+import { useEffect, useState } from "react";
+import { cardTintOf } from "@ValenceCore/functions/cardTintOf";
+import { lightsOfPixels, READ_AT } from "@ValenceCore/pictures/lightsOfPixels";
+import type { MoodLight } from "./MoodBackground.types";
 
 type Read = { lights: readonly MoodLight[]; tint: string | null };
 
@@ -13,13 +13,13 @@ const readPicture = (url: string): Promise<Read> => {
   const known = READ.get(url);
   if (known !== undefined) return Promise.resolve(known);
   const picture = new Image();
-  picture.crossOrigin = 'anonymous';
+  picture.crossOrigin = "anonymous";
   picture.src = url;
   return picture.decode().then(() => {
-    const canvas = document.createElement('canvas');
+    const canvas = document.createElement("canvas");
     canvas.width = READ_AT;
     canvas.height = READ_AT;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const context = canvas.getContext("2d", { willReadFrequently: true });
     if (context === null) return NOTHING;
     context.drawImage(picture, 0, 0, READ_AT, READ_AT);
     const lights = lightsOfPixels(context.getImageData(0, 0, READ_AT, READ_AT).data, READ_AT);

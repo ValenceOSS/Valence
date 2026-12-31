@@ -1,1 +1,1 @@
-export { insertForNewId } from '#dialect/insertForNewId';
+export { insertForNewId } from "#dialect/insertForNewId";

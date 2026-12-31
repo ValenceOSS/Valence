@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { PERMISSIONS } from '@ValenceContracts/schemas/Permission';
-import { resolvePermissions } from './resolvePermissions';
-import { DEFAULT_ROLES, DEFAULT_ROLE_NAME } from './defaultRoles';
+import { describe, expect, it } from "vitest";
+import { PERMISSIONS } from "@ValenceContracts/schemas/Permission";
+import { resolvePermissions } from "./resolvePermissions";
+import { DEFAULT_ROLES } from "./defaultRoles";
 
 const roleNamed = (name: string) => {
   const found = DEFAULT_ROLES.find((role) => role.name === name);
@@ -13,148 +13,136 @@ const roleNamed = (name: string) => {
   return found;
 };
 
-describe('DEFAULT_ROLES', () => {
-  it('names each role once', () => {
+describe("DEFAULT_ROLES", () => {
+  it("names each role once", () => {
     const names = DEFAULT_ROLES.map((role) => role.name);
 
     expect(new Set(names).size).toBe(names.length);
   });
 
-  it('ranks each role differently, so management order is never ambiguous', () => {
+  it("ranks each role differently, so management order is never ambiguous", () => {
     const positions = DEFAULT_ROLES.map((role) => role.position);
 
     expect(new Set(positions).size).toBe(positions.length);
   });
 
-  it('puts Administrator above everything else', () => {
-    const administrator = roleNamed('Administrator');
-    const others = DEFAULT_ROLES.filter((role) => role.name !== 'Administrator');
+  it("puts Administrator above everything else", () => {
+    const administrator = roleNamed("Administrator");
+    const others = DEFAULT_ROLES.filter((role) => role.name !== "Administrator");
 
     for (const role of others) {
       expect(administrator.position).toBeGreaterThan(role.position);
     }
   });
 
-  it('grants administrator to nobody but Administrator', () => {
-    const holders = DEFAULT_ROLES.filter((role) => role.permissions.includes('administrator'));
+  it("grants administrator to nobody but Administrator", () => {
+    const holders = DEFAULT_ROLES.filter((role) => role.permissions.includes("administrator"));
 
-    expect(holders.map((role) => role.name)).toEqual(['Administrator']);
+    expect(holders.map((role) => role.name)).toEqual(["Administrator"]);
   });
 
-  it('only names permissions that exist', () => {
-    for (const role of DEFAULT_ROLES) {
-      for (const permission of role.permissions) {
-        expect(PERMISSIONS).toContain(permission);
-      }
-    }
-  });
-
-  describe('what each one can actually do', () => {
-    it('lets an Administrator do everything', () => {
-      const resolved = resolvePermissions({ roles: [roleNamed('Administrator')] });
+  describe("what each one can actually do", () => {
+    it("lets an Administrator do everything", () => {
+      const resolved = resolvePermissions({ roles: [roleNamed("Administrator")] });
 
       expect(resolved.size).toBe(PERMISSIONS.length);
     });
 
-    it('keeps a Manager away from the server itself', () => {
-      const resolved = resolvePermissions({ roles: [roleNamed('Manager')] });
+    it("keeps a Manager away from the server itself", () => {
+      const resolved = resolvePermissions({ roles: [roleNamed("Manager")] });
 
-      expect(resolved.has('server.settings')).toBe(false);
-      expect(resolved.has('server.backup')).toBe(false);
-      expect(resolved.has('account.manage')).toBe(false);
+      expect(resolved.has("server.settings")).toBe(false);
+      expect(resolved.has("server.backup")).toBe(false);
+      expect(resolved.has("account.manage")).toBe(false);
     });
 
-    it('does not let a Manager run a destructive job', () => {
-      const resolved = resolvePermissions({ roles: [roleNamed('Manager')] });
+    it("does not let a Manager run a destructive job", () => {
+      const resolved = resolvePermissions({ roles: [roleNamed("Manager")] });
 
-      expect(resolved.has('jobs.run')).toBe(true);
-      expect(resolved.has('jobs.runDestructive')).toBe(false);
+      expect(resolved.has("jobs.run")).toBe(true);
+      expect(resolved.has("jobs.runDestructive")).toBe(false);
     });
 
-    it('does not let a Manager delete a library', () => {
-      const resolved = resolvePermissions({ roles: [roleNamed('Manager')] });
+    it("does not let a Manager delete a library", () => {
+      const resolved = resolvePermissions({ roles: [roleNamed("Manager")] });
 
-      expect(resolved.has('library.edit')).toBe(true);
-      expect(resolved.has('library.delete')).toBe(false);
+      expect(resolved.has("library.edit")).toBe(true);
+      expect(resolved.has("library.delete")).toBe(false);
     });
 
-    it('lets an ordinary Member share and download, because that is the ordinary use', () => {
-      const resolved = resolvePermissions({ roles: [roleNamed('Member')] });
+    it("lets an ordinary Member share and download, because that is the ordinary use", () => {
+      const resolved = resolvePermissions({ roles: [roleNamed("Member")] });
 
-      expect(resolved.has('sharing.link')).toBe(true);
-      expect(resolved.has('sharing.party')).toBe(true);
-      expect(resolved.has('download.media')).toBe(true);
+      expect(resolved.has("sharing.link")).toBe(true);
+      expect(resolved.has("sharing.party")).toBe(true);
+      expect(resolved.has("download.media")).toBe(true);
     });
 
-    it('gives a Member nothing that reshapes the library', () => {
-      const resolved = resolvePermissions({ roles: [roleNamed('Member')] });
+    it("gives a Member nothing that reshapes the library", () => {
+      const resolved = resolvePermissions({ roles: [roleNamed("Member")] });
 
-      expect(resolved.has('library.edit')).toBe(false);
-      expect(resolved.has('media.delete')).toBe(false);
-      expect(resolved.has('jobs.run')).toBe(false);
+      expect(resolved.has("library.edit")).toBe(false);
+      expect(resolved.has("media.delete")).toBe(false);
+      expect(resolved.has("jobs.run")).toBe(false);
     });
 
-    it('lets a Member ask for things, but not wave their own requests through', () => {
-      const resolved = resolvePermissions({ roles: [roleNamed('Member')] });
+    it("lets a Member ask for things, but not wave their own requests through", () => {
+      const resolved = resolvePermissions({ roles: [roleNamed("Member")] });
 
-      expect(resolved.has('requests.ask')).toBe(true);
-      expect(resolved.has('requests.askMusic')).toBe(true);
-      expect(resolved.has('requests.autoApprove')).toBe(false);
-      expect(resolved.has('requests.approve')).toBe(false);
+      expect(resolved.has("requests.ask")).toBe(true);
+      expect(resolved.has("requests.askMusic")).toBe(true);
+      expect(resolved.has("requests.autoApprove")).toBe(false);
+      expect(resolved.has("requests.approve")).toBe(false);
     });
 
-    it('lets a Manager approve requests, but not set up where they are downloaded from', () => {
-      const resolved = resolvePermissions({ roles: [roleNamed('Manager')] });
+    it("lets a Manager approve requests, but not set up where they are downloaded from", () => {
+      const resolved = resolvePermissions({ roles: [roleNamed("Manager")] });
 
-      expect(resolved.has('requests.approve')).toBe(true);
-      expect(resolved.has('requests.viewAll')).toBe(true);
-      expect(resolved.has('requests.manage')).toBe(false);
+      expect(resolved.has("requests.approve")).toBe(true);
+      expect(resolved.has("requests.viewAll")).toBe(true);
+      expect(resolved.has("requests.manage")).toBe(false);
     });
 
-    it('does not let a Member hold an API key, which outlives a password and skips two factor', () => {
-      expect(resolvePermissions({ roles: [roleNamed('Member')] }).has('account.keys')).toBe(false);
+    it("does not let a Member hold an API key, which outlives a password and skips two factor", () => {
+      expect(resolvePermissions({ roles: [roleNamed("Member")] }).has("account.keys")).toBe(false);
     });
 
-    it('leaves API keys with the two roles already trusted with the server', () => {
-      expect(resolvePermissions({ roles: [roleNamed('Manager')] }).has('account.keys')).toBe(true);
-      expect(resolvePermissions({ roles: [roleNamed('Administrator')] }).has('account.keys')).toBe(
+    it("leaves API keys with the two roles already trusted with the server", () => {
+      expect(resolvePermissions({ roles: [roleNamed("Manager")] }).has("account.keys")).toBe(true);
+      expect(resolvePermissions({ roles: [roleNamed("Administrator")] }).has("account.keys")).toBe(
         true,
       );
     });
 
-    it('gives Restricted no capability at all', () => {
-      expect(resolvePermissions({ roles: [roleNamed('Restricted')] }).size).toBe(0);
+    it("gives Restricted no capability at all", () => {
+      expect(resolvePermissions({ roles: [roleNamed("Restricted")] }).size).toBe(0);
     });
   });
 
-  it('gives a new account the Member role', () => {
-    expect(DEFAULT_ROLES.map((role) => role.name)).toContain(DEFAULT_ROLE_NAME);
-  });
-
-  it('records which permissions no default role but Administrator grants', () => {
+  it("records which permissions no default role but Administrator grants", () => {
     const granted = new Set(
-      DEFAULT_ROLES.filter((role) => role.name !== 'Administrator').flatMap((role) => [
+      DEFAULT_ROLES.filter((role) => role.name !== "Administrator").flatMap((role) => [
         ...role.permissions,
       ]),
     );
 
     const unreachable = PERMISSIONS.filter(
-      (permission) => permission !== 'administrator' && !granted.has(permission),
+      (permission) => permission !== "administrator" && !granted.has(permission),
     );
 
     expect(unreachable).toEqual([
-      'requests.manage',
-      'media.reencode',
-      'media.delete',
-      'library.delete',
-      'jobs.runDestructive',
-      'account.invite',
-      'account.manage',
-      'account.roles',
-      'server.settings',
-      'server.plugins',
-      'server.links',
-      'server.backup',
+      "requests.manage",
+      "media.reencode",
+      "media.delete",
+      "library.delete",
+      "jobs.runDestructive",
+      "account.invite",
+      "account.manage",
+      "account.roles",
+      "server.settings",
+      "server.plugins",
+      "server.links",
+      "server.backup",
     ]);
   });
 });

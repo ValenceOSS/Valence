@@ -6,10 +6,10 @@ import {
   hideAudiobooksRoute,
   unfollowAudiobooksRoute,
   unhideAudiobooksRoute,
-} from '@ValenceServer/routes/AudiobookDiscoveryRoute';
-import { refuse } from '@ValenceI18n/refuse';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import type { AppContext } from '@ValenceServer/api/AppContext';
+} from "@ValenceServer/routes/AudiobookDiscoveryRoute";
+import { refuse } from "@ValenceI18n/refuse";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import type { AppContext } from "@ValenceServer/api/AppContext";
 
 /**
  * Serves the audiobooks to listen to next, the Open Library work each one not in the library is
@@ -20,7 +20,7 @@ import type { AppContext } from '@ValenceServer/api/AppContext';
  */
 const serveAudiobookDiscovery = (
   app: OpenAPIHono,
-  context: Pick<AppContext, 'audiobookDiscovery' | 'viewerOf' | 'readProfileId'>,
+  context: Pick<AppContext, "audiobookDiscovery" | "viewerOf" | "readProfileId">,
 ): void => {
   const { audiobookDiscovery, viewerOf, readProfileId } = context;
 
@@ -28,7 +28,7 @@ const serveAudiobookDiscovery = (
     return;
   }
 
-  const nobody = refuse('error.common.nobodyIsSignedIn');
+  const nobody = refuse("error.common.nobodyIsSignedIn");
 
   app.openapi(discoverAudiobooksRoute, async (context) => {
     const [viewer, profileId] = await Promise.all([
@@ -46,7 +46,7 @@ const serveAudiobookDiscovery = (
       return context.json(nobody, 401);
     }
 
-    const { title, author } = context.req.valid('query');
+    const { title, author } = context.req.valid("query");
 
     return context.json(
       { openLibraryId: await audiobookDiscovery.requestKey(title, author ?? null) },
@@ -69,7 +69,7 @@ const serveAudiobookDiscovery = (
       return context.json(nobody, 401);
     }
 
-    await audiobookDiscovery.follow(profileId, context.req.valid('json'));
+    await audiobookDiscovery.follow(profileId, context.req.valid("json"));
 
     return context.body(null, 204);
   });
@@ -81,7 +81,7 @@ const serveAudiobookDiscovery = (
       return context.json(nobody, 401);
     }
 
-    const { kind, key } = context.req.valid('param');
+    const { kind, key } = context.req.valid("param");
 
     await audiobookDiscovery.unfollow(profileId, kind, key);
 
@@ -95,7 +95,7 @@ const serveAudiobookDiscovery = (
       return context.json(nobody, 401);
     }
 
-    await audiobookDiscovery.hide(profileId, context.req.valid('json'));
+    await audiobookDiscovery.hide(profileId, context.req.valid("json"));
 
     return context.body(null, 204);
   });
@@ -107,7 +107,7 @@ const serveAudiobookDiscovery = (
       return context.json(nobody, 401);
     }
 
-    const { kind, key } = context.req.valid('param');
+    const { kind, key } = context.req.valid("param");
 
     await audiobookDiscovery.unhide(profileId, kind, key);
 

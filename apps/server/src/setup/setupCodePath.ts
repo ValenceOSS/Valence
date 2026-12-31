@@ -1,4 +1,4 @@
-import { dirname, join } from 'node:path';
+import { dirname, join } from "node:path";
 
 /**
  * Where a server nobody has an account on keeps its setup code, for the `setup-code` command
@@ -9,6 +9,6 @@ import { dirname, join } from 'node:path';
  * @returns The file's path.
  */
 const setupCodePath = (profileImageDir: string): string =>
-  join(dirname(profileImageDir), 'setup-code');
+  join(dirname(profileImageDir), "setup-code");
 
 export { setupCodePath };

@@ -1,6 +1,6 @@
-import type { PluginDefinition } from './PluginDefinition';
+import type { PluginDefinition } from "./PluginDefinition";
 
-const SLOT = 'valencePlugin';
+const SLOT = "valencePlugin";
 
 /**
  * Declares what a plugin does: its pages and panels, its scheduled work and what it does when

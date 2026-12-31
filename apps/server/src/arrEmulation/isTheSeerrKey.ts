@@ -1,4 +1,4 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, timingSafeEqual } from "node:crypto";
 
 /**
  * Whether a request carries the key Valence made for Overseerr or Jellyseerr — in the `X-Api-Key`
@@ -11,13 +11,13 @@ import { createHash, timingSafeEqual } from 'node:crypto';
  */
 const isTheSeerrKey = (request: Request, key: string): boolean => {
   const given =
-    request.headers.get('x-api-key') ?? new URL(request.url).searchParams.get('apikey') ?? '';
+    request.headers.get("x-api-key") ?? new URL(request.url).searchParams.get("apikey") ?? "";
 
-  if (key === '' || given === '') {
+  if (key === "" || given === "") {
     return false;
   }
 
-  const digest = (text: string) => createHash('sha256').update(text).digest();
+  const digest = (text: string) => createHash("sha256").update(text).digest();
 
   return timingSafeEqual(digest(given), digest(key));
 };

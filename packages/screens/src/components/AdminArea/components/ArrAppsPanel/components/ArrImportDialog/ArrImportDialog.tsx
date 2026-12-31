@@ -1,11 +1,11 @@
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { ArrImportStep } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep';
-import type { ArrImportDialogProps } from './ArrImportDialog.types';
-import { t } from '@ValenceI18n/t';
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { ArrImportStep } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep";
+import type { ArrImportDialogProps } from "./ArrImportDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Bringing a Radarr, Sonarr, Lidarr, Prowlarr and Overseerr or Jellyseerr setup in from the admin's
@@ -16,7 +16,7 @@ import { t } from '@ValenceI18n/t';
  * @param onClose - Called when it is dismissed or the import is done.
  */
 const ArrImportDialog = ({ isOpen, onClose }: ArrImportDialogProps) => {
-  const title = t('screens.adminArea.arrAppsPanel.bringInASetup');
+  const title = t("screens.adminArea.arrAppsPanel.bringInASetup");
 
   return (
     <Dialog
@@ -29,15 +29,15 @@ const ArrImportDialog = ({ isOpen, onClose }: ArrImportDialogProps) => {
       }}
       size="stage"
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
+      <DialogHeader compact close closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
-        <DialogSubtitle>{t('screens.adminArea.arrAppsPanel.bringInASetupDetail')}</DialogSubtitle>
+        <DialogSubtitle>{t("screens.adminArea.arrAppsPanel.bringInASetupDetail")}</DialogSubtitle>
       </DialogHeader>
       <DialogContent>{isOpen ? <ArrImportStep onDone={onClose} /> : null}</DialogContent>
     </Dialog>
   );
 };
 
-ArrImportDialog.displayName = 'ArrImportDialog';
+ArrImportDialog.displayName = "ArrImportDialog";
 
 export { ArrImportDialog };

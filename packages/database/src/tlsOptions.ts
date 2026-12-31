@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import type { DatabaseTls } from './DatabaseTls';
+import { readFileSync } from "node:fs";
+import type { DatabaseTls } from "./DatabaseTls";
 
 /**
  * Turns the TLS setting into what both drivers take as their `ssl` option: nothing where TLS is
@@ -12,14 +12,14 @@ import type { DatabaseTls } from './DatabaseTls';
  */
 const tlsOptions = (
   tls: DatabaseTls,
-  read: (path: string) => string = (path) => readFileSync(path, 'utf8'),
+  read: (path: string) => string = (path) => readFileSync(path, "utf8"),
 ): { rejectUnauthorized: boolean; ca?: string } | undefined => {
-  if (tls.mode === 'off') {
+  if (tls.mode === "off") {
     return undefined;
   }
 
   return {
-    rejectUnauthorized: tls.mode === 'verify-full',
+    rejectUnauthorized: tls.mode === "verify-full",
     ...(tls.ca === null ? {} : { ca: read(tls.ca) }),
   };
 };

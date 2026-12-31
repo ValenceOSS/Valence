@@ -1,14 +1,14 @@
-import { NO_PROFILE_CONTROLS } from '@ValenceContracts/constants/NO_PROFILE_CONTROLS';
-import { randomUUID } from 'node:crypto';
-import { processFace } from '@ValenceServer/pictures/processFace';
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { STILL_WATCHING_DEFAULT } from '@ValenceContracts/schemas/StillWatching';
-import { drawAvatar, isAvatarStyle } from './drawAvatar';
-import { whatIsWrongWithThePicture } from './whatIsWrongWithThePicture';
-import type { ProfileService } from './ProfileService';
-import type { Avatar, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
+import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
+import { randomUUID } from "node:crypto";
+import { processFace } from "@ValenceServer/pictures/processFace";
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { STILL_WATCHING_DEFAULT } from "@ValenceContracts/schemas/StillWatching";
+import { drawAvatar, isAvatarStyle } from "./drawAvatar";
+import { whatIsWrongWithThePicture } from "./whatIsWrongWithThePicture";
+import type { ProfileService } from "./ProfileService";
+import type { Avatar, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 type Held = {
   profile: ViewerProfile;
@@ -94,7 +94,7 @@ const createMemoryProfileService = (
 
       return Promise.resolve(
         existing ??
-          add(userId, name, DEFAULT_COLOUR, { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED }),
+          add(userId, name, DEFAULT_COLOUR, { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED }),
       );
     },
 
@@ -104,7 +104,7 @@ const createMemoryProfileService = (
           userId,
           request.name,
           request.colour,
-          request.avatar ?? { kind: 'initial', font: PLUS_JAKARTA_SANS_AS_STORED },
+          request.avatar ?? { kind: "initial", font: PLUS_JAKARTA_SANS_AS_STORED },
         ),
       ),
 
@@ -154,7 +154,7 @@ const createMemoryProfileService = (
     },
 
     belongsTo: (userId, profileId) =>
-      Promise.resolve(find(profileId)?.userId === userId && userId !== ''),
+      Promise.resolve(find(profileId)?.userId === userId && userId !== ""),
 
     colourEveryPictureFace: () => Promise.resolve(0),
 
@@ -179,12 +179,12 @@ const createMemoryProfileService = (
       }
 
       if (held.photo !== null) {
-        return Promise.resolve({ body: held.photo, contentType: 'image/webp' });
+        return Promise.resolve({ body: held.photo, contentType: "image/webp" });
       }
 
       const { avatar } = held.profile;
 
-      if (avatar.kind !== 'drawn' || !isAvatarStyle(avatar.style)) {
+      if (avatar.kind !== "drawn" || !isAvatarStyle(avatar.style)) {
         return Promise.resolve(null);
       }
 
@@ -196,7 +196,7 @@ const createMemoryProfileService = (
             avatar.isOnColour === true ? held.profile.colour : null,
           ),
         ),
-        contentType: 'image/svg+xml',
+        contentType: "image/svg+xml",
       });
     },
 
@@ -275,7 +275,7 @@ const createMemoryProfileService = (
       const lockedUntil = held.pinLockedUntil ?? null;
 
       if (lockedUntil !== null && lockedUntil.getTime() > at.getTime()) {
-        return Promise.resolve({ kind: 'locked', until: lockedUntil });
+        return Promise.resolve({ kind: "locked", until: lockedUntil });
       }
 
       const failures = (held.pinFailures ?? 0) + 1;
@@ -283,7 +283,7 @@ const createMemoryProfileService = (
       held.pinFailures = failures;
       held.pinLockedUntil = lockFor(failures);
 
-      return Promise.resolve({ kind: 'counted', failures, lockedUntil: held.pinLockedUntil });
+      return Promise.resolve({ kind: "counted", failures, lockedUntil: held.pinLockedUntil });
     },
 
     setControls: (profileId, controls) => {
@@ -322,7 +322,7 @@ const createMemoryProfileService = (
       const held = find(profileId);
 
       if (held === undefined || held.userId !== userId) {
-        return 'notYours';
+        return "notYours";
       }
 
       const wrong = await whatIsWrongWithThePicture(photo);
@@ -334,13 +334,13 @@ const createMemoryProfileService = (
       const processed = await processFace(photo.body).catch(() => null);
 
       if (processed === null) {
-        return 'unreadable';
+        return "unreadable";
       }
 
       held.photo = processed;
       held.profile = {
         ...held.profile,
-        avatar: { kind: 'photo', isVideo: false, frame: null, hasFramedPicture: true },
+        avatar: { kind: "photo", isVideo: false, frame: null, hasFramedPicture: true },
         updatedAt: stamp(),
       };
 

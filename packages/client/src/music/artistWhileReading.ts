@@ -1,6 +1,6 @@
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import type { QueryClient } from '@tanstack/react-query';
-import type { MusicArtistDetail } from '@ValenceContracts/schemas/Music';
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import type { QueryClient } from "@tanstack/react-query";
+import type { MusicArtistDetail } from "@ValenceContracts/schemas/Music";
 
 /**
  * What is already known about an artist from the lists read so far, to draw their page with until
@@ -23,7 +23,7 @@ const artistWhileReading = (
     return undefined;
   }
 
-  const albums = (cache.getQueryData(musicQueries.albums('recent').queryKey) ?? []).filter(
+  const albums = (cache.getQueryData(musicQueries.albums("recent").queryKey) ?? []).filter(
     (album) => album.artist.id === artistId,
   );
 

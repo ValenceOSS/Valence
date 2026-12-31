@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { MessageSchema, type Message } from '@ValenceI18n/MessageSchema';
-import { randomUUID } from 'node:crypto';
+import { z } from "zod";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { MessageSchema, type Message } from "@ValenceI18n/MessageSchema";
+import { randomUUID } from "node:crypto";
 import {
   and,
   asc,
@@ -18,24 +18,24 @@ import {
   notInArray,
   or,
   sql,
-} from 'drizzle-orm';
-import { containsInsensitively } from '@ValenceDatabase/containsInsensitively';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { countWhere } from '@ValenceDatabase/countWhere';
-import { jsonAsText } from '@ValenceDatabase/jsonAsText';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
-import { millisecondsBetween } from '@ValenceDatabase/millisecondsBetween';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import { upsert } from '@ValenceDatabase/upsert';
-import { jobRun, jobRunIssue } from '#dialect/Schema';
+} from "drizzle-orm";
+import { containsInsensitively } from "@ValenceDatabase/containsInsensitively";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { countWhere } from "@ValenceDatabase/countWhere";
+import { jsonAsText } from "@ValenceDatabase/jsonAsText";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
+import { millisecondsBetween } from "@ValenceDatabase/millisecondsBetween";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import { upsert } from "@ValenceDatabase/upsert";
+import { jobRun, jobRunIssue } from "#dialect/Schema";
 import {
   JOB_RUN_KEPT_FOR_DAYS,
   JOB_RUN_NO_SUBJECT,
   JobRunProgressSchema,
   JobRunStatusSchema,
-} from '@ValenceContracts/schemas/JobRun';
-import type { SQL } from 'drizzle-orm';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "@ValenceContracts/schemas/JobRun";
+import type { SQL } from "drizzle-orm";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   JobKindStats,
   JobRunIssue,
@@ -43,7 +43,7 @@ import type {
   JobRunQuery,
   JobRunRecord,
   JobRunStatus,
-} from '@ValenceContracts/schemas/JobRun';
+} from "@ValenceContracts/schemas/JobRun";
 
 type JobHistoryStore = {
   recordStarted: (entry: { id: string; kind: string; subject: string | null }) => Promise<void>;
@@ -51,7 +51,7 @@ type JobHistoryStore = {
   recordIssue: (entry: { jobRunId: string; path: string; reason: Message }) => Promise<void>;
   recordFinished: (entry: {
     id: string;
-    status: Extract<JobRunStatus, 'completed' | 'failed' | 'stopped'>;
+    status: Extract<JobRunStatus, "completed" | "failed" | "stopped">;
     errorMessage: Message | null;
   }) => Promise<void>;
   read: (query: JobRunQuery) => Promise<{ records: JobRunRecord[]; total: number }>;
@@ -69,7 +69,7 @@ type JobRunIssueRow = typeof jobRunIssue.$inferSelect;
 const asRecord = (row: JobRunRow, issueCounts: ReadonlyMap<string, number>): JobRunRecord => ({
   id: row.id,
   kind: row.kind,
-  status: JobRunStatusSchema.catch('queued').parse(row.status),
+  status: JobRunStatusSchema.catch("queued").parse(row.status),
   subject: row.subject,
   startedAtMs: row.startedAt === null ? null : row.startedAt.getTime(),
   finishedAtMs: row.finishedAt === null ? null : row.finishedAt.getTime(),
@@ -111,7 +111,7 @@ const asIssue = (row: JobRunIssueRow): JobRunIssue => ({
   atMs: row.atMs,
 });
 
-const ROUTINE_KINDS = ['server.checkTranscoder', 'server.checkRequests', 'server.checkDiskSpace'];
+const ROUTINE_KINDS = ["server.checkTranscoder", "server.checkRequests", "server.checkDiskSpace"];
 
 /**
  * The conditions a history listing is filtered by, shared between reading the page itself and
@@ -130,7 +130,7 @@ const whereFor = (query: JobRunQuery): SQL | undefined => {
       : query.subject === JOB_RUN_NO_SUBJECT
         ? isNull(jobRun.subject)
         : eq(jobRun.subject, query.subject),
-    query.search === ''
+    query.search === ""
       ? undefined
       : or(
           containsInsensitively(jobRun.id, pattern),
@@ -141,11 +141,11 @@ const whereFor = (query: JobRunQuery): SQL | undefined => {
     query.sinceMs === null
       ? undefined
       : query.runningFirst
-        ? or(gte(jobRun.createdAt, new Date(query.sinceMs)), eq(jobRun.status, 'running'))
+        ? or(gte(jobRun.createdAt, new Date(query.sinceMs)), eq(jobRun.status, "running"))
         : gte(jobRun.createdAt, new Date(query.sinceMs)),
     query.untilMs === null ? undefined : lte(jobRun.createdAt, new Date(query.untilMs)),
     query.hidesRoutine
-      ? or(notInArray(jobRun.kind, ROUTINE_KINDS), ne(jobRun.status, 'completed'))
+      ? or(notInArray(jobRun.kind, ROUTINE_KINDS), ne(jobRun.status, "completed"))
       : undefined,
     query.hasIssues === null ? undefined : query.hasIssues ? HAS_ISSUES : sql`not ${HAS_ISSUES}`,
   ].filter((one) => one !== undefined);
@@ -174,11 +174,11 @@ const orderingFor = (query: JobRunQuery): SQL[] => {
   const leading = query.runningFirst ? [RUNNING_FIRST] : [];
 
   switch (query.sort) {
-    case 'oldest':
+    case "oldest":
       return [...leading, asc(jobRun.createdAt), asc(jobRun.id)];
-    case 'longest':
-      return [...leading, nullsLast(TOOK, 'desc'), desc(jobRun.createdAt), desc(jobRun.id)];
-    case 'newest':
+    case "longest":
+      return [...leading, nullsLast(TOOK, "desc"), desc(jobRun.createdAt), desc(jobRun.id)];
+    case "newest":
       return [...leading, desc(jobRun.createdAt), desc(jobRun.id)];
   }
 };
@@ -227,7 +227,7 @@ const asMilliseconds = (value: string | number | null): number | null => {
 const buildInterruptQuery = (db: AnyValenceDatabase, reason: Message) =>
   db
     .update(jobRun)
-    .set({ status: 'stopped', finishedAt: new Date(), errorMessage: reason })
+    .set({ status: "stopped", finishedAt: new Date(), errorMessage: reason })
     .where(sql`${jobRun.status} in ('running', 'queued')`);
 
 /**
@@ -314,14 +314,14 @@ const createJobHistoryStore = (db: AnyValenceDatabase): JobHistoryStore => ({
         {
           id: entry.id,
           kind: entry.kind,
-          status: 'running',
+          status: "running",
           subject: entry.subject,
           startedAt: new Date(),
         },
       ],
       target: jobRun.id,
       set: {
-        status: 'running',
+        status: "running",
         subject: entry.subject,
         startedAt: new Date(),
         finishedAt: null,

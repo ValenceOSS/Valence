@@ -1,17 +1,17 @@
-import type { MoodLight } from '@ValenceLabs/core/components/MoodBackground/MoodBackground.types';
+import type { MoodLight } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 
 const SPREAD: readonly {
   at: string;
-  toward: 'white' | 'black' | 'none';
+  toward: "white" | "black" | "none";
   by: number;
   weight: number;
 }[] = [
-  { at: '8% 10%', toward: 'none', by: 0, weight: 1 },
-  { at: '64% 10%', toward: 'white', by: 0.25, weight: 0.8 },
-  { at: '92% 48%', toward: 'black', by: 0.2, weight: 0.9 },
-  { at: '36% 48%', toward: 'white', by: 0.12, weight: 0.6 },
-  { at: '8% 86%', toward: 'black', by: 0.35, weight: 0.8 },
-  { at: '64% 86%', toward: 'none', by: 0, weight: 0.7 },
+  { at: "8% 10%", toward: "none", by: 0, weight: 1 },
+  { at: "64% 10%", toward: "white", by: 0.25, weight: 0.8 },
+  { at: "92% 48%", toward: "black", by: 0.2, weight: 0.9 },
+  { at: "36% 48%", toward: "white", by: 0.12, weight: 0.6 },
+  { at: "8% 86%", toward: "black", by: 0.35, weight: 0.8 },
+  { at: "64% 86%", toward: "none", by: 0, weight: 0.7 },
 ];
 
 /**
@@ -34,15 +34,15 @@ const lightsOfAColour = (colour: string): MoodLight[] => {
   return SPREAD.map(({ at, toward, by, weight }) => {
     const shaded = channels.map((channel) =>
       Math.round(
-        toward === 'white'
+        toward === "white"
           ? channel + (255 - channel) * by
-          : toward === 'black'
+          : toward === "black"
             ? channel * (1 - by)
             : channel,
       ),
     );
 
-    return { color: `rgb(${shaded.join(', ')})`, at, weight };
+    return { color: `rgb(${shaded.join(", ")})`, at, weight };
   });
 };
 

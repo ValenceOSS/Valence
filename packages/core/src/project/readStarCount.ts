@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const GithubRepositorySchema = z.object({ stargazers_count: z.number().int().nonnegative() });
 

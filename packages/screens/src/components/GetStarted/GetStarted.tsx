@@ -1,20 +1,20 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {
   ChevronDown as ChevronDownIcon,
   ChevronRight as ChevronRightIcon,
   CircleCheck as CircleCheckIcon,
   CircleMinus as CircleMinusIcon,
-} from '@keyline-icons/react/fill';
-import { Circle as CircleIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
+} from "@keyline-icons/react/fill";
+import { Circle as CircleIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import type {
   GetStartedProps,
   GetStartedStep,
-} from '@ValenceScreens/components/GetStarted/GetStarted.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceScreens/components/GetStarted/GetStarted.types";
+import { t } from "@ValenceI18n/t";
 
 const OPENS = { duration: 0.24, ease: [0.22, 1, 0.36, 1] } as const;
 
@@ -25,7 +25,7 @@ const OPENS = { duration: 0.24, ease: [0.22, 1, 0.36, 1] } as const;
  * @returns The first one neither done nor skipped, where there is one.
  */
 const firstOpen = (steps: GetStartedStep[]): GetStartedStep | undefined =>
-  steps.find((step) => step.status === 'open');
+  steps.find((step) => step.status === "open");
 
 /**
  * A short list of things worth doing in a new account, kept in the corner of the app rather than
@@ -51,7 +51,7 @@ const GetStarted = ({
 }: GetStartedProps) => {
   const isStill = useReducedMotionConfig() === true;
   const steps = sections.flatMap((section) => section.steps);
-  const finished = steps.filter((step) => step.status !== 'open').length;
+  const finished = steps.filter((step) => step.status !== "open").length;
   const unfinished = sections.find((section) => firstOpen(section.steps) !== undefined);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const [openStep, setOpenStep] = useState<string | null>(null);
@@ -76,7 +76,7 @@ const GetStarted = ({
         <span className="font-sans text-base font-semibold">{title}</span>
         <span className="flex items-center gap-2 text-sm text-muted">
           {isCollapsed
-            ? t('screens.getStarted.finishedOfTotal', { finished, total: steps.length })
+            ? t("screens.getStarted.finishedOfTotal", { finished, total: steps.length })
             : null}
           <motion.span animate={{ rotate: isCollapsed ? 180 : 0 }} transition={transition}>
             <Icon of={ChevronDownIcon} size={16} />
@@ -89,7 +89,7 @@ const GetStarted = ({
           <motion.div
             key="list"
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
+            animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={transition}
             className="overflow-hidden"
@@ -111,7 +111,7 @@ const GetStarted = ({
                       tooltip={false}
                       aria-expanded={isOpen}
                       onClick={() => {
-                        setOpenSection(isOpen ? '' : section.id);
+                        setOpenSection(isOpen ? "" : section.id);
                         setOpenStep(null);
                       }}
                       className="flex w-full rounded-none [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:justify-between [&>.v-btn-text]:gap-3 [&>.v-btn-text]:text-start px-5 py-3.5 text-[0.9375rem] text-muted"
@@ -125,20 +125,20 @@ const GetStarted = ({
                         <motion.ul
                           key="steps"
                           initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
+                          animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={transition}
                           className="flex flex-col overflow-hidden px-2 pb-2"
                         >
                           {section.steps.map((step) => {
-                            const isStepOpen = step.id === shownStep && step.status === 'open';
+                            const isStepOpen = step.id === shownStep && step.status === "open";
 
                             return (
                               <li
                                 key={step.id}
                                 className={cn(
-                                  'rounded-[0.875rem] transition-colors duration-200',
-                                  isStepOpen && 'bg-[var(--surface-hover)]',
+                                  "rounded-[0.875rem] transition-colors duration-200",
+                                  isStepOpen && "bg-[var(--surface-hover)]",
                                 )}
                               >
                                 <Button
@@ -147,25 +147,25 @@ const GetStarted = ({
                                   tooltip={false}
                                   aria-expanded={isStepOpen}
                                   onClick={() => {
-                                    setOpenStep(isStepOpen ? '' : step.id);
+                                    setOpenStep(isStepOpen ? "" : step.id);
                                   }}
                                   className="flex w-full rounded-[0.875rem] px-3 py-3 [&>.v-btn-text]:w-full [&>.v-btn-text]:items-center [&>.v-btn-text]:gap-3 [&>.v-btn-text]:text-start"
                                 >
                                   <span
                                     className={cn(
-                                      'flex shrink-0',
-                                      step.status === 'done'
-                                        ? 'text-success'
-                                        : step.status === 'skipped'
-                                          ? 'text-muted'
-                                          : 'text-muted',
+                                      "flex shrink-0",
+                                      step.status === "done"
+                                        ? "text-success"
+                                        : step.status === "skipped"
+                                          ? "text-muted"
+                                          : "text-muted",
                                     )}
                                   >
                                     <Icon
                                       of={
-                                        step.status === 'done'
+                                        step.status === "done"
                                           ? CircleCheckIcon
-                                          : step.status === 'skipped'
+                                          : step.status === "skipped"
                                             ? CircleMinusIcon
                                             : CircleIcon
                                       }
@@ -175,10 +175,10 @@ const GetStarted = ({
 
                                   <span
                                     className={cn(
-                                      'flex-1 text-[0.9375rem]',
-                                      step.status === 'open'
-                                        ? 'text-text'
-                                        : 'text-muted line-through decoration-muted',
+                                      "flex-1 text-[0.9375rem]",
+                                      step.status === "open"
+                                        ? "text-text"
+                                        : "text-muted line-through decoration-muted",
                                     )}
                                   >
                                     {step.title}
@@ -197,7 +197,7 @@ const GetStarted = ({
                                     <motion.div
                                       key="detail"
                                       initial={{ height: 0, opacity: 0 }}
-                                      animate={{ height: 'auto', opacity: 1 }}
+                                      animate={{ height: "auto", opacity: 1 }}
                                       exit={{ height: 0, opacity: 0 }}
                                       transition={transition}
                                       className="overflow-hidden"
@@ -225,7 +225,7 @@ const GetStarted = ({
                                               setOpenStep(null);
                                             }}
                                           >
-                                            {t('common.skip')}
+                                            {t("common.skip")}
                                           </Button>
                                         </div>
                                       </div>
@@ -246,10 +246,10 @@ const GetStarted = ({
             <div className="flex items-center justify-between border-t border-[var(--surface-line)] px-5 py-3 text-sm text-muted">
               <span>
                 <span className="text-text">{finished}</span>
-                {t('screens.getStarted.ofTotalCompleted', { total: steps.length })}
+                {t("screens.getStarted.ofTotalCompleted", { total: steps.length })}
               </span>
               <Button variant="ghost" size="xs" morph={false} onClick={onSkipAll}>
-                {t('screens.getStarted.skipAll')}
+                {t("screens.getStarted.skipAll")}
               </Button>
             </div>
           </motion.div>
@@ -259,6 +259,6 @@ const GetStarted = ({
   );
 };
 
-GetStarted.displayName = 'GetStarted';
+GetStarted.displayName = "GetStarted";
 
 export { GetStarted };

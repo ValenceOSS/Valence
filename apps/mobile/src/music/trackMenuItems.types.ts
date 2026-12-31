@@ -1,6 +1,6 @@
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 type InAPlaylist = {
   canMoveUp: boolean;

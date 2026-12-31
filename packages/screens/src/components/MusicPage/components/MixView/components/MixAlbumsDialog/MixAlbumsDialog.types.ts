@@ -1,5 +1,5 @@
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
-import type { MissingSongToAsk } from '@ValenceClient/requests/MissingSongToAsk';
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
+import type { MissingSongToAsk } from "@ValenceClient/requests/MissingSongToAsk";
 
 type MixAlbum = {
   key: string;

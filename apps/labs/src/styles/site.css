@@ -37,7 +37,7 @@
   background: radial-gradient(circle, var(--home-ink) 0.8px, transparent 1.3px) 0 0/6px 6px;
   mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, #000 15%, transparent 70%);
 }
-:root[dir='rtl'] .site-start-dots {
+:root[dir="rtl"] .site-start-dots {
   mask-image: radial-gradient(ellipse at 0% 0%, #000 0%, #000 15%, transparent 70%);
 }
 .site-start h2 {
@@ -133,11 +133,11 @@
   background: currentColor;
   mask: var(--glyph) center/contain no-repeat;
 }
-.site-glyph[data-of='github'] {
-  --glyph: url('/brand/github.svg');
+.site-glyph[data-of="github"] {
+  --glyph: url("/brand/github.svg");
 }
-.site-glyph[data-of='discord'] {
-  --glyph: url('/brand/discord.svg');
+.site-glyph[data-of="discord"] {
+  --glyph: url("/brand/discord.svg");
 }
 .site-footer-group {
   display: flex;
@@ -174,7 +174,7 @@
   height: 28px;
   margin-bottom: 16px;
   background: color-mix(in oklab, var(--color-text) 60%, transparent);
-  mask: url('/brand/valence-logo.svg') left center/contain no-repeat;
+  mask: url("/brand/valence-logo.svg") left center/contain no-repeat;
 }
 .site-footer-fine {
   display: flex;
@@ -252,7 +252,7 @@
   width: 23px;
   height: 22px;
   background: currentColor;
-  mask: url('/brand/valence-logo.svg') center/contain no-repeat;
+  mask: url("/brand/valence-logo.svg") center/contain no-repeat;
 }
 .site-nav-links {
   display: flex;
@@ -277,7 +277,7 @@
   color: var(--color-text);
   background: var(--color-wash);
 }
-.site-nav-links a[aria-current='page'] {
+.site-nav-links a[aria-current="page"] {
   color: var(--color-text);
 }
 .site-nav-end {
@@ -309,7 +309,7 @@
   image-rendering: pixelated;
 }
 .site-hero::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: auto 0 0;
   height: 40%;
@@ -411,7 +411,7 @@
   color: var(--color-text);
   background: var(--color-wash);
 }
-.sidenav a[aria-current='page'] {
+.sidenav a[aria-current="page"] {
   color: var(--color-text);
   background: var(--color-wash-hover);
   font-weight: 500;
@@ -480,7 +480,7 @@
   line-height: 1.4;
   transition: color 0.15s ease;
 }
-.toc li[data-depth='3'] a {
+.toc li[data-depth="3"] a {
   padding-inline-start: 24px;
   font-size: 13px;
 }

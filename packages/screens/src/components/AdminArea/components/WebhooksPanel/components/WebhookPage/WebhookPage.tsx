@@ -1,52 +1,52 @@
-import { useRef } from 'react';
-import { Bin as BinFilledIcon, Send as SendFilledIcon } from '@keyline-icons/react/fill';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Badge } from '@ValenceUI/Badge';
-import { Button } from '@ValenceUI/Button';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Icon } from '@ValenceUI/Icon';
-import { MultiSelectField } from '@ValenceUI/MultiSelectField';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SelectField } from '@ValenceUI/SelectField';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { Spinner } from '@ValenceUI/Spinner';
-import { Switch } from '@ValenceUI/Switch';
+import { useRef } from "react";
+import { Bin as BinFilledIcon, Send as SendFilledIcon } from "@keyline-icons/react/fill";
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import { Badge } from "@ValenceUI/Badge";
+import { Button } from "@ValenceUI/Button";
+import { DataTable } from "@ValenceUI/DataTable";
+import { Icon } from "@ValenceUI/Icon";
+import { MultiSelectField } from "@ValenceUI/MultiSelectField";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { SelectField } from "@ValenceUI/SelectField";
+import { SettingList } from "@ValenceUI/SettingList";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { Spinner } from "@ValenceUI/Spinner";
+import { Switch } from "@ValenceUI/Switch";
 import {
   WEBHOOK_EVENT_GROUPS,
   WEBHOOK_EVENT_LABELS,
   WEBHOOK_PRESETS,
   isSubscribableEvent,
-} from '@ValenceContracts/schemas/Webhook';
-import { MEDIA_KINDS, MEDIA_KIND_LABELS } from '@ValenceContracts/schemas/MediaKind';
-import { CustomHeadersCard } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomHeadersCard/CustomHeadersCard';
-import { CustomMessageCard } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/CustomMessageCard';
-import { CustomRequestRows } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomRequestRows/CustomRequestRows';
-import { DEFAULT_CUSTOM_WEBHOOK } from '@ValenceContracts/constants/DEFAULT_CUSTOM_WEBHOOK';
-import { WEBHOOK_SERVICE_NAMES } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/WEBHOOK_SERVICE_NAMES';
-import { lastDeliveryOf } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/lastDeliveryOf';
-import { webhookAddressProblem } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookAddressProblem';
-import { webhookNameProblem } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookNameProblem';
-import { SavedText } from '@ValenceScreens/components/AdminArea/components/SavedText/SavedText';
-import { WebhookEventsCard } from '@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/WebhookEventsCard/WebhookEventsCard';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { useTicking } from '@ValenceScreens/clock/useTicking';
-import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
-import { t } from '@ValenceI18n/t';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
+} from "@ValenceContracts/schemas/Webhook";
+import { MEDIA_KINDS, MEDIA_KIND_LABELS } from "@ValenceContracts/schemas/MediaKind";
+import { CustomHeadersCard } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomHeadersCard/CustomHeadersCard";
+import { CustomMessageCard } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/CustomMessageCard";
+import { CustomRequestRows } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomRequestRows/CustomRequestRows";
+import { DEFAULT_CUSTOM_WEBHOOK } from "@ValenceContracts/constants/DEFAULT_CUSTOM_WEBHOOK";
+import { WEBHOOK_SERVICE_NAMES } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/WEBHOOK_SERVICE_NAMES";
+import { lastDeliveryOf } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/lastDeliveryOf";
+import { webhookAddressProblem } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookAddressProblem";
+import { webhookNameProblem } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookNameProblem";
+import { SavedText } from "@ValenceScreens/components/AdminArea/components/SavedText/SavedText";
+import { WebhookEventsCard } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/WebhookEventsCard/WebhookEventsCard";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { useTicking } from "@ValenceScreens/clock/useTicking";
+import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
+import { t } from "@ValenceI18n/t";
+import type { DataTableColumn } from "@ValenceUI/DataTable.types";
 import type {
   CustomWebhook,
   WebhookDelivery,
   WebhookSubscribableEvent,
-} from '@ValenceContracts/schemas/Webhook';
-import type { WebhookChange } from '@ValenceClient/admin/fetchWebhooks';
-import type { WebhookPageProps } from './WebhookPage.types';
+} from "@ValenceContracts/schemas/Webhook";
+import type { WebhookChange } from "@ValenceClient/admin/fetchWebhooks";
+import type { WebhookPageProps } from "./WebhookPage.types";
 
 const SERVICE_CHOICES = WEBHOOK_PRESETS.map((preset) => ({
   id: preset,
   label:
-    preset === 'generic'
-      ? t('screens.adminArea.webhookPage.valenceJSON')
+    preset === "generic"
+      ? t("screens.adminArea.webhookPage.valenceJSON")
       : WEBHOOK_SERVICE_NAMES[preset],
 }));
 
@@ -89,13 +89,13 @@ const WebhookPage = ({
   onDismissCreated,
 }: WebhookPageProps) => {
   const now = useTicking(A_CAPTION_AGES_EVERY);
-  const isCustom = webhook.preset === 'custom';
+  const isCustom = webhook.preset === "custom";
   const setup = webhook.custom ?? DEFAULT_CUSTOM_WEBHOOK;
   const sending = useRef<CustomWebhook | null>(null);
   const events = webhook.events.filter(isSubscribableEvent);
   const last = lastDeliveryOf(webhook);
   const offered: readonly WebhookSubscribableEvent[] = WEBHOOK_EVENT_GROUPS.filter(
-    (group) => hasRequests || group.id !== 'requests',
+    (group) => hasRequests || group.id !== "requests",
   ).flatMap((group) => group.events);
 
   const save = async (change: WebhookChange) => (await onEdit(webhook.id, change)) === null;
@@ -122,19 +122,19 @@ const WebhookPage = ({
 
   const deliveryColumns: DataTableColumn<WebhookDelivery>[] = [
     {
-      id: 'status',
-      header: t('common.status'),
+      id: "status",
+      header: t("common.status"),
       accessorFn: (delivery) => (delivery.ok ? 1 : 0),
       cell: ({ row }) =>
         row.original.ok ? (
-          <Badge tone="success">{t('screens.webhooksPanel.deliveryHistory.delivered')}</Badge>
+          <Badge tone="success">{t("screens.webhooksPanel.deliveryHistory.delivered")}</Badge>
         ) : (
-          <Badge tone="danger">{t('common.failed')}</Badge>
+          <Badge tone="danger">{t("common.failed")}</Badge>
         ),
     },
     {
-      id: 'event',
-      header: t('screens.adminArea.webhookPage.event'),
+      id: "event",
+      header: t("screens.adminArea.webhookPage.event"),
       accessorFn: (delivery) => WEBHOOK_EVENT_LABELS[delivery.event],
       cell: ({ row }) => (
         <span className="flex min-w-0 flex-col">
@@ -148,16 +148,16 @@ const WebhookPage = ({
       ),
     },
     {
-      id: 'tries',
-      header: t('screens.adminArea.webhookPage.tries'),
+      id: "tries",
+      header: t("screens.adminArea.webhookPage.tries"),
       accessorFn: (delivery) => delivery.attempts,
       cell: ({ row }) => (
         <span className="tabular-nums text-text-muted">{row.original.attempts}</span>
       ),
     },
     {
-      id: 'when',
-      header: t('screens.observabilityPage.jobHistory.when'),
+      id: "when",
+      header: t("screens.observabilityPage.jobHistory.when"),
       accessorFn: (delivery) => delivery.lastAttemptAt,
       cell: ({ row }) => (
         <span className="whitespace-nowrap text-text-muted">
@@ -166,8 +166,8 @@ const WebhookPage = ({
       ),
     },
     {
-      id: 'act',
-      header: '',
+      id: "act",
+      header: "",
       enableSorting: false,
       cell: ({ row }) =>
         row.original.ok ? null : (
@@ -179,7 +179,7 @@ const WebhookPage = ({
               onRedeliver(row.original.id);
             }}
           >
-            {t('screens.webhooksPanel.deliveryHistory.sendAgain')}
+            {t("screens.webhooksPanel.deliveryHistory.sendAgain")}
           </Button>
         ),
     },
@@ -191,7 +191,7 @@ const WebhookPage = ({
         title={webhook.name}
         actions={
           <Button variant="ghost" size="sm" onClick={onBack}>
-            {t('screens.adminArea.webhookPage.backToWebhooks')}
+            {t("screens.adminArea.webhookPage.backToWebhooks")}
           </Button>
         }
       >
@@ -214,7 +214,7 @@ const WebhookPage = ({
 
           <div className="flex items-center gap-2">
             <Switch
-              label={t('common.enabled')}
+              label={t("common.enabled")}
               isOn={webhook.enabled}
               onToggle={() => {
                 onSetEnabled(!webhook.enabled);
@@ -222,16 +222,16 @@ const WebhookPage = ({
             />
             <Button variant="secondary" size="sm" disabled={!webhook.enabled} onClick={onTest}>
               <Icon of={SendFilledIcon} size={14} />
-              {t('screens.adminArea.webhooksPanel.sendATest')}
+              {t("screens.adminArea.webhooksPanel.sendATest")}
             </Button>
             <ActionMenu
-              label={t('common.actionsForName', { name: webhook.name })}
+              label={t("common.actionsForName", { name: webhook.name })}
               groups={[
                 {
                   items: [
                     {
-                      id: 'delete',
-                      label: t('common.delete'),
+                      id: "delete",
+                      label: t("common.delete"),
                       icon: <Icon of={BinFilledIcon} size={15} />,
                       isDestructive: true,
                       onChoose: onDelete,
@@ -245,42 +245,42 @@ const WebhookPage = ({
       </PanelCard>
 
       {created === null ? null : (
-        <PanelCard title={t('screens.adminArea.webhooksPanel.newWebhook')} isHighlighted>
+        <PanelCard title={t("screens.adminArea.webhooksPanel.newWebhook")} isHighlighted>
           <div className="flex flex-col gap-3">
             <span className="text-xs text-text-muted">
-              {t('screens.adminArea.webhooksPanel.thisIsTheOnlyTimeIt')}
+              {t("screens.adminArea.webhooksPanel.thisIsTheOnlyTimeIt")}
             </span>
             <code className="select-all break-all rounded-lg bg-[var(--surface-hover)] px-3 py-2 font-mono text-xs text-text">
               {created.secret}
             </code>
             <div className="flex justify-end">
               <Button variant="secondary" size="sm" onClick={onDismissCreated}>
-                {t('screens.adminArea.webhooksPanel.iHaveCopiedIt')}
+                {t("screens.adminArea.webhooksPanel.iHaveCopiedIt")}
               </Button>
             </div>
           </div>
         </PanelCard>
       )}
 
-      <PanelCard title={t('screens.adminArea.webhookPage.whereItGoes')} isFlush>
+      <PanelCard title={t("screens.adminArea.webhookPage.whereItGoes")} isFlush>
         <SettingList isInset>
           <SettingRow
-            title={t('common.name')}
-            description={t('screens.adminArea.webhookPage.whatItsCalledOnThisPage')}
+            title={t("common.name")}
+            description={t("screens.adminArea.webhookPage.whatItsCalledOnThisPage")}
           >
             <SavedText
-              label={t('common.name')}
+              label={t("common.name")}
               saved={webhook.name}
               problemOf={webhookNameProblem}
               onSave={(name) => save({ name })}
             />
           </SettingRow>
           <SettingRow
-            title={t('screens.adminArea.bucketDialog.service')}
-            description={t('screens.adminArea.webhookPage.shapesEachMessageForWhereIts')}
+            title={t("screens.adminArea.bucketDialog.service")}
+            description={t("screens.adminArea.webhookPage.shapesEachMessageForWhereIts")}
           >
             <SelectField
-              label={t('screens.adminArea.bucketDialog.service')}
+              label={t("screens.adminArea.bucketDialog.service")}
               isLabelHidden
               size="sm"
               className="w-96 max-w-full"
@@ -294,7 +294,7 @@ const WebhookPage = ({
                 }
 
                 void save(
-                  preset === 'custom' && webhook.custom === null
+                  preset === "custom" && webhook.custom === null
                     ? { preset, custom: DEFAULT_CUSTOM_WEBHOOK }
                     : { preset },
                 );
@@ -302,11 +302,11 @@ const WebhookPage = ({
             />
           </SettingRow>
           <SettingRow
-            title={t('common.address')}
-            description={t('screens.adminArea.webhookPage.whereEachMessageIsPosted')}
+            title={t("common.address")}
+            description={t("screens.adminArea.webhookPage.whereEachMessageIsPosted")}
           >
             <SavedText
-              label={t('common.address')}
+              label={t("common.address")}
               type="url"
               saved={webhook.url}
               problemOf={webhookAddressProblem}
@@ -314,11 +314,11 @@ const WebhookPage = ({
             />
           </SettingRow>
           <SettingRow
-            title={t('screens.adminArea.webhooksPanel.localNetwork')}
-            description={t('screens.adminArea.webhooksPanel.localNetworkDescription')}
+            title={t("screens.adminArea.webhooksPanel.localNetwork")}
+            description={t("screens.adminArea.webhooksPanel.localNetworkDescription")}
           >
             <Switch
-              label={t('screens.adminArea.webhooksPanel.localNetwork')}
+              label={t("screens.adminArea.webhooksPanel.localNetwork")}
               isLabelHidden
               isOn={webhook.reachesLocalNetwork}
               onToggle={() => {
@@ -356,18 +356,18 @@ const WebhookPage = ({
         onChange={setEvents}
       />
 
-      <PanelCard title={t('screens.adminArea.webhookPage.onlyFor')} isFlush>
+      <PanelCard title={t("screens.adminArea.webhookPage.onlyFor")} isFlush>
         <SettingList isInset>
           <SettingRow
-            title={t('common.accounts')}
-            description={t('screens.adminArea.webhookPage.whoseSignInsAndAccountChanges')}
+            title={t("common.accounts")}
+            description={t("screens.adminArea.webhookPage.whoseSignInsAndAccountChanges")}
           >
             <MultiSelectField
-              label={t('common.accounts')}
+              label={t("common.accounts")}
               isLabelHidden
               size="sm"
               className="w-56 max-w-full"
-              placeholder={t('common.everyone')}
+              placeholder={t("common.everyone")}
               options={accounts}
               value={webhook.filters.accounts}
               onChange={(chosen) => {
@@ -376,15 +376,15 @@ const WebhookPage = ({
             />
           </SettingRow>
           <SettingRow
-            title={t('common.profiles')}
-            description={t('screens.adminArea.webhookPage.whoseWatchingIsSent')}
+            title={t("common.profiles")}
+            description={t("screens.adminArea.webhookPage.whoseWatchingIsSent")}
           >
             <MultiSelectField
-              label={t('common.profiles')}
+              label={t("common.profiles")}
               isLabelHidden
               size="sm"
               className="w-56 max-w-full"
-              placeholder={t('common.everyone')}
+              placeholder={t("common.everyone")}
               options={profiles}
               value={webhook.filters.profiles}
               onChange={(chosen) => {
@@ -393,15 +393,15 @@ const WebhookPage = ({
             />
           </SettingRow>
           <SettingRow
-            title={t('screens.adminArea.webhookFields.kinds')}
-            description={t('screens.adminArea.webhookPage.whichKindsOfTitleAreSent')}
+            title={t("screens.adminArea.webhookFields.kinds")}
+            description={t("screens.adminArea.webhookPage.whichKindsOfTitleAreSent")}
           >
             <MultiSelectField
-              label={t('screens.adminArea.webhookFields.kinds')}
+              label={t("screens.adminArea.webhookFields.kinds")}
               isLabelHidden
               size="sm"
               className="w-56 max-w-full"
-              placeholder={t('screens.adminArea.webhookPage.everyKind')}
+              placeholder={t("screens.adminArea.webhookPage.everyKind")}
               options={KIND_CHOICES}
               value={webhook.filters.itemTypes}
               onChange={(chosen) => {
@@ -415,24 +415,24 @@ const WebhookPage = ({
             />
           </SettingRow>
           <SettingRow
-            title={t('screens.adminArea.webhookFields.whenThingsArrive')}
-            description={t('screens.adminArea.webhookFields.aFirstScanOfALarge')}
+            title={t("screens.adminArea.webhookFields.whenThingsArrive")}
+            description={t("screens.adminArea.webhookFields.aFirstScanOfALarge")}
           >
             <SelectField
-              label={t('screens.adminArea.webhookFields.whenThingsArrive')}
+              label={t("screens.adminArea.webhookFields.whenThingsArrive")}
               isLabelHidden
               size="sm"
               className="w-56 max-w-full"
               options={[
-                { id: 'perScan', label: t('screens.adminArea.webhookFields.oncePerScan') },
-                { id: 'perItem', label: t('screens.adminArea.webhookFields.oneForEachThing') },
+                { id: "perScan", label: t("screens.adminArea.webhookFields.oncePerScan") },
+                { id: "perItem", label: t("screens.adminArea.webhookFields.oneForEachThing") },
               ]}
               value={webhook.filters.mediaAdded}
               onSelect={(id) => {
                 void save({
                   filters: {
                     ...webhook.filters,
-                    mediaAdded: id === 'perItem' ? 'perItem' : 'perScan',
+                    mediaAdded: id === "perItem" ? "perItem" : "perScan",
                   },
                 });
               }}
@@ -441,21 +441,21 @@ const WebhookPage = ({
         </SettingList>
       </PanelCard>
 
-      <PanelCard title={t('screens.adminArea.webhookPage.deliveries')} isFlush>
+      <PanelCard title={t("screens.adminArea.webhookPage.deliveries")} isFlush>
         {isHistoryLoading ? (
           <Spinner
             isCentered
             size="sm"
-            label={t('screens.webhooksPanel.deliveryHistory.readingWhatHasBeenSent')}
+            label={t("screens.webhooksPanel.deliveryHistory.readingWhatHasBeenSent")}
           />
         ) : (
           <DataTable
-            label={t('screens.adminArea.webhookPage.deliveries')}
+            label={t("screens.adminArea.webhookPage.deliveries")}
             columns={deliveryColumns}
             rows={deliveries}
             getRowId={(delivery) => delivery.id}
             pageSize={10}
-            emptyMessage={t('screens.webhooksPanel.deliveryHistory.nothingHasBeenSentToThis')}
+            emptyMessage={t("screens.webhooksPanel.deliveryHistory.nothingHasBeenSentToThis")}
           />
         )}
       </PanelCard>
@@ -463,6 +463,6 @@ const WebhookPage = ({
   );
 };
 
-WebhookPage.displayName = 'WebhookPage';
+WebhookPage.displayName = "WebhookPage";
 
 export { WebhookPage };

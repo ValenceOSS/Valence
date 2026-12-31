@@ -1,38 +1,38 @@
-import { Folder, HardDrive, Home, SlidersHorizontal } from '@keyline-icons/react';
+import { Folder, HardDrive, Home, SlidersHorizontal } from "@keyline-icons/react";
 import {
   Folder as FolderFill,
   HardDrive as HardDriveFill,
   Home as HomeFill,
   SlidersHorizontal as SlidersFill,
-} from '@keyline-icons/react/fill';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Breadcrumbs } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs';
-import type { Crumb } from '@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types';
+} from "@keyline-icons/react/fill";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Breadcrumbs } from "@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs";
+import type { Crumb } from "@ValenceLabs/core/components/Breadcrumbs/Breadcrumbs.types";
 
 const PATH: readonly Crumb[] = [
-  { value: '/', label: 'Media', icon: HardDrive, activeIcon: HardDriveFill },
-  { value: '/films', label: 'films', icon: Folder, activeIcon: FolderFill },
-  { value: '/films/sci-fi', label: 'sci-fi', icon: Folder, activeIcon: FolderFill },
-  { value: '/films/sci-fi/villeneuve', label: 'villeneuve', icon: Folder, activeIcon: FolderFill },
+  { value: "/", label: "Media", icon: HardDrive, activeIcon: HardDriveFill },
+  { value: "/films", label: "films", icon: Folder, activeIcon: FolderFill },
+  { value: "/films/sci-fi", label: "sci-fi", icon: Folder, activeIcon: FolderFill },
+  { value: "/films/sci-fi/villeneuve", label: "villeneuve", icon: Folder, activeIcon: FolderFill },
   {
-    value: '/films/sci-fi/villeneuve/arrival-2016',
-    label: 'Arrival (2016)',
+    value: "/films/sci-fi/villeneuve/arrival-2016",
+    label: "Arrival (2016)",
     icon: Folder,
     activeIcon: FolderFill,
   },
   {
-    value: '/films/sci-fi/villeneuve/arrival-2016/extras',
-    label: 'extras',
+    value: "/films/sci-fi/villeneuve/arrival-2016/extras",
+    label: "extras",
     icon: Folder,
     activeIcon: FolderFill,
   },
 ];
 
 const FolderSection = () => {
-  const [at, setAt] = useState(PATH[PATH.length - 1]?.value ?? '/');
+  const [at, setAt] = useState(PATH[PATH.length - 1]?.value ?? "/");
   const crumbs = PATH.slice(0, PATH.findIndex((c) => c.value === at) + 1);
   return (
     <Section
@@ -43,11 +43,11 @@ const FolderSection = () => {
         <div className="bc-stack">
           <Breadcrumbs label="Folder" crumbs={crumbs} onNavigate={setAt} />
           <p className="bc-note">
-            You're in <code>{at}</code>. Choose a crumb to go back up;{' '}
+            You're in <code>{at}</code>. Choose a crumb to go back up;{" "}
             <Button
               variant="link"
               size="sm"
-              onClick={() => setAt(PATH[PATH.length - 1]?.value ?? '/')}
+              onClick={() => setAt(PATH[PATH.length - 1]?.value ?? "/")}
             >
               go deep again
             </Button>
@@ -61,16 +61,16 @@ const FolderSection = () => {
           size="sm"
           crumbs={[
             {
-              value: 'home',
-              label: 'Home',
-              href: '#/breadcrumbs',
+              value: "home",
+              label: "Home",
+              href: "#/breadcrumbs",
               icon: Home,
               activeIcon: HomeFill,
             },
-            { value: 'settings', label: 'Settings', href: '#/breadcrumbs' },
+            { value: "settings", label: "Settings", href: "#/breadcrumbs" },
             {
-              value: 'playback',
-              label: 'Playback',
+              value: "playback",
+              label: "Playback",
               icon: SlidersHorizontal,
               activeIcon: SlidersFill,
             },
@@ -85,9 +85,9 @@ const FolderSection = () => {
     </Section>
   );
 };
-FolderSection.displayName = 'FolderSection';
+FolderSection.displayName = "FolderSection";
 
 const BreadcrumbsPage = () => <FolderSection />;
-BreadcrumbsPage.displayName = 'BreadcrumbsPage';
+BreadcrumbsPage.displayName = "BreadcrumbsPage";
 
 export { BreadcrumbsPage };

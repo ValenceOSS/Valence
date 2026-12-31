@@ -1,4 +1,4 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
 
 const SPECIALS = 0;
 
@@ -29,7 +29,7 @@ const findDuplicates = (items: readonly Placed[]): Map<string, string> => {
           item.episodeNumber === null
           ? null
           : `${item.seriesId}:${item.seasonNumber.toString()}:${item.episodeNumber.toString()}`
-        : item.externalId === null || item.externalId === ''
+        : item.externalId === null || item.externalId === ""
           ? null
           : `film:${item.externalId}`;
 

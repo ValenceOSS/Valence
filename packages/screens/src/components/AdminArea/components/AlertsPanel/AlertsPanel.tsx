@@ -1,32 +1,32 @@
-import { useRef, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { saveHiddenAlerts } from '@ValenceClient/admin/fetchAdmin';
-import { ADMIN_ALERTS } from '@ValenceContracts/schemas/AdminAlert';
-import type { AdminAlert } from '@ValenceContracts/schemas/AdminAlert';
-import { failureOfAnswer } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { ALERT_TONES } from '@ValenceScreens/components/AdminArea/ALERT_TONES';
-import { PanelCardInfo } from '@ValenceScreens/components/PanelCardInfo/PanelCardInfo';
-import { ConcernMark } from '@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark';
-import { t } from '@ValenceI18n/t';
-import { ALERT_GROUPS } from './ALERT_GROUPS';
-import type { AlertChoice } from './ALERT_GROUPS';
+import { useRef, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { saveHiddenAlerts } from "@ValenceClient/admin/fetchAdmin";
+import { ADMIN_ALERTS } from "@ValenceContracts/schemas/AdminAlert";
+import type { AdminAlert } from "@ValenceContracts/schemas/AdminAlert";
+import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { ALERT_TONES } from "@ValenceScreens/components/AdminArea/ALERT_TONES";
+import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
+import { ConcernMark } from "@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark";
+import { t } from "@ValenceI18n/t";
+import { ALERT_GROUPS } from "./ALERT_GROUPS";
+import type { AlertChoice } from "./ALERT_GROUPS";
 
 const REQUESTS_ALERTS: readonly AdminAlert[] = [
-  'requests',
-  'requests-vpn',
-  'requests-solver',
-  'requests-indexers',
+  "requests",
+  "requests-vpn",
+  "requests-solver",
+  "requests-indexers",
 ];
 
 /**
@@ -40,7 +40,7 @@ const AlertsPanel = () => {
   const [confirming, setConfirming] = useState<AlertChoice | null>(null);
   const queue = useRef<Promise<void>>(Promise.resolve());
   const pending = useRef(0);
-  const title = t('screens.adminArea.adminSections.alerts');
+  const title = t("screens.adminArea.adminSections.alerts");
   const saved = asked.data?.settings.hiddenAlerts;
   const hasRequests = requesting.data?.isEnabled ?? false;
   const overviewKey = adminQueries.overview().queryKey;
@@ -50,14 +50,14 @@ const AlertsPanel = () => {
       <Card title={title}>
         {asked.isError ? (
           <ErrorState
-            title={t('screens.adminArea.alertsPanel.theAlertsCouldNotBeRead')}
+            title={t("screens.adminArea.alertsPanel.theAlertsCouldNotBeRead")}
             tryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
             }}
           />
         ) : (
-          <Spinner center="area" size="sm" label={t('common.loading')} />
+          <Spinner center="area" size="sm" label={t("common.loading")} />
         )}
       </Card>
     );
@@ -80,8 +80,8 @@ const AlertsPanel = () => {
       .then(() => saveHiddenAlerts(next))
       .then((isSaved) => {
         tellOutcome(
-          t('screens.adminArea.alertsPanel.alertsSaved'),
-          failureOfAnswer(isSaved, t('screens.adminArea.alertsPanel.theAlertsCouldNotBeSaved')),
+          t("screens.adminArea.alertsPanel.alertsSaved"),
+          failureOfAnswer(isSaved, t("screens.adminArea.alertsPanel.theAlertsCouldNotBeSaved")),
         );
       })
       .finally(() => {
@@ -104,8 +104,8 @@ const AlertsPanel = () => {
       actions={
         <>
           <PanelCardInfo
-            label={t('screens.adminArea.alertsPanel.aboutAlerts')}
-            detail={t('screens.adminArea.alertsPanel.turningAnAlertOff')}
+            label={t("screens.adminArea.alertsPanel.aboutAlerts")}
+            detail={t("screens.adminArea.alertsPanel.turningAnAlertOff")}
           />
           {hiddenNow.length === 0 ? null : (
             <Button
@@ -115,14 +115,14 @@ const AlertsPanel = () => {
                 save([]);
               }}
             >
-              {t('screens.adminArea.alertsPanel.turnAllOn')}
+              {t("screens.adminArea.alertsPanel.turnAllOn")}
             </Button>
           )}
         </>
       }
     >
       <p className="px-5 pb-1 pt-3 text-sm text-muted">
-        {t('screens.adminArea.alertsPanel.choosesWhichAlertsShowOnTheOverview')}
+        {t("screens.adminArea.alertsPanel.choosesWhichAlertsShowOnTheOverview")}
       </p>
 
       {groups.map((group) => (
@@ -145,7 +145,7 @@ const AlertsPanel = () => {
                     hideLabel
                     checked={isOn}
                     onCheckedChange={() => {
-                      if (isOn && ALERT_TONES[alert.id] === 'broken') {
+                      if (isOn && ALERT_TONES[alert.id] === "broken") {
                         setConfirming(alert);
 
                         return;
@@ -162,15 +162,15 @@ const AlertsPanel = () => {
       ))}
 
       <AlertDialog
-        title={t('screens.adminArea.alertsPanel.turnOffThisAlert')}
+        title={t("screens.adminArea.alertsPanel.turnOffThisAlert")}
         detail={
           confirming === null
-            ? ''
-            : t('screens.adminArea.alertsPanel.titleShowsWhenSomethingIsBroken', {
+            ? ""
+            : t("screens.adminArea.alertsPanel.titleShowsWhenSomethingIsBroken", {
                 title: confirming.title,
               })
         }
-        confirmLabel={t('common.turnOff')}
+        confirmLabel={t("common.turnOff")}
         destructive
         open={confirming !== null}
         onOpenChange={(open) => {
@@ -190,6 +190,6 @@ const AlertsPanel = () => {
   );
 };
 
-AlertsPanel.displayName = 'AlertsPanel';
+AlertsPanel.displayName = "AlertsPanel";
 
 export { AlertsPanel };

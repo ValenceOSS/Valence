@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { useVirtualizer, useWindowVirtualizer } from '@tanstack/react-virtual';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { columnsIn } from './columnsIn';
-import { scrollMarginIn } from '@ValenceLabs/core/functions/scrollMarginIn';
-import { scrollerAbove } from '@ValenceLabs/core/functions/scrollerAbove';
-import type { VirtualGridProps } from './VirtualGrid.types';
+import { useEffect, useRef, useState } from "react";
+import { useVirtualizer, useWindowVirtualizer } from "@tanstack/react-virtual";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { columnsIn } from "./columnsIn";
+import { scrollMarginIn } from "@ValenceLabs/core/functions/scrollMarginIn";
+import { scrollerAbove } from "@ValenceLabs/core/functions/scrollerAbove";
+import type { VirtualGridProps } from "./VirtualGrid.types";
 
 const OVERSCAN_ROWS = 6;
 
@@ -59,7 +59,7 @@ const VirtualGrid = ({
     setWidth(lane.clientWidth);
     setScrollMargin(scrollMarginIn(lane, scrolledBy));
 
-    if (typeof ResizeObserver === 'undefined') {
+    if (typeof ResizeObserver === "undefined") {
       return;
     }
 
@@ -103,9 +103,9 @@ const VirtualGrid = ({
   return (
     <div
       ref={laneRef}
-      className={cn('relative w-full', className)}
+      className={cn("relative w-full", className)}
       aria-label={label}
-      {...(isList ? { role: 'list' } : {})}
+      {...(isList ? { role: "list" } : {})}
     >
       <div
         className="relative w-full"
@@ -134,6 +134,6 @@ const VirtualGrid = ({
   );
 };
 
-VirtualGrid.displayName = 'VirtualGrid';
+VirtualGrid.displayName = "VirtualGrid";
 
 export { VirtualGrid };

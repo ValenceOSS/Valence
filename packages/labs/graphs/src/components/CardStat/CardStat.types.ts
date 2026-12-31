@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ChartTone } from '@ValenceLabs/graphs/components/Chart/Chart.types';
+import type { ReactNode } from "react";
+import type { ChartTone } from "@ValenceLabs/graphs/components/Chart/Chart.types";
 
 type CardStatProps = {
   value: ReactNode;

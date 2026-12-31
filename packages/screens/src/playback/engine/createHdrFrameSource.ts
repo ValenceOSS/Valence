@@ -1,6 +1,6 @@
-import { prepareHdrDecoding } from './prepareHdrDecoding';
-import type { EncodedPacketSink, InputVideoTrack } from 'mediabunny';
-import type { HdrSignal } from './HdrSignal';
+import { prepareHdrDecoding } from "./prepareHdrDecoding";
+import type { EncodedPacketSink, InputVideoTrack } from "mediabunny";
+import type { HdrSignal } from "./HdrSignal";
 
 const DECODES_AHEAD = 2;
 
@@ -22,8 +22,8 @@ type HdrFrame = { timestamp: number; frame: VideoFrame; close: () => void };
  *   HDR this can decode untouched.
  */
 const createHdrFrameSource = async (
-  track: Pick<InputVideoTrack, 'codec' | 'getDecoderConfig' | 'getColorSpace'>,
-  sink: Pick<EncodedPacketSink, 'getKeyPacket' | 'getFirstKeyPacket' | 'packets'>,
+  track: Pick<InputVideoTrack, "codec" | "getDecoderConfig" | "getColorSpace">,
+  sink: Pick<EncodedPacketSink, "getKeyPacket" | "getFirstKeyPacket" | "packets">,
 ): Promise<{
   signal: HdrSignal;
   isWideGamut: boolean;
@@ -32,7 +32,7 @@ const createHdrFrameSource = async (
 } | null> => {
   const config = await track.getDecoderConfig();
 
-  if (config === null || !['hevc', 'av1', 'vp9'].includes(track.codec ?? '')) {
+  if (config === null || !["hevc", "av1", "vp9"].includes(track.codec ?? "")) {
     return null;
   }
 
@@ -74,7 +74,7 @@ const createHdrFrameSource = async (
       const first = (await sink.getKeyPacket(startTimestamp)) ?? (await sink.getFirstKeyPacket());
       const packets = sink.packets(first ?? undefined);
 
-      decoder.addEventListener('dequeue', nudge);
+      decoder.addEventListener("dequeue", nudge);
       decoder.configure(prepared.config);
 
       try {
@@ -126,7 +126,7 @@ const createHdrFrameSource = async (
           frame.close();
         }
 
-        if (decoder.state !== 'closed') {
+        if (decoder.state !== "closed") {
           decoder.close();
         }
 

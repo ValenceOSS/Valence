@@ -1,8 +1,8 @@
-import { open, stat } from 'node:fs/promises';
-import type { FileHandle } from 'node:fs/promises';
-import { contentTypeOfMedia } from '@ValenceServer/playback/contentTypeOfMedia';
-import { parseByteRange } from '@ValenceServer/playback/parseByteRange';
-import type { TranscoderStreamedFile } from '@ValenceServer/transcoder/TranscoderClient';
+import { open, stat } from "node:fs/promises";
+import type { FileHandle } from "node:fs/promises";
+import { contentTypeOfMedia } from "@ValenceServer/playback/contentTypeOfMedia";
+import { parseByteRange } from "@ValenceServer/playback/parseByteRange";
+import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
 
 const CHUNK_BYTES = 1024 * 1024;
 
@@ -58,7 +58,7 @@ const readMediaFile = async (
         try {
           const wanted = Math.min(CHUNK_BYTES, end + 1 - reading.position);
 
-          reading.handle ??= wanted > 0 ? await open(path, 'r') : null;
+          reading.handle ??= wanted > 0 ? await open(path, "r") : null;
 
           const chunk = Buffer.allocUnsafe(Math.max(wanted, 0));
           const { bytesRead } =

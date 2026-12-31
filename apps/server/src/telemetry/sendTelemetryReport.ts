@@ -1,4 +1,4 @@
-import type { TelemetryReport } from '@ValenceContracts/schemas/TelemetryReport';
+import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
 
 const GIVES_UP_AFTER_MS = 10_000;
 
@@ -26,8 +26,8 @@ const sendTelemetryReport = async ({
 }: SendTelemetryReportOptions): Promise<SendOutcome> => {
   try {
     const response = await fetch(address, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'user-agent': `Valence/${version}` },
+      method: "POST",
+      headers: { "content-type": "application/json", "user-agent": `Valence/${version}` },
       body: JSON.stringify(report),
       signal: AbortSignal.timeout(GIVES_UP_AFTER_MS),
     });

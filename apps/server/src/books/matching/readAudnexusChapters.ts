@@ -1,9 +1,9 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audnexus's own region codes and Audible's host names, read by machines rather than by people */
-import { z } from 'zod';
-import { audnexusRegionOf } from './audnexusRegionOf';
-import type { AudibleMarket } from '@ValenceServer/books/discover/audibleMarketOf';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { RecordingChapters } from './RecordingChapters';
+import { z } from "zod";
+import { audnexusRegionOf } from "./audnexusRegionOf";
+import type { AudibleMarket } from "@ValenceServer/books/discover/audibleMarketOf";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { RecordingChapters } from "./RecordingChapters";
 
 const ChaptersSchema = z.object({
   isAccurate: z.boolean().catch(false),

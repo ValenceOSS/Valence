@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- file and folder names on disk, which media servers read in English */
-import { join } from 'node:path';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import type { PatternFile } from '@ValenceServer/rename/PatternFile.types';
+import { join } from "node:path";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
+import type { PatternFile } from "@ValenceServer/rename/PatternFile.types";
 
 /**
  * Two digits at least, as seasons and episodes are numbered in names.
@@ -9,7 +9,7 @@ import type { PatternFile } from '@ValenceServer/rename/PatternFile.types';
  * @param value - The number.
  * @returns It padded.
  */
-const twoDigits = (value: number): string => value.toString().padStart(2, '0');
+const twoDigits = (value: number): string => value.toString().padStart(2, "0");
 
 /**
  * A title named with its year, as its folder and its file are.
@@ -36,9 +36,9 @@ const patternPathOf = (file: PatternFile): string => {
 
   if (file.series === null) {
     const named = namedWithYear(file.title, file.year);
-    const label = file.versionLabel === null ? '' : safeFileName(file.versionLabel);
-    const quality = file.quality === null ? '' : safeFileName(file.quality);
-    const after = label !== '' ? ` - ${label}` : quality !== '' ? ` ${quality}` : '';
+    const label = file.versionLabel === null ? "" : safeFileName(file.versionLabel);
+    const quality = file.quality === null ? "" : safeFileName(file.quality);
+    const after = label !== "" ? ` - ${label}` : quality !== "" ? ` ${quality}` : "";
 
     return join(file.libraryPath, tagged(named), `${named}${after}.${file.extension}`);
   }
@@ -48,7 +48,7 @@ const patternPathOf = (file: PatternFile): string => {
   const numbered = `S${twoDigits(series.season)}E${twoDigits(series.episode)}${
     series.lastEpisode !== null && series.lastEpisode > series.episode
       ? `-E${twoDigits(series.lastEpisode)}`
-      : ''
+      : ""
   }`;
   const title = safeFileName(file.title);
 
@@ -56,7 +56,7 @@ const patternPathOf = (file: PatternFile): string => {
     file.libraryPath,
     tagged(show),
     `Season ${twoDigits(series.season)}`,
-    `${show} - ${numbered}${title === '' ? '' : ` - ${title}`}.${file.extension}`,
+    `${show} - ${numbered}${title === "" ? "" : ` - ${title}`}.${file.extension}`,
   );
 };
 

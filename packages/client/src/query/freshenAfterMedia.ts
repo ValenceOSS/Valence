@@ -1,20 +1,20 @@
-import { artworkRevisions } from '@ValenceClient/library/artworkRevisions';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
-import type { Query, QueryClient } from '@tanstack/react-query';
-import type { MediaNews } from '@ValenceClient/query/gatherMediaNews';
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
+import type { Query, QueryClient } from "@tanstack/react-query";
+import type { MediaNews } from "@ValenceClient/query/gatherMediaNews";
 
 const RAILS: ReadonlySet<string> = new Set([
-  'across',
-  'picked-for-you',
-  'home-shelves',
-  'coming-up',
+  "across",
+  "picked-for-you",
+  "home-shelves",
+  "coming-up",
 ]);
 
-const ABOUT_ONE: ReadonlySet<string> = new Set(['detail', 'like-this']);
+const ABOUT_ONE: ReadonlySet<string> = new Set(["detail", "like-this"]);
 
 /**
  * Reads which part of the library a query asks about.
@@ -26,7 +26,7 @@ const ABOUT_ONE: ReadonlySet<string> = new Set(['detail', 'like-this']);
 const partOf = (query: Query, at: number): string | null => {
   const part = query.queryKey[at];
 
-  return typeof part === 'string' ? part : null;
+  return typeof part === "string" ? part : null;
 };
 
 /**
@@ -58,10 +58,10 @@ const freshenAfterMedia = (cache: QueryClient, news: MediaNews): void => {
   if (named.size > 0) {
     artworkRevisions.bump([...news.artwork]);
     void cache.invalidateQueries({ queryKey: viewingQueries.upNext().queryKey });
-    void cache.invalidateQueries({ queryKey: collectionQueries.key, refetchType: 'none' });
+    void cache.invalidateQueries({ queryKey: collectionQueries.key, refetchType: "none" });
     void cache.invalidateQueries({
       queryKey: libraryQueries.key,
-      refetchType: news.artwork.size > 0 ? 'active' : 'none',
+      refetchType: news.artwork.size > 0 ? "active" : "none",
     });
     void cache.invalidateQueries({
       queryKey: libraryQueries.key,
@@ -75,7 +75,7 @@ const freshenAfterMedia = (cache: QueryClient, news: MediaNews): void => {
   }
 
   if (news.changed.size > 0) {
-    void cache.invalidateQueries({ queryKey: musicQueries.key, refetchType: 'none' });
+    void cache.invalidateQueries({ queryKey: musicQueries.key, refetchType: "none" });
     void cache.invalidateQueries({
       queryKey: libraryQueries.key,
       predicate: (query) => {
@@ -92,8 +92,8 @@ const freshenAfterMedia = (cache: QueryClient, news: MediaNews): void => {
 
   if (news.isLikeness) {
     void cache.invalidateQueries({ queryKey: viewingQueries.becauseYouWatched(true).queryKey });
-    void cache.invalidateQueries({ queryKey: [...libraryQueries.key, 'like-this'] });
-    void cache.invalidateQueries({ queryKey: [...libraryQueries.key, 'picked-for-you'] });
+    void cache.invalidateQueries({ queryKey: [...libraryQueries.key, "like-this"] });
+    void cache.invalidateQueries({ queryKey: [...libraryQueries.key, "picked-for-you"] });
   }
 };
 

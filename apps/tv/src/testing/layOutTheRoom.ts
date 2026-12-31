@@ -1,5 +1,5 @@
-import { fireEvent } from '@testing-library/react-native';
-import type { RenderResult } from '@testing-library/react-native';
+import { fireEvent } from "@testing-library/react-native";
+import type { RenderResult } from "@testing-library/react-native";
 
 const LAID_OUT = { nativeEvent: { layout: { x: 0, y: 0, width: 1920, height: 1080 } } };
 
@@ -11,11 +11,11 @@ const LAID_OUT = { nativeEvent: { layout: { x: 0, y: 0, width: 1920, height: 108
  */
 const layOutTheRoom = async (drawn: RenderResult): Promise<void> => {
   const views = drawn.container.queryAll(
-    (node) => node.type === 'View' && typeof node.props.onLayout === 'function',
+    (node) => node.type === "View" && typeof node.props.onLayout === "function",
   );
 
   for (const view of views) {
-    await fireEvent(view, 'layout', LAID_OUT);
+    await fireEvent(view, "layout", LAID_OUT);
   }
 };
 

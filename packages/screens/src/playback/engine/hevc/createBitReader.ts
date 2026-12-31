@@ -21,7 +21,7 @@ const createBitReader = (bytes: Uint8Array): BitReader => {
     const byte = bytes[state.at >> 3];
 
     if (byte === undefined) {
-      throw new RangeError('The header ended early.');
+      throw new RangeError("The header ended early.");
     }
 
     const value = (byte >> (7 - (state.at & 7))) & 1;
@@ -48,7 +48,7 @@ const createBitReader = (bytes: Uint8Array): BitReader => {
       zeros += 1;
 
       if (zeros > 31) {
-        throw new RangeError('The header holds a number too long to read.');
+        throw new RangeError("The header holds a number too long to read.");
       }
     }
 

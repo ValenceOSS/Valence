@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { InstallPreviewSchema } from '@ValenceContracts/schemas/Plugin';
-import type { InstallPreview } from '@ValenceContracts/schemas/Plugin';
+import { z } from "zod";
+import { InstallPreviewSchema } from "@ValenceContracts/schemas/Plugin";
+import type { InstallPreview } from "@ValenceContracts/schemas/Plugin";
 
 const ErrorSchema = z.object({ error: z.string() });
 
@@ -14,15 +14,15 @@ const ErrorSchema = z.object({ error: z.string() });
  * @throws With the server's words where it refused the file.
  */
 const uploadPluginPackage = async (file: Blob, signature: Blob | null): Promise<InstallPreview> => {
-  const headers: Record<string, string> = { 'content-type': 'application/gzip' };
+  const headers: Record<string, string> = { "content-type": "application/gzip" };
 
   if (signature !== null) {
-    headers['x-valence-signature'] = (await signature.text()).trim();
+    headers["x-valence-signature"] = (await signature.text()).trim();
   }
 
-  const response = await fetch('/api/plugins/upload', {
-    method: 'POST',
-    credentials: 'same-origin',
+  const response = await fetch("/api/plugins/upload", {
+    method: "POST",
+    credentials: "same-origin",
     headers,
     body: file,
   });
@@ -31,7 +31,7 @@ const uploadPluginPackage = async (file: Blob, signature: Blob | null): Promise<
   if (!response.ok) {
     const said = ErrorSchema.safeParse(body);
 
-    throw new Error(said.success ? said.data.error : 'That file could not be read as a plugin.');
+    throw new Error(said.success ? said.data.error : "That file could not be read as a plugin.");
   }
 
   return InstallPreviewSchema.parse(body);

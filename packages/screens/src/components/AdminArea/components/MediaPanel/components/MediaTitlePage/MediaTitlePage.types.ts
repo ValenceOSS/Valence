@@ -1,8 +1,8 @@
-import type { TitlePlace } from '@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types';
-import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
-import type { CatalogueAddress } from '@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types';
-import type { Library, MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { MediaTitle } from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types';
+import type { TitlePlace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
+import type { MenuChoice } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { CatalogueAddress } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types";
+import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 type MediaTitlePageProps = {
   title: MediaTitle;

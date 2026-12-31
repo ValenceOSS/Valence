@@ -1,7 +1,7 @@
-import { DOC_SECTIONS } from '@ValenceDocs/content/DOC_SECTIONS';
-import { DocFrontmatterSchema } from '@ValenceDocs/content/DocFrontmatterSchema';
-import type { DocFrontmatter } from '@ValenceDocs/content/DocFrontmatterSchema';
-import type { DocModule, DocPage } from '@ValenceDocs/content/DocPage.types';
+import { DOC_SECTIONS } from "@ValenceDocs/content/DOC_SECTIONS";
+import { DocFrontmatterSchema } from "@ValenceDocs/content/DocFrontmatterSchema";
+import type { DocFrontmatter } from "@ValenceDocs/content/DocFrontmatterSchema";
+import type { DocModule, DocPage } from "@ValenceDocs/content/DocPage.types";
 
 type DocFile = {
   file: string;
@@ -31,7 +31,7 @@ const buildDocPages = (files: readonly DocFile[]): readonly DocPage[] =>
 
       if (section === undefined || slug === undefined || known === undefined) {
         throw new Error(
-          `${file.file} is not in a section. Put it in one of: ${DOC_SECTIONS.map((s) => s.id).join(', ')}.`,
+          `${file.file} is not in a section. Put it in one of: ${DOC_SECTIONS.map((s) => s.id).join(", ")}.`,
         );
       }
 

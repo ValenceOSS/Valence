@@ -1,8 +1,8 @@
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
-import type { MediaRequest, RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
-import type { SeerrSettings } from '@ValenceContracts/schemas/SeerrLink';
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
+import type { MediaRequest, RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
+import type { SeerrSettings } from "@ValenceContracts/schemas/SeerrLink";
 
-type ArrKind = 'film' | 'series';
+type ArrKind = "film" | "series";
 
 type ArrLibrary = { id: string; name: string; path: string; freeBytes: number; totalBytes: number };
 
@@ -17,8 +17,8 @@ type ArrAsk = {
 };
 
 type ArrAsked =
-  | { kind: 'asked'; request: MediaRequest }
-  | { kind: 'refused'; status: 400 | 403 | 404 | 502 | 503; message: string };
+  | { kind: "asked"; request: MediaRequest }
+  | { kind: "refused"; status: 400 | 403 | 404 | 502 | 503; message: string };
 
 type ArrEmulation = {
   readLink: () => Promise<SeerrSettings>;

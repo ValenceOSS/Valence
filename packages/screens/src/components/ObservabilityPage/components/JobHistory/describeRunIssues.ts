@@ -1,5 +1,5 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import type { JobRunIssue } from '@ValenceContracts/schemas/JobRun';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { JobRunIssue } from "@ValenceContracts/schemas/JobRun";
 
 /**
  * Writes out everything that went wrong in a run as plain text, the run's own failure first and then
@@ -13,6 +13,6 @@ const describeRunIssues = (failure: string | null, issues: readonly JobRunIssue[
   [
     ...(failure === null ? [] : [failure]),
     ...issues.map((issue) => `${issue.path}: ${translateMessage(issue.reason)}`),
-  ].join('\n');
+  ].join("\n");
 
 export { describeRunIssues };

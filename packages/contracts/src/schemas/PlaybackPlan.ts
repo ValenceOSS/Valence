@@ -1,37 +1,37 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import {
   ContainerSchema,
   VideoCodecSchema,
   AudioCodecSchema,
   SubtitleFormatSchema,
   VideoRangeSchema,
-} from './MediaItem';
+} from "./MediaItem";
 
 const ReasonCodeSchema = z.enum([
-  'ClientSupportsSource',
-  'ContainerNotSupported',
-  'VideoCodecNotSupported',
-  'VideoProfileNotSupported',
-  'VideoBitrateAboveLimit',
-  'VideoResolutionAboveLimit',
-  'VideoRangeNotSupported',
-  'VideoNotSegmentable',
-  'VideoLevelNotSupported',
-  'VideoFramerateNotSupported',
-  'InterlacedVideoNotSupported',
-  'RefFramesNotSupported',
-  'AnamorphicVideoNotSupported',
-  'VideoRotationNotSupported',
-  'AudioSampleRateNotSupported',
-  'AudioProfileNotSupported',
-  'AudioCodecNotSupported',
-  'AudioChannelsAboveLimit',
-  'AudioBitrateAboveLimit',
-  'SubtitleFormatNotSupported',
-  'SubtitleNotCarryableInContainer',
-  'UserForcedTranscode',
-  'ClientCouldNotPlayTheCopy',
+  "ClientSupportsSource",
+  "ContainerNotSupported",
+  "VideoCodecNotSupported",
+  "VideoProfileNotSupported",
+  "VideoBitrateAboveLimit",
+  "VideoResolutionAboveLimit",
+  "VideoRangeNotSupported",
+  "VideoNotSegmentable",
+  "VideoLevelNotSupported",
+  "VideoFramerateNotSupported",
+  "InterlacedVideoNotSupported",
+  "RefFramesNotSupported",
+  "AnamorphicVideoNotSupported",
+  "VideoRotationNotSupported",
+  "AudioSampleRateNotSupported",
+  "AudioProfileNotSupported",
+  "AudioCodecNotSupported",
+  "AudioChannelsAboveLimit",
+  "AudioBitrateAboveLimit",
+  "SubtitleFormatNotSupported",
+  "SubtitleNotCarryableInContainer",
+  "UserForcedTranscode",
+  "ClientCouldNotPlayTheCopy",
 ]);
 
 const ReasonSchema = z.object({
@@ -39,15 +39,15 @@ const ReasonSchema = z.object({
   detail: MessageSchema,
 });
 
-const ContainerDecisionSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('passthrough'), reason: ReasonSchema }),
-  z.object({ kind: z.literal('remux'), target: ContainerSchema, reason: ReasonSchema }),
+const ContainerDecisionSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("passthrough"), reason: ReasonSchema }),
+  z.object({ kind: z.literal("remux"), target: ContainerSchema, reason: ReasonSchema }),
 ]);
 
-const VideoDecisionSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('passthrough'), reason: ReasonSchema }),
+const VideoDecisionSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("passthrough"), reason: ReasonSchema }),
   z.object({
-    kind: z.literal('transcode'),
+    kind: z.literal("transcode"),
     codec: VideoCodecSchema,
     range: VideoRangeSchema,
     maxBitrateKbps: z.number().int().positive(),
@@ -57,14 +57,14 @@ const VideoDecisionSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 
-const AudioDecisionSchema = z.discriminatedUnion('kind', [
+const AudioDecisionSchema = z.discriminatedUnion("kind", [
   z.object({
-    kind: z.literal('passthrough'),
+    kind: z.literal("passthrough"),
     streamIndex: z.number().int().nullable(),
     reason: ReasonSchema,
   }),
   z.object({
-    kind: z.literal('transcode'),
+    kind: z.literal("transcode"),
     streamIndex: z.number().int().nullable(),
     codec: AudioCodecSchema,
     channels: z.number().int().positive(),
@@ -73,17 +73,17 @@ const AudioDecisionSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 
-const SubtitleDecisionSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('none'), reason: ReasonSchema }),
-  z.object({ kind: z.literal('passthrough'), streamIndex: z.number().int(), reason: ReasonSchema }),
+const SubtitleDecisionSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("none"), reason: ReasonSchema }),
+  z.object({ kind: z.literal("passthrough"), streamIndex: z.number().int(), reason: ReasonSchema }),
   z.object({
-    kind: z.literal('sidecar'),
+    kind: z.literal("sidecar"),
     streamIndex: z.number().int(),
     format: SubtitleFormatSchema,
     reason: ReasonSchema,
   }),
   z.object({
-    kind: z.literal('burnIn'),
+    kind: z.literal("burnIn"),
     streamIndex: z.number().int().nullable(),
     reason: ReasonSchema,
   }),

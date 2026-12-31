@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 
 /**
  * Whether a library is this server's own: known to be here and not shared from a linked server. A

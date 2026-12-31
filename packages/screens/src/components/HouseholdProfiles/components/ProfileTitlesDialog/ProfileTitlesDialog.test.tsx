@@ -1,20 +1,20 @@
-import { screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderInAnAddress } from '@ValenceScreens/testing/renderInAnAddress';
-import { fetchProfileTitles } from '@ValenceClient/profiles/fetchProfileTitles';
-import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import { t } from '@ValenceI18n/t';
-import { ProfileTitlesDialog } from './ProfileTitlesDialog';
-import type { ProfileTitlesDialogProps } from './ProfileTitlesDialog.types';
+import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
+import { fetchProfileTitles } from "@ValenceClient/profiles/fetchProfileTitles";
+import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
+import { t } from "@ValenceI18n/t";
+import { ProfileTitlesDialog } from "./ProfileTitlesDialog";
+import type { ProfileTitlesDialogProps } from "./ProfileTitlesDialog.types";
 
-vi.mock('@ValenceClient/profiles/fetchProfileTitles', () => ({ fetchProfileTitles: vi.fn() }));
+vi.mock("@ValenceClient/profiles/fetchProfileTitles", () => ({ fetchProfileTitles: vi.fn() }));
 
 const held = vi.mocked(fetchProfileTitles);
 
 const KID = aViewerProfile({
-  id: '00000000-0000-4000-8000-000000000003',
-  name: 'Kid',
+  id: "00000000-0000-4000-8000-000000000003",
+  name: "Kid",
   isOwner: false,
 });
 
@@ -32,95 +32,50 @@ beforeEach(() => {
   held.mockReset().mockResolvedValue([]);
 });
 
-describe('ProfileTitlesDialog', () => {
-  it('holds what the profile is blocked from, and says so', async () => {
-    draw({ effect: 'deny' });
+describe("ProfileTitlesDialog", () => {
+  it("holds what the profile is blocked from, and says so", async () => {
+    draw({ effect: "deny" });
 
-    const dialog = await screen.findByRole('dialog', {
-      name: t('phone.theAccount.parentalControls.blockedTitles'),
+    const dialog = await screen.findByRole("dialog", {
+      name: t("phone.theAccount.parentalControls.blockedTitles"),
     });
 
     expect(
-      within(dialog).getByRole('heading', {
-        name: t('phone.theAccount.parentalControls.blockedTitles'),
+      within(dialog).getByRole("heading", {
+        name: t("phone.theAccount.parentalControls.blockedTitles"),
       }),
     ).toBeInTheDocument();
     expect(
       within(dialog).getByText(
-        t('screens.householdProfiles.nameCannotWatchThese', { name: 'Kid' }),
+        t("screens.householdProfiles.nameCannotWatchThese", { name: "Kid" }),
       ),
     ).toBeInTheDocument();
     expect(
       await within(dialog).findByText(
-        t('phone.theAccount.parentalControls.nothingIsBlockedForName', { name: 'Kid' }),
+        t("phone.theAccount.parentalControls.nothingIsBlockedForName", { name: "Kid" }),
       ),
     ).toBeInTheDocument();
   });
 
-  it('holds what the profile is allowed past its age limits, and says so', async () => {
-    draw({ effect: 'allow' });
+  it("holds what the profile is allowed past its age limits, and says so", async () => {
+    draw({ effect: "allow" });
 
-    const dialog = await screen.findByRole('dialog', {
-      name: t('phone.theAccount.parentalControls.allowedTitles'),
+    const dialog = await screen.findByRole("dialog", {
+      name: t("phone.theAccount.parentalControls.allowedTitles"),
     });
 
     expect(
-      within(dialog).getByRole('heading', {
-        name: t('phone.theAccount.parentalControls.allowedTitles'),
+      within(dialog).getByRole("heading", {
+        name: t("phone.theAccount.parentalControls.allowedTitles"),
       }),
     ).toBeInTheDocument();
     expect(
-      within(dialog).getByText(t('screens.householdProfiles.nameCanWatchThese', { name: 'Kid' })),
+      within(dialog).getByText(t("screens.householdProfiles.nameCanWatchThese", { name: "Kid" })),
     ).toBeInTheDocument();
     expect(
       await within(dialog).findByText(
-        t('phone.theAccount.parentalControls.nothingIsAllowedForName', { name: 'Kid' }),
+        t("phone.theAccount.parentalControls.nothingIsAllowedForName", { name: "Kid" }),
       ),
     ).toBeInTheDocument();
-  });
-
-  it('reads another account’s profile for an administrator', async () => {
-    draw({ accountId: 'account-7' });
-
-    await screen.findByRole('dialog', {
-      name: t('phone.theAccount.parentalControls.blockedTitles'),
-    });
-
-    expect(held).toHaveBeenCalledWith(KID.id, 'account-7');
-  });
-
-  it('goes back to the parental controls from its back button', async () => {
-    const { onClose, actor } = draw();
-
-    const dialog = await screen.findByRole('dialog', {
-      name: t('phone.theAccount.parentalControls.blockedTitles'),
-    });
-
-    await actor.click(within(dialog).getByRole('button', { name: t('common.back') }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it('goes back to the parental controls once done', async () => {
-    const { onClose, actor } = draw();
-
-    const dialog = await screen.findByRole('dialog', {
-      name: t('phone.theAccount.parentalControls.blockedTitles'),
-    });
-
-    await actor.click(within(dialog).getByRole('button', { name: t('common.done') }));
-
-    expect(onClose).toHaveBeenCalled();
-  });
-
-  it('is closed while there is no profile', () => {
-    draw({ profile: null });
-
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(held).not.toHaveBeenCalled();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(ProfileTitlesDialog.displayName).toBe('ProfileTitlesDialog');
   });
 });

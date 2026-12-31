@@ -1,49 +1,49 @@
-import { guideOffsetOf } from './guideOffsetOf';
-import { guideOffsetKeyOf } from './guideOffsetKeyOf';
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { randomUUID } from 'node:crypto';
+import { guideOffsetOf } from "./guideOffsetOf";
+import { guideOffsetKeyOf } from "./guideOffsetKeyOf";
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { randomUUID } from "node:crypto";
 import {
   LiveAddressSchema,
   MOST_PLAYLIST_BYTES,
   PageAddressSchema,
-} from '@ValenceContracts/schemas/LiveTv';
-import { checkChannel } from './checkChannel';
-import { isLocalWebAddress } from './isLocalWebAddress';
-import type { Resolve } from './isPublicWebAddress';
-import { checkEmbed } from './checkEmbed';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { isHlsPlaylist } from './isHlsPlaylist';
-import { liveChannelIdOf } from './liveChannelIdOf';
-import { likelyRegionOf } from './likelyRegionOf';
-import { matchGuideIds } from './matchGuideIds';
-import { parseM3u } from './parseM3u';
-import { parseXmltv } from './parseXmltv';
-import { readRemoteText } from './readRemoteText';
-import { readTunerLineup } from './readTunerLineup';
-import { readXtreamAccount } from './readXtreamAccount';
-import { readXtreamLineup } from './readXtreamLineup';
-import { readXtreamRecordings } from './readXtreamRecordings';
-import { xtreamClockOf } from './xtreamClockOf';
-import { xtreamApiAddressOf } from './xtreamApiAddressOf';
-import { xtreamCategoriesOf } from './xtreamCategoriesOf';
-import { xtreamChannelKeyOf } from './xtreamChannelKeyOf';
-import { xtreamChannelsOf } from './xtreamChannelsOf';
-import { xtreamServerOf } from './xtreamServerOf';
-import { xtreamRecordingAddressOf } from './xtreamRecordingAddressOf';
-import { UPLOADED_LOGO } from './UPLOADED_LOGO';
+} from "@ValenceContracts/schemas/LiveTv";
+import { checkChannel } from "./checkChannel";
+import { isLocalWebAddress } from "./isLocalWebAddress";
+import type { Resolve } from "./isPublicWebAddress";
+import { checkEmbed } from "./checkEmbed";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { isHlsPlaylist } from "./isHlsPlaylist";
+import { liveChannelIdOf } from "./liveChannelIdOf";
+import { likelyRegionOf } from "./likelyRegionOf";
+import { matchGuideIds } from "./matchGuideIds";
+import { parseM3u } from "./parseM3u";
+import { parseXmltv } from "./parseXmltv";
+import { readRemoteText } from "./readRemoteText";
+import { readTunerLineup } from "./readTunerLineup";
+import { readXtreamAccount } from "./readXtreamAccount";
+import { readXtreamLineup } from "./readXtreamLineup";
+import { readXtreamRecordings } from "./readXtreamRecordings";
+import { xtreamClockOf } from "./xtreamClockOf";
+import { xtreamApiAddressOf } from "./xtreamApiAddressOf";
+import { xtreamCategoriesOf } from "./xtreamCategoriesOf";
+import { xtreamChannelKeyOf } from "./xtreamChannelKeyOf";
+import { xtreamChannelsOf } from "./xtreamChannelsOf";
+import { xtreamServerOf } from "./xtreamServerOf";
+import { xtreamRecordingAddressOf } from "./xtreamRecordingAddressOf";
+import { UPLOADED_LOGO } from "./UPLOADED_LOGO";
 import type {
   LiveHealth,
   LiveSource,
   XtreamAccount,
   XtreamCategories,
   XtreamLogin,
-} from '@ValenceContracts/schemas/LiveTv';
-import type { LiveRoutes } from './createLiveRoutes';
-import type { LiveTvService } from './LiveTvService';
-import type { LiveTvStore, StoredLiveChannel, StoredLiveSource } from './LiveTvStore';
-import type { ParsedChannel } from './ParsedChannel';
-import type { XtreamSettings } from './XtreamSettings';
+} from "@ValenceContracts/schemas/LiveTv";
+import type { LiveRoutes } from "./createLiveRoutes";
+import type { LiveTvService } from "./LiveTvService";
+import type { LiveTvStore, StoredLiveChannel, StoredLiveSource } from "./LiveTvStore";
+import type { ParsedChannel } from "./ParsedChannel";
+import type { XtreamSettings } from "./XtreamSettings";
 
 const MOST_GUIDE_BYTES = 300 * 1024 * 1024;
 
@@ -93,7 +93,7 @@ const shownOf = (source: StoredLiveSource): LiveSource => ({
   categoryIds: source.xtream?.categoryIds ?? null,
   account: source.xtream?.account ?? null,
   userAgent: source.xtream?.userAgent ?? null,
-  streamFormat: source.xtream === null ? null : (source.xtream.streamFormat ?? 'ts'),
+  streamFormat: source.xtream === null ? null : (source.xtream.streamFormat ?? "ts"),
 });
 
 /**
@@ -155,7 +155,7 @@ const createLiveTvService = ({
     streamUrl: string | null,
   ): { channels: ParsedChannel[]; guideUrl: string | null } | Message => {
     if (text === null) {
-      return toMessage('server.live.thePlaylistCouldNotBeRead');
+      return toMessage("server.live.thePlaylistCouldNotBeRead");
     }
 
     if (isHlsPlaylist(text) && streamUrl !== null) {
@@ -165,7 +165,7 @@ const createLiveTvService = ({
     const parsed = parseM3u(text);
 
     return parsed.channels.length === 0
-      ? toMessage('server.live.thePlaylistHasNoChannels')
+      ? toMessage("server.live.thePlaylistHasNoChannels")
       : parsed;
   };
 
@@ -173,10 +173,10 @@ const createLiveTvService = ({
     source: StoredLiveSource,
   ): Promise<{ channels: ParsedChannel[]; guideUrl: string | null } | Message> => {
     switch (source.kind) {
-      case 'stream':
-      case 'embed':
-        return { channels: oneChannel(source, source.address ?? ''), guideUrl: null };
-      case 'playlistUrl':
+      case "stream":
+      case "embed":
+        return { channels: oneChannel(source, source.address ?? ""), guideUrl: null };
+      case "playlistUrl":
         return readPlaylist(
           source,
           source.address === null
@@ -184,17 +184,17 @@ const createLiveTvService = ({
             : await readRemoteText(source.address, MOST_PLAYLIST_BYTES, fetcher),
           source.address,
         );
-      case 'playlistFile':
+      case "playlistFile":
         return readPlaylist(source, source.playlist, null);
-      case 'tuner': {
+      case "tuner": {
         const lineup =
           source.address === null ? null : await readTunerLineup(source.address, fetcher);
 
         return lineup === null
-          ? toMessage('server.live.theTunerCouldNotBeReached')
+          ? toMessage("server.live.theTunerCouldNotBeReached")
           : { channels: lineup, guideUrl: null };
       }
-      case 'xtream':
+      case "xtream":
         return readXtream(source);
     }
   };
@@ -208,7 +208,7 @@ const createLiveTvService = ({
    * @returns The user agent, or nothing to ask as the request would anyway.
    */
   const askingAsOf = (source: StoredLiveSource | null): string | null =>
-    source?.kind === 'xtream' ? (source.xtream?.userAgent ?? ourUserAgent) : null;
+    source?.kind === "xtream" ? (source.xtream?.userAgent ?? ourUserAgent) : null;
 
   /**
    * How the server asks as a user agent, or as it would anyway where there is none.
@@ -222,7 +222,7 @@ const createLiveTvService = ({
       : (input, init) => {
           const headers = new Headers(init?.headers);
 
-          headers.set('user-agent', userAgent);
+          headers.set("user-agent", userAgent);
 
           return fetcher(input, { ...init, headers });
         };
@@ -258,13 +258,13 @@ const createLiveTvService = ({
     const login = loginOf(source);
 
     if (login === null || source.xtream === null) {
-      return toMessage('server.live.theProviderRefusedTheLogin');
+      return toMessage("server.live.theProviderRefusedTheLogin");
     }
 
     const send = sendingAs(source);
     const read = await readXtreamAccount(login, now(), send);
 
-    if ('code' in read) {
+    if ("code" in read) {
       return read;
     }
 
@@ -272,26 +272,26 @@ const createLiveTvService = ({
 
     await keepAccount(source.id, account);
 
-    if (account.status === 'expired' || account.status === 'disabled') {
-      return account.status === 'expired'
-        ? toMessage('server.live.theAccountHasExpired')
-        : toMessage('server.live.theAccountIsDisabled');
+    if (account.status === "expired" || account.status === "disabled") {
+      return account.status === "expired"
+        ? toMessage("server.live.theAccountHasExpired")
+        : toMessage("server.live.theAccountIsDisabled");
     }
 
     const lineup = await readXtreamLineup(login, send);
 
-    if ('code' in lineup) {
+    if ("code" in lineup) {
       return lineup;
     }
 
     const channels = xtreamChannelsOf(lineup, source.xtream.categoryIds, login, {
       userAgent: askingAsOf(source),
-      streamFormat: source.xtream.streamFormat ?? 'ts',
+      streamFormat: source.xtream.streamFormat ?? "ts",
     });
 
     return channels.length === 0
-      ? toMessage('server.live.thePlaylistHasNoChannels')
-      : { channels, guideUrl: xtreamApiAddressOf(login, 'xmltv.php') };
+      ? toMessage("server.live.thePlaylistHasNoChannels")
+      : { channels, guideUrl: xtreamApiAddressOf(login, "xmltv.php") };
   };
 
   const refreshed = async (source: StoredLiveSource): Promise<LiveSource> => {
@@ -300,7 +300,7 @@ const createLiveTvService = ({
     try {
       return await readAgain(source);
     } catch (error) {
-      const problem = toMessage('server.live.thePlaylistCouldNotBeRead');
+      const problem = toMessage("server.live.thePlaylistCouldNotBeRead");
 
       warn(
         `live tv: reading ${source.name} failed part of the way through: ${error instanceof Error ? error.message : String(error)}`,
@@ -315,18 +315,18 @@ const createLiveTvService = ({
     const read = await channelsOf(source);
 
     const latest =
-      source.kind === 'xtream' ? ((await store.readSource(source.id)) ?? source) : source;
+      source.kind === "xtream" ? ((await store.readSource(source.id)) ?? source) : source;
 
-    if ('code' in read) {
+    if ("code" in read) {
       warn(`live tv: ${source.name} could not be read`);
       await store.changeSource(source.id, { problem: read, refreshedAt: now() });
 
       return shownOf({ ...latest, problem: read, refreshedAt: now() });
     }
 
-    const guideUrls = (source.guideUrl ?? read.guideUrl ?? '')
+    const guideUrls = (source.guideUrl ?? read.guideUrl ?? "")
       .split(/[\s,]+/u)
-      .filter((address) => address !== '');
+      .filter((address) => address !== "");
     const at = now();
     const window = {
       from: new Date(at.getTime() - GUIDE_KEEPS_BEHIND_MS),
@@ -364,7 +364,7 @@ const createLiveTvService = ({
         ...channel,
         id: liveChannelIdOf(
           source.id,
-          source.kind === 'xtream' ? xtreamChannelKeyOf(channel.streamUrl) : channel.streamUrl,
+          source.kind === "xtream" ? xtreamChannelKeyOf(channel.streamUrl) : channel.streamUrl,
         ),
         sourceId: source.id,
         position,
@@ -379,7 +379,7 @@ const createLiveTvService = ({
     }
 
     const problem =
-      guides.length < guideUrls.length ? toMessage('server.live.theGuideCouldNotBeRead') : null;
+      guides.length < guideUrls.length ? toMessage("server.live.theGuideCouldNotBeRead") : null;
 
     await store.changeSource(source.id, {
       channelCount: channels.length,
@@ -401,7 +401,7 @@ const createLiveTvService = ({
   } | null> => {
     const channel = await store.readChannel(channelId);
     const source = channel === null ? null : await store.readSource(channel.sourceId);
-    const login = source === null || source.kind !== 'xtream' ? null : loginOf(source);
+    const login = source === null || source.kind !== "xtream" ? null : loginOf(source);
     const archiveDays = channel?.archiveDays ?? null;
 
     return channel === null || login === null || archiveDays === null
@@ -410,7 +410,7 @@ const createLiveTvService = ({
           channel,
           login,
           send: sendingAs(source),
-          streamId: xtreamChannelKeyOf(channel.streamUrl).slice('xtream:'.length),
+          streamId: xtreamChannelKeyOf(channel.streamUrl).slice("xtream:".length),
           archiveDays,
         };
   };
@@ -422,21 +422,21 @@ const createLiveTvService = ({
   ): Promise<XtreamCategories | Message> => {
     const read = await readXtreamAccount(login, now(), send);
 
-    if ('code' in read) {
+    if ("code" in read) {
       return read;
     }
 
     const { account } = read;
 
-    if (account.status === 'expired' || account.status === 'disabled') {
-      return account.status === 'expired'
-        ? toMessage('server.live.theAccountHasExpired')
-        : toMessage('server.live.theAccountIsDisabled');
+    if (account.status === "expired" || account.status === "disabled") {
+      return account.status === "expired"
+        ? toMessage("server.live.theAccountHasExpired")
+        : toMessage("server.live.theAccountIsDisabled");
     }
 
     const lineup = await readXtreamLineup(login, send);
 
-    return 'code' in lineup ? lineup : { account, categories: xtreamCategoriesOf(lineup), chosen };
+    return "code" in lineup ? lineup : { account, categories: xtreamCategoriesOf(lineup), chosen };
   };
 
   return {
@@ -448,19 +448,19 @@ const createLiveTvService = ({
         name: asked.name,
         kind: asked.kind,
         address:
-          asked.kind === 'playlistFile'
+          asked.kind === "playlistFile"
             ? null
-            : asked.kind === 'xtream'
+            : asked.kind === "xtream"
               ? (xtreamServerOf(asked.address) ?? asked.address)
               : asked.address,
         guideUrl: asked.guideUrl,
-        logoUrl: asked.kind === 'stream' || asked.kind === 'embed' ? asked.logoUrl : null,
-        playlist: asked.kind === 'playlistFile' ? asked.playlist : null,
+        logoUrl: asked.kind === "stream" || asked.kind === "embed" ? asked.logoUrl : null,
+        playlist: asked.kind === "playlistFile" ? asked.playlist : null,
         channelCount: 0,
         refreshedAt: null,
         problem: null,
         xtream:
-          asked.kind === 'xtream'
+          asked.kind === "xtream"
             ? {
                 username: asked.username,
                 password: asked.password,
@@ -513,12 +513,12 @@ const createLiveTvService = ({
         start > now().getTime() ||
         start < now().getTime() - held.archiveDays * DAY_MS
       ) {
-        return toMessage('error.live.thatProgrammeCannotBeCaughtUpOn');
+        return toMessage("error.live.thatProgrammeCannotBeCaughtUpOn");
       }
 
       const read = await readXtreamAccount(held.login, now(), held.send);
 
-      if ('code' in read) {
+      if ("code" in read) {
         return read;
       }
 
@@ -526,7 +526,7 @@ const createLiveTvService = ({
         held.login,
         held.streamId,
         minutes,
-        xtreamClockOf(startsAt, read.timezone ?? 'UTC'),
+        xtreamClockOf(startsAt, read.timezone ?? "UTC"),
       );
     },
 
@@ -540,7 +540,7 @@ const createLiveTvService = ({
 
       const read = await readXtreamAccount(login, now(), sendingAs(source));
 
-      if ('code' in read) {
+      if ("code" in read) {
         return read;
       }
 
@@ -549,12 +549,12 @@ const createLiveTvService = ({
       return read.account;
     },
 
-    isXtream: async (channel) => (await store.readSource(channel.sourceId))?.kind === 'xtream',
+    isXtream: async (channel) => (await store.readSource(channel.sourceId))?.kind === "xtream",
 
     roomFor: async (channel) => {
       const source = await store.readSource(channel.sourceId);
 
-      return source?.kind === 'xtream' ? (source.xtream?.account?.maxConnections ?? null) : null;
+      return source?.kind === "xtream" ? (source.xtream?.account?.maxConnections ?? null) : null;
     },
 
     xtreamCategories: (login) =>
@@ -585,7 +585,7 @@ const createLiveTvService = ({
       return refreshed({ ...source, logoUrl });
     },
 
-    isEmbedded: async (channel) => (await store.readSource(channel.sourceId))?.kind === 'embed',
+    isEmbedded: async (channel) => (await store.readSource(channel.sourceId))?.kind === "embed",
 
     isFromThePublicInternet: async (channel) => {
       const remembered = heldToThePublic.get(channel.sourceId);
@@ -597,7 +597,7 @@ const createLiveTvService = ({
       const source = await store.readSource(channel.sourceId);
 
       const held =
-        (source?.kind === 'playlistUrl' || source?.kind === 'xtream') &&
+        (source?.kind === "playlistUrl" || source?.kind === "xtream") &&
         source.address !== null &&
         !(await isLocalWebAddress(source.address, resolve));
 
@@ -628,11 +628,11 @@ const createLiveTvService = ({
       const address =
         change.address === undefined
           ? undefined
-          : source.kind === 'xtream'
+          : source.kind === "xtream"
             ? PageAddressSchema.transform((given) => xtreamServerOf(given) ?? given).safeParse(
                 change.address,
               )
-            : (source.kind === 'embed' ? PageAddressSchema : LiveAddressSchema).safeParse(
+            : (source.kind === "embed" ? PageAddressSchema : LiveAddressSchema).safeParse(
                 change.address,
               );
 
@@ -642,7 +642,7 @@ const createLiveTvService = ({
           : LiveAddressSchema.safeParse(change.logoUrl);
 
       if ((address !== undefined && !address.success) || (logo !== undefined && !logo.success)) {
-        return toMessage('error.live.thatAddressCannotBeRead');
+        return toMessage("error.live.thatAddressCannotBeRead");
       }
 
       const xtream: XtreamSettings | null =
@@ -675,7 +675,7 @@ const createLiveTvService = ({
 
       const changed = { ...source, ...next };
 
-      const isOneChannel = source.kind === 'stream' || source.kind === 'embed';
+      const isOneChannel = source.kind === "stream" || source.kind === "embed";
       const isReadAgain =
         address !== undefined ||
         change.playlist !== undefined ||
@@ -707,10 +707,10 @@ const createLiveTvService = ({
       };
       const [channels, sources] = await Promise.all([store.listChannels(), store.listSources()]);
       const embedded = new Set(
-        sources.filter((source) => source.kind === 'embed').map((source) => source.id),
+        sources.filter((source) => source.kind === "embed").map((source) => source.id),
       );
       const limited = new Set(
-        sources.filter((source) => source.kind === 'xtream').map((source) => source.id),
+        sources.filter((source) => source.kind === "xtream").map((source) => source.id),
       );
       const checked = channels.filter((channel) => !limited.has(channel.sourceId));
       let next = 0;
@@ -724,22 +724,22 @@ const createLiveTvService = ({
           if (channel !== undefined && embedded.has(channel.sourceId)) {
             const { health } = await checkEmbed(channel.streamUrl, channel, fetcher);
 
-            routes?.choose(channel.id, 'direct');
-            await store.noteHealth(channel.id, health, 'direct', now());
+            routes?.choose(channel.id, "direct");
+            await store.noteHealth(channel.id, health, "direct", now());
             counts[health] += 1;
           } else if (channel !== undefined) {
             const direct = await checkChannel(
               channel.streamUrl,
               channel,
-              routes?.fetcherOf('direct') ?? fetcher,
+              routes?.fetcherOf("direct") ?? fetcher,
             );
             const proxied =
-              (direct === 'refused' || direct === 'unreachable') && routes?.hasProxy === true
-                ? await checkChannel(channel.streamUrl, channel, routes.fetcherOf('proxy'))
+              (direct === "refused" || direct === "unreachable") && routes?.hasProxy === true
+                ? await checkChannel(channel.streamUrl, channel, routes.fetcherOf("proxy"))
                 : null;
-            const usesProxy = proxied === 'onAir' || proxied === 'offAir';
+            const usesProxy = proxied === "onAir" || proxied === "offAir";
             const health = usesProxy ? proxied : direct;
-            const route = usesProxy ? 'proxy' : 'direct';
+            const route = usesProxy ? "proxy" : "direct";
 
             routes?.choose(channel.id, route);
             await store.noteHealth(channel.id, health, route, now());
@@ -770,7 +770,7 @@ const createLiveTvService = ({
       );
       const order = new Map(sources.map((source, at) => [source.id, at]));
       const embedded = new Set(
-        sources.filter((source) => source.kind === 'embed').map((source) => source.id),
+        sources.filter((source) => source.kind === "embed").map((source) => source.id),
       );
       const shown = channels
         .filter((channel) => showsAdult || channel.isAdult !== true)

@@ -1,18 +1,18 @@
-import { useEffect, useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useRef } from "react";
+import { StyleSheet, View } from "react-native";
 import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
-} from 'react-native-reanimated';
-import { glowOf } from '@ValenceNative/pictures/glowOf';
-import { ADotField } from '@ValenceMobile/components/ADotField/ADotField';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AGlowProps } from './AGlow.types';
+} from "react-native-reanimated";
+import { glowOf } from "@ValenceNative/pictures/glowOf";
+import { ADotField } from "@ValenceMobile/components/ADotField/ADotField";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AGlowProps } from "./AGlow.types";
 
 const DOTS_HIGH = 320;
 
@@ -62,7 +62,7 @@ const AGlow = ({ colour, high, lit, startsLit = false }: AGlowProps) => {
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { height: high }]}>
       <Animated.View
-        key={`${colour}-${isDark ? 'dark' : 'light'}`}
+        key={`${colour}-${isDark ? "dark" : "light"}`}
         style={[
           StyleSheet.absoluteFill,
           comingUp,
@@ -87,6 +87,6 @@ const AGlow = ({ colour, high, lit, startsLit = false }: AGlowProps) => {
   );
 };
 
-AGlow.displayName = 'AGlow';
+AGlow.displayName = "AGlow";
 
 export { AGlow };

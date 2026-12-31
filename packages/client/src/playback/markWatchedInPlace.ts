@@ -1,7 +1,7 @@
-import type { QueryClient } from '@tanstack/react-query';
-import { markWatched } from '@ValenceClient/playback/markWatched';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import type { QueryClient } from "@tanstack/react-query";
+import { markWatched } from "@ValenceClient/playback/markWatched";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 
 /**
  * Marks films or episodes watched, or unwatched again, showing it straight away and putting it back
@@ -55,8 +55,8 @@ const markWatchedInPlace = async (
   } finally {
     await Promise.all([
       cache.invalidateQueries({ queryKey: progressKey }),
-      cache.invalidateQueries({ queryKey: [...libraryQueries.key, 'shows'] }),
-      cache.invalidateQueries({ queryKey: [...libraryQueries.key, 'show'] }),
+      cache.invalidateQueries({ queryKey: [...libraryQueries.key, "shows"] }),
+      cache.invalidateQueries({ queryKey: [...libraryQueries.key, "show"] }),
     ]);
   }
 };

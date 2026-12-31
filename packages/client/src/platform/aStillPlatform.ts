@@ -1,8 +1,8 @@
-import { alwaysReachable } from '@ValenceClient/platform/alwaysReachable';
-import { noFilesAreKept } from '@ValenceClient/platform/noFilesAreKept';
-import { noListeningFilesAreKept } from '@ValenceClient/platform/noListeningFilesAreKept';
-import { t } from '@ValenceI18n/t';
-import type { Platform } from '@ValenceClient/platform/Platform.types';
+import { alwaysReachable } from "@ValenceClient/platform/alwaysReachable";
+import { noFilesAreKept } from "@ValenceClient/platform/noFilesAreKept";
+import { noListeningFilesAreKept } from "@ValenceClient/platform/noListeningFilesAreKept";
+import { t } from "@ValenceI18n/t";
+import type { Platform } from "@ValenceClient/platform/Platform.types";
 
 /**
  * A platform with nothing behind it: preferences kept in memory, no server, no files and silent
@@ -24,11 +24,11 @@ const aStillPlatform = (): Platform => {
       },
     },
     serverAddress: () => null,
-    describeThisClient: () => t('common.valence'),
+    describeThisClient: () => t("common.valence"),
     describeThisDevice: () => ({}),
     openSocket: () => ({ send: () => {}, close: () => {} }),
-    thisClientId: () => 'client-1',
-    thisClientKind: () => 'browser',
+    thisClientId: () => "client-1",
+    thisClientKind: () => "browser",
     canKeepFiles: () => true,
     held: noFilesAreKept(),
     listeningFiles: noListeningFilesAreKept(),
@@ -38,7 +38,7 @@ const aStillPlatform = (): Platform => {
     setUnreadBadge: () => {},
     musicAudio: () => ({
       audio: {
-        src: '',
+        src: "",
         currentTime: 0,
         duration: Number.NaN,
         volume: 1,
@@ -51,7 +51,7 @@ const aStillPlatform = (): Platform => {
       canPlay: () => true,
     }),
     listeningAudio: () => ({
-      src: '',
+      src: "",
       currentTime: 0,
       duration: Number.NaN,
       playbackRate: 1,
@@ -60,7 +60,7 @@ const aStillPlatform = (): Platform => {
       pause: () => {},
       addEventListener: () => {},
     }),
-    passkeys: () => ({ kind: 'in-the-page' }),
+    passkeys: () => ({ kind: "in-the-page" }),
   };
 };
 

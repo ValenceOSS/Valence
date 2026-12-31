@@ -1,29 +1,29 @@
-import { Check as CheckIcon, X as CrossIcon } from '@keyline-icons/react';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { t } from '@ValenceI18n/t';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import type { DoneStepProps } from '@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep.types';
+import { Check as CheckIcon, X as CrossIcon } from "@keyline-icons/react";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { t } from "@ValenceI18n/t";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import type { DoneStepProps } from "@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep.types";
 
 const ROW_ARRIVES = [
-  '[animation-delay:0.3s]',
-  '[animation-delay:0.65s]',
-  '[animation-delay:1s]',
-  '[animation-delay:1.35s]',
-  '[animation-delay:1.7s]',
+  "[animation-delay:0.3s]",
+  "[animation-delay:0.65s]",
+  "[animation-delay:1s]",
+  "[animation-delay:1.35s]",
+  "[animation-delay:1.7s]",
 ] as const;
 
 const MARK_ARRIVES = [
-  '[animation-delay:0.5s]',
-  '[animation-delay:0.85s]',
-  '[animation-delay:1.2s]',
-  '[animation-delay:1.55s]',
-  '[animation-delay:1.9s]',
+  "[animation-delay:0.5s]",
+  "[animation-delay:0.85s]",
+  "[animation-delay:1.2s]",
+  "[animation-delay:1.55s]",
+  "[animation-delay:1.9s]",
 ] as const;
 
 /**
@@ -54,18 +54,18 @@ const DoneStep = ({
       ? []
       : [
           {
-            id: 'account',
+            id: "account",
             isDone: true,
-            text: t('screens.setupWizard.doneStep.yourAccountUsername', { username }),
+            text: t("screens.setupWizard.doneStep.yourAccountUsername", { username }),
           },
         ]),
     ...(origins.length === 0
       ? []
       : [
           {
-            id: 'access',
+            id: "access",
             isDone: true,
-            text: t('screens.setupWizard.doneStep.countTrustedAddresses', {
+            text: t("screens.setupWizard.doneStep.countTrustedAddresses", {
               count: origins.length,
             }),
           },
@@ -74,44 +74,44 @@ const DoneStep = ({
       ? []
       : [
           {
-            id: 'catalogue',
+            id: "catalogue",
             isDone: hasCatalogueKey,
             text: hasCatalogueKey
-              ? t('screens.setupWizard.doneStep.aCatalogueKeyIsSet')
-              : t('screens.setupWizard.doneStep.noCatalogueKeyYet'),
+              ? t("screens.setupWizard.doneStep.aCatalogueKeyIsSet")
+              : t("screens.setupWizard.doneStep.noCatalogueKeyYet"),
           },
         ]),
     {
-      id: 'libraries',
+      id: "libraries",
       isDone: libraryCount > 0,
       text:
         libraryCount > 0
-          ? t('common.count.libraries', { count: libraryCount })
-          : t('screens.setupWizard.doneStep.noLibrariesYet'),
+          ? t("common.count.libraries", { count: libraryCount })
+          : t("screens.setupWizard.doneStep.noLibrariesYet"),
     },
     ...(imported === null
       ? []
       : [
           {
-            id: 'import',
+            id: "import",
             isDone: true,
             text:
-              imported === 'server'
-                ? t('screens.setupWizard.doneStep.importedFromYourOldServer')
-                : imported === 'requests'
-                  ? t('screens.setupWizard.doneStep.yourRequestingAppsAreConnected')
-                  : t('screens.setupWizard.doneStep.startedFresh'),
+              imported === "server"
+                ? t("screens.setupWizard.doneStep.importedFromYourOldServer")
+                : imported === "requests"
+                  ? t("screens.setupWizard.doneStep.yourRequestingAppsAreConnected")
+                  : t("screens.setupWizard.doneStep.startedFresh"),
           },
         ]),
   ];
 
   return (
     <SetupStepFrame
-      title={t('common.welcomeToName', { name: t('common.valence') })}
-      lead={t('screens.welcomeToValence.youAreAllSetYouCanChange')}
+      title={t("common.welcomeToName", { name: t("common.valence") })}
+      lead={t("screens.welcomeToValence.youAreAllSetYouCanChange")}
       actions={
         <Button variant="primary" morph={false} onClick={onFinish}>
-          {t('screens.welcomeToValence.startWatching')}
+          {t("screens.welcomeToValence.startWatching")}
         </Button>
       }
     >
@@ -122,14 +122,14 @@ const DoneStep = ({
               key={line.id}
               title={line.text}
               className={cn(
-                'animate-[v-letter-fade_0.4s_ease-out_both]',
+                "animate-[v-letter-fade_0.4s_ease-out_both]",
                 ROW_ARRIVES[at] ?? ROW_ARRIVES[4],
               )}
               media={
                 <span
                   className={cn(
-                    'flex origin-center animate-[v-letter-bubble_0.5s_var(--ease-bounce)_both] motion-reduce:animate-[v-letter-fade_0.2s_ease-out_both]',
-                    line.isDone ? 'text-text' : 'text-muted',
+                    "flex origin-center animate-[v-letter-bubble_0.5s_var(--ease-bounce)_both] motion-reduce:animate-[v-letter-fade_0.2s_ease-out_both]",
+                    line.isDone ? "text-text" : "text-muted",
                     MARK_ARRIVES[at] ?? MARK_ARRIVES[4],
                   )}
                 >
@@ -142,14 +142,14 @@ const DoneStep = ({
       </Card>
 
       {restartRequired ? (
-        <Alert tone="warning" title={t('screens.setupWizard.doneStep.startValenceAgain')}>
-          {t('screens.setupWizard.doneStep.theHttpsChoiceHoldsOnceItStartsAgain')}
+        <Alert tone="warning" title={t("screens.setupWizard.doneStep.startValenceAgain")}>
+          {t("screens.setupWizard.doneStep.theHttpsChoiceHoldsOnceItStartsAgain")}
         </Alert>
       ) : null}
     </SetupStepFrame>
   );
 };
 
-DoneStep.displayName = 'DoneStep';
+DoneStep.displayName = "DoneStep";
 
 export { DoneStep };

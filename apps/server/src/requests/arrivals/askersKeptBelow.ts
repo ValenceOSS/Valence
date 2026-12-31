@@ -1,6 +1,6 @@
-import { isProfileAbove } from '@ValenceContracts/functions/isProfileAbove';
-import type { MediaRequest, Requester } from '@ValenceContracts/schemas/MediaRequest';
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import { isProfileAbove } from "@ValenceContracts/functions/isProfileAbove";
+import type { MediaRequest, Requester } from "@ValenceContracts/schemas/MediaRequest";
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * Those who joined a request asking at a higher quality profile than it was fetched with, so they
@@ -12,7 +12,7 @@ import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
  * @returns Who asked higher, with the profile they asked at named.
  */
 const askersKeptBelow = (
-  request: Pick<MediaRequest, 'alsoAskedBy' | 'profileId' | 'profileName' | 'versions'>,
+  request: Pick<MediaRequest, "alsoAskedBy" | "profileId" | "profileName" | "versions">,
   profiles: readonly QualityProfile[],
 ): Requester[] => {
   const current =

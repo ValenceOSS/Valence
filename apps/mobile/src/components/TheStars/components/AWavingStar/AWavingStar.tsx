@@ -1,11 +1,11 @@
-import { Star } from '@keyline-icons/react-native';
-import { Star as StarFilled } from '@keyline-icons/react-native/fill';
-import { useEffect, useState } from 'react';
-import { Animated } from 'react-native';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { AWavingStarProps } from './AWavingStar.types';
+import { Star } from "@keyline-icons/react-native";
+import { Star as StarFilled } from "@keyline-icons/react-native/fill";
+import { useEffect, useState } from "react";
+import { Animated } from "react-native";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { AWavingStarProps } from "./AWavingStar.types";
 
 const WAVE_MILLISECONDS = 420;
 
@@ -47,7 +47,7 @@ const AWavingStar = ({ isLit, wave, delay, size, litColour, restColour }: AWavin
           {
             rotate: jump.interpolate({
               inputRange: [0, 0.5, 1],
-              outputRange: ['0deg', '-14deg', '0deg'],
+              outputRange: ["0deg", "-14deg", "0deg"],
             }),
           },
         ],
@@ -58,6 +58,6 @@ const AWavingStar = ({ isLit, wave, delay, size, litColour, restColour }: AWavin
   );
 };
 
-AWavingStar.displayName = 'AWavingStar';
+AWavingStar.displayName = "AWavingStar";
 
 export { AWavingStar };

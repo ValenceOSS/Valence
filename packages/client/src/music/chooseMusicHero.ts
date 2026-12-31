@@ -1,7 +1,7 @@
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
-import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
-import type { MusicHero } from '@ValenceContracts/schemas/MusicPreferences';
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
+import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
+import type { MusicHero } from "@ValenceContracts/schemas/MusicPreferences";
 
 type MusicHeroSources = {
   newest: readonly MusicAlbum[];
@@ -14,8 +14,8 @@ type MusicHeroSources = {
 };
 
 type MusicHeroPick =
-  | { kind: 'album'; albumId: string; album: MusicAlbum | null; reason: MusicHero }
-  | { kind: 'mix'; mix: MusicMixSummary; reason: MusicHero };
+  | { kind: "album"; albumId: string; album: MusicAlbum | null; reason: MusicHero }
+  | { kind: "mix"; mix: MusicMixSummary; reason: MusicHero };
 
 /**
  * The id of the first of some titles from beyond the library that the library holds.
@@ -26,8 +26,8 @@ type MusicHeroPick =
 const firstHeld = (titles: readonly CatalogueTitle[]): string | null =>
   titles.find(
     (title) =>
-      title.kind === 'album' &&
-      title.standing.status === 'library' &&
+      title.kind === "album" &&
+      title.standing.status === "library" &&
       title.standing.mediaId !== null,
   )?.standing.mediaId ?? null;
 
@@ -46,7 +46,7 @@ const chooseMusicHero = (
   hero: MusicHero | null,
   sources: MusicHeroSources,
 ): MusicHeroPick | null => {
-  if (hero === 'off') {
+  if (hero === "off") {
     return null;
   }
 
@@ -54,7 +54,7 @@ const chooseMusicHero = (
     albumId === null
       ? null
       : {
-          kind: 'album',
+          kind: "album",
           albumId,
           album:
             [...sources.newest, ...sources.played].find((known) => known.id === albumId) ?? null,
@@ -64,19 +64,19 @@ const chooseMusicHero = (
     (sources.leavesOutRequests
       ? sources.newest.find((one) => !sources.requestedIds.has(one.id))
       : undefined) ?? sources.newest[0];
-  const fallback = album(newest?.id ?? null, 'newest');
+  const fallback = album(newest?.id ?? null, "newest");
   const mix = sources.mixes[0];
 
   switch (hero) {
-    case 'recentlyPlayed':
-      return album(sources.played[0]?.id ?? null, 'recentlyPlayed') ?? fallback;
-    case 'followedReleases':
-      return album(firstHeld(sources.released), 'followedReleases') ?? fallback;
-    case 'trending':
-      return album(firstHeld(sources.charted), 'trending') ?? fallback;
-    case 'featuredMix':
-      return mix === undefined ? fallback : { kind: 'mix', mix, reason: 'featuredMix' };
-    case 'newest':
+    case "recentlyPlayed":
+      return album(sources.played[0]?.id ?? null, "recentlyPlayed") ?? fallback;
+    case "followedReleases":
+      return album(firstHeld(sources.released), "followedReleases") ?? fallback;
+    case "trending":
+      return album(firstHeld(sources.charted), "trending") ?? fallback;
+    case "featuredMix":
+      return mix === undefined ? fallback : { kind: "mix", mix, reason: "featuredMix" };
+    case "newest":
     case null:
       return fallback;
   }

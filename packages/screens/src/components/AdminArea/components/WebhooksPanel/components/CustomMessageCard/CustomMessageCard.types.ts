@@ -1,4 +1,4 @@
-import type { CustomWebhook, WebhookEvent } from '@ValenceContracts/schemas/Webhook';
+import type { CustomWebhook, WebhookEvent } from "@ValenceContracts/schemas/Webhook";
 
 type CustomMessageCardProps = {
   setup: CustomWebhook;

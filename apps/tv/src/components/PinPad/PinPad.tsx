@@ -1,17 +1,17 @@
-import { useEffect, useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import type { HWEvent } from 'react-native';
-import { Delete } from '@keyline-icons/react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { useRemote } from '@ValenceTv/remote/useRemote';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { PinPadProps } from './PinPad.types';
+import { useEffect, useRef } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import type { HWEvent } from "react-native";
+import { Delete } from "@keyline-icons/react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { useRemote } from "@ValenceTv/remote/useRemote";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { PinPadProps } from "./PinPad.types";
 
-const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'] as const;
+const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"] as const;
 
 const TYPED = new Set<string>(DIGITS);
 
@@ -95,7 +95,7 @@ const PinPad = ({
   const hear = (event: HWEvent) => {
     if (TYPED.has(event.eventType)) {
       press(event.eventType);
-    } else if (event.eventType === 'delete') {
+    } else if (event.eventType === "delete") {
       takeOneBack();
     }
   };
@@ -124,7 +124,7 @@ const PinPad = ({
           <Focusable
             key={digit}
             label={digit}
-            hasPreferredFocus={digit === '1' && hasPreferredFocus}
+            hasPreferredFocus={digit === "1" && hasPreferredFocus}
             onPress={() => {
               press(digit);
             }}
@@ -137,7 +137,7 @@ const PinPad = ({
           </Focusable>
         ))}
 
-        <Focusable label={t('common.delete')} onPress={takeOneBack}>
+        <Focusable label={t("common.delete")} onPress={takeOneBack}>
           {(isFocused) => (
             <View style={[styles.key, isFocused && styles.keyFocused]}>
               <Icon
@@ -153,32 +153,32 @@ const PinPad = ({
   );
 };
 
-PinPad.displayName = 'PinPad';
+PinPad.displayName = "PinPad";
 
 const styles = StyleSheet.create({
-  whole: { alignItems: 'center', gap: tokens.space.lg },
-  boxes: { flexDirection: 'row', gap: tokens.space.sm },
+  whole: { alignItems: "center", gap: tokens.space.lg },
+  boxes: { flexDirection: "row", gap: tokens.space.sm },
   box: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     width: 80,
     height: 96,
     borderRadius: 20,
     borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.16)',
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    borderColor: "rgba(255,255,255,0.16)",
+    backgroundColor: "rgba(255,255,255,0.08)",
   },
   next: { borderColor: tokens.colours.text },
   wrong: { borderColor: tokens.colours.danger },
   dot: { width: 20, height: 20, borderRadius: 10, backgroundColor: tokens.colours.text },
-  keys: { flexDirection: 'row', gap: tokens.space.sm },
+  keys: { flexDirection: "row", gap: tokens.space.sm },
   key: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     width: KEY,
     height: KEY,
     borderRadius: KEY / 2,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: "rgba(255,255,255,0.12)",
   },
   keyFocused: { backgroundColor: tokens.colours.text },
   digit: {
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     lineHeight: lineFor(tokens.type.heading),
-    fontWeight: '500',
+    fontWeight: "500",
   },
   digitFocused: { color: tokens.colours.onAccent },
 });

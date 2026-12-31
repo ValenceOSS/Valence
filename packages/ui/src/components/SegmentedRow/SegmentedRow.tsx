@@ -1,9 +1,9 @@
-import { cn } from '@ValenceUI/cn';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { SlidingMark } from '@ValenceUI/SlidingMark';
-import { SEGMENTED } from '@ValenceUI/tokens/segmented';
-import type { SegmentedRowProps } from './SegmentedRow.types';
+import { cn } from "@ValenceUI/cn";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { SlidingMark } from "@ValenceUI/SlidingMark";
+import { SEGMENTED } from "@ValenceUI/tokens/segmented";
+import type { SegmentedRowProps } from "./SegmentedRow.types";
 
 /**
  * A set of choices drawn as one track rather than as separate pills: a single rounded rail with the
@@ -34,8 +34,8 @@ const SegmentedRow = ({
   items,
   value,
   onSelect,
-  size = 'md',
-  tone = 'inverted',
+  size = "md",
+  tone = "inverted",
   fills = false,
   isDisabled = false,
   className,
@@ -47,7 +47,7 @@ const SegmentedRow = ({
       SEGMENTED.track,
       SEGMENTED.tones[tone].track,
       SEGMENTED.trackSizes[size],
-      fills ? 'w-full' : '',
+      fills ? "w-full" : "",
       className,
     )}
   >
@@ -62,9 +62,9 @@ const SegmentedRow = ({
         className={cn(
           SEGMENTED.item,
           SEGMENTED.itemSizes[size],
-          fills ? 'flex-1 justify-center' : '',
-          item.id === value ? SEGMENTED.tones[tone].chosen : '',
-          item.isAbsent === true && item.id !== value ? 'text-text-muted/60' : '',
+          fills ? "flex-1 justify-center" : "",
+          item.id === value ? SEGMENTED.tones[tone].chosen : "",
+          item.isAbsent === true && item.id !== value ? "text-text-muted/60" : "",
         )}
         onClick={() => {
           onSelect(item.id);
@@ -74,7 +74,7 @@ const SegmentedRow = ({
           <SlidingMark group={`segmented-${label}`} className={SEGMENTED.tones[tone].mark} />
         ) : null}
         {item.icon === undefined ? null : (
-          <Icon of={item.icon} size={14} className={cn('relative me-1.5', item.iconClassName)} />
+          <Icon of={item.icon} size={14} className={cn("relative me-1.5", item.iconClassName)} />
         )}
         <span className={SEGMENTED.tones[tone].words}>{item.label}</span>
       </Button>
@@ -82,6 +82,6 @@ const SegmentedRow = ({
   </div>
 );
 
-SegmentedRow.displayName = 'SegmentedRow';
+SegmentedRow.displayName = "SegmentedRow";
 
 export { SegmentedRow };

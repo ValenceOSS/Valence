@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { useLookedUpPicture } from '@ValenceClient/music/useLookedUpPicture';
+import { useState } from "react";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
 import {
   MoreHorizontal as MoreHorizontalIcon,
   Ban as BanIcon,
   Download as DownloadIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react';
-import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { PreviewButton } from '@ValenceScreens/components/PreviewButton/PreviewButton';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { trackRowColumns } from '@ValenceScreens/components/TrackList/trackRowColumns';
-import { SONG_SEPARATOR } from '@ValenceScreens/components/TrackList/SONG_SEPARATOR';
-import type { MissingSongRowProps } from './MissingSongRow.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react";
+import { Bin as BinFilledIcon } from "@keyline-icons/react/fill";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { PreviewButton } from "@ValenceScreens/components/PreviewButton/PreviewButton";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { trackRowColumns } from "@ValenceScreens/components/TrackList/trackRowColumns";
+import { SONG_SEPARATOR } from "@ValenceScreens/components/TrackList/SONG_SEPARATOR";
+import type { MissingSongRowProps } from "./MissingSongRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A song a playlist holds that the library does not have yet, drawn in its place among the songs
@@ -74,7 +74,7 @@ const MissingSongRow = ({
     <li
       data-highlight
       className={cn(
-        'group relative grid items-center gap-3 rounded-tile px-3 py-2',
+        "group relative grid items-center gap-3 rounded-tile px-3 py-2",
         SONG_SEPARATOR,
         columns ?? trackRowColumns(showsAlbum),
       )}
@@ -108,7 +108,7 @@ const MissingSongRow = ({
 
           <span className="truncate text-[0.8125rem] text-muted">
             {onArtist === undefined ? (
-              t('common.artistNotInYourLibrary', { artist })
+              t("common.artistNotInYourLibrary", { artist })
             ) : (
               <Sentence
                 words="common.artistNotInYourLibrary"
@@ -134,7 +134,7 @@ const MissingSongRow = ({
       {showsAlbum ? (
         <span className="hidden min-w-0 truncate text-[0.8125rem] text-muted md:block">
           {album === null ? (
-            ''
+            ""
           ) : onAlbum === undefined ? (
             album
           ) : (
@@ -153,7 +153,7 @@ const MissingSongRow = ({
 
       <span className="flex justify-end">
         {isRequested ? (
-          <span className="text-[0.8125rem] text-muted">{t('common.requested')}</span>
+          <span className="text-[0.8125rem] text-muted">{t("common.requested")}</span>
         ) : onChoose === undefined ? null : (
           <Button
             variant="secondary"
@@ -161,27 +161,27 @@ const MissingSongRow = ({
             shape="pill"
             aria-label={
               asksForTheSong
-                ? t('common.requestTitle', { title })
-                : t('common.requestTheAlbumTitleIsOn', { title })
+                ? t("common.requestTitle", { title })
+                : t("common.requestTheAlbumTitleIsOn", { title })
             }
             tooltip={false}
             onClick={onChoose}
           >
-            {t('common.request')}
+            {t("common.request")}
             <Icon of={DownloadIcon} size={14} />
           </Button>
         )}
       </span>
 
       <span className="text-end text-sm tabular-nums text-muted">
-        {seconds === null ? '' : formatDuration(seconds)}
+        {seconds === null ? "" : formatDuration(seconds)}
       </span>
 
       {onRemove === undefined && onFind === undefined && onBlock === undefined ? (
         <span />
       ) : (
         <GroupedMenu
-          label={t('common.moreForTitle', { title })}
+          label={t("common.moreForTitle", { title })}
           icon={MoreHorizontalIcon}
           shape="pill"
           className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100"
@@ -192,8 +192,8 @@ const MissingSongRow = ({
                   ? []
                   : [
                       {
-                        id: 'find',
-                        label: t('common.findInLibrary'),
+                        id: "find",
+                        label: t("common.findInLibrary"),
                         icon: SearchIcon,
                         onChoose: onFind,
                       },
@@ -202,8 +202,8 @@ const MissingSongRow = ({
                   ? []
                   : [
                       {
-                        id: 'remove',
-                        label: t('common.removeFromThisPlaylist'),
+                        id: "remove",
+                        label: t("common.removeFromThisPlaylist"),
                         icon: BinFilledIcon,
                         onChoose: onRemove,
                       },
@@ -212,8 +212,8 @@ const MissingSongRow = ({
                   ? []
                   : [
                       {
-                        id: 'block',
-                        label: t('screens.missingSongRow.doNotSuggestArtist', { artist }),
+                        id: "block",
+                        label: t("screens.missingSongRow.doNotSuggestArtist", { artist }),
                         icon: BanIcon,
                         onChoose: onBlock,
                       },
@@ -227,6 +227,6 @@ const MissingSongRow = ({
   );
 };
 
-MissingSongRow.displayName = 'MissingSongRow';
+MissingSongRow.displayName = "MissingSongRow";
 
 export { MissingSongRow };

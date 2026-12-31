@@ -1,6 +1,6 @@
-import type { PluginManifest } from '@ValenceSDK/manifest/PluginManifestSchema';
-import type { PluginSettingValues } from '@ValenceServer/plugins/store/PluginStore';
-import { problemWith } from './problemWith';
+import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
+import type { PluginSettingValues } from "@ValenceServer/plugins/store/PluginStore";
+import { problemWith } from "./problemWith";
 
 /**
  * The settings a new version of a plugin keeps from the version it replaces: each one the new
@@ -26,8 +26,8 @@ const carrySettings = (
 
       return value === undefined ||
         was?.kind !== setting.kind ||
-        (setting.kind === 'secret'
-          ? typeof value !== 'string'
+        (setting.kind === "secret"
+          ? typeof value !== "string"
           : problemWith(setting, value) !== null)
         ? []
         : [[setting.id, value]];

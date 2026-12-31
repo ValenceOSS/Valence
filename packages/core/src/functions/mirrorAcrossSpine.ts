@@ -1,4 +1,4 @@
-import type { CurlLeaf, CurlMatrix } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlLeaf, CurlMatrix } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * The mirror across a page's spine, which carries a point on the page to the same place on the
@@ -8,7 +8,7 @@ import type { CurlLeaf, CurlMatrix } from '@ValenceCore/functions/pageCurl.types
  * @returns The matrix.
  */
 const mirrorAcrossSpine = (leaf: CurlLeaf): CurlMatrix => {
-  const spineX = leaf.spine === 'left' ? leaf.x : leaf.x + leaf.width;
+  const spineX = leaf.spine === "left" ? leaf.x : leaf.x + leaf.width;
 
   return [-1, 0, 0, 1, 2 * spineX, 0];
 };

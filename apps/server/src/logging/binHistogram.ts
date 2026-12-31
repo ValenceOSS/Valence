@@ -1,5 +1,5 @@
-import { LogLevelSchema } from '@ValenceContracts/schemas/Log';
-import type { LogHistogramBucket } from '@ValenceContracts/schemas/Log';
+import { LogLevelSchema } from "@ValenceContracts/schemas/Log";
+import type { LogHistogramBucket } from "@ValenceContracts/schemas/Log";
 
 /**
  * Lays counted rows out as a run of bars, one for every stretch of time between the first and the

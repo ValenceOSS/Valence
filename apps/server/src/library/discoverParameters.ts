@@ -1,4 +1,4 @@
-import type { CatalogueFilters, CatalogueList } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueFilters, CatalogueList } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const LEAST_VOTES_TO_TRUST = 100;
 
@@ -19,15 +19,15 @@ const LEAST_VOTES_TO_TRUST = 100;
  */
 const discoverParameters = (
   list: CatalogueList,
-  kind: 'tv' | 'movie',
+  kind: "tv" | "movie",
   filters: CatalogueFilters,
   today: string,
 ): Record<string, string> => {
-  const dated = kind === 'movie' ? 'primary_release_date' : 'first_air_date';
+  const dated = kind === "movie" ? "primary_release_date" : "first_air_date";
 
   return {
-    sort_by: list === 'upcoming' ? `${dated}.asc` : 'popularity.desc',
-    ...(list === 'upcoming' ? { [`${dated}.gte`]: today } : {}),
+    sort_by: list === "upcoming" ? `${dated}.asc` : "popularity.desc",
+    ...(list === "upcoming" ? { [`${dated}.gte`]: today } : {}),
     ...(filters.genre === undefined ? {} : { with_genres: filters.genre }),
     ...(filters.yearFrom === undefined
       ? {}
@@ -38,8 +38,8 @@ const discoverParameters = (
     ...(filters.minRating === undefined
       ? {}
       : {
-          'vote_average.gte': filters.minRating.toString(),
-          'vote_count.gte': LEAST_VOTES_TO_TRUST.toString(),
+          "vote_average.gte": filters.minRating.toString(),
+          "vote_count.gte": LEAST_VOTES_TO_TRUST.toString(),
         }),
   };
 };

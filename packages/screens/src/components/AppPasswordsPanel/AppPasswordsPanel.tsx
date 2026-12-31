@@ -1,5 +1,5 @@
-import { AppPasswordSection } from '@ValenceScreens/components/AppPasswordsPanel/components/AppPasswordSection/AppPasswordSection';
-import type { AppPasswordsPanelProps } from './AppPasswordsPanel.types';
+import { AppPasswordSection } from "@ValenceScreens/components/AppPasswordsPanel/components/AppPasswordSection/AppPasswordSection";
+import type { AppPasswordsPanelProps } from "./AppPasswordsPanel.types";
 
 /**
  * The app passwords this profile made, one part for each plugin that answers apps outside Valence.
@@ -18,6 +18,6 @@ const AppPasswordsPanel = ({ plugins }: AppPasswordsPanelProps) => (
   </div>
 );
 
-AppPasswordsPanel.displayName = 'AppPasswordsPanel';
+AppPasswordsPanel.displayName = "AppPasswordsPanel";
 
 export { AppPasswordsPanel };

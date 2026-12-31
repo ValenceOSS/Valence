@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { useOfflineMode } from '@ValenceClient/offline/useOfflineMode';
+import { useEffect, useState } from "react";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { useOfflineMode } from "@ValenceClient/offline/useOfflineMode";
 
 /**
  * Whether the server this client was told to watch has gone and left it with nothing to show.

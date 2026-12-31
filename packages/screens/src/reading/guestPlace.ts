@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 const GuestPlaceSchema = z.object({
   chapterId: z.string(),

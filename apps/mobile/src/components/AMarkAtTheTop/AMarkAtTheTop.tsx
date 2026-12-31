@@ -1,16 +1,16 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ACarriedMark } from '@ValenceMobile/components/ACarriedMark/ACarriedMark';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { useKeyboardIsUp } from '@ValenceMobile/hooks/useKeyboardIsUp';
-import { MARK_AT_THE_TOP_HIGH } from './MARK_AT_THE_TOP_HIGH';
+import { useEffect, useState } from "react";
+import { StyleSheet } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ACarriedMark } from "@ValenceMobile/components/ACarriedMark/ACarriedMark";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { useKeyboardIsUp } from "@ValenceMobile/hooks/useKeyboardIsUp";
+import { MARK_AT_THE_TOP_HIGH } from "./MARK_AT_THE_TOP_HIGH";
 
 const MAKES_ROOM = { duration: 200 };
 
 const styles = StyleSheet.create({
-  top: { alignItems: 'center', left: 0, position: 'absolute', right: 0 },
+  top: { alignItems: "center", left: 0, position: "absolute", right: 0 },
 });
 
 /**
@@ -47,6 +47,6 @@ const AMarkAtTheTop = () => {
   );
 };
 
-AMarkAtTheTop.displayName = 'AMarkAtTheTop';
+AMarkAtTheTop.displayName = "AMarkAtTheTop";
 
 export { AMarkAtTheTop };

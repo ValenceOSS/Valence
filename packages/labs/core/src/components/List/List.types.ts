@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type ListProps = {
   children: ReactNode;
@@ -30,7 +30,7 @@ type ListFactProps = { label: string; swatch?: string | undefined; children: Rea
 
 type ListHeadingProps = { children: ReactNode };
 
-type ListNoteProps = { children: ReactNode; tone?: 'muted' | 'error' | undefined };
+type ListNoteProps = { children: ReactNode; tone?: "muted" | "error" | undefined };
 
 export type {
   ListFactProps,

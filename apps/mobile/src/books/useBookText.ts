@@ -1,19 +1,19 @@
-import { useEffect, useState } from 'react';
-import { contentsOfBook } from '@ValenceCore/books/contentsOfBook';
-import { readBookDocument } from '@ValenceCore/books/readBookDocument';
-import { typesetBlocksOf } from '@ValenceCore/books/typesetBlocksOf';
-import { fetchBookDocument } from '@ValenceClient/books/fetchBooks';
-import { readBookText } from '@ValenceClient/books/readBookText';
-import { firstToShow } from '@ValenceClient/books/firstToShow';
-import { streamFromThisServer } from '@ValenceMobile/platform/streamFromThisServer';
-import type { BookContents } from '@ValenceContracts/schemas/Book';
-import type { TypesetBlock } from '@ValenceContracts/schemas/BookText';
+import { useEffect, useState } from "react";
+import { contentsOfBook } from "@ValenceCore/books/contentsOfBook";
+import { readBookDocument } from "@ValenceCore/books/readBookDocument";
+import { typesetBlocksOf } from "@ValenceCore/books/typesetBlocksOf";
+import { fetchBookDocument } from "@ValenceClient/books/fetchBooks";
+import { readBookText } from "@ValenceClient/books/readBookText";
+import { firstToShow } from "@ValenceClient/books/firstToShow";
+import { streamFromThisServer } from "@ValenceMobile/platform/streamFromThisServer";
+import type { BookContents } from "@ValenceContracts/schemas/Book";
+import type { TypesetBlock } from "@ValenceContracts/schemas/BookText";
 
 type BookTextPart = { blocks: TypesetBlock[]; html?: string };
 
 type BookText = {
   parts: readonly (BookTextPart | undefined)[];
-  contents: BookContents['contents'] | null;
+  contents: BookContents["contents"] | null;
   isWhole: boolean;
   isFailed: boolean;
 };
@@ -65,7 +65,7 @@ const useBookText = (
   chapterId: string,
   from: number | null,
   partCount: number | null,
-  listed: BookContents['contents'] | null,
+  listed: BookContents["contents"] | null,
   isWithHtml: boolean,
   isWanted: boolean,
 ): BookText => {
@@ -88,7 +88,7 @@ const useBookText = (
     const run = { isLive: true };
     const isGone = () => !run.isLive;
     const parts: (BookTextPart | undefined)[] = [];
-    const got: { contents: BookContents['contents'] | null; isShown: boolean } = {
+    const got: { contents: BookContents["contents"] | null; isShown: boolean } = {
       contents: null,
       isShown: false,
     };
@@ -100,9 +100,9 @@ const useBookText = (
         opening,
         isWithHtml,
         (line) => {
-          if (line.kind === 'head') {
+          if (line.kind === "head") {
             parts.length = line.parts;
-          } else if (line.kind === 'part') {
+          } else if (line.kind === "part") {
             parts[line.part] = {
               blocks: line.blocks,
               ...(line.html === undefined ? {} : { html: line.html }),
@@ -120,9 +120,9 @@ const useBookText = (
           }
         },
         streamFromThisServer,
-      ).catch(() => 'failed' as const);
+      ).catch(() => "failed" as const);
 
-      const isAskedAPartAtATime = answered !== 'read' || got.contents === null;
+      const isAskedAPartAtATime = answered !== "read" || got.contents === null;
 
       if (isAskedAPartAtATime) {
         const each = await Promise.all(
@@ -133,8 +133,8 @@ const useBookText = (
 
         each.forEach((html, part) => {
           parts[part] = {
-            blocks: typesetBlocksOf(readBookDocument(html ?? '')),
-            ...(isWithHtml ? { html: html ?? '' } : {}),
+            blocks: typesetBlocksOf(readBookDocument(html ?? "")),
+            ...(isWithHtml ? { html: html ?? "" } : {}),
           };
         });
         got.contents = each.every((html) => html === null)

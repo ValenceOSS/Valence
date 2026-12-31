@@ -1,5 +1,5 @@
-import { PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
+import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * The colour a new profile starts with, taken in turn so that each one added looks unlike the last.

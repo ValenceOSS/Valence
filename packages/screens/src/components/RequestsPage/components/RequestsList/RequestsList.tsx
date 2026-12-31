@@ -1,44 +1,44 @@
-import { useMe } from '@ValenceClient/requests/useMe';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { isAskedFor } from '@ValenceContracts/functions/isAskedFor';
-import { useMemo, useState } from 'react';
-import { VirtualGrid } from '@ValenceLabs/core/components/VirtualGrid/VirtualGrid';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Compass as CompassIcon, Search as SearchIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { DownloadProgressReadout } from '@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { FilterMenu } from '@ValenceLabs/core/components/FilterMenu/FilterMenu';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { removeMediaRequest } from '@ValenceClient/requests/fetchMediaRequests';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { askersOf } from '@ValenceContracts/functions/askersOf';
-import { isAskedByMe } from '@ValenceContracts/functions/isAskedByMe';
-import { describeAskers } from '@ValenceClient/requests/describeAskers';
-import { describeOthersStillWanting } from '@ValenceClient/requests/describeOthersStillWanting';
-import { describeRequestBadge } from '@ValenceClient/requests/describeRequestBadge';
-import { describeRequestProgress } from '@ValenceClient/requests/describeRequestProgress';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { REQUEST_KIND_NAMES } from '@ValenceScreens/requests/REQUEST_KIND_NAMES';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
-import { describeRequestFilters } from '@ValenceScreens/requests/describeRequestFilters';
-import { filterRequests } from '@ValenceScreens/requests/filterRequests';
-import { costOfRequest } from '@ValenceScreens/requests/costOfRequest';
-import { describeDownloadCost } from '@ValenceScreens/requests/describeDownloadCost';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { RequestsListProps } from './RequestsList.types';
-import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
+import { useMe } from "@ValenceClient/requests/useMe";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { isAskedFor } from "@ValenceContracts/functions/isAskedFor";
+import { useMemo, useState } from "react";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Compass as CompassIcon, Search as SearchIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { DownloadProgressReadout } from "@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { FilterMenu } from "@ValenceLabs/core/components/FilterMenu/FilterMenu";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { removeMediaRequest } from "@ValenceClient/requests/fetchMediaRequests";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { askersOf } from "@ValenceContracts/functions/askersOf";
+import { isAskedByMe } from "@ValenceContracts/functions/isAskedByMe";
+import { describeAskers } from "@ValenceClient/requests/describeAskers";
+import { describeOthersStillWanting } from "@ValenceClient/requests/describeOthersStillWanting";
+import { describeRequestBadge } from "@ValenceClient/requests/describeRequestBadge";
+import { describeRequestProgress } from "@ValenceClient/requests/describeRequestProgress";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { REQUEST_KIND_NAMES } from "@ValenceScreens/requests/REQUEST_KIND_NAMES";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
+import { describeRequestFilters } from "@ValenceScreens/requests/describeRequestFilters";
+import { filterRequests } from "@ValenceScreens/requests/filterRequests";
+import { costOfRequest } from "@ValenceScreens/requests/costOfRequest";
+import { describeDownloadCost } from "@ValenceScreens/requests/describeDownloadCost";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { RequestsListProps } from "./RequestsList.types";
+import { catalogueTitleOfRequest } from "@ValenceClient/requests/catalogueTitleOfRequest";
 
 const ONE_ACROSS = 100_000;
 const ROW_HEIGHT = 176;
@@ -67,7 +67,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
   const requests = useQuery(requestsQueries.mediaRequests());
   const libraries = useQuery(libraryQueries.all());
   const [filters, setFilters] = useState<ReadonlySet<string>>(new Set());
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const everything = useMemo(() => (requests.data ?? []).filter(isAskedFor), [requests.data]);
   const named = useMemo(
     () => new Map((libraries.data ?? []).map((library) => [library.id, library.name])),
@@ -79,7 +79,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
     [everything, filters, search],
   );
   const progress = useQuery(
-    requestsQueries.requestProgress(shown.some((request) => request.state === 'downloading')),
+    requestsQueries.requestProgress(shown.some((request) => request.state === "downloading")),
   );
   const [cancelling, setCancelling] = useState<MediaRequest | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -88,7 +88,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
     return (
       <ErrorState
         size="section"
-        title={t('common.theRequestsCouldNotBeRead')}
+        title={t("common.theRequestsCouldNotBeRead")}
         tryingAgain={requests.isFetching}
         onTryAgain={() => {
           void requests.refetch();
@@ -98,7 +98,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
   }
 
   if (requests.data === undefined || me.data === undefined) {
-    return <Spinner center="page" label={t('common.readingTheRequests')} />;
+    return <Spinner center="page" label={t("common.readingTheRequests")} />;
   }
 
   if (everything.length === 0) {
@@ -107,8 +107,8 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
         quiet
         size="section"
         icon={CompassIcon}
-        title={t('screens.requestsPage.requestsList.nothingHasBeenRequestedYet')}
-        detail={t('screens.requestsPage.requestsList.findSomethingOnExploreOrSearch')}
+        title={t("screens.requestsPage.requestsList.nothingHasBeenRequestedYet")}
+        detail={t("screens.requestsPage.requestsList.findSomethingOnExploreOrSearch")}
       />
     );
   }
@@ -117,20 +117,20 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
     <>
       <div className="flex flex-wrap items-center gap-2">
         <FilterMenu
-          label={t('common.filterTheRequests')}
-          clearLabel={t('ui.filterMenu.clearFilters')}
-          countLabel={(count) => t('common.countFiltersOn', { count })}
+          label={t("common.filterTheRequests")}
+          clearLabel={t("ui.filterMenu.clearFilters")}
+          countLabel={(count) => t("common.countFiltersOn", { count })}
           groups={groups}
           selected={filters}
           onChange={setFilters}
         />
 
         <Input
-          aria-label={t('common.searchTheRequests')}
+          aria-label={t("common.searchTheRequests")}
           size="sm"
           icon={SearchIcon}
           type="search"
-          placeholder={t('common.aTitleOrWhoAsked')}
+          placeholder={t("common.aTitleOrWhoAsked")}
           value={search}
           onValueChange={setSearch}
           className="w-56 max-w-full"
@@ -148,13 +148,13 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
           quiet
           size="section"
           icon={CompassIcon}
-          title={t('screens.requestsPage.requestsList.nothingMatchesThat')}
-          detail={t('screens.requestsPage.requestsList.clearAFilterOrSearchFor')}
+          title={t("screens.requestsPage.requestsList.nothingMatchesThat")}
+          detail={t("screens.requestsPage.requestsList.clearAFilterOrSearchFor")}
         />
       ) : null}
 
       <VirtualGrid
-        label={t('common.requests')}
+        label={t("common.requests")}
         count={shown.length}
         leastCardWidth={ONE_ACROSS}
         rowHeight={ROW_HEIGHT}
@@ -185,8 +185,8 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
               actions={
                 <>
                   {isAskedByMe(request, asMe) &&
-                  request.state !== 'filed' &&
-                  request.state !== 'available' ? (
+                  request.state !== "filed" &&
+                  request.state !== "available" ? (
                     <Button
                       variant="ghost"
                       size="xs"
@@ -194,14 +194,14 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                         setCancelling(request);
                       }}
                     >
-                      {t('common.cancel')}
+                      {t("common.cancel")}
                     </Button>
                   ) : null}
                   <Button
                     variant="secondary"
                     size="xs"
                     onClick={() => {
-                      if (request.state === 'available' && request.mediaId !== null) {
+                      if (request.state === "available" && request.mediaId !== null) {
                         onOpen(request.kind, request.mediaId);
 
                         return;
@@ -210,9 +210,9 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                       onAsk(askingOf(catalogueTitleOfRequest(request)));
                     }}
                   >
-                    {request.state === 'available' && request.mediaId !== null
-                      ? t('common.open')
-                      : t('common.details')}
+                    {request.state === "available" && request.mediaId !== null
+                      ? t("common.open")
+                      : t("common.details")}
                   </Button>
                 </>
               }
@@ -221,8 +221,8 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                 {isMusicRequest(request.kind) ? (
                   <MusicArtwork
                     src={request.posterUrl}
-                    label={t('common.theCoverOfTitle', { title: request.title })}
-                    shape={request.kind === 'artist' ? 'round' : 'square'}
+                    label={t("common.theCoverOfTitle", { title: request.title })}
+                    shape={request.kind === "artist" ? "round" : "square"}
                     className="w-16"
                   />
                 ) : (
@@ -260,13 +260,13 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
                       request.profileName,
                     ]
                       .filter((part) => part !== null)
-                      .join(' · ')}
+                      .join(" · ")}
                   </span>
 
                   {said === null ? null : <span className="text-xs text-muted">{said}</span>}
                   {request.refusedBecause === null ? null : (
                     <span className="break-words text-xs text-muted">
-                      {t('screens.requestsPage.requestsList.refusedRefusedBecause', {
+                      {t("screens.requestsPage.requestsList.refusedRefusedBecause", {
                         refusedBecause: translateMessage(request.refusedBecause),
                       })}
                     </span>
@@ -281,7 +281,7 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
 
                   {going === null ? null : (
                     <Progress
-                      label={t('common.howFarTitleHasDownloaded', { title: request.title })}
+                      label={t("common.howFarTitleHasDownloaded", { title: request.title })}
                       value={Math.round(going.progress * 1000) / 10}
                       showValue
                       detail={<DownloadProgressReadout progress={going} className="text-muted" />}
@@ -297,15 +297,15 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
       <AlertDialog
         title={
           cancelling === null
-            ? t('common.cancelThisRequest')
-            : t('common.cancelTitle', { title: cancelling.title })
+            ? t("common.cancelThisRequest")
+            : t("common.cancelTitle", { title: cancelling.title })
         }
         detail={
           (cancelling === null ? null : describeOthersStillWanting(askersOf(cancelling), asMe)) ??
-          t('common.itWillNotBeFetchedAnd')
+          t("common.itWillNotBeFetchedAnd")
         }
-        confirmLabel={t('common.cancelRequest')}
-        dismissLabel={t('common.keepIt')}
+        confirmLabel={t("common.cancelRequest")}
+        dismissLabel={t("common.keepIt")}
         destructive
         open={cancelling !== null}
         onOpenChange={(isOpen) => {
@@ -334,6 +334,6 @@ const RequestsList = ({ onAsk, onOpen }: RequestsListProps) => {
   );
 };
 
-RequestsList.displayName = 'RequestsList';
+RequestsList.displayName = "RequestsList";
 
 export { RequestsList };

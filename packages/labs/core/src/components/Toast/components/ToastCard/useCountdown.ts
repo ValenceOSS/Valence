@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 /** Counts down a toast's seconds, holding still while the pointer is over the toasts or the page is hidden, as the toast's own timer does. */
 const useCountdown = (seconds: number | undefined, el: HTMLElement | null) => {
@@ -6,18 +6,18 @@ const useCountdown = (seconds: number | undefined, el: HTMLElement | null) => {
   const [held, setHeld] = useState(false);
   useEffect(() => setLeft(seconds ?? 0), [seconds]);
   useEffect(() => {
-    const stack = el?.closest('.v-toaster') ?? el;
+    const stack = el?.closest(".v-toaster") ?? el;
     if (seconds === undefined || stack === null) return undefined;
     const hold = () => setHeld(true);
     const go = () => setHeld(false);
     const follow = () => setHeld(document.hidden);
-    stack.addEventListener('pointerenter', hold);
-    stack.addEventListener('pointerleave', go);
-    document.addEventListener('visibilitychange', follow);
+    stack.addEventListener("pointerenter", hold);
+    stack.addEventListener("pointerleave", go);
+    document.addEventListener("visibilitychange", follow);
     return () => {
-      stack.removeEventListener('pointerenter', hold);
-      stack.removeEventListener('pointerleave', go);
-      document.removeEventListener('visibilitychange', follow);
+      stack.removeEventListener("pointerenter", hold);
+      stack.removeEventListener("pointerleave", go);
+      document.removeEventListener("visibilitychange", follow);
     };
   }, [seconds, el]);
   useEffect(() => {

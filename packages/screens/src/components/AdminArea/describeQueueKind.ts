@@ -1,15 +1,15 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const QUEUE_KIND_LABELS: Record<string, string> = {
-  preview: t('screens.adminArea.describeQueueKind.makingAPreview'),
-  thumbnails: t('screens.adminArea.describeQueueKind.drawingScrubPreviews'),
-  fingerprint: t('screens.adminArea.describeQueueKind.comparingEpisodeAudio'),
-  creditFrames: t('screens.adminArea.describeQueueKind.lookingForTheCredits'),
-  keyframes: t('screens.adminArea.describeQueueKind.readingKeyframes'),
-  faces: t('screens.adminArea.describeQueueKind.lookingForFaces'),
-  songs: t('screens.adminArea.describeQueueKind.listeningForSongs'),
-  renditions: t('screens.adminArea.describeQueueKind.encodingVersions'),
-  downloads: t('screens.adminArea.describeQueueKind.preparingADownload'),
+  preview: t("screens.adminArea.describeQueueKind.makingAPreview"),
+  thumbnails: t("screens.adminArea.describeQueueKind.drawingScrubPreviews"),
+  fingerprint: t("screens.adminArea.describeQueueKind.comparingEpisodeAudio"),
+  creditFrames: t("screens.adminArea.describeQueueKind.lookingForTheCredits"),
+  keyframes: t("screens.adminArea.describeQueueKind.readingKeyframes"),
+  faces: t("screens.adminArea.describeQueueKind.lookingForFaces"),
+  songs: t("screens.adminArea.describeQueueKind.listeningForSongs"),
+  renditions: t("screens.adminArea.describeQueueKind.encodingVersions"),
+  downloads: t("screens.adminArea.describeQueueKind.preparingADownload"),
 };
 
 /**

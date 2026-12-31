@@ -1,11 +1,11 @@
-import { cn } from '@ValenceUI/cn';
-import type { GlassElevation, GlassPanelProps } from './GlassPanel.types';
+import { cn } from "@ValenceUI/cn";
+import type { GlassElevation, GlassPanelProps } from "./GlassPanel.types";
 
 const ELEVATION_CLASSES: Record<GlassElevation, string> = {
-  floating: 'valence-float',
-  inset: 'border border-line bg-subtle backdrop-blur-xl',
-  clear: 'valence-glass',
-  film: 'valence-glass valence-glass--film',
+  floating: "valence-float",
+  inset: "border border-line bg-subtle backdrop-blur-xl",
+  clear: "valence-glass",
+  film: "valence-glass valence-glass--film",
 };
 
 /**
@@ -23,15 +23,15 @@ const ELEVATION_CLASSES: Record<GlassElevation, string> = {
  */
 const GlassPanel = ({
   children,
-  elevation = 'floating',
-  radius = 'default',
-  as: Element = 'div',
+  elevation = "floating",
+  radius = "default",
+  as: Element = "div",
   className,
   ...rest
 }: GlassPanelProps) => (
   <Element
     className={cn(
-      radius === 'large' ? 'rounded-3xl' : 'rounded-xl',
+      radius === "large" ? "rounded-3xl" : "rounded-xl",
       ELEVATION_CLASSES[elevation],
       className,
     )}
@@ -41,6 +41,6 @@ const GlassPanel = ({
   </Element>
 );
 
-GlassPanel.displayName = 'GlassPanel';
+GlassPanel.displayName = "GlassPanel";
 
 export { GlassPanel };

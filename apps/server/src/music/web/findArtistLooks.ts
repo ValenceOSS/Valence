@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import type { MusicWeb } from './createMusicWeb';
+import { z } from "zod";
+import type { MusicWeb } from "./createMusicWeb";
 
 const ArtistsSchema = z.object({
   artists: z
     .array(
       z.object({
         idArtist: z.string().min(1),
-        strArtist: z.string().catch(''),
+        strArtist: z.string().catch(""),
         strArtistThumb: z.string().nullable().catch(null),
         strArtistFanart: z.string().nullable().catch(null),
         strMusicBrainzID: z.string().nullable().catch(null),
@@ -19,7 +19,7 @@ const ArtistsSchema = z.object({
 const VideosSchema = z.object({
   mvids: z
     .array(
-      z.object({ strTrack: z.string().catch(''), strMusicVid: z.string().nullable().catch(null) }),
+      z.object({ strTrack: z.string().catch(""), strMusicVid: z.string().nullable().catch(null) }),
     )
     .nullable()
     .catch(null),
@@ -82,12 +82,12 @@ const findArtistLooks = async (web: MusicWeb, key: string, name: string): Promis
   }
 
   const picture =
-    artist.strArtistThumb === null || artist.strArtistThumb === ''
+    artist.strArtistThumb === null || artist.strArtistThumb === ""
       ? null
       : await web.bytes(artist.strArtistThumb);
 
   const banner =
-    artist.strArtistFanart === null || artist.strArtistFanart === ''
+    artist.strArtistFanart === null || artist.strArtistFanart === ""
       ? null
       : await web.bytes(artist.strArtistFanart);
 
@@ -98,13 +98,13 @@ const findArtistLooks = async (web: MusicWeb, key: string, name: string): Promis
   const videos = (listed.success ? (listed.data.mvids ?? []) : []).flatMap((video) => {
     const youtubeId = video.strMusicVid === null ? null : youtubeIdIn(video.strMusicVid);
 
-    return youtubeId === null || video.strTrack === ''
+    return youtubeId === null || video.strTrack === ""
       ? []
       : [{ title: video.strTrack, youtubeId }];
   });
 
   const musicbrainzId =
-    artist.strMusicBrainzID === null || artist.strMusicBrainzID === ''
+    artist.strMusicBrainzID === null || artist.strMusicBrainzID === ""
       ? null
       : artist.strMusicBrainzID;
 

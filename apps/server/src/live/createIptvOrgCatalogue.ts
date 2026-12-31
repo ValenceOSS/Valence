@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import type { IptvOrgCatalogue } from '@ValenceContracts/schemas/IptvOrgCatalogue';
+import { z } from "zod";
+import type { IptvOrgCatalogue } from "@ValenceContracts/schemas/IptvOrgCatalogue";
 
-const IPTV_ORG = 'https://iptv-org.github.io';
+const IPTV_ORG = "https://iptv-org.github.io";
 
 const KEPT_FOR_MS = 24 * 60 * 60 * 1000;
 
 const WAITS_MS = 20_000;
 
 const CountriesSchema = z.array(
-  z.object({ code: z.string(), name: z.string(), flag: z.string().default('') }),
+  z.object({ code: z.string(), name: z.string(), flag: z.string().default("") }),
 );
 
 const CategoriesSchema = z.array(z.object({ id: z.string(), name: z.string() }));
@@ -40,8 +40,8 @@ const createIptvOrgCatalogue = (now: () => number = Date.now, fetcher: typeof fe
       }
 
       const [countries, categories] = await Promise.all([
-        read('/api/countries.json', CountriesSchema),
-        read('/api/categories.json', CategoriesSchema),
+        read("/api/countries.json", CountriesSchema),
+        read("/api/categories.json", CategoriesSchema),
       ]);
 
       if (countries === null || categories === null) {

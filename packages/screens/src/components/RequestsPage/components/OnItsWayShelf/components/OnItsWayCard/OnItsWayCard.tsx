@@ -1,15 +1,15 @@
-import { useRef } from 'react';
-import { useInView } from 'motion/react';
-import { useQuery } from '@tanstack/react-query';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { MediaTile } from '@ValenceLabs/core/components/MediaTile/MediaTile';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { catalogueTitleOfRequest } from '@ValenceClient/requests/catalogueTitleOfRequest';
-import { askingOf } from '@ValenceScreens/requests/askingOf';
-import { statusOfRequest } from '@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/statusOfRequest';
-import type { OnItsWayCardProps } from './OnItsWayCard.types';
+import { useRef } from "react";
+import { useInView } from "motion/react";
+import { useQuery } from "@tanstack/react-query";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { catalogueTitleOfRequest } from "@ValenceClient/requests/catalogueTitleOfRequest";
+import { askingOf } from "@ValenceScreens/requests/askingOf";
+import { statusOfRequest } from "@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/statusOfRequest";
+import type { OnItsWayCardProps } from "./OnItsWayCard.types";
 
-const NEAR = '0px 50% 0px 50%';
+const NEAR = "0px 50% 0px 50%";
 
 /**
  * One request on its way, in the row of them: an empty card of the right size until it comes near
@@ -49,7 +49,7 @@ const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) =
     <div ref={place}>
       <MediaTile
         title={request.title}
-        subtitle={request.year?.toString() ?? ''}
+        subtitle={request.year?.toString() ?? ""}
         shape="wide"
         picture={backdropUrl}
         logo={logoUrl}
@@ -64,9 +64,9 @@ const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) =
             {status.label}
           </Badge>
         }
-        label={[request.title, request.year?.toString() ?? '', status.label]
-          .filter((part) => part !== '')
-          .join(', ')}
+        label={[request.title, request.year?.toString() ?? "", status.label]
+          .filter((part) => part !== "")
+          .join(", ")}
         onPress={() => {
           onAsk(askingOf(title));
         }}
@@ -75,6 +75,6 @@ const OnItsWayCard = ({ request, going, overlayOf, onAsk }: OnItsWayCardProps) =
   );
 };
 
-OnItsWayCard.displayName = 'OnItsWayCard';
+OnItsWayCard.displayName = "OnItsWayCard";
 
 export { OnItsWayCard };

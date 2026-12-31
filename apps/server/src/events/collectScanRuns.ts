@@ -1,4 +1,4 @@
-import type { ScannedLibrary } from '@ValenceContracts/schemas/Webhook';
+import type { ScannedLibrary } from "@ValenceContracts/schemas/Webhook";
 
 type ScanRunReport = {
   libraries: ScannedLibrary[];

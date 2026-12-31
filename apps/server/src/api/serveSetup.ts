@@ -1,16 +1,16 @@
-import { randomUUID } from 'node:crypto';
-import { z } from 'zod';
-import { suggestTrustedOrigins } from '@ValenceServer/setup/suggestTrustedOrigins';
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+import { suggestTrustedOrigins } from "@ValenceServer/setup/suggestTrustedOrigins";
 import {
   setupStatusRoute,
   setupCompleteRoute,
   setupFlowFinishRoute,
-} from '@ValenceServer/routes/SetupRoute';
-import { placeholderEmailOf } from '@ValenceServer/accounts/placeholderEmailOf';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { refuse } from '@ValenceI18n/refuse';
-import { createWorkLock } from '@ValenceServer/jobs/createWorkLock';
+} from "@ValenceServer/routes/SetupRoute";
+import { placeholderEmailOf } from "@ValenceServer/accounts/placeholderEmailOf";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { refuse } from "@ValenceI18n/refuse";
+import { createWorkLock } from "@ValenceServer/jobs/createWorkLock";
 
 const SignedUpSchema = z.object({ user: z.object({ id: z.string() }) });
 
@@ -31,9 +31,9 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
     return context.json(
       {
         isComplete,
-        isFlowOpen: isComplete && (await settings.read()).setupFlow === 'open',
+        isFlowOpen: isComplete && (await settings.read()).setupFlow === "open",
         detectedOrigin,
-        isSecureContext: detectedOrigin.startsWith('https://'),
+        isSecureContext: detectedOrigin.startsWith("https://"),
         suggestedTrustedOrigins: suggestTrustedOrigins(detectedOrigin),
         isTelemetryOffByEnvironment: telemetry.isHeldOffByEnvironment,
       },
@@ -42,16 +42,16 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
   });
 
   app.openapi(setupCompleteRoute, (context) =>
-    settingUp.run('setup', async () => {
+    settingUp.run("setup", async () => {
       if ((await countUsers()) > 0) {
-        return context.json(refuse('error.setup.setupHasAlreadyBeenCompleted'), 409);
+        return context.json(refuse("error.setup.setupHasAlreadyBeenCompleted"), 409);
       }
 
       const { admin, trustedOrigins, cookieSecure, sharesUsageStatistics, language, ...asked } =
-        context.req.valid('json');
+        context.req.valid("json");
 
       if (setupCode !== undefined && !setupCode.matches(asked.setupCode)) {
-        return context.json(refuse('error.setup.thatSetupCodeIsNotRight'), 403);
+        return context.json(refuse("error.setup.thatSetupCodeIsNotRight"), 403);
       }
       const email = admin.email?.toLowerCase();
 
@@ -71,7 +71,7 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
         : null;
 
       if (signedUp === null || !signedUp.success) {
-        return context.json(refuse('error.setup.theAdministratorAccountCouldNotBe'), 400);
+        return context.json(refuse("error.setup.theAdministratorAccountCouldNotBe"), 400);
       }
 
       await setupCode?.finish?.();
@@ -91,14 +91,14 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
         trustedOrigins,
         cookieSecure,
         setupCompletedAt: new Date().toISOString(),
-        setupFlow: 'open',
+        setupFlow: "open",
         telemetryEnabled: sharesUsageStatistics,
         language,
         ...(ownerAccountId === null ? {} : { ownerAccountId }),
       });
 
       for (const cookie of created.headers.getSetCookie()) {
-        context.header('set-cookie', cookie, { append: true });
+        context.header("set-cookie", cookie, { append: true });
       }
 
       return context.json(
@@ -113,11 +113,11 @@ const serveSetup = (app: OpenAPIHono, context: AppContext): void => {
   );
 
   app.openapi(setupFlowFinishRoute, async (context) => {
-    if (!(await requires(context.req.raw.headers, 'administrator'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+    if (!(await requires(context.req.raw.headers, "administrator"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
-    await settings.write({ setupFlow: 'finished' });
+    await settings.write({ setupFlow: "finished" });
 
     return context.json({ isFlowOpen: false as const }, 200);
   });

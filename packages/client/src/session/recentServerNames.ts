@@ -1,4 +1,4 @@
-import { heldServerNames } from '@ValenceClient/session/heldServerNames';
+import { heldServerNames } from "@ValenceClient/session/heldServerNames";
 
 /**
  * What each server used before is called, where it was kept: its name on the network or its brand,

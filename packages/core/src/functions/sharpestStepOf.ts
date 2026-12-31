@@ -1,4 +1,4 @@
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
 
 type QualityStep = (typeof QUALITY_STEPS)[number];
 

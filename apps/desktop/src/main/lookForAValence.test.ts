@@ -1,34 +1,34 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   LOOK_AGAIN_EVERY_MS,
   STOP_LOOKING_AFTER_MS,
   WHERE_ONE_USUALLY_IS,
   keepLookingForAValence,
   lookForAValence,
-} from './lookForAValence';
+} from "./lookForAValence";
 
 afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('lookForAValence', () => {
-  it('finds the one running on this machine, so nobody is asked where it is', async () => {
+describe("lookForAValence", () => {
+  it("finds the one running on this machine, so nobody is asked where it is", async () => {
     const reach = vi.fn().mockResolvedValue(true);
 
     expect(await lookForAValence(reach)).toBe(WHERE_ONE_USUALLY_IS[0]);
   });
 
-  it('tries the next address where the first says nothing', async () => {
+  it("tries the next address where the first says nothing", async () => {
     const reach = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
 
     expect(await lookForAValence(reach)).toBe(WHERE_ONE_USUALLY_IS[1]);
   });
 
-  it('finds nothing where nothing is running, rather than guessing', async () => {
+  it("finds nothing where nothing is running, rather than guessing", async () => {
     expect(await lookForAValence(vi.fn().mockResolvedValue(false))).toBeNull();
   });
 
-  it('looks only at this machine, never at anybody else on the network', async () => {
+  it("looks only at this machine, never at anybody else on the network", async () => {
     const reach = vi.fn().mockResolvedValue(false);
 
     await lookForAValence(reach);
@@ -39,8 +39,8 @@ describe('lookForAValence', () => {
   });
 });
 
-describe('keepLookingForAValence', () => {
-  it('answers for somebody whose server was still starting', async () => {
+describe("keepLookingForAValence", () => {
+  it("answers for somebody whose server was still starting", async () => {
     vi.useFakeTimers();
 
     const found = vi.fn();
@@ -53,7 +53,7 @@ describe('keepLookingForAValence', () => {
     expect(found).toHaveBeenCalledWith(WHERE_ONE_USUALLY_IS[0]);
   });
 
-  it('says nothing while there is nothing to say', async () => {
+  it("says nothing while there is nothing to say", async () => {
     vi.useFakeTimers();
 
     const found = vi.fn();
@@ -65,7 +65,7 @@ describe('keepLookingForAValence', () => {
     expect(found).not.toHaveBeenCalled();
   });
 
-  it('gives up eventually, rather than asking a machine forever', async () => {
+  it("gives up eventually, rather than asking a machine forever", async () => {
     vi.useFakeTimers();
 
     const reach = vi.fn().mockResolvedValue(false);
@@ -81,7 +81,7 @@ describe('keepLookingForAValence', () => {
     expect(reach.mock.calls.length).toBe(asked);
   });
 
-  it('stops when told to, so changing server does not fight the search', async () => {
+  it("stops when told to, so changing server does not fight the search", async () => {
     vi.useFakeTimers();
 
     const found = vi.fn();
@@ -93,7 +93,7 @@ describe('keepLookingForAValence', () => {
     expect(found).not.toHaveBeenCalled();
   });
 
-  it('tells whoever asked only once, however long it keeps running', async () => {
+  it("tells whoever asked only once, however long it keeps running", async () => {
     vi.useFakeTimers();
 
     const found = vi.fn();

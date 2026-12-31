@@ -1,5 +1,5 @@
-import { ADMINISTRATOR, PERMISSIONS } from '@ValenceContracts/schemas/Permission';
-import type { GrantedPermission, PermissionGrant } from '@ValenceContracts/schemas/Permission';
+import { ADMINISTRATOR, PERMISSIONS } from "@ValenceContracts/schemas/Permission";
+import type { GrantedPermission, PermissionGrant } from "@ValenceContracts/schemas/Permission";
 
 type ResolvePermissionsOptions = {
   roles: readonly { permissions: readonly GrantedPermission[] }[];
@@ -20,7 +20,7 @@ const resolvePermissions = ({
   overrides = [],
 }: ResolvePermissionsOptions): ReadonlySet<GrantedPermission> => {
   const denied = new Set(
-    overrides.filter((grant) => grant.effect === 'deny').map((grant) => grant.permission),
+    overrides.filter((grant) => grant.effect === "deny").map((grant) => grant.permission),
   );
 
   const granted = new Set<GrantedPermission>();
@@ -32,7 +32,7 @@ const resolvePermissions = ({
   }
 
   for (const grant of overrides) {
-    if (grant.effect === 'allow') {
+    if (grant.effect === "allow") {
       granted.add(grant.permission);
     }
   }

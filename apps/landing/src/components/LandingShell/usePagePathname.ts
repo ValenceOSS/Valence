@@ -1,6 +1,6 @@
-import { useContext } from 'react';
-import { useRouterState } from '@tanstack/react-router';
-import { PagePathnameContext } from '@ValenceLanding/components/LandingShell/PagePathnameContext';
+import { useContext } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { PagePathnameContext } from "@ValenceLanding/components/LandingShell/PagePathnameContext";
 
 /**
  * The address a page was drawn for. While a page is fading out the router has already moved on, so

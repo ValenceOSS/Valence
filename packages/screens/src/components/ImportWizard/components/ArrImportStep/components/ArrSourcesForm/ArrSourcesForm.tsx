@@ -1,28 +1,28 @@
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { ARR_IMPORT_SOURCE_NAMES } from '@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES';
-import { ARR_IMPORT_SOURCE_KINDS } from '@ValenceContracts/schemas/ArrImport';
-import { t } from '@ValenceI18n/t';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import type { ArrSourcesFormProps } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrSourcesForm/ArrSourcesForm.types';
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Bin as BinFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ARR_IMPORT_SOURCE_NAMES } from "@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES";
+import { ARR_IMPORT_SOURCE_KINDS } from "@ValenceContracts/schemas/ArrImport";
+import { t } from "@ValenceI18n/t";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import type { ArrSourcesFormProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrSourcesForm/ArrSourcesForm.types";
 
 const USUAL_ADDRESSES = {
-  radarr: 'http://radarr:7878',
-  sonarr: 'http://sonarr:8989',
-  lidarr: 'http://lidarr:8686',
-  prowlarr: 'http://prowlarr:9696',
-  overseerr: 'http://overseerr:5055',
-  jellyseerr: 'http://jellyseerr:5055',
+  radarr: "http://radarr:7878",
+  sonarr: "http://sonarr:8989",
+  lidarr: "http://lidarr:8686",
+  prowlarr: "http://prowlarr:9696",
+  overseerr: "http://overseerr:5055",
+  jellyseerr: "http://jellyseerr:5055",
 } as const;
 
 const SEERR_KINDS = [
-  { id: 'overseerr', label: ARR_IMPORT_SOURCE_NAMES.overseerr },
-  { id: 'jellyseerr', label: ARR_IMPORT_SOURCE_NAMES.jellyseerr },
+  { id: "overseerr", label: ARR_IMPORT_SOURCE_NAMES.overseerr },
+  { id: "jellyseerr", label: ARR_IMPORT_SOURCE_NAMES.jellyseerr },
 ] as const;
 
 /**
@@ -40,7 +40,7 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
   <div className="flex flex-col gap-4">
     {rows.map((row, index) => {
       const name = ARR_IMPORT_SOURCE_NAMES[row.kind];
-      const isSeerr = row.kind === 'overseerr' || row.kind === 'jellyseerr';
+      const isSeerr = row.kind === "overseerr" || row.kind === "jellyseerr";
       const isExtra = rows.findIndex((other) => other.kind === row.kind) !== index;
 
       return (
@@ -48,11 +48,11 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
           <div className="flex flex-wrap items-center justify-between gap-2">
             {isSeerr ? (
               <ToggleGroup
-                label={t('screens.importWizard.arrImportStep.whichRequestApp')}
+                label={t("screens.importWizard.arrImportStep.whichRequestApp")}
                 value={row.kind}
                 disabled={isDisabled}
                 onValueChange={(kind) => {
-                  onChange(row.id, { kind: kind === 'jellyseerr' ? 'jellyseerr' : 'overseerr' });
+                  onChange(row.id, { kind: kind === "jellyseerr" ? "jellyseerr" : "overseerr" });
                 }}
               >
                 {SEERR_KINDS.map((one) => (
@@ -73,13 +73,13 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
                   onRemove(row.id);
                 }}
               >
-                {t('common.forgetName', { name })}
+                {t("common.forgetName", { name })}
               </Button>
             ) : null}
           </div>
 
           <div className="grid gap-2 sm:grid-cols-2">
-            <Field label={t('screens.importWizard.arrImportStep.nameAddress', { name })}>
+            <Field label={t("screens.importWizard.arrImportStep.nameAddress", { name })}>
               <Input
                 type="url"
                 autoComplete="url"
@@ -91,7 +91,7 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
                 }}
               />
             </Field>
-            <Field label={t('screens.importWizard.arrImportStep.nameApiKey', { name })}>
+            <Field label={t("screens.importWizard.arrImportStep.nameApiKey", { name })}>
               <Input
                 type="password"
                 autoComplete="new-password"
@@ -108,7 +108,7 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
     })}
 
     <GroupedMenu
-      label={t('screens.importWizard.arrImportStep.addAnotherApp')}
+      label={t("screens.importWizard.arrImportStep.addAnotherApp")}
       icon={PlusIcon}
       variant="secondary"
       align="start"
@@ -116,7 +116,7 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
       className="self-start"
       groups={[
         {
-          items: ARR_IMPORT_SOURCE_KINDS.filter((kind) => kind !== 'jellyseerr').map((kind) => ({
+          items: ARR_IMPORT_SOURCE_KINDS.filter((kind) => kind !== "jellyseerr").map((kind) => ({
             id: kind,
             label: ARR_IMPORT_SOURCE_NAMES[kind],
             onChoose: () => {
@@ -126,11 +126,11 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
         },
       ]}
     >
-      {t('screens.importWizard.arrImportStep.addAnotherApp')}
+      {t("screens.importWizard.arrImportStep.addAnotherApp")}
     </GroupedMenu>
   </div>
 );
 
-ArrSourcesForm.displayName = 'ArrSourcesForm';
+ArrSourcesForm.displayName = "ArrSourcesForm";
 
 export { ArrSourcesForm };

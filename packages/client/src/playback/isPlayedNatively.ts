@@ -1,4 +1,4 @@
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 /**
  * Whether the media element plays a file by itself, as the profile it gave says, so a file sent as

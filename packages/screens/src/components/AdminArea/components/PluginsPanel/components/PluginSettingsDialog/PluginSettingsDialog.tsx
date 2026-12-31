@@ -1,22 +1,22 @@
-import { useEffect, useState } from 'react';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { changePlugin } from '@ValenceClient/plugins/changePlugin';
-import { CopyableAddress } from '@ValenceScreens/components/CopyableAddress/CopyableAddress';
-import type { PluginSettingsDialogProps } from './PluginSettingsDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { changePlugin } from "@ValenceClient/plugins/changePlugin";
+import { CopyableAddress } from "@ValenceScreens/components/CopyableAddress/CopyableAddress";
+import type { PluginSettingsDialogProps } from "./PluginSettingsDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A plugin's settings, such as the keys it signs in to another service with. A secret is never shown
@@ -44,13 +44,13 @@ const PluginSettingsDialog = ({
       Object.fromEntries(
         (plugin?.settings ?? []).map((setting) => [
           setting.id,
-          setting.kind === 'toggle'
+          setting.kind === "toggle"
             ? setting.value === true
-            : setting.kind === 'secret'
-              ? ''
-              : typeof setting.value === 'string' || typeof setting.value === 'number'
+            : setting.kind === "secret"
+              ? ""
+              : typeof setting.value === "string" || typeof setting.value === "number"
                 ? String(setting.value)
-                : '',
+                : "",
         ]),
       ),
     );
@@ -58,7 +58,7 @@ const PluginSettingsDialog = ({
 
   return (
     <Dialog
-      label={t('screens.pluginsPanel.pluginSettingsDialog.pluginSettings')}
+      label={t("screens.pluginsPanel.pluginSettingsDialog.pluginSettings")}
       open={plugin !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -68,27 +68,27 @@ const PluginSettingsDialog = ({
     >
       {plugin === null ? null : (
         <>
-          <DialogHeader closeLabel={t('common.close')}>
-            <DialogTitle>{t('common.nameSettings', { name: plugin.name })}</DialogTitle>
+          <DialogHeader closeLabel={t("common.close")}>
+            <DialogTitle>{t("common.nameSettings", { name: plugin.name })}</DialogTitle>
           </DialogHeader>
 
           <Form
-            aria-label={t('common.nameSettings', { name: plugin.name })}
+            aria-label={t("common.nameSettings", { name: plugin.name })}
             className="contents"
             onSubmit={(event) => {
               event.preventDefault();
 
               const settings = Object.fromEntries(
                 plugin.settings
-                  .filter((setting) => setting.kind !== 'secret' || values[setting.id] !== '')
+                  .filter((setting) => setting.kind !== "secret" || values[setting.id] !== "")
                   .map((setting) => {
-                    const value = values[setting.id] ?? '';
+                    const value = values[setting.id] ?? "";
 
                     return [
                       setting.id,
-                      (setting.kind === 'number' || setting.kind === 'select') && value === ''
+                      (setting.kind === "number" || setting.kind === "select") && value === ""
                         ? null
-                        : setting.kind === 'number'
+                        : setting.kind === "number"
                           ? Number(value)
                           : value,
                     ];
@@ -100,7 +100,7 @@ const PluginSettingsDialog = ({
               void changePlugin(plugin.id, { settings })
                 .then(() => {
                   worked(
-                    t('screens.pluginsPanel.pluginSettingsDialog.savedNameSSettings', {
+                    t("screens.pluginsPanel.pluginSettingsDialog.savedNameSSettings", {
                       name: plugin.name,
                     }),
                   );
@@ -117,11 +117,11 @@ const PluginSettingsDialog = ({
             <DialogContent>
               <div className="flex flex-col gap-4">
                 {redirectUri === null ||
-                !plugin.permissions.some((permission) => permission.kind === 'accounts') ? null : (
+                !plugin.permissions.some((permission) => permission.kind === "accounts") ? null : (
                   <CopyableAddress
-                    title={t('screens.pluginsPanel.pluginSettingsDialog.redirectAddress')}
+                    title={t("screens.pluginsPanel.pluginSettingsDialog.redirectAddress")}
                     detail={t(
-                      'screens.pluginsPanel.pluginSettingsDialog.giveThisToEachServiceWhen',
+                      "screens.pluginsPanel.pluginSettingsDialog.giveThisToEachServiceWhen",
                     )}
                     address={redirectUri}
                   />
@@ -132,7 +132,7 @@ const PluginSettingsDialog = ({
                     key={hook.id}
                     title={hook.title}
                     detail={t(
-                      'screens.pluginsPanel.pluginSettingsDialog.giveThisWebhookAddressToThe',
+                      "screens.pluginsPanel.pluginSettingsDialog.giveThisWebhookAddressToThe",
                     )}
                     address={hook.url}
                   />
@@ -144,14 +144,14 @@ const PluginSettingsDialog = ({
                     setting.link === null ? null : (
                       <Link
                         href={setting.link.url}
-                        newTabText={t('common.opensInANewTab')}
+                        newTabText={t("common.opensInANewTab")}
                         className="self-start text-xs"
                       >
                         {setting.link.label}
                       </Link>
                     );
 
-                  if (setting.kind === 'select') {
+                  if (setting.kind === "select") {
                     return (
                       <div key={setting.id} className="flex flex-col gap-1">
                         <Field
@@ -159,13 +159,13 @@ const PluginSettingsDialog = ({
                           {...(setting.help === null ? {} : { description: setting.help })}
                         >
                           <Select
-                            value={typeof value === 'string' ? value : ''}
+                            value={typeof value === "string" ? value : ""}
                             onValueChange={(next) => {
-                              setValues((was) => ({ ...was, [setting.id]: next ?? '' }));
+                              setValues((was) => ({ ...was, [setting.id]: next ?? "" }));
                             }}
                           >
                             <SelectItem value="">
-                              {t('screens.pluginsPanel.pluginSettingsDialog.notChosen')}
+                              {t("screens.pluginsPanel.pluginSettingsDialog.notChosen")}
                             </SelectItem>
                             {setting.options.map((option) => (
                               <SelectItem key={option.value} value={option.value}>
@@ -181,27 +181,27 @@ const PluginSettingsDialog = ({
                   }
 
                   const limits =
-                    setting.kind !== 'number'
+                    setting.kind !== "number"
                       ? null
                       : setting.min !== null && setting.max !== null
-                        ? t('screens.pluginsPanel.pluginSettingsDialog.fromMinToMax', {
+                        ? t("screens.pluginsPanel.pluginSettingsDialog.fromMinToMax", {
                             min: String(setting.min),
                             max: String(setting.max),
                           })
                         : setting.min !== null
-                          ? t('screens.pluginsPanel.pluginSettingsDialog.minOrMore', {
+                          ? t("screens.pluginsPanel.pluginSettingsDialog.minOrMore", {
                               min: String(setting.min),
                             })
                           : setting.max !== null
-                            ? t('screens.pluginsPanel.pluginSettingsDialog.maxOrLess', {
+                            ? t("screens.pluginsPanel.pluginSettingsDialog.maxOrLess", {
                                 max: String(setting.max),
                               })
                             : null;
                   const description = [setting.help, limits]
                     .filter((part) => part !== null)
-                    .join(' ');
+                    .join(" ");
 
-                  return setting.kind === 'toggle' ? (
+                  return setting.kind === "toggle" ? (
                     <div key={setting.id} className="flex flex-col gap-1">
                       <Switch
                         label={setting.label}
@@ -216,31 +216,31 @@ const PluginSettingsDialog = ({
                     </div>
                   ) : (
                     <div key={setting.id} className="flex flex-col gap-1">
-                      <Field label={setting.label} {...(description === '' ? {} : { description })}>
+                      <Field label={setting.label} {...(description === "" ? {} : { description })}>
                         <Input
                           type={
-                            setting.kind === 'secret'
-                              ? 'password'
-                              : setting.kind === 'number'
-                                ? 'number'
-                                : setting.kind === 'address'
-                                  ? 'url'
-                                  : 'text'
+                            setting.kind === "secret"
+                              ? "password"
+                              : setting.kind === "number"
+                                ? "number"
+                                : setting.kind === "address"
+                                  ? "url"
+                                  : "text"
                           }
-                          {...(setting.kind === 'number' ? { inputMode: 'decimal' as const } : {})}
-                          autoComplete={setting.kind === 'secret' ? 'new-password' : 'off'}
-                          value={typeof value === 'string' ? value : ''}
-                          {...(setting.kind === 'secret' && setting.isSet
+                          {...(setting.kind === "number" ? { inputMode: "decimal" as const } : {})}
+                          autoComplete={setting.kind === "secret" ? "new-password" : "off"}
+                          value={typeof value === "string" ? value : ""}
+                          {...(setting.kind === "secret" && setting.isSet
                             ? {
                                 placeholder: t(
-                                  'screens.pluginsPanel.pluginSettingsDialog.savedTypeToReplaceIt',
+                                  "screens.pluginsPanel.pluginSettingsDialog.savedTypeToReplaceIt",
                                 ),
                               }
                             : {})}
-                          {...(setting.kind === 'address'
+                          {...(setting.kind === "address"
                             ? {
                                 placeholder: t(
-                                  'screens.pluginsPanel.pluginSettingsDialog.anAddressOnYourNetwork',
+                                  "screens.pluginsPanel.pluginSettingsDialog.anAddressOnYourNetwork",
                                 ),
                               }
                             : {})}
@@ -258,9 +258,9 @@ const PluginSettingsDialog = ({
             </DialogContent>
 
             <DialogFooter
-              dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+              dismiss={{ label: t("common.cancel"), onChoose: onClose }}
               confirm={{
-                label: t('common.save'),
+                label: t("common.save"),
                 loading: isSaving,
                 submit: true,
               }}
@@ -272,6 +272,6 @@ const PluginSettingsDialog = ({
   );
 };
 
-PluginSettingsDialog.displayName = 'PluginSettingsDialog';
+PluginSettingsDialog.displayName = "PluginSettingsDialog";
 
 export { PluginSettingsDialog };

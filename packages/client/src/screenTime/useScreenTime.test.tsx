@@ -1,16 +1,16 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, renderHook, waitFor } from '@testing-library/react';
-import { createElement } from 'react';
-import type { ReactNode } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
-import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
-import { useScreenTime } from './useScreenTime';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, renderHook, waitFor } from "@testing-library/react";
+import { createElement } from "react";
+import type { ReactNode } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
+import { screenTimeQueries } from "@ValenceClient/query/screenTimeQueries";
+import { useScreenTime } from "./useScreenTime";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 
 const standing = (changes: Partial<ScreenTimeStanding> = {}): ScreenTimeStanding => ({
-  state: 'counting',
+  state: "counting",
   allowanceSeconds: 3600,
   usedSeconds: 600,
   leftSeconds: 3000,
@@ -28,15 +28,15 @@ const wrapper = ({ children }: { children: ReactNode }) =>
 beforeEach(() => {
   cache = new QueryClient();
   fetchMock.mockReset().mockResolvedValue(Response.json(standing()));
-  vi.stubGlobal('fetch', fetchMock);
+  vi.stubGlobal("fetch", fetchMock);
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('useScreenTime', () => {
-  it('says how many minutes are left while they run down', async () => {
+describe("useScreenTime", () => {
+  it("says how many minutes are left while they run down", async () => {
     const { result } = renderHook(() => useScreenTime(true), { wrapper });
 
     await waitFor(() => {
@@ -46,7 +46,7 @@ describe('useScreenTime', () => {
     expect(result.current.isRunningLow).toBe(false);
   });
 
-  it('is settling until the first answer comes, so nothing shows behind a cover about to fall', async () => {
+  it("is settling until the first answer comes, so nothing shows behind a cover about to fall", async () => {
     const { result } = renderHook(() => useScreenTime(true), { wrapper });
 
     expect(result.current.isSettling).toBe(true);
@@ -56,8 +56,8 @@ describe('useScreenTime', () => {
     });
   });
 
-  it('stops settling when the server cannot be asked, keeping nobody out', async () => {
-    fetchMock.mockRejectedValue(new TypeError('offline'));
+  it("stops settling when the server cannot be asked, keeping nobody out", async () => {
+    fetchMock.mockRejectedValue(new TypeError("offline"));
 
     const { result } = renderHook(() => useScreenTime(true), { wrapper });
 
@@ -67,8 +67,8 @@ describe('useScreenTime', () => {
     expect(result.current.isLockedOut).toBe(false);
   });
 
-  it('stays settled while asking again after the server could not be asked', async () => {
-    fetchMock.mockRejectedValue(new TypeError('offline'));
+  it("stays settled while asking again after the server could not be asked", async () => {
+    fetchMock.mockRejectedValue(new TypeError("offline"));
 
     const { result } = renderHook(() => useScreenTime(true), { wrapper });
 
@@ -88,8 +88,8 @@ describe('useScreenTime', () => {
     expect(result.current.isSettling).toBe(false);
   });
 
-  it('keeps the profile out once its time is up', async () => {
-    fetchMock.mockResolvedValue(Response.json(standing({ state: 'up', leftSeconds: 0 })));
+  it("keeps the profile out once its time is up", async () => {
+    fetchMock.mockResolvedValue(Response.json(standing({ state: "up", leftSeconds: 0 })));
 
     const { result } = renderHook(() => useScreenTime(true), { wrapper });
 
@@ -99,7 +99,7 @@ describe('useScreenTime', () => {
     expect(result.current.minutesLeft).toBeNull();
   });
 
-  it('asks nothing, and keeps nobody out, until somebody is watching', () => {
+  it("asks nothing, and keeps nobody out, until somebody is watching", () => {
     const { result } = renderHook(() => useScreenTime(false), { wrapper });
 
     expect(fetchMock).not.toHaveBeenCalled();
@@ -107,9 +107,9 @@ describe('useScreenTime', () => {
     expect(result.current.isSettling).toBe(false);
   });
 
-  it('keeps nobody out where the server does not keep screen time', async () => {
+  it("keeps nobody out where the server does not keep screen time", async () => {
     fetchMock.mockResolvedValue(
-      Response.json({ error: 'No', code: 'x', values: {} }, { status: 404 }),
+      Response.json({ error: "No", code: "x", values: {} }, { status: 404 }),
     );
 
     const { result } = renderHook(() => useScreenTime(true), { wrapper });
@@ -120,7 +120,7 @@ describe('useScreenTime', () => {
     expect(result.current.isLockedOut).toBe(false);
   });
 
-  it('warns once as the last five minutes begin, and not on opening with fewer left', async () => {
+  it("warns once as the last five minutes begin, and not on opening with fewer left", async () => {
     const onRunningLow = vi.fn();
     const { result } = renderHook(() => useScreenTime(true, onRunningLow), { wrapper });
 

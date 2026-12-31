@@ -1,6 +1,6 @@
-import type { Language } from '@ValenceI18n/LANGUAGES';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { LANGUAGE_CHOICE_KEY } from './LANGUAGE_CHOICE_KEY';
+import type { Language } from "@ValenceI18n/LANGUAGES";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { LANGUAGE_CHOICE_KEY } from "./LANGUAGE_CHOICE_KEY";
 
 /**
  * Keeps a language somebody chose for this device, or forgets the choice so the device's own

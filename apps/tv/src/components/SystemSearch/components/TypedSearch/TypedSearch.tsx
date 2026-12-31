@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
-import { TextField } from '@ValenceTv/components/TextField/TextField';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { SystemSearchProps } from '@ValenceTv/components/SystemSearch/SystemSearch.types';
+import { StyleSheet, View } from "react-native";
+import { TextField } from "@ValenceTv/components/TextField/TextField";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { SystemSearchProps } from "@ValenceTv/components/SystemSearch/SystemSearch.types";
 
 /**
  * Search where the television has no search screen of its own for an app to put its results in, as
@@ -20,7 +20,7 @@ const TypedSearch = ({
   onChangeText,
   onResultsLayout,
   children,
-}: Omit<SystemSearchProps, 'upTo'>) => (
+}: Omit<SystemSearchProps, "upTo">) => (
   <View style={styles.page}>
     <View style={styles.box}>
       <TextField
@@ -51,6 +51,6 @@ const styles = StyleSheet.create({
   box: { paddingHorizontal: tokens.space.edge, paddingTop: tokens.space.edge },
 });
 
-TypedSearch.displayName = 'TypedSearch';
+TypedSearch.displayName = "TypedSearch";
 
 export { TypedSearch };

@@ -1,4 +1,4 @@
-import { pageCovers } from '@ValenceLabs/core/functions/pageCovers';
+import { pageCovers } from "@ValenceLabs/core/functions/pageCovers";
 
 /** Forgets everything standing over the page, for a test that would otherwise inherit the last one. */
 const forgetPageCovers = (): void => {

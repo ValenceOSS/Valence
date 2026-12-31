@@ -1,6 +1,6 @@
-import { nameOfSource } from './nameOfSource';
-import { troubleFromStatus } from './troubleFromStatus';
-import { troubleWatch } from './troubleWatch';
+import { nameOfSource } from "./nameOfSource";
+import { troubleFromStatus } from "./troubleFromStatus";
+import { troubleWatch } from "./troubleWatch";
 
 /**
  * Tells whoever is listening that a site answered with trouble, where its status means trouble

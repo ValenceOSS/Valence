@@ -1,13 +1,13 @@
-import { and, desc, eq, inArray, isNull, lt, ne, or, sql } from 'drizzle-orm';
-import { CastMemberSchema } from '@ValenceContracts/schemas/Library';
-import { upsert } from '@ValenceDatabase/upsert';
-import { heldOnThisServer } from '@ValenceServer/visibility/heldOnThisServer';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { library, mediaItem, mediaOnScreen } from '#dialect/Schema';
-import { HeldAppearancesSchema, HeldSongsSchema } from './HeldOnScreen';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { CastMember } from '@ValenceContracts/schemas/Library';
-import type { HeldAppearances, HeldSongs } from './HeldOnScreen';
+import { and, desc, eq, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
+import { CastMemberSchema } from "@ValenceContracts/schemas/Library";
+import { upsert } from "@ValenceDatabase/upsert";
+import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { library, mediaItem, mediaOnScreen } from "#dialect/Schema";
+import { HeldAppearancesSchema, HeldSongsSchema } from "./HeldOnScreen";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { CastMember } from "@ValenceContracts/schemas/Library";
+import type { HeldAppearances, HeldSongs } from "./HeldOnScreen";
 
 const CastSchema = CastMemberSchema.array().catch([]);
 
@@ -36,7 +36,7 @@ type OnScreenStore = {
   ) => Promise<{ cast: CastMember[]; faces: HeldAppearances; songs: HeldSongs } | null>;
   keepFaces: (mediaId: string, foundIn: string, faces: HeldAppearances) => Promise<void>;
   keepSongs: (mediaId: string, foundIn: string, songs: HeldSongs) => Promise<void>;
-  putOff: (mediaId: string, foundIn: string, kind: 'faces' | 'songs') => Promise<void>;
+  putOff: (mediaId: string, foundIn: string, kind: "faces" | "songs") => Promise<void>;
 };
 
 /**
@@ -100,7 +100,7 @@ const createOnScreenStore = (db: AnyValenceDatabase): OnScreenStore => {
         .leftJoin(mediaOnScreen, eq(mediaOnScreen.mediaItemId, mediaItem.id))
         .where(
           and(
-            inArray(library.kind, ['movies', 'shows', 'anime']),
+            inArray(library.kind, ["movies", "shows", "anime"]),
             heldOnThisServer(),
             isNull(mediaItem.extraKind),
             isStillThere(),
@@ -180,7 +180,7 @@ const createOnScreenStore = (db: AnyValenceDatabase): OnScreenStore => {
     putOff: (mediaId, foundIn, kind) => {
       const again = new Date(Date.now() + TRIES_AGAIN_AFTER_MS);
       const set =
-        kind === 'faces'
+        kind === "faces"
           ? { faces: [], facesOf: foundIn, facesAgainAfter: again }
           : { songs: [], songsOf: foundIn, songsAgainAfter: again };
 

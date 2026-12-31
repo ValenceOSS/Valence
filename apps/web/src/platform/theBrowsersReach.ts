@@ -1,4 +1,4 @@
-import type { Reachability } from '@ValenceClient/platform/Platform.types';
+import type { Reachability } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Whether a browser thinks it can reach anything at all.
@@ -25,12 +25,12 @@ const theBrowsersReach = (): Reachability => ({
       listener(false);
     };
 
-    window.addEventListener('online', wentUp);
-    window.addEventListener('offline', wentDown);
+    window.addEventListener("online", wentUp);
+    window.addEventListener("offline", wentDown);
 
     return () => {
-      window.removeEventListener('online', wentUp);
-      window.removeEventListener('offline', wentDown);
+      window.removeEventListener("online", wentUp);
+      window.removeEventListener("offline", wentDown);
     };
   },
 });

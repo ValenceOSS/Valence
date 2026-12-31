@@ -1,20 +1,20 @@
-import { t } from '@ValenceI18n/t';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { DOINGS } from '@ValenceLabs/screens/admin/DOINGS';
-import type { Happening } from '@ValenceLabs/screens/admin/Happening.types';
-import { STATES } from '@ValenceLabs/screens/admin/STATES';
-import './admin.css';
+import { t } from "@ValenceI18n/t";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { DOINGS } from "@ValenceLabs/screens/admin/DOINGS";
+import type { Happening } from "@ValenceLabs/screens/admin/Happening.types";
+import { STATES } from "@ValenceLabs/screens/admin/STATES";
+import "./admin.css";
 
 const ActivityCard = ({ activity }: { activity: readonly Happening[] }) => {
   const columns: DataTableColumn<Happening>[] = [
     {
-      accessorKey: 'who',
-      header: t('screens.webhookFields.webhookPanes.who'),
+      accessorKey: "who",
+      header: t("screens.webhookFields.webhookPanes.who"),
       size: 190,
       cell: ({ row }) => (
         <span className="sa-who">
@@ -24,8 +24,8 @@ const ActivityCard = ({ activity }: { activity: readonly Happening[] }) => {
       ),
     },
     {
-      accessorKey: 'title',
-      header: t('screens.adminArea.overviewPanel.whatIsOn'),
+      accessorKey: "title",
+      header: t("screens.adminArea.overviewPanel.whatIsOn"),
       size: 260,
       meta: { fills: true },
       cell: ({ row }) => (
@@ -35,43 +35,43 @@ const ActivityCard = ({ activity }: { activity: readonly Happening[] }) => {
       ),
     },
     {
-      accessorKey: 'device',
-      header: t('common.device'),
+      accessorKey: "device",
+      header: t("common.device"),
       size: 170,
       meta: { hidesOnPhones: true },
     },
     {
-      accessorKey: 'state',
-      header: t('common.status'),
+      accessorKey: "state",
+      header: t("common.status"),
       size: 200,
       cell: ({ row }) => {
         const state = STATES[row.original.state];
         return (
-          <Badge tone={state.tone} shine={state.tone === 'working'} soft>
+          <Badge tone={state.tone} shine={state.tone === "working"} soft>
             {t(state.words)}
           </Badge>
         );
       },
     },
     {
-      accessorKey: 'when',
-      header: t('screens.observabilityPage.jobHistory.when'),
+      accessorKey: "when",
+      header: t("screens.observabilityPage.jobHistory.when"),
       size: 140,
       meta: { end: true },
     },
   ];
   return (
     <Card
-      title={t('labsScreens.admin.recentActivity')}
+      title={t("labsScreens.admin.recentActivity")}
       actions={
         <Button variant="ghost" size="xs">
-          {t('common.seeAll')}
+          {t("common.seeAll")}
         </Button>
       }
       padding="none"
     >
       <DataTable
-        label={t('labsScreens.admin.recentActivity')}
+        label={t("labsScreens.admin.recentActivity")}
         columns={columns}
         rows={[...activity]}
         getRowId={(row) => row.id}
@@ -80,6 +80,6 @@ const ActivityCard = ({ activity }: { activity: readonly Happening[] }) => {
     </Card>
   );
 };
-ActivityCard.displayName = 'ActivityCard';
+ActivityCard.displayName = "ActivityCard";
 
 export { ActivityCard };

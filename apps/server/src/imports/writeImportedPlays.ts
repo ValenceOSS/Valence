@@ -1,7 +1,7 @@
-import { randomUUID } from 'node:crypto';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { watchHistory } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { randomUUID } from "node:crypto";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { watchHistory } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 type ImportedPlay = {
   profileId: string;

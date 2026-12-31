@@ -1,5 +1,5 @@
-import type { Job } from '@ValenceClient/admin/fetchAdmin';
-import type { RunningProgress } from './RunningWorkDialog.types';
+import type { Job } from "@ValenceClient/admin/fetchAdmin";
+import type { RunningProgress } from "./RunningWorkDialog.types";
 
 type WorkTally = { running: number; waiting: number; notYetQueued: number };
 
@@ -12,8 +12,8 @@ type WorkTally = { running: number; waiting: number; notYetQueued: number };
  * @returns How many are running, how many wait in the queue, and how many have not been queued yet.
  */
 const tallyWork = (progress: readonly RunningProgress[], tasks: readonly Job[]): WorkTally => {
-  const running = tasks.filter((task) => task.state === 'running').length;
-  const waiting = tasks.filter((task) => task.state === 'queued').length;
+  const running = tasks.filter((task) => task.state === "running").length;
+  const waiting = tasks.filter((task) => task.state === "queued").length;
 
   const remaining = progress.reduce(
     (sum, entry) =>

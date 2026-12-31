@@ -1,6 +1,6 @@
-import type { SegmentCandidate, SegmentProvider } from './SegmentProvider';
-import type { HeldSegment } from './HeldSegment';
-import { segmentsFromChapters } from './segmentsFromChapters';
+import type { SegmentCandidate, SegmentProvider } from "./SegmentProvider";
+import type { HeldSegment } from "./HeldSegment";
+import { segmentsFromChapters } from "./segmentsFromChapters";
 
 /**
  * Finds intros, recaps, credits and previews in the chapters each file names for them, file by file
@@ -10,7 +10,7 @@ import { segmentsFromChapters } from './segmentsFromChapters';
  * @returns The segment provider.
  */
 const createChapterSegmentProvider = (): SegmentProvider => ({
-  name: 'chapters',
+  name: "chapters",
 
   detect: (group: SegmentCandidate[], onItemDone?: () => void) => {
     const found = new Map<string, HeldSegment[]>();

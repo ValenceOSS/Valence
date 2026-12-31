@@ -1,10 +1,10 @@
-import { useLayoutEffect } from 'react';
-import { GestureStateManager, usePanGesture } from 'react-native-gesture-handler';
-import { ReduceMotion, useSharedValue, withSpring } from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
-import { SWIPING_BACK } from '@ValenceMobile/components/APageStack/SWIPING_BACK';
-import { shareOf } from '@ValenceMobile/components/APageStack/shareOf';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
+import { useLayoutEffect } from "react";
+import { GestureStateManager, usePanGesture } from "react-native-gesture-handler";
+import { ReduceMotion, useSharedValue, withSpring } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
+import { SWIPING_BACK } from "@ValenceMobile/components/APageStack/SWIPING_BACK";
+import { shareOf } from "@ValenceMobile/components/APageStack/shareOf";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
 
 const HOME = { ...SPRINGS.liquid, overshootClamping: true, reduceMotion: ReduceMotion.Never };
 
@@ -34,10 +34,10 @@ const useSwipeBack = (isOn: boolean, wide: number, onBack: () => void) => {
   }, [isOn, canSwipe]);
 
   const swipe = usePanGesture({
-    testID: 'swipeBackHere',
+    testID: "swipeBackHere",
     manualActivation: true,
     onTouchesDown: (event) => {
-      'worklet';
+      "worklet";
       const touch = event.changedTouches[0];
 
       if (touch !== undefined && event.allTouches.length === 1) {
@@ -46,7 +46,7 @@ const useSwipeBack = (isOn: boolean, wide: number, onBack: () => void) => {
       }
     },
     onTouchesMove: (event) => {
-      'worklet';
+      "worklet";
       const touch = event.allTouches[0];
 
       if (touch === undefined) {
@@ -67,11 +67,11 @@ const useSwipeBack = (isOn: boolean, wide: number, onBack: () => void) => {
       }
     },
     onUpdate: (event) => {
-      'worklet';
+      "worklet";
       pulled.set(Math.max(event.translationX, 0));
     },
     onDeactivate: (event) => {
-      'worklet';
+      "worklet";
       const isGoing =
         !event.canceled &&
         (shareOf(event.translationX, wide) > SWIPING_BACK.goesPast ||
@@ -79,7 +79,7 @@ const useSwipeBack = (isOn: boolean, wide: number, onBack: () => void) => {
 
       pulled.set(
         withSpring(isGoing ? wide : 0, { ...HOME, velocity: event.velocityX }, (isThere) => {
-          'worklet';
+          "worklet";
 
           if (isGoing && isThere === true && canSwipe.get()) {
             scheduleOnRN(onBack);

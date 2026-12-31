@@ -1,9 +1,9 @@
-import { readFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
-import { PICTURE_FOLDERS } from './PICTURE_FOLDERS';
-import { MOVING_FACE_TYPES } from './MOVING_FACE_TYPES';
-import { framedNameOf } from './framedNameOf';
-import { processedNameOf } from './processedNameOf';
+import { readFile } from "node:fs/promises";
+import { extname, join } from "node:path";
+import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
+import { MOVING_FACE_TYPES } from "./MOVING_FACE_TYPES";
+import { framedNameOf } from "./framedNameOf";
+import { processedNameOf } from "./processedNameOf";
 
 /**
  * Reads a picture a face is shown with, never the upload it was made from: the square its frame
@@ -36,7 +36,7 @@ const readFace = async (
     ),
   ).catch(() => null);
 
-  return body === null ? null : { body, contentType: 'image/webp' };
+  return body === null ? null : { body, contentType: "image/webp" };
 };
 
 export { readFace };

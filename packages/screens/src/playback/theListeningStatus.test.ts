@@ -1,15 +1,15 @@
-import { describe, expect, it } from 'vitest';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
-import { theListeningStatus } from './theListeningStatus';
+import { describe, expect, it } from "vitest";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
+import { theListeningStatus } from "./theListeningStatus";
 
 const NOW = 1_755_000_000_000;
 
-describe('theListeningStatus', () => {
-  it('says a track, who made it and the whole of it, from where it has got to', () => {
+describe("theListeningStatus", () => {
+  it("says a track, who made it and the whole of it, from where it has got to", () => {
     expect(
       theListeningStatus({
-        title: 'A Song',
-        artists: ['A Band'],
+        title: "A Song",
+        artists: ["A Band"],
         durationSeconds: 200,
         positionSeconds: 50,
         isPlaying: true,
@@ -20,20 +20,20 @@ describe('theListeningStatus', () => {
         now: NOW,
       }),
     ).toMatchObject({
-      kind: 'listening',
-      title: 'A Song',
-      artists: ['A Band'],
+      kind: "listening",
+      title: "A Song",
+      artists: ["A Band"],
       startedAt: NOW - 50_000,
       endsAt: NOW - 50_000 + 200_000,
       isPaused: false,
-      look: { statusShows: 'valence' },
+      look: { statusShows: "valence" },
     });
   });
 
-  it('carries no end for a track of no known length', () => {
+  it("carries no end for a track of no known length", () => {
     expect(
       theListeningStatus({
-        title: 'A Song',
+        title: "A Song",
         artists: [],
         durationSeconds: 0,
         positionSeconds: 0,

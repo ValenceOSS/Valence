@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { SaveViewDialogProps } from './SaveViewDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { SaveViewDialogProps } from "./SaveViewDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks what to call the view of Media's list being saved: the library's filters, search and order
@@ -19,17 +19,17 @@ import { t } from '@ValenceI18n/t';
  * @param onSave - Told the name to save the view under.
  */
 const SaveViewDialog = ({ isOpen, onClose, onSave }: SaveViewDialogProps) => {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const save = () => {
-    if (name.trim() !== '') {
+    if (name.trim() !== "") {
       onSave(name.trim().slice(0, 64));
-      setName('');
+      setName("");
     }
   };
 
   return (
     <Dialog
-      label={t('screens.adminArea.savedViews.nameThisView')}
+      label={t("screens.adminArea.savedViews.nameThisView")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -37,29 +37,29 @@ const SaveViewDialog = ({ isOpen, onClose, onSave }: SaveViewDialogProps) => {
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.adminArea.savedViews.nameThisView')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.savedViews.nameThisView")}</DialogTitle>
         <DialogSubtitle>
-          {t('screens.adminArea.savedViews.keptOnThisDeviceForThisLibrary')}
+          {t("screens.adminArea.savedViews.keptOnThisDeviceForThisLibrary")}
         </DialogSubtitle>
       </DialogHeader>
       <DialogContent>
-        <Field label={t('common.name')}>
+        <Field label={t("common.name")}>
           <Input value={name} onValueChange={setName} />
         </Field>
       </DialogContent>
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: t('screens.adminArea.savedViews.saveView'),
+          label: t("screens.adminArea.savedViews.saveView"),
           onChoose: save,
-          disabled: name.trim() === '',
+          disabled: name.trim() === "",
         }}
       />
     </Dialog>
   );
 };
 
-SaveViewDialog.displayName = 'SaveViewDialog';
+SaveViewDialog.displayName = "SaveViewDialog";
 
 export { SaveViewDialog };

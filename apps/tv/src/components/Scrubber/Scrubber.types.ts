@@ -1,5 +1,5 @@
-import type { Ref } from 'react';
-import type { View } from 'react-native';
+import type { Ref } from "react";
+import type { View } from "react-native";
 
 type ScrubberProps = {
   position: number;

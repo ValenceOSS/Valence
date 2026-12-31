@@ -1,4 +1,4 @@
-import type { TasteVector } from './TasteVector';
+import type { TasteVector } from "./TasteVector";
 
 /**
  * Multiplies two sparse vectors feature by feature and adds the products, looking through the

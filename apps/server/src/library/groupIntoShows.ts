@@ -1,10 +1,10 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { addedAtMs } from '@ValenceCore/functions/addedAtMs';
-import { inBroadcastOrder } from '@ValenceCore/functions/inBroadcastOrder';
-import { inSeasonOrder } from '@ValenceCore/functions/inSeasonOrder';
-import { showSlug } from '@ValenceCore/functions/showSlug';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowDetail, ShowSummary } from '@ValenceContracts/schemas/Show';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { addedAtMs } from "@ValenceCore/functions/addedAtMs";
+import { inBroadcastOrder } from "@ValenceCore/functions/inBroadcastOrder";
+import { inSeasonOrder } from "@ValenceCore/functions/inSeasonOrder";
+import { showSlug } from "@ValenceCore/functions/showSlug";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowDetail, ShowSummary } from "@ValenceContracts/schemas/Show";
 
 /**
  * Gathers every item belonging to the same programme, keyed by the series identifier where a
@@ -18,9 +18,9 @@ const gather = (items: MediaSummary[]): Map<string, MediaSummary[]> => {
   const shows = new Map<string, MediaSummary[]>();
 
   for (const media of items) {
-    const series = media.seriesTitle ?? '';
+    const series = media.seriesTitle ?? "";
 
-    if (series === '') {
+    if (series === "") {
       continue;
     }
 

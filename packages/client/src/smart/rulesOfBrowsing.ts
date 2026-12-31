@@ -1,9 +1,9 @@
-import type { TitleOrder, TitleRule, TitleRules } from '@ValenceContracts/schemas/SmartRules';
-import type { Arrangement } from '@ValenceClient/library/browseArrangementPreference';
-import type { BrowseOrder } from '@ValenceClient/library/BrowseOrder';
+import type { TitleOrder, TitleRule, TitleRules } from "@ValenceContracts/schemas/SmartRules";
+import type { Arrangement } from "@ValenceClient/library/browseArrangementPreference";
+import type { BrowseOrder } from "@ValenceClient/library/BrowseOrder";
 
 type Browsing = {
-  kind: 'films' | 'shows';
+  kind: "films" | "shows";
   libraryIds: readonly string[] | null;
   asked: {
     genres?: readonly string[];
@@ -20,7 +20,7 @@ type Browsing = {
  * @param order - The page's order.
  * @returns The collection's order.
  */
-const orderOf = (order: BrowseOrder): TitleOrder => (order === 'size' ? 'added' : order);
+const orderOf = (order: BrowseOrder): TitleOrder => (order === "size" ? "added" : order);
 
 /**
  * The rules of a smart collection that holds what a page of films or shows is showing: its genres,
@@ -37,32 +37,32 @@ const rulesOfBrowsing = ({ kind, libraryIds, asked, arrangement }: Browsing): Ti
   const rules: TitleRule[] = [
     ...(asked.genres === undefined || asked.genres.length === 0
       ? []
-      : [{ kind: 'genre' as const, anyOf: [...asked.genres], isNegated: false }]),
+      : [{ kind: "genre" as const, anyOf: [...asked.genres], isNegated: false }]),
     ...(decades.length === 0 || !runsOn
       ? []
       : [
           {
-            kind: 'released' as const,
+            kind: "released" as const,
             from: Math.min(...decades),
             to: Math.max(...decades) + 9,
           },
         ]),
     ...(asked.minRating === undefined
       ? []
-      : [{ kind: 'rating' as const, atLeast: asked.minRating }]),
+      : [{ kind: "rating" as const, atLeast: asked.minRating }]),
     ...(asked.minYourStars === undefined
       ? []
-      : [{ kind: 'yourStars' as const, atLeast: asked.minYourStars }]),
+      : [{ kind: "yourStars" as const, atLeast: asked.minYourStars }]),
     ...(arrangement.isHidingWatched
-      ? [{ kind: 'watched' as const, state: 'notFinished' as const }]
+      ? [{ kind: "watched" as const, state: "notFinished" as const }]
       : []),
     ...(libraryIds === null || libraryIds.length === 0
       ? []
-      : [{ kind: 'library' as const, anyOf: [...libraryIds] }]),
+      : [{ kind: "library" as const, anyOf: [...libraryIds] }]),
   ];
 
   return {
-    holds: kind === 'films' ? 'films' : 'series',
+    holds: kind === "films" ? "films" : "series",
     rules,
     order: orderOf(arrangement.order),
     limit: null,

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
-const UNDER = 'valenceWayIn';
+const UNDER = "valenceWayIn";
 
 /**
  * Lets the page it is on run up under the desktop's window bar, with the bar gone clear over it,
@@ -11,7 +11,7 @@ const useUnderTheWindowBar = (): void => {
   useEffect(() => {
     const page = document.documentElement;
 
-    page.dataset[UNDER] = 'true';
+    page.dataset[UNDER] = "true";
 
     return () => {
       delete page.dataset[UNDER];

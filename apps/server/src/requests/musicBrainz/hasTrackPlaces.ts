@@ -1,4 +1,4 @@
-import type { RequestCatalogue } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Whether an album's description says of each track which recording it is and where it is on the

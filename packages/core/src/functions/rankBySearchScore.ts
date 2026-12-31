@@ -1,5 +1,5 @@
-import { scoreSearchMatch } from '@ValenceCore/functions/scoreSearchMatch';
-import type { SearchField } from '@ValenceCore/functions/scoreSearchMatch';
+import { scoreSearchMatch } from "@ValenceCore/functions/scoreSearchMatch";
+import type { SearchField } from "@ValenceCore/functions/scoreSearchMatch";
 
 /**
  * Orders what a search found by how well each answers what was typed, forgiving typos and words

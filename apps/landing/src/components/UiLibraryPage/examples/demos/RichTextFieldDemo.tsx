@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { RichTextField } from '@ValenceUI/RichTextField';
+import { useState } from "react";
+import { RichTextField } from "@ValenceUI/RichTextField";
 
 /**
  * A working message field: its formatting shown as it is written, and under it the message as it
@@ -7,7 +7,7 @@ import { RichTextField } from '@ValenceUI/RichTextField';
  */
 const RichTextFieldDemo = () => {
   const [message, setMessage] = useState(
-    'The server restarts at **midnight** for an update.\n- Playback stops for *a few minutes*\n- Downloads carry on',
+    "The server restarts at **midnight** for an update.\n- Playback stops for *a few minutes*\n- Downloads carry on",
   );
 
   return (
@@ -26,6 +26,6 @@ const RichTextFieldDemo = () => {
   );
 };
 
-RichTextFieldDemo.displayName = 'RichTextFieldDemo';
+RichTextFieldDemo.displayName = "RichTextFieldDemo";
 
 export { RichTextFieldDemo };

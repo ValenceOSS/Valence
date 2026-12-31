@@ -1,9 +1,9 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const ArrQueueRecordSchema = z.object({
   id: z.number().int(),
-  title: z.string().default(''),
-  status: z.string().default('unknown'),
+  title: z.string().default(""),
+  status: z.string().default("unknown"),
   size: z.number().nonnegative().nullish(),
   sizeleft: z.number().nonnegative().nullish(),
   timeleft: z.string().nullish(),

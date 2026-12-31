@@ -1,11 +1,11 @@
-import { randomUUID } from 'node:crypto';
-import { decideViewing } from './decideViewing';
-import { createSittingTally } from './createSittingTally';
-import type { HistoryService, Viewing } from './HistoryService';
-import { summariseViewings } from './summariseViewings';
-import { tallyViewings } from './tallyViewings';
-import type { ViewingTally } from './ViewingTally';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { randomUUID } from "node:crypto";
+import { decideViewing } from "./decideViewing";
+import { createSittingTally } from "./createSittingTally";
+import type { HistoryService, Viewing } from "./HistoryService";
+import { summariseViewings } from "./summariseViewings";
+import { tallyViewings } from "./tallyViewings";
+import type { ViewingTally } from "./ViewingTally";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type MemoryViewing = Viewing & { profileId: string; deviceLabel?: string | null };
 
@@ -80,7 +80,7 @@ const createMemoryHistoryService = (
         { ...seen, secondsBefore: tally.read(sitting, seen.at) },
       );
 
-      if (decided.kind === 'ignore') {
+      if (decided.kind === "ignore") {
         tally.keep(sitting, seen.at, tally.read(sitting, seen.at) + seen.secondsWatched);
 
         return Promise.resolve(null);
@@ -88,7 +88,7 @@ const createMemoryHistoryService = (
 
       tally.forget(sitting);
 
-      if (decided.kind === 'extend') {
+      if (decided.kind === "extend") {
         const found = state.viewings.find((one) => one.id === decided.id);
 
         if (found === undefined) {

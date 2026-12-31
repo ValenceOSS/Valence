@@ -1,4 +1,4 @@
-import { and, eq, notInArray } from 'drizzle-orm';
+import { and, eq, notInArray } from "drizzle-orm";
 import {
   continueWatchingDismissal,
   favourite,
@@ -6,9 +6,9 @@ import {
   rating,
   watchHistory,
   watchProgress,
-} from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Succession } from './successorsOf';
+} from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Succession } from "./successorsOf";
 
 /**
  * Moves what each viewer has of an item onto the item that succeeds it — how far they got, what

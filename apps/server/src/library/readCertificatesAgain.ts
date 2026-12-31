@@ -1,9 +1,9 @@
-import { eq, isNotNull } from 'drizzle-orm';
-import { mediaItem } from '#dialect/Schema';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { certificationAgeOf } from '@ValenceServer/library/certificationAgeOf';
-import { readStoredCertifications } from '@ValenceServer/library/readStoredCertifications';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { eq, isNotNull } from "drizzle-orm";
+import { mediaItem } from "#dialect/Schema";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { certificationAgeOf } from "@ValenceServer/library/certificationAgeOf";
+import { readStoredCertifications } from "@ValenceServer/library/readStoredCertifications";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 /**
  * Works out again what every stored certificate means, in whichever region the server now reads

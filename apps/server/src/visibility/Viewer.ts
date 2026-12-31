@@ -1,17 +1,17 @@
 type Viewer =
   | {
-      kind: 'account';
+      kind: "account";
       accountId: string;
       profileId: string | null;
       isAdministrator: boolean;
       lockedLibraries?: readonly string[];
     }
   | {
-      kind: 'guest';
+      kind: "guest";
       shareId: string;
     }
   | {
-      kind: 'server';
+      kind: "server";
     };
 
 export type { Viewer };

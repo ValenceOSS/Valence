@@ -1,6 +1,6 @@
-import type { ListeningToKeep } from '@ValenceClient/downloads/keptListeningOf';
-import type { KeptListeningKind } from '@ValenceContracts/schemas/KeptListening';
-import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { ListeningToKeep } from "@ValenceClient/downloads/keptListeningOf";
+import type { KeptListeningKind } from "@ValenceContracts/schemas/KeptListening";
+import type { AudioQuality, MusicTrack } from "@ValenceContracts/schemas/Music";
 
 type DownloadToListenProps = {
   kind: KeptListeningKind;

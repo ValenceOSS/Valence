@@ -1,6 +1,6 @@
-import type { Ref } from 'react';
-import type { View } from 'react-native';
-import type { KeylineIcon } from '@ValenceTv/components/Icon/Icon.types';
+import type { Ref } from "react";
+import type { View } from "react-native";
+import type { KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
 
 type SettingRowProps = {
   label: string;

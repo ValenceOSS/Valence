@@ -1,4 +1,4 @@
-import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
+import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 /**
  * The order of every profile once one changes places with the next of its kind above or below it,
@@ -10,7 +10,7 @@ import type { QualityProfile } from '@ValenceContracts/schemas/QualityProfile';
  * @returns The ids in their new order, or null.
  */
 const moveProfile = (
-  profiles: readonly Pick<QualityProfile, 'id' | 'kind'>[],
+  profiles: readonly Pick<QualityProfile, "id" | "kind">[],
   id: string,
   by: -1 | 1,
 ): string[] | null => {

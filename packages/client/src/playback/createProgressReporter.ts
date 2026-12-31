@@ -1,6 +1,6 @@
-import { reportWatchProgress } from '@ValenceClient/playback/watchProgress';
-import { hasWatchedToTheEnd } from '@ValenceContracts/schemas/WatchProgress';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
+import { reportWatchProgress } from "@ValenceClient/playback/watchProgress";
+import { hasWatchedToTheEnd } from "@ValenceContracts/schemas/WatchProgress";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 type ProgressSample = {
   positionSeconds: number;

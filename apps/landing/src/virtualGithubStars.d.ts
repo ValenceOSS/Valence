@@ -1,4 +1,4 @@
-declare module 'virtual:github-stars' {
+declare module "virtual:github-stars" {
   type GithubRepositoryJson = {
     stargazers_count: number;
   };

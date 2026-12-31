@@ -1,11 +1,11 @@
-import { eq } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { JsonObjectSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { serverSetting } from '#dialect/Schema';
-import { ServerSettingsSchema, SETTINGS_KEY } from './ServerSettings';
-import type { ServerSettings, SettingsStore } from './ServerSettings';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { eq } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { JsonObjectSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { serverSetting } from "#dialect/Schema";
+import { ServerSettingsSchema, SETTINGS_KEY } from "./ServerSettings";
+import type { ServerSettings, SettingsStore } from "./ServerSettings";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 type CreateDatabaseSettingsStoreOptions = {
   db: AnyValenceDatabase;
@@ -38,7 +38,7 @@ const createDatabaseSettingsStore = ({
   defaults,
   onFellBack,
 }: CreateDatabaseSettingsStoreOptions): SettingsStore => {
-  let reported = '';
+  let reported = "";
   let saving: Promise<void> = Promise.resolve();
 
   const readStored = async (): Promise<StoredSettings | null> => {
@@ -87,7 +87,7 @@ const createDatabaseSettingsStore = ({
   };
 
   const tell = (fellBack: string[]) => {
-    const said = fellBack.join(',');
+    const said = fellBack.join(",");
 
     if (said !== reported) {
       reported = said;

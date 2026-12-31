@@ -1,14 +1,14 @@
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 const LIBRARY_KINDS: Readonly<Record<MediaRequestKind, LibraryKind>> = {
-  film: 'movies',
-  series: 'shows',
-  artist: 'music',
-  album: 'music',
-  song: 'music',
-  book: 'books',
-  bookSeries: 'books',
+  film: "movies",
+  series: "shows",
+  artist: "music",
+  album: "music",
+  song: "music",
+  book: "books",
+  bookSeries: "books",
 };
 
 /**

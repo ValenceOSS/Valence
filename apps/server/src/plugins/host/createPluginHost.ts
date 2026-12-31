@@ -1,13 +1,13 @@
-import type { HistoryService } from '@ValenceServer/history/HistoryService';
-import { PluginRefusalError } from '@ValenceServer/plugins/broker/PluginRefusalError';
-import type { PlaylistService } from '@ValenceServer/playlists/PlaylistService';
-import type { WatchProgressService } from '@ValenceServer/progress/WatchProgressService';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { PluginHost, PluginPerson } from '@ValenceServer/plugins/broker/PluginHost';
-import type { WebhookOccurrence } from '@ValenceServer/events/EventBus';
-import type { FavouriteService } from '@ValenceServer/favourites/FavouriteService';
-import type { RatingService } from '@ValenceServer/ratings/RatingService';
-import type { MusicService } from '@ValenceServer/music/MusicService';
+import type { HistoryService } from "@ValenceServer/history/HistoryService";
+import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
+import type { PlaylistService } from "@ValenceServer/playlists/PlaylistService";
+import type { WatchProgressService } from "@ValenceServer/progress/WatchProgressService";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { PluginHost, PluginPerson } from "@ValenceServer/plugins/broker/PluginHost";
+import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
+import type { FavouriteService } from "@ValenceServer/favourites/FavouriteService";
+import type { RatingService } from "@ValenceServer/ratings/RatingService";
+import type { MusicService } from "@ValenceServer/music/MusicService";
 
 const MOST_FAVOURITES = 2000;
 
@@ -18,8 +18,8 @@ const MOST_FAVOURITES = 2000;
  * @returns Their profile.
  */
 const profileOfViewer = (viewer: Viewer): string => {
-  if (viewer.kind !== 'account' || viewer.profileId === null) {
-    throw new PluginRefusalError('That needs a person to act for.');
+  if (viewer.kind !== "account" || viewer.profileId === null) {
+    throw new PluginRefusalError("That needs a person to act for.");
   }
 
   return viewer.profileId;
@@ -28,23 +28,23 @@ const profileOfViewer = (viewer: Viewer): string => {
 type CreatePluginHostOptions = {
   readProfile: (profileId: string) => Promise<PluginPerson | null>;
   lockedLibraries: () => Promise<readonly string[]>;
-  media: PluginHost['library'];
-  music: PluginHost['music'];
-  musicLibrary: Pick<MusicService, 'listLiked' | 'listArtists' | 'keepArtist' | 'dropArtist'>;
-  favourites: Pick<FavouriteService, 'keep' | 'drop'>;
-  ratings: Pick<RatingService, 'set' | 'clear'>;
+  media: PluginHost["library"];
+  music: PluginHost["music"];
+  musicLibrary: Pick<MusicService, "listLiked" | "listArtists" | "keepArtist" | "dropArtist">;
+  favourites: Pick<FavouriteService, "keep" | "drop">;
+  ratings: Pick<RatingService, "set" | "clear">;
   durationOf: (mediaId: string) => Promise<number | null>;
   progress: WatchProgressService;
-  viewingState: PluginHost['viewing']['state'];
+  viewingState: PluginHost["viewing"]["state"];
   history?: HistoryService | undefined;
   playlists: PlaylistService;
   notify: (
     to: { accountId: string; profileId: string },
     note: { title: string; body: string },
   ) => Promise<void>;
-  requests: PluginHost['requests'];
+  requests: PluginHost["requests"];
   publish: (occurrence: WebhookOccurrence) => Promise<void>;
-  jobs: PluginHost['jobs'];
+  jobs: PluginHost["jobs"];
 };
 
 /**
@@ -78,13 +78,13 @@ const createPluginHost = ({
     const profile = await readProfile(profileId);
 
     if (profile === null) {
-      throw new PluginRefusalError('There is no such profile.');
+      throw new PluginRefusalError("There is no such profile.");
     }
 
     const locked = await lockedLibraries();
 
     return {
-      kind: 'account',
+      kind: "account",
       accountId: profile.accountId,
       profileId: profile.id,
       isAdministrator: false,
@@ -94,7 +94,7 @@ const createPluginHost = ({
 
   const refusesWhereItFillsItself = async (viewer: Viewer, playlistId: string): Promise<void> => {
     if (await playlists.fillsItself(viewer, playlistId)) {
-      throw new PluginRefusalError('That playlist fills itself from its rules.');
+      throw new PluginRefusalError("That playlist fills itself from its rules.");
     }
   };
 
@@ -129,7 +129,7 @@ const createPluginHost = ({
         const duration = await durationOf(mediaId);
 
         if (duration === null) {
-          throw new PluginRefusalError('There is no such media item.');
+          throw new PluginRefusalError("There is no such media item.");
         }
 
         await progress.record(profileId, {
@@ -149,13 +149,13 @@ const createPluginHost = ({
       favourite: async (viewer, subject, isFavourite) => {
         const profileId = profileOfViewer(viewer);
 
-        if (subject.kind === 'track') {
+        if (subject.kind === "track") {
           await (isFavourite ? favourites.keep : favourites.drop)(profileId, subject.id);
 
           return { isKept: true };
         }
 
-        if (subject.kind === 'artist') {
+        if (subject.kind === "artist") {
           await (isFavourite ? musicLibrary.keepArtist : musicLibrary.dropArtist)(
             profileId,
             subject.id,
@@ -167,7 +167,7 @@ const createPluginHost = ({
         return { isKept: false };
       },
       rate: async (viewer, subject, stars) => {
-        if (subject.kind !== 'track') {
+        if (subject.kind !== "track") {
           return { isKept: false };
         }
 
@@ -180,7 +180,7 @@ const createPluginHost = ({
         return { isKept: true };
       },
       favourites: async (viewer, kind) =>
-        kind === 'track'
+        kind === "track"
           ? (await musicLibrary.listLiked(viewer)).map((track) => track.id)
           : (
               await musicLibrary.listArtists(viewer, {
@@ -205,7 +205,7 @@ const createPluginHost = ({
         });
 
         if (made === null) {
-          throw new PluginRefusalError('That playlist could not be made.');
+          throw new PluginRefusalError("That playlist could not be made.");
         }
 
         return { id: made.id };
@@ -217,7 +217,7 @@ const createPluginHost = ({
           viewer,
           playlistId,
           items.map((item) =>
-            typeof item === 'string'
+            typeof item === "string"
               ? item
               : {
                   title: item.title,
@@ -229,7 +229,7 @@ const createPluginHost = ({
         );
 
         if (added === null) {
-          throw new PluginRefusalError('There is no such playlist of theirs.');
+          throw new PluginRefusalError("There is no such playlist of theirs.");
         }
       },
       read: async (viewer, playlistId) => {
@@ -261,14 +261,14 @@ const createPluginHost = ({
         const dropped = await playlists.drop(viewer, playlistId, entryId);
 
         if (!dropped) {
-          throw new PluginRefusalError('There is no such entry in a playlist of theirs.');
+          throw new PluginRefusalError("There is no such entry in a playlist of theirs.");
         }
       },
       dropMany: async (viewer, playlistId, entryIds) => {
         await refusesWhereItFillsItself(viewer, playlistId);
 
         if ((await playlists.dropMany(viewer, playlistId, entryIds)) === null) {
-          throw new PluginRefusalError('There is no such playlist of theirs.');
+          throw new PluginRefusalError("There is no such playlist of theirs.");
         }
       },
       rename: async (viewer, playlistId, playlist) => {
@@ -278,12 +278,12 @@ const createPluginHost = ({
         });
 
         if (renamed === null) {
-          throw new PluginRefusalError('There is no such playlist of theirs.');
+          throw new PluginRefusalError("There is no such playlist of theirs.");
         }
       },
       remove: async (viewer, playlistId) => {
         if (!(await playlists.remove(viewer, playlistId, false))) {
-          throw new PluginRefusalError('There is no such playlist of theirs.');
+          throw new PluginRefusalError("There is no such playlist of theirs.");
         }
       },
     },
@@ -304,7 +304,7 @@ const createPluginHost = ({
       },
     },
     events: {
-      emit: (event) => publish({ event: 'plugin.event', data: event }),
+      emit: (event) => publish({ event: "plugin.event", data: event }),
     },
     jobs,
   };

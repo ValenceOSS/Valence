@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Form } from '@ValenceLabs/core/components/Form/Form';
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
 
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { changeLiveSource } from '@ValenceClient/live/changeLiveSource';
-import { describeXtreamAccount } from '@ValenceClient/live/describeXtreamAccount';
-import { readXtreamSourceCategories } from '@ValenceClient/live/readXtreamSourceCategories';
-import { liveQueries } from '@ValenceClient/query/liveQueries';
-import { XtreamCategoryPicker } from '@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { t } from '@ValenceI18n/t';
-import type { XtreamCategoriesDialogProps } from './XtreamCategoriesDialog.types';
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { changeLiveSource } from "@ValenceClient/live/changeLiveSource";
+import { describeXtreamAccount } from "@ValenceClient/live/describeXtreamAccount";
+import { readXtreamSourceCategories } from "@ValenceClient/live/readXtreamSourceCategories";
+import { liveQueries } from "@ValenceClient/query/liveQueries";
+import { XtreamCategoryPicker } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamCategoryPicker/XtreamCategoryPicker";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { t } from "@ValenceI18n/t";
+import type { XtreamCategoriesDialogProps } from "./XtreamCategoriesDialog.types";
 
 /**
  * Changes which of an Xtream provider's categories a source brings in, from the provider's list as
@@ -34,12 +34,12 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
   const [problem, setProblem] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const read = useQuery({
-    queryKey: [...liveQueries.key, 'xtreamCategories', source?.id ?? ''],
+    queryKey: [...liveQueries.key, "xtreamCategories", source?.id ?? ""],
     queryFn: async () => {
-      const sent = await readXtreamSourceCategories(source?.id ?? '');
+      const sent = await readXtreamSourceCategories(source?.id ?? "");
 
       if (sent.refusal !== null || sent.value === null) {
-        throw new Error(failureOfRefusal(sent.refusal) ?? t('common.thatCouldNotBeRead'));
+        throw new Error(failureOfRefusal(sent.refusal) ?? t("common.thatCouldNotBeRead"));
       }
 
       return sent.value;
@@ -67,7 +67,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
     }
 
     if (chosen.size === 0) {
-      setProblem(t('screens.adminArea.liveTvPanel.chooseAtLeastOneCategory'));
+      setProblem(t("screens.adminArea.liveTvPanel.chooseAtLeastOneCategory"));
 
       return;
     }
@@ -85,7 +85,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
 
         if (
           tellOutcome(
-            t('screens.adminArea.liveTvPanel.readNameCountChannels', {
+            t("screens.adminArea.liveTvPanel.readNameCountChannels", {
               name: sent.value?.name ?? source.name,
               count: String(sent.value?.channelCount ?? 0),
             }),
@@ -103,7 +103,7 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
 
   return (
     <Dialog
-      label={t('screens.adminArea.liveTvPanel.chooseCategories')}
+      label={t("screens.adminArea.liveTvPanel.chooseCategories")}
       open={source !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -111,12 +111,12 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.adminArea.liveTvPanel.chooseCategories')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.liveTvPanel.chooseCategories")}</DialogTitle>
       </DialogHeader>
 
       <Form
-        aria-label={t('screens.adminArea.liveTvPanel.chooseCategories')}
+        aria-label={t("screens.adminArea.liveTvPanel.chooseCategories")}
         onSubmit={(event) => {
           event.preventDefault();
           save();
@@ -127,16 +127,16 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
           {read.isError ? (
             <ErrorState
               size="compact"
-              title={t('common.thatCouldNotBeRead')}
+              title={t("common.thatCouldNotBeRead")}
               detail={read.error.message}
-              tryAgainLabel={t('common.tryAgain')}
+              tryAgainLabel={t("common.tryAgain")}
               tryingAgain={read.isFetching}
               onTryAgain={() => {
                 void read.refetch();
               }}
             />
           ) : read.data === undefined ? (
-            <Spinner center="area" size="sm" label={t('common.reading')} />
+            <Spinner center="area" size="sm" label={t("common.reading")} />
           ) : (
             <div className="flex flex-col gap-4">
               <p className="text-xs text-muted">{describeXtreamAccount(read.data.account)}</p>
@@ -159,9 +159,9 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
         </DialogContent>
 
         <DialogFooter
-          dismiss={{ label: t('common.cancel'), onChoose: close }}
+          dismiss={{ label: t("common.cancel"), onChoose: close }}
           confirm={{
-            label: t('common.save'),
+            label: t("common.save"),
             submit: true,
             loading: isSaving,
             disabled: read.data === undefined,
@@ -172,6 +172,6 @@ const XtreamCategoriesDialog = ({ source, onClose, onChanged }: XtreamCategories
   );
 };
 
-XtreamCategoriesDialog.displayName = 'XtreamCategoriesDialog';
+XtreamCategoriesDialog.displayName = "XtreamCategoriesDialog";
 
 export { XtreamCategoriesDialog };

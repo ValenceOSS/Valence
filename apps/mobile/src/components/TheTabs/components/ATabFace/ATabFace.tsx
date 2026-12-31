@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { APicture } from '@ValenceMobile/components/APicture/APicture';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { DRAWN_LARGER } from '@ValenceMobile/platform/DRAWN_LARGER';
-import type { ATabFaceProps } from './ATabFace.types';
-import { backdropOfAFace } from '@ValenceMobile/components/AFace/backdropOfAFace';
-import { ACarried } from '@ValenceMobile/components/ACarried/ACarried';
-import { faceTag } from '@ValenceMobile/carrying/faceTag';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { APicture } from "@ValenceMobile/components/APicture/APicture";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
+import type { ATabFaceProps } from "./ATabFace.types";
+import { backdropOfAFace } from "@ValenceMobile/components/AFace/backdropOfAFace";
+import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
+import { faceTag } from "@ValenceMobile/carrying/faceTag";
 
 const SIDE = 24;
 
 const RING = 2;
 
 const styles = StyleSheet.create({
-  face: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  initial: { color: '#ffffff', fontFamily: FONTS.sans.bold },
-  ring: { position: 'absolute' },
+  face: { alignItems: "center", justifyContent: "center", overflow: "hidden" },
+  initial: { color: "#ffffff", fontFamily: FONTS.sans.bold },
+  ring: { position: "absolute" },
 });
 
 /**
@@ -55,7 +55,7 @@ const ATabFace = ({
         style={[
           styles.ring,
           {
-            borderColor: isShowing ? colours.accent : 'transparent',
+            borderColor: isShowing ? colours.accent : "transparent",
             borderRadius: side / 2 + ring * 2,
             borderWidth: ring,
             bottom: -ring * 2,
@@ -96,6 +96,6 @@ const ATabFace = ({
   );
 };
 
-ATabFace.displayName = 'ATabFace';
+ATabFace.displayName = "ATabFace";
 
 export { ATabFace };

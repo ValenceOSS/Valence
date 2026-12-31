@@ -26,7 +26,7 @@ import {
   Users as UsersIcon,
   Video as VideoIcon,
   Webhook as WebhookIcon,
-} from '@keyline-icons/react/duotone';
+} from "@keyline-icons/react/duotone";
 import {
   Activity as ActivityFilledIcon,
   Archive as ArchiveFilledIcon,
@@ -55,196 +55,196 @@ import {
   Users as UsersFilledIcon,
   Video as VideoFilledIcon,
   Webhook as WebhookFilledIcon,
-} from '@keyline-icons/react/fill';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import { t } from "@ValenceI18n/t";
 
 const ADMIN_SECTIONS = [
   {
-    id: 'main',
+    id: "main",
     isFoldedAtFirst: false,
     label: null,
     items: [
       {
-        id: 'overview',
-        label: t('screens.adminArea.adminSections.overview'),
+        id: "overview",
+        label: t("screens.adminArea.adminSections.overview"),
         icon: LayoutDashboardIcon,
         activeIcon: LayoutDashboardFilledIcon,
       },
     ],
   },
   {
-    id: 'activity',
+    id: "activity",
     isFoldedAtFirst: false,
-    label: t('screens.adminArea.adminSections.activity'),
+    label: t("screens.adminArea.adminSections.activity"),
     items: [
       {
-        id: 'activity',
-        label: t('common.sessions'),
+        id: "activity",
+        label: t("common.sessions"),
         icon: ActivityIcon,
         activeIcon: ActivityFilledIcon,
       },
-      { id: 'shares', label: t('common.links'), icon: LinkIcon, activeIcon: LinkFilledIcon },
+      { id: "shares", label: t("common.links"), icon: LinkIcon, activeIcon: LinkFilledIcon },
       {
-        id: 'statistics',
-        label: t('common.statistics'),
+        id: "statistics",
+        label: t("common.statistics"),
         icon: ChartColumnIcon,
         activeIcon: ChartColumnFilledIcon,
       },
       {
-        id: 'jobs',
-        label: t('common.jobsLogs'),
+        id: "jobs",
+        label: t("common.jobsLogs"),
         icon: TerminalIcon,
         activeIcon: TerminalFilledIcon,
       },
       {
-        id: 'audit',
-        label: t('screens.adminArea.adminSections.auditLog'),
+        id: "audit",
+        label: t("screens.adminArea.adminSections.auditLog"),
         icon: HistoryIcon,
         activeIcon: HistoryFilledIcon,
       },
     ],
   },
   {
-    id: 'content',
+    id: "content",
     isFoldedAtFirst: false,
-    label: t('screens.adminArea.adminSections.content'),
+    label: t("screens.adminArea.adminSections.content"),
     items: [
       {
-        id: 'libraries',
-        label: t('common.libraries'),
+        id: "libraries",
+        label: t("common.libraries"),
         icon: FoldersIcon,
         activeIcon: FoldersFilledIcon,
       },
-      { id: 'media', label: t('common.media'), icon: VideoIcon, activeIcon: VideoFilledIcon },
-      { id: 'encoding', label: t('common.encoding'), icon: TapeIcon, activeIcon: TapeFilledIcon },
+      { id: "media", label: t("common.media"), icon: VideoIcon, activeIcon: VideoFilledIcon },
+      { id: "encoding", label: t("common.encoding"), icon: TapeIcon, activeIcon: TapeFilledIcon },
       {
-        id: 'liveTv',
-        label: t('common.liveTv'),
+        id: "liveTv",
+        label: t("common.liveTv"),
         icon: BroadcastIcon,
         activeIcon: BroadcastFilledIcon,
       },
     ],
   },
   {
-    id: 'people',
+    id: "people",
     isFoldedAtFirst: false,
-    label: t('common.people'),
+    label: t("common.people"),
     items: [
       {
-        id: 'accounts',
-        label: t('common.accounts'),
+        id: "accounts",
+        label: t("common.accounts"),
         icon: UsersIcon,
         activeIcon: UsersFilledIcon,
       },
       {
-        id: 'roles',
-        label: t('common.roles'),
+        id: "roles",
+        label: t("common.roles"),
         icon: ShieldUserIcon,
         activeIcon: ShieldUserFilledIcon,
       },
     ],
   },
   {
-    id: 'requests',
+    id: "requests",
     isFoldedAtFirst: false,
-    label: t('common.requests'),
+    label: t("common.requests"),
     items: [
       {
-        id: 'requests',
-        label: t('screens.adminArea.adminSections.overview'),
+        id: "requests",
+        label: t("screens.adminArea.adminSections.overview"),
         icon: LayoutDashboardIcon,
         activeIcon: LayoutDashboardFilledIcon,
       },
       {
-        id: 'catalogue',
-        label: t('common.catalogue'),
+        id: "catalogue",
+        label: t("common.catalogue"),
         icon: ClipboardListIcon,
         activeIcon: ClipboardListFilledIcon,
       },
       {
-        id: 'indexers',
-        label: t('common.indexers'),
+        id: "indexers",
+        label: t("common.indexers"),
         icon: GlobeSearchIcon,
         activeIcon: GlobeSearchFilledIcon,
       },
       {
-        id: 'profiles',
-        label: t('screens.importWizard.arrImportStep.qualityProfiles'),
+        id: "profiles",
+        label: t("screens.importWizard.arrImportStep.qualityProfiles"),
         icon: PodiumIcon,
         activeIcon: PodiumFilledIcon,
       },
       {
-        id: 'downloads',
-        label: t('common.downloads'),
+        id: "downloads",
+        label: t("common.downloads"),
         icon: DownloadIcon,
         activeIcon: DownloadFilledIcon,
       },
     ],
   },
   {
-    id: 'system',
+    id: "system",
     isFoldedAtFirst: true,
-    label: t('common.system'),
+    label: t("common.system"),
     items: [
       {
-        id: 'settings',
-        label: t('common.settings'),
+        id: "settings",
+        label: t("common.settings"),
         icon: SettingsIcon,
         activeIcon: SettingsFilledIcon,
       },
       {
-        id: 'alerts',
-        label: t('screens.adminArea.adminSections.alerts'),
+        id: "alerts",
+        label: t("screens.adminArea.adminSections.alerts"),
         icon: BellIcon,
         activeIcon: BellFilledIcon,
       },
-      { id: 'email', label: t('common.email'), icon: MailIcon, activeIcon: MailFilledIcon },
+      { id: "email", label: t("common.email"), icon: MailIcon, activeIcon: MailFilledIcon },
       {
-        id: 'backups',
-        label: t('screens.adminArea.adminSections.backups'),
+        id: "backups",
+        label: t("screens.adminArea.adminSections.backups"),
         icon: ArchiveIcon,
         activeIcon: ArchiveFilledIcon,
       },
       {
-        id: 'updates',
-        label: t('screens.adminArea.adminSections.updates'),
+        id: "updates",
+        label: t("screens.adminArea.adminSections.updates"),
         icon: CircleArrowDownIcon,
         activeIcon: CircleArrowDownFilledIcon,
       },
       {
-        id: 'storage',
-        label: t('screens.adminArea.storage'),
+        id: "storage",
+        label: t("screens.adminArea.storage"),
         icon: CloudIcon,
         activeIcon: CloudFilledIcon,
       },
       {
-        id: 'subtitles',
-        label: t('common.subtitles'),
+        id: "subtitles",
+        label: t("common.subtitles"),
         icon: SubtitlesIcon,
         activeIcon: SubtitlesFilledIcon,
       },
       {
-        id: 'webhooks',
-        label: t('common.webhooks'),
+        id: "webhooks",
+        label: t("common.webhooks"),
         icon: WebhookIcon,
         activeIcon: WebhookFilledIcon,
       },
       {
-        id: 'linking',
-        label: t('common.linkedServers'),
+        id: "linking",
+        label: t("common.linkedServers"),
         icon: GlobeIcon,
         activeIcon: GlobeFilledIcon,
       },
       {
-        id: 'plugins',
-        label: t('common.plugins'),
+        id: "plugins",
+        label: t("common.plugins"),
         icon: PuzzleIcon,
         activeIcon: PuzzleFilledIcon,
       },
       {
-        id: 'imports',
-        label: t('screens.adminArea.adminSections.import'),
+        id: "imports",
+        label: t("screens.adminArea.adminSections.import"),
         icon: TruckIcon,
         activeIcon: TruckFilledIcon,
       },
@@ -252,7 +252,7 @@ const ADMIN_SECTIONS = [
   },
 ] as const;
 
-type AdminPanelId = (typeof ADMIN_SECTIONS)[number]['items'][number]['id'];
+type AdminPanelId = (typeof ADMIN_SECTIONS)[number]["items"][number]["id"];
 
 const ADMIN_PANELS: readonly {
   id: AdminPanelId;

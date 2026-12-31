@@ -1,5 +1,5 @@
-import { aCatalogueTitle } from '@ValenceClient/testing/aCatalogueTitle';
-import type { CatalogueTitleDetail } from '@ValenceContracts/schemas/CatalogueTitle';
+import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
+import type { CatalogueTitleDetail } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**
  * Dune as its own page shows it, not in the library and not asked for, with anything a test cares
@@ -15,7 +15,7 @@ const aCatalogueTitleDetail = (
   musicBrainzId: null,
   backdropUrl: null,
   logoUrl: null,
-  genres: ['Science Fiction'],
+  genres: ["Science Fiction"],
   runtimeMinutes: 155,
   cast: [],
   albums: [],

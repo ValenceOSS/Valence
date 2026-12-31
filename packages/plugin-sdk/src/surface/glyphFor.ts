@@ -1,6 +1,6 @@
-import { ICON_GLYPHS } from './ICON_GLYPHS';
-import type { IconGlyphName } from './ICON_GLYPHS';
-import type { IconName } from './IconNameSchema';
+import { ICON_GLYPHS } from "./ICON_GLYPHS";
+import type { IconGlyphName } from "./ICON_GLYPHS";
+import type { IconName } from "./IconNameSchema";
 
 /**
  * The Keyline icon a plugin's icon name is drawn as, taken from whichever of Keyline's sets a

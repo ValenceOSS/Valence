@@ -1,13 +1,13 @@
-import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { RowFoldButton } from '@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton';
-import { CODEC_NAMES } from '@ValenceCore/functions/renditionLabel';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { FileGroupProps } from './FileGroup.types';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { RowFoldButton } from "@ValenceScreens/components/AdminArea/components/RowFoldButton/RowFoldButton";
+import { CODEC_NAMES } from "@ValenceCore/functions/renditionLabel";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { FileGroupProps } from "./FileGroup.types";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How large a file is, or that nobody recorded it.
@@ -16,9 +16,9 @@ import { t } from '@ValenceI18n/t';
  * @returns The size in words.
  */
 const describeSize = (sizeBytes: number | null | undefined): string =>
-  typeof sizeBytes === 'number' && sizeBytes > 0
+  typeof sizeBytes === "number" && sizeBytes > 0
     ? formatBytes(sizeBytes)
-    : t('screens.reencodeDialog.fileGroup.sizeNotRecorded');
+    : t("screens.reencodeDialog.fileGroup.sizeNotRecorded");
 
 /**
  * What one file inside a thing is called: the episode by its number where it has one, the cut by
@@ -28,8 +28,8 @@ const describeSize = (sizeBytes: number | null | undefined): string =>
  * @returns What to call it within its group.
  */
 const withinGroup = (item: MediaSummary): string => {
-  if (typeof item.seasonNumber === 'number' && typeof item.episodeNumber === 'number') {
-    return t('screens.reencodeDialog.fileGroup.sSeasonNumberEEpisodeNumberTitle', {
+  if (typeof item.seasonNumber === "number" && typeof item.episodeNumber === "number") {
+    return t("screens.reencodeDialog.fileGroup.sSeasonNumberEEpisodeNumberTitle", {
       seasonNumber: item.seasonNumber.toString(),
       episodeNumber: describeEpisodeNumbers(item.episodeNumber, item.episodeNumberEnd),
       title: item.title,
@@ -52,7 +52,7 @@ const factsOf = (item: MediaSummary, refusal: string | null): string =>
     CODEC_NAMES[item.videoCodec] ?? item.videoCodec,
     describeSize(item.sizeBytes),
     ...(refusal === null ? [] : [refusal]),
-  ].join(' · ');
+  ].join(" · ");
 
 /**
  * One thing an operator might re-encode, and the files it is made of.
@@ -98,10 +98,10 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
         <RowFoldButton
           label={
             isOpen
-              ? t('screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf', {
+              ? t("screens.adminArea.mediaRequestsPanel.hideWhatTitleIsMadeOf", {
                   title: group.title,
                 })
-              : t('screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf', {
+              : t("screens.adminArea.mediaRequestsPanel.showWhatTitleIsMadeOf", {
                   title: group.title,
                 })
           }
@@ -113,7 +113,7 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
 
         <Checkbox
           label={group.title}
-          description={t('screens.reencodeDialog.fileGroup.countFilesSize', {
+          description={t("screens.reencodeDialog.fileGroup.countFilesSize", {
             size: describeSize(group.sizeBytes),
             count: group.items.length,
           })}
@@ -129,7 +129,7 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
         {isOpen ? (
           <motion.ul
             initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
+            animate={{ height: "auto", opacity: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
             className="overflow-hidden ps-8"
           >
@@ -152,6 +152,6 @@ const FileGroup = ({ group, chosen, refusalFor, onToggle }: FileGroupProps) => {
   );
 };
 
-FileGroup.displayName = 'FileGroup';
+FileGroup.displayName = "FileGroup";
 
 export { FileGroup };

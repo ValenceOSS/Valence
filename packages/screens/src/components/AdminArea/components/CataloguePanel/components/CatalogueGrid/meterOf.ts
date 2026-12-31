@@ -1,8 +1,8 @@
-import { TITLE_STATUS_NAMES } from '@ValenceClient/requests/TITLE_STATUS_NAMES';
-import { TITLE_STATUS_TONES } from '@ValenceScreens/requests/TITLE_STATUS_TONES';
-import type { CatalogueEntry } from '@ValenceContracts/schemas/AdminCatalogue';
-import type { MediaTileMeter } from '@ValenceLabs/core/components/MediaTile/MediaTile.types';
-import { t } from '@ValenceI18n/t';
+import { TITLE_STATUS_NAMES } from "@ValenceClient/requests/TITLE_STATUS_NAMES";
+import { TITLE_STATUS_TONES } from "@ValenceScreens/requests/TITLE_STATUS_TONES";
+import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
+import type { MediaTileMeter } from "@ValenceLabs/core/components/MediaTile/MediaTile.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The bar under a Catalogue poster: coloured by where the title stands, and filled to how much of
@@ -13,7 +13,7 @@ import { t } from '@ValenceI18n/t';
  */
 const meterOf = (entry: CatalogueEntry): MediaTileMeter => {
   const isPart =
-    (entry.status === 'downloading' || entry.status === 'queued' || entry.status === 'missing') &&
+    (entry.status === "downloading" || entry.status === "queued" || entry.status === "missing") &&
     entry.total > 0;
   const status = TITLE_STATUS_NAMES[entry.status];
 
@@ -22,7 +22,7 @@ const meterOf = (entry: CatalogueEntry): MediaTileMeter => {
     tone: TITLE_STATUS_TONES[entry.status].meter,
     label:
       entry.total > 1
-        ? t('screens.adminArea.cataloguePanel.statusHeldOfTotal', {
+        ? t("screens.adminArea.cataloguePanel.statusHeldOfTotal", {
             status,
             held: entry.held.toString(),
             total: entry.total.toString(),

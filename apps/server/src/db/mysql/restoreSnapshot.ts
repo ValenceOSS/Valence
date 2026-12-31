@@ -1,11 +1,11 @@
-import { join } from 'node:path';
-import { readMysqlFlavour } from '@ValenceServer/db/mysql/server/readMysqlFlavour';
-import { readMysqlAddress } from '@ValenceDatabase/mysql/connection/readMysqlAddress';
-import { NO_TLS } from '@ValenceDatabase/NO_TLS';
-import type { DatabaseTls } from '@ValenceDatabase/DatabaseTls';
-import { mysqlTlsArguments } from '@ValenceServer/db/mysql/server/mysqlTlsArguments';
-import { runToolFrom } from '@ValenceServer/db/runToolFrom';
-import type { MysqlFlavour } from '@ValenceDatabase/mysql/flavourOfVersion';
+import { join } from "node:path";
+import { readMysqlFlavour } from "@ValenceServer/db/mysql/server/readMysqlFlavour";
+import { readMysqlAddress } from "@ValenceDatabase/mysql/connection/readMysqlAddress";
+import { NO_TLS } from "@ValenceDatabase/NO_TLS";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
+import { mysqlTlsArguments } from "@ValenceServer/db/mysql/server/mysqlTlsArguments";
+import { runToolFrom } from "@ValenceServer/db/runToolFrom";
+import type { MysqlFlavour } from "@ValenceDatabase/mysql/flavourOfVersion";
 
 type RestoreSnapshotOptions = {
   databaseUrl: string;
@@ -16,7 +16,7 @@ type RestoreSnapshotOptions = {
   flavourOf?: (databaseUrl: string, tls: DatabaseTls) => Promise<MysqlFlavour>;
 };
 
-const CLIENTS = { mysql: 'mysql', mariadb: 'mariadb' } as const;
+const CLIENTS = { mysql: "mysql", mariadb: "mariadb" } as const;
 
 /**
  * Puts a snapshot back, replacing the database as it is now.
@@ -57,7 +57,7 @@ const restoreSnapshot = async ({
     file: join(folder, name),
   });
 
-  if (outcome === 'missing') {
+  if (outcome === "missing") {
     throw new Error(`${command} is not installed here, so nothing could be restored.`);
   }
 };

@@ -1,27 +1,27 @@
-import { GuideOffsetMenu } from './components/GuideOffsetMenu/GuideOffsetMenu';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { History as HistoryIcon, Star as StarIcon } from '@keyline-icons/react';
-import { Star as StarFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { MediaPlayer } from '@ValenceLabs/core/components/MediaPlayer/MediaPlayer';
-import { MEDIA_PLAYER_TIMES } from '@ValenceLabs/core/components/MediaPlayer/MEDIA_PLAYER_TIMES';
-import { watchLiveChannel } from '@ValenceClient/live/watchLiveChannel';
-import { watchLiveRecording } from '@ValenceClient/live/watchLiveRecording';
-import { liveLeftJustNow } from '@ValenceClient/live/liveLeftJustNow';
-import { rememberLiveLeft } from '@ValenceClient/live/rememberLiveLeft';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { attachShaka } from '@ValenceScreens/playback/attachShaka';
-import { t } from '@ValenceI18n/t';
-import { recoverTheLiveStream } from '@ValenceClient/live/recoverTheLiveStream';
-import { seekInARecording } from '@ValenceClient/live/seekInARecording';
-import { LIVE_STALLS_AFTER_MS } from '@ValenceClient/live/LIVE_STALLS_AFTER_MS';
-import type { Recoveries } from '@ValenceClient/playback/recoverOrGiveUp';
-import type { LiveLeaving } from '@ValenceContracts/schemas/LiveTv';
-import type { LivePlayerProps } from './LivePlayer.types';
+import { GuideOffsetMenu } from "./components/GuideOffsetMenu/GuideOffsetMenu";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { History as HistoryIcon, Star as StarIcon } from "@keyline-icons/react";
+import { Star as StarFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { MediaPlayer } from "@ValenceLabs/core/components/MediaPlayer/MediaPlayer";
+import { MEDIA_PLAYER_TIMES } from "@ValenceLabs/core/components/MediaPlayer/MEDIA_PLAYER_TIMES";
+import { watchLiveChannel } from "@ValenceClient/live/watchLiveChannel";
+import { watchLiveRecording } from "@ValenceClient/live/watchLiveRecording";
+import { liveLeftJustNow } from "@ValenceClient/live/liveLeftJustNow";
+import { rememberLiveLeft } from "@ValenceClient/live/rememberLiveLeft";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { attachShaka } from "@ValenceScreens/playback/attachShaka";
+import { t } from "@ValenceI18n/t";
+import { recoverTheLiveStream } from "@ValenceClient/live/recoverTheLiveStream";
+import { seekInARecording } from "@ValenceClient/live/seekInARecording";
+import { LIVE_STALLS_AFTER_MS } from "@ValenceClient/live/LIVE_STALLS_AFTER_MS";
+import type { Recoveries } from "@ValenceClient/playback/recoverOrGiveUp";
+import type { LiveLeaving } from "@ValenceContracts/schemas/LiveTv";
+import type { LivePlayerProps } from "./LivePlayer.types";
 
 const GIVES_UP_AFTER_MS = 20_000;
 
@@ -63,7 +63,7 @@ const LivePlayer = ({
 }: LivePlayerProps) => {
   const { mayAdminister } = useWhatIMayDo();
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [state, setState] = useState<'starting' | 'playing' | 'failed'>('starting');
+  const [state, setState] = useState<"starting" | "playing" | "failed">("starting");
   const [why, setWhy] = useState<string | null>(null);
   const [embedUrl, setEmbedUrl] = useState<string | null>(null);
   const [played, setPlayed] = useState(0);
@@ -127,11 +127,11 @@ const LivePlayer = ({
       }
 
       setWhy(reason);
-      setState('failed');
+      setState("failed");
     };
     const givingUp = setTimeout(() => {
       if (element === null || element.readyState < 3) {
-        fail(t('screens.liveTvPage.itSentNoPictures'));
+        fail(t("screens.liveTvPage.itSentNoPictures"));
       }
     }, GIVES_UP_AFTER_MS);
     const stall: { timer: ReturnType<typeof setTimeout> | null } = { timer: null };
@@ -144,7 +144,7 @@ const LivePlayer = ({
     const noticePlaying = () => {
       stopWaitingForIt();
       life.hasPlayed = true;
-      setState('playing');
+      setState("playing");
     };
     const noticeWaiting = () => {
       if (life.hasPlayed && stall.timer === null) {
@@ -160,7 +160,7 @@ const LivePlayer = ({
       }
 
       resumeAt.current = recording === null ? 0 : (element?.currentTime ?? 0);
-      setState('starting');
+      setState("starting");
       void life.detach?.();
       life.detach = null;
       life.stopRecovering = recoverTheLiveStream({
@@ -170,7 +170,7 @@ const LivePlayer = ({
           setTunedAgain((times) => times + 1);
         },
         onGaveUp: () => {
-          fail(t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+          fail(t("screens.liveTvPage.thatChannelCouldNotBePlayed"));
         },
       });
     };
@@ -180,13 +180,13 @@ const LivePlayer = ({
       }
     };
 
-    setState('starting');
+    setState("starting");
     setWhy(null);
     setEmbedUrl(null);
     setPlayed(0);
-    element?.addEventListener('playing', noticePlaying);
-    element?.addEventListener('waiting', noticeWaiting);
-    element?.addEventListener('timeupdate', noticeTime);
+    element?.addEventListener("playing", noticePlaying);
+    element?.addEventListener("waiting", noticeWaiting);
+    element?.addEventListener("timeupdate", noticeTime);
 
     const leaving = lastPlayed.current;
 
@@ -209,15 +209,15 @@ const LivePlayer = ({
       }
 
       if (sent.value === null) {
-        fail(sent.refusal?.message ?? t('error.live.thatChannelCouldNotBeStarted'));
+        fail(sent.refusal?.message ?? t("error.live.thatChannelCouldNotBeStarted"));
 
         return;
       }
 
-      if ('embedUrl' in sent.value) {
+      if ("embedUrl" in sent.value) {
         clearTimeout(givingUp);
         setEmbedUrl(sent.value.embedUrl);
-        setState('playing');
+        setState("playing");
 
         return;
       }
@@ -235,20 +235,20 @@ const LivePlayer = ({
 
           fail(
             fault.httpStatus === 404 || fault.httpStatus === 410
-              ? t('screens.liveTvPage.itIsNotBroadcastingNow')
+              ? t("screens.liveTvPage.itIsNotBroadcastingNow")
               : fault.httpStatus === 401 || fault.httpStatus === 403 || fault.httpStatus === 451
-                ? t('error.live.theBroadcasterRefusedIt')
+                ? t("error.live.theBroadcasterRefusedIt")
                 : fault.category === NETWORK
-                  ? t('screens.liveTvPage.itStoppedAnswering')
+                  ? t("screens.liveTvPage.itStoppedAnswering")
                   : fault.category === MANIFEST
-                    ? t('screens.liveTvPage.itsDescriptionCannotBeRead')
-                    : t('screens.liveTvPage.yourBrowserCannotPlayIt'),
+                    ? t("screens.liveTvPage.itsDescriptionCannotBeRead")
+                    : t("screens.liveTvPage.yourBrowserCannotPlayIt"),
           );
         },
       }).catch(() => null);
 
       if (attached === null) {
-        fail(t('screens.liveTvPage.yourBrowserCannotPlayIt'));
+        fail(t("screens.liveTvPage.yourBrowserCannotPlayIt"));
 
         return;
       }
@@ -280,9 +280,9 @@ const LivePlayer = ({
       life.stopRecovering?.();
       clearTimeout(givingUp);
       stopWaitingForIt();
-      element?.removeEventListener('playing', noticePlaying);
-      element?.removeEventListener('waiting', noticeWaiting);
-      element?.removeEventListener('timeupdate', noticeTime);
+      element?.removeEventListener("playing", noticePlaying);
+      element?.removeEventListener("waiting", noticeWaiting);
+      element?.removeEventListener("timeupdate", noticeTime);
       void life.detach?.();
     };
   }, [channel.id, recording, asked, tunedAgain]);
@@ -299,13 +299,13 @@ const LivePlayer = ({
           `${liveClockTime(shown.startsAt)} – ${liveClockTime(shown.endsAt)}`,
           upNext === null || recording !== null
             ? null
-            : t('screens.liveTvPage.nextTimeTitle', {
+            : t("screens.liveTvPage.nextTimeTitle", {
                 time: liveClockTime(upNext.startsAt),
                 title: upNext.title,
               }),
         ]
           .filter((part) => part !== null)
-          .join(' · ');
+          .join(" · ");
   const seekTo = (seconds: number) => {
     const element = videoRef.current;
 
@@ -320,7 +320,7 @@ const LivePlayer = ({
       runsFor: (Date.parse(recording.endsAt) - Date.parse(recording.startsAt)) / 1000,
     });
 
-    if (seek.kind === 'within') {
+    if (seek.kind === "within") {
       element.currentTime = seek.to;
 
       return;
@@ -342,8 +342,8 @@ const LivePlayer = ({
           ? null
           : { startsAt, endsAt, now }
       }
-      isWaiting={state === 'starting'}
-      isDisabled={state !== 'playing'}
+      isWaiting={state === "starting"}
+      isDisabled={state !== "playing"}
       embedSrc={embedUrl}
       timeline={
         recording === null || startsAt === null || endsAt === null
@@ -351,14 +351,14 @@ const LivePlayer = ({
           : { position: from + played, duration: (endsAt - startsAt) / 1000, onSeek: seekTo }
       }
       cover={
-        state === 'failed' ? (
+        state === "failed" ? (
           <ErrorState
             size="section"
-            title={t('screens.liveTvPage.thatChannelCouldNotBePlayed')}
+            title={t("screens.liveTvPage.thatChannelCouldNotBePlayed")}
             {...(why === null ? {} : { detail: why })}
-            tryAgainLabel={t('common.tryAgain')}
+            tryAgainLabel={t("common.tryAgain")}
             onTryAgain={() => {
-              setState('starting');
+              setState("starting");
               setTunedAgain((times) => times + 1);
             }}
           />
@@ -372,7 +372,7 @@ const LivePlayer = ({
               size="lg"
               shape="pill"
               icon={HistoryIcon}
-              label={t('screens.liveTvPage.catchUp')}
+              label={t("screens.liveTvPage.catchUp")}
               onClick={onCatchUp}
             />
           )}
@@ -385,38 +385,38 @@ const LivePlayer = ({
             pressed={channel.isFavourite}
             label={
               channel.isFavourite
-                ? t('screens.liveTvPage.stopKeepingName', { name: channel.name })
-                : t('screens.liveTvPage.keepName', { name: channel.name })
+                ? t("screens.liveTvPage.stopKeepingName", { name: channel.name })
+                : t("screens.liveTvPage.keepName", { name: channel.name })
             }
             onClick={onToggleFavourite}
           />
         </>
       }
-      playLabel={t('common.play')}
-      pauseLabel={t('common.pause')}
-      muteLabel={t('common.mute')}
-      unmuteLabel={t('common.unmute')}
-      volumeLabel={t('common.volume')}
-      seekLabel={t('common.moveThroughTitle', { title: shown?.title ?? name })}
-      backLabel={t('screens.videoPlayer.playerControls.backSKIPSECONDSSeconds', {
+      playLabel={t("common.play")}
+      pauseLabel={t("common.pause")}
+      muteLabel={t("common.mute")}
+      unmuteLabel={t("common.unmute")}
+      volumeLabel={t("common.volume")}
+      seekLabel={t("common.moveThroughTitle", { title: shown?.title ?? name })}
+      backLabel={t("screens.videoPlayer.playerControls.backSKIPSECONDSSeconds", {
         SKIP_SECONDS: MEDIA_PLAYER_TIMES.jump,
       })}
-      aheadLabel={t('screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds', {
+      aheadLabel={t("screens.videoPlayer.playerControls.forwardSKIPSECONDSSeconds", {
         SKIP_SECONDS: MEDIA_PLAYER_TIMES.jump,
       })}
-      fullScreenLabel={t('screens.readerChrome.fillTheScreen')}
-      leaveFullScreenLabel={t('screens.readerChrome.leaveFullScreen')}
-      liveLabel={t('common.live')}
-      loadingLabel={t('screens.liveTvPage.tuningInName', { name: channel.name })}
-      programmeLabel={t('screens.liveTvPage.howFarThrough')}
-      showRemainingLabel={t('screens.videoPlayer.playerControls.showTheTimeRemaining')}
-      showPlayedLabel={t('screens.videoPlayer.playerControls.showTheTimePlayed')}
-      timeLeftLabel={(minutes) => t('screens.podcasts.minutesLeft', { minutes })}
-      className={cn('rounded-[calc(32px*var(--round))]', className)}
+      fullScreenLabel={t("screens.readerChrome.fillTheScreen")}
+      leaveFullScreenLabel={t("screens.readerChrome.leaveFullScreen")}
+      liveLabel={t("common.live")}
+      loadingLabel={t("screens.liveTvPage.tuningInName", { name: channel.name })}
+      programmeLabel={t("screens.liveTvPage.howFarThrough")}
+      showRemainingLabel={t("screens.videoPlayer.playerControls.showTheTimeRemaining")}
+      showPlayedLabel={t("screens.videoPlayer.playerControls.showTheTimePlayed")}
+      timeLeftLabel={(minutes) => t("screens.podcasts.minutesLeft", { minutes })}
+      className={cn("rounded-[calc(32px*var(--round))]", className)}
     />
   );
 };
 
-LivePlayer.displayName = 'LivePlayer';
+LivePlayer.displayName = "LivePlayer";
 
 export { LivePlayer };

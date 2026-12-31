@@ -1,4 +1,4 @@
-import type { PromiseCardProps } from './PromiseCard.types';
+import type { PromiseCardProps } from "./PromiseCard.types";
 
 /**
  * One thing that keeps a plugin safe, as a borderless column: a mark, a short name for the promise,
@@ -22,6 +22,6 @@ const PromiseCard = ({ title, text, glyph: Glyph }: PromiseCardProps) => (
   </div>
 );
 
-PromiseCard.displayName = 'PromiseCard';
+PromiseCard.displayName = "PromiseCard";
 
 export { PromiseCard };

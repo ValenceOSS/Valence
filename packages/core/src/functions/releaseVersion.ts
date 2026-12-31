@@ -1,17 +1,17 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { z } from 'zod';
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { z } from "zod";
 
-const ManifestSchema = z.object({ '.': z.string() });
+const ManifestSchema = z.object({ ".": z.string() });
 
 const MANIFEST = join(
   dirname(fileURLToPath(import.meta.url)),
-  '..',
-  '..',
-  '..',
-  '..',
-  '.release-please-manifest.json',
+  "..",
+  "..",
+  "..",
+  "..",
+  ".release-please-manifest.json",
 );
 
 /**
@@ -23,9 +23,9 @@ const MANIFEST = join(
  */
 const releaseVersion = (): string => {
   try {
-    return ManifestSchema.parse(JSON.parse(readFileSync(MANIFEST, 'utf8')))['.'];
+    return ManifestSchema.parse(JSON.parse(readFileSync(MANIFEST, "utf8")))["."];
   } catch {
-    return 'unknown';
+    return "unknown";
   }
 };
 

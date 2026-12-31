@@ -1,5 +1,5 @@
-import { cleanDateTime } from './cleanDateTime';
-import { cleanString } from './cleanString';
+import { cleanDateTime } from "./cleanDateTime";
+import { cleanString } from "./cleanString";
 
 /**
  * Reads the name and year a catalogue should be asked for out of a file or folder name: the year

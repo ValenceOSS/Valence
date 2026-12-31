@@ -1,10 +1,10 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import { PaginationArrows } from './PaginationArrows';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { PaginationArrows } from "./PaginationArrows";
 
-describe('PaginationArrows', () => {
-  it('goes back from a later page and stops at the last', async () => {
+describe("PaginationArrows", () => {
+  it("goes back from a later page and stops at the last", async () => {
     const onPageChange = vi.fn();
     render(
       <PaginationArrows
@@ -16,9 +16,9 @@ describe('PaginationArrows', () => {
         nextLabel="Next"
       />,
     );
-    expect(screen.getByRole('navigation', { name: 'Pages' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
-    await userEvent.click(screen.getByRole('button', { name: 'Previous' }));
+    expect(screen.getByRole("navigation", { name: "Pages" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+    await userEvent.click(screen.getByRole("button", { name: "Previous" }));
     expect(onPageChange).toHaveBeenCalledWith(1);
   });
 });

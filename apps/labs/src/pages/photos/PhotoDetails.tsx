@@ -1,5 +1,5 @@
-import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
-import type { LibraryPhoto } from './LibraryPhoto.types';
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import type { LibraryPhoto } from "./LibraryPhoto.types";
 
 const LARGE = 1600;
 
@@ -18,6 +18,6 @@ const PhotoDetails = ({ photo }: { photo: LibraryPhoto }) => (
     </div>
   </div>
 );
-PhotoDetails.displayName = 'PhotoDetails';
+PhotoDetails.displayName = "PhotoDetails";
 
 export { PhotoDetails };

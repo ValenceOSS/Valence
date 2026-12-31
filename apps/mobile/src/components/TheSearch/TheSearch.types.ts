@@ -1,6 +1,6 @@
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { ReactNode } from 'react';
-import type { CatalogueBrowse, CatalogueSearch } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { ReactNode } from "react";
+import type { CatalogueBrowse, CatalogueSearch } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type TheSearchProps = {
   onLookAt: (mediaId: string) => void;

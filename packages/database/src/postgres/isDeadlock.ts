@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const DEADLOCK_DETECTED = '40P01';
+const DEADLOCK_DETECTED = "40P01";
 
 const DEEPEST = 5;
 
 const CODED = z.object({ code: z.string() });
 
 const CAUSED = z.object({
-  cause: z.custom<object>((value) => typeof value === 'object' && value !== null),
+  cause: z.custom<object>((value) => typeof value === "object" && value !== null),
 });
 
 /**

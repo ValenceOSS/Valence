@@ -1,4 +1,4 @@
-import type { EmailSend } from '@ValenceContracts/schemas/EmailSend';
+import type { EmailSend } from "@ValenceContracts/schemas/EmailSend";
 
 type RecentEmailsProps = {
   sends: readonly EmailSend[];

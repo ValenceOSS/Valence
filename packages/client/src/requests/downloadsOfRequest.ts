@@ -1,5 +1,5 @@
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
-import type { MediaRequest, RequestItem } from '@ValenceContracts/schemas/MediaRequest';
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
+import type { MediaRequest, RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 type RequestDownload = {
   downloadId: string;
@@ -7,16 +7,16 @@ type RequestDownload = {
   items: RequestItem[];
   queued: Pick<
     QueuedDownload,
-    | 'state'
-    | 'wasPaused'
-    | 'progress'
-    | 'secondsLeft'
-    | 'sizeBytes'
-    | 'downloadBytesPerSecond'
-    | 'uploadBytesPerSecond'
-    | 'clientName'
-    | 'indexerName'
-    | 'sentAt'
+    | "state"
+    | "wasPaused"
+    | "progress"
+    | "secondsLeft"
+    | "sizeBytes"
+    | "downloadBytesPerSecond"
+    | "uploadBytesPerSecond"
+    | "clientName"
+    | "indexerName"
+    | "sentAt"
   > | null;
 };
 
@@ -29,7 +29,7 @@ type RequestDownload = {
  * @returns Its downloads, in the order they were sent.
  */
 const downloadsOfRequest = (
-  request: Pick<MediaRequest, 'items'>,
+  request: Pick<MediaRequest, "items">,
   queue: readonly QueuedDownload[],
 ): RequestDownload[] => {
   const byDownload = new Map<string, RequestItem[]>();
@@ -37,7 +37,7 @@ const downloadsOfRequest = (
   for (const item of request.items) {
     if (
       item.downloadId !== null &&
-      (item.state === 'chosen' || item.state === 'downloading' || item.state === 'filing')
+      (item.state === "chosen" || item.state === "downloading" || item.state === "filing")
     ) {
       byDownload.set(item.downloadId, [...(byDownload.get(item.downloadId) ?? []), item]);
     }
@@ -46,11 +46,11 @@ const downloadsOfRequest = (
   return [...byDownload]
     .map(([downloadId, items]) => ({
       downloadId,
-      releaseTitle: items[0]?.releaseTitle ?? '',
+      releaseTitle: items[0]?.releaseTitle ?? "",
       items,
       queued: queue.find((one) => one.id === downloadId) ?? null,
     }))
-    .sort((left, right) => (left.queued?.sentAt ?? '').localeCompare(right.queued?.sentAt ?? ''));
+    .sort((left, right) => (left.queued?.sentAt ?? "").localeCompare(right.queued?.sentAt ?? ""));
 };
 
 export type { RequestDownload };

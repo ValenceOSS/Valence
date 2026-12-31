@@ -1,8 +1,8 @@
-import { createHash } from 'node:crypto';
-import { STANDARD_CATEGORIES } from '@ValenceRequests/cardigann/STANDARD_CATEGORIES';
-import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { IndexerCategory } from '@ValenceContracts/schemas/Indexer';
-import { t } from '@ValenceI18n/t';
+import { createHash } from "node:crypto";
+import { STANDARD_CATEGORIES } from "@ValenceRequests/cardigann/STANDARD_CATEGORIES";
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { IndexerCategory } from "@ValenceContracts/schemas/Indexer";
+import { t } from "@ValenceI18n/t";
 
 type Mapping = { tracker: string; description: string | null; standard: number };
 
@@ -28,7 +28,7 @@ const standardByName = (name: string): number | null =>
 const ownNumberFor = (tracker: string): number =>
   /^\d+$/.test(tracker)
     ? OWN_CATEGORY_BASE + Number(tracker)
-    : OWN_CATEGORY_BASE + createHash('sha1').update(tracker).digest().readUInt16LE(0);
+    : OWN_CATEGORY_BASE + createHash("sha1").update(tracker).digest().readUInt16LE(0);
 
 /**
  * The family a category belongs to: 2040 is a kind of 2000.
@@ -49,7 +49,7 @@ const familyOf = (standard: number): number => Math.floor(standard / 1000) * 100
  * @param caps - The definition's `caps`.
  * @returns The map.
  */
-const createCategoryMap = (caps: CardigannDefinition['caps']) => {
+const createCategoryMap = (caps: CardigannDefinition["caps"]) => {
   const mappings: Mapping[] = [];
   const defaults: string[] = [];
 
@@ -99,14 +99,14 @@ const createCategoryMap = (caps: CardigannDefinition['caps']) => {
     ],
 
     fromTracker: (tracker: string): number[] =>
-      tracker.trim() === ''
+      tracker.trim() === ""
         ? []
         : mappings
             .filter((mapping) => mapping.tracker.toLowerCase() === tracker.toLowerCase())
             .map((mapping) => mapping.standard),
 
     fromDescription: (description: string): number[] =>
-      description.trim() === ''
+      description.trim() === ""
         ? []
         : mappings
             .filter((mapping) => mapping.description?.toLowerCase() === description.toLowerCase())
@@ -122,7 +122,7 @@ const createCategoryMap = (caps: CardigannDefinition['caps']) => {
           mapping.standard < OWN_CATEGORY_BASE ? familyOf(mapping.standard) : mapping.standard;
         const name =
           mapping.standard < OWN_CATEGORY_BASE
-            ? (STANDARD_CATEGORIES.find(([id]) => id === family)?.[1] ?? t('common.otherChoice'))
+            ? (STANDARD_CATEGORIES.find(([id]) => id === family)?.[1] ?? t("common.otherChoice"))
             : (mapping.description ?? mapping.tracker);
         const entry = families.get(family) ?? { id: family, name, subcategories: [] };
 

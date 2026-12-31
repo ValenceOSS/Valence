@@ -1,6 +1,6 @@
-import type { ReleaseType } from '@ValenceContracts/schemas/MediaRequest';
+import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
 
-type AppleMark = 'album' | 'single' | 'ep';
+type AppleMark = "album" | "single" | "ep";
 
 /**
  * How Apple has marked an edition, from the end of its name.
@@ -9,7 +9,7 @@ type AppleMark = 'album' | 'single' | 'ep';
  * @returns A single's or an EP's mark, or an album's where it has none.
  */
 const markedAs = (name: string): AppleMark =>
-  /\s+-\s+Single\s*$/i.test(name) ? 'single' : /\s+-\s+EP\s*$/i.test(name) ? 'ep' : 'album';
+  /\s+-\s+Single\s*$/i.test(name) ? "single" : /\s+-\s+EP\s*$/i.test(name) ? "ep" : "album";
 
 /**
  * How well an edition Apple lists fits a release of the type MusicBrainz gives it, lowest best:
@@ -26,10 +26,10 @@ const appleEditionRank = (name: string, type: ReleaseType | null | undefined): n
     return 0;
   }
 
-  const wanted: AppleMark = type === 'single' ? 'single' : type === 'ep' ? 'ep' : 'album';
+  const wanted: AppleMark = type === "single" ? "single" : type === "ep" ? "ep" : "album";
   const marked = markedAs(name);
 
-  return marked === wanted ? 0 : wanted !== 'album' && marked !== 'album' ? 1 : 2;
+  return marked === wanted ? 0 : wanted !== "album" && marked !== "album" ? 1 : 2;
 };
 
 export { appleEditionRank };

@@ -1,4 +1,4 @@
-import type { Library } from '@ValenceContracts/schemas/Library';
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**
  * Whether a library takes a request for a song on its own: a music library that takes requests and
@@ -9,8 +9,8 @@ import type { Library } from '@ValenceContracts/schemas/Library';
  * @returns Whether it does.
  */
 const takesSongRequests = (
-  library: Pick<Library, 'kind' | 'takesRequests' | 'fulfilment'>,
+  library: Pick<Library, "kind" | "takesRequests" | "fulfilment">,
 ): boolean =>
-  library.kind === 'music' && library.takesRequests && (library.fulfilment ?? null) === null;
+  library.kind === "music" && library.takesRequests && (library.fulfilment ?? null) === null;
 
 export { takesSongRequests };

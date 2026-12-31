@@ -1,4 +1,4 @@
-import { FIRST_STRING_NUMBER } from '@ValenceKodi/FIRST_STRING_NUMBER';
+import { FIRST_STRING_NUMBER } from "@ValenceKodi/FIRST_STRING_NUMBER";
 
 /**
  * Numbers the strings the add-on uses, since Kodi looks an add-on's strings up by number, from where

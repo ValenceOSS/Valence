@@ -1,7 +1,7 @@
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
-import { useHereMark } from '@ValenceScreens/linking/useHereMark';
-import { t } from '@ValenceI18n/t';
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
+import { useHereMark } from "@ValenceScreens/linking/useHereMark";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Libraries gathered by the server each comes from, this server's first, with each server's name
@@ -15,7 +15,7 @@ const useLibrariesByOrigin = () => {
   const hereMark = useHereMark();
 
   return <Shelf extends { id: string }>(libraries: readonly Shelf[]) => {
-    const keyOf = (shelf: Shelf) => originOf(shelf.id)?.id ?? 'here';
+    const keyOf = (shelf: Shelf) => originOf(shelf.id)?.id ?? "here";
 
     return [
       ...new Map(
@@ -26,14 +26,14 @@ const useLibrariesByOrigin = () => {
             key,
             {
               key,
-              name: originOf(shelf.id)?.name ?? t('common.thisServer'),
-              mark: key === 'here' ? (hereMark ?? undefined) : cardOrigin(shelf.id).origin,
+              name: originOf(shelf.id)?.name ?? t("common.thisServer"),
+              mark: key === "here" ? (hereMark ?? undefined) : cardOrigin(shelf.id).origin,
               libraries: libraries.filter((one) => keyOf(one) === key),
             },
           ] as const;
         }),
       ).values(),
-    ].sort((one, other) => Number(one.key !== 'here') - Number(other.key !== 'here'));
+    ].sort((one, other) => Number(one.key !== "here") - Number(other.key !== "here"));
   };
 };
 

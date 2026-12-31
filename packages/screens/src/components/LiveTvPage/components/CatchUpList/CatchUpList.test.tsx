@@ -1,14 +1,14 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { aLiveChannel } from '@ValenceClient/testing/aLiveChannel';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { CatchUpList } from '@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { aLiveChannel } from "@ValenceClient/testing/aLiveChannel";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { CatchUpList } from "@ValenceScreens/components/LiveTvPage/components/CatchUpList/CatchUpList";
 
 const readFromServer = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceClient/query/readFromServer', () => ({ readFromServer }));
+vi.mock("@ValenceClient/query/readFromServer", () => ({ readFromServer }));
 
 const NOW = new Date(2026, 11, 4, 15).getTime();
 
@@ -38,57 +38,57 @@ const drawn = (playing: ReturnType<typeof recording> | null = null) => {
   return { onPlay, onBackToLive };
 };
 
-describe('CatchUpList', () => {
+describe("CatchUpList", () => {
   beforeEach(() => {
     readFromServer.mockReset();
   });
 
-  it('lists the channel’s earlier programmes by day and plays the one chosen', async () => {
+  it("lists the channel’s earlier programmes by day and plays the one chosen", async () => {
     readFromServer.mockResolvedValue({
-      recordings: [recording(13, 'Lunchtime news'), recording(9, 'Breakfast')],
+      recordings: [recording(13, "Lunchtime news"), recording(9, "Breakfast")],
     });
     const { onPlay } = drawn();
 
-    expect(await screen.findByText('Today')).toBeInTheDocument();
+    expect(await screen.findByText("Today")).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('button', { name: /Breakfast/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Breakfast/ }));
 
-    expect(onPlay).toHaveBeenCalledWith(recording(9, 'Breakfast'));
-    expect(screen.queryByRole('button', { name: 'Back to live' })).not.toBeInTheDocument();
+    expect(onPlay).toHaveBeenCalledWith(recording(9, "Breakfast"));
+    expect(screen.queryByRole("button", { name: "Back to live" })).not.toBeInTheDocument();
   });
 
-  it('says when each programme ran and what it was about', async () => {
+  it("says when each programme ran and what it was about", async () => {
     readFromServer.mockResolvedValue({
-      recordings: [{ ...recording(9, 'Breakfast'), description: 'The morning’s news.' }],
+      recordings: [{ ...recording(9, "Breakfast"), description: "The morning’s news." }],
     });
     drawn();
 
-    const { startsAt, endsAt } = recording(9, 'Breakfast');
+    const { startsAt, endsAt } = recording(9, "Breakfast");
 
     expect(
       await screen.findByText(`${liveClockTime(startsAt)} – ${liveClockTime(endsAt)}`),
     ).toBeInTheDocument();
-    expect(screen.getByText('The morning’s news.')).toBeInTheDocument();
+    expect(screen.getByText("The morning’s news.")).toBeInTheDocument();
   });
 
-  it('marks the programme playing and offers the way back to live', async () => {
-    readFromServer.mockResolvedValue({ recordings: [recording(9, 'Breakfast')] });
-    const { onBackToLive } = drawn(recording(9, 'Breakfast'));
+  it("marks the programme playing and offers the way back to live", async () => {
+    readFromServer.mockResolvedValue({ recordings: [recording(9, "Breakfast")] });
+    const { onBackToLive } = drawn(recording(9, "Breakfast"));
 
-    expect(await screen.findByRole('button', { name: /Breakfast/ })).toHaveAttribute(
-      'aria-current',
-      'true',
+    expect(await screen.findByRole("button", { name: /Breakfast/ })).toHaveAttribute(
+      "aria-current",
+      "true",
     );
 
-    await userEvent.click(screen.getByRole('button', { name: 'Back to live' }));
+    await userEvent.click(screen.getByRole("button", { name: "Back to live" }));
 
     expect(onBackToLive).toHaveBeenCalled();
   });
 
-  it('says when there is nothing to catch up on yet', async () => {
+  it("says when there is nothing to catch up on yet", async () => {
     readFromServer.mockResolvedValue({ recordings: [] });
     drawn();
 
-    expect(await screen.findByText('Nothing to catch up on yet.')).toBeInTheDocument();
+    expect(await screen.findByText("Nothing to catch up on yet.")).toBeInTheDocument();
   });
 });

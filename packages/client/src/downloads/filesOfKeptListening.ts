@@ -1,21 +1,21 @@
-import { bookAudioUrl } from '@ValenceClient/books/fetchListening';
-import { trackStreamUrl } from '@ValenceClient/music/fetchMusic';
-import { playableQuality } from '@ValenceClient/music/playableQuality';
-import type { KeptListening } from '@ValenceContracts/schemas/KeptListening';
-import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
+import { bookAudioUrl } from "@ValenceClient/books/fetchListening";
+import { trackStreamUrl } from "@ValenceClient/music/fetchMusic";
+import { playableQuality } from "@ValenceClient/music/playableQuality";
+import type { KeptListening } from "@ValenceContracts/schemas/KeptListening";
+import type { AudioQuality, MusicTrack } from "@ValenceContracts/schemas/Music";
 
 type FileToKeep = { name: string; from: string };
 
 const LOSSLESS_ENDINGS: Readonly<Record<string, string>> = {
-  flac: 'flac',
-  mp3: 'mp3',
-  'mpeg 1 layer 3': 'mp3',
-  'mpeg 2 layer 3': 'mp3',
-  aac: 'm4a',
-  'mpeg-4/aac': 'm4a',
-  alac: 'm4a',
-  opus: 'ogg',
-  vorbis: 'ogg',
+  flac: "flac",
+  mp3: "mp3",
+  "mpeg 1 layer 3": "mp3",
+  "mpeg 2 layer 3": "mp3",
+  aac: "m4a",
+  "mpeg-4/aac": "m4a",
+  alac: "m4a",
+  opus: "ogg",
+  vorbis: "ogg",
 };
 
 /**
@@ -25,14 +25,14 @@ const LOSSLESS_ENDINGS: Readonly<Record<string, string>> = {
  * @param quality - The quality it is kept at.
  * @returns The ending, without its dot.
  */
-const endingOf = (track: Pick<MusicTrack, 'codec'>, quality: AudioQuality): string => {
-  if (quality !== 'lossless') {
-    return 'm4a';
+const endingOf = (track: Pick<MusicTrack, "codec">, quality: AudioQuality): string => {
+  if (quality !== "lossless") {
+    return "m4a";
   }
 
   const codec = track.codec.toLowerCase();
 
-  return LOSSLESS_ENDINGS[codec] ?? (codec.startsWith('pcm') ? 'wav' : 'm4a');
+  return LOSSLESS_ENDINGS[codec] ?? (codec.startsWith("pcm") ? "wav" : "m4a");
 };
 
 /**
@@ -57,7 +57,7 @@ const keptChapterPrefix = (chapterId: string): string => `chapter-${chapterId}.`
  * @param kept - What is kept.
  * @returns The artwork's name.
  */
-const keptArtworkName = (kept: Pick<KeptListening, 'kind' | 'id'>): string =>
+const keptArtworkName = (kept: Pick<KeptListening, "kind" | "id">): string =>
   `artwork-${kept.kind}-${kept.id}.jpg`;
 
 /**
@@ -75,7 +75,7 @@ const filesOfKeptListening = (
   const artwork =
     kept.artworkFrom === null ? [] : [{ name: keptArtworkName(kept), from: kept.artworkFrom }];
 
-  if (kept.kind === 'audiobook') {
+  if (kept.kind === "audiobook") {
     return [
       ...artwork,
       ...kept.chapters.map((chapter) => ({
@@ -85,7 +85,7 @@ const filesOfKeptListening = (
     ];
   }
 
-  const chosen = kept.quality ?? 'high';
+  const chosen = kept.quality ?? "high";
 
   return [
     ...artwork,

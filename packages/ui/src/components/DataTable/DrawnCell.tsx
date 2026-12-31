@@ -1,4 +1,4 @@
-import type { DrawnCellProps } from './DrawnCell.types';
+import type { DrawnCellProps } from "./DrawnCell.types";
 
 /**
  * Whatever goes in one cell of a table, drawn by a component that stays the same however the
@@ -18,6 +18,6 @@ import type { DrawnCellProps } from './DrawnCell.types';
  */
 const DrawnCell = ({ draw }: DrawnCellProps) => <>{draw()}</>;
 
-DrawnCell.displayName = 'DrawnCell';
+DrawnCell.displayName = "DrawnCell";
 
 export { DrawnCell };

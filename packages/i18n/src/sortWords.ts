@@ -1,4 +1,4 @@
-import type { Words } from './Words';
+import type { Words } from "./Words";
 
 /**
  * Puts a language's words in key order, so the files read and change the same way every time.
@@ -8,7 +8,7 @@ import type { Words } from './Words';
  */
 const sortWords = (words: Words): Record<string, string> =>
   Object.fromEntries(
-    Object.entries(words).sort(([left], [right]) => left.localeCompare(right, 'en')),
+    Object.entries(words).sort(([left], [right]) => left.localeCompare(right, "en")),
   );
 
 export { sortWords };

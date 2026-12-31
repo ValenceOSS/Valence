@@ -1,4 +1,4 @@
-import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
+import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
 
 const COUNTING_READ_EVERY_MS = 60_000;
 

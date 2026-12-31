@@ -6,6 +6,6 @@
  * @returns Where its picture is.
  */
 const backdropAddressOf = (address: string): string =>
-  `${address.replace(/\/+$/u, '')}/api/splashscreen`;
+  `${address.replace(/\/+$/u, "")}/api/splashscreen`;
 
 export { backdropAddressOf };

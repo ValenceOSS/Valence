@@ -1,4 +1,4 @@
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 /**
  * Whether a release is one a film or episode was found not to be in, once its files were seen — by
@@ -10,7 +10,7 @@ import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestIt
  * @returns Whether it was missing from it.
  */
 const isMissingFrom = (
-  item: Pick<RequestItemRecord, 'missingFrom'>,
+  item: Pick<RequestItemRecord, "missingFrom">,
   title: string,
   infoHash: string | null,
 ): boolean =>

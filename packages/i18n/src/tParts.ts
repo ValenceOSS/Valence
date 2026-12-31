@@ -1,7 +1,7 @@
-import { partsOf } from './partsOf';
-import type { CountedKey } from './CountedKey';
-import type { StringKey } from './StringKey';
-import { t } from './t';
+import { partsOf } from "./partsOf";
+import type { CountedKey } from "./CountedKey";
+import type { StringKey } from "./StringKey";
+import { t } from "./t";
 
 /**
  * Translates a string into parts, putting each filling where its gap falls, for a sentence whose gap

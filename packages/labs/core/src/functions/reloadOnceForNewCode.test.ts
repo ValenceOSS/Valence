@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { reloadOnceForNewCode } from './reloadOnceForNewCode';
+import { describe, expect, it, vi } from "vitest";
+import { reloadOnceForNewCode } from "./reloadOnceForNewCode";
 
 const aWindow = (isOnline = true) => {
   const storage = new Map<string, string>();
@@ -20,8 +20,8 @@ const aWindow = (isOnline = true) => {
   };
 };
 
-describe('reloadOnceForNewCode', () => {
-  it('reloads once, and not again within a few seconds', () => {
+describe("reloadOnceForNewCode", () => {
+  it("reloads once, and not again within a few seconds", () => {
     const { target, reload } = aWindow();
 
     expect(reloadOnceForNewCode(target, () => 100_000)).toBe(true);
@@ -30,7 +30,7 @@ describe('reloadOnceForNewCode', () => {
     expect(reload).toHaveBeenCalledTimes(2);
   });
 
-  it('never reloads a page that has gone offline', () => {
+  it("never reloads a page that has gone offline", () => {
     const { target, reload } = aWindow(false);
 
     expect(reloadOnceForNewCode(target)).toBe(false);

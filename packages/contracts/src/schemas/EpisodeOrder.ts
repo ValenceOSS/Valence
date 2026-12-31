@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { EpisodeGroupIdSchema } from './Anime';
+import { z } from "zod";
+import { EpisodeGroupIdSchema } from "./Anime";
 
 const EpisodeOrdersSchema = z.object({
   orders: z.array(z.object({ id: z.string(), name: z.string(), type: z.number().int() })),

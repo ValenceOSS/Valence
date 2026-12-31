@@ -1,4 +1,4 @@
-import { dirname, sep } from 'node:path';
+import { dirname, sep } from "node:path";
 
 const CHANGED_WITHIN_MS = 90_000;
 
@@ -36,7 +36,7 @@ const createRetryWhileChanging =
     }
 
     const home = (await libraries())
-      .filter((one) => path.startsWith(`${one.path.replace(/[\\/]+$/u, '')}${sep}`))
+      .filter((one) => path.startsWith(`${one.path.replace(/[\\/]+$/u, "")}${sep}`))
       .toSorted((a, b) => b.path.length - a.path.length)[0];
 
     if (home === undefined) {

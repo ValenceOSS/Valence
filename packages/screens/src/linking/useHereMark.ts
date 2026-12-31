@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import { inkFor } from '@ValenceClient/library/inkFor';
-import { linkingQueries } from '@ValenceClient/query/linkingQueries';
-import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import type { CardOrigin } from '@ValenceScreens/linking/CardOrigin';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { inkFor } from "@ValenceClient/library/inkFor";
+import { linkingQueries } from "@ValenceClient/query/linkingQueries";
+import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
+import type { CardOrigin } from "@ValenceScreens/linking/CardOrigin";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The mark a card carries for this server, beside the marks of the linked servers that have the same
@@ -21,7 +21,7 @@ const useHereMark = (): CardOrigin | null => {
         initial: face.name.trim().slice(0, 1).toUpperCase(),
         colour: face.colour,
         ink: inkFor(face.colour),
-        label: t('common.fromName', { name: face.name }),
+        label: t("common.fromName", { name: face.name }),
         pictureUrl: serverPictureUrl(null, face.pictureAt),
       };
 };

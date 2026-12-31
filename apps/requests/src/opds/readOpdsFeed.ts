@@ -1,33 +1,33 @@
-import { XMLParser } from 'fast-xml-parser';
-import { z } from 'zod';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import type { OpdsEntry, OpdsFeed, OpdsLink } from '@ValenceRequests/opds/OpdsEntry';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { XMLParser } from "fast-xml-parser";
+import { z } from "zod";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import type { OpdsEntry, OpdsFeed, OpdsLink } from "@ValenceRequests/opds/OpdsEntry";
+import { toMessage } from "@ValenceI18n/toMessage";
 
-const ACQUISITION = 'http://opds-spec.org/acquisition';
+const ACQUISITION = "http://opds-spec.org/acquisition";
 
-const NOT_A_DOWNLOAD = new Set(['borrow', 'buy', 'sample', 'preview', 'subscribe', 'indirect']);
+const NOT_A_DOWNLOAD = new Set(["borrow", "buy", "sample", "preview", "subscribe", "indirect"]);
 
 const parser = new XMLParser({
   ignoreAttributes: false,
-  attributeNamePrefix: '@',
+  attributeNamePrefix: "@",
   removeNSPrefix: true,
-  isArray: (name) => name === 'entry' || name === 'link' || name === 'author',
+  isArray: (name) => name === "entry" || name === "link" || name === "author",
 });
 
 const TextSchema = z.union([
   z.string(),
   z.number().transform(String),
   z
-    .object({ '#text': z.union([z.string(), z.number().transform(String)]) })
-    .transform((text) => text['#text']),
+    .object({ "#text": z.union([z.string(), z.number().transform(String)]) })
+    .transform((text) => text["#text"]),
 ]);
 
 const LinkSchema = z.object({
-  '@href': z.string(),
-  '@rel': z.string().optional(),
-  '@type': z.string().optional(),
-  '@length': z.union([z.string(), z.number()]).optional(),
+  "@href": z.string(),
+  "@rel": z.string().optional(),
+  "@type": z.string().optional(),
+  "@length": z.union([z.string(), z.number()]).optional(),
 });
 
 const EntrySchema = z.object({
@@ -55,7 +55,7 @@ const FeedSchema = z.object({
 const isDownload = (rel: string | undefined): boolean =>
   rel !== undefined &&
   rel.startsWith(ACQUISITION) &&
-  !NOT_A_DOWNLOAD.has(rel.slice(ACQUISITION.length + 1).split('/')[0] ?? '');
+  !NOT_A_DOWNLOAD.has(rel.slice(ACQUISITION.length + 1).split("/")[0] ?? "");
 
 /**
  * Reads an OPDS catalogue's Atom feed: where its search is described, each book in it with the
@@ -71,44 +71,44 @@ const readOpdsFeed = (xml: string, feedUrl: string): OpdsFeed => {
   const read = FeedSchema.safeParse(parser.parse(xml));
 
   if (!read.success) {
-    throw new IndexerFailure(toMessage('requests.opds.readOpdsFeed.theAddressIsNotAnOPDS'));
+    throw new IndexerFailure(toMessage("requests.opds.readOpdsFeed.theAddressIsNotAnOPDS"));
   }
 
   const whole = (href: string): string | null => URL.parse(href, feedUrl)?.toString() ?? null;
-  const search = (read.data.feed.link ?? []).find((link) => link['@rel'] === 'search');
-  const searchHref = search === undefined ? null : whole(search['@href']);
+  const search = (read.data.feed.link ?? []).find((link) => link["@rel"] === "search");
+  const searchHref = search === undefined ? null : whole(search["@href"]);
 
   const bookFeeds = (read.data.feed.entry ?? []).flatMap((entry): string[] => {
     const links = entry.link ?? [];
     const own = links.find(
       (link) =>
-        (link['@type'] ?? '').startsWith('application/atom+xml') &&
-        (link['@rel'] === undefined ||
-          link['@rel'] === 'subsection' ||
-          link['@rel'] === 'alternate'),
+        (link["@type"] ?? "").startsWith("application/atom+xml") &&
+        (link["@rel"] === undefined ||
+          link["@rel"] === "subsection" ||
+          link["@rel"] === "alternate"),
     );
-    const href = own === undefined ? null : whole(own['@href']);
+    const href = own === undefined ? null : whole(own["@href"]);
 
-    return links.some((link) => isDownload(link['@rel'])) || href === null ? [] : [href];
+    return links.some((link) => isDownload(link["@rel"])) || href === null ? [] : [href];
   });
 
   const entries = (read.data.feed.entry ?? []).flatMap((entry): OpdsEntry[] => {
     const acquisitions = (entry.link ?? []).flatMap((link): OpdsLink[] => {
-      const href = whole(link['@href']);
-      const length = Number(link['@length']);
+      const href = whole(link["@href"]);
+      const length = Number(link["@length"]);
 
-      return href === null || !isDownload(link['@rel'])
+      return href === null || !isDownload(link["@rel"])
         ? []
         : [
             {
               href,
-              type: (link['@type'] ?? '').split(';')[0]?.trim().toLowerCase() ?? '',
+              type: (link["@type"] ?? "").split(";")[0]?.trim().toLowerCase() ?? "",
               length: Number.isInteger(length) && length > 0 ? length : null,
             },
           ];
     });
     const alternate = (entry.link ?? []).find(
-      (link) => link['@rel'] === 'alternate' && (link['@type'] ?? '').startsWith('text/html'),
+      (link) => link["@rel"] === "alternate" && (link["@type"] ?? "").startsWith("text/html"),
     );
 
     return entry.title === undefined || acquisitions.length === 0
@@ -121,7 +121,7 @@ const readOpdsFeed = (xml: string, feedUrl: string): OpdsFeed => {
               author.name === undefined ? [] : [author.name.trim()],
             ),
             updatedAt: entry.updated ?? null,
-            infoUrl: alternate === undefined ? null : whole(alternate['@href']),
+            infoUrl: alternate === undefined ? null : whole(alternate["@href"]),
             acquisitions,
           },
         ];
@@ -131,7 +131,7 @@ const readOpdsFeed = (xml: string, feedUrl: string): OpdsFeed => {
     searchLink:
       search === undefined || searchHref === null
         ? null
-        : { href: searchHref, type: search['@type'] ?? '' },
+        : { href: searchHref, type: search["@type"] ?? "" },
     entries,
     bookFeeds,
   };

@@ -18,7 +18,7 @@ const xmltvTimeOf = (text: string): Date | null => {
   const offsetMinutes =
     offset === undefined
       ? 0
-      : (offset.startsWith('-') ? -1 : 1) *
+      : (offset.startsWith("-") ? -1 : 1) *
         (Number(offset.slice(1, 3)) * 60 + Number(offset.slice(3, 5)));
   const utc = Date.UTC(
     Number(year),
@@ -26,7 +26,7 @@ const xmltvTimeOf = (text: string): Date | null => {
     Number(day),
     Number(hour),
     Number(minute),
-    Number(second ?? '0'),
+    Number(second ?? "0"),
   );
   const moment = new Date(utc - offsetMinutes * 60_000);
 

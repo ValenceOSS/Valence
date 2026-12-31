@@ -1,13 +1,13 @@
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { FromClient, FromServer } from '@ValenceContracts/schemas/Realtime';
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { FromClient, FromServer } from "@ValenceContracts/schemas/Realtime";
 import type {
   PartyChatLine,
   PartyNotice,
   SequencedCommand,
   WatchParty,
-} from '@ValenceContracts/schemas/WatchParty';
-import type { PartyRegistry } from './createPartyRegistry';
-import { toMessage } from '@ValenceI18n/toMessage';
+} from "@ValenceContracts/schemas/WatchParty";
+import type { PartyRegistry } from "./createPartyRegistry";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 type PartySpeaker = {
   connectionId: string;
@@ -34,7 +34,7 @@ const asCommandJson = (command: SequencedCommand): JsonValue => ({
   byName: command.byName,
   byConnectionId: command.byConnectionId,
   command:
-    command.command.kind === 'changeWhatIsPlaying'
+    command.command.kind === "changeWhatIsPlaying"
       ? { kind: command.command.kind, mediaId: command.command.mediaId }
       : { kind: command.command.kind, atSeconds: command.command.atSeconds },
 });
@@ -136,7 +136,7 @@ const handlePartyMessage = (
 ): void => {
   const { registry } = binding;
 
-  if (message.kind === 'partyOpen') {
+  if (message.kind === "partyOpen") {
     tellEveryone(binding, registry.leave(who.connectionId));
     tellEveryone(
       binding,
@@ -157,31 +157,31 @@ const handlePartyMessage = (
     return;
   }
 
-  if (message.kind === 'partyJoin') {
+  if (message.kind === "partyJoin") {
     const joined = registry.join({
       partyId: message.partyId,
       ...who,
       ...(message.password === undefined ? {} : { password: message.password }),
     });
 
-    if (joined.kind === 'unknown') {
-      write({ kind: 'refused', why: toMessage('common.thatPartyIsNotRunning') });
+    if (joined.kind === "unknown") {
+      write({ kind: "refused", why: toMessage("common.thatPartyIsNotRunning") });
 
       return;
     }
 
-    if (joined.kind === 'notWelcome') {
+    if (joined.kind === "notWelcome") {
       write({
-        kind: 'refused',
-        why: toMessage('server.parties.handlePartyMessage.theHostHasRemovedYouFrom'),
+        kind: "refused",
+        why: toMessage("server.parties.handlePartyMessage.theHostHasRemovedYouFrom"),
       });
 
       return;
     }
 
-    if (joined.kind === 'needsPassword') {
+    if (joined.kind === "needsPassword") {
       write({
-        kind: 'partyNeedsPassword',
+        kind: "partyNeedsPassword",
         partyId: message.partyId,
         wasWrong: joined.wasWrong,
       });
@@ -201,13 +201,13 @@ const handlePartyMessage = (
     return;
   }
 
-  if (message.kind === 'partyLeave') {
+  if (message.kind === "partyLeave") {
     const left = registry.leave(who.connectionId);
 
     tellEveryone(binding, left);
     write({
-      kind: 'refused',
-      why: toMessage('server.parties.handlePartyMessage.youHaveLeftTheParty'),
+      kind: "refused",
+      why: toMessage("server.parties.handlePartyMessage.youHaveLeftTheParty"),
     });
 
     return;
@@ -217,14 +217,14 @@ const handlePartyMessage = (
 
   if (mine === null) {
     write({
-      kind: 'refused',
-      why: toMessage('server.parties.handlePartyMessage.youAreNotInAParty'),
+      kind: "refused",
+      why: toMessage("server.parties.handlePartyMessage.youAreNotInAParty"),
     });
 
     return;
   }
 
-  if (message.kind === 'partyReport') {
+  if (message.kind === "partyReport") {
     tellEveryone(
       binding,
       registry.report(who.connectionId, {
@@ -238,11 +238,11 @@ const handlePartyMessage = (
     return;
   }
 
-  if (message.kind === 'partyChat') {
+  if (message.kind === "partyChat") {
     const spoken = registry.say(mine.id, who.connectionId, message.text, now());
 
-    if (spoken.kind === 'refused') {
-      write({ kind: 'refused', why: spoken.why });
+    if (spoken.kind === "refused") {
+      write({ kind: "refused", why: spoken.why });
 
       return;
     }
@@ -255,11 +255,11 @@ const handlePartyMessage = (
     return;
   }
 
-  if (message.kind === 'partyInvite') {
+  if (message.kind === "partyInvite") {
     const asking = registry.askToJoin(mine.id, who.connectionId);
 
-    if (asking.kind === 'refused') {
-      write({ kind: 'refused', why: asking.why });
+    if (asking.kind === "refused") {
+      write({ kind: "refused", why: asking.why });
 
       return;
     }
@@ -275,11 +275,11 @@ const handlePartyMessage = (
     return;
   }
 
-  if (message.kind === 'partyRemove') {
+  if (message.kind === "partyRemove") {
     const gone = registry.remove(mine.id, who.connectionId, message.connectionId);
 
-    if (gone.kind === 'refused') {
-      write({ kind: 'refused', why: gone.why });
+    if (gone.kind === "refused") {
+      write({ kind: "refused", why: gone.why });
 
       return;
     }
@@ -287,7 +287,7 @@ const handlePartyMessage = (
     binding.tell(
       [gone.connectionId],
       asPartyJson({ ...mine, members: [] }, undefined, {
-        kind: 'removed',
+        kind: "removed",
         byName: gone.byName,
       }),
     );
@@ -297,13 +297,13 @@ const handlePartyMessage = (
   }
 
   const done =
-    message.kind === 'partyCommand'
+    message.kind === "partyCommand"
       ? registry.issue(mine.id, who.connectionId, message.command, now())
-      : message.kind === 'partySetRole'
+      : message.kind === "partySetRole"
         ? registry.setRole(mine.id, who.connectionId, message.connectionId, message.role)
-        : message.kind === 'partySetPassword'
+        : message.kind === "partySetPassword"
           ? registry.setPassword(mine.id, who.connectionId, message.password)
-          : message.kind === 'partyLoosen'
+          : message.kind === "partyLoosen"
             ? registry.loosen(mine.id, who.connectionId, {
                 ...(message.everyoneMaySeek === undefined
                   ? {}
@@ -319,13 +319,13 @@ const handlePartyMessage = (
     return;
   }
 
-  if (done.kind === 'refused') {
-    write({ kind: 'refused', why: done.why });
+  if (done.kind === "refused") {
+    write({ kind: "refused", why: done.why });
 
     return;
   }
 
-  tellEveryone(binding, done.party, message.kind === 'partyCommand' ? done.command : undefined);
+  tellEveryone(binding, done.party, message.kind === "partyCommand" ? done.command : undefined);
 };
 
 export type { PartySpeaker, PartyBinding };

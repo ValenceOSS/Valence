@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { createSchemaFactory } from 'drizzle-zod';
+import { z } from "zod";
+import { createSchemaFactory } from "drizzle-zod";
 import {
   book,
   bookChapter,
@@ -9,7 +9,7 @@ import {
   musicTrack,
   musicTrackArtist,
   series,
-} from '#dialect/Schema';
+} from "#dialect/Schema";
 
 const MOST_ROWS = 2000;
 

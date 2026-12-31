@@ -1,7 +1,7 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import { AppPasswordsSchema } from '@ValenceContracts/schemas/Plugin';
-import type { AppPasswords } from '@ValenceContracts/schemas/Plugin';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import { AppPasswordsSchema } from "@ValenceContracts/schemas/Plugin";
+import type { AppPasswords } from "@ValenceContracts/schemas/Plugin";
 
 /**
  * The app passwords the signed-in profile made for a plugin, and where apps reach that plugin.
@@ -10,6 +10,6 @@ import type { AppPasswords } from '@ValenceContracts/schemas/Plugin';
  * @returns The address, the plugin's routes and the passwords, never their secrets.
  */
 const fetchAppPasswords = (pluginId: string): Promise<AppPasswords> =>
-  readFromServer(pluginPath(pluginId, 'app-passwords'), AppPasswordsSchema);
+  readFromServer(pluginPath(pluginId, "app-passwords"), AppPasswordsSchema);
 
 export { fetchAppPasswords };

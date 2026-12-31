@@ -1,8 +1,8 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { TitleRating } from '@ValenceScreens/components/TitleRating/TitleRating';
-import { sayContains } from '@ValenceClient/library/sayContains';
-import { sayRatingMeans } from '@ValenceClient/library/sayRatingMeans';
-import type { ContentAdvisoryProps } from './ContentAdvisory.types';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { TitleRating } from "@ValenceScreens/components/TitleRating/TitleRating";
+import { sayContains } from "@ValenceClient/library/sayContains";
+import { sayRatingMeans } from "@ValenceClient/library/sayRatingMeans";
+import type { ContentAdvisoryProps } from "./ContentAdvisory.types";
 
 /**
  * What a title is rated and what it contains, held in the top corner for the first moments of
@@ -17,7 +17,7 @@ import type { ContentAdvisoryProps } from './ContentAdvisory.types';
 const ContentAdvisory = ({ certification, region, advisories, isShown }: ContentAdvisoryProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
   const contains = sayContains(advisories) ?? sayRatingMeans(region, certification);
-  const hasRating = certification !== null && certification !== '' && region !== null;
+  const hasRating = certification !== null && certification !== "" && region !== null;
 
   return (
     <AnimatePresence>
@@ -27,7 +27,7 @@ const ContentAdvisory = ({ certification, region, advisories, isShown }: Content
           initial={{ opacity: 0, x: prefersReducedMotion === true ? 0 : -12 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion === true ? 0 : 0.4, ease: 'easeOut' }}
+          transition={{ duration: prefersReducedMotion === true ? 0 : 0.4, ease: "easeOut" }}
           className="pointer-events-none absolute top-[calc(4.5rem+env(safe-area-inset-top,0px))] start-[calc(1.5rem+env(safe-area-inset-left,0px))] z-10 flex max-w-md items-center gap-3 rounded-e-md border-s-2 border-on-scrim/80 bg-scrim/60 py-1.5 pe-3 ps-3 text-on-scrim"
         >
           {hasRating ? <TitleRating certification={certification} region={region} /> : null}
@@ -38,6 +38,6 @@ const ContentAdvisory = ({ certification, region, advisories, isShown }: Content
   );
 };
 
-ContentAdvisory.displayName = 'ContentAdvisory';
+ContentAdvisory.displayName = "ContentAdvisory";
 
 export { ContentAdvisory };

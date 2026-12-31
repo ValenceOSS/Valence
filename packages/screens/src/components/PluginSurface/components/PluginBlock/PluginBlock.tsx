@@ -1,43 +1,43 @@
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { pluginImageUrl } from '@ValenceClient/plugins/pluginImageUrl';
-import { glyphFor } from '@ValenceSDK/surface/glyphFor';
-import { PLUGIN_ICONS } from '@ValenceScreens/components/PluginSurface/PLUGIN_ICONS';
-import { PluginMedia } from '@ValenceScreens/components/PluginSurface/components/PluginMedia/PluginMedia';
-import { PluginBlockList } from '@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList';
-import { PluginRow } from '@ValenceScreens/components/PluginSurface/components/PluginRow/PluginRow';
-import type { PluginBlockProps } from './PluginBlock.types';
-import { t } from '@ValenceI18n/t';
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
+import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import { PLUGIN_ICONS } from "@ValenceScreens/components/PluginSurface/PLUGIN_ICONS";
+import { PluginMedia } from "@ValenceScreens/components/PluginSurface/components/PluginMedia/PluginMedia";
+import { PluginBlockList } from "@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList";
+import { PluginRow } from "@ValenceScreens/components/PluginSurface/components/PluginRow/PluginRow";
+import type { PluginBlockProps } from "./PluginBlock.types";
+import { t } from "@ValenceI18n/t";
 
 const TEXT_TONES = {
-  default: 'text-text',
-  muted: 'text-muted',
-  danger: 'text-error',
-  success: 'text-success',
+  default: "text-text",
+  muted: "text-muted",
+  danger: "text-error",
+  success: "text-success",
 } as const;
 
 const NOTICE_TONES = {
-  info: 'info',
-  success: 'success',
-  warning: 'warning',
-  danger: 'error',
+  info: "info",
+  success: "success",
+  warning: "warning",
+  danger: "error",
 } as const;
 
 const BUTTON_TONES = {
-  primary: 'primary',
-  secondary: 'secondary',
-  danger: 'error',
+  primary: "primary",
+  secondary: "secondary",
+  danger: "error",
 } as const;
 
 /**
@@ -64,31 +64,31 @@ const PluginBlock = ({
   isActing,
 }: PluginBlockProps) => {
   switch (block.type) {
-    case 'heading':
+    case "heading":
       return <h3 className="text-base font-semibold tracking-tight text-text">{block.text}</h3>;
-    case 'text':
+    case "text":
       return (
         <p
           className={cn(
-            'text-sm leading-relaxed whitespace-pre-line',
-            TEXT_TONES[block.tone ?? 'default'],
+            "text-sm leading-relaxed whitespace-pre-line",
+            TEXT_TONES[block.tone ?? "default"],
           )}
         >
           {block.text}
         </p>
       );
-    case 'notice':
+    case "notice":
       return (
         <Alert title={block.title ?? block.text} tone={NOTICE_TONES[block.tone]}>
           {block.title === undefined ? undefined : block.text}
         </Alert>
       );
-    case 'row':
+    case "row":
       return <PluginRow pluginId={pluginId} row={block} onAct={onAct} isActing={isActing} />;
-    case 'button':
+    case "button":
       return (
         <Button
-          variant={BUTTON_TONES[block.tone ?? 'secondary']}
+          variant={BUTTON_TONES[block.tone ?? "secondary"]}
           shape="pill"
           disabled={isActing}
           className="self-start"
@@ -100,7 +100,7 @@ const PluginBlock = ({
           {block.label}
         </Button>
       );
-    case 'toggle':
+    case "toggle":
       return (
         <ListRow
           title={block.label}
@@ -121,15 +121,15 @@ const PluginBlock = ({
           />
         </ListRow>
       );
-    case 'textField': {
+    case "textField": {
       const value = fields[block.field];
 
       return (
         <Field label={block.label}>
           <Input
-            type={block.isSecret === true ? 'password' : 'text'}
-            value={typeof value === 'string' ? value : ''}
-            autoComplete={block.isSecret === true ? 'new-password' : 'off'}
+            type={block.isSecret === true ? "password" : "text"}
+            value={typeof value === "string" ? value : ""}
+            autoComplete={block.isSecret === true ? "new-password" : "off"}
             {...(block.placeholder === undefined ? {} : { placeholder: block.placeholder })}
             onValueChange={(next) => {
               onField(block.field, next);
@@ -138,13 +138,13 @@ const PluginBlock = ({
         </Field>
       );
     }
-    case 'select': {
+    case "select": {
       const value = fields[block.field];
 
       return (
         <Field label={block.label}>
           <Select
-            value={typeof value === 'string' && value !== '' ? value : null}
+            value={typeof value === "string" && value !== "" ? value : null}
             placeholder={block.label}
             onValueChange={(next) => {
               if (next !== null) {
@@ -161,17 +161,17 @@ const PluginBlock = ({
         </Field>
       );
     }
-    case 'progress':
+    case "progress":
       return (
         <Progress
-          label={block.label ?? t('common.progress')}
+          label={block.label ?? t("common.progress")}
           showLabel={block.label !== undefined}
           showValue
           value={Math.round(block.value * 100)}
           max={100}
         />
       );
-    case 'image':
+    case "image":
       return (
         <img
           src={pluginImageUrl(pluginId, block.image)}
@@ -180,21 +180,21 @@ const PluginBlock = ({
           className="max-h-72 w-auto self-start rounded-[calc(24px*var(--round))] object-contain"
         />
       );
-    case 'link':
+    case "link":
       return (
         <Link
           href={block.url}
-          newTabText={t('common.opensInANewTab')}
+          newTabText={t("common.opensInANewTab")}
           className="self-start text-sm"
         >
           {block.label}
         </Link>
       );
-    case 'media':
+    case "media":
       return <PluginMedia mediaId={block.mediaId} />;
-    case 'divider':
+    case "divider":
       return <Separator />;
-    case 'section':
+    case "section":
       return (
         <section className="flex flex-col gap-3">
           {block.title === undefined ? null : (
@@ -212,7 +212,7 @@ const PluginBlock = ({
           />
         </section>
       );
-    case 'list':
+    case "list":
       return (
         <section className="flex flex-col gap-1">
           {block.title === undefined ? null : (
@@ -235,6 +235,6 @@ const PluginBlock = ({
   }
 };
 
-PluginBlock.displayName = 'PluginBlock';
+PluginBlock.displayName = "PluginBlock";
 
 export { PluginBlock };

@@ -1,4 +1,4 @@
-import type { IndexerCapabilities, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
+import type { IndexerCapabilities, ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
 
 /**
  * The catalogue ids an indexer is asked a search by: those the search carries that the indexer
@@ -12,22 +12,22 @@ import type { IndexerCapabilities, ReleaseSearch } from '@ValenceContracts/schem
 const idsTakenBy = (
   search: ReleaseSearch,
   capabilities: IndexerCapabilities | null,
-): Partial<Record<'imdbid' | 'tmdbid' | 'tvdbid', string>> => {
-  const mode = search.mode ?? 'search';
+): Partial<Record<"imdbid" | "tmdbid" | "tvdbid", string>> => {
+  const mode = search.mode ?? "search";
   const supported = capabilities?.modes.find((one) => one.mode === mode);
 
-  if (mode === 'search' || supported === undefined) {
+  if (mode === "search" || supported === undefined) {
     return {};
   }
 
   const takes = (parameter: string) => supported.parameters.includes(parameter);
 
   return {
-    ...(search.imdbId !== undefined && takes('imdbid')
-      ? { imdbid: search.imdbId.replace(/^tt/, '') }
+    ...(search.imdbId !== undefined && takes("imdbid")
+      ? { imdbid: search.imdbId.replace(/^tt/, "") }
       : {}),
-    ...(search.tmdbId !== undefined && takes('tmdbid') ? { tmdbid: search.tmdbId.toString() } : {}),
-    ...(search.tvdbId !== undefined && takes('tvdbid') ? { tvdbid: search.tvdbId.toString() } : {}),
+    ...(search.tmdbId !== undefined && takes("tmdbid") ? { tmdbid: search.tmdbId.toString() } : {}),
+    ...(search.tvdbId !== undefined && takes("tvdbid") ? { tvdbid: search.tvdbId.toString() } : {}),
   };
 };
 

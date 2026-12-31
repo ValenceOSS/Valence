@@ -1,4 +1,4 @@
-import type { XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
+import type { XtreamLogin } from "@ValenceContracts/schemas/LiveTv";
 
 /**
  * The address of one of an Xtream provider's pages, asked with the account and anything else the
@@ -11,7 +11,7 @@ import type { XtreamLogin } from '@ValenceContracts/schemas/LiveTv';
  */
 const xtreamApiAddressOf = (
   login: XtreamLogin,
-  page: 'player_api.php' | 'xmltv.php',
+  page: "player_api.php" | "xmltv.php",
   asking: Readonly<Record<string, string>> = {},
 ): string => {
   const query = new URLSearchParams({

@@ -1,4 +1,4 @@
-name: 'Test: Media pipeline'
+name: "Test: Media pipeline"
 
 # The deeper check, run deliberately rather than on every push.
 #
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
   schedule:
     # Once a week, so a break in the shipped FFmpeg is found by a schedule rather than by a release.
-    - cron: '0 6 * * 1'
+    - cron: "0 6 * * 1"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -37,7 +37,7 @@ env:
 
 jobs:
   transcoder:
-    name: 'Test: Media pipeline'
+    name: "Test: Media pipeline"
     if: github.repository == 'ValenceOSS/Valence'
     runs-on: ubuntu-24.04
     # In Debian rather than on the runner's Ubuntu, because the FFmpeg Valence ships is built for

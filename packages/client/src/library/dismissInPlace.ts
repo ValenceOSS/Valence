@@ -1,6 +1,6 @@
-import type { QueryClient } from '@tanstack/react-query';
-import { setDismissed } from '@ValenceClient/library/setDismissed';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import type { QueryClient } from "@tanstack/react-query";
+import { setDismissed } from "@ValenceClient/library/setDismissed";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 
 /**
  * Takes something off continue watching, or puts it back, at once on screen and back again if the

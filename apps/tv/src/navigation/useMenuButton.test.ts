@@ -1,8 +1,8 @@
-import { BackHandler, TVEventControl } from 'react-native';
-import { renderHook } from '@testing-library/react-native';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
+import { BackHandler, TVEventControl } from "react-native";
+import { renderHook } from "@testing-library/react-native";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 
-const PRESS = { type: 'hardwareBackPress', timeStamp: 0 };
+const PRESS = { type: "hardwareBackPress", timeStamp: 0 };
 
 const remove = jest.fn();
 
@@ -13,9 +13,9 @@ const theRemote = () => {
 
   return {
     held,
-    enable: jest.spyOn(TVEventControl, 'enableTVMenuKey').mockImplementation(() => undefined),
-    disable: jest.spyOn(TVEventControl, 'disableTVMenuKey').mockImplementation(() => undefined),
-    listen: jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_type, handler) => {
+    enable: jest.spyOn(TVEventControl, "enableTVMenuKey").mockImplementation(() => undefined),
+    disable: jest.spyOn(TVEventControl, "disableTVMenuKey").mockImplementation(() => undefined),
+    listen: jest.spyOn(BackHandler, "addEventListener").mockImplementation((_type, handler) => {
       held.press = handler;
 
       return { remove };
@@ -31,8 +31,8 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('useMenuButton', () => {
-  it('takes Menu to go back while there is somewhere to go back to', async () => {
+describe("useMenuButton", () => {
+  it("takes Menu to go back while there is somewhere to go back to", async () => {
     const remote = theRemote();
     const back = jest.fn();
 
@@ -45,7 +45,7 @@ describe('useMenuButton', () => {
     expect(back).toHaveBeenCalledTimes(1);
   });
 
-  it('gives Menu back to the system on the first screen', async () => {
+  it("gives Menu back to the system on the first screen", async () => {
     const remote = theRemote();
 
     await renderHook(() => {
@@ -56,7 +56,7 @@ describe('useMenuButton', () => {
     expect(remote.listen).not.toHaveBeenCalled();
   });
 
-  it('hears Menu inside a screen without taking the button for itself', async () => {
+  it("hears Menu inside a screen without taking the button for itself", async () => {
     const remote = theRemote();
     const back = jest.fn();
 
@@ -69,7 +69,7 @@ describe('useMenuButton', () => {
     expect(back).toHaveBeenCalledTimes(1);
   });
 
-  it('leaves the button alone inside a screen with nowhere to go back to', async () => {
+  it("leaves the button alone inside a screen with nowhere to go back to", async () => {
     const remote = theRemote();
 
     await renderHook(() => {
@@ -79,7 +79,7 @@ describe('useMenuButton', () => {
     expect(remote.disable).not.toHaveBeenCalled();
   });
 
-  it('stops listening when the screen goes', async () => {
+  it("stops listening when the screen goes", async () => {
     theRemote();
 
     const { unmount } = await renderHook(() => {

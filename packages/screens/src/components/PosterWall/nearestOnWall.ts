@@ -1,5 +1,5 @@
-import { placeOnWall } from './placeOnWall';
-import type { WallCell, WallGrid, WallPoint } from './PosterWall.types';
+import { placeOnWall } from "./placeOnWall";
+import type { WallCell, WallGrid, WallPoint } from "./PosterWall.types";
 
 /**
  * Which place on the wall is closest to a point, among the rows either side of it.

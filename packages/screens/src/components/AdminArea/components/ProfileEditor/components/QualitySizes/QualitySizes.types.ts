@@ -1,4 +1,4 @@
-import type { QualitySize, VideoQualityId } from '@ValenceContracts/schemas/QualityProfile';
+import type { QualitySize, VideoQualityId } from "@ValenceContracts/schemas/QualityProfile";
 
 type QualitySizesProps = {
   label: string;

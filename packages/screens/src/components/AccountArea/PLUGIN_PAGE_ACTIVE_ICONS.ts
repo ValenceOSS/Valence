@@ -21,9 +21,9 @@ import {
   Star,
   Upload,
   X,
-} from '@keyline-icons/react/fill';
-import type { IconGlyphName } from '@ValenceSDK/surface/ICON_GLYPHS';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+} from "@keyline-icons/react/fill";
+import type { IconGlyphName } from "@ValenceSDK/surface/ICON_GLYPHS";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 const PLUGIN_PAGE_ACTIVE_ICONS: Readonly<Record<IconGlyphName, Glyph>> = {
   Bin,

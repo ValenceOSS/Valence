@@ -1,6 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
-import { aboutQueries } from '@ValenceClient/query/aboutQueries';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { useQuery } from "@tanstack/react-query";
+import { aboutQueries } from "@ValenceClient/query/aboutQueries";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 /**
  * Whether the server's administrator has turned this app off, which it says before anybody signs

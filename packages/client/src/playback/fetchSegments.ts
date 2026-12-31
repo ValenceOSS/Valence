@@ -1,8 +1,8 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { z } from 'zod';
-import { MediaSegmentSchema } from '@ValenceContracts/schemas/MediaSegment';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import { t } from '@ValenceI18n/t';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { z } from "zod";
+import { MediaSegmentSchema } from "@ValenceContracts/schemas/MediaSegment";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import { t } from "@ValenceI18n/t";
 
 const SegmentListSchema = z.object({ segments: z.array(MediaSegmentSchema) });
 
@@ -31,7 +31,7 @@ const fetchSegments = async (mediaId: string): Promise<MediaSegment[]> => {
 const skippableAt = (segments: MediaSegment[], positionSeconds: number): MediaSegment | null =>
   segments.find(
     (segment) =>
-      segment.kind !== 'preview' &&
+      segment.kind !== "preview" &&
       positionSeconds >= segment.startSeconds &&
       positionSeconds < Math.min(segment.startSeconds + OFFER_SECONDS, segment.endSeconds),
   ) ?? null;
@@ -43,15 +43,15 @@ const skippableAt = (segments: MediaSegment[], positionSeconds: number): MediaSe
  * @returns What the button should say.
  */
 const describeSkip = (segment: MediaSegment): string => {
-  if (segment.kind === 'recap') {
-    return t('client.playback.fetchSegments.skipRecap');
+  if (segment.kind === "recap") {
+    return t("client.playback.fetchSegments.skipRecap");
   }
 
-  if (segment.kind === 'credits') {
-    return t('client.playback.fetchSegments.skipCredits');
+  if (segment.kind === "credits") {
+    return t("client.playback.fetchSegments.skipCredits");
   }
 
-  return t('client.playback.fetchSegments.skipIntro');
+  return t("client.playback.fetchSegments.skipIntro");
 };
 
 export type { MediaSegment };

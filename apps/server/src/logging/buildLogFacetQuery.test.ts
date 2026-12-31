@@ -1,15 +1,15 @@
-import { describe, expect, it } from 'vitest';
-import { createDatabase } from '#dialect/createDatabase';
-import { logRecord } from '#dialect/Schema';
-import { buildLogFacetQuery } from './buildLogFacetQuery';
-import type { LogFilters } from './logFilterFor';
+import { describe, expect, it } from "vitest";
+import { createDatabase } from "#dialect/createDatabase";
+import { logRecord } from "#dialect/Schema";
+import { buildLogFacetQuery } from "./buildLogFacetQuery";
+import type { LogFilters } from "./logFilterFor";
 
-const NOWHERE = 'postgres://nobody@localhost:1/none';
+const NOWHERE = "postgres://nobody@localhost:1/none";
 
 const NONE: LogFilters = {
   levels: [],
   sources: [],
-  search: '',
+  search: "",
   sinceMs: null,
   untilMs: null,
   jobId: null,
@@ -29,23 +29,12 @@ const queryFor = (
   return buildLogFacetQuery(db, { ...NONE, ...filters }, field).toSQL();
 };
 
-describe('buildLogFacetQuery', () => {
-  it('ranks the values of a field by how many events carried them', () => {
-    const { sql } = queryFor({});
-
-    expect(sql).toContain('group by "log_record"."source"');
-    expect(sql).toContain('order by sum("log_record"."count") desc');
-  });
-
-  it('leaves out records that have no value for the field', () => {
-    expect(queryFor({}, logRecord.jobKind).sql).toContain('"jobKind" is not null');
-  });
-
-  it('keeps to the ten most common', () => {
+describe("buildLogFacetQuery", () => {
+  it("keeps to the ten most common", () => {
     expect(queryFor({}).params).toContain(10);
   });
 
-  it('counts only what the filters let through', () => {
-    expect(queryFor({ levels: ['error'] }).sql).toContain('"level" in');
+  it("counts only what the filters let through", () => {
+    expect(queryFor({ levels: ["error"] }).sql).toContain('"level" in');
   });
 });

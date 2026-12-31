@@ -1,4 +1,4 @@
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 /**
  * Decides whether a position this client noted for itself is newer than what the server last said,

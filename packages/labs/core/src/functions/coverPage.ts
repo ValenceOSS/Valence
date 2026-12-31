@@ -1,4 +1,4 @@
-import { pageCovers } from '@ValenceLabs/core/functions/pageCovers';
+import { pageCovers } from "@ValenceLabs/core/functions/pageCovers";
 
 /**
  * Says that something now stands over the page and answers with how to stand down, counted so

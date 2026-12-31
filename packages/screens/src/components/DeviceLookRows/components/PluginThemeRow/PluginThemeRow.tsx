@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { SettingChoice } from '@ValenceScreens/components/SettingChoice/SettingChoice';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { t } from '@ValenceI18n/t';
-import type { PluginThemeRowProps } from './PluginThemeRow.types';
+import { useQuery } from "@tanstack/react-query";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { t } from "@ValenceI18n/t";
+import type { PluginThemeRowProps } from "./PluginThemeRow.types";
 
-const OWN = 'valence';
+const OWN = "valence";
 
 /**
  * A choice of the colour themes plugins on this server offer, beside Valence's own, kept on this
@@ -26,24 +26,24 @@ const PluginThemeRow = ({ choice, onChoose }: PluginThemeRowProps) => {
   const options = [
     {
       id: OWN,
-      label: t('common.valence'),
-      detail: t('screens.accountArea.pluginThemeRow.theColoursValenceComesWith'),
+      label: t("common.valence"),
+      detail: t("screens.accountArea.pluginThemeRow.theColoursValenceComesWith"),
     },
     ...themes.map((theme) => ({
       id: `${theme.pluginId}/${theme.id}`,
       label: theme.name,
-      detail: t('common.fromPluginName', { pluginName: theme.pluginName }),
+      detail: t("common.fromPluginName", { pluginName: theme.pluginName }),
     })),
   ];
   const selected = options.some((option) => option.id === choice) ? (choice ?? OWN) : OWN;
 
   return (
     <ListRow
-      title={t('common.colours')}
-      description={t('screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces')}
+      title={t("common.colours")}
+      description={t("screens.accountArea.pluginThemeRow.aThemeFromAPluginReplaces")}
     >
       <SettingChoice
-        label={t('common.colours')}
+        label={t("common.colours")}
         options={options}
         selectedId={selected}
         onSelect={(id) => {
@@ -54,6 +54,6 @@ const PluginThemeRow = ({ choice, onChoose }: PluginThemeRowProps) => {
   );
 };
 
-PluginThemeRow.displayName = 'PluginThemeRow';
+PluginThemeRow.displayName = "PluginThemeRow";
 
 export { PluginThemeRow };

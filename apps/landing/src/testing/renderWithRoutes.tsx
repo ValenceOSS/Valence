@@ -1,13 +1,13 @@
-import { render } from '@testing-library/react';
+import { render } from "@testing-library/react";
 import {
   RouterProvider,
   createMemoryHistory,
   createRoute,
   createRootRoute,
   createRouter,
-} from '@tanstack/react-router';
-import type { RenderResult } from '@testing-library/react';
-import type { AnyRouter, RouteComponent } from '@tanstack/react-router';
+} from "@tanstack/react-router";
+import type { RenderResult } from "@testing-library/react";
+import type { AnyRouter, RouteComponent } from "@tanstack/react-router";
 
 /**
  * Renders a component as the root of a router carrying every real page, so a `Link` inside it can
@@ -22,19 +22,19 @@ import type { AnyRouter, RouteComponent } from '@tanstack/react-router';
  */
 const renderWithRoutes = async (
   component: RouteComponent,
-  path = '/',
+  path = "/",
 ): Promise<RenderResult & { router: AnyRouter }> => {
   const root = createRootRoute({ component });
-  const home = createRoute({ getParentRoute: () => root, path: '/' });
-  const changelog = createRoute({ getParentRoute: () => root, path: '/changelog' });
-  const release = createRoute({ getParentRoute: () => root, path: '/changelog/$slug' });
-  const features = createRoute({ getParentRoute: () => root, path: '/features' });
-  const brand = createRoute({ getParentRoute: () => root, path: '/brand' });
-  const plugins = createRoute({ getParentRoute: () => root, path: '/plugins' });
-  const privacy = createRoute({ getParentRoute: () => root, path: '/privacy' });
-  const terms = createRoute({ getParentRoute: () => root, path: '/terms' });
-  const ui = createRoute({ getParentRoute: () => root, path: '/ui' });
-  const uiComponent = createRoute({ getParentRoute: () => root, path: '/ui/$component' });
+  const home = createRoute({ getParentRoute: () => root, path: "/" });
+  const changelog = createRoute({ getParentRoute: () => root, path: "/changelog" });
+  const release = createRoute({ getParentRoute: () => root, path: "/changelog/$slug" });
+  const features = createRoute({ getParentRoute: () => root, path: "/features" });
+  const brand = createRoute({ getParentRoute: () => root, path: "/brand" });
+  const plugins = createRoute({ getParentRoute: () => root, path: "/plugins" });
+  const privacy = createRoute({ getParentRoute: () => root, path: "/privacy" });
+  const terms = createRoute({ getParentRoute: () => root, path: "/terms" });
+  const ui = createRoute({ getParentRoute: () => root, path: "/ui" });
+  const uiComponent = createRoute({ getParentRoute: () => root, path: "/ui/$component" });
 
   const router = createRouter({
     routeTree: root.addChildren([

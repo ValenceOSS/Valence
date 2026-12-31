@@ -1,14 +1,14 @@
-import { describeChannels } from '@ValenceCore/functions/describeTrack';
-import { describeRange } from '@ValenceClient/library/describeRange';
-import { sharpnessOf } from '@ValenceClient/library/sharpnessOf';
-import { soundOf } from '@ValenceClient/library/soundOf';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { ShowQualityBadge } from './showQualityBadges.types';
-import { t } from '@ValenceI18n/t';
+import { describeChannels } from "@ValenceCore/functions/describeTrack";
+import { describeRange } from "@ValenceClient/library/describeRange";
+import { sharpnessOf } from "@ValenceClient/library/sharpnessOf";
+import { soundOf } from "@ValenceClient/library/soundOf";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { ShowQualityBadge } from "./showQualityBadges.types";
+import { t } from "@ValenceI18n/t";
 
-const SHARPEST_FIRST: readonly string[] = ['4K', 'HD', 'SD'];
+const SHARPEST_FIRST: readonly string[] = ["4K", "HD", "SD"];
 
-const RICHEST_RANGE_FIRST: readonly string[] = ['DolbyVision', 'HDR10Plus', 'HDR10', 'HLG'];
+const RICHEST_RANGE_FIRST: readonly string[] = ["DolbyVision", "HDR10Plus", "HDR10", "HLG"];
 
 const MOST_CHANNELS_FIRST: readonly number[] = [12, 10, 8, 7, 6, 4, 3, 2, 1];
 
@@ -46,7 +46,7 @@ const badgeAcross = (
   );
   const isMixed = kinds.length > 1 || named.some((kind) => kind === null);
 
-  return { label: kinds.join(' / '), isMixed };
+  return { label: kinds.join(" / "), isMixed };
 };
 
 /**
@@ -59,7 +59,7 @@ const badgeAcross = (
  * @returns The badges, in the order they read.
  */
 const showQualityBadges = (
-  episodes: readonly Pick<MediaSummary, 'width' | 'height' | 'videoRange' | 'audio'>[],
+  episodes: readonly Pick<MediaSummary, "width" | "height" | "videoRange" | "audio">[],
 ): ShowQualityBadge[] => {
   const sounds = episodes.map((episode) => soundOf(episode.audio));
 
@@ -71,10 +71,10 @@ const showQualityBadges = (
     ),
     badgeAcross(
       episodes.map((episode) => describeRange(episode.videoRange)),
-      t('client.library.showQualityBadges.standardRange'),
+      t("client.library.showQualityBadges.standardRange"),
       [
         ...RICHEST_RANGE_FIRST.map((range) => describeRange(range) ?? range),
-        t('client.library.showQualityBadges.standardRange'),
+        t("client.library.showQualityBadges.standardRange"),
       ],
     ),
     badgeAcross(

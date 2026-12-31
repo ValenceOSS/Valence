@@ -16,9 +16,9 @@ const isSameOriginOrUpgrade = (configured: string, candidate: string): boolean =
 
   return (
     base.origin === other.origin ||
-    (base.protocol === 'http:' &&
-      other.protocol === 'https:' &&
-      other.port === '' &&
+    (base.protocol === "http:" &&
+      other.protocol === "https:" &&
+      other.port === "" &&
       base.hostname === other.hostname)
   );
 };

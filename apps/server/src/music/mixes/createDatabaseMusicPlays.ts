@@ -1,8 +1,8 @@
-import { randomUUID } from 'node:crypto';
-import { and, count, eq, gte, max } from 'drizzle-orm';
-import { musicPlay } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MusicPlays } from './MusicPlays';
+import { randomUUID } from "node:crypto";
+import { and, count, eq, gte, max } from "drizzle-orm";
+import { musicPlay } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MusicPlays } from "./MusicPlays";
 
 /**
  * The songs each profile has heard, kept one row a hearing, which is what the mixes Valence makes

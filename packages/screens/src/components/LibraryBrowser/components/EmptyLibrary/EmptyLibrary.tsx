@@ -1,7 +1,7 @@
-import { FolderOpen as FolderOpenIcon, Search as SearchIcon } from '@keyline-icons/react';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import type { EmptyLibraryProps } from './EmptyLibrary.types';
-import { t } from '@ValenceI18n/t';
+import { FolderOpen as FolderOpenIcon, Search as SearchIcon } from "@keyline-icons/react";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import type { EmptyLibraryProps } from "./EmptyLibrary.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says why there is nothing on screen, which is three different situations and three different
@@ -21,12 +21,12 @@ const EmptyLibrary = ({
   canManage = false,
   onManage,
 }: EmptyLibraryProps) => {
-  if (search !== '') {
+  if (search !== "") {
     return (
       <EmptyState
         icon={SearchIcon}
-        title={t('screens.libraryBrowser.emptyLibrary.nothingMatchesSearch', { search })}
-        detail={t('screens.libraryBrowser.emptyLibrary.tryFewerWordsOrADifferent')}
+        title={t("screens.libraryBrowser.emptyLibrary.nothingMatchesSearch", { search })}
+        detail={t("screens.libraryBrowser.emptyLibrary.tryFewerWordsOrADifferent")}
       />
     );
   }
@@ -36,21 +36,21 @@ const EmptyLibrary = ({
       icon={FolderOpenIcon}
       title={
         !hasContentElsewhere
-          ? t('screens.libraryBrowser.emptyLibrary.nothingHasBeenScannedYet')
+          ? t("screens.libraryBrowser.emptyLibrary.nothingHasBeenScannedYet")
           : libraryName === null
-            ? t('screens.libraryBrowser.emptyLibrary.nothingInThisLibraryYet')
-            : t('screens.libraryBrowser.emptyLibrary.nothingInNameYet', { name: libraryName })
+            ? t("screens.libraryBrowser.emptyLibrary.nothingInThisLibraryYet")
+            : t("screens.libraryBrowser.emptyLibrary.nothingInNameYet", { name: libraryName })
       }
-      detail={canManage ? t('common.scanItOrAddFilesTo') : t('common.askTheServerAdminToScan')}
+      detail={canManage ? t("common.scanItOrAddFilesTo") : t("common.askTheServerAdminToScan")}
       {...(onManage === undefined
         ? {}
         : {
-            action: { label: t('common.scanIt'), onPress: onManage },
+            action: { label: t("common.scanIt"), onPress: onManage },
           })}
     />
   );
 };
 
-EmptyLibrary.displayName = 'EmptyLibrary';
+EmptyLibrary.displayName = "EmptyLibrary";
 
 export { EmptyLibrary };

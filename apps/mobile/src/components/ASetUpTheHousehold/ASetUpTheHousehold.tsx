@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ImagePlus } from '@keyline-icons/react-native';
-import { finishOnboarding, saveHousehold } from '@ValenceClient/household/fetchHousehold';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { AFaceEditor } from '@ValenceMobile/components/AFaceEditor/AFaceEditor';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
-import type { Avatar, ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ASetUpTheHouseholdProps } from './ASetUpTheHousehold.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ImagePlus } from "@keyline-icons/react-native";
+import { finishOnboarding, saveHousehold } from "@ValenceClient/household/fetchHousehold";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { AFaceEditor } from "@ValenceMobile/components/AFaceEditor/AFaceEditor";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
+import type { Avatar, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ASetUpTheHouseholdProps } from "./ASetUpTheHousehold.types";
+import { t } from "@ValenceI18n/t";
 
-const HOUSEHOLD = 'household';
+const HOUSEHOLD = "household";
 
 const styles = StyleSheet.create({
-  face: { alignItems: 'center', gap: 14 },
+  face: { alignItems: "center", gap: 14 },
   step: { gap: 16 },
 });
 
@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
  * @param onDone - Told once setting up is finished, so the app can let them through.
  */
 const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
-  const [step, setStep] = useState<'name' | 'picture'>('name');
+  const [step, setStep] = useState<"name" | "picture">("name");
   const [name, setName] = useState(household.name);
   const [colour, setColour] = useState<ProfileColour>(household.colour);
   const [avatar, setAvatar] = useState<Avatar>(household.avatar);
@@ -44,11 +44,11 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
     setIsSaving(true);
     setRefusal(null);
 
-    const turnedDown = picked === null ? null : await sendAPhoto('/api/account/photo', picked);
+    const turnedDown = picked === null ? null : await sendAPhoto("/api/account/photo", picked);
     const saved =
       turnedDown === null
         ? await saveHousehold({
-            name: name.trim() === '' ? household.name : name.trim(),
+            name: name.trim() === "" ? household.name : name.trim(),
             colour,
             avatar,
           })
@@ -56,7 +56,7 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
 
     if (turnedDown !== null || saved === null) {
       setIsSaving(false);
-      setRefusal(turnedDown ?? t('screens.householdOnboarding.thatNameCouldNotBeSaved'));
+      setRefusal(turnedDown ?? t("screens.householdOnboarding.thatNameCouldNotBeSaved"));
 
       return;
     }
@@ -68,35 +68,35 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
 
   return (
     <Screen scrolls>
-      <Words size="title">{t('server.email.composeLinkEmail.setUpYourAccount')}</Words>
+      <Words size="title">{t("server.email.composeLinkEmail.setUpYourAccount")}</Words>
 
-      {step === 'name' ? (
+      {step === "name" ? (
         <View style={styles.step}>
-          <Words size="heading">{t('screens.accountArea.profileSettings.displayName')}</Words>
+          <Words size="heading">{t("screens.accountArea.profileSettings.displayName")}</Words>
           <Words tone="muted">
-            {t('screens.householdOnboarding.everybodyWhoWatchesHereSharesThis')}
+            {t("screens.householdOnboarding.everybodyWhoWatchesHereSharesThis")}
           </Words>
           <TextField
-            label={t('common.name')}
+            label={t("common.name")}
             value={name}
             onValueChange={setName}
             isLabelHidden
             onSubmit={() => {
-              setStep('picture');
+              setStep("picture");
             }}
           />
           <Button
-            isDisabled={name.trim() === ''}
+            isDisabled={name.trim() === ""}
             onPress={() => {
-              setStep('picture');
+              setStep("picture");
             }}
           >
-            {t('common.continue')}
+            {t("common.continue")}
           </Button>
         </View>
       ) : (
         <View style={styles.step}>
-          <Words tone="muted">{t('screens.householdOnboarding.giveTheHouseholdAPictureOr')}</Words>
+          <Words tone="muted">{t("screens.householdOnboarding.giveTheHouseholdAPictureOr")}</Words>
           <View style={styles.face}>
             <AFace profile={face} picked={picked} isLarge />
             <Button
@@ -106,7 +106,7 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
                 setIsEditing(true);
               }}
             >
-              {t('common.changePicture')}
+              {t("common.changePicture")}
             </Button>
           </View>
 
@@ -118,13 +118,13 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
               void finish();
             }}
           >
-            {t('screens.householdOnboarding.finish')}
+            {t("screens.householdOnboarding.finish")}
           </Button>
         </View>
       )}
 
       <AFaceEditor
-        key={isEditing ? 'open' : 'shut'}
+        key={isEditing ? "open" : "shut"}
         isOpen={isEditing}
         profile={face}
         pickedAlready={picked}
@@ -142,6 +142,6 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
   );
 };
 
-ASetUpTheHousehold.displayName = 'ASetUpTheHousehold';
+ASetUpTheHousehold.displayName = "ASetUpTheHousehold";
 
 export { ASetUpTheHousehold };

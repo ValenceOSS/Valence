@@ -1,5 +1,5 @@
-import { createMiddleware } from 'hono/factory';
-import { refuse } from '@ValenceI18n/refuse';
+import { createMiddleware } from "hono/factory";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Closes better-auth's sign-up endpoints, so that nobody can make an account by asking for one.
@@ -15,7 +15,7 @@ import { refuse } from '@ValenceI18n/refuse';
  */
 const createSignUpBlock = () =>
   createMiddleware((context) =>
-    Promise.resolve(context.json(refuse('error.account.accountsAreAddedByAnAdministrator'), 403)),
+    Promise.resolve(context.json(refuse("error.account.accountsAreAddedByAnAdministrator"), 403)),
   );
 
 export { createSignUpBlock };

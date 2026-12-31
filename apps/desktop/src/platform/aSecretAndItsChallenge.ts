@@ -5,7 +5,7 @@
  * @returns The hex.
  */
 const inHex = (bytes: Uint8Array): string =>
-  Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 
 /**
  * Makes a secret for a sign-in handed back from a page, and the challenge that may be said out loud
@@ -18,7 +18,7 @@ const inHex = (bytes: Uint8Array): string =>
  */
 const aSecretAndItsChallenge = async (): Promise<{ secret: string; challenge: string }> => {
   const secret = inHex(crypto.getRandomValues(new Uint8Array(32)));
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret));
 
   return { secret, challenge: inHex(new Uint8Array(digest)) };
 };

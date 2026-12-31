@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import type { Permission } from '@ValenceSDK/manifest/PermissionSchema';
+import { createHash } from "node:crypto";
+import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
 
 /**
  * A short fingerprint of exactly the permissions an administrator was shown, which the install
@@ -9,6 +9,6 @@ import type { Permission } from '@ValenceSDK/manifest/PermissionSchema';
  * @returns The fingerprint.
  */
 const permissionsHashOf = (permissions: readonly Permission[]): string =>
-  createHash('sha256').update(JSON.stringify(permissions)).digest('hex').slice(0, 32);
+  createHash("sha256").update(JSON.stringify(permissions)).digest("hex").slice(0, 32);
 
 export { permissionsHashOf };

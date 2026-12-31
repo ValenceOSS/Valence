@@ -1,22 +1,22 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Check as CheckIcon, Plus as PlusIcon } from '@keyline-icons/react';
-import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { ReadMore } from '@ValenceLabs/core/components/ReadMore/ReadMore';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { podcastQueries } from '@ValenceClient/query/podcastQueries';
-import { followPodcast } from '@ValenceClient/podcasts/fetchPodcasts';
-import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicHeader } from '@ValenceScreens/components/MusicHeader/MusicHeader';
-import { MUSIC_LANES } from '@ValenceScreens/music/musicLanes';
-import { PodcastEpisodeRow } from './components/PodcastEpisodeRow/PodcastEpisodeRow';
-import type { PodcastViewProps } from './PodcastView.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Check as CheckIcon, Plus as PlusIcon } from "@keyline-icons/react";
+import { Pause as PauseFilledIcon, Play as PlayFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { ReadMore } from "@ValenceLabs/core/components/ReadMore/ReadMore";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { podcastQueries } from "@ValenceClient/query/podcastQueries";
+import { followPodcast } from "@ValenceClient/podcasts/fetchPodcasts";
+import { usePlayEpisode } from "@ValenceClient/podcasts/usePlayEpisode";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicHeader } from "@ValenceScreens/components/MusicHeader/MusicHeader";
+import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
+import { PodcastEpisodeRow } from "./components/PodcastEpisodeRow/PodcastEpisodeRow";
+import type { PodcastViewProps } from "./PodcastView.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A podcast, laid out as an album is: a banner melted from its artwork with its name and who makes
@@ -34,13 +34,13 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
   const { state, player } = useMusicPlayer();
 
   if (asked.isPending) {
-    return <Spinner center="page" label={t('screens.podcasts.readingThePodcast')} />;
+    return <Spinner center="page" label={t("screens.podcasts.readingThePodcast")} />;
   }
 
   if (asked.isError) {
     return (
       <ErrorState
-        title={t('error.podcasts.thatShowCouldNotBeRead')}
+        title={t("error.podcasts.thatShowCouldNotBeRead")}
         tryingAgain={asked.isFetching}
         onTryAgain={() => {
           void asked.refetch();
@@ -62,7 +62,7 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
   return (
     <article className="flex flex-col">
       <MusicHeader
-        eyebrow={t('common.podcast')}
+        eyebrow={t("common.podcast")}
         title={show.title}
         backdrop={show.artworkUrl}
         artwork={<MusicArtwork src={show.artworkUrl} label={show.title} className="w-full" />}
@@ -72,8 +72,8 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
               <span className="font-semibold text-text">{show.author}</span>
             )}
             <span>
-              {show.author === null ? '' : '· '}
-              {t('common.count.episodes', { count: episodes.length })}
+              {show.author === null ? "" : "· "}
+              {t("common.count.episodes", { count: episodes.length })}
             </span>
           </>
         }
@@ -99,23 +99,23 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
             >
               {isThisShowPlaying
                 ? state.isPlaying
-                  ? t('common.pause')
-                  : t('common.resume')
+                  ? t("common.pause")
+                  : t("common.resume")
                 : next !== undefined && next.positionSeconds > 0 && !next.isFinished
-                  ? t('common.resume')
-                  : t('common.play')}
+                  ? t("common.resume")
+                  : t("common.play")}
             </Button>
 
             <Button
               variant="ghost"
               size="lg"
               icon={show.isFollowed ? CheckIcon : PlusIcon}
-              label={show.isFollowed ? t('common.following') : t('common.follow')}
+              label={show.isFollowed ? t("common.following") : t("common.follow")}
               pressed={show.isFollowed}
               onClick={() => {
                 void followPodcast(show.key, !show.isFollowed).then((isSaved) => {
                   if (!isSaved) {
-                    failed(t('common.thatCouldNotBeSavedTryAgain'));
+                    failed(t("common.thatCouldNotBeSavedTryAgain"));
 
                     return;
                   }
@@ -130,8 +130,8 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
 
       {about === null ? null : (
         <section
-          aria-label={t('common.about')}
-          className={cn('flex max-w-3xl flex-col items-start gap-1 pt-2 pb-6', MUSIC_LANES.page)}
+          aria-label={t("common.about")}
+          className={cn("flex max-w-3xl flex-col items-start gap-1 pt-2 pb-6", MUSIC_LANES.page)}
         >
           <ReadMore lines={3} className="text-sm leading-relaxed text-muted">
             {about}
@@ -139,12 +139,12 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
         </section>
       )}
 
-      <section aria-label={t('common.episodes')} className="flex flex-col gap-2 pb-12">
-        <h2 className={cn('text-lg font-semibold tracking-tight text-text', MUSIC_LANES.page)}>
-          {t('common.episodes')}
+      <section aria-label={t("common.episodes")} className="flex flex-col gap-2 pb-12">
+        <h2 className={cn("text-lg font-semibold tracking-tight text-text", MUSIC_LANES.page)}>
+          {t("common.episodes")}
         </h2>
 
-        <ul className={cn('flex flex-col', MUSIC_LANES.tracks)}>
+        <ul className={cn("flex flex-col", MUSIC_LANES.tracks)}>
           {episodes.map((episode) => (
             <li key={episode.key} className="border-b border-line last:border-b-0">
               <PodcastEpisodeRow
@@ -170,6 +170,6 @@ const PodcastView = ({ showKey }: PodcastViewProps) => {
   );
 };
 
-PodcastView.displayName = 'PodcastView';
+PodcastView.displayName = "PodcastView";
 
 export { PodcastView };

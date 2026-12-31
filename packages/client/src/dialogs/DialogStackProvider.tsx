@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { Provider } from 'react-redux';
-import type { ReactNode } from 'react';
-import { createDialogStore } from './createDialogStore';
+import { useState } from "react";
+import { Provider } from "react-redux";
+import type { ReactNode } from "react";
+import { createDialogStore } from "./createDialogStore";
 
 /**
  * Holds the order of the open dialogs for everything beneath it, in a store of its own that starts
@@ -15,6 +15,6 @@ const DialogStackProvider = ({ children }: { children: ReactNode }) => {
   return <Provider store={store}>{children}</Provider>;
 };
 
-DialogStackProvider.displayName = 'DialogStackProvider';
+DialogStackProvider.displayName = "DialogStackProvider";
 
 export { DialogStackProvider };

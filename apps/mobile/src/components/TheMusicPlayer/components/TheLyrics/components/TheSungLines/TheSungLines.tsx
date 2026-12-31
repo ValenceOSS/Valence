@@ -1,12 +1,12 @@
-import { memo, useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { lyricStanding } from '@ValenceClient/music/lyricStanding';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { ALyricLine } from '@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/ALyricLine/ALyricLine';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import type { ComponentRef } from 'react';
-import type { TheSungLinesProps } from './TheSungLines.types';
-import { t } from '@ValenceI18n/t';
+import { memo, useEffect, useRef, useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { lyricStanding } from "@ValenceClient/music/lyricStanding";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { ALyricLine } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/ALyricLine/ALyricLine";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import type { ComponentRef } from "react";
+import type { TheSungLinesProps } from "./TheSungLines.types";
+import { t } from "@ValenceI18n/t";
 
 const LEAVES_A_READER_ALONE_FOR = 4000;
 
@@ -60,7 +60,7 @@ const TheLines = ({ lines, isSynced, sung, onSeek }: TheSungLinesProps) => {
         const said = (
           <View style={styles.line}>
             <ALyricLine
-              words={line.text === '' ? '♪' : line.text}
+              words={line.text === "" ? "♪" : line.text}
               standing={lyricStanding(at, sung, isSynced, true)}
               isStill={isStill}
             />
@@ -80,7 +80,7 @@ const TheLines = ({ lines, isSynced, sung, onSeek }: TheSungLinesProps) => {
             {isSynced && atMs !== null ? (
               <Button
                 tone="bare"
-                label={t('phone.theLyrics.theSungLines.playFromText', { text: line.text })}
+                label={t("phone.theLyrics.theSungLines.playFromText", { text: line.text })}
                 onPress={() => {
                   setLastTouchedAt(0);
                   onSeek(atMs / 1000);
@@ -100,6 +100,6 @@ const TheLines = ({ lines, isSynced, sung, onSeek }: TheSungLinesProps) => {
 
 const TheSungLines = memo(TheLines);
 
-TheSungLines.displayName = 'TheSungLines';
+TheSungLines.displayName = "TheSungLines";
 
 export { TheSungLines };

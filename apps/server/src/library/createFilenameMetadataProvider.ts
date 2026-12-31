@@ -1,6 +1,6 @@
-import { parseName } from './naming/parseName';
-import { nameOfFile } from './nameOfFile';
-import type { MetadataProvider } from './MetadataProvider';
+import { parseName } from "./naming/parseName";
+import { nameOfFile } from "./nameOfFile";
+import type { MetadataProvider } from "./MetadataProvider";
 
 /**
  * The provider Valence ships with, which names a file from what the scan read out of its path — its
@@ -8,7 +8,7 @@ import type { MetadataProvider } from './MetadataProvider';
  * claimed, which is what makes it the layer everything else is chosen against.
  */
 const createFilenameMetadataProvider = (): MetadataProvider => ({
-  name: 'filename',
+  name: "filename",
   describe: (facts) => {
     const read = parseName(facts.title ?? nameOfFile(facts.path));
 

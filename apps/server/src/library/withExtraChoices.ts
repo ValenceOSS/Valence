@@ -1,5 +1,5 @@
-import type { ExtraKind } from '@ValenceContracts/schemas/Library';
-import type { Placement } from './placement/Placement.types';
+import type { ExtraKind } from "@ValenceContracts/schemas/Library";
+import type { Placement } from "./placement/Placement.types";
 
 type ExtraChoice = { path: string; extraKind: ExtraKind | null; parentPath: string | null };
 

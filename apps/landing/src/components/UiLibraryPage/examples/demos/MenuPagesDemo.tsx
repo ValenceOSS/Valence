@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { ChevronLeft, ChevronRight } from '@keyline-icons/react';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { MenuPages } from '@ValenceUI/MenuPages';
+import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "@keyline-icons/react";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { MenuPages } from "@ValenceUI/MenuPages";
 
-const SPEEDS = ['0.5x', '1x', '1.5x', '2x'];
+const SPEEDS = ["0.5x", "1x", "1.5x", "2x"];
 
 /**
  * A short menu that goes one page deeper and back, sliding and resizing between its pages.
@@ -14,7 +14,7 @@ const MenuPagesDemo = () => {
 
   return (
     <div className="w-64 rounded-xl border border-[var(--surface-line)] bg-surface p-1">
-      <MenuPages page={isDeeper ? 'speed' : 'top'} direction={isDeeper ? 1 : -1}>
+      <MenuPages page={isDeeper ? "speed" : "top"} direction={isDeeper ? 1 : -1}>
         {isDeeper ? (
           <div className="flex flex-col">
             <Button
@@ -52,6 +52,6 @@ const MenuPagesDemo = () => {
   );
 };
 
-MenuPagesDemo.displayName = 'MenuPagesDemo';
+MenuPagesDemo.displayName = "MenuPagesDemo";
 
 export { MenuPagesDemo };

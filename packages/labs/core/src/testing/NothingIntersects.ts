@@ -1,7 +1,7 @@
 class NothingIntersects implements IntersectionObserver {
   readonly root = null;
-  readonly rootMargin = '0px';
-  readonly scrollMargin = '0px';
+  readonly rootMargin = "0px";
+  readonly scrollMargin = "0px";
   readonly thresholds: readonly number[] = [0];
 
   observe(): void {

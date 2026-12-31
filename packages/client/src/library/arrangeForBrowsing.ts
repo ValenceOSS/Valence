@@ -1,8 +1,8 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { BrowseOrder } from '@ValenceClient/library/BrowseOrder';
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
-import { unwatchedByShow } from '@ValenceClient/library/unwatchedByShow';
-import { addedAtMs } from '@ValenceCore/functions/addedAtMs';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { BrowseOrder } from "@ValenceClient/library/BrowseOrder";
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
+import { unwatchedByShow } from "@ValenceClient/library/unwatchedByShow";
+import { addedAtMs } from "@ValenceCore/functions/addedAtMs";
 
 type Arranging = {
   order: BrowseOrder;
@@ -18,7 +18,7 @@ type Arranging = {
  * @returns The date, or an empty string for something with neither, which sorts last.
  */
 const releasedOn = (item: MediaSummary): string =>
-  item.releaseDate ?? (item.year === null ? '' : `${item.year.toString()}-01-01`);
+  item.releaseDate ?? (item.year === null ? "" : `${item.year.toString()}-01-01`);
 
 /**
  * The programme an episode belongs to, keyed as programmes are gathered everywhere else.
@@ -81,7 +81,7 @@ const arrangeForBrowsing = (
   };
   const byTitle = (left: MediaSummary, right: MediaSummary) =>
     (left.seriesTitle ?? left.title).localeCompare(right.seriesTitle ?? right.title, undefined, {
-      sensitivity: 'base',
+      sensitivity: "base",
       numeric: true,
     });
   const descending = (left: number | string | null, right: number | string | null) => {
@@ -89,11 +89,11 @@ const arrangeForBrowsing = (
       return 0;
     }
 
-    if (left === null || left === '') {
+    if (left === null || left === "") {
       return 1;
     }
 
-    if (right === null || right === '') {
+    if (right === null || right === "") {
       return -1;
     }
 
@@ -102,13 +102,13 @@ const arrangeForBrowsing = (
 
   return kept.sort((left, right) => {
     const first =
-      order === 'added'
+      order === "added"
         ? descending(addedOn(left), addedOn(right))
-        : order === 'released'
+        : order === "released"
           ? descending(releasedOn(left), releasedOn(right))
-          : order === 'rating'
+          : order === "rating"
             ? descending(left.rating ?? null, right.rating ?? null)
-            : order === 'size'
+            : order === "size"
               ? descending(left.sizeBytes ?? null, right.sizeBytes ?? null)
               : 0;
 

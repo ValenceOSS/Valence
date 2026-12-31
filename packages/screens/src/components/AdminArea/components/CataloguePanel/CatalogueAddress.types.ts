@@ -1,4 +1,4 @@
-import type { CatalogueTab } from '@ValenceContracts/schemas/AdminCatalogue';
+import type { CatalogueTab } from "@ValenceContracts/schemas/AdminCatalogue";
 
 type CatalogueAddress = { tab: CatalogueTab; title: string | null };
 

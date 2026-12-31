@@ -1,20 +1,20 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import type { Variants } from 'motion/react';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { easeOut } from '@ValenceUI/animations/reveal';
-import { cn } from '@ValenceUI/cn';
-import { DISCORD_PICTURES } from '@ValenceUI/tokens/DISCORD_PICTURES';
-import type { DiscordStatusCardProps } from './DiscordStatusCard.types';
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import type { Variants } from "motion/react";
+import { AnimatedHeight } from "@ValenceUI/AnimatedHeight";
+import { easeOut } from "@ValenceUI/animations/reveal";
+import { cn } from "@ValenceUI/cn";
+import { DISCORD_PICTURES } from "@ValenceUI/tokens/DISCORD_PICTURES";
+import type { DiscordStatusCardProps } from "./DiscordStatusCard.types";
 
 const SHIFT = 24;
 
 const SLIDING: Variants = {
-  arriving: (direction: number) => ({ opacity: 0, x: direction * SHIFT, filter: 'blur(4px)' }),
-  settled: { opacity: 1, x: 0, filter: 'blur(0px)' },
+  arriving: (direction: number) => ({ opacity: 0, x: direction * SHIFT, filter: "blur(4px)" }),
+  settled: { opacity: 1, x: 0, filter: "blur(0px)" },
   leaving: (direction: number) => ({
     opacity: 0,
     x: direction * -SHIFT,
-    filter: 'blur(4px)',
+    filter: "blur(4px)",
     transition: { duration: 0.12, ease: easeOut },
   }),
 };
@@ -64,12 +64,12 @@ const DiscordStatusCard = ({
   className,
 }: DiscordStatusCardProps) => {
   const prefersReducedMotion = useReducedMotionConfig();
-  const shown = [heading, details, state ?? '', largeImage, smallImage ?? ''].join('\n');
+  const shown = [heading, details, state ?? "", largeImage, smallImage ?? ""].join("\n");
 
   return (
     <div
       className={cn(
-        'rounded-xl border border-[var(--surface-line)] bg-surface p-4 shadow-sm',
+        "rounded-xl border border-[var(--surface-line)] bg-surface p-4 shadow-sm",
         className,
       )}
     >
@@ -98,7 +98,7 @@ const DiscordStatusCard = ({
                 {smallImage === undefined ? null : (
                   <img
                     src={DISCORD_PICTURES[smallImage] ?? smallImage}
-                    alt={smallImageLabel ?? ''}
+                    alt={smallImageLabel ?? ""}
                     className="absolute -bottom-1.5 -end-1.5 size-7 rounded-full border-[3px] border-surface bg-surface object-cover"
                   />
                 )}
@@ -112,7 +112,7 @@ const DiscordStatusCard = ({
                   <p className="truncate text-[0.8125rem] leading-snug text-text-muted">{state}</p>
                 )}
 
-                {time === undefined ? null : time.kind === 'elapsed' ? (
+                {time === undefined ? null : time.kind === "elapsed" ? (
                   <p className="mt-0.5 text-[0.8125rem] tabular-nums text-text-muted">
                     {time.elapsed}
                   </p>
@@ -154,6 +154,6 @@ const DiscordStatusCard = ({
   );
 };
 
-DiscordStatusCard.displayName = 'DiscordStatusCard';
+DiscordStatusCard.displayName = "DiscordStatusCard";
 
 export { DiscordStatusCard };

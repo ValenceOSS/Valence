@@ -1,9 +1,9 @@
-import '@testing-library/jest-dom/vitest';
-import { configure } from '@testing-library/react';
-import { afterEach } from 'vitest';
-import { tidyAfterATest } from './src/testing/tidyAfterATest';
-import '@valence/ui/src/testing/stubTheLight';
-import { MotionGlobalConfig } from 'motion/react';
+import "@testing-library/jest-dom/vitest";
+import { configure } from "@testing-library/react";
+import { afterEach } from "vitest";
+import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import "@valence/ui/src/testing/stubTheLight";
+import { MotionGlobalConfig } from "motion/react";
 
 class LayoutlessResizeObserver implements ResizeObserver {
   observe(): void {
@@ -19,14 +19,14 @@ class LayoutlessResizeObserver implements ResizeObserver {
   }
 }
 
-if (!('ResizeObserver' in globalThis)) {
+if (!("ResizeObserver" in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 
 class UnwatchedIntersectionObserver implements IntersectionObserver {
   root: Element | Document | null = null;
 
-  rootMargin = '';
+  rootMargin = "";
 
   thresholds: ReadonlyArray<number> = [];
 
@@ -47,7 +47,7 @@ class UnwatchedIntersectionObserver implements IntersectionObserver {
   }
 }
 
-if (!('IntersectionObserver' in globalThis)) {
+if (!("IntersectionObserver" in globalThis)) {
   globalThis.IntersectionObserver = UnwatchedIntersectionObserver;
 }
 

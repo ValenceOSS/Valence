@@ -1,7 +1,7 @@
-import { open } from 'node:fs/promises';
-import { inflateSync } from 'fflate';
-import { zipEntryDataAt } from '@ValenceCore/zip/zipEntryDataAt';
-import type { ZipEntry } from '@ValenceCore/zip/readZipDirectory';
+import { open } from "node:fs/promises";
+import { inflateSync } from "fflate";
+import { zipEntryDataAt } from "@ValenceCore/zip/zipEntryDataAt";
+import type { ZipEntry } from "@ValenceCore/zip/readZipDirectory";
 
 const MOST_ENTRY_BYTES = 256 * 1024 * 1024;
 
@@ -27,7 +27,7 @@ const readZipEntry = async (
     return null;
   }
 
-  const file = await open(path, 'r').catch(() => null);
+  const file = await open(path, "r").catch(() => null);
 
   if (file === null) {
     return null;

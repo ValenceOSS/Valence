@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash } from "node:crypto";
 
 const TAG_LENGTH = 27;
 
@@ -12,10 +12,10 @@ const TAG_LENGTH = 27;
  * @returns The tag, quoted as the header wants it.
  */
 const coverTagOf = (bytes: Uint8Array, size: string | undefined): string =>
-  `"${createHash('sha256')
+  `"${createHash("sha256")
     .update(bytes)
-    .update(size ?? '')
-    .digest('base64url')
+    .update(size ?? "")
+    .digest("base64url")
     .slice(0, TAG_LENGTH)}"`;
 
 export { coverTagOf };

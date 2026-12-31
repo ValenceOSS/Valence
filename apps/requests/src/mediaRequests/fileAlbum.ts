@@ -1,25 +1,25 @@
 /* oxlint-disable valence/no-hard-coded-strings -- file and folder names on disk, which media servers read in English */
-import { access, readdir, unlink } from 'node:fs/promises';
-import { basename, dirname, extname, join } from 'node:path';
-import { AUDIO_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS';
-import { albumFolderOf } from '@ValenceRequests/mediaRequests/albumFolderOf';
-import { findDownloadedFiles } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import { partsOfCollaboration } from '@ValenceCore/functions/partsOfCollaboration';
-import { isSameTitle } from '@ValenceRequests/mediaRequests/isSameTitle';
-import { placeFile } from '@ValenceRequests/mediaRequests/placeFile';
-import { readAudioTags } from '@ValenceRequests/mediaRequests/readAudioTags';
-import { safeFileName } from '@ValenceCore/functions/safeFileName';
-import { marksAnotherVersion } from '@ValenceCore/releases/marksAnotherVersion';
-import { tagAsAsked } from '@ValenceRequests/mediaRequests/tagAsAsked';
-import { withoutEditions } from '@ValenceRequests/mediaRequests/withoutEditions';
-import type { AskedTags } from '@ValenceRequests/mediaRequests/AskedTags';
-import type { AudioTags } from '@ValenceRequests/mediaRequests/AudioTags';
-import type { DownloadedFile } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
-import type { RequestItemRecord } from '@ValenceRequests/mediaRequests/RequestItemRecord';
+import { access, readdir, unlink } from "node:fs/promises";
+import { basename, dirname, extname, join } from "node:path";
+import { AUDIO_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS";
+import { albumFolderOf } from "@ValenceRequests/mediaRequests/albumFolderOf";
+import { findDownloadedFiles } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import { partsOfCollaboration } from "@ValenceCore/functions/partsOfCollaboration";
+import { isSameTitle } from "@ValenceRequests/mediaRequests/isSameTitle";
+import { placeFile } from "@ValenceRequests/mediaRequests/placeFile";
+import { readAudioTags } from "@ValenceRequests/mediaRequests/readAudioTags";
+import { safeFileName } from "@ValenceCore/functions/safeFileName";
+import { marksAnotherVersion } from "@ValenceCore/releases/marksAnotherVersion";
+import { tagAsAsked } from "@ValenceRequests/mediaRequests/tagAsAsked";
+import { withoutEditions } from "@ValenceRequests/mediaRequests/withoutEditions";
+import type { AskedTags } from "@ValenceRequests/mediaRequests/AskedTags";
+import type { AudioTags } from "@ValenceRequests/mediaRequests/AudioTags";
+import type { DownloadedFile } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
+import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
-type Fileable = Pick<RequestItemRecord, 'id' | 'title' | 'airDate' | 'filePath' | 'heldQuality'> &
-  Partial<Pick<RequestItemRecord, 'musicBrainzId'>>;
+type Fileable = Pick<RequestItemRecord, "id" | "title" | "airDate" | "filePath" | "heldQuality"> &
+  Partial<Pick<RequestItemRecord, "musicBrainzId">>;
 
 type TagTrack = (path: string, asked: AskedTags, isKeepingSource: boolean) => Promise<boolean>;
 
@@ -79,7 +79,7 @@ const tracksOf = (item: Fileable, tracks: readonly Track[], isOnlyItem: boolean)
     (track) =>
       track.tags.album !== null &&
       (isSameTitle(track.tags.album, item.title) ||
-        isSameTitle(track.tags.album.replace(/\s*[([][^()[\]]*[)\]]\s*$/, ''), item.title)),
+        isSameTitle(track.tags.album.replace(/\s*[([][^()[\]]*[)\]]\s*$/, ""), item.title)),
   );
 
   if (named.length > 0) {
@@ -102,10 +102,10 @@ const trackNameOf = (track: Track, isOnDiscs: boolean, place: number): string =>
   const stem = basename(track.file.name, extname(track.file.name));
   const numbered = LEADING_NUMBER.exec(stem);
   const number = track.tags.track ?? (numbered?.[2] === undefined ? place : Number(numbered[2]));
-  const title = safeFileName(track.tags.title ?? stem.replace(LEADING_NUMBER, '')) || 'Track';
-  const disc = isOnDiscs ? `${(track.tags.disc ?? 1).toString()}-` : '';
+  const title = safeFileName(track.tags.title ?? stem.replace(LEADING_NUMBER, "")) || "Track";
+  const disc = isOnDiscs ? `${(track.tags.disc ?? 1).toString()}-` : "";
 
-  return `${disc}${number.toString().padStart(2, '0')} - ${title}.${extensionOf(track.file.name)}`;
+  return `${disc}${number.toString().padStart(2, "0")} - ${title}.${extensionOf(track.file.name)}`;
 };
 
 /**
@@ -122,7 +122,7 @@ const likenessToSong = (
   track: Track,
   song: { title: string; album: string | null; place: number | null; disc: number | null },
 ): number => {
-  const stem = basename(track.file.name, extname(track.file.name)).replace(LEADING_NUMBER, '');
+  const stem = basename(track.file.name, extname(track.file.name)).replace(LEADING_NUMBER, "");
   const isAlike = (one: string, other: string): boolean =>
     isSameTitle(one, other) ||
     (!marksAnotherVersion(one) && isSameTitle(withoutEditions(one), withoutEditions(other)));
@@ -175,8 +175,8 @@ const isUnnamed = (track: Track): boolean =>
  * @returns The file the song was filed as, or nothing where the download does not hold it.
  */
 const fileSong = async (
-  request: Pick<MediaRequestRecord, 'libraryPath' | 'title' | 'artistName'> &
-    Partial<Pick<MediaRequestRecord, 'song'>>,
+  request: Pick<MediaRequestRecord, "libraryPath" | "title" | "artistName"> &
+    Partial<Pick<MediaRequestRecord, "song">>,
   item: Fileable,
   files: readonly DownloadedFile[],
   tracks: readonly Track[],
@@ -247,7 +247,7 @@ const fileSong = async (
       COVER.test(file.name) && `${dirname(track.file.path)}/`.startsWith(`${dirname(file.path)}/`),
   );
   const hasCover = await Promise.all(
-    ['jpg', 'jpeg', 'png'].map((extension) =>
+    ["jpg", "jpeg", "png"].map((extension) =>
       access(join(folder, `cover.${extension}`)).then(
         () => true,
         () => false,
@@ -287,8 +287,8 @@ const fileSong = async (
  *   not be found in it.
  */
 const fileAlbum = async (
-  request: Pick<MediaRequestRecord, 'kind' | 'libraryPath' | 'title' | 'artistName'> &
-    Partial<Pick<MediaRequestRecord, 'song'>>,
+  request: Pick<MediaRequestRecord, "kind" | "libraryPath" | "title" | "artistName"> &
+    Partial<Pick<MediaRequestRecord, "song">>,
   items: readonly Fileable[],
   contentPath: string,
   isKeepingSource: boolean,
@@ -306,7 +306,7 @@ const fileAlbum = async (
   const missing: string[] = [];
   const asked = request.artistName ?? request.title;
 
-  if (request.kind === 'song') {
+  if (request.kind === "song") {
     for (const item of items) {
       const path = await fileSong(request, item, files, tracks, isKeepingSource, tagTrack);
 
@@ -337,7 +337,7 @@ const fileAlbum = async (
     const credited = commonest(own.map((track) => track.tags.artist));
     const artist =
       credited === null ||
-      (request.kind === 'artist' && partsOfCollaboration(credited, asked) !== null)
+      (request.kind === "artist" && partsOfCollaboration(credited, asked) !== null)
         ? asked
         : credited;
     const releaseGroupId = item.musicBrainzId ?? null;

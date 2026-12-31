@@ -1,5 +1,5 @@
-import { sendTitleWork } from '@ValenceClient/admin/sendTitleWork';
-import type { TitleWorkAnswer } from '@ValenceClient/admin/sendTitleWork';
+import { sendTitleWork } from "@ValenceClient/admin/sendTitleWork";
+import type { TitleWorkAnswer } from "@ValenceClient/admin/sendTitleWork";
 
 /**
  * Takes a title back to what its file names say, and keeps it unmatched until it is matched by hand.

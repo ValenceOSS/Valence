@@ -1,5 +1,5 @@
-import { MOST_RELEASE_NAME_CHARACTERS } from '@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS';
-import { repeatsARepeat } from './repeatsARepeat';
+import { MOST_RELEASE_NAME_CHARACTERS } from "@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS";
+import { repeatsARepeat } from "./repeatsARepeat";
 
 /**
  * Whether a release name has a word a profile names: as a whole word, whatever its case, or — for
@@ -21,15 +21,15 @@ const hasWord = (release: string, word: string): boolean => {
     }
 
     try {
-      return new RegExp(pattern, 'i').test(name);
+      return new RegExp(pattern, "i").test(name);
     } catch {
       return false;
     }
   }
 
-  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`, 'i').test(name);
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`, "i").test(name);
 };
 
 export { hasWord };

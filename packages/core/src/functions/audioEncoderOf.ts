@@ -1,6 +1,6 @@
-const DOLBY_DIGITAL_PLUS = 'eac3';
+const DOLBY_DIGITAL_PLUS = "eac3";
 
-const DEFAULT_ENCODER = 'aac';
+const DEFAULT_ENCODER = "aac";
 
 /**
  * The FFmpeg encoder a planned audio encode runs, which is AAC for every codec but Dolby Digital

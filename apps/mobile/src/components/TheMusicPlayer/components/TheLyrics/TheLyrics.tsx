@@ -1,15 +1,15 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery } from "@tanstack/react-query";
 
-import { lyricLineAt } from '@ValenceClient/music/lyricLineAt';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AFadedEdge } from '@ValenceMobile/components/AFadedEdge/AFadedEdge';
-import { TheSungLines } from '@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/TheSungLines/TheSungLines';
-import { useWhereTheSongIs } from '@ValenceMobile/components/TheMusicPlayer/useWhereTheSongIs';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheLyricsProps } from './TheLyrics.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { lyricLineAt } from "@ValenceClient/music/lyricLineAt";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AFadedEdge } from "@ValenceMobile/components/AFadedEdge/AFadedEdge";
+import { TheSungLines } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/TheSungLines/TheSungLines";
+import { useWhereTheSongIs } from "@ValenceMobile/components/TheMusicPlayer/useWhereTheSongIs";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheLyricsProps } from "./TheLyrics.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const FADES_IN_OVER = 24;
 
@@ -42,7 +42,7 @@ const TheLyrics = ({ trackId, onSeek }: TheLyricsProps) => {
   if (lines.length === 0) {
     return (
       <Words tone="muted" isCentred>
-        {t('phone.theMusicPlayer.theLyrics.thereAreNoWordsForThis')}
+        {t("phone.theMusicPlayer.theLyrics.thereAreNoWordsForThis")}
       </Words>
     );
   }
@@ -61,6 +61,6 @@ const TheLyrics = ({ trackId, onSeek }: TheLyricsProps) => {
   );
 };
 
-TheLyrics.displayName = 'TheLyrics';
+TheLyrics.displayName = "TheLyrics";
 
 export { TheLyrics };

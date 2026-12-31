@@ -1,6 +1,6 @@
-import type { Ref } from 'react';
-import type { View } from 'react-native';
-import type { FocusHints, NextFocus } from './FocusHints';
+import type { Ref } from "react";
+import type { View } from "react-native";
+import type { FocusHints, NextFocus } from "./FocusHints";
 
 /**
  * Tells the television's focus engine where the remote starts and where pressing right, down or up goes

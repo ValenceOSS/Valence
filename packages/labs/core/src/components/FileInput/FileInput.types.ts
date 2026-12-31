@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
-import type { ButtonLook } from '@ValenceLabs/core/components/Button/Button.types';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { ButtonLook } from "@ValenceLabs/core/components/Button/Button.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
-type FileInputProps = Omit<ButtonLook, 'disabled'> & {
-  look?: 'button' | 'field' | 'drop' | 'tile' | undefined;
+type FileInputProps = Omit<ButtonLook, "disabled"> & {
+  look?: "button" | "field" | "drop" | "tile" | undefined;
   accept?: string | undefined;
   multiple?: boolean | undefined;
   folder?: boolean | undefined;
@@ -24,7 +24,7 @@ type FileInputProps = Omit<ButtonLook, 'disabled'> & {
   name?: string | undefined;
   children?: ReactNode | undefined;
   className?: string | undefined;
-  'aria-label'?: string;
+  "aria-label"?: string;
 };
 
 type DroppedReader = {

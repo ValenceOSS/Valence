@@ -1,8 +1,8 @@
-import { failureOfRefusal } from '@ValenceScreens/admin/failureOf';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { Icon } from '@ValenceUI/Icon';
+import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { Icon } from "@ValenceUI/Icon";
 import {
   Ban as BanFilledIcon,
   Bin as BinFilledIcon,
@@ -16,59 +16,59 @@ import {
   Unlink as UnlinkFilledIcon,
   UserPen as UserPenFilledIcon,
   Users as UsersIcon,
-} from '@keyline-icons/react/fill';
-import { useCallback, useMemo, useState } from 'react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { DataTable } from '@ValenceUI/DataTable';
-import { Button } from '@ValenceUI/Button';
-import { ConfirmDialog } from '@ValenceUI/ConfirmDialog';
-import { ScopedField } from '@ValenceUI/ScopedField';
-import { useWhatIMayDo } from '@ValenceClient/session/useWhatIMayDo';
-import { banAccount, removeAccount, unbanAccount } from '@ValenceClient/admin/fetchAccounts';
-import { issueSetupLink } from '@ValenceClient/admin/issueSetupLink';
-import { emailSetupLink } from '@ValenceClient/admin/emailSetupLink';
-import { revokeSetupLink } from '@ValenceClient/admin/revokeSetupLink';
-import { accountHandleOf } from '@ValenceClient/accounts/accountHandleOf';
-import { notify } from '@ValenceUI/notify';
-import { NothingHere } from '@ValenceUI/NothingHere';
-import { Skeleton } from '@ValenceUI/Skeleton';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { DEFAULT_SETUP_LINK_LIFETIME } from '@ValenceContracts/schemas/SetupLink';
-import type { IssuedSetupLink } from '@ValenceContracts/schemas/SetupLink';
-import { accountStandingOf } from './accountStandingOf';
-import { whatAccountsAreDoing } from './whatAccountsAreDoing';
-import type { Doing } from './whatAccountsAreDoing';
-import { AccountStanding } from './components/AccountStanding/AccountStanding';
-import { AccountEditor } from './components/AccountEditor/AccountEditor';
-import type { AccountEditorPage } from './components/AccountEditor/AccountEditor.types';
-import { AddAccountDialog } from './components/AddAccountDialog/AddAccountDialog';
-import { BanDialog } from './components/BanDialog/BanDialog';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CouldNotRead } from '@ValenceUI/CouldNotRead';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import type { DataTableColumn } from '@ValenceUI/DataTable.types';
-import type { Account } from '@ValenceClient/admin/fetchAccounts';
-import type { Refusal } from '@ValenceClient/admin/fetchRoles';
-import type { Role } from '@ValenceContracts/schemas/Permission';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { t } from '@ValenceI18n/t';
-import { useAdminCommand } from '@ValenceScreens/admin/useAdminCommand';
+} from "@keyline-icons/react/fill";
+import { useCallback, useMemo, useState } from "react";
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import { DataTable } from "@ValenceUI/DataTable";
+import { Button } from "@ValenceUI/Button";
+import { ConfirmDialog } from "@ValenceUI/ConfirmDialog";
+import { ScopedField } from "@ValenceUI/ScopedField";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
+import { banAccount, removeAccount, unbanAccount } from "@ValenceClient/admin/fetchAccounts";
+import { issueSetupLink } from "@ValenceClient/admin/issueSetupLink";
+import { emailSetupLink } from "@ValenceClient/admin/emailSetupLink";
+import { revokeSetupLink } from "@ValenceClient/admin/revokeSetupLink";
+import { accountHandleOf } from "@ValenceClient/accounts/accountHandleOf";
+import { notify } from "@ValenceUI/notify";
+import { NothingHere } from "@ValenceUI/NothingHere";
+import { Skeleton } from "@ValenceUI/Skeleton";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { DEFAULT_SETUP_LINK_LIFETIME } from "@ValenceContracts/schemas/SetupLink";
+import type { IssuedSetupLink } from "@ValenceContracts/schemas/SetupLink";
+import { accountStandingOf } from "./accountStandingOf";
+import { whatAccountsAreDoing } from "./whatAccountsAreDoing";
+import type { Doing } from "./whatAccountsAreDoing";
+import { AccountStanding } from "./components/AccountStanding/AccountStanding";
+import { AccountEditor } from "./components/AccountEditor/AccountEditor";
+import type { AccountEditorPage } from "./components/AccountEditor/AccountEditor.types";
+import { AddAccountDialog } from "./components/AddAccountDialog/AddAccountDialog";
+import { BanDialog } from "./components/BanDialog/BanDialog";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CouldNotRead } from "@ValenceUI/CouldNotRead";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import type { DataTableColumn } from "@ValenceUI/DataTable.types";
+import type { Account } from "@ValenceClient/admin/fetchAccounts";
+import type { Refusal } from "@ValenceClient/admin/fetchRoles";
+import type { Role } from "@ValenceContracts/schemas/Permission";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { t } from "@ValenceI18n/t";
+import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
 
-type Asked = { kind: 'ban' | 'remove'; account: Account };
+type Asked = { kind: "ban" | "remove"; account: Account };
 
-type Showing = 'everyone' | 'waiting' | 'banned';
+type Showing = "everyone" | "waiting" | "banned";
 
-const SHOWINGS: readonly Showing[] = ['everyone', 'waiting', 'banned'];
+const SHOWINGS: readonly Showing[] = ["everyone", "waiting", "banned"];
 
 const SKELETON_ROWS = 4;
 
 const NO_LINKS: ReadonlyMap<string, IssuedSetupLink> = new Map();
 
 const DOING_WORDS: Readonly<Record<Doing, () => string>> = {
-  watching: () => t('screens.adminArea.accountsPanel.watchingNow'),
-  listening: () => t('screens.adminArea.accountsPanel.listeningNow'),
-  reading: () => t('screens.adminArea.accountsPanel.readingNow'),
-  online: () => t('screens.adminArea.accountsPanel.onlineNow'),
+  watching: () => t("screens.adminArea.accountsPanel.watchingNow"),
+  listening: () => t("screens.adminArea.accountsPanel.listeningNow"),
+  reading: () => t("screens.adminArea.accountsPanel.readingNow"),
+  online: () => t("screens.adminArea.accountsPanel.onlineNow"),
 };
 
 /**
@@ -80,11 +80,11 @@ const DOING_WORDS: Readonly<Record<Doing, () => string>> = {
 const bucketOf = (account: Account): Showing | null => {
   const standing = accountStandingOf(account);
 
-  if (standing === 'banned') {
-    return 'banned';
+  if (standing === "banned") {
+    return "banned";
   }
 
-  return standing === 'active' ? null : 'waiting';
+  return standing === "active" ? null : "waiting";
 };
 
 const NO_ACCOUNTS: Account[] = [];
@@ -118,20 +118,20 @@ const shownRolesOf = (roles: readonly string[], everyones: ReadonlySet<string>):
  */
 const AccountsPanel = () => {
   const [accountId, setAccountId] = useState<string | null>(null);
-  const [editPage, setEditPage] = useState<AccountEditorPage>('profile');
+  const [editPage, setEditPage] = useState<AccountEditorPage>("profile");
   const [refusal, setRefusal] = useState<Refusal>(null);
   const [isAddingAccount, setIsAddingAccount] = useState(false);
 
-  useAdminCommand('addAccount', () => {
+  useAdminCommand("addAccount", () => {
     setIsAddingAccount(true);
   });
-  const [search, setSearch] = useState('');
-  const [showing, setShowing] = useState<Showing>('everyone');
+  const [search, setSearch] = useState("");
+  const [showing, setShowing] = useState<Showing>("everyone");
   const [asking, setAsking] = useState<Asked | null>(null);
   const [held, setHeld] = useState<ReadonlyMap<string, IssuedSetupLink>>(NO_LINKS);
   const { may } = useWhatIMayDo();
-  const mayManageAccounts = may('account.manage');
-  const mayGiveRoles = may('account.roles');
+  const mayManageAccounts = may("account.manage");
+  const mayGiveRoles = may("account.roles");
   const cache = useQueryClient();
 
   const askedAccounts = useQuery(adminQueries.accountList());
@@ -183,7 +183,7 @@ const AccountsPanel = () => {
     });
   }, []);
 
-  const openEditor = useCallback((userId: string, page: AccountEditorPage = 'profile') => {
+  const openEditor = useCallback((userId: string, page: AccountEditorPage = "profile") => {
     setAccountId(userId);
     setEditPage(page);
     setRefusal(null);
@@ -192,10 +192,10 @@ const AccountsPanel = () => {
   const copyLink = useCallback((link: IssuedSetupLink) => {
     void navigator.clipboard.writeText(link.url).then(
       () => {
-        notify.worked(t('screens.adminArea.accountsPanel.copiedTheSetupLink'));
+        notify.worked(t("screens.adminArea.accountsPanel.copiedTheSetupLink"));
       },
       () => {
-        notify.failed(t('screens.adminArea.accountsPanel.theLinkCouldNotBeCopied'));
+        notify.failed(t("screens.adminArea.accountsPanel.theLinkCouldNotBeCopied"));
       },
     );
   }, []);
@@ -204,14 +204,14 @@ const AccountsPanel = () => {
     async (account: Account) => {
       const made = await issueSetupLink(account.id, DEFAULT_SETUP_LINK_LIFETIME);
 
-      if (made.kind === 'refused') {
-        tellOutcome('', made.refusal?.message ?? null);
+      if (made.kind === "refused") {
+        tellOutcome("", made.refusal?.message ?? null);
 
         return;
       }
 
       hold(account.id, made.value);
-      openEditor(account.id, 'signIn');
+      openEditor(account.id, "signIn");
       await reload();
     },
     [hold, openEditor, reload],
@@ -225,13 +225,13 @@ const AccountsPanel = () => {
         link === undefined ? { lifetimeDays: DEFAULT_SETUP_LINK_LIFETIME } : { held: link },
       );
 
-      if (sent.kind === 'answered') {
+      if (sent.kind === "answered") {
         hold(account.id, sent.value);
       }
 
       tellOutcome(
-        t('screens.addAccountDialog.sentTheLinkToEmail', { email: account.email ?? '' }),
-        sent.kind === 'refused' ? (sent.refusal?.message ?? null) : null,
+        t("screens.addAccountDialog.sentTheLinkToEmail", { email: account.email ?? "" }),
+        sent.kind === "refused" ? (sent.refusal?.message ?? null) : null,
       );
       await reload();
     },
@@ -241,8 +241,8 @@ const AccountsPanel = () => {
   const counts = useMemo(
     () => ({
       everyone: accounts.length,
-      waiting: accounts.filter((account) => bucketOf(account) === 'waiting').length,
-      banned: accounts.filter((account) => bucketOf(account) === 'banned').length,
+      waiting: accounts.filter((account) => bucketOf(account) === "waiting").length,
+      banned: accounts.filter((account) => bucketOf(account) === "banned").length,
     }),
     [accounts],
   );
@@ -251,15 +251,15 @@ const AccountsPanel = () => {
     const looking = search.trim().toLowerCase();
 
     return accounts
-      .filter((account) => showing === 'everyone' || bucketOf(account) === showing)
+      .filter((account) => showing === "everyone" || bucketOf(account) === showing)
       .filter(
         (account) =>
           account.name.toLowerCase().includes(looking) ||
-          (account.username ?? '').toLowerCase().includes(looking) ||
-          (account.email ?? '').toLowerCase().includes(looking),
+          (account.username ?? "").toLowerCase().includes(looking) ||
+          (account.email ?? "").toLowerCase().includes(looking),
       )
       .sort((first, second) =>
-        first.name.localeCompare(second.name, undefined, { sensitivity: 'base' }),
+        first.name.localeCompare(second.name, undefined, { sensitivity: "base" }),
       );
   }, [accounts, search, showing]);
 
@@ -281,14 +281,14 @@ const AccountsPanel = () => {
   const columns = useMemo<DataTableColumn<Account>[]>(
     () => [
       {
-        id: 'name',
-        header: t('common.name'),
+        id: "name",
+        header: t("common.name"),
         accessorFn: (account) => account.name,
         cell: ({ row }) => (
           <Button
             variant="bare"
             size="none"
-            label={t('common.editName', { name: row.original.name })}
+            label={t("common.editName", { name: row.original.name })}
             hasTooltip={false}
             className="flex min-w-0 items-center gap-3 text-start"
             onClick={() => {
@@ -310,7 +310,7 @@ const AccountsPanel = () => {
               <span className="truncate text-xs text-text-muted">
                 {row.original.email === null || row.original.username === null
                   ? accountHandleOf(row.original)
-                  : t('screens.adminArea.accountsPanel.handleAndEmail', {
+                  : t("screens.adminArea.accountsPanel.handleAndEmail", {
                       handle: accountHandleOf({ username: row.original.username }),
                       email: row.original.email,
                     })}
@@ -320,13 +320,13 @@ const AccountsPanel = () => {
         ),
       },
       {
-        id: 'roles',
-        header: t('common.roles'),
+        id: "roles",
+        header: t("common.roles"),
         enableSorting: false,
         cell: ({ row }) =>
           row.original.roles.length === 0 ? (
             <span className="text-xs text-text-muted">
-              {t('screens.adminArea.accountsPanel.noRoles')}
+              {t("screens.adminArea.accountsPanel.noRoles")}
             </span>
           ) : (
             <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -334,7 +334,7 @@ const AccountsPanel = () => {
                 <span key={role} className="flex items-center gap-1.5 text-sm text-text">
                   <span
                     className="size-2 shrink-0 rounded-full ring-1 ring-inset ring-[var(--surface-divider)]"
-                    style={{ backgroundColor: roleColours.get(role) ?? 'transparent' }}
+                    style={{ backgroundColor: roleColours.get(role) ?? "transparent" }}
                   />
                   {role}
                 </span>
@@ -343,15 +343,15 @@ const AccountsPanel = () => {
           ),
       },
       {
-        id: 'state',
-        header: t('common.status'),
+        id: "state",
+        header: t("common.status"),
         accessorFn: (account) => accountStandingOf(account),
         cell: ({ row }) => <AccountStanding account={row.original} now={now} />,
       },
       {
-        id: 'signedIn',
-        header: t('screens.adminArea.accountsPanel.lastSignedIn'),
-        accessorFn: (account) => account.lastSignedInAt ?? '',
+        id: "signedIn",
+        header: t("screens.adminArea.accountsPanel.lastSignedIn"),
+        accessorFn: (account) => account.lastSignedInAt ?? "",
         cell: ({ row }) => {
           const isDoing = doing.get(row.original.id);
 
@@ -364,28 +364,28 @@ const AccountsPanel = () => {
                 row.original.lastSignedInAt === null
                   ? undefined
                   : new Date(row.original.lastSignedInAt).toLocaleString(undefined, {
-                      dateStyle: 'medium',
-                      timeStyle: 'short',
+                      dateStyle: "medium",
+                      timeStyle: "short",
                     })
               }
             >
               {row.original.lastSignedInAt === null
-                ? t('common.never')
+                ? t("common.never")
                 : describeSince(row.original.lastSignedInAt, now)}
             </span>
           );
         },
       },
       {
-        id: 'act',
-        header: '',
+        id: "act",
+        header: "",
         enableSorting: false,
         cell: ({ row }) => {
           const account = row.original;
           const link = held.get(account.id) ?? null;
           const standing = accountStandingOf(account);
           const isWaiting =
-            standing === 'waiting' || standing === 'expired' || standing === 'cannotSignIn';
+            standing === "waiting" || standing === "expired" || standing === "cannotSignIn";
 
           return (
             <span className="flex items-center justify-end gap-1">
@@ -397,7 +397,7 @@ const AccountsPanel = () => {
                     void makeLink(account);
                   }}
                 >
-                  {t('screens.setupLinkSection.newLink')}
+                  {t("screens.setupLinkSection.newLink")}
                   <Icon of={RefreshCwIcon} size={14} />
                 </Button>
               ) : (
@@ -408,19 +408,19 @@ const AccountsPanel = () => {
                     copyLink(link);
                   }}
                 >
-                  {t('common.copyLink')}
+                  {t("common.copyLink")}
                   <Icon of={CopyIcon} size={14} />
                 </Button>
               )}
 
               <ActionMenu
-                label={t('common.actionsForName', { name: account.name })}
+                label={t("common.actionsForName", { name: account.name })}
                 groups={[
                   {
                     items: [
                       {
-                        id: 'edit',
-                        label: t('screens.adminArea.accountsPanel.editAccount'),
+                        id: "edit",
+                        label: t("screens.adminArea.accountsPanel.editAccount"),
                         icon: <Icon of={UserPenFilledIcon} size={15} />,
                         onChoose: () => {
                           openEditor(account.id);
@@ -434,8 +434,8 @@ const AccountsPanel = () => {
                         ? []
                         : [
                             {
-                              id: 'copy',
-                              label: t('common.copyLink'),
+                              id: "copy",
+                              label: t("common.copyLink"),
                               icon: <Icon of={CopyIcon} size={15} />,
                               onChoose: () => {
                                 copyLink(link);
@@ -443,10 +443,10 @@ const AccountsPanel = () => {
                             },
                           ]),
                       {
-                        id: 'link',
+                        id: "link",
                         label: isWaiting
-                          ? t('screens.setupLinkSection.newLink')
-                          : t('screens.adminArea.accountsPanel.sendASetupLink'),
+                          ? t("screens.setupLinkSection.newLink")
+                          : t("screens.adminArea.accountsPanel.sendASetupLink"),
                         icon: <Icon of={LinkFilledIcon} size={15} />,
                         onChoose: () => {
                           void makeLink(account);
@@ -456,26 +456,26 @@ const AccountsPanel = () => {
                         ? []
                         : [
                             {
-                              id: 'email',
-                              label: t('screens.setupLinkHandover.sendByEmail'),
+                              id: "email",
+                              label: t("screens.setupLinkHandover.sendByEmail"),
                               icon: <Icon of={MailFilledIcon} size={15} />,
                               onChoose: () => {
                                 void emailLink(account);
                               },
                             },
                           ]),
-                      ...(account.setup.state !== 'waiting'
+                      ...(account.setup.state !== "waiting"
                         ? []
                         : [
                             {
-                              id: 'revoke',
-                              label: t('common.withdrawIt'),
+                              id: "revoke",
+                              label: t("common.withdrawIt"),
                               icon: <Icon of={UnlinkFilledIcon} size={15} />,
                               onChoose: () => {
                                 hold(account.id, null);
                                 void act(
                                   () => revokeSetupLink(account.id),
-                                  t('screens.setupLinkSection.theLinkNoLongerWorks'),
+                                  t("screens.setupLinkSection.theLinkNoLongerWorks"),
                                 );
                               },
                             },
@@ -488,31 +488,31 @@ const AccountsPanel = () => {
                         ? []
                         : [
                             {
-                              id: 'ban',
+                              id: "ban",
                               label: account.isBanned
-                                ? t('common.letBackIn')
-                                : t('screens.adminArea.accountsPanel.ban'),
+                                ? t("common.letBackIn")
+                                : t("screens.adminArea.accountsPanel.ban"),
                               icon: <Icon of={BanFilledIcon} size={15} />,
                               onChoose: () => {
                                 if (account.isBanned) {
                                   void act(
                                     () => unbanAccount(account.id),
-                                    t('screens.adminArea.accountsPanel.accountUnbanned'),
+                                    t("screens.adminArea.accountsPanel.accountUnbanned"),
                                   );
 
                                   return;
                                 }
 
-                                setAsking({ kind: 'ban', account });
+                                setAsking({ kind: "ban", account });
                               },
                             },
                             {
-                              id: 'remove',
-                              label: t('screens.adminArea.accountsPanel.deleteAccount'),
+                              id: "remove",
+                              label: t("screens.adminArea.accountsPanel.deleteAccount"),
                               icon: <Icon of={BinFilledIcon} size={15} />,
                               isDestructive: true,
                               onChoose: () => {
-                                setAsking({ kind: 'remove', account });
+                                setAsking({ kind: "remove", account });
                               },
                             },
                           ],
@@ -547,17 +547,17 @@ const AccountsPanel = () => {
   return (
     <div className="flex flex-col gap-4">
       <ConfirmDialog
-        title={t('screens.adminArea.accountsPanel.deleteThisAccount')}
+        title={t("screens.adminArea.accountsPanel.deleteThisAccount")}
         detail={
-          asking?.kind === 'remove'
-            ? t('screens.adminArea.accountsPanel.nameGoesAndSoDoesEvery', {
+          asking?.kind === "remove"
+            ? t("screens.adminArea.accountsPanel.nameGoesAndSoDoesEvery", {
                 name: asking.account.name,
               })
-            : ''
+            : ""
         }
-        confirmLabel={t('screens.adminArea.accountsPanel.deleteAccount')}
+        confirmLabel={t("screens.adminArea.accountsPanel.deleteAccount")}
         isDestructive
-        isOpen={asking?.kind === 'remove'}
+        isOpen={asking?.kind === "remove"}
         onClose={() => {
           setAsking(null);
         }}
@@ -571,13 +571,13 @@ const AccountsPanel = () => {
           setAsking(null);
           void act(
             () => removeAccount(account.id),
-            t('common.deletedName', { name: account.name }),
+            t("common.deletedName", { name: account.name }),
           );
         }}
       />
 
       <BanDialog
-        name={asking?.kind === 'ban' ? asking.account.name : null}
+        name={asking?.kind === "ban" ? asking.account.name : null}
         onClose={() => {
           setAsking(null);
         }}
@@ -591,7 +591,7 @@ const AccountsPanel = () => {
           setAsking(null);
           void act(
             () => banAccount(account.id, reason),
-            t('screens.adminArea.accountsPanel.bannedName', { name: account.name }),
+            t("screens.adminArea.accountsPanel.bannedName", { name: account.name }),
           );
         }}
       />
@@ -625,31 +625,31 @@ const AccountsPanel = () => {
       )}
 
       <PanelCard
-        title={t('common.accounts')}
+        title={t("common.accounts")}
         isFlush
         actions={
           <>
             <ScopedField
-              label={t('screens.adminArea.accountsPanel.findSomebodyByNameOrUsername')}
+              label={t("screens.adminArea.accountsPanel.findSomebodyByNameOrUsername")}
               isLabelHidden
-              placeholder={t('common.findSomebody')}
+              placeholder={t("common.findSomebody")}
               value={search}
               onValueChange={setSearch}
               choices={[
                 {
-                  label: t('screens.adminArea.accountsPanel.whoToShow'),
+                  label: t("screens.adminArea.accountsPanel.whoToShow"),
                   options: SHOWINGS.map((one) => ({
                     id: one,
                     label:
-                      one === 'everyone'
-                        ? t('screens.adminArea.accountsPanel.everyoneCount', {
+                      one === "everyone"
+                        ? t("screens.adminArea.accountsPanel.everyoneCount", {
                             count: counts.everyone,
                           })
-                        : one === 'waiting'
-                          ? t('screens.adminArea.accountsPanel.waitingForSetupCount', {
+                        : one === "waiting"
+                          ? t("screens.adminArea.accountsPanel.waitingForSetupCount", {
                               count: counts.waiting,
                             })
-                          : t('screens.adminArea.accountsPanel.bannedCount', {
+                          : t("screens.adminArea.accountsPanel.bannedCount", {
                               count: counts.banned,
                             }),
                   })),
@@ -672,14 +672,14 @@ const AccountsPanel = () => {
                 setIsAddingAccount(true);
               }}
             >
-              {t('screens.addAccountDialog.addAnAccount')}
+              {t("screens.addAccountDialog.addAnAccount")}
             </PanelCardAction>
           </>
         }
       >
         {askedAccounts.isError ? (
           <CouldNotRead
-            said={t('screens.adminArea.accountsPanel.theAccountsCouldNotBeRead')}
+            said={t("screens.adminArea.accountsPanel.theAccountsCouldNotBeRead")}
             isTryingAgain={askedAccounts.isFetching}
             onTryAgain={() => {
               void askedAccounts.refetch();
@@ -690,7 +690,7 @@ const AccountsPanel = () => {
           <div
             className="flex flex-col gap-3 p-5"
             aria-busy
-            aria-label={t('screens.adminArea.accountsPanel.readingTheAccounts')}
+            aria-label={t("screens.adminArea.accountsPanel.readingTheAccounts")}
           >
             {Array.from({ length: SKELETON_ROWS }, (_, at) => (
               <div key={at} className="flex items-center gap-3">
@@ -703,7 +703,7 @@ const AccountsPanel = () => {
         ) : accounts.length === 0 ? (
           <NothingHere
             of={UsersIcon}
-            title={t('screens.adminArea.accountsPanel.nobodyHasAnAccountYet')}
+            title={t("screens.adminArea.accountsPanel.nobodyHasAnAccountYet")}
             action={
               <Button
                 variant="secondary"
@@ -713,20 +713,20 @@ const AccountsPanel = () => {
                 }}
               >
                 <Icon of={PlusIcon} size={15} />
-                {t('screens.addAccountDialog.addAnAccount')}
+                {t("screens.addAccountDialog.addAnAccount")}
               </Button>
             }
           />
         ) : (
           <div className="flex flex-col">
             <DataTable
-              label={t('common.accounts')}
+              label={t("common.accounts")}
               columns={columns}
               rows={shown}
               getRowId={(account) => account.id}
               pageSize={25}
               height="fills"
-              emptyMessage={t('common.nobodyHereMatchesThat')}
+              emptyMessage={t("common.nobodyHereMatchesThat")}
             />
           </div>
         )}
@@ -752,12 +752,12 @@ const AccountsPanel = () => {
         roles={roles}
         onChanged={reload}
         onBan={(account) => {
-          setAsking({ kind: 'ban', account });
+          setAsking({ kind: "ban", account });
         }}
         onLetBackIn={(account) => {
           void act(
             () => unbanAccount(account.id),
-            t('screens.adminArea.accountsPanel.accountUnbanned'),
+            t("screens.adminArea.accountsPanel.accountUnbanned"),
           );
         }}
       />
@@ -765,6 +765,6 @@ const AccountsPanel = () => {
   );
 };
 
-AccountsPanel.displayName = 'AccountsPanel';
+AccountsPanel.displayName = "AccountsPanel";
 
 export { AccountsPanel };

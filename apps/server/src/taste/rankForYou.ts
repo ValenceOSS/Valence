@@ -1,6 +1,6 @@
-import { dotOf } from './dotOf';
-import type { TasteVector } from './TasteVector';
-import { unitOf } from './unitOf';
+import { dotOf } from "./dotOf";
+import type { TasteVector } from "./TasteVector";
+import { unitOf } from "./unitOf";
 
 type RankForYouOptions = {
   vectors: ReadonlyMap<string, TasteVector>;

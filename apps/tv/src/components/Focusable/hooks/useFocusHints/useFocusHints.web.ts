@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
-import { nextFocusOverrides } from '@ValenceTv/focus/nextFocusOverrides';
-import type { Ref } from 'react';
-import type { View } from 'react-native';
-import type { FocusHints, NextFocus } from './FocusHints';
-import type { useFocusHints as onTheTelevision } from '@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints';
+import { useCallback, useEffect, useState } from "react";
+import { nextFocusOverrides } from "@ValenceTv/focus/nextFocusOverrides";
+import type { Ref } from "react";
+import type { View } from "react-native";
+import type { FocusHints, NextFocus } from "./FocusHints";
+import type { useFocusHints as onTheTelevision } from "@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints";
 
 /**
  * Hands a ref what it is given, whichever kind of ref it is.
@@ -12,7 +12,7 @@ import type { useFocusHints as onTheTelevision } from '@ValenceTv/components/Foc
  * @param view - What to hand it.
  */
 const handTo = (ref: Ref<View> | undefined, view: View | null): void => {
-  if (typeof ref === 'function') {
+  if (typeof ref === "function") {
     ref(view);
   } else if (ref !== null && ref !== undefined) {
     ref.current = view;

@@ -1,4 +1,4 @@
-import type { MusicHomeSection } from '@ValenceContracts/schemas/MusicPreferences';
+import type { MusicHomeSection } from "@ValenceContracts/schemas/MusicPreferences";
 
 type CustomiseMusicHomeProps = {
   isOpen: boolean;

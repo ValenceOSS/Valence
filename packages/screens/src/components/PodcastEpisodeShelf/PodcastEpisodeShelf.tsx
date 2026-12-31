@@ -1,11 +1,11 @@
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { usePlayEpisode } from '@ValenceClient/podcasts/usePlayEpisode';
-import { describeEpisode } from '@ValenceClient/podcasts/describeEpisode';
-import { t } from '@ValenceI18n/t';
-import type { PodcastEpisodeShelfProps } from './PodcastEpisodeShelf.types';
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { usePlayEpisode } from "@ValenceClient/podcasts/usePlayEpisode";
+import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
+import { t } from "@ValenceI18n/t";
+import type { PodcastEpisodeShelfProps } from "./PodcastEpisodeShelf.types";
 
 /**
  * A row of podcast episodes, each its artwork with its name, its show and how long is left, and how
@@ -36,7 +36,7 @@ const PodcastEpisodeShelf = ({ heading, about, episodes }: PodcastEpisodeShelfPr
                 episode.durationSeconds !== null &&
                 episode.durationSeconds > 0 ? (
                   <Progress
-                    label={t('common.howFarThroughTitle', { title: episode.title })}
+                    label={t("common.howFarThroughTitle", { title: episode.title })}
                     value={Math.min(episode.positionSeconds / episode.durationSeconds, 1)}
                     max={1}
                     thin
@@ -56,6 +56,6 @@ const PodcastEpisodeShelf = ({ heading, about, episodes }: PodcastEpisodeShelfPr
   );
 };
 
-PodcastEpisodeShelf.displayName = 'PodcastEpisodeShelf';
+PodcastEpisodeShelf.displayName = "PodcastEpisodeShelf";
 
 export { PodcastEpisodeShelf };

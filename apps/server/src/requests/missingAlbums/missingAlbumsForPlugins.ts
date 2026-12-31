@@ -1,8 +1,8 @@
-import { titleOfMusicHit } from '@ValenceServer/requests/catalogue/titleOfMusicHit';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { PluginHost } from '@ValenceServer/plugins/broker/PluginHost';
-import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
-import type { MissingAlbumMatcher } from '@ValenceServer/requests/missingAlbums/MissingAlbumMatcher';
+import { titleOfMusicHit } from "@ValenceServer/requests/catalogue/titleOfMusicHit";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { PluginHost } from "@ValenceServer/plugins/broker/PluginHost";
+import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
+import type { MissingAlbumMatcher } from "@ValenceServer/requests/missingAlbums/MissingAlbumMatcher";
 
 const WAITS_FOR_ALBUMS_MS = 15_000;
 
@@ -28,7 +28,7 @@ const missingAlbumsForPlugins =
     matcher: MissingAlbumMatcher | null;
     stand: (titles: UnstoodTitle[]) => Promise<CatalogueTitle[]>;
     waitsMs?: number;
-  }): PluginHost['requests']['missingAlbums'] =>
+  }): PluginHost["requests"]["missingAlbums"] =>
   async (profileId, playlistId) => {
     const accountId = await accountOf(profileId);
 
@@ -37,7 +37,7 @@ const missingAlbumsForPlugins =
     }
 
     const match = await matcher.settle(
-      { kind: 'account', accountId, profileId, isAdministrator: false },
+      { kind: "account", accountId, profileId, isAdministrator: false },
       playlistId,
       waitsMs,
     );
@@ -59,12 +59,12 @@ const missingAlbumsForPlugins =
       isMatching: match.isMatching || match.hasFailed,
       albums: stood.map((title) => ({
         catalogueId: title.id,
-        kind: 'album' as const,
+        kind: "album" as const,
         title: title.title,
         year: title.year,
         artist: title.subtitle,
-        isInLibrary: title.standing.status === 'library',
-        isRequested: title.standing.status === 'requested',
+        isInLibrary: title.standing.status === "library",
+        isRequested: title.standing.status === "requested",
       })),
     };
   };

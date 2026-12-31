@@ -1,12 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ResizablePanel } from './ResizablePanel';
-import type * as MotionReact from 'motion/react';
+import { fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ResizablePanel } from "./ResizablePanel";
+import type * as MotionReact from "motion/react";
 
 const motion = vi.hoisted(() => ({ isReduced: true }));
 
-vi.mock('motion/react', async () => ({
-  ...(await vi.importActual<typeof MotionReact>('motion/react')),
+vi.mock("motion/react", async () => ({
+  ...(await vi.importActual<typeof MotionReact>("motion/react")),
   useReducedMotion: () => motion.isReduced,
   useReducedMotionConfig: () => motion.isReduced,
 }));
@@ -24,7 +24,7 @@ const renderPanel = (onWidthChange = vi.fn()) => {
     </ResizablePanel>,
   );
 
-  return { edge: screen.getByRole('separator', { name: 'Resize' }), onWidthChange };
+  return { edge: screen.getByRole("separator", { name: "Resize" }), onWidthChange };
 };
 
 afterEach(() => {
@@ -45,7 +45,7 @@ const renderFolding = (onWidthChange = vi.fn()) => {
     </ResizablePanel>,
   );
 
-  const edge = screen.getByRole('separator', { name: 'Resize' });
+  const edge = screen.getByRole("separator", { name: "Resize" });
 
   edge.setPointerCapture = vi.fn();
 
@@ -57,62 +57,62 @@ const press = (edge: HTMLElement, clientX = 500) => {
   fireEvent.pointerUp(edge, { clientX, pointerId: 1 });
 };
 
-describe('ResizablePanel', () => {
-  it('holds what it is given beside an edge that says how wide it is', () => {
+describe("ResizablePanel", () => {
+  it("holds what it is given beside an edge that says how wide it is", () => {
     const { edge } = renderPanel();
 
-    expect(screen.getByText('Held')).toBeInTheDocument();
-    expect(edge).toHaveAttribute('aria-valuenow', '300');
-    expect(edge).toHaveAttribute('aria-valuemin', '200');
-    expect(edge).toHaveAttribute('aria-valuemax', '400');
+    expect(screen.getByText("Held")).toBeInTheDocument();
+    expect(edge).toHaveAttribute("aria-valuenow", "300");
+    expect(edge).toHaveAttribute("aria-valuemin", "200");
+    expect(edge).toHaveAttribute("aria-valuemax", "400");
   });
 
-  it('widens with the left arrow and narrows with the right', () => {
+  it("widens with the left arrow and narrows with the right", () => {
     const { edge, onWidthChange } = renderPanel();
 
-    fireEvent.keyDown(edge, { key: 'ArrowLeft' });
+    fireEvent.keyDown(edge, { key: "ArrowLeft" });
     expect(onWidthChange).toHaveBeenLastCalledWith(316);
-    expect(edge).toHaveAttribute('aria-valuenow', '316');
+    expect(edge).toHaveAttribute("aria-valuenow", "316");
 
-    fireEvent.keyDown(edge, { key: 'ArrowRight' });
+    fireEvent.keyDown(edge, { key: "ArrowRight" });
     expect(onWidthChange).toHaveBeenLastCalledWith(300);
   });
 
-  it('goes to its limits with Home and End', () => {
+  it("goes to its limits with Home and End", () => {
     const { edge, onWidthChange } = renderPanel();
 
-    fireEvent.keyDown(edge, { key: 'End' });
+    fireEvent.keyDown(edge, { key: "End" });
     expect(onWidthChange).toHaveBeenLastCalledWith(400);
 
-    fireEvent.keyDown(edge, { key: 'Home' });
+    fireEvent.keyDown(edge, { key: "Home" });
     expect(onWidthChange).toHaveBeenLastCalledWith(200);
   });
 
-  it('folds down to its edge when the edge is pressed, and opens again at the width it had', () => {
+  it("folds down to its edge when the edge is pressed, and opens again at the width it had", () => {
     const { edge, panel, onWidthChange } = renderFolding();
 
     press(edge);
 
-    expect(panel?.style.getPropertyValue('--panel-width')).toBe('16px');
+    expect(panel?.style.getPropertyValue("--panel-width")).toBe("16px");
     expect(onWidthChange).not.toHaveBeenCalled();
 
     press(edge);
 
-    expect(panel?.style.getPropertyValue('--panel-width')).toBe('300px');
+    expect(panel?.style.getPropertyValue("--panel-width")).toBe("300px");
     expect(onWidthChange).toHaveBeenLastCalledWith(300);
   });
 
-  it('folds and opens with Enter and Space too', () => {
+  it("folds and opens with Enter and Space too", () => {
     const { edge, panel } = renderFolding();
 
-    fireEvent.keyDown(edge, { key: 'Enter' });
-    expect(panel?.style.getPropertyValue('--panel-width')).toBe('16px');
+    fireEvent.keyDown(edge, { key: "Enter" });
+    expect(panel?.style.getPropertyValue("--panel-width")).toBe("16px");
 
-    fireEvent.keyDown(edge, { key: ' ' });
-    expect(panel?.style.getPropertyValue('--panel-width')).toBe('300px');
+    fireEvent.keyDown(edge, { key: " " });
+    expect(panel?.style.getPropertyValue("--panel-width")).toBe("300px");
   });
 
-  it('opens a folded panel as its edge is dragged out', () => {
+  it("opens a folded panel as its edge is dragged out", () => {
     const { edge, onWidthChange } = renderFolding();
 
     press(edge);
@@ -123,22 +123,22 @@ describe('ResizablePanel', () => {
     expect(onWidthChange).toHaveBeenLastCalledWith(266);
   });
 
-  it('folds when its edge is dragged well past its narrowest, and opens at the width it had', () => {
+  it("folds when its edge is dragged well past its narrowest, and opens at the width it had", () => {
     const { edge, panel, onWidthChange } = renderFolding();
 
     fireEvent.pointerDown(edge, { button: 0, clientX: 500, pointerId: 1 });
     fireEvent.pointerMove(edge, { clientX: 700, pointerId: 1 });
     fireEvent.pointerUp(edge, { clientX: 700, pointerId: 1 });
 
-    expect(panel?.style.getPropertyValue('--panel-width')).toBe('16px');
+    expect(panel?.style.getPropertyValue("--panel-width")).toBe("16px");
 
     press(edge);
 
-    expect(panel?.style.getPropertyValue('--panel-width')).toBe('300px');
+    expect(panel?.style.getPropertyValue("--panel-width")).toBe("300px");
     expect(onWidthChange).toHaveBeenLastCalledWith(300);
   });
 
-  it('springs back to its narrowest rather than folding when dragged only a little past it', () => {
+  it("springs back to its narrowest rather than folding when dragged only a little past it", () => {
     const { edge, onWidthChange } = renderFolding();
 
     fireEvent.pointerDown(edge, { button: 0, clientX: 500, pointerId: 1 });
@@ -148,17 +148,17 @@ describe('ResizablePanel', () => {
     expect(onWidthChange).toHaveBeenLastCalledWith(200);
   });
 
-  it('does not fold when pressed unless it was asked to', () => {
+  it("does not fold when pressed unless it was asked to", () => {
     const { edge, onWidthChange } = renderPanel();
 
     edge.setPointerCapture = vi.fn();
     press(edge);
 
-    expect(edge.parentElement?.style.getPropertyValue('--panel-width')).toBe('300px');
+    expect(edge.parentElement?.style.getPropertyValue("--panel-width")).toBe("300px");
     expect(onWidthChange).toHaveBeenLastCalledWith(300);
   });
 
-  it('settles inside its limits however far it is dragged', () => {
+  it("settles inside its limits however far it is dragged", () => {
     const { edge, onWidthChange } = renderPanel();
 
     edge.setPointerCapture = vi.fn();
@@ -169,7 +169,7 @@ describe('ResizablePanel', () => {
     expect(onWidthChange).toHaveBeenLastCalledWith(400);
   });
 
-  it('widens with the right arrow when it is the trailing edge that is dragged', () => {
+  it("widens with the right arrow when it is the trailing edge that is dragged", () => {
     const onWidthChange = vi.fn();
 
     render(
@@ -185,18 +185,18 @@ describe('ResizablePanel', () => {
       </ResizablePanel>,
     );
 
-    fireEvent.keyDown(screen.getByRole('separator'), { key: 'ArrowRight' });
+    fireEvent.keyDown(screen.getByRole("separator"), { key: "ArrowRight" });
 
     expect(onWidthChange).toHaveBeenLastCalledWith(316);
   });
 
-  it('puts the edge out of reach while disabled', () => {
+  it("puts the edge out of reach while disabled", () => {
     render(
       <ResizablePanel label="Resize" defaultWidth={300} minWidth={200} maxWidth={400} isDisabled>
         <p>Held</p>
       </ResizablePanel>,
     );
 
-    expect(screen.queryByRole('separator')).toBeNull();
+    expect(screen.queryByRole("separator")).toBeNull();
   });
 });

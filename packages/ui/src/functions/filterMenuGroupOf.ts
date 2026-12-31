@@ -1,8 +1,8 @@
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
-import type { MenuGroup } from '@ValenceUI/OptionMenu.types';
-import { t } from '@ValenceI18n/t';
+import type { FilterGroup } from "@ValenceUI/FilterMenu.types";
+import type { MenuGroup } from "@ValenceUI/OptionMenu.types";
+import { t } from "@ValenceI18n/t";
 
-const ANY = '';
+const ANY = "";
 
 /**
  * One kind of filter as a group of a menu: one that allows a single answer offers any as well, and
@@ -32,7 +32,7 @@ const filterMenuGroupOf = (
   return group.isSingle === true
     ? {
         name: group.name,
-        options: [{ ...group.any, id: ANY, label: t('common.any') }, ...options],
+        options: [{ ...group.any, id: ANY, label: t("common.any") }, ...options],
         selectedId: chosen[0] ?? ANY,
         onSelect: (id) => {
           onChange(new Set(id === ANY ? others : [...others, id]));

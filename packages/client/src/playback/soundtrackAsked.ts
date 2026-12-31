@@ -1,7 +1,7 @@
-import { audioStreamInLanguage } from '@ValenceCore/functions/audioStreamInLanguage';
-import { readLanguage } from '@ValenceCore/functions/describeTrack';
-import { NOTHING_ASKED } from '@ValenceClient/playback/NOTHING_ASKED';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import { audioStreamInLanguage } from "@ValenceCore/functions/audioStreamInLanguage";
+import { readLanguage } from "@ValenceCore/functions/describeTrack";
+import { NOTHING_ASKED } from "@ValenceClient/playback/NOTHING_ASKED";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 type SoundtrackAsked = {
   audioStreamIndex: number | undefined;

@@ -1,4 +1,4 @@
-import type { InfoNoteProps } from './InfoNote.types';
+import type { InfoNoteProps } from "./InfoNote.types";
 
 /**
  * A sentence in an information card that qualifies what the rows above it say, set off by a rule
@@ -13,6 +13,6 @@ const InfoNote = ({ children }: InfoNoteProps) => (
   </span>
 );
 
-InfoNote.displayName = 'InfoNote';
+InfoNote.displayName = "InfoNote";
 
 export { InfoNote };

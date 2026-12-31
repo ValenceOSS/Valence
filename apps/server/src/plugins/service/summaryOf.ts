@@ -1,6 +1,6 @@
-import { describeManifest } from './describeManifest';
-import type { InstalledPlugin } from '@ValenceContracts/schemas/Plugin';
-import type { InstalledRecord } from '@ValenceServer/plugins/store/PluginStore';
+import { describeManifest } from "./describeManifest";
+import type { InstalledPlugin } from "@ValenceContracts/schemas/Plugin";
+import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
 
 /**
  * What an administrator is told about an installed plugin: what it is, whether it is running, and
@@ -14,14 +14,14 @@ import type { InstalledRecord } from '@ValenceServer/plugins/store/PluginStore';
  */
 const summaryOf = (
   record: InstalledRecord,
-  state: InstalledPlugin['state'],
+  state: InstalledPlugin["state"],
   updateAvailable: string | null,
-  webhooks: InstalledPlugin['webhooks'] = [],
+  webhooks: InstalledPlugin["webhooks"] = [],
 ): InstalledPlugin => ({
   ...describeManifest(record.manifest),
   trust: record.trust,
   isEnabled: record.isEnabled,
-  state: record.isEnabled ? state : 'stopped',
+  state: record.isEnabled ? state : "stopped",
   problem: record.problem,
   settings: record.manifest.settings.map((setting) => {
     const value = record.settings[setting.id];
@@ -35,7 +35,7 @@ const summaryOf = (
       options: setting.options ?? [],
       min: setting.min ?? null,
       max: setting.max ?? null,
-      value: setting.kind === 'secret' || value === undefined ? null : value,
+      value: setting.kind === "secret" || value === undefined ? null : value,
       isSet: value !== undefined,
     };
   }),

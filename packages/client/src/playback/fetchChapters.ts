@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { VideoChapterListSchema } from '@ValenceContracts/schemas/VideoChapter';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { VideoChapterListSchema } from "@ValenceContracts/schemas/VideoChapter";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 const ChapterAnswerSchema = z.object({ chapters: VideoChapterListSchema });
 

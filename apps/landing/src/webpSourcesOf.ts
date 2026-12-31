@@ -11,9 +11,9 @@ const webpSourcesOf = (src: string, widths: readonly number[]): string =>
     ? widths
         .map(
           (width) =>
-            `${src.replace(/\.(jpg|png)$/u, '')}-${width.toString()}.webp ${width.toString()}w`,
+            `${src.replace(/\.(jpg|png)$/u, "")}-${width.toString()}.webp ${width.toString()}w`,
         )
-        .join(', ')
-    : '';
+        .join(", ")
+    : "";
 
 export { webpSourcesOf };

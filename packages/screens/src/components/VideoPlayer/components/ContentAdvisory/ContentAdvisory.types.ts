@@ -1,4 +1,4 @@
-import type { Advisory } from '@ValenceContracts/schemas/Advisory';
+import type { Advisory } from "@ValenceContracts/schemas/Advisory";
 
 type ContentAdvisoryProps = {
   certification: string | null;

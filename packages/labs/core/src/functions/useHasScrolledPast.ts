@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { scrollerAbove } from '@ValenceLabs/core/functions/scrollerAbove';
+import { useEffect, useState } from "react";
+import { scrollerAbove } from "@ValenceLabs/core/functions/scrollerAbove";
 
 /**
  * Whether something has been scrolled up out of sight, for anything that should appear only once it
@@ -63,10 +63,10 @@ const useHasScrolledPast = (): {
     };
 
     read();
-    listensOn.addEventListener('scroll', ask, { passive: true });
+    listensOn.addEventListener("scroll", ask, { passive: true });
 
     return () => {
-      listensOn.removeEventListener('scroll', ask);
+      listensOn.removeEventListener("scroll", ask);
 
       if (asked !== 0) {
         cancelAnimationFrame(asked);

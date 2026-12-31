@@ -1,4 +1,4 @@
-import type { Release } from '@ValenceContracts/schemas/Indexer';
+import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 const FEWEST_SEEDERS = 3;
 
@@ -9,7 +9,7 @@ const FEWEST_SEEDERS = 3;
  * @param release - The release.
  * @returns Whether it is that scarce, which a usenet release or an unknown count never is.
  */
-const isScarce = (release: Pick<Release, 'protocol' | 'seeders'>): boolean =>
-  release.protocol === 'torrent' && release.seeders !== null && release.seeders < FEWEST_SEEDERS;
+const isScarce = (release: Pick<Release, "protocol" | "seeders">): boolean =>
+  release.protocol === "torrent" && release.seeders !== null && release.seeders < FEWEST_SEEDERS;
 
 export { isScarce };

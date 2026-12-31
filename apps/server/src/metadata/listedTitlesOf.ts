@@ -1,10 +1,10 @@
-import { folderOf } from '@ValenceCore/functions/folderOf';
-import { sharpestStepOf } from '@ValenceCore/functions/sharpestStepOf';
-import { sortKeyOf } from '@ValenceCore/functions/sortKeyOf';
-import { titleFolderOf } from '@ValenceCore/functions/titleFolderOf';
-import { subjectKeysOf } from './subjectKeysOf';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { TitleRow } from '@ValenceContracts/schemas/TitleList';
+import { folderOf } from "@ValenceCore/functions/folderOf";
+import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
+import { sortKeyOf } from "@ValenceCore/functions/sortKeyOf";
+import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
+import { subjectKeysOf } from "./subjectKeysOf";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
 
 type ListedFile = {
   summary: MediaSummary;
@@ -107,7 +107,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
   }
 
   return [...titles.entries()].map(([key, held]): ListedTitle => {
-    const isShow = key.startsWith('show:');
+    const isShow = key.startsWith("show:");
     const ordered = isShow
       ? [...held].sort(
           (left, right) =>
@@ -128,7 +128,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
     const lead = leadFile.summary;
     const name = isShow ? (lead.seriesTitle ?? lead.title) : lead.title;
     const steps = agreed(
-      ordered.map((file) => sharpestStepOf(file.summary)?.label ?? ''),
+      ordered.map((file) => sharpestStepOf(file.summary)?.label ?? ""),
       (step) => step,
     );
     const ranges = agreed(
@@ -141,12 +141,12 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
     );
     const audioKeyOf = (file: ListedFile) =>
       file.summary.audio === null || file.summary.audio === undefined
-        ? ''
+        ? ""
         : [
             file.summary.audio.codec.toLowerCase(),
             file.summary.audio.channels,
             file.summary.audio.isAtmos,
-          ].join(' ');
+          ].join(" ");
     const audios = agreed(ordered, audioKeyOf);
     const ids = new Set(ordered.map((file) => file.summary.id));
     const twiceGroups = new Set(
@@ -161,7 +161,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
       .map(([id, group]) => ({
         id,
         group,
-        path: context.duplicatePaths.get(id) ?? '',
+        path: context.duplicatePaths.get(id) ?? "",
         isOwn: ids.has(id),
       }));
     const unreadable = ordered
@@ -176,7 +176,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
       catalogueEpisodeId: leadFile.catalogueEpisodeId,
       extraKind: null,
     });
-    const subject = keys.kind === 'film' ? keys.film : keys.kind === 'episode' ? keys.show : null;
+    const subject = keys.kind === "film" ? keys.film : keys.kind === "episode" ? keys.show : null;
     const isEdited =
       subject !== null &&
       [...context.editedKeys].some((one) => one === subject || one.startsWith(`${subject}:`));
@@ -184,7 +184,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
       (file) =>
         file.summary.externalId !== null &&
         file.summary.externalId !== undefined &&
-        file.summary.externalId !== '',
+        file.summary.externalId !== "",
     );
     const posterFrom = lead.hasPoster ? lead.id : null;
     const added =
@@ -194,9 +194,9 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
         .at(-1) ?? lead.addedAt;
     const anyFile = (test: (file: ListedFile) => boolean) => ordered.some(test);
     const row: TitleRow = {
-      id: isShow ? `series ${lead.libraryId} ${lead.seriesId ?? lead.seriesTitle ?? ''}` : lead.id,
+      id: isShow ? `series ${lead.libraryId} ${lead.seriesId ?? lead.seriesTitle ?? ""}` : lead.id,
       key,
-      kind: isShow ? 'show' : 'film',
+      kind: isShow ? "show" : "film",
       libraryId: lead.libraryId,
       lead: { ...lead, sizeBytes: leadFile.sizeBytes, parentId: leadFile.parentId },
       name,
@@ -227,7 +227,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
       folder: isShow ? titleFolderOf(ordered.map((file) => file.path)) : folderOf(leadFile.path),
       leadPath: leadFile.path,
       looks: {
-        step: steps.value === '' ? null : steps.value,
+        step: steps.value === "" ? null : steps.value,
         isStepMixed: steps.isMixed,
         range: ranges.value,
         isRangeMixed: ranges.isMixed,
@@ -246,11 +246,11 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
       files: ordered,
       haystack: [
         name,
-        leadFile.originalTitle ?? '',
-        isShow ? (lead.seriesSortTitle ?? '') : (lead.sortTitle ?? ''),
+        leadFile.originalTitle ?? "",
+        isShow ? (lead.seriesSortTitle ?? "") : (lead.sortTitle ?? ""),
         ...ordered.map((file) => file.path),
       ]
-        .join('\n')
+        .join("\n")
         .toLocaleLowerCase(),
       genres: new Set(ordered.flatMap((file) => file.summary.genres ?? [])),
       tags: new Set(ordered.flatMap((file) => file.tags)),
@@ -260,7 +260,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
       hasLogo: anyFile((file) => file.summary.hasLogo),
       hasSubtitles: anyFile((file) => file.hasSubtitles),
       maxHeight: Math.max(0, ...ordered.map((file) => file.summary.height)),
-      audioKey: audios.isMixed ? '~' : audioKeyOf(leadFile),
+      audioKey: audios.isMixed ? "~" : audioKeyOf(leadFile),
       needsALook: !isMatched || (!isShow && posterFrom === null),
       isTwice: duplicate.length > 0,
       isUnreadable: unreadable.length > 0,

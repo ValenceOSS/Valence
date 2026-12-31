@@ -1,7 +1,7 @@
-import { View } from 'react-native';
-import { Play as PlayOutline } from '@keyline-icons/react-native';
-import { Play } from '@keyline-icons/react-native/fill';
-import type { IconProps, KeylineIcon } from './Icon.types';
+import { View } from "react-native";
+import { Play as PlayOutline } from "@keyline-icons/react-native";
+import { Play } from "@keyline-icons/react-native/fill";
+import type { IconProps, KeylineIcon } from "./Icon.types";
 
 const POINTS_RIGHT = new Set<KeylineIcon>([Play, PlayOutline]);
 
@@ -28,6 +28,6 @@ const Icon = ({ of: Drawn, size = 32, colour }: IconProps) =>
     <Drawn size={size} color={colour} />
   );
 
-Icon.displayName = 'Icon';
+Icon.displayName = "Icon";
 
 export { Icon };

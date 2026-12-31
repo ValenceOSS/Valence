@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 const ButtonContainer = ({ children }: { children: ReactNode }) => <>{children}</>;
-ButtonContainer.displayName = 'ButtonContainer';
+ButtonContainer.displayName = "ButtonContainer";
 
 export { ButtonContainer };

@@ -1,4 +1,4 @@
-import type { Theme } from '@ValenceClient/shell/theme';
+import type { Theme } from "@ValenceClient/shell/theme";
 
 /**
  * Puts a chosen theme on the document, where the stylesheet can see it.
@@ -15,13 +15,13 @@ import type { Theme } from '@ValenceClient/shell/theme';
  * @param root - The element to mark, which is the document's own in everything but a test.
  */
 const applyTheme = (theme: Theme, root: HTMLElement = document.documentElement): void => {
-  if (theme === 'system') {
-    delete root.dataset['theme'];
+  if (theme === "system") {
+    delete root.dataset["theme"];
 
     return;
   }
 
-  root.dataset['theme'] = theme;
+  root.dataset["theme"] = theme;
 };
 
 export { applyTheme };

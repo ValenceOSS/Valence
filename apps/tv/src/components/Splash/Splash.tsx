@@ -1,13 +1,13 @@
-import { useEffect, useState } from 'react';
-import { Animated, Easing, StyleSheet, Text } from 'react-native';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { LOCKUP } from '@ValenceTv/theme/LOCKUP';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
-import { LoadingBar } from '@ValenceTv/components/LoadingBar/LoadingBar';
-import type { SplashProps } from './Splash.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useEffect, useState } from "react";
+import { Animated, Easing, StyleSheet, Text } from "react-native";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { LOCKUP } from "@ValenceTv/theme/LOCKUP";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
+import { LoadingBar } from "@ValenceTv/components/LoadingBar/LoadingBar";
+import type { SplashProps } from "./Splash.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const MARK_HIGH = Math.round(tokens.type.hero * LOCKUP.capHeight);
 
@@ -116,7 +116,7 @@ const Splash = ({ isDone, onGone }: SplashProps) => {
           width={MARK.width}
           height={MARK.height}
           loops={!isDone && !isStill}
-          label={t('common.valence')}
+          label={t("common.valence")}
         />
 
         <Animated.View
@@ -142,7 +142,7 @@ const Splash = ({ isDone, onGone }: SplashProps) => {
               }
             }}
           >
-            {t('common.valence')}
+            {t("common.valence")}
           </Text>
         </Animated.View>
       </Animated.View>
@@ -154,16 +154,16 @@ const Splash = ({ isDone, onGone }: SplashProps) => {
   );
 };
 
-Splash.displayName = 'Splash';
+Splash.displayName = "Splash";
 
 const styles = StyleSheet.create({
   ground: {
     backgroundColor: tokens.colours.canvas,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   name: {
-    position: 'absolute',
+    position: "absolute",
     left: MARK.width + GAP,
     top: 0,
     width: NAME_ROOM,
@@ -172,10 +172,10 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
-    fontWeight: '800',
+    fontWeight: "800",
     letterSpacing: tokens.type.hero * LOCKUP.tracking,
   },
-  bar: { position: 'absolute', bottom: BAR_FROM_THE_FOOT, alignItems: 'center' },
+  bar: { position: "absolute", bottom: BAR_FROM_THE_FOOT, alignItems: "center" },
 });
 
 export { Splash };

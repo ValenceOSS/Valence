@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { ACCOUNT_LAYOUT } from '@ValenceTv/screens/Account/ACCOUNT_LAYOUT';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
-import type { ActionPreviewProps } from './ActionPreview.types';
+import { StyleSheet, Text, View } from "react-native";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import type { ActionPreviewProps } from "./ActionPreview.types";
 
 const PICTURE = 240;
 const ICON = 112;
@@ -31,17 +31,17 @@ const ActionPreview = ({ icon, label, isDanger = false }: ActionPreviewProps) =>
   );
 };
 
-ActionPreview.displayName = 'ActionPreview';
+ActionPreview.displayName = "ActionPreview";
 
 const styles = StyleSheet.create({
   preview: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     bottom: 0,
     left: ACCOUNT_LAYOUT.paneLeft,
     right: tokens.space.edge,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     gap: tokens.space.md,
   },
   picture: {
@@ -51,14 +51,14 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: tokens.colours.line,
     backgroundColor: tokens.colours.hover,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.heading,
     lineHeight: lineFor(tokens.type.heading),
-    fontWeight: '700',
+    fontWeight: "700",
   },
 });
 

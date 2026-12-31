@@ -1,5 +1,5 @@
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { ArrFields } from '@ValenceRequests/arrImport/schemas/ArrFieldsSchema';
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { ArrFields } from "@ValenceRequests/arrImport/schemas/ArrFieldsSchema";
 
 /**
  * Reads the settings of a download client, indexer or custom format the way an app lists them, as
@@ -16,21 +16,21 @@ const fieldsOf = (fields: ArrFields) => {
     text: (name: string): string => {
       const value = valueOf(name);
 
-      return typeof value === 'string'
+      return typeof value === "string"
         ? value.trim()
-        : typeof value === 'number'
+        : typeof value === "number"
           ? value.toString()
-          : '';
+          : "";
     },
 
     number: (name: string): number | null => {
       const value = valueOf(name);
 
-      if (typeof value === 'number') {
+      if (typeof value === "number") {
         return value;
       }
 
-      return typeof value === 'string' && /^\d+(?:\.\d+)?$/.test(value.trim())
+      return typeof value === "string" && /^\d+(?:\.\d+)?$/.test(value.trim())
         ? Number(value)
         : null;
     },
@@ -41,7 +41,7 @@ const fieldsOf = (fields: ArrFields) => {
       const value = valueOf(name);
 
       return Array.isArray(value)
-        ? value.filter((each): each is number => typeof each === 'number')
+        ? value.filter((each): each is number => typeof each === "number")
         : [];
     },
   };

@@ -18,7 +18,7 @@ const SHOUTED = /^[A-Z]{4,}$/;
 const tvMakerOf = (userAgent: string): string | null => {
   const said = [VIDAA_MAKER, TITAN_MAKER, HBBTV_MAKER]
     .map((pattern) => pattern.exec(userAgent)?.[1]?.trim())
-    .find((maker) => maker !== undefined && maker !== '');
+    .find((maker) => maker !== undefined && maker !== "");
 
   if (said === undefined) {
     return null;

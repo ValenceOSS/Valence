@@ -1,13 +1,13 @@
-import { askForMedia } from '@ValenceClient/requests/fetchMediaRequests';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
+import { askForMedia } from "@ValenceClient/requests/fetchMediaRequests";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
 
 type SongAsked =
-  | { kind: 'asked'; request: MediaRequest }
-  | { kind: 'notAlone' }
-  | { kind: 'refused'; message: string };
+  | { kind: "asked"; request: MediaRequest }
+  | { kind: "notAlone" }
+  | { kind: "refused"; message: string };
 
-const NOT_ALONE = 'error.server.thatSongCannotBeFoundOnItsOwn';
+const NOT_ALONE = "error.server.thatSongCannotBeFoundOnItsOwn";
 
 /**
  * Asks for one song on its own: by the title and artist it was named by, and on the album it is on
@@ -23,16 +23,16 @@ const askForSong = async (
   albumMusicBrainzId?: string,
 ): Promise<SongAsked> => {
   const sent = await askForMedia({
-    kind: 'song',
+    kind: "song",
     named: song,
     ...(albumMusicBrainzId === undefined ? {} : { albumMusicBrainzId }),
   });
 
   return sent.value !== null
-    ? { kind: 'asked', request: sent.value }
+    ? { kind: "asked", request: sent.value }
     : sent.refusal?.code === NOT_ALONE
-      ? { kind: 'notAlone' }
-      : { kind: 'refused', message: sent.refusal?.message ?? '' };
+      ? { kind: "notAlone" }
+      : { kind: "refused", message: sent.refusal?.message ?? "" };
 };
 
 export type { SongAsked };

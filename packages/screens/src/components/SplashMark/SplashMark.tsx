@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { StackingMark } from '@ValenceLabs/core/components/StackingMark/StackingMark';
-import { splashMarkTurn } from './splashMarkTurn';
-import type { SplashMarkProps } from './SplashMark.types';
+import { useEffect, useState } from "react";
+import { StackingMark } from "@ValenceLabs/core/components/StackingMark/StackingMark";
+import { splashMarkTurn } from "./splashMarkTurn";
+import type { SplashMarkProps } from "./SplashMark.types";
 
 const HANDED_OVER_WITHIN_MS = 250;
 
@@ -48,6 +48,6 @@ const SplashMark = ({ isLooping, label }: SplashMarkProps) => {
   );
 };
 
-SplashMark.displayName = 'SplashMark';
+SplashMark.displayName = "SplashMark";
 
 export { SplashMark };

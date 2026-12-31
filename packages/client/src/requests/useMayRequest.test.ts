@@ -1,18 +1,18 @@
-import { waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { renderHookInACache } from '@ValenceClient/testing/renderHookInACache';
-import { useMayRequest } from './useMayRequest';
-import type { MyPermissions } from '@ValenceContracts/schemas/Permission';
-import type { RequestsAvailability } from '@ValenceContracts/schemas/Requests';
+import { waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
+import { useMayRequest } from "./useMayRequest";
+import type { MyPermissions } from "@ValenceContracts/schemas/Permission";
+import type { RequestsAvailability } from "@ValenceContracts/schemas/Requests";
 
 const fetchMyPermissions = vi.fn<() => Promise<MyPermissions>>();
 const fetchRequestsAvailability = vi.fn<() => Promise<RequestsAvailability>>();
 
-vi.mock('@ValenceClient/session/fetchMyPermissions', () => ({
+vi.mock("@ValenceClient/session/fetchMyPermissions", () => ({
   fetchMyPermissions: () => fetchMyPermissions(),
 }));
 
-vi.mock('@ValenceClient/requests/fetchRequests', () => ({
+vi.mock("@ValenceClient/requests/fetchRequests", () => ({
   fetchRequestsAvailability: () => fetchRequestsAvailability(),
   fetchRequestsOverview: vi.fn(),
 }));
@@ -20,14 +20,14 @@ vi.mock('@ValenceClient/requests/fetchRequests', () => ({
 beforeEach(() => {
   fetchMyPermissions
     .mockReset()
-    .mockResolvedValue({ permissions: ['requests.ask'], isAdministrator: false });
+    .mockResolvedValue({ permissions: ["requests.ask"], isAdministrator: false });
   fetchRequestsAvailability
     .mockReset()
-    .mockResolvedValue({ isEnabled: true, kinds: ['film', 'series', 'artist', 'album', 'book'] });
+    .mockResolvedValue({ isEnabled: true, kinds: ["film", "series", "artist", "album", "book"] });
 });
 
-describe('useMayRequest', () => {
-  it('lets somebody ask where requesting is on and they may ask for films', async () => {
+describe("useMayRequest", () => {
+  it("lets somebody ask where requesting is on and they may ask for films", async () => {
     const { result } = renderHookInACache(() => useMayRequest());
 
     await waitFor(() => {
@@ -35,9 +35,9 @@ describe('useMayRequest', () => {
     });
   });
 
-  it('lets somebody who may only ask for music ask', async () => {
+  it("lets somebody who may only ask for music ask", async () => {
     fetchMyPermissions.mockResolvedValue({
-      permissions: ['requests.askMusic'],
+      permissions: ["requests.askMusic"],
       isAdministrator: false,
     });
 
@@ -48,10 +48,10 @@ describe('useMayRequest', () => {
     });
   });
 
-  it('does not while requesting is switched off on this server', async () => {
+  it("does not while requesting is switched off on this server", async () => {
     fetchRequestsAvailability.mockResolvedValue({
       isEnabled: false,
-      kinds: ['film', 'series', 'artist', 'album', 'book'],
+      kinds: ["film", "series", "artist", "album", "book"],
     });
 
     const { result } = renderHookInACache(() => useMayRequest());
@@ -63,7 +63,7 @@ describe('useMayRequest', () => {
     expect(result.current).toBe(false);
   });
 
-  it('does not for somebody who may ask for nothing', async () => {
+  it("does not for somebody who may ask for nothing", async () => {
     fetchMyPermissions.mockResolvedValue({ permissions: [], isAdministrator: false });
 
     const { result } = renderHookInACache(() => useMayRequest());
@@ -75,8 +75,8 @@ describe('useMayRequest', () => {
     expect(result.current).toBe(false);
   });
 
-  it('does not let somebody ask for films where only music is taken, and they may not ask for it', async () => {
-    fetchRequestsAvailability.mockResolvedValue({ isEnabled: true, kinds: ['artist', 'album'] });
+  it("does not let somebody ask for films where only music is taken, and they may not ask for it", async () => {
+    fetchRequestsAvailability.mockResolvedValue({ isEnabled: true, kinds: ["artist", "album"] });
 
     const { result } = renderHookInACache(() => useMayRequest());
 

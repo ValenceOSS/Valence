@@ -1,5 +1,5 @@
-import type { LetterFont } from '@ValenceContracts/schemas/LetterFont';
-import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
+import type { LetterFont } from "@ValenceContracts/schemas/LetterFont";
+import type { ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
 
 type ALetterStudioProps = {
   name: string;

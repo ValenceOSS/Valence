@@ -1,5 +1,5 @@
-import type { AudiobookMatch } from '@ValenceContracts/schemas/AudiobookMatch';
-import type { Book } from '@ValenceContracts/schemas/Book';
+import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
+import type { Book } from "@ValenceContracts/schemas/Book";
 
 type ReviewOneProps = {
   book: Book;

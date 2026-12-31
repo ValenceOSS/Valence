@@ -1,7 +1,7 @@
-import { readdir } from 'node:fs/promises';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { notAllowedTo } from './notAllowedTo';
+import { readdir } from "node:fs/promises";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { notAllowedTo } from "./notAllowedTo";
 
 /**
  * Says why a scan could not look inside a folder, trying it once more to find out: this server is
@@ -17,16 +17,16 @@ const folderProblemOf = async (path: string): Promise<Message> => {
   );
 
   if (code === null) {
-    return toMessage('server.library.unreadable.folderTooDeep');
+    return toMessage("server.library.unreadable.folderTooDeep");
   }
 
-  if (code === 'EACCES' || code === 'EPERM') {
-    return notAllowedTo('folder');
+  if (code === "EACCES" || code === "EPERM") {
+    return notAllowedTo("folder");
   }
 
-  return code === 'ENOENT'
-    ? toMessage('server.library.unreadable.folderIsGone')
-    : toMessage('server.library.unreadable.folderFailed', { detail: code });
+  return code === "ENOENT"
+    ? toMessage("server.library.unreadable.folderIsGone")
+    : toMessage("server.library.unreadable.folderFailed", { detail: code });
 };
 
 export { folderProblemOf };

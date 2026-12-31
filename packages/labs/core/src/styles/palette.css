@@ -74,7 +74,7 @@
   --color-info-ink: light-dark(var(--color-periwinkle-ink), var(--color-periwinkle));
   --color-info-on: color-mix(in oklab, var(--color-periwinkle) 36%, black);
 
-  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
   --text-2xs: 11px;
   --text-md: 16px;
   --leading-tight: 1.1;

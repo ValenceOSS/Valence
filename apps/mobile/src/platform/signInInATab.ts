@@ -1,6 +1,6 @@
-import { AppState, Linking } from 'react-native';
+import { AppState, Linking } from "react-native";
 
-const A_WAY_BACK = 'valence://';
+const A_WAY_BACK = "valence://";
 
 const BACK_WITHOUT_AN_ANSWER_MS = 1000;
 
@@ -42,14 +42,14 @@ const signInInATab = (
       settle(came);
     };
 
-    const linking = Linking.addEventListener('url', ({ url }) => {
+    const linking = Linking.addEventListener("url", ({ url }) => {
       if (url.startsWith(A_WAY_BACK)) {
         finish(url);
       }
     });
 
-    const coming = AppState.addEventListener('change', (now) => {
-      if (now !== 'active') {
+    const coming = AppState.addEventListener("change", (now) => {
+      if (now !== "active") {
         hasLeft = true;
 
         return;
@@ -67,7 +67,7 @@ const signInInATab = (
         isSettled = true;
         linking.remove();
         coming.remove();
-        fail(new Error('The tab would not open.'));
+        fail(new Error("The tab would not open."));
       }
     });
   });

@@ -1,9 +1,9 @@
-import { useQuery } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { useMe } from '@ValenceClient/requests/useMe';
-import { isAskedFor } from '@ValenceContracts/functions/isAskedFor';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import { useQuery } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { useMe } from "@ValenceClient/requests/useMe";
+import { isAskedFor } from "@ValenceContracts/functions/isAskedFor";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 const NOBODY: readonly ViewerProfile[] = [];
 
@@ -20,7 +20,7 @@ const useAsked = () => {
   const everyone = useQuery(profileQueries.everyone());
   const mine = (requests.data ?? []).filter(isAskedFor);
   const progress = useQuery(
-    requestsQueries.requestProgress(mine.some((request) => request.state === 'downloading')),
+    requestsQueries.requestProgress(mine.some((request) => request.state === "downloading")),
   );
 
   return {

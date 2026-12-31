@@ -1,7 +1,7 @@
-import { Worker } from 'node:worker_threads';
-import { z } from 'zod';
-import type { Range } from '@ValenceCore/functions/findSharedAudio';
-import type { AudioMatcher } from './AudioMatcher';
+import { Worker } from "node:worker_threads";
+import { z } from "zod";
+import type { Range } from "@ValenceCore/functions/findSharedAudio";
+import type { AudioMatcher } from "./AudioMatcher";
 
 const RangeSchema = z.object({ startSeconds: z.number(), endSeconds: z.number() });
 
@@ -23,13 +23,13 @@ type Waiting = {
  * @returns The thread's file, and the options to start it with.
  */
 const threadFile = (): { file: URL; execArgv: string[] } => {
-  const isBuilt = import.meta.url.endsWith('.js');
+  const isBuilt = import.meta.url.endsWith(".js");
 
   return isBuilt
-    ? { file: new URL('./audioMatchingThread.js', import.meta.url), execArgv: [] }
+    ? { file: new URL("./audioMatchingThread.js", import.meta.url), execArgv: [] }
     : {
-        file: new URL('./audioMatchingThread.ts', import.meta.url),
-        execArgv: ['--import', import.meta.resolve('tsx')],
+        file: new URL("./audioMatchingThread.ts", import.meta.url),
+        execArgv: ["--import", import.meta.resolve("tsx")],
       };
 };
 
@@ -61,7 +61,7 @@ const createThreadedAudioMatcher = (): AudioMatcher => {
     const started = new Worker(file, { execArgv });
 
     started.unref();
-    started.on('message', (message: Parameters<typeof AnsweredSchema.safeParse>[0]) => {
+    started.on("message", (message: Parameters<typeof AnsweredSchema.safeParse>[0]) => {
       const answered = AnsweredSchema.safeParse(message);
 
       if (!answered.success) {
@@ -72,22 +72,22 @@ const createThreadedAudioMatcher = (): AudioMatcher => {
 
       waiting.delete(answered.data.id);
 
-      if ('failure' in answered.data) {
+      if ("failure" in answered.data) {
         one?.reject(new Error(answered.data.failure));
       } else {
         one?.resolve(answered.data.matched);
       }
     });
-    started.on('error', (error) => {
+    started.on("error", (error) => {
       if (thread === started) {
         thread = null;
         failAll(error instanceof Error ? error : new Error(String(error)));
       }
     });
-    started.on('exit', () => {
+    started.on("exit", () => {
       if (thread === started) {
         thread = null;
-        failAll(new Error('The thread matching audio stopped before it answered.'));
+        failAll(new Error("The thread matching audio stopped before it answered."));
       }
     });
 

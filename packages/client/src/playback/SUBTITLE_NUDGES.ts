@@ -1,4 +1,4 @@
-import { SUBTITLE_STEP_SECONDS } from '@ValenceClient/playback/SUBTITLE_STEP_SECONDS';
+import { SUBTITLE_STEP_SECONDS } from "@ValenceClient/playback/SUBTITLE_STEP_SECONDS";
 
 const FURTHEST_NUDGE = 6;
 

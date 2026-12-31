@@ -1,13 +1,13 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const UNIQUE_VIOLATION = '23505';
+const UNIQUE_VIOLATION = "23505";
 
 const DEEPEST = 5;
 
 const CODED = z.object({ code: z.string() });
 
 const CAUSED = z.object({
-  cause: z.custom<object>((value) => typeof value === 'object' && value !== null),
+  cause: z.custom<object>((value) => typeof value === "object" && value !== null),
 });
 
 /**

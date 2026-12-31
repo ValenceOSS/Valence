@@ -1,25 +1,25 @@
-import { PenSparkles as EditIcon } from '@keyline-icons/react';
-import { useState } from 'react';
-import type { ProfileColour } from '@ValenceContracts/schemas/ViewerProfile';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { SettingList } from '@ValenceUI/SettingList';
-import { SettingRow } from '@ValenceUI/SettingRow';
-import { TextField } from '@ValenceUI/TextField';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { useAccountEdit } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/useAccountEdit';
-import { useKeptText } from '@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/useKeptText';
-import { UsernameField } from '@ValenceScreens/components/UsernameField/UsernameField';
-import { DiscordIdSchema } from '@ValenceContracts/schemas/Account';
-import { NAME_MAX, PROFILE_COLOURS } from '@ValenceContracts/schemas/ViewerProfile';
-import { setAccountAvatar } from '@ValenceClient/admin/fetchAccounts';
-import { notify } from '@ValenceUI/notify';
-import { ColourRail } from '@ValenceScreens/components/ColourRail/ColourRail';
-import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
-import { useSettlingColour } from '@ValenceScreens/profiles/useSettlingColour';
-import { t } from '@ValenceI18n/t';
-import type { AccountProfilePageProps } from './AccountProfilePage.types';
+import { PenSparkles as EditIcon } from "@keyline-icons/react";
+import { useState } from "react";
+import type { ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { SettingList } from "@ValenceUI/SettingList";
+import { SettingRow } from "@ValenceUI/SettingRow";
+import { TextField } from "@ValenceUI/TextField";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { useAccountEdit } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/useAccountEdit";
+import { useKeptText } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/useKeptText";
+import { UsernameField } from "@ValenceScreens/components/UsernameField/UsernameField";
+import { DiscordIdSchema } from "@ValenceContracts/schemas/Account";
+import { NAME_MAX, PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
+import { setAccountAvatar } from "@ValenceClient/admin/fetchAccounts";
+import { notify } from "@ValenceUI/notify";
+import { ColourRail } from "@ValenceScreens/components/ColourRail/ColourRail";
+import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
+import { useSettlingColour } from "@ValenceScreens/profiles/useSettlingColour";
+import { t } from "@ValenceI18n/t";
+import type { AccountProfilePageProps } from "./AccountProfilePage.types";
 
 /**
  * Whether a Discord ID typed is one, or left empty for none.
@@ -28,7 +28,7 @@ import type { AccountProfilePageProps } from './AccountProfilePage.types';
  * @returns Whether it may be kept.
  */
 const isDiscordId = (value: string): boolean =>
-  value.trim() === '' || DiscordIdSchema.safeParse(value).success;
+  value.trim() === "" || DiscordIdSchema.safeParse(value).success;
 
 /**
  * Who somebody else's account is, as their own Profile page shows them: its face, name and colour
@@ -74,19 +74,19 @@ const AccountProfilePage = ({
   const name = useKeptText(
     account.name,
     (value) => keep({ name: value }),
-    (value) => value !== '',
+    (value) => value !== "",
   );
   const username = useKeptText(
-    account.username ?? '',
+    account.username ?? "",
     (value) => keep({ username: value }),
-    (value) => value !== '',
+    (value) => value !== "",
   );
-  const email = useKeptText(account.email ?? '', (value) =>
-    keep({ email: value === '' ? null : value }),
+  const email = useKeptText(account.email ?? "", (value) =>
+    keep({ email: value === "" ? null : value }),
   );
   const discordId = useKeptText(
-    account.discordId ?? '',
-    (value) => keep({ discordId: value === '' ? null : value }),
+    account.discordId ?? "",
+    (value) => keep({ discordId: value === "" ? null : value }),
     isDiscordId,
   );
 
@@ -103,7 +103,7 @@ const AccountProfilePage = ({
                 size="none"
                 isPill
                 isIconOnly
-                label={t('common.changePicture')}
+                label={t("common.changePicture")}
                 isLoading={isSendingFace}
                 onClick={onChangeFace}
                 className="relative shrink-0 self-center"
@@ -118,11 +118,11 @@ const AccountProfilePage = ({
 
             <div className="flex min-w-0 max-w-64 flex-[1_1_10rem] flex-col gap-1.5">
               <span className="text-[0.9375rem] font-semibold leading-tight text-text">
-                {t('common.name')}
+                {t("common.name")}
               </span>
 
               <TextField
-                label={t('common.name')}
+                label={t("common.name")}
                 isLabelHidden
                 value={name.value}
                 onValueChange={(next) => {
@@ -130,7 +130,7 @@ const AccountProfilePage = ({
                 }}
                 onBlur={name.onBlur}
                 onKeyDown={name.onKeyDown}
-                {...(name.value.trim() === '' ? { error: t('common.enterAName') } : {})}
+                {...(name.value.trim() === "" ? { error: t("common.enterAName") } : {})}
                 size="lg"
               />
             </div>
@@ -146,9 +146,9 @@ const AccountProfilePage = ({
         </SettingList>
       </PanelCard>
 
-      <PanelCard title={t('common.signingIn')} isFlush>
+      <PanelCard title={t("common.signingIn")} isFlush>
         <SettingList isInset>
-          <SettingRow title={t('common.username')}>
+          <SettingRow title={t("common.username")}>
             <UsernameField
               value={username.value}
               onValueChange={username.onValueChange}
@@ -156,8 +156,8 @@ const AccountProfilePage = ({
               onKeyDown={username.onKeyDown}
               userId={account.id}
               current={account.username}
-              {...(account.username !== null && username.value.trim() === ''
-                ? { problem: t('common.enterAUsername') }
+              {...(account.username !== null && username.value.trim() === ""
+                ? { problem: t("common.enterAUsername") }
                 : {})}
               isLabelHidden
               className="w-64"
@@ -165,11 +165,11 @@ const AccountProfilePage = ({
           </SettingRow>
 
           <SettingRow
-            title={t('common.email')}
-            description={t('screens.adminArea.accountsPanel.leaveItEmptyForNoAddress')}
+            title={t("common.email")}
+            description={t("screens.adminArea.accountsPanel.leaveItEmptyForNoAddress")}
           >
             <TextField
-              label={t('common.email')}
+              label={t("common.email")}
               isLabelHidden
               type="email"
               value={email.value}
@@ -182,14 +182,14 @@ const AccountProfilePage = ({
         </SettingList>
       </PanelCard>
 
-      <PanelCard title={t('screens.adminArea.webhookFields.discord')} isFlush>
+      <PanelCard title={t("screens.adminArea.webhookFields.discord")} isFlush>
         <SettingList isInset>
           <SettingRow
-            title={t('screens.adminArea.accountsPanel.discordIdOptional')}
-            description={t('screens.adminArea.accountsPanel.discordIdMentionedOnRequests')}
+            title={t("screens.adminArea.accountsPanel.discordIdOptional")}
+            description={t("screens.adminArea.accountsPanel.discordIdMentionedOnRequests")}
           >
             <TextField
-              label={t('screens.adminArea.accountsPanel.discordIdOptional')}
+              label={t("screens.adminArea.accountsPanel.discordIdOptional")}
               isLabelHidden
               value={discordId.value}
               onValueChange={discordId.onValueChange}
@@ -198,7 +198,7 @@ const AccountProfilePage = ({
               autoComplete="off"
               {...(isDiscordId(discordId.value)
                 ? {}
-                : { error: t('screens.adminArea.accountsPanel.discordIdIsDigits') })}
+                : { error: t("screens.adminArea.accountsPanel.discordIdIsDigits") })}
               className="w-64"
             />
           </SettingRow>
@@ -208,6 +208,6 @@ const AccountProfilePage = ({
   );
 };
 
-AccountProfilePage.displayName = 'AccountProfilePage';
+AccountProfilePage.displayName = "AccountProfilePage";
 
 export { AccountProfilePage };

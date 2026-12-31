@@ -1,12 +1,12 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for a stream in tests */
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 
-type SessionPlayback = NonNullable<ActiveSession['playback']>;
+type SessionPlayback = NonNullable<ActiveSession["playback"]>;
 
 const reason = {
-  code: 'ClientSupportsSource',
-  detail: verbatimMessage('Client declares support'),
+  code: "ClientSupportsSource",
+  detail: verbatimMessage("Client declares support"),
 } as const;
 
 /**
@@ -17,20 +17,20 @@ const reason = {
  * @returns What the session is playing.
  */
 const aSessionPlayback = (changes: Partial<SessionPlayback> = {}): SessionPlayback => ({
-  mediaId: 'media-1',
-  mediaTitle: 'Arrival',
+  mediaId: "media-1",
+  mediaTitle: "Arrival",
   seriesTitle: null,
   seasonNumber: null,
   episodeNumber: null,
   hasPoster: true,
   hasBackdrop: true,
-  mode: 'direct',
+  mode: "direct",
   plan: {
-    mediaId: 'media-1',
-    container: { kind: 'passthrough', reason },
-    video: { kind: 'passthrough', reason },
-    audio: { kind: 'passthrough', streamIndex: 1, reason },
-    subtitles: { kind: 'none', reason },
+    mediaId: "media-1",
+    container: { kind: "passthrough", reason },
+    video: { kind: "passthrough", reason },
+    audio: { kind: "passthrough", streamIndex: 1, reason },
+    subtitles: { kind: "none", reason },
   },
   reuse: null,
   hardware: null,

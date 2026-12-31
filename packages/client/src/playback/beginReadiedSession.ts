@@ -7,9 +7,9 @@
  * @returns Whether the server knew the session.
  */
 const beginReadiedSession = async (sessionId: string, clientId?: string): Promise<boolean> => {
-  const asked = clientId === undefined ? '' : `?clientId=${encodeURIComponent(clientId)}`;
+  const asked = clientId === undefined ? "" : `?clientId=${encodeURIComponent(clientId)}`;
   const response = await fetch(`/api/playback/session/${sessionId}/begin${asked}`, {
-    method: 'POST',
+    method: "POST",
   }).catch(() => null);
 
   return response?.ok === true;

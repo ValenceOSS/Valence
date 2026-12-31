@@ -1,4 +1,4 @@
-import type { FixtureTier } from './fixtureMatrix';
+import type { FixtureTier } from "./fixtureMatrix";
 
 type FetchedFixture = {
   name: string;
@@ -9,42 +9,42 @@ type FetchedFixture = {
   covers: string;
 };
 
-const FATE = 'https://samples.ffmpeg.org';
+const FATE = "https://samples.ffmpeg.org";
 
-const FRAUNHOFER = 'https://www2.iis.fraunhofer.de/AAC';
+const FRAUNHOFER = "https://www2.iis.fraunhofer.de/AAC";
 
 const FETCHED: readonly FetchedFixture[] = [
   {
-    name: 'pgs-subtitles',
+    name: "pgs-subtitles",
     tier: 1,
-    file: 'pgs-subtitles.mkv',
+    file: "pgs-subtitles.mkv",
     url: `${FATE}/sub/PGS/supsample.mkv`,
-    licence: 'Unknown; fetched on demand and never redistributed',
-    covers: 'Bitmap subtitles, which have a decoder in FFmpeg and no encoder anywhere',
+    licence: "Unknown; fetched on demand and never redistributed",
+    covers: "Bitmap subtitles, which have a decoder in FFmpeg and no encoder anywhere",
   },
   {
-    name: 'pgs-raw-stream',
+    name: "pgs-raw-stream",
     tier: 1,
-    file: 'pgs-raw-stream.sup',
+    file: "pgs-raw-stream.sup",
     url: `${FATE}/sub/BluRay/Subpictures_20.sup`,
-    licence: 'Unknown; fetched on demand and never redistributed',
-    covers: 'A raw PGS stream outside any container, as a sidecar arrives',
+    licence: "Unknown; fetched on demand and never redistributed",
+    covers: "A raw PGS stream outside any container, as a sidecar arrives",
   },
   {
-    name: 'heaac-v2-aot5',
+    name: "heaac-v2-aot5",
     tier: 1,
-    file: 'heaac-v2-aot5.mp4',
+    file: "heaac-v2-aot5.mp4",
     url: `${FRAUNHOFER}/SBRtestStereoAot5Sig1.mp4`,
-    licence: 'Fraunhofer IIS test signal; no terms stated, fetched on demand',
-    covers: 'HE-AAC v2 with explicit signalling, which the native AAC encoder cannot produce',
+    licence: "Fraunhofer IIS test signal; no terms stated, fetched on demand",
+    covers: "HE-AAC v2 with explicit signalling, which the native AAC encoder cannot produce",
   },
   {
-    name: 'heaac-v2-aot29',
+    name: "heaac-v2-aot29",
     tier: 1,
-    file: 'heaac-v2-aot29.mp4',
+    file: "heaac-v2-aot29.mp4",
     url: `${FRAUNHOFER}/SBRtestStereoAot29Sig1.mp4`,
-    licence: 'Fraunhofer IIS test signal; no terms stated, fetched on demand',
-    covers: 'HE-AAC v2 signalled the other way, so profile detection cannot pass by luck',
+    licence: "Fraunhofer IIS test signal; no terms stated, fetched on demand",
+    covers: "HE-AAC v2 signalled the other way, so profile detection cannot pass by luck",
   },
 ];
 

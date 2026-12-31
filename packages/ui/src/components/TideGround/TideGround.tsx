@@ -1,7 +1,7 @@
-import { FoldGradient } from '@ValenceUI/FoldGradient';
-import { useReducedMotionConfig } from 'motion/react';
-import { useSiteTheme } from '@ValenceUI/SiteNav/useSiteTheme';
-import { TIDE } from '@ValenceUI/tokens/TIDE';
+import { FoldGradient } from "@ValenceUI/FoldGradient";
+import { useReducedMotionConfig } from "motion/react";
+import { useSiteTheme } from "@ValenceUI/SiteNav/useSiteTheme";
+import { TIDE } from "@ValenceUI/tokens/TIDE";
 
 /**
  * A ground of slow folding sheets of light cut into glassy strips, in Valence's blues: lit up out of
@@ -29,6 +29,6 @@ const TideGround = () => {
   );
 };
 
-TideGround.displayName = 'TideGround';
+TideGround.displayName = "TideGround";
 
 export { TideGround };

@@ -1,5 +1,5 @@
-import { execFileSync } from 'node:child_process';
-import { describeBadBranchName, isWellNamedBranch } from './isWellNamedBranch';
+import { execFileSync } from "node:child_process";
+import { describeBadBranchName, isWellNamedBranch } from "./isWellNamedBranch";
 
 /**
  * Refuses a push from a branch this repository would not name that way.
@@ -9,8 +9,8 @@ import { describeBadBranchName, isWellNamedBranch } from './isWellNamedBranch';
  * the sort of rule somebody reaches for `--no-verify` over.
  */
 const checkBranchName = (): void => {
-  const name = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], {
-    encoding: 'utf8',
+  const name = execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"], {
+    encoding: "utf8",
   }).trim();
 
   if (isWellNamedBranch(name)) {

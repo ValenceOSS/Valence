@@ -1,11 +1,11 @@
-import { FaceCircle } from '@ValenceScreens/components/FaceCircle/FaceCircle';
-import { PictureFramer } from '@ValenceLabs/core/components/PictureFramer/PictureFramer';
-import { MOST_FRAME_ZOOM } from '@ValenceContracts/constants/MOST_FRAME_ZOOM';
-import { PICTURE_ASPECTS } from '@ValenceContracts/constants/PICTURE_ASPECTS';
-import type { FaceStageProps } from './FaceStage.types';
-import { t } from '@ValenceI18n/t';
+import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
+import { PictureFramer } from "@ValenceLabs/core/components/PictureFramer/PictureFramer";
+import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
+import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
+import type { FaceStageProps } from "./FaceStage.types";
+import { t } from "@ValenceI18n/t";
 
-const STAGE = 'aspect-square w-full';
+const STAGE = "aspect-square w-full";
 
 /**
  * The face being made, large, in the one place it stays whichever kind of face is being made: a
@@ -42,15 +42,15 @@ const FaceStage = ({ name, colour, avatar, source, pending, framing }: FaceStage
         aspect={PICTURE_ASPECTS.face}
         tone={framing.tone}
         mostZoom={MOST_FRAME_ZOOM}
-        label={t('common.wherePictureSits')}
+        label={t("common.wherePictureSits")}
         shape="circle"
         onFrame={framing.onFrame}
         className={STAGE}
       />
-      <p className="text-center text-xs text-muted">{t('common.dragToMovePinchToZoom')}</p>
+      <p className="text-center text-xs text-muted">{t("common.dragToMovePinchToZoom")}</p>
     </div>
   );
 
-FaceStage.displayName = 'FaceStage';
+FaceStage.displayName = "FaceStage";
 
 export { FaceStage };

@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { openLibraryCover } from '@ValenceServer/requests/openLibrary/openLibraryCover';
-import { openLibraryIdOf } from '@ValenceServer/requests/openLibrary/openLibraryIdOf';
-import type { BookAbout } from '@ValenceContracts/schemas/BookAbout';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
+import { z } from "zod";
+import { openLibraryCover } from "@ValenceServer/requests/openLibrary/openLibraryCover";
+import { openLibraryIdOf } from "@ValenceServer/requests/openLibrary/openLibraryIdOf";
+import type { BookAbout } from "@ValenceContracts/schemas/BookAbout";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
 
 const MOST_SUBJECTS_KEPT = 10;
 
@@ -11,7 +11,7 @@ const MOST_PUBLISHERS_KEPT = 3;
 
 const MOST_LANGUAGES_KEPT = 3;
 
-const LANGUAGE_NAMES = new Intl.DisplayNames(['en'], { type: 'language' });
+const LANGUAGE_NAMES = new Intl.DisplayNames(["en"], { type: "language" });
 
 const MOST_LISTED = 16;
 
@@ -20,47 +20,47 @@ const ENOUGH_ALIKE = 8;
 const MOST_WIDER_ASKS = 2;
 
 const FOUND_FIELDS = [
-  'key',
-  'title',
-  'author_name',
-  'author_key',
-  'first_publish_year',
-  'cover_i',
-  'number_of_pages_median',
-  'publisher',
-  'edition_count',
-  'ratings_average',
-  'ratings_count',
-  'want_to_read_count',
-  'currently_reading_count',
-  'already_read_count',
-  'subject',
-  'language',
-].join(',');
+  "key",
+  "title",
+  "author_name",
+  "author_key",
+  "first_publish_year",
+  "cover_i",
+  "number_of_pages_median",
+  "publisher",
+  "edition_count",
+  "ratings_average",
+  "ratings_count",
+  "want_to_read_count",
+  "currently_reading_count",
+  "already_read_count",
+  "subject",
+  "language",
+].join(",");
 
-const LISTED_FIELDS = 'key,title,author_name,first_publish_year,cover_i';
+const LISTED_FIELDS = "key,title,author_name,first_publish_year,cover_i";
 
 const PLAIN_SUBJECTS = new Set([
-  'fiction',
-  'general',
-  'literature',
-  'novel',
-  'novels',
-  'englishliterature',
-  'americanliterature',
-  'largetypebooks',
-  'openlibrarystaffpicks',
-  'accessiblebook',
-  'protecteddaisy',
-  'inlibrary',
-  'lendinglibrary',
-  'fictiongeneral',
-  'socialaspects',
-  'popularworks',
-  'newyorktimesbestseller',
-  'bestsellers',
-  'history',
-  'criticismandinterpretation',
+  "fiction",
+  "general",
+  "literature",
+  "novel",
+  "novels",
+  "englishliterature",
+  "americanliterature",
+  "largetypebooks",
+  "openlibrarystaffpicks",
+  "accessiblebook",
+  "protecteddaisy",
+  "inlibrary",
+  "lendinglibrary",
+  "fictiongeneral",
+  "socialaspects",
+  "popularworks",
+  "newyorktimesbestseller",
+  "bestsellers",
+  "history",
+  "criticismandinterpretation",
 ]);
 
 const FoundSchema = z.object({
@@ -120,7 +120,7 @@ const AuthorSchema = z.object({
 
 const AuthorWorksSchema = z.object({ size: z.number().int().nullish().catch(null) });
 
-type OpenLibraryAbout = Omit<BookAbout, 'byAuthor' | 'alike'> & {
+type OpenLibraryAbout = Omit<BookAbout, "byAuthor" | "alike"> & {
   byAuthor: OpenLibraryBook[];
   alike: OpenLibraryBook[];
 };
@@ -136,7 +136,7 @@ const keyOf = (title: string): string =>
   title
     .toLowerCase()
     .split(/[:([]/u)[0]
-    ?.replace(/[^\p{L}\p{N}]+/gu, '') ?? '';
+    ?.replace(/[^\p{L}\p{N}]+/gu, "") ?? "";
 
 /**
  * What somebody wrote, tidied: Open Library's prose often ends in a list of links or a source line
@@ -146,9 +146,9 @@ const keyOf = (title: string): string =>
  * @returns The prose, or null where there is none.
  */
 const proseOf = (written: string | null | undefined): string | null => {
-  const prose = (written ?? '').split(/\n-{3,}|\n\(\[source\]|\n\[source\]/u)[0]?.trim() ?? '';
+  const prose = (written ?? "").split(/\n-{3,}|\n\(\[source\]|\n\[source\]/u)[0]?.trim() ?? "";
 
-  return prose === '' ? null : prose;
+  return prose === "" ? null : prose;
 };
 
 /**
@@ -160,7 +160,7 @@ const proseOf = (written: string | null | undefined): string | null => {
  */
 const languagesOf = (codes: readonly string[]): string[] =>
   [...codes]
-    .sort((one, other) => Number(other === 'eng') - Number(one === 'eng'))
+    .sort((one, other) => Number(other === "eng") - Number(one === "eng"))
     .flatMap((code) => {
       try {
         const name = LANGUAGE_NAMES.of(code);
@@ -180,7 +180,7 @@ const languagesOf = (codes: readonly string[]): string[] =>
  * @returns The search.
  */
 const subjectQuery = (subject: string): string =>
-  `subject_key:"${subject.toLowerCase().replace(/[,."]/gu, '').trim().replace(/\s+/gu, '_')}"`;
+  `subject_key:"${subject.toLowerCase().replace(/[,."]/gu, "").trim().replace(/\s+/gu, "_")}"`;
 
 /**
  * Asks Open Library for a list of works in English with a cover, each as a book that can be asked
@@ -248,7 +248,7 @@ const readOpenLibraryAbout = async (
       `https://openlibrary.org/search.json?${new URLSearchParams({
         title,
         ...(author === null ? {} : { author }),
-        limit: '5',
+        limit: "5",
         fields: FOUND_FIELDS,
       }).toString()}`,
     ),
@@ -260,7 +260,7 @@ const readOpenLibraryAbout = async (
           await web.json(
             `https://openlibrary.org/search.json?${new URLSearchParams({
               q: author === null ? title : `${title} ${author}`,
-              limit: '5',
+              limit: "5",
               fields: FOUND_FIELDS,
             }).toString()}`,
           ),
@@ -277,9 +277,9 @@ const readOpenLibraryAbout = async (
   const subjects = (book.subject ?? [])
     .filter(
       (subject) =>
-        !PLAIN_SUBJECTS.has(subject.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')) &&
-        !subject.includes(':') &&
-        !subject.includes('/'),
+        !PLAIN_SUBJECTS.has(subject.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")) &&
+        !subject.includes(":") &&
+        !subject.includes("/"),
     )
     .filter((subject) => subject.length <= 40)
     .slice(0, MOST_SUBJECTS_KEPT);
@@ -297,7 +297,7 @@ const readOpenLibraryAbout = async (
         (word) =>
           titleWords.has(word) ||
           titleWords.has(`${word}s`) ||
-          titleWords.has(word.replace(/s$/u, '')),
+          titleWords.has(word.replace(/s$/u, "")),
       );
   const named = subjects.filter(isNamedInTitle);
   const askedOf = named.length > 0 ? named.slice(0, 1) : subjects.slice(0, 2);
@@ -318,7 +318,7 @@ const readOpenLibraryAbout = async (
   const byAuthor =
     authorKey === null
       ? []
-      : (await listWorks(web, { q: `author_key:${authorKey}`, sort: 'readinglog' })).filter(
+      : (await listWorks(web, { q: `author_key:${authorKey}`, sort: "readinglog" })).filter(
           (one, at, every) =>
             !keyOf(one.title).includes(keyOf(title)) &&
             !keyOf(one.title).includes(keyOf(book.title)) &&
@@ -328,8 +328,8 @@ const readOpenLibraryAbout = async (
     askedOf.length === 0
       ? []
       : await listWorks(web, {
-          q: askedOf.map(subjectQuery).join(' AND '),
-          sort: 'readinglog',
+          q: askedOf.map(subjectQuery).join(" AND "),
+          sort: "readinglog",
         });
   const broadly: OpenLibraryBook[] = [];
 
@@ -340,7 +340,7 @@ const readOpenLibraryAbout = async (
       break;
     }
 
-    broadly.push(...(await listWorks(web, { q: subjectQuery(subject), sort: 'readinglog' })));
+    broadly.push(...(await listWorks(web, { q: subjectQuery(subject), sort: "readinglog" })));
   }
   const shownIds = new Set([openLibraryId, ...byAuthor.map((one) => one.openLibraryId)]);
 
@@ -349,7 +349,7 @@ const readOpenLibraryAbout = async (
   const photo = writer?.success === true ? writer.data.photos?.find((id) => id > 0) : undefined;
 
   return {
-    source: 'openlibrary',
+    source: "openlibrary",
     openLibraryId: openLibraryId.toString(),
     overview: work.success ? proseOf(work.data.description) : null,
     subjects,

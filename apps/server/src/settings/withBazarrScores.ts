@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { bazarrMinimumOf } from '@ValenceServer/subtitles/finding/bazarrMinimumOf';
+import { z } from "zod";
+import { bazarrMinimumOf } from "@ValenceServer/subtitles/finding/bazarrMinimumOf";
 
 const OldMinimumsSchema = z
   .object({
@@ -19,7 +19,7 @@ const OldMinimumsSchema = z
 const withBazarrScores = <Stored>(stored: Stored) => {
   const old = OldMinimumsSchema.safeParse(stored);
 
-  if (!old.success || old.data.scale === 'bazarr') {
+  if (!old.success || old.data.scale === "bazarr") {
     return stored;
   }
 
@@ -29,11 +29,11 @@ const withBazarrScores = <Stored>(stored: Stored) => {
     ...rest,
     ...(filmMinimumScore === undefined
       ? {}
-      : { filmMinimumScore: bazarrMinimumOf(filmMinimumScore, 'film') }),
+      : { filmMinimumScore: bazarrMinimumOf(filmMinimumScore, "film") }),
     ...(episodeMinimumScore === undefined
       ? {}
-      : { episodeMinimumScore: bazarrMinimumOf(episodeMinimumScore, 'episode') }),
-    scale: 'bazarr',
+      : { episodeMinimumScore: bazarrMinimumOf(episodeMinimumScore, "episode") }),
+    scale: "bazarr",
   };
 };
 

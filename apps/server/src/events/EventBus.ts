@@ -1,7 +1,7 @@
-import type { WebhookPayload } from '@ValenceContracts/schemas/Webhook';
+import type { WebhookPayload } from "@ValenceContracts/schemas/Webhook";
 
 type WebhookOccurrence<TPayload = WebhookPayload> = TPayload extends WebhookPayload
-  ? Omit<TPayload, 'version' | 'id' | 'occurredAt'>
+  ? Omit<TPayload, "version" | "id" | "occurredAt">
   : never;
 
 type EventBus = {

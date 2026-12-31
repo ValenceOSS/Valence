@@ -1,5 +1,5 @@
-import { guideRules } from '@ValenceTv/focus/guideRules';
-import { rulesAround } from '@ValenceTv/focus/rulesAround';
+import { guideRules } from "@ValenceTv/focus/guideRules";
+import { rulesAround } from "@ValenceTv/focus/rulesAround";
 
 const aRule = (isRemembering: boolean) => ({
   isRemembering,
@@ -8,11 +8,11 @@ const aRule = (isRemembering: boolean) => ({
   lastFocused: null,
 });
 
-describe('rulesAround', () => {
-  it('finds every guide an element sits inside, nearest first', () => {
-    const outer = document.createElement('div');
-    const inner = document.createElement('div');
-    const leaf = document.createElement('span');
+describe("rulesAround", () => {
+  it("finds every guide an element sits inside, nearest first", () => {
+    const outer = document.createElement("div");
+    const inner = document.createElement("div");
+    const leaf = document.createElement("span");
 
     outer.append(inner);
     inner.append(leaf);

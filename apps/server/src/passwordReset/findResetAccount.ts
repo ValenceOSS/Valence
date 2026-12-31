@@ -1,8 +1,8 @@
-import { eq, or } from 'drizzle-orm';
-import type { PasswordResetAsk } from '@ValenceContracts/schemas/PasswordResetRequest';
-import { user, viewerProfile } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ResetAccount } from './createPasswordResetRequests';
+import { eq, or } from "drizzle-orm";
+import type { PasswordResetAsk } from "@ValenceContracts/schemas/PasswordResetRequest";
+import { user, viewerProfile } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ResetAccount } from "./createPasswordResetRequests";
 
 /**
  * Finds the account somebody means when they ask for a password reset: by its username or its
@@ -16,7 +16,7 @@ const findResetAccount = async (
   db: AnyValenceDatabase,
   ask: PasswordResetAsk,
 ): Promise<ResetAccount | null> => {
-  if ('profileId' in ask) {
+  if ("profileId" in ask) {
     const rows = await db
       .select({ userId: user.id, email: user.email })
       .from(viewerProfile)
@@ -29,7 +29,7 @@ const findResetAccount = async (
 
   const named = ask.identifier.trim().toLowerCase();
 
-  if (named === '') {
+  if (named === "") {
     return null;
   }
 

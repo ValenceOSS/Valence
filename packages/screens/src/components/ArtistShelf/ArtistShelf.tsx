@@ -1,16 +1,16 @@
-import { useQueryClient } from '@tanstack/react-query';
-import { albumArtworkUrl, artistImageUrl } from '@ValenceClient/music/fetchMusic';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { useMyPlaylists } from '@ValenceClient/music/useMyPlaylists';
-import { musicMenuFor } from '@ValenceScreens/music/musicMenuFor';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import type { MusicArtist } from '@ValenceContracts/schemas/Music';
-import type { ArtistShelfProps } from './ArtistShelf.types';
-import { t } from '@ValenceI18n/t';
+import { useQueryClient } from "@tanstack/react-query";
+import { albumArtworkUrl, artistImageUrl } from "@ValenceClient/music/fetchMusic";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
+import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import type { MusicArtist } from "@ValenceContracts/schemas/Music";
+import type { ArtistShelfProps } from "./ArtistShelf.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Where an artist's picture comes from: their own where one is kept, otherwise the cover of their
@@ -36,7 +36,7 @@ const pictureOf = (artist: MusicArtist): string | null => {
  * @param layout - A rail to page through, a grid that wraps, or a grid that is the whole page.
  * @param action - Anything to do with the whole shelf, beside its heading.
  */
-const ArtistShelf = ({ heading, artists, layout = 'rail', action }: ArtistShelfProps) => {
+const ArtistShelf = ({ heading, artists, layout = "rail", action }: ArtistShelfProps) => {
   const cache = useQueryClient();
   const { open } = useMusicNavigation();
   const { player } = useMusicPlayer();
@@ -56,18 +56,18 @@ const ArtistShelf = ({ heading, artists, layout = 'rail', action }: ArtistShelfP
         tile: (
           <MusicTile
             title={artist.name}
-            detail={t('common.artist')}
+            detail={t("common.artist")}
             artwork={
               <MusicArtwork src={pictureOf(artist)} label={artist.name} className="w-full" />
             }
             onOpen={() => {
-              open({ kind: 'artist', id: artist.id });
+              open({ kind: "artist", id: artist.id });
             }}
             onPointingAt={() => {
               void cache.prefetchQuery(musicQueries.artist(artist.id));
             }}
             menu={musicMenuFor(
-              { kind: 'artist', id: artist.id },
+              { kind: "artist", id: artist.id },
               artist.name,
               player,
               open,
@@ -80,6 +80,6 @@ const ArtistShelf = ({ heading, artists, layout = 'rail', action }: ArtistShelfP
   );
 };
 
-ArtistShelf.displayName = 'ArtistShelf';
+ArtistShelf.displayName = "ArtistShelf";
 
 export { ArtistShelf, pictureOf };

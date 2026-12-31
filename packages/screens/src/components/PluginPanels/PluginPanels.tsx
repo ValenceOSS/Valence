@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { PluginSurfaceView } from '@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView';
-import type { PluginPanelsProps } from './PluginPanels.types';
+import { useQuery } from "@tanstack/react-query";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { PluginSurfaceView } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView";
+import type { PluginPanelsProps } from "./PluginPanels.types";
 
 /**
  * What the plugins that are on add beside a title, a programme, an album, an artist, a playlist or a
@@ -23,7 +23,7 @@ const PluginPanels = ({ on, subjectId, className }: PluginPanelsProps) => {
   }
 
   return (
-    <div className={cn('flex flex-col gap-6', className)}>
+    <div className={cn("flex flex-col gap-6", className)}>
       {panels.map((panel) => (
         <section
           key={`${panel.pluginId}/${panel.panelId}`}
@@ -37,7 +37,7 @@ const PluginPanels = ({ on, subjectId, className }: PluginPanelsProps) => {
 
           <PluginSurfaceView
             place={{
-              kind: 'panel',
+              kind: "panel",
               pluginId: panel.pluginId,
               panelId: panel.panelId,
               on,
@@ -50,6 +50,6 @@ const PluginPanels = ({ on, subjectId, className }: PluginPanelsProps) => {
   );
 };
 
-PluginPanels.displayName = 'PluginPanels';
+PluginPanels.displayName = "PluginPanels";
 
 export { PluginPanels };

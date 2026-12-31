@@ -1,26 +1,26 @@
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Volume as VolumeIcon, VolumeOff as VolumeOffIcon } from '@keyline-icons/react';
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Volume as VolumeIcon, VolumeOff as VolumeOffIcon } from "@keyline-icons/react";
 import {
   CameraOff as CameraOffIcon,
   Hourglass as HourglassIcon,
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
-} from '@keyline-icons/react/fill';
-import { useEffect, useRef, useState } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { VideoSurface } from '@ValenceLabs/core/components/VideoSurface/VideoSurface';
-import { frameUrl } from '@ValenceClient/playback/frameUrl';
-import { readLightsQuietly } from '@ValenceScreens/library/readLightsQuietly';
-import { readPreviewState } from '@ValenceClient/playback/readPreviewState';
-import { readSoundPreference, saveSoundPreference } from '@ValenceClient/playback/soundPreference';
-import { fadeAudioOut } from '@ValenceScreens/playback/fadeAudioOut';
-import { rampVolume } from '@ValenceScreens/playback/rampVolume';
-import { claimSound } from '@ValenceScreens/playback/soundOwner';
-import { useIsMusicOn } from '@ValenceScreens/music/useIsMusicOn';
-import type { MediaPreviewProps, PreviewAbsence } from './MediaPreview.types';
-import { t } from '@ValenceI18n/t';
-import { glassOnArtwork } from '@ValenceScreens/components/PlayWithRestart/glassOnArtwork';
+} from "@keyline-icons/react/fill";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { VideoSurface } from "@ValenceLabs/core/components/VideoSurface/VideoSurface";
+import { frameUrl } from "@ValenceClient/playback/frameUrl";
+import { readLightsQuietly } from "@ValenceScreens/library/readLightsQuietly";
+import { readPreviewState } from "@ValenceClient/playback/readPreviewState";
+import { readSoundPreference, saveSoundPreference } from "@ValenceClient/playback/soundPreference";
+import { fadeAudioOut } from "@ValenceScreens/playback/fadeAudioOut";
+import { rampVolume } from "@ValenceScreens/playback/rampVolume";
+import { claimSound } from "@ValenceScreens/playback/soundOwner";
+import { useIsMusicOn } from "@ValenceScreens/music/useIsMusicOn";
+import type { MediaPreviewProps, PreviewAbsence } from "./MediaPreview.types";
+import { t } from "@ValenceI18n/t";
+import { glassOnArtwork } from "@ValenceScreens/components/PlayWithRestart/glassOnArtwork";
 
 const SETTLE_MILLISECONDS = 2600;
 
@@ -33,9 +33,9 @@ const SETTLE_MILLISECONDS = 2600;
  */
 const previewUrl = (mediaId: string): string => `/api/media/${mediaId}/preview`;
 
-const PREVIEW_PENDING = t('screens.mediaPreview.previewIsBeingMadeCheckBack');
+const PREVIEW_PENDING = t("screens.mediaPreview.previewIsBeingMadeCheckBack");
 
-const PREVIEW_ABSENT = t('screens.mediaPreview.noPreviewAvailable');
+const PREVIEW_ABSENT = t("screens.mediaPreview.noPreviewAvailable");
 
 const LOOK_EVERY_MILLISECONDS = 250;
 
@@ -104,8 +104,8 @@ const MediaPreview = ({
   isRoomy = false,
 }: MediaPreviewProps) => {
   const controlLook = {
-    variant: 'glass',
-    size: isRoomy ? 'lg' : 'sm',
+    variant: "glass",
+    size: isRoomy ? "lg" : "sm",
     morph: false,
   } as const;
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -168,7 +168,7 @@ const MediaPreview = ({
         return;
       }
 
-      if (state !== 'ready') {
+      if (state !== "ready") {
         setAbsence(state);
 
         return;
@@ -181,9 +181,9 @@ const MediaPreview = ({
       element.src = clip;
 
       element.addEventListener(
-        'play',
+        "play",
         () => {
-          if (!element.isConnected || !hasSound || readSoundPreference() === 'muted') {
+          if (!element.isConnected || !hasSound || readSoundPreference() === "muted") {
             return;
           }
 
@@ -216,7 +216,7 @@ const MediaPreview = ({
 
       void fadeAudioOut(element, FADE_MILLISECONDS).then(() => {
         if (element.src.endsWith(clip)) {
-          element.removeAttribute('src');
+          element.removeAttribute("src");
           element.load();
         }
       });
@@ -281,7 +281,7 @@ const MediaPreview = ({
   useEffect(() => {
     const element = rootRef.current;
 
-    if (element === null || typeof IntersectionObserver === 'undefined') {
+    if (element === null || typeof IntersectionObserver === "undefined") {
       return;
     }
 
@@ -344,7 +344,7 @@ const MediaPreview = ({
     <div
       ref={rootRef}
       className={`relative overflow-hidden bg-shade ${
-        fills ? 'h-full w-full' : 'aspect-video w-full'
+        fills ? "h-full w-full" : "aspect-video w-full"
       }`}
     >
       <img
@@ -357,36 +357,36 @@ const MediaPreview = ({
           setHasFrame(true);
         }}
         className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
-          isShowingFrame ? 'opacity-100' : 'opacity-0'
+          isShowingFrame ? "opacity-100" : "opacity-0"
         }`}
       />
 
       {absence === null ? null : (
         <div
           className={`pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-start ${
-            isRoomy ? 'p-4 sm:p-6' : 'p-4'
-          } ${leavesTheTopLeft ? (isRoomy ? 'pt-16 sm:pt-20' : 'pt-16') : ''}`}
+            isRoomy ? "p-4 sm:p-6" : "p-4"
+          } ${leavesTheTopLeft ? (isRoomy ? "pt-16 sm:pt-20" : "pt-16") : ""}`}
         >
           {isRoomy ? (
             <p
               className={`flex h-12 items-center gap-2 rounded-[0.875rem] px-4 text-sm font-medium ${glassOnArtwork}`}
             >
-              {absence === 'pending' ? PREVIEW_PENDING : PREVIEW_ABSENT}
-              <Icon of={absence === 'pending' ? HourglassIcon : CameraOffIcon} size={18} />
+              {absence === "pending" ? PREVIEW_PENDING : PREVIEW_ABSENT}
+              <Icon of={absence === "pending" ? HourglassIcon : CameraOffIcon} size={18} />
             </p>
           ) : (
             <p className="rounded-md bg-shade/65 px-2.5 py-1.5 text-xs font-medium text-on-scrim/85 backdrop-blur-sm">
-              {absence === 'pending' ? PREVIEW_PENDING : PREVIEW_ABSENT}
+              {absence === "pending" ? PREVIEW_PENDING : PREVIEW_ABSENT}
             </p>
           )}
         </div>
       )}
 
       <VideoSurface
-        label={t('screens.adminArea.mediaTitlePage.showInTheApp')}
+        label={t("screens.adminArea.mediaTitlePage.showInTheApp")}
         videoRef={videoRef}
         className={`valence-preview h-full w-full object-cover transition-opacity duration-700 ${
-          isShowingFrame ? 'opacity-0' : 'opacity-100'
+          isShowingFrame ? "opacity-0" : "opacity-100"
         }`}
         onTimeUpdate={(seconds) => {
           const element = videoRef.current;
@@ -440,15 +440,15 @@ const MediaPreview = ({
       {actions === undefined && closing === undefined && !hasStarted && !offersAStart ? null : (
         <div
           className={`absolute z-10 flex items-center gap-2 ${
-            isRoomy ? 'end-4 sm:end-6' : 'end-4'
+            isRoomy ? "end-4 sm:end-6" : "end-4"
           } ${
             controlsAtTop
               ? isRoomy
-                ? 'top-4 sm:top-6'
-                : 'top-4'
+                ? "top-4 sm:top-6"
+                : "top-4"
               : isRoomy
-                ? 'bottom-4 sm:bottom-6'
-                : 'bottom-4'
+                ? "bottom-4 sm:bottom-6"
+                : "bottom-4"
           }`}
         >
           {actions}
@@ -457,7 +457,7 @@ const MediaPreview = ({
             <Button
               {...controlLook}
               icon={PlayFilledIcon}
-              label={t('screens.mediaPreview.playThePreview')}
+              label={t("screens.mediaPreview.playThePreview")}
               onClick={() => {
                 startRef.current?.();
               }}
@@ -470,8 +470,8 @@ const MediaPreview = ({
               icon={isPaused ? PlayFilledIcon : PauseFilledIcon}
               label={
                 isPaused
-                  ? t('screens.mediaPreview.playThePreview')
-                  : t('screens.mediaPreview.pauseThePreview')
+                  ? t("screens.mediaPreview.playThePreview")
+                  : t("screens.mediaPreview.pauseThePreview")
               }
               onClick={() => {
                 const element = videoRef.current;
@@ -496,8 +496,8 @@ const MediaPreview = ({
                 icon={isMuted ? VolumeOffIcon : VolumeIcon}
                 label={
                   isMuted
-                    ? t('screens.mediaPreview.turnSoundOn')
-                    : t('screens.mediaPreview.turnSoundOff')
+                    ? t("screens.mediaPreview.turnSoundOn")
+                    : t("screens.mediaPreview.turnSoundOff")
                 }
                 onClick={() => {
                   const element = videoRef.current;
@@ -510,7 +510,7 @@ const MediaPreview = ({
 
                   element.volume = 1;
                   setIsMuted(isSilenced);
-                  saveSoundPreference(isSilenced ? 'muted' : 'audible');
+                  saveSoundPreference(isSilenced ? "muted" : "audible");
                 }}
               />
             </>
@@ -527,6 +527,6 @@ const MediaPreview = ({
   );
 };
 
-MediaPreview.displayName = 'MediaPreview';
+MediaPreview.displayName = "MediaPreview";
 
 export { MediaPreview };

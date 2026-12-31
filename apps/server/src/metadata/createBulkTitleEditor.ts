@@ -1,13 +1,13 @@
-import { replaceInTitleValue } from '@ValenceCore/functions/replaceInTitleValue';
-import { randomUUID } from 'node:crypto';
-import { and, inArray, isNull } from 'drizzle-orm';
-import { mediaItem } from '#dialect/Schema';
-import { isSameTitleValue } from '@ValenceCore/functions/isSameTitleValue';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { LIST_FIELDS } from '@ValenceContracts/schemas/BulkTitleEdit';
-import { TitleFieldSchema } from '@ValenceContracts/schemas/TitleEdit';
-import { z } from 'zod';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+import { replaceInTitleValue } from "@ValenceCore/functions/replaceInTitleValue";
+import { randomUUID } from "node:crypto";
+import { and, inArray, isNull } from "drizzle-orm";
+import { mediaItem } from "#dialect/Schema";
+import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { LIST_FIELDS } from "@ValenceContracts/schemas/BulkTitleEdit";
+import { TitleFieldSchema } from "@ValenceContracts/schemas/TitleEdit";
+import { z } from "zod";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   BulkFieldState,
   BulkTarget,
@@ -16,30 +16,30 @@ import type {
   BulkTitleFields,
   BulkTitleReadRequest,
   BulkTitleUndoRequest,
-} from '@ValenceContracts/schemas/BulkTitleEdit';
+} from "@ValenceContracts/schemas/BulkTitleEdit";
 import type {
   TitleEditRequest,
   TitleField,
   TitleMetadata,
   TitleValue,
-} from '@ValenceContracts/schemas/TitleEdit';
-import type { Actor } from './createTitleEditStore';
+} from "@ValenceContracts/schemas/TitleEdit";
+import type { Actor } from "./createTitleEditStore";
 
 type MetadataOutcome = { changeSetId: string | null; metadata: TitleMetadata } | string;
 
 type BulkEditorOptions = {
   db: AnyValenceDatabase;
-  read: (mediaId: string, scope: BulkTarget['scope']) => Promise<TitleMetadata | string>;
+  read: (mediaId: string, scope: BulkTarget["scope"]) => Promise<TitleMetadata | string>;
   edit: (
     mediaId: string,
-    scope: BulkTarget['scope'],
+    scope: BulkTarget["scope"],
     request: TitleEditRequest,
     actor: Actor,
     sharedSetId?: string,
   ) => Promise<MetadataOutcome>;
   undo: (
     mediaId: string,
-    scope: BulkTarget['scope'],
+    scope: BulkTarget["scope"],
     changeSetId: string,
     actor: Actor,
     sharedSetId?: string,
@@ -61,7 +61,7 @@ const CertificationsSchema = z.record(z.string(), z.string()).catch({});
  * @returns The empty value.
  */
 const emptyOf = (field: TitleField): TitleValue =>
-  LIST_FIELDS.some((one) => one === field) ? [] : field === 'certifications' ? {} : null;
+  LIST_FIELDS.some((one) => one === field) ? [] : field === "certifications" ? {} : null;
 
 /**
  * Works out the edit a change made to many titles comes to for one of them, from what it holds
@@ -83,7 +83,7 @@ const editOf = (metadata: TitleMetadata, change: BulkTitleChange): TitleEditRequ
   }
 
   for (const field of change.clear ?? []) {
-    if (has(field) && field !== 'title') {
+    if (has(field) && field !== "title") {
       set[field] = emptyOf(field);
     }
   }
@@ -115,7 +115,7 @@ const editOf = (metadata: TitleMetadata, change: BulkTitleChange): TitleEditRequ
 
   const rating = change.contentRating;
 
-  if (rating !== undefined && has('certifications')) {
+  if (rating !== undefined && has("certifications")) {
     const current = CertificationsSchema.parse(metadata.fields.certifications?.value ?? {});
     const next: Record<string, string> = {
       ...Object.fromEntries(
@@ -142,8 +142,8 @@ const editOf = (metadata: TitleMetadata, change: BulkTitleChange): TitleEditRequ
 
   const title = metadata.fields.title?.value;
 
-  if (change.sortTitleFromTitle === true && has('sortTitle') && typeof title === 'string') {
-    set.sortTitle = title.replace(LEADING_ARTICLE, '');
+  if (change.sortTitleFromTitle === true && has("sortTitle") && typeof title === "string") {
+    set.sortTitle = title.replace(LEADING_ARTICLE, "");
   }
 
   const fields = Object.keys(metadata.fields).filter(has);
@@ -151,7 +151,7 @@ const editOf = (metadata: TitleMetadata, change: BulkTitleChange): TitleEditRequ
   const reset = [
     ...(change.reset ?? []).filter(has),
     ...(change.unlockAll === true
-      ? fields.filter((field) => metadata.fields[field]?.source === 'locked')
+      ? fields.filter((field) => metadata.fields[field]?.source === "locked")
       : []),
   ];
   const request: TitleEditRequest = {
@@ -181,9 +181,9 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
    */
   const titlesOf = async (
     targets: readonly BulkTarget[],
-    appliesTo: BulkTitleEditRequest['appliesTo'],
+    appliesTo: BulkTitleEditRequest["appliesTo"],
   ): Promise<BulkTarget[]> => {
-    if (appliesTo === 'titles') {
+    if (appliesTo === "titles") {
       return [...new Map(targets.map((one) => [`${one.mediaId} ${one.scope}`, one])).values()];
     }
 
@@ -216,7 +216,7 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
         ),
       );
 
-    return episodes.map((one) => ({ mediaId: one.id, scope: 'episode' }));
+    return episodes.map((one) => ({ mediaId: one.id, scope: "episode" }));
   };
 
   /**
@@ -235,7 +235,7 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
     for (const target of targets) {
       const metadata = await read(target.mediaId, target.scope);
 
-      if (typeof metadata === 'string' || seen.has(metadata.subject.key)) {
+      if (typeof metadata === "string" || seen.has(metadata.subject.key)) {
         continue;
       }
 
@@ -289,7 +289,7 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
     for (const target of targets) {
       const metadata = await read(target.mediaId, target.scope);
 
-      if (typeof metadata === 'string') {
+      if (typeof metadata === "string") {
         refused += 1;
         continue;
       }
@@ -309,7 +309,7 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
 
       const outcome = await edit(target.mediaId, target.scope, asked, actor, changeSetId);
 
-      if (typeof outcome === 'string') {
+      if (typeof outcome === "string") {
         refused += 1;
       } else if (outcome.changeSetId === null) {
         unchanged += 1;
@@ -335,7 +335,7 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
   const undoMany = async (
     request: BulkTitleUndoRequest,
     actor: Actor,
-  ): Promise<{ changeSetId: string; undone: number } | 'changedSince'> => {
+  ): Promise<{ changeSetId: string; undone: number } | "changedSince"> => {
     for (const target of request.targets) {
       const tried = await undo(
         target.mediaId,
@@ -346,8 +346,8 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
         true,
       );
 
-      if (tried === 'changedSince') {
-        return 'changedSince';
+      if (tried === "changedSince") {
+        return "changedSince";
       }
     }
 
@@ -363,7 +363,7 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
         undoSetId,
       );
 
-      if (typeof outcome !== 'string' && outcome.changeSetId !== null) {
+      if (typeof outcome !== "string" && outcome.changeSetId !== null) {
         undone += 1;
       }
     }

@@ -1,13 +1,13 @@
-import { ArrowRight as ArrowRightIcon, Monitor as MonitorIcon } from '@keyline-icons/react';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { Link as TextLink } from '@ValenceUI/Link';
-import { DOCS_URL } from '@ValenceLanding/content/DOCS_URL';
-import { KODI_SOURCE } from '@ValenceLanding/content/downloads/KODI_SOURCE';
-import { DOC_LINK } from '@ValenceLanding/components/DownloadsPage/components/DownloadSection/DOC_LINK';
-import { DownloadCard } from '@ValenceLanding/components/DownloadsPage/components/DownloadSection/components/DownloadCard/DownloadCard';
-import type { KodiCardProps } from './KodiCard.types';
+import { ArrowRight as ArrowRightIcon, Monitor as MonitorIcon } from "@keyline-icons/react";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { Link as TextLink } from "@ValenceUI/Link";
+import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
+import { KODI_SOURCE } from "@ValenceLanding/content/downloads/KODI_SOURCE";
+import { DOC_LINK } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/DOC_LINK";
+import { DownloadCard } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/components/DownloadCard/DownloadCard";
+import type { KodiCardProps } from "./KodiCard.types";
 
 /**
  * Valence's add-on for Kodi as a band of the downloads page: the address Kodi installs it from,
@@ -17,7 +17,7 @@ import type { KodiCardProps } from './KodiCard.types';
  * @param repository - The repository zip from the latest release.
  * @param tone - Which of the home page's grounds the band sits on.
  */
-const KodiCard = ({ repository, tone = 'back' }: KodiCardProps) => (
+const KodiCard = ({ repository, tone = "back" }: KodiCardProps) => (
   <DownloadCard
     title="Valence’s add-on for Kodi"
     description="Signs in with a code from your phone, plays in Kodi’s own player, and keeps your place in Valence. New releases come through Kodi, as your add-on settings allow."
@@ -56,6 +56,6 @@ const KodiCard = ({ repository, tone = 'back' }: KodiCardProps) => (
   </DownloadCard>
 );
 
-KodiCard.displayName = 'KodiCard';
+KodiCard.displayName = "KodiCard";
 
 export { KodiCard };

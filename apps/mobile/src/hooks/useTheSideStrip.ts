@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { useWindowDimensions } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { sideStripOf } from '@ValenceMobile/platform/sideStripOf';
-import { whereTheStatusIs } from '@ValenceMobile/platform/whereTheStatusIs';
+import { useEffect, useState } from "react";
+import { useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { sideStripOf } from "@ValenceMobile/platform/sideStripOf";
+import { whereTheStatusIs } from "@ValenceMobile/platform/whereTheStatusIs";
 
 const UNDER_THE_STATUS = 176;
 
@@ -20,7 +20,7 @@ const BELOW_THE_STATUS_BY = 16;
  *   far in from that side of the window its centre line runs, or nothing on a phone without one.
  */
 const useTheSideStrip = (): {
-  side: 'left' | 'right';
+  side: "left" | "right";
   breadth: number;
   freeFrom: number;
   centreIn: number;
@@ -61,7 +61,7 @@ const useTheSideStrip = (): {
   const inStrip =
     status !== null &&
     status.width <= strip.breadth + 1 &&
-    (strip.side === 'right' ? status.x >= width - strip.breadth - 1 : status.x <= 1)
+    (strip.side === "right" ? status.x >= width - strip.breadth - 1 : status.x <= 1)
       ? status
       : null;
   const middle = inStrip === null ? null : inStrip.x + inStrip.width / 2;
@@ -71,7 +71,7 @@ const useTheSideStrip = (): {
     freeFrom:
       inStrip === null ? UNDER_THE_STATUS : inStrip.y + inStrip.height + BELOW_THE_STATUS_BY,
     centreIn:
-      middle === null ? strip.breadth / 2 : strip.side === 'right' ? width - middle : middle,
+      middle === null ? strip.breadth / 2 : strip.side === "right" ? width - middle : middle,
   };
 };
 

@@ -1,21 +1,21 @@
-import { Download } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { APick } from '@ValenceMobile/components/AShow/components/AChoiceOfEpisodes/components/APick/APick';
-import type { AChoiceOfEpisodesProps } from './AChoiceOfEpisodes.types';
-import { t } from '@ValenceI18n/t';
+import { Download } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { APick } from "@ValenceMobile/components/AShow/components/AChoiceOfEpisodes/components/APick/APick";
+import type { AChoiceOfEpisodesProps } from "./AChoiceOfEpisodes.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
-  episode: { alignItems: 'center', flexDirection: 'row', gap: 14, paddingVertical: 10 },
+  episode: { alignItems: "center", flexDirection: "row", gap: 14, paddingVertical: 10 },
   episodeWords: { flex: 1, gap: 2 },
   number: { minWidth: 24 },
   season: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 14,
     paddingBottom: 6,
     paddingTop: 20,
@@ -45,7 +45,7 @@ const AChoiceOfEpisodes = ({
 }: AChoiceOfEpisodesProps) => {
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
 
-  const pickable = (episodes: AChoiceOfEpisodesProps['seasons'][number]['episodes']) =>
+  const pickable = (episodes: AChoiceOfEpisodesProps["seasons"][number]["episodes"]) =>
     episodes.filter((episode) => !held.has(episode.id)).map((episode) => episode.id);
 
   const flip = (ids: readonly string[], isOn: boolean) => {
@@ -72,8 +72,8 @@ const AChoiceOfEpisodes = ({
   return (
     <ASheet
       isOpen={isOpen}
-      title={t('common.chooseEpisodes')}
-      closeLabel={t('common.cancel')}
+      title={t("common.chooseEpisodes")}
+      closeLabel={t("common.cancel")}
       onClose={close}
       footer={
         <Button
@@ -88,29 +88,29 @@ const AChoiceOfEpisodes = ({
           }}
         >
           {picked.size === 0
-            ? t('common.pickSomeEpisodes')
-            : t('phone.aShow.aChoiceOfEpisodes.downloadEpisodes', { count: picked.size })}
+            ? t("common.pickSomeEpisodes")
+            : t("phone.aShow.aChoiceOfEpisodes.downloadEpisodes", { count: picked.size })}
         </Button>
       }
     >
       {seasons.map((season) => {
         const open = pickable(season.episodes);
         const chosen = open.filter((id) => picked.has(id)).length;
-        const standing = chosen === 0 ? 'none' : chosen === open.length ? 'all' : ('some' as const);
+        const standing = chosen === 0 ? "none" : chosen === open.length ? "all" : ("some" as const);
 
         return (
-          <View key={season.seasonNumber ?? 'other'}>
+          <View key={season.seasonNumber ?? "other"}>
             <Button
               tone="bare"
               label={t(
-                standing === 'all'
-                  ? 'phone.aShow.aChoiceOfEpisodes.letGoOfSeason'
-                  : 'phone.aShow.aChoiceOfEpisodes.pickSeason',
+                standing === "all"
+                  ? "phone.aShow.aChoiceOfEpisodes.letGoOfSeason"
+                  : "phone.aShow.aChoiceOfEpisodes.pickSeason",
                 { season: nameSeason(season.seasonNumber) },
               )}
               isDisabled={open.length === 0}
               onPress={() => {
-                flip(open, standing !== 'all');
+                flip(open, standing !== "all");
               }}
             >
               <View style={styles.season}>
@@ -135,19 +135,19 @@ const AChoiceOfEpisodes = ({
                   }}
                 >
                   <View style={styles.episode}>
-                    <APick standing={isPicked ? 'all' : 'none'} />
+                    <APick standing={isPicked ? "all" : "none"} />
                     <View style={styles.number}>
                       <Words size="small" tone="muted">
-                        {episode.episodeNumber ?? '—'}
+                        {episode.episodeNumber ?? "—"}
                       </Words>
                     </View>
                     <View style={styles.episodeWords}>
-                      <Words lines={1} tone={isHeld ? 'muted' : 'plain'}>
+                      <Words lines={1} tone={isHeld ? "muted" : "plain"}>
                         {episode.title}
                       </Words>
                       {isHeld ? (
                         <Words size="small" tone="muted">
-                          {t('common.onThisPhone')}
+                          {t("common.onThisPhone")}
                         </Words>
                       ) : null}
                     </View>
@@ -162,6 +162,6 @@ const AChoiceOfEpisodes = ({
   );
 };
 
-AChoiceOfEpisodes.displayName = 'AChoiceOfEpisodes';
+AChoiceOfEpisodes.displayName = "AChoiceOfEpisodes";
 
 export { AChoiceOfEpisodes };

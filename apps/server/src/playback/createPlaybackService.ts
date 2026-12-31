@@ -1,22 +1,22 @@
-import { resolveQualityStep } from '@ValenceCore/functions/resolveQualityStep';
-import { keptCopiesFor } from '@ValenceCore/functions/keptCopiesFor';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { isDirectPlay } from '@ValenceCore/functions/isDirectPlay';
-import { chooseSource } from '@ValenceCore/functions/chooseSource';
-import type { ChosenSource } from '@ValenceCore/functions/chooseSource';
-import { audioStreamInLanguage } from '@ValenceCore/functions/audioStreamInLanguage';
-import { sourcesOf } from '@ValenceCore/functions/sourcesOf';
-import { sdrRungFor } from '@ValenceCore/functions/sdrRungFor';
-import type { negotiatePlayback } from '@ValenceCore/functions/negotiatePlayback';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { isImageSubtitle } from '@ValenceCore/functions/isImageSubtitle';
-import { describePlaybackMode } from '@ValenceContracts/functions/describePlaybackMode';
-import { planToSessionSpec } from '@ValenceCore/functions/planToSessionSpec';
-import { segmentContainerFor } from '@ValenceCore/functions/segmentContainerFor';
-import { previewRequestFor } from '@ValenceServer/library/previewRequestFor';
-import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
+import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
+import { keptCopiesFor } from "@ValenceCore/functions/keptCopiesFor";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { isDirectPlay } from "@ValenceCore/functions/isDirectPlay";
+import { chooseSource } from "@ValenceCore/functions/chooseSource";
+import type { ChosenSource } from "@ValenceCore/functions/chooseSource";
+import { audioStreamInLanguage } from "@ValenceCore/functions/audioStreamInLanguage";
+import { sourcesOf } from "@ValenceCore/functions/sourcesOf";
+import { sdrRungFor } from "@ValenceCore/functions/sdrRungFor";
+import type { negotiatePlayback } from "@ValenceCore/functions/negotiatePlayback";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
+import { isImageSubtitle } from "@ValenceCore/functions/isImageSubtitle";
+import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
+import { planToSessionSpec } from "@ValenceCore/functions/planToSessionSpec";
+import { segmentContainerFor } from "@ValenceCore/functions/segmentContainerFor";
+import { previewRequestFor } from "@ValenceServer/library/previewRequestFor";
+import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
 import {
   SEGMENT_SECONDS,
   SHORT_SEGMENT_SECONDS,
@@ -24,26 +24,26 @@ import {
   TRICKPLAY_TILE_WIDTH,
   TRICKPLAY_COLUMNS,
   TRICKPLAY_ROWS,
-} from './PlaybackService';
-import { VideoRangeSchema } from '@ValenceContracts/schemas/MediaItem';
-import type { MediaItem } from '@ValenceContracts/schemas/MediaItem';
-import type { PlaybackPlan } from '@ValenceContracts/schemas/PlaybackPlan';
-import type { PlaybackService } from './PlaybackService';
+} from "./PlaybackService";
+import { VideoRangeSchema } from "@ValenceContracts/schemas/MediaItem";
+import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
+import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
+import type { PlaybackService } from "./PlaybackService";
 import type {
   Placement,
   Transcoder,
   TranscoderCapabilities,
   TranscoderStreamedFile,
-} from '@ValenceServer/transcoder/TranscoderClient';
-import { problemOfStartFailure } from '@ValenceServer/playback/problemOfStartFailure';
-import { isTrickplayAddress } from '@ValenceServer/playback/isTrickplayAddress';
-import { readStreamedPath } from '@ValenceServer/streamSources/readStreamedPath';
-import type { SubtitleService } from '@ValenceServer/subtitles/SubtitleService';
-import { fallbackEncodeKbpsFor } from '@ValenceCore/functions/fallbackEncodeKbpsFor';
+} from "@ValenceServer/transcoder/TranscoderClient";
+import { problemOfStartFailure } from "@ValenceServer/playback/problemOfStartFailure";
+import { isTrickplayAddress } from "@ValenceServer/playback/isTrickplayAddress";
+import { readStreamedPath } from "@ValenceServer/streamSources/readStreamedPath";
+import type { SubtitleService } from "@ValenceServer/subtitles/SubtitleService";
+import { fallbackEncodeKbpsFor } from "@ValenceCore/functions/fallbackEncodeKbpsFor";
 
-const TRICKPLAY_INDEX_NAME = 'thumbnails.vtt';
+const TRICKPLAY_INDEX_NAME = "thumbnails.vtt";
 
-const PREVIEW_NAME = 'preview.mp4';
+const PREVIEW_NAME = "preview.mp4";
 
 /**
  * Corrects the range a plan claims to the one the output will really carry.
@@ -59,7 +59,7 @@ const PREVIEW_NAME = 'preview.mp4';
  * @returns The plan, saying what will really arrive.
  */
 const withDeliveredRange = (plan: PlaybackPlan, deliveredRange: string): PlaybackPlan => {
-  if (plan.video.kind !== 'transcode' || plan.video.range === deliveredRange) {
+  if (plan.video.kind !== "transcode" || plan.video.range === deliveredRange) {
     return plan;
   }
 
@@ -87,24 +87,24 @@ const asDelivered = (
   started: { encodesVideo: boolean; encodedForKeyframes: boolean },
   fallbackKbps: number,
 ): PlaybackPlan => {
-  if (!started.encodesVideo || plan.video.kind !== 'passthrough') {
+  if (!started.encodesVideo || plan.video.kind !== "passthrough") {
     return plan;
   }
 
   return {
     ...plan,
     video: {
-      kind: 'transcode',
-      codec: 'h264',
+      kind: "transcode",
+      codec: "h264",
       range: item.videoRange,
       maxBitrateKbps: fallbackKbps,
       maxWidth: item.width,
       maxHeight: item.height,
       reason: {
-        code: 'VideoNotSegmentable',
+        code: "VideoNotSegmentable",
         detail: started.encodedForKeyframes
-          ? toMessage('server.playback.playbackService.thisBrowserStartsOnlyOnIdr')
-          : toMessage('server.playback.playbackService.theSourceCannotBeCutInto'),
+          ? toMessage("server.playback.playbackService.thisBrowserStartsOnlyOnIdr")
+          : toMessage("server.playback.playbackService.theSourceCannotBeCutInto"),
       },
     },
   };
@@ -138,7 +138,7 @@ type CreatePlaybackServiceOptions = {
     paths: readonly string[],
     contentType: string,
   ) => Promise<TranscoderStreamedFile | null>;
-  subtitles?: Pick<SubtitleService, 'list' | 'fileOf'>;
+  subtitles?: Pick<SubtitleService, "list" | "fileOf">;
 };
 
 /**
@@ -162,9 +162,9 @@ const createPlaybackService = ({
   sessionUrlPrefix,
   directUrlPrefix,
   trickplayUrlPrefix,
-  forcedAccel = () => Promise.resolve(''),
+  forcedAccel = () => Promise.resolve(""),
   placement = () => Promise.resolve(null),
-  previewQuality = (): Promise<PreviewQuality> => Promise.resolve('high'),
+  previewQuality = (): Promise<PreviewQuality> => Promise.resolve("high"),
   usesShortSegments = () => Promise.resolve(false),
   usesKeyframeThumbnails = () => Promise.resolve(false),
   readFromDisk,
@@ -231,7 +231,7 @@ const createPlaybackService = ({
       const chosen = chooseSource({
         sources: sourcesOf(found),
         profile,
-        requestedQuality: requestedQuality ?? 'original',
+        requestedQuality: requestedQuality ?? "original",
         preferredAudioLanguage: found.defaultAudioLanguage,
         askedAudioLanguage: audioLanguage ?? null,
       });
@@ -263,7 +263,7 @@ const createPlaybackService = ({
       const found = await media.findForPlayback(mediaId);
 
       if (found === null) {
-        return { kind: 'notFound' };
+        return { kind: "notFound" };
       }
 
       const burning =
@@ -276,7 +276,7 @@ const createPlaybackService = ({
             );
       const chosenSubtitleStreamIndex =
         burning === null ? (subtitleStreamIndex ?? null) : burning.streamIndex;
-      const subtitleBurnIn = burning === null ? null : burning.file === null ? 'chosen' : 'file';
+      const subtitleBurnIn = burning === null ? null : burning.file === null ? "chosen" : "file";
       const sources = sourcesOf(found);
       const preferredAudioLanguage = found.defaultAudioLanguage;
       const chosenTrack =
@@ -289,7 +289,7 @@ const createPlaybackService = ({
       const chosen = chooseSource({
         sources,
         profile,
-        requestedQuality: requestedQuality ?? 'original',
+        requestedQuality: requestedQuality ?? "original",
         preferredAudioLanguage,
         askedAudioLanguage,
         chosenAudioStream: chosenTrack ?? null,
@@ -302,7 +302,7 @@ const createPlaybackService = ({
       });
 
       if (chosen === null) {
-        return { kind: 'notFound' };
+        return { kind: "notFound" };
       }
 
       const { plan } = chosen;
@@ -322,7 +322,7 @@ const createPlaybackService = ({
                 chooseSource({
                   sources: [candidate],
                   profile,
-                  requestedQuality: qualityCeiling ?? 'original',
+                  requestedQuality: qualityCeiling ?? "original",
                   preferredAudioLanguage,
                   askedAudioLanguage,
                   chosenAudioStream: chosenTrack ?? null,
@@ -332,7 +332,7 @@ const createPlaybackService = ({
               )
               .filter(
                 (weighed): weighed is ChosenSource =>
-                  weighed !== null && weighed.plan.video.kind === 'passthrough',
+                  weighed !== null && weighed.plan.video.kind === "passthrough",
               )
           : [];
       const sdrRung =
@@ -358,11 +358,11 @@ const createPlaybackService = ({
         const file = `${directUrlPrefix}/${mediaId}/file`;
 
         return {
-          kind: 'started',
+          kind: "started",
           session: {
             sessionId: `direct-${mediaId}`,
             delivery: {
-              kind: 'direct',
+              kind: "direct",
               url: chosen.source.isOriginal
                 ? file
                 : `${file}?rendition=${encodeURIComponent(chosen.source.id)}`,
@@ -421,16 +421,16 @@ const createPlaybackService = ({
       const variants = rungs.flatMap((rung) => {
         const made = specFor(rung);
 
-        return made.kind === 'unsupported' ? [] : [made.spec];
+        return made.kind === "unsupported" ? [] : [made.spec];
       });
       const sdrSpec = sdrRung === null ? null : specFor(sdrRung);
       const deferredVariants =
-        sdrSpec === null || sdrSpec.kind === 'unsupported' || sdrSpec.deliveredRange !== 'SDR'
+        sdrSpec === null || sdrSpec.kind === "unsupported" || sdrSpec.deliveredRange !== "SDR"
           ? []
           : [sdrSpec.spec];
 
-      if (outcome.kind === 'unsupported') {
-        return { kind: 'unsupported', reason: outcome.reason };
+      if (outcome.kind === "unsupported") {
+        return { kind: "unsupported", reason: outcome.reason };
       }
 
       try {
@@ -449,15 +449,15 @@ const createPlaybackService = ({
             session,
             fallbackEncodeKbpsFor(source, profile, chosen.qualityClamp),
           ),
-          session.toneMaps === true ? 'SDR' : outcome.deliveredRange,
+          session.toneMaps === true ? "SDR" : outcome.deliveredRange,
         );
 
         return {
-          kind: 'started',
+          kind: "started",
           session: {
             sessionId: session.id,
             delivery: {
-              kind: 'hls',
+              kind: "hls",
               manifestUrl: `${sessionUrlPrefix}/${session.id}/index.m3u8`,
               dashUrl:
                 session.dashManifest === undefined
@@ -474,12 +474,12 @@ const createPlaybackService = ({
         };
       } catch (error) {
         return {
-          kind: 'failed',
+          kind: "failed",
           reason:
             error instanceof Error
               ? verbatimMessage(describeFailure(error))
-              : toMessage('server.playback.playbackService.theMediaServiceFailed'),
-          problem: error instanceof Error ? problemOfStartFailure(error) : 'unknown',
+              : toMessage("server.playback.playbackService.theMediaServiceFailed"),
+          problem: error instanceof Error ? problemOfStartFailure(error) : "unknown",
         };
       }
     },
@@ -495,11 +495,11 @@ const createPlaybackService = ({
         return null;
       }
 
-      if (found.kind === 'bytes') {
+      if (found.kind === "bytes") {
         return found.file;
       }
 
-      if (found.kind === 'unlocatable') {
+      if (found.kind === "unlocatable") {
         return transcoder.readSessionFile(sessionId, name);
       }
 
@@ -562,7 +562,7 @@ const createPlaybackService = ({
         tileWidth: TRICKPLAY_TILE_WIDTH,
         columns: TRICKPLAY_COLUMNS,
         rows: TRICKPLAY_ROWS,
-        ...(chosenAccel === '' ? {} : { hardwareAccel: chosenAccel }),
+        ...(chosenAccel === "" ? {} : { hardwareAccel: chosenAccel }),
         ...((await usesKeyframeThumbnails()) ? { keyframesOnly: true } : {}),
         wait: false,
       });
@@ -596,7 +596,7 @@ const createPlaybackService = ({
       const found = await media.findForPlayback(mediaId);
 
       if (found === null || readStreamedPath(found.path) !== null) {
-        return { kind: 'absent' };
+        return { kind: "absent" };
       }
 
       const chosenAccel = await forcedAccel();
@@ -612,22 +612,22 @@ const createPlaybackService = ({
             found.defaultAudioLanguage,
             await previewQuality(),
           ),
-          ...(chosenAccel === '' ? {} : { hardwareAccel: chosenAccel }),
+          ...(chosenAccel === "" ? {} : { hardwareAccel: chosenAccel }),
           wait: false,
         })
         .catch(() => null);
 
       if (clip === null) {
-        return { kind: 'absent' };
+        return { kind: "absent" };
       }
 
       if (!clip.isReady) {
-        return { kind: 'pending' };
+        return { kind: "pending" };
       }
 
       const file = await transcoder.readPreviewFile(clip.id, PREVIEW_NAME, range);
 
-      return file === null ? { kind: 'pending' } : { kind: 'ready', file };
+      return file === null ? { kind: "pending" } : { kind: "ready", file };
     },
 
     readTrickplayFile: (trickplayId, name) =>

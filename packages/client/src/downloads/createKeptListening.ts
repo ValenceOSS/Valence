@@ -1,20 +1,20 @@
-import { KeptListeningShelfSchema } from '@ValenceContracts/schemas/KeptListening';
+import { KeptListeningShelfSchema } from "@ValenceContracts/schemas/KeptListening";
 import type {
   KeptListening,
   KeptListeningFile,
   KeptListeningKind,
   KeptListeningShelf,
-} from '@ValenceContracts/schemas/KeptListening';
-import type { DeviceStore, ListeningFiles } from '@ValenceClient/platform/Platform.types';
+} from "@ValenceContracts/schemas/KeptListening";
+import type { DeviceStore, ListeningFiles } from "@ValenceClient/platform/Platform.types";
 import {
   filesOfKeptListening,
   keptArtworkName,
   keptChapterPrefix,
   keptTrackPrefix,
-} from '@ValenceClient/downloads/filesOfKeptListening';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceClient/downloads/filesOfKeptListening";
+import { t } from "@ValenceI18n/t";
 
-const SHELF = 'valence.kept.listening';
+const SHELF = "valence.kept.listening";
 
 const TELL_PROGRESS_AT_MOST_EVERY = 1000;
 
@@ -45,7 +45,7 @@ type KeptListeningShelfKeeper = {
  * @param id - Which it is.
  * @returns Whether they are the same.
  */
-const isThe = (one: Pick<KeptListening, 'kind' | 'id'>, kind: KeptListeningKind, id: string) =>
+const isThe = (one: Pick<KeptListening, "kind" | "id">, kind: KeptListeningKind, id: string) =>
   one.kind === kind && one.id === id;
 
 /**
@@ -56,7 +56,7 @@ const isThe = (one: Pick<KeptListening, 'kind' | 'id'>, kind: KeptListeningKind,
  */
 const readShelf = (text: string | null): KeptListeningShelf => {
   try {
-    const read = KeptListeningShelfSchema.safeParse(JSON.parse(text ?? '{}'));
+    const read = KeptListeningShelfSchema.safeParse(JSON.parse(text ?? "{}"));
 
     return read.success ? read.data : { kept: [], files: [] };
   } catch {
@@ -115,7 +115,7 @@ const createKeptListening = (needs: KeptListeningNeeds): KeptListeningShelfKeepe
 
     const stillWanted = wanted();
     const next = shelf.files.find(
-      (file) => file.state === 'fetching' && stillWanted.has(file.name),
+      (file) => file.state === "fetching" && stillWanted.has(file.name),
     );
 
     if (next === undefined) {
@@ -131,21 +131,21 @@ const createKeptListening = (needs: KeptListeningNeeds): KeptListeningShelfKeepe
       .catch(() => ({
         bytes: 0,
         isComplete: false,
-        failure: t('common.downloadFailed'),
+        failure: t("common.downloadFailed"),
       }));
 
     fetching = null;
 
     const now = shelf.files.find((file) => file.name === next.name);
 
-    if (now !== undefined && now.state === 'fetching') {
+    if (now !== undefined && now.state === "fetching") {
       change(
         next.name,
         fetched.isComplete
-          ? { state: 'here', bytes: fetched.bytes, ofBytes: fetched.bytes, failure: null }
+          ? { state: "here", bytes: fetched.bytes, ofBytes: fetched.bytes, failure: null }
           : fetched.failure === null
-            ? { state: 'paused', bytes: fetched.bytes }
-            : { state: 'failed', bytes: fetched.bytes, failure: fetched.failure },
+            ? { state: "paused", bytes: fetched.bytes }
+            : { state: "failed", bytes: fetched.bytes, failure: fetched.failure },
       );
     }
 
@@ -173,7 +173,7 @@ const createKeptListening = (needs: KeptListeningNeeds): KeptListeningShelfKeepe
   };
 
   const addressWhere = (startsWith: string): string | null => {
-    const file = shelf.files.find((one) => one.state === 'here' && one.name.startsWith(startsWith));
+    const file = shelf.files.find((one) => one.state === "here" && one.name.startsWith(startsWith));
 
     return file === undefined ? null : needs.files.addressOf(file.name);
   };
@@ -189,15 +189,15 @@ const createKeptListening = (needs: KeptListeningNeeds): KeptListeningShelfKeepe
         kept: [what, ...shelf.kept.filter((kept) => !isThe(kept, what.kind, what.id))],
         files: [
           ...shelf.files.map((file) =>
-            files.some((one) => one.name === file.name) && file.state !== 'here'
-              ? { ...file, state: 'fetching' as const, failure: null }
+            files.some((one) => one.name === file.name) && file.state !== "here"
+              ? { ...file, state: "fetching" as const, failure: null }
               : file,
           ),
           ...files
             .filter((file) => !known.has(file.name))
             .map((file) => ({
               ...file,
-              state: 'fetching' as const,
+              state: "fetching" as const,
               bytes: 0,
               ofBytes: null,
               failure: null,
@@ -230,7 +230,7 @@ const createKeptListening = (needs: KeptListeningNeeds): KeptListeningShelfKeepe
           .map((one) => namesOf(one))
           .filter((theirs) =>
             shelf.files.some(
-              (file) => file.state === 'fetching' && theirs.has(file.name) && !own.has(file.name),
+              (file) => file.state === "fetching" && theirs.has(file.name) && !own.has(file.name),
             ),
           )
           .flatMap((theirs) => [...theirs]),
@@ -240,10 +240,10 @@ const createKeptListening = (needs: KeptListeningNeeds): KeptListeningShelfKeepe
       shelf = {
         ...shelf,
         files: shelf.files.map((file) =>
-          names.has(file.name) && file.state !== 'here'
+          names.has(file.name) && file.state !== "here"
             ? {
                 ...file,
-                state: isPaused ? ('paused' as const) : ('fetching' as const),
+                state: isPaused ? ("paused" as const) : ("fetching" as const),
                 failure: null,
               }
             : file,

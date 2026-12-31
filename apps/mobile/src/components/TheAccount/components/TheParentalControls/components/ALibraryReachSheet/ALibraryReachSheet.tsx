@@ -1,12 +1,12 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { agesFor } from '@ValenceClient/profiles/agesFor';
-import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { ALabelledToggle } from '@ValenceMobile/components/ALabelledToggle/ALabelledToggle';
-import { ASheetChoice } from '@ValenceMobile/components/ASheetChoice/ASheetChoice';
-import type { ALibraryReachSheetProps } from './ALibraryReachSheet.types';
-import { t } from '@ValenceI18n/t';
+import { ScrollView, StyleSheet, View } from "react-native";
+import { agesFor } from "@ValenceClient/profiles/agesFor";
+import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
+import { ALabelledToggle } from "@ValenceMobile/components/ALabelledToggle/ALabelledToggle";
+import { ASheetChoice } from "@ValenceMobile/components/ASheetChoice/ASheetChoice";
+import type { ALibraryReachSheetProps } from "./ALibraryReachSheet.types";
+import { t } from "@ValenceI18n/t";
 
-const NO_ACCESS = 'noAccess';
+const NO_ACCESS = "noAccess";
 
 const styles = StyleSheet.create({
   fits: { flexGrow: 0 },
@@ -38,7 +38,7 @@ const ALibraryReachSheet = ({
       : !shelf.mayView
         ? NO_ACCESS
         : shelf.maximumAge === null
-          ? 'none'
+          ? "none"
           : `${shelf.maximumAge}`;
 
   return (
@@ -46,20 +46,20 @@ const ALibraryReachSheet = ({
       isOpen={shelf !== null}
       label={
         shelf === null
-          ? ''
-          : t('screens.libraryReachList.whatNameCanWatchInLibrary', {
+          ? ""
+          : t("screens.libraryReachList.whatNameCanWatchInLibrary", {
               name: whose,
               library: shelf.name,
             })
       }
-      title={shelf?.name ?? ''}
+      title={shelf?.name ?? ""}
       onClose={onClose}
     >
       {shelf === null ? null : (
         <ScrollView style={styles.fits} contentContainerStyle={styles.whole}>
           <ASheetChoice
-            label={t('screens.libraryReachList.noAccess')}
-            detail={t('screens.libraryReachList.nothingInThisLibrary')}
+            label={t("screens.libraryReachList.noAccess")}
+            detail={t("screens.libraryReachList.nothingInThisLibrary")}
             isChosen={chosen === NO_ACCESS}
             onPress={() => {
               onChange(shelf, { mayView: false });
@@ -74,7 +74,7 @@ const ALibraryReachSheet = ({
               onPress={() => {
                 onChange(shelf, {
                   ...(shelf.mayView ? {} : { mayView: true }),
-                  maximumAge: age.id === 'none' ? null : Number.parseInt(age.id, 10),
+                  maximumAge: age.id === "none" ? null : Number.parseInt(age.id, 10),
                 });
               }}
             />
@@ -82,7 +82,7 @@ const ALibraryReachSheet = ({
           {!shelf.mayView || shelf.maximumAge === null ? null : (
             <View style={styles.unrated}>
               <ALabelledToggle
-                label={t('common.allowUnrated')}
+                label={t("common.allowUnrated")}
                 isOn={shelf.allowsUnrated}
                 onToggle={(isOn) => {
                   onChange(shelf, { allowsUnrated: isOn, maximumAge: shelf.maximumAge ?? 0 });
@@ -96,6 +96,6 @@ const ALibraryReachSheet = ({
   );
 };
 
-ALibraryReachSheet.displayName = 'ALibraryReachSheet';
+ALibraryReachSheet.displayName = "ALibraryReachSheet";
 
 export { ALibraryReachSheet };

@@ -1,7 +1,7 @@
-import { ArrowUpRight as ArrowUpRightIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { Link } from '@ValenceUI/Link';
-import type { UiBuiltOnProps } from './UiBuiltOn.types';
+import { ArrowUpRight as ArrowUpRightIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceUI/Icon";
+import { Link } from "@ValenceUI/Link";
+import type { UiBuiltOnProps } from "./UiBuiltOn.types";
 
 /**
  * Says which third-party libraries a component is built on, each a link to where that library
@@ -30,6 +30,6 @@ const UiBuiltOn = ({ doc }: UiBuiltOnProps) =>
     </p>
   );
 
-UiBuiltOn.displayName = 'UiBuiltOn';
+UiBuiltOn.displayName = "UiBuiltOn";
 
 export { UiBuiltOn };

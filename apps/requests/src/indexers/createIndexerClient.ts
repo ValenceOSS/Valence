@@ -1,41 +1,41 @@
-import { readBodyOrFail } from '@ValenceRequests/network/readBodyOrFail';
-import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import { fetchReleaseLink } from '@ValenceRequests/indexers/fetchReleaseLink';
-import type { ReleaseLink } from '@ValenceRequests/indexers/fetchReleaseLink';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import { pauseAskedFor } from '@ValenceRequests/indexers/pauseAskedFor';
-import { indexerEndpoint } from '@ValenceRequests/indexers/indexerEndpoint';
-import { readCapabilities } from '@ValenceRequests/indexers/readCapabilities';
-import { readIndexerXml } from '@ValenceRequests/indexers/readIndexerXml';
-import { readReleases } from '@ValenceRequests/indexers/readReleases';
-import { searchParametersFor } from '@ValenceRequests/indexers/searchParametersFor';
-import { CaptchaNeeded } from '@ValenceRequests/indexers/CaptchaNeeded';
-import { capabilitiesOf } from '@ValenceRequests/cardigann/capabilitiesOf';
-import { createCardigannIndexer } from '@ValenceRequests/cardigann/createCardigannIndexer';
-import { siteLinkFor } from '@ValenceRequests/cardigann/siteLinkFor';
-import { addressToLog } from '@ValenceRequests/indexers/addressToLog';
-import { createOpdsCatalogue } from '@ValenceRequests/opds/createOpdsCatalogue';
-import { createAnnasArchive } from '@ValenceRequests/annas/createAnnasArchive';
-import { asksForBooks } from '@ValenceRequests/indexers/asksForBooks';
-import type { AnnasLibrary, ArchiveFetch } from '@ValenceRequests/annas/createAnnasArchive';
-import type { GuardFor } from '@ValenceRequests/network/GuardFor';
-import type { Solver } from '@ValenceRequests/solver/createSolver';
-import type { Pacer } from '@ValenceRequests/indexers/createPacer';
-import type { CardigannDefinition } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { ReleaseFile } from '@ValenceRequests/indexers/ReleaseFile';
-import type { SiteClient } from '@ValenceRequests/cardigann/createSiteClient';
-import type { SiteSession } from '@ValenceRequests/cardigann/SiteSession';
+import { readBodyOrFail } from "@ValenceRequests/network/readBodyOrFail";
+import { isSingleMagnetLink } from "@ValenceRequests/indexers/isSingleMagnetLink";
+import { fetchReleaseLink } from "@ValenceRequests/indexers/fetchReleaseLink";
+import type { ReleaseLink } from "@ValenceRequests/indexers/fetchReleaseLink";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { pauseAskedFor } from "@ValenceRequests/indexers/pauseAskedFor";
+import { indexerEndpoint } from "@ValenceRequests/indexers/indexerEndpoint";
+import { readCapabilities } from "@ValenceRequests/indexers/readCapabilities";
+import { readIndexerXml } from "@ValenceRequests/indexers/readIndexerXml";
+import { readReleases } from "@ValenceRequests/indexers/readReleases";
+import { searchParametersFor } from "@ValenceRequests/indexers/searchParametersFor";
+import { CaptchaNeeded } from "@ValenceRequests/indexers/CaptchaNeeded";
+import { capabilitiesOf } from "@ValenceRequests/cardigann/capabilitiesOf";
+import { createCardigannIndexer } from "@ValenceRequests/cardigann/createCardigannIndexer";
+import { siteLinkFor } from "@ValenceRequests/cardigann/siteLinkFor";
+import { addressToLog } from "@ValenceRequests/indexers/addressToLog";
+import { createOpdsCatalogue } from "@ValenceRequests/opds/createOpdsCatalogue";
+import { createAnnasArchive } from "@ValenceRequests/annas/createAnnasArchive";
+import { asksForBooks } from "@ValenceRequests/indexers/asksForBooks";
+import type { AnnasLibrary, ArchiveFetch } from "@ValenceRequests/annas/createAnnasArchive";
+import type { GuardFor } from "@ValenceRequests/network/GuardFor";
+import type { Solver } from "@ValenceRequests/solver/createSolver";
+import type { Pacer } from "@ValenceRequests/indexers/createPacer";
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
+import type { SiteClient } from "@ValenceRequests/cardigann/createSiteClient";
+import type { SiteSession } from "@ValenceRequests/cardigann/SiteSession";
 import type {
   IndexerCapabilities,
   IndexerKind,
   IndexerSettings,
   Release,
   ReleaseSearch,
-} from '@ValenceContracts/schemas/Indexer';
-import type { SearchResultsReader } from '@ValenceRequests/cardigann/SearchResultsReader';
-import { t } from '@ValenceI18n/t';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { describeNetworkFailure } from '@ValenceRequests/network/describeNetworkFailure';
+} from "@ValenceContracts/schemas/Indexer";
+import type { SearchResultsReader } from "@ValenceRequests/cardigann/SearchResultsReader";
+import { t } from "@ValenceI18n/t";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { describeNetworkFailure } from "@ValenceRequests/network/describeNetworkFailure";
 
 type IndexerConnection = {
   id: string;
@@ -59,7 +59,7 @@ type CreateIndexerClientOptions = {
   site?: SiteClient;
   onAsked?: (asked: { indexer: string; address: string; found: number }) => void;
   readResults?: SearchResultsReader;
-  solver?: Pick<Solver, 'fetch'> | null;
+  solver?: Pick<Solver, "fetch"> | null;
   annasLibrary?: AnnasLibrary | null;
   guard?: GuardFor;
 };
@@ -122,7 +122,7 @@ const createIndexerClient = ({
 
     if (definition === null || site === undefined) {
       throw new IndexerFailure(
-        toMessage('requests.indexers.indexerClient.theDefinitionForThisIndexerIs'),
+        toMessage("requests.indexers.indexerClient.theDefinitionForThisIndexerIs"),
       );
     }
 
@@ -166,43 +166,43 @@ const createIndexerClient = ({
 
     const address = indexerEndpoint(indexer.url, {
       ...parameters,
-      ...(indexer.apiKey === '' ? {} : { apikey: indexer.apiKey }),
+      ...(indexer.apiKey === "" ? {} : { apikey: indexer.apiKey }),
     });
 
     let response: Response;
 
     try {
       response = await fetch(address, {
-        headers: { accept: 'application/rss+xml, application/xml, text/xml' },
+        headers: { accept: "application/rss+xml, application/xml, text/xml" },
         signal: AbortSignal.timeout(indexer.timeoutSeconds * 1000),
       });
     } catch (error) {
       throw new IndexerFailure(
-        error instanceof Error && error.name === 'TimeoutError'
-          ? toMessage('requests.indexers.indexerClient.theIndexerDidNotAnswerWithin', {
+        error instanceof Error && error.name === "TimeoutError"
+          ? toMessage("requests.indexers.indexerClient.theIndexerDidNotAnswerWithin", {
               timeoutSeconds: indexer.timeoutSeconds.toString(),
             })
-          : toMessage('requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause', {
+          : toMessage("requests.indexers.indexerClient.theIndexerCouldNotBeAskedBecause", {
               detail: error instanceof Error ? describeNetworkFailure(error) : String(error),
             }),
       );
     }
 
     if (response.status === 401 || response.status === 403) {
-      throw new IndexerFailure(toMessage('common.theIndexerRefusedTheAPIKey'));
+      throw new IndexerFailure(toMessage("common.theIndexerRefusedTheAPIKey"));
     }
 
     if (response.status === 429) {
       throw new IndexerFailure(
-        toMessage('requests.indexers.indexerClient.theIndexerSaysItHasBeen'),
+        toMessage("requests.indexers.indexerClient.theIndexerSaysItHasBeen"),
         null,
-        pauseAskedFor(response.headers.get('retry-after'), Date.now()),
+        pauseAskedFor(response.headers.get("retry-after"), Date.now()),
       );
     }
 
     if (!response.ok) {
       throw new IndexerFailure(
-        toMessage('requests.indexers.indexerClient.theIndexerAnsweredStatus', {
+        toMessage("requests.indexers.indexerClient.theIndexerAnsweredStatus", {
           status: response.status.toString(),
         }),
       );
@@ -215,24 +215,24 @@ const createIndexerClient = ({
 
   return {
     capabilities: async (indexer: IndexerConnection): Promise<IndexerCapabilities> => {
-      if (indexer.kind === 'opds') {
+      if (indexer.kind === "opds") {
         return catalogues.capabilities(indexer);
       }
 
-      if (indexer.kind === 'annas') {
+      if (indexer.kind === "annas") {
         return archive.capabilities(indexer);
       }
 
-      if (indexer.kind !== 'cardigann') {
-        return readCapabilities(await ask(indexer, { t: 'caps' }));
+      if (indexer.kind !== "cardigann") {
+        return readCapabilities(await ask(indexer, { t: "caps" }));
       }
 
       const { definition, engine } = await engineFor(indexer);
-      const answer = indexer.settings['CAPTCHA'];
+      const answer = indexer.settings["CAPTCHA"];
 
       if (
         definition.login?.captcha !== undefined &&
-        (typeof answer !== 'string' || answer.trim() === '')
+        (typeof answer !== "string" || answer.trim() === "")
       ) {
         const captcha = await engine.captcha();
 
@@ -241,7 +241,7 @@ const createIndexerClient = ({
         }
       }
 
-      await engine.search({ query: '' }, []);
+      await engine.search({ query: "" }, []);
 
       return capabilitiesOf(definition);
     },
@@ -251,14 +251,14 @@ const createIndexerClient = ({
       search: ReleaseSearch,
       isUrgent = false,
     ): Promise<Release[]> => {
-      if (indexer.kind === 'opds' || indexer.kind === 'annas') {
+      if (indexer.kind === "opds" || indexer.kind === "annas") {
         if (!asksForBooks(search)) {
           return [];
         }
 
-        const releases = await (indexer.kind === 'opds' ? catalogues : archive).search(
+        const releases = await (indexer.kind === "opds" ? catalogues : archive).search(
           indexer,
-          search.query ?? '',
+          search.query ?? "",
         );
 
         onAsked?.({
@@ -270,7 +270,7 @@ const createIndexerClient = ({
         return releases;
       }
 
-      if (indexer.kind !== 'cardigann') {
+      if (indexer.kind !== "cardigann") {
         const parameters = searchParametersFor(search, indexer.capabilities, indexer.categories);
         const releases = readReleases(await ask(indexer, parameters, isUrgent), indexer);
 
@@ -289,23 +289,23 @@ const createIndexerClient = ({
     },
 
     download: async (indexer: IndexerConnection, url: string): Promise<ReleaseFile> => {
-      if (url.startsWith('magnet:')) {
+      if (url.startsWith("magnet:")) {
         if (!isSingleMagnetLink(url)) {
-          throw new Error('That is not one magnet link');
+          throw new Error("That is not one magnet link");
         }
 
-        return { kind: 'magnet', url };
+        return { kind: "magnet", url };
       }
 
-      if (indexer.kind === 'opds') {
+      if (indexer.kind === "opds") {
         return catalogues.download(indexer, url);
       }
 
-      if (indexer.kind === 'annas') {
+      if (indexer.kind === "annas") {
         return archive.download(indexer, url);
       }
 
-      if (indexer.kind === 'cardigann') {
+      if (indexer.kind === "cardigann") {
         const { engine } = await engineFor(indexer);
 
         return engine.download(url);
@@ -330,16 +330,16 @@ const createIndexerClient = ({
         const to = redirect.to;
 
         throw new IndexerFailure(
-          toMessage('requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched', {
+          toMessage("requests.indexers.indexerClient.theReleaseFileCouldNotBeFetched", {
             detail:
               to === null
                 ? said
-                : to.host === ''
-                  ? t('requests.indexers.indexerClient.afterARedirectToALink', {
+                : to.host === ""
+                  ? t("requests.indexers.indexerClient.afterARedirectToALink", {
                       detail: said,
                       scheme: to.protocol,
                     })
-                  : t('requests.indexers.indexerClient.afterARedirectTo', {
+                  : t("requests.indexers.indexerClient.afterARedirectTo", {
                       detail: said,
                       address: `${to.protocol}//${to.host}`,
                     }),
@@ -347,12 +347,12 @@ const createIndexerClient = ({
         );
       }
 
-      if (link.kind === 'magnet') {
+      if (link.kind === "magnet") {
         if (!isSingleMagnetLink(link.url)) {
-          throw new Error('That is not one magnet link');
+          throw new Error("That is not one magnet link");
         }
 
-        return { kind: 'magnet', url: link.url };
+        return { kind: "magnet", url: link.url };
       }
 
       const { response } = link;
@@ -361,22 +361,22 @@ const createIndexerClient = ({
 
       if (!response.ok || bytes.length === 0) {
         throw new IndexerFailure(
-          toMessage('requests.indexers.indexerClient.theIndexerAnsweredTheDownloadWith', {
+          toMessage("requests.indexers.indexerClient.theIndexerAnsweredTheDownloadWith", {
             status: response.status.toString(),
           }),
         );
       }
 
-      const isNzb = indexer.kind === 'newznab';
+      const isNzb = indexer.kind === "newznab";
       const looksRight = isNzb
-        ? new TextDecoder().decode(bytes.subarray(0, 2048)).includes('<nzb')
+        ? new TextDecoder().decode(bytes.subarray(0, 2048)).includes("<nzb")
         : bytes[0] === 0x64;
 
       if (!looksRight) {
-        throw new Error('That is not a release file');
+        throw new Error("That is not a release file");
       }
 
-      return { kind: isNzb ? 'nzb' : 'torrent', bytes };
+      return { kind: isNzb ? "nzb" : "torrent", bytes };
     },
   };
 };

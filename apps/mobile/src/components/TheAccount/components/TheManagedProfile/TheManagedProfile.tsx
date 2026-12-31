@@ -1,32 +1,32 @@
-import { useRef, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { Bin, Crown, ImagePlus, Lock, ShieldCheck, Unlock } from '@keyline-icons/react-native';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useManageProfiles } from '@ValenceClient/profiles/useManageProfiles';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { AFaceEditor } from '@ValenceMobile/components/AFaceEditor/AFaceEditor';
-import type { AFaceChoice } from '@ValenceMobile/components/AFaceEditor/AFaceEditor.types';
-import { AColourGroup } from '@ValenceMobile/components/AColourGroup/AColourGroup';
-import { AGlassRing } from '@ValenceMobile/components/AGlassRing/AGlassRing';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { APinSheet } from '@ValenceMobile/components/APinSheet/APinSheet';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheManagedProfileProps } from './TheManagedProfile.types';
-import { t } from '@ValenceI18n/t';
-import { isColouredByItsPicture } from '@ValenceContracts/functions/isColouredByItsPicture';
+import { useRef, useState } from "react";
+import { Alert, StyleSheet, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { Bin, Crown, ImagePlus, Lock, ShieldCheck, Unlock } from "@keyline-icons/react-native";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useManageProfiles } from "@ValenceClient/profiles/useManageProfiles";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { AFaceEditor } from "@ValenceMobile/components/AFaceEditor/AFaceEditor";
+import type { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/AFaceEditor.types";
+import { AColourGroup } from "@ValenceMobile/components/AColourGroup/AColourGroup";
+import { AGlassRing } from "@ValenceMobile/components/AGlassRing/AGlassRing";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { APinSheet } from "@ValenceMobile/components/APinSheet/APinSheet";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheManagedProfileProps } from "./TheManagedProfile.types";
+import { t } from "@ValenceI18n/t";
+import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
 
 const FACE = 120;
 
 const styles = StyleSheet.create({
-  head: { alignItems: 'center', gap: 14 },
+  head: { alignItems: "center", gap: 14 },
   row: { gap: 12, padding: 16 },
 });
 
@@ -45,7 +45,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
   const colours = useTheColours();
   const list = useQuery(profileQueries.list());
   const manage = useManageProfiles();
-  const hasParentalControls = useServerHas('profiles.parentalControls') === true;
+  const hasParentalControls = useServerHas("profiles.parentalControls") === true;
   const [colour, setColour] = useState<string | null>(null);
   const [name, setName] = useState<string | null>(null);
   const [isLocking, setIsLocking] = useState(false);
@@ -58,7 +58,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
   if (profile === null) {
     return list.isError ? (
-      <Words tone="danger">{t('screens.householdProfiles.theProfilesCouldNotBeRead')}</Words>
+      <Words tone="danger">{t("screens.householdProfiles.theProfilesCouldNotBeRead")}</Words>
     ) : (
       <ASpinner colour={colours.textMuted} />
     );
@@ -80,9 +80,9 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
    * Keeps the name typed, once somebody is done typing it, unless it is empty or unchanged.
    */
   const keepName = () => {
-    const trimmed = (name ?? '').trim();
+    const trimmed = (name ?? "").trim();
 
-    if (name === null || trimmed === '' || trimmed === profile.name) {
+    if (name === null || trimmed === "" || trimmed === profile.name) {
       setName(null);
 
       return;
@@ -95,7 +95,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
     naming.current = trimmed;
     void act({
       path: `/${profile.id}`,
-      method: 'PATCH',
+      method: "PATCH",
       body: { name: trimmed, colour: profile.colour },
     }).then(() => {
       naming.current = null;
@@ -128,7 +128,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
     await act({
       path: `/${profile.id}`,
-      method: 'PATCH',
+      method: "PATCH",
       body: { name: profile.name, colour: choice.colour, avatar: choice.avatar },
     });
     setIsSending(false);
@@ -137,20 +137,20 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
   const unpin = () => {
     Alert.alert(
-      t('screens.householdProfiles.removeNamesPin', { name: profile.name }),
+      t("screens.householdProfiles.removeNamesPin", { name: profile.name }),
       t(
         profile.isOwner
-          ? 'screens.householdProfiles.anybodyCanThenChooseTheOwner'
-          : 'screens.householdProfiles.anybodyCanThenChooseName',
+          ? "screens.householdProfiles.anybodyCanThenChooseTheOwner"
+          : "screens.householdProfiles.anybodyCanThenChooseName",
         { name: profile.name },
       ),
       [
-        { text: t('common.cancel'), style: 'cancel' },
+        { text: t("common.cancel"), style: "cancel" },
         {
-          text: t('screens.householdProfiles.removeThePin'),
-          style: 'destructive',
+          text: t("screens.householdProfiles.removeThePin"),
+          style: "destructive",
           onPress: () => {
-            void act({ path: `/${profile.id}/pin`, method: 'PUT', body: { pin: null } });
+            void act({ path: `/${profile.id}/pin`, method: "PUT", body: { pin: null } });
           },
         },
       ],
@@ -159,19 +159,19 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
   const handOver = () => {
     Alert.alert(
-      t('screens.householdProfiles.makeNameTheOwner', { name: profile.name }),
+      t("screens.householdProfiles.makeNameTheOwner", { name: profile.name }),
       t(
         profile.hasPin
-          ? 'screens.householdProfiles.theOwnerCanChangeTheAccount'
-          : 'screens.householdProfiles.nameBecomesTheOwnerWithoutAPin',
+          ? "screens.householdProfiles.theOwnerCanChangeTheAccount"
+          : "screens.householdProfiles.nameBecomesTheOwnerWithoutAPin",
         { name: profile.name },
       ),
       [
-        { text: t('common.cancel'), style: 'cancel' },
+        { text: t("common.cancel"), style: "cancel" },
         {
-          text: t('screens.householdProfiles.makeOwner'),
+          text: t("screens.householdProfiles.makeOwner"),
           onPress: () => {
-            void act({ path: `/${profile.id}/owner`, method: 'POST' });
+            void act({ path: `/${profile.id}/owner`, method: "POST" });
           },
         },
       ],
@@ -180,15 +180,15 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
   const remove = () => {
     Alert.alert(
-      t('common.removeName', { name: profile.name }),
-      t('screens.householdProfiles.everythingNameWatchedGoes', { name: profile.name }),
+      t("common.removeName", { name: profile.name }),
+      t("screens.householdProfiles.everythingNameWatchedGoes", { name: profile.name }),
       [
-        { text: t('common.cancel'), style: 'cancel' },
+        { text: t("common.cancel"), style: "cancel" },
         {
-          text: t('common.forget'),
-          style: 'destructive',
+          text: t("common.forget"),
+          style: "destructive",
           onPress: () => {
-            void act({ path: `/${profile.id}`, method: 'DELETE' }).then((isGone) => {
+            void act({ path: `/${profile.id}`, method: "DELETE" }).then((isGone) => {
               if (isGone) {
                 onGone();
               }
@@ -204,7 +204,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
       <View style={styles.head}>
         <Button
           tone="bare"
-          label={t('common.changePicture')}
+          label={t("common.changePicture")}
           onPress={() => {
             setIsEditing(true);
           }}
@@ -218,7 +218,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
       <AGroup>
         <AnAccountRow
           icon={ImagePlus}
-          says={t('common.changePicture')}
+          says={t("common.changePicture")}
           isBusy={isSending}
           onPress={() => {
             setIsEditing(true);
@@ -226,15 +226,15 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
         />
       </AGroup>
 
-      <AGroup title={t('common.name')}>
+      <AGroup title={t("common.name")}>
         <View style={styles.row}>
           <TextField
-            label={t('common.name')}
+            label={t("common.name")}
             value={name ?? profile.name}
             onValueChange={setName}
             onSubmit={keepName}
             onLeave={keepName}
-            placeholder={t('common.name')}
+            placeholder={t("common.name")}
             isLabelHidden
           />
         </View>
@@ -247,7 +247,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
             setColour(chosen);
             void act({
               path: `/${profile.id}`,
-              method: 'PATCH',
+              method: "PATCH",
               body: { name: profile.name, colour: chosen },
             }).then(() => {
               setColour(null);
@@ -256,13 +256,13 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
         />
       )}
 
-      <AGroup title={t('common.access')}>
+      <AGroup title={t("common.access")}>
         {profile.isOwner || !hasParentalControls ? null : (
           <AnAccountRow
             icon={ShieldCheck}
-            says={t('screens.householdProfiles.parentalControls')}
+            says={t("screens.householdProfiles.parentalControls")}
             onPress={() => {
-              onOpen('controls');
+              onOpen("controls");
             }}
           />
         )}
@@ -270,8 +270,8 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
           icon={Lock}
           says={
             profile.hasPin
-              ? t('screens.householdProfiles.changeThePin')
-              : t('screens.householdProfiles.setAPin')
+              ? t("screens.householdProfiles.changeThePin")
+              : t("screens.householdProfiles.setAPin")
           }
           onPress={() => {
             setIsLocking(true);
@@ -280,7 +280,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
         {profile.hasPin ? (
           <AnAccountRow
             icon={Unlock}
-            says={t('screens.householdProfiles.removeThePin')}
+            says={t("screens.householdProfiles.removeThePin")}
             onPress={unpin}
           />
         ) : null}
@@ -291,13 +291,13 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
           {profile.isKids ? null : (
             <AnAccountRow
               icon={Crown}
-              says={t('screens.householdProfiles.makeOwner')}
+              says={t("screens.householdProfiles.makeOwner")}
               onPress={handOver}
             />
           )}
           <AnAccountRow
             icon={Bin}
-            says={t('common.forgetName', { name: profile.name })}
+            says={t("common.forgetName", { name: profile.name })}
             isDestructive
             onPress={remove}
           />
@@ -307,7 +307,7 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
       {problem === null ? null : <Words tone="danger">{problem}</Words>}
 
       <AFaceEditor
-        key={isEditing ? 'open' : 'shut'}
+        key={isEditing ? "open" : "shut"}
         isOpen={isEditing}
         profile={profile}
         onClose={() => {
@@ -321,16 +321,16 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
 
       <APinSheet
         isOpen={isLocking}
-        title={t('screens.householdProfiles.pinForName', { name: profile.name })}
+        title={t("screens.householdProfiles.pinForName", { name: profile.name })}
         onClose={() => {
           setIsLocking(false);
         }}
-        onSet={(pin) => manage({ path: `/${profile.id}/pin`, method: 'PUT', body: { pin } })}
+        onSet={(pin) => manage({ path: `/${profile.id}/pin`, method: "PUT", body: { pin } })}
       />
     </>
   );
 };
 
-TheManagedProfile.displayName = 'TheManagedProfile';
+TheManagedProfile.displayName = "TheManagedProfile";
 
 export { TheManagedProfile };

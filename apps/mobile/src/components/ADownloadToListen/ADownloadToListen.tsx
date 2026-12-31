@@ -1,19 +1,19 @@
-import { Check, Download, Pause, RotateCcw } from '@keyline-icons/react-native';
-import { Alert } from 'react-native';
-import { describeKeptListening } from '@ValenceClient/downloads/describeKeptListening';
-import { keptListeningOf } from '@ValenceClient/downloads/keptListeningOf';
-import { standingOfKeptListening } from '@ValenceClient/downloads/standingOfKeptListening';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { waysToKeepMusic } from '@ValenceClient/downloads/waysToKeepMusic';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { ARoundAction } from '@ValenceMobile/components/ARoundAction/ARoundAction';
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import type { AudioQuality } from '@ValenceContracts/schemas/Music';
-import type { ADownloadToListenProps } from './ADownloadToListen.types';
-import { t } from '@ValenceI18n/t';
+import { Check, Download, Pause, RotateCcw } from "@keyline-icons/react-native";
+import { Alert } from "react-native";
+import { describeKeptListening } from "@ValenceClient/downloads/describeKeptListening";
+import { keptListeningOf } from "@ValenceClient/downloads/keptListeningOf";
+import { standingOfKeptListening } from "@ValenceClient/downloads/standingOfKeptListening";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { waysToKeepMusic } from "@ValenceClient/downloads/waysToKeepMusic";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import type { AudioQuality } from "@ValenceContracts/schemas/Music";
+import type { ADownloadToListenProps } from "./ADownloadToListen.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks which quality to download songs at, each with roughly how much room it takes.
@@ -24,19 +24,19 @@ import { t } from '@ValenceI18n/t';
  */
 const askWhichQuality = (
   title: string,
-  tracks: ADownloadToListenProps['tracks'],
+  tracks: ADownloadToListenProps["tracks"],
 ): Promise<AudioQuality | null> => {
   const ways = waysToKeepMusic(tracks);
 
   return new Promise((settle) => {
     showActionSheet(
       {
-        title: t('common.downloadTitle', { title }),
+        title: t("common.downloadTitle", { title }),
         options: [
           ...ways.map((way) =>
-            [way.label, way.bytes === null ? way.detail : formatBytes(way.bytes)].join(' · '),
+            [way.label, way.bytes === null ? way.detail : formatBytes(way.bytes)].join(" · "),
           ),
-          t('common.cancel'),
+          t("common.cancel"),
         ],
         cancelButtonIndex: ways.length,
       },
@@ -74,8 +74,8 @@ const ADownloadToListen = ({
   if (kept === undefined) {
     const download = () => {
       void (
-        kind === 'audiobook'
-          ? Promise.resolve<AudioQuality>('lossless')
+        kind === "audiobook"
+          ? Promise.resolve<AudioQuality>("lossless")
           : askWhichQuality(title, tracks)
       ).then(async (quality) => {
         if (quality !== null) {
@@ -85,10 +85,10 @@ const ADownloadToListen = ({
     };
 
     return isRound ? (
-      <ARoundAction icon={Download} says={t('common.download')} onPress={download} />
+      <ARoundAction icon={Download} says={t("common.download")} onPress={download} />
     ) : (
       <Button tone="quiet" icon={Download} onPress={download}>
-        {t('common.download')}
+        {t("common.download")}
       </Button>
     );
   }
@@ -98,25 +98,25 @@ const ADownloadToListen = ({
   );
 
   const icon =
-    description.next === 'remove' ? Check : description.next === 'pause' ? Pause : RotateCcw;
+    description.next === "remove" ? Check : description.next === "pause" ? Pause : RotateCcw;
   const change = () => {
-    if (description.next !== 'remove') {
-      void theKeptListening().pause(kind, id, description.next === 'pause');
+    if (description.next !== "remove") {
+      void theKeptListening().pause(kind, id, description.next === "pause");
 
       return;
     }
 
-    Alert.alert(t('common.removeTheDownloadOfTitle', { title }), t('common.itComesOffThisDevice'), [
-      { text: t('common.keepIt'), style: 'cancel' },
+    Alert.alert(t("common.removeTheDownloadOfTitle", { title }), t("common.itComesOffThisDevice"), [
+      { text: t("common.keepIt"), style: "cancel" },
       {
-        text: t('common.downloadItAgain'),
+        text: t("common.downloadItAgain"),
         onPress: () => {
-          void theKeptListening().keep(keptListeningOf(toKeep(kept.quality ?? 'lossless')));
+          void theKeptListening().keep(keptListeningOf(toKeep(kept.quality ?? "lossless")));
         },
       },
       {
-        text: t('common.removeTheDownload'),
-        style: 'destructive',
+        text: t("common.removeTheDownload"),
+        style: "destructive",
         onPress: () => {
           void theKeptListening().drop(kind, id);
         },
@@ -133,6 +133,6 @@ const ADownloadToListen = ({
   );
 };
 
-ADownloadToListen.displayName = 'ADownloadToListen';
+ADownloadToListen.displayName = "ADownloadToListen";
 
 export { ADownloadToListen };

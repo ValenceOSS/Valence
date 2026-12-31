@@ -1,4 +1,4 @@
-import type { PasswordResetAsk } from '@ValenceContracts/schemas/PasswordResetRequest';
+import type { PasswordResetAsk } from "@ValenceContracts/schemas/PasswordResetRequest";
 
 const QUIET_MS = 60_000;
 

@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { PermissionsReadSchema } from './Permission';
+import { z } from "zod";
+import { PermissionsReadSchema } from "./Permission";
 
 const ApiKeySchema = z.object({
   id: z.string(),

@@ -1,26 +1,26 @@
-import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { ClockPlus } from '@keyline-icons/react-native';
-import { hoursInWords } from '@ValenceCore/functions/hoursInWords';
-import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
-import type { MoreTime } from '@ValenceContracts/schemas/ScreenTime';
-import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { ADurationWheels } from '@ValenceMobile/components/ADurationWheels/ADurationWheels';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ATodaysScreenTimeProps } from './ATodaysScreenTime.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import { ClockPlus } from "@keyline-icons/react-native";
+import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
+import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
+import type { MoreTime } from "@ValenceContracts/schemas/ScreenTime";
+import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
+import { ADurationWheels } from "@ValenceMobile/components/ADurationWheels/ADurationWheels";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ATodaysScreenTimeProps } from "./ATodaysScreenTime.types";
+import { t } from "@ValenceI18n/t";
 
 const FIRST_MORE = 15;
 
 const styles = StyleSheet.create({
   asking: { gap: 12, paddingBottom: 12 },
-  bar: { borderRadius: 4, height: 8, overflow: 'hidden' },
-  figure: { alignItems: 'baseline', columnGap: 6, flexDirection: 'row', flexWrap: 'wrap' },
-  fill: { borderRadius: 4, height: '100%' },
+  bar: { borderRadius: 4, height: 8, overflow: "hidden" },
+  figure: { alignItems: "baseline", columnGap: 6, flexDirection: "row", flexWrap: "wrap" },
+  fill: { borderRadius: 4, height: "100%" },
   line: { height: StyleSheet.hairlineWidth },
   standing: { gap: 12, padding: 16 },
 });
@@ -49,14 +49,14 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
   const allowance = today.allowanceSeconds;
-  const isUp = today.state === 'up' || (today.leftSeconds !== null && today.leftSeconds === 0);
-  const isBedtime = today.state === 'bedtime' && today.bedtime !== null;
-  const title = t('phone.theScreenTime.addTimeForName', { name });
+  const isUp = today.state === "up" || (today.leftSeconds !== null && today.leftSeconds === 0);
+  const isBedtime = today.state === "bedtime" && today.bedtime !== null;
+  const title = t("phone.theScreenTime.addTimeForName", { name });
 
   const [isAsking, setIsAsking] = useState(false);
   const [more, setMore] = useState(FIRST_MORE);
 
-  const give = (minutes: MoreTime['minutes']) => {
+  const give = (minutes: MoreTime["minutes"]) => {
     setIsAsking(false);
     onGiveMore(minutes);
   };
@@ -71,8 +71,8 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
           <Words size="title">{spoken(today.usedSeconds)}</Words>
           <Words tone="muted">
             {allowance === null
-              ? t('phone.theScreenTime.usedToday')
-              : t('phone.theScreenTime.ofAllowance', { allowance: spoken(allowance) })}
+              ? t("phone.theScreenTime.usedToday")
+              : t("phone.theScreenTime.ofAllowance", { allowance: spoken(allowance) })}
           </Words>
         </View>
 
@@ -90,27 +90,27 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
           </View>
         )}
 
-        <Words size="small" tone={isUp && !isBedtime ? 'danger' : 'muted'}>
+        <Words size="small" tone={isUp && !isBedtime ? "danger" : "muted"}>
           {isBedtime && today.bedtime !== null
-            ? t('phone.theScreenTime.bedtimeUntil', { until: clockTimeOf(today.bedtime.until) })
+            ? t("phone.theScreenTime.bedtimeUntil", { until: clockTimeOf(today.bedtime.until) })
             : isUp
-              ? t('phone.theScreenTime.timeIsUpForToday')
+              ? t("phone.theScreenTime.timeIsUpForToday")
               : today.leftSeconds === null
-                ? t('phone.theScreenTime.noLimitToday')
-                : t('common.durationLeft', { timeLeft: spoken(today.leftSeconds) })}
+                ? t("phone.theScreenTime.noLimitToday")
+                : t("common.durationLeft", { timeLeft: spoken(today.leftSeconds) })}
         </Words>
       </View>
 
       <View
         style={[
           styles.line,
-          { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.1)' : colours.border },
+          { backgroundColor: isDark ? "rgba(255, 255, 255, 0.1)" : colours.border },
         ]}
       />
 
       <AnAccountRow
         icon={ClockPlus}
-        says={t('phone.theScreenTime.addTime')}
+        says={t("phone.theScreenTime.addTime")}
         onPress={() => {
           if (giving === null) {
             setIsAsking(true);
@@ -135,7 +135,7 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
               give(more);
             }}
           >
-            {t('phone.theScreenTime.addSomeTime', { time: spoken(more * 60) })}
+            {t("phone.theScreenTime.addSomeTime", { time: spoken(more * 60) })}
           </Button>
         </View>
       </ABottomSheet>
@@ -143,6 +143,6 @@ const ATodaysScreenTime = ({ name, today, giving, onGiveMore }: ATodaysScreenTim
   );
 };
 
-ATodaysScreenTime.displayName = 'ATodaysScreenTime';
+ATodaysScreenTime.displayName = "ATodaysScreenTime";
 
 export { ATodaysScreenTime };

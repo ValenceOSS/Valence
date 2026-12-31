@@ -1,12 +1,12 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { saveRoleStreamLimit } from './saveRoleStreamLimit';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { saveRoleStreamLimit } from "./saveRoleStreamLimit";
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('saveRoleStreamLimit', () => {
-  it('sends the limit to the role’s address', async () => {
+describe("saveRoleStreamLimit", () => {
+  it("sends the limit to the role’s address", async () => {
     const limit = {
       maxBitrateKbps: 4000,
       maxStreams: null,
@@ -17,20 +17,20 @@ describe('saveRoleStreamLimit', () => {
       Promise.resolve(new Response(JSON.stringify(limit))),
     );
 
-    vi.stubGlobal('fetch', fetch);
+    vi.stubGlobal("fetch", fetch);
 
-    await expect(saveRoleStreamLimit('kids', limit)).resolves.toEqual(limit);
-    expect(fetch.mock.calls[0]?.[0]).toBe('/api/admin/roles/kids/stream-limit');
+    await expect(saveRoleStreamLimit("kids", limit)).resolves.toEqual(limit);
+    expect(fetch.mock.calls[0]?.[0]).toBe("/api/admin/roles/kids/stream-limit");
   });
 
-  it('answers nothing where it could not be saved', async () => {
+  it("answers nothing where it could not be saved", async () => {
     vi.stubGlobal(
-      'fetch',
-      vi.fn(() => Promise.resolve(new Response('{}', { status: 403 }))),
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response("{}", { status: 403 }))),
     );
 
     await expect(
-      saveRoleStreamLimit('kids', {
+      saveRoleStreamLimit("kids", {
         maxBitrateKbps: null,
         maxStreams: null,
         maxQuality: null,

@@ -1,19 +1,19 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { Bin as BinIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { CODEC_NAMES } from '@ValenceCore/functions/renditionLabel';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import { QUALITY_STEPS } from '@ValenceContracts/schemas/QualityStep';
-import { PRE_TRANSCODE_QUALITIES } from '@ValenceContracts/schemas/PreTranscoding';
-import { REENCODE_CODECS, REENCODE_CONTAINERS } from '@ValenceContracts/schemas/Reencode';
-import { readBitrate } from '@ValenceScreens/admin/readBitrate';
-import { t } from '@ValenceI18n/t';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { DraftRung, LadderTableProps } from './LadderTable.types';
+import { useEffect, useMemo, useRef } from "react";
+import { Bin as BinIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { CODEC_NAMES } from "@ValenceCore/functions/renditionLabel";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
+import { PRE_TRANSCODE_QUALITIES } from "@ValenceContracts/schemas/PreTranscoding";
+import { REENCODE_CODECS, REENCODE_CONTAINERS } from "@ValenceContracts/schemas/Reencode";
+import { readBitrate } from "@ValenceScreens/admin/readBitrate";
+import { t } from "@ValenceI18n/t";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { DraftRung, LadderTableProps } from "./LadderTable.types";
 
 const QUALITY_CHOICES = PRE_TRANSCODE_QUALITIES.map((id) => ({
   id,
@@ -50,7 +50,7 @@ const LIMITS_KBPS = [
  * @returns The bitrate in words, like "4.5 Mb/s".
  */
 const mbps = (kbps: number): string =>
-  t('screens.adminArea.ladderTable.megabitsASecond', {
+  t("screens.adminArea.ladderTable.megabitsASecond", {
     megabits: (kbps / 1000).toLocaleString(undefined, { maximumFractionDigits: 2 }),
   });
 
@@ -63,7 +63,7 @@ const mbps = (kbps: number): string =>
 const chosenLimitOf = (bitrate: string): string => {
   const reading = readBitrate(bitrate);
 
-  return reading.kind === 'kbps' ? String(reading.kbps) : 'auto';
+  return reading.kind === "kbps" ? String(reading.kbps) : "auto";
 };
 
 /**
@@ -83,16 +83,16 @@ const limitChoices = (current: string, quality: string) => {
   }));
   const reading = readBitrate(current);
   const extra =
-    reading.kind === 'kbps' && !presets.some((one) => one.id === String(reading.kbps))
+    reading.kind === "kbps" && !presets.some((one) => one.id === String(reading.kbps))
       ? [{ id: String(reading.kbps), label: mbps(reading.kbps) }]
       : [];
 
   return [
     {
-      id: 'auto',
+      id: "auto",
       label: Number.isFinite(automatic)
-        ? t('screens.adminArea.ladderTable.automaticAt', { bitrate: mbps(automatic) })
-        : t('common.automatic'),
+        ? t("screens.adminArea.ladderTable.automaticAt", { bitrate: mbps(automatic) })
+        : t("common.automatic"),
     },
     ...[...extra, ...presets].sort((a, b) => Number(b.id) - Number(a.id)),
   ];
@@ -128,19 +128,19 @@ const LadderTable = ({
   const columns = useMemo<DataTableColumn<DraftRung>[]>(
     () => [
       {
-        id: 'quality',
-        header: t('common.quality'),
+        id: "quality",
+        header: t("common.quality"),
         enableSorting: false,
         cell: ({ row }) => (
           <Select
-            aria-label={t('common.quality')}
+            aria-label={t("common.quality")}
             size="sm"
             value={row.original.target.quality}
             onValueChange={(next) => {
               if (next !== null) {
                 ((id) => {
                   told.current.onChange(row.original.id, {
-                    quality: PRE_TRANSCODE_QUALITIES.find((one) => one === id) ?? '1080p',
+                    quality: PRE_TRANSCODE_QUALITIES.find((one) => one === id) ?? "1080p",
                   });
                 })(next);
               }
@@ -155,20 +155,20 @@ const LadderTable = ({
         ),
       },
       {
-        id: 'codec',
+        id: "codec",
         meta: { lineBefore: true },
-        header: t('screens.reencodeDialog.codec'),
+        header: t("screens.reencodeDialog.codec"),
         enableSorting: false,
         cell: ({ row }) => (
           <Select
-            aria-label={t('screens.reencodeDialog.codec')}
+            aria-label={t("screens.reencodeDialog.codec")}
             size="sm"
             value={row.original.target.videoCodec}
             onValueChange={(next) => {
               if (next !== null) {
                 ((id) => {
                   told.current.onChange(row.original.id, {
-                    videoCodec: REENCODE_CODECS.find((one) => one === id) ?? 'h264',
+                    videoCodec: REENCODE_CODECS.find((one) => one === id) ?? "h264",
                   });
                 })(next);
               }
@@ -183,20 +183,20 @@ const LadderTable = ({
         ),
       },
       {
-        id: 'container',
+        id: "container",
         meta: { lineBefore: true },
-        header: t('screens.adminArea.preTranscodingCard.container'),
+        header: t("screens.adminArea.preTranscodingCard.container"),
         enableSorting: false,
         cell: ({ row }) => (
           <Select
-            aria-label={t('screens.adminArea.preTranscodingCard.container')}
+            aria-label={t("screens.adminArea.preTranscodingCard.container")}
             size="sm"
             value={row.original.target.container}
             onValueChange={(next) => {
               if (next !== null) {
                 ((id) => {
                   told.current.onChange(row.original.id, {
-                    container: REENCODE_CONTAINERS.find((one) => one === id) ?? 'mp4',
+                    container: REENCODE_CONTAINERS.find((one) => one === id) ?? "mp4",
                   });
                 })(next);
               }
@@ -211,19 +211,19 @@ const LadderTable = ({
         ),
       },
       {
-        id: 'ceiling',
+        id: "ceiling",
         meta: { lineBefore: true },
-        header: t('screens.adminArea.preTranscodingCard.bitrateCeiling'),
+        header: t("screens.adminArea.preTranscodingCard.bitrateCeiling"),
         enableSorting: false,
         cell: ({ row }) => (
           <Select
-            aria-label={t('screens.adminArea.preTranscodingCard.bitrateCeiling')}
+            aria-label={t("screens.adminArea.preTranscodingCard.bitrateCeiling")}
             size="sm"
             value={chosenLimitOf(row.original.bitrate)}
             onValueChange={(next) => {
               if (next !== null) {
                 ((id) => {
-                  told.current.onBitrateChange(row.original.id, id === 'auto' ? '' : id);
+                  told.current.onBitrateChange(row.original.id, id === "auto" ? "" : id);
                 })(next);
               }
             }}
@@ -237,8 +237,8 @@ const LadderTable = ({
         ),
       },
       {
-        id: 'progress',
-        header: t('screens.adminArea.preTranscodingCard.copiesMade'),
+        id: "progress",
+        header: t("screens.adminArea.preTranscodingCard.copiesMade"),
         enableSorting: false,
         cell: ({ row }) => {
           const { progress, replacesOriginal } = row.original;
@@ -246,7 +246,7 @@ const LadderTable = ({
           return progress === null ? (
             replacesOriginal ? (
               <Badge size="sm" tone="warning">
-                {t('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
+                {t("screens.adminArea.preTranscodingCard.replacesTheOriginal")}
               </Badge>
             ) : (
               <span className="text-muted">—</span>
@@ -255,11 +255,11 @@ const LadderTable = ({
             <span className="flex flex-col items-start gap-1 whitespace-nowrap tabular-nums">
               {replacesOriginal ? (
                 <Badge size="sm" tone="warning">
-                  {t('screens.adminArea.preTranscodingCard.replacesTheOriginal')}
+                  {t("screens.adminArea.preTranscodingCard.replacesTheOriginal")}
                 </Badge>
               ) : null}
               <span className="text-text">
-                {t('screens.adminArea.preTranscodingCard.madeOfAll', {
+                {t("screens.adminArea.preTranscodingCard.madeOfAll", {
                   made: progress.copiesMade.toString(),
                   all: (progress.copiesMade + progress.stillNeeded).toString(),
                 })}
@@ -272,8 +272,8 @@ const LadderTable = ({
         },
       },
       {
-        id: 'remove',
-        header: '',
+        id: "remove",
+        header: "",
         enableSorting: false,
         meta: { end: true },
         cell: ({ row }) => (
@@ -281,7 +281,7 @@ const LadderTable = ({
             variant="ghost"
             size="sm"
             icon={BinIcon}
-            label={t('screens.adminArea.preTranscodingCard.removeTheQualityRung', {
+            label={t("screens.adminArea.preTranscodingCard.removeTheQualityRung", {
               quality: qualityNameOf(row.original),
             })}
             disabled={rungs.length <= 1}
@@ -297,7 +297,7 @@ const LadderTable = ({
 
   return (
     <DataTable
-      label={t('screens.adminArea.preTranscodingCard.theLadder')}
+      label={t("screens.adminArea.preTranscodingCard.theLadder")}
       height="compact"
       columns={columns}
       rows={[...rungs]}
@@ -308,6 +308,6 @@ const LadderTable = ({
   );
 };
 
-LadderTable.displayName = 'LadderTable';
+LadderTable.displayName = "LadderTable";
 
 export { LadderTable };

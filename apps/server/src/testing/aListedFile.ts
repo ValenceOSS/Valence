@@ -1,4 +1,4 @@
-import type { ListedFile } from '@ValenceServer/metadata/listedTitlesOf';
+import type { ListedFile } from "@ValenceServer/metadata/listedTitlesOf";
 
 /**
  * A file of a library as the titles list reads it, a film of one 1080p file unless told otherwise.
@@ -9,28 +9,28 @@ import type { ListedFile } from '@ValenceServer/metadata/listedTitlesOf';
  */
 const aListedFile = (
   id: string,
-  change: Partial<Omit<ListedFile, 'summary'>> & { summary?: Partial<ListedFile['summary']> } = {},
+  change: Partial<Omit<ListedFile, "summary">> & { summary?: Partial<ListedFile["summary"]> } = {},
 ): ListedFile => {
   const { summary, ...rest } = change;
 
   return {
     summary: {
       id,
-      libraryId: 'lib',
+      libraryId: "lib",
       title: id,
       year: 2020,
       durationSeconds: 6000,
       width: 1920,
       height: 1080,
-      videoCodec: 'h264',
-      videoRange: 'SDR',
-      audio: { codec: 'aac', channels: 2, isAtmos: false },
-      addedAt: '2026-01-01T00:00:00.000Z',
+      videoCodec: "h264",
+      videoRange: "SDR",
+      audio: { codec: "aac", channels: 2, isAtmos: false },
+      addedAt: "2026-01-01T00:00:00.000Z",
       hasPoster: true,
       hasBackdrop: true,
       hasLogo: false,
       seriesId: null,
-      externalId: '603',
+      externalId: "603",
       genres: [],
       ...summary,
     },

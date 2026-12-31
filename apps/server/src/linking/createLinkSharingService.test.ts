@@ -1,28 +1,28 @@
-import { describe, expect, it, vi } from 'vitest';
-import { twoLinkingServers } from '@ValenceServer/testing/twoLinkingServers';
-import { createLinkSharingService } from './createLinkSharingService';
-import { createMemoryLinkSharingStore } from './createMemoryLinkSharingStore';
-import { createPeerClaims } from './createPeerClaims';
-import type { PeerClient } from './createPeerClient';
-import type { LinkSharingService } from './LinkSharingService';
-import type { PeerItem } from './PeerItem';
+import { describe, expect, it, vi } from "vitest";
+import { twoLinkingServers } from "@ValenceServer/testing/twoLinkingServers";
+import { createLinkSharingService } from "./createLinkSharingService";
+import { createMemoryLinkSharingStore } from "./createMemoryLinkSharingStore";
+import { createPeerClaims } from "./createPeerClaims";
+import type { PeerClient } from "./createPeerClient";
+import type { LinkSharingService } from "./LinkSharingService";
+import type { PeerItem } from "./PeerItem";
 
-const FILMS = '00000000-0000-4000-8000-0000000000f1';
+const FILMS = "00000000-0000-4000-8000-0000000000f1";
 
-const MUSIC = '00000000-0000-4000-8000-0000000000e1';
+const MUSIC = "00000000-0000-4000-8000-0000000000e1";
 
-const ARRIVAL = '00000000-0000-4000-8000-000000000a01';
+const ARRIVAL = "00000000-0000-4000-8000-000000000a01";
 
-const ALIEN = '00000000-0000-4000-8000-000000000a02';
+const ALIEN = "00000000-0000-4000-8000-000000000a02";
 
 const ITEMS: readonly PeerItem[] = [
-  { id: ARRIVAL, title: 'Arrival', libraryId: FILMS, certificationAge: 12, isNeverRated: false },
-  { id: ALIEN, title: 'Alien', libraryId: FILMS, certificationAge: 18, isNeverRated: false },
+  { id: ARRIVAL, title: "Arrival", libraryId: FILMS, certificationAge: 12, isNeverRated: false },
+  { id: ALIEN, title: "Alien", libraryId: FILMS, certificationAge: 18, isNeverRated: false },
 ];
 
 const LIBRARIES = [
-  { id: FILMS, name: 'Films', kind: 'movies' },
-  { id: MUSIC, name: 'Music', kind: 'music' },
+  { id: FILMS, name: "Films", kind: "movies" },
+  { id: MUSIC, name: "Music", kind: "music" },
 ] as const;
 
 /**
@@ -50,41 +50,41 @@ const twoSharingServers = async (limits?: {
 
   const claims = createPeerClaims();
   const asking = (address: string, path: string, token: string) =>
-    at.get(address)?.admit({ method: 'GET', path, authorization: `Bearer ${token}` });
+    at.get(address)?.admit({ method: "GET", path, authorization: `Bearer ${token}` });
 
   const peers: PeerClient = {
     identityAt: () => Promise.resolve(null),
-    pair: () => Promise.resolve({ kind: 'unreachable' }),
-    pairingState: () => Promise.resolve({ kind: 'unreachable' }),
+    pair: () => Promise.resolve({ kind: "unreachable" }),
+    pairingState: () => Promise.resolve({ kind: "unreachable" }),
     tellUnlinked: () => Promise.resolve(false),
     tellChanged: () => Promise.resolve(false),
     pictureAt: () => Promise.resolve(null),
     libraries: async (address, token) => {
-      const admitted = await asking(address, '/api/federation/v1/libraries', token);
+      const admitted = await asking(address, "/api/federation/v1/libraries", token);
 
-      return admitted?.kind === 'admitted'
+      return admitted?.kind === "admitted"
         ? {
-            kind: 'answered',
+            kind: "answered",
             answer: {
               libraries: (await at.get(address)?.sharedWith(admitted.serverId)) ?? [],
               allowsDownloads: admitted.sharing?.allowsDownloads ?? false,
               takesRequests: admitted.sharing?.takesTheirRequests ?? false,
             },
           }
-        : { kind: 'refused', code: admitted?.kind === 'refused' ? admitted.code : '404' };
+        : { kind: "refused", code: admitted?.kind === "refused" ? admitted.code : "404" };
     },
     activity: async (address, token) => {
-      const admitted = await asking(address, '/api/federation/v1/activity', token);
+      const admitted = await asking(address, "/api/federation/v1/activity", token);
       const entries =
-        admitted?.kind === 'admitted'
+        admitted?.kind === "admitted"
           ? await at.get(address)?.activityFor(admitted.serverId)
           : null;
 
       return entries === null || entries === undefined
-        ? { kind: 'refused', code: 'error.linking.thatServerDoesNotShowItsRecord' }
-        : { kind: 'answered', answer: entries };
+        ? { kind: "refused", code: "error.linking.thatServerDoesNotShowItsRecord" }
+        : { kind: "answered", answer: entries };
     },
-    catalogue: () => Promise.resolve({ kind: 'unreachable' }),
+    catalogue: () => Promise.resolve({ kind: "unreachable" }),
     passThrough: () => Promise.resolve(null),
   };
 
@@ -98,7 +98,7 @@ const twoSharingServers = async (limits?: {
     sharing: { ...animePeople, hasRoomFor },
     libraries: () => Promise.resolve([...LIBRARIES]),
     subjectOf: ({ kind, id }) =>
-      Promise.resolve(kind === 'item' ? (ITEMS.find((item) => item.id === id) ?? null) : null),
+      Promise.resolve(kind === "item" ? (ITEMS.find((item) => item.id === id) ?? null) : null),
     claims,
     peers,
     warn: (message) => warned.push(message),
@@ -115,7 +115,7 @@ const twoSharingServers = async (limits?: {
     peers,
   });
 
-  at.set('https://anime.example', animeSharing);
+  at.set("https://anime.example", animeSharing);
 
   /**
    * What Anime makes of Films asking for something.
@@ -127,7 +127,7 @@ const twoSharingServers = async (limits?: {
   const filmsAsks = async (
     path: string,
     person?: { profileId: string; name: string },
-    method = 'GET',
+    method = "GET",
   ) => {
     const asking = { method, route: path };
     const signed =
@@ -138,7 +138,7 @@ const twoSharingServers = async (limits?: {
     return animeSharing.admit({
       method,
       path: `/api/federation/v1${path}`,
-      authorization: `Bearer ${signed?.token ?? ''}`,
+      authorization: `Bearer ${signed?.token ?? ""}`,
     });
   };
 
@@ -154,34 +154,34 @@ const twoSharingServers = async (limits?: {
   };
 };
 
-describe('createLinkSharingService', () => {
-  it('passes the pairing routes through, and refuses anything not signed by a linked server', async () => {
+describe("createLinkSharingService", () => {
+  it("passes the pairing routes through, and refuses anything not signed by a linked server", async () => {
     const { animeSharing } = await twoSharingServers();
 
     expect(
       await animeSharing.admit({
-        method: 'POST',
-        path: '/api/federation/v1/pair',
+        method: "POST",
+        path: "/api/federation/v1/pair",
         authorization: undefined,
       }),
-    ).toEqual({ kind: 'pairing' });
+    ).toEqual({ kind: "pairing" });
     expect(
       await animeSharing.admit({
-        method: 'GET',
-        path: '/api/federation/v1/libraries',
-        authorization: 'Bearer not-a-token',
+        method: "GET",
+        path: "/api/federation/v1/libraries",
+        authorization: "Bearer not-a-token",
       }),
-    ).toEqual({ kind: 'refused', status: 401, code: 'error.linking.notSignedByALinkedServer' });
+    ).toEqual({ kind: "refused", status: 401, code: "error.linking.notSignedByALinkedServer" });
   });
 
-  it('shares nothing until its admin chooses, then only the libraries chosen', async () => {
+  it("shares nothing until its admin chooses, then only the libraries chosen", async () => {
     const { animeSharing, filmsSharing, filmsAtAnime, animeAtFilms, filmsAsks } =
       await twoSharingServers();
 
-    expect(await filmsAsks('/libraries')).toMatchObject({
-      kind: 'admitted',
+    expect(await filmsAsks("/libraries")).toMatchObject({
+      kind: "admitted",
       serverId: filmsAtAnime,
-      action: 'libraries',
+      action: "libraries",
     });
     expect(await animeSharing.sharedWith(filmsAtAnime)).toEqual([]);
 
@@ -193,41 +193,41 @@ describe('createLinkSharingService', () => {
     });
   });
 
-  it('reads only a shared library’s catalogue', async () => {
+  it("reads only a shared library’s catalogue", async () => {
     const { animeSharing, filmsAtAnime, filmsAsks } = await twoSharingServers();
 
     await animeSharing.changeSharing(filmsAtAnime, { libraryIds: [FILMS] });
 
     expect(await filmsAsks(`/catalogue/${FILMS}`)).toMatchObject({
-      kind: 'admitted',
+      kind: "admitted",
       libraryId: FILMS,
     });
-    expect(await filmsAsks(`/catalogue/${MUSIC}`)).toMatchObject({ kind: 'refused', status: 403 });
+    expect(await filmsAsks(`/catalogue/${MUSIC}`)).toMatchObject({ kind: "refused", status: 403 });
   });
 
-  it('reaches a session only where the asking server started it, naming what it plays', async () => {
+  it("reaches a session only where the asking server started it, naming what it plays", async () => {
     const { filmsAtAnime, filmsAsks, claims } = await twoSharingServers();
 
-    expect(await filmsAsks('/api/playback/session/one/index.m3u8')).toMatchObject({
-      kind: 'refused',
+    expect(await filmsAsks("/api/playback/session/one/index.m3u8")).toMatchObject({
+      kind: "refused",
       status: 403,
     });
 
-    claims.claim('session', 'one', filmsAtAnime, { mediaId: ARRIVAL, title: 'Arrival' });
+    claims.claim("session", "one", filmsAtAnime, { mediaId: ARRIVAL, title: "Arrival" });
 
-    expect(await filmsAsks('/api/playback/session/one/index.m3u8')).toMatchObject({
-      kind: 'admitted',
-      inner: '/api/playback/session/one/index.m3u8',
-      title: { mediaId: ARRIVAL, title: 'Arrival' },
+    expect(await filmsAsks("/api/playback/session/one/index.m3u8")).toMatchObject({
+      kind: "admitted",
+      inner: "/api/playback/session/one/index.m3u8",
+      title: { mediaId: ARRIVAL, title: "Arrival" },
     });
   });
 
-  it('stops a session’s direct ticket once the title it plays is no longer shared', async () => {
+  it("stops a session’s direct ticket once the title it plays is no longer shared", async () => {
     const { animeSharing, filmsAtAnime, claims } = await twoSharingServers();
-    const ticketed = { serverId: filmsAtAnime, isWhole: false, subjectId: 'one' };
+    const ticketed = { serverId: filmsAtAnime, isWhole: false, subjectId: "one" };
 
     await animeSharing.changeSharing(filmsAtAnime, { libraryIds: [FILMS] });
-    claims.claim('session', 'one', filmsAtAnime, { mediaId: ARRIVAL, title: 'Arrival' });
+    claims.claim("session", "one", filmsAtAnime, { mediaId: ARRIVAL, title: "Arrival" });
 
     expect(await animeSharing.stillReaches(ticketed)).toBe(true);
 
@@ -236,204 +236,204 @@ describe('createLinkSharingService', () => {
     expect(await animeSharing.stillReaches(ticketed)).toBe(false);
   });
 
-  it('refuses the other server its record where its admin does not show it', async () => {
+  it("refuses the other server its record where its admin does not show it", async () => {
     const { animeSharing, filmsAtAnime, filmsAsks } = await twoSharingServers();
 
-    expect(await filmsAsks('/activity')).toEqual({
-      kind: 'refused',
+    expect(await filmsAsks("/activity")).toEqual({
+      kind: "refused",
       status: 403,
-      code: 'error.linking.thatServerDoesNotShowItsRecord',
+      code: "error.linking.thatServerDoesNotShowItsRecord",
     });
 
     await animeSharing.changeSharing(filmsAtAnime, { showsActivity: true });
 
-    expect((await filmsAsks('/activity')).kind).toBe('admitted');
+    expect((await filmsAsks("/activity")).kind).toBe("admitted");
   });
 
-  it('refuses a route it does not name, and says so where an admin will see it', async () => {
+  it("refuses a route it does not name, and says so where an admin will see it", async () => {
     const { filmsAsks, warned } = await twoSharingServers();
 
-    expect(await filmsAsks('/accounts')).toEqual({
-      kind: 'refused',
+    expect(await filmsAsks("/accounts")).toEqual({
+      kind: "refused",
       status: 403,
-      code: 'error.linking.thatIsNotSharedWithYourServer',
+      code: "error.linking.thatIsNotSharedWithYourServer",
     });
-    expect(warned).toEqual([expect.stringContaining('/api/federation/v1/accounts')]);
+    expect(warned).toEqual([expect.stringContaining("/api/federation/v1/accounts")]);
   });
 
-  it('reaches a title only in a shared library and within the age, and keeps a record of each', async () => {
+  it("reaches a title only in a shared library and within the age, and keeps a record of each", async () => {
     const { animeSharing, filmsAtAnime, filmsAsks } = await twoSharingServers();
-    const sam = { profileId: 'sam', name: 'Sam' };
+    const sam = { profileId: "sam", name: "Sam" };
 
-    expect((await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, sam)).kind).toBe('refused');
+    expect((await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, sam)).kind).toBe("refused");
 
     await animeSharing.changeSharing(filmsAtAnime, { libraryIds: [FILMS], maximumAge: 15 });
 
-    expect((await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, sam)).kind).toBe('admitted');
-    expect((await filmsAsks(`/api/media/${ALIEN}/image/poster`, sam)).kind).toBe('refused');
-    expect((await filmsAsks(`/api/media/${MUSIC}/image/poster`, sam)).kind).toBe('refused');
+    expect((await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, sam)).kind).toBe("admitted");
+    expect((await filmsAsks(`/api/media/${ALIEN}/image/poster`, sam)).kind).toBe("refused");
+    expect((await filmsAsks(`/api/media/${MUSIC}/image/poster`, sam)).kind).toBe("refused");
 
     const record = await animeSharing.activity(filmsAtAnime);
 
     expect(record?.map((entry) => [entry.mediaTitle, entry.outcome, entry.personName])).toEqual([
-      [null, 'notShared', 'Sam'],
-      ['Alien', 'aboveTheAge', 'Sam'],
-      ['Arrival', 'allowed', 'Sam'],
-      ['Arrival', 'notShared', 'Sam'],
+      [null, "notShared", "Sam"],
+      ["Alien", "aboveTheAge", "Sam"],
+      ["Arrival", "allowed", "Sam"],
+      ["Arrival", "notShared", "Sam"],
     ]);
   });
 
-  it('lets the other server’s people find subtitles for a shared title only while its admin allows', async () => {
+  it("lets the other server’s people find subtitles for a shared title only while its admin allows", async () => {
     const { animeSharing, filmsAtAnime, filmsAsks } = await twoSharingServers();
-    const sam = { profileId: 'sam', name: 'Sam' };
+    const sam = { profileId: "sam", name: "Sam" };
 
     await animeSharing.changeSharing(filmsAtAnime, { libraryIds: [FILMS] });
 
     expect(await filmsAsks(`/api/media/${ARRIVAL}/subtitles/finding`, sam)).toMatchObject({
-      kind: 'admitted',
-      action: 'subtitles',
+      kind: "admitted",
+      action: "subtitles",
     });
-    expect((await filmsAsks(`/api/media/${ARRIVAL}/subtitles/found`, sam, 'POST')).kind).toBe(
-      'admitted',
+    expect((await filmsAsks(`/api/media/${ARRIVAL}/subtitles/found`, sam, "POST")).kind).toBe(
+      "admitted",
     );
 
     await animeSharing.changeSharing(filmsAtAnime, { findsTheirSubtitles: false });
 
-    expect(await filmsAsks(`/api/media/${ARRIVAL}/subtitles/found`, sam, 'POST')).toEqual({
-      kind: 'refused',
+    expect(await filmsAsks(`/api/media/${ARRIVAL}/subtitles/found`, sam, "POST")).toEqual({
+      kind: "refused",
       status: 403,
-      code: 'error.linking.yourServerMayNotFindSubtitlesHere',
+      code: "error.linking.yourServerMayNotFindSubtitlesHere",
     });
-    expect((await filmsAsks(`/api/media/${ARRIVAL}/subtitles`, sam)).kind).toBe('admitted');
+    expect((await filmsAsks(`/api/media/${ARRIVAL}/subtitles`, sam)).kind).toBe("admitted");
     expect(await animeSharing.activity(filmsAtAnime)).toContainEqual(
-      expect.objectContaining({ action: 'subtitles', outcome: 'notShared' }),
+      expect.objectContaining({ action: "subtitles", outcome: "notShared" }),
     );
   });
 
-  it('turns away a person its admin blocked, and only them', async () => {
+  it("turns away a person its admin blocked, and only them", async () => {
     const { animeSharing, filmsAtAnime, filmsAsks } = await twoSharingServers();
 
     await animeSharing.changeSharing(filmsAtAnime, { libraryIds: [FILMS] });
-    await filmsAsks('/libraries', { profileId: 'sam', name: 'Sam' });
+    await filmsAsks("/libraries", { profileId: "sam", name: "Sam" });
 
     const [sam] = (await animeSharing.people(filmsAtAnime)) ?? [];
 
-    expect(sam?.name).toBe('Sam');
+    expect(sam?.name).toBe("Sam");
 
-    await animeSharing.block(filmsAtAnime, sam?.id ?? '', true);
+    await animeSharing.block(filmsAtAnime, sam?.id ?? "", true);
 
     expect(
-      await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, { profileId: 'sam', name: 'Sam' }),
+      await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, { profileId: "sam", name: "Sam" }),
     ).toEqual({
-      kind: 'refused',
+      kind: "refused",
       status: 403,
-      code: 'error.linking.thisPersonMayNotWatchFromHere',
+      code: "error.linking.thisPersonMayNotWatchFromHere",
     });
     expect(
-      (await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, { profileId: 'kai', name: 'Kai' }))
+      (await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, { profileId: "kai", name: "Kai" }))
         .kind,
-    ).toBe('admitted');
+    ).toBe("admitted");
 
-    await animeSharing.block(filmsAtAnime, sam?.id ?? '', false);
+    await animeSharing.block(filmsAtAnime, sam?.id ?? "", false);
 
     expect(
-      (await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, { profileId: 'sam', name: 'Sam' }))
+      (await filmsAsks(`/api/media/${ARRIVAL}/image/poster`, { profileId: "sam", name: "Sam" }))
         .kind,
-    ).toBe('admitted');
+    ).toBe("admitted");
   });
 
-  it('slows down a server, or one of its people, asking too often', async () => {
+  it("slows down a server, or one of its people, asking too often", async () => {
     const { filmsAsks } = await twoSharingServers({ perServer: 3, perPerson: 1 });
-    const sam = { profileId: 'sam', name: 'Sam' };
+    const sam = { profileId: "sam", name: "Sam" };
 
-    expect((await filmsAsks('/libraries', sam)).kind).toBe('admitted');
-    expect(await filmsAsks('/libraries', sam)).toMatchObject({ status: 429 });
-    expect((await filmsAsks('/libraries')).kind).toBe('admitted');
-    expect(await filmsAsks('/libraries')).toMatchObject({ status: 429 });
+    expect((await filmsAsks("/libraries", sam)).kind).toBe("admitted");
+    expect(await filmsAsks("/libraries", sam)).toMatchObject({ status: 429 });
+    expect((await filmsAsks("/libraries")).kind).toBe("admitted");
+    expect(await filmsAsks("/libraries")).toMatchObject({ status: 429 });
   });
 
-  it('counts the heartbeats of a session it started apart, so they never crowd out its stream', async () => {
+  it("counts the heartbeats of a session it started apart, so they never crowd out its stream", async () => {
     const { filmsAsks, filmsAtAnime, claims } = await twoSharingServers({
       perServer: 2,
       perPerson: 1,
     });
-    const sam = { profileId: 'sam', name: 'Sam' };
+    const sam = { profileId: "sam", name: "Sam" };
     const beat = (session: string) =>
-      filmsAsks(`/api/playback/session/${session}/heartbeat`, sam, 'POST');
+      filmsAsks(`/api/playback/session/${session}/heartbeat`, sam, "POST");
 
-    claims.claim('session', 'one', filmsAtAnime, { mediaId: ARRIVAL, title: 'Arrival' });
+    claims.claim("session", "one", filmsAtAnime, { mediaId: ARRIVAL, title: "Arrival" });
 
     const beats = [];
 
     for (let second = 0; second < 10; second += 1) {
-      beats.push((await beat('one')).kind);
+      beats.push((await beat("one")).kind);
     }
 
-    expect(beats.every((kind) => kind === 'admitted')).toBe(true);
-    expect((await filmsAsks('/api/playback/session/one/index.m3u8', sam)).kind).toBe('admitted');
-    expect(await beat('not-theirs')).toMatchObject({ status: 429 });
+    expect(beats.every((kind) => kind === "admitted")).toBe(true);
+    expect((await filmsAsks("/api/playback/session/one/index.m3u8", sam)).kind).toBe("admitted");
+    expect(await beat("not-theirs")).toMatchObject({ status: 429 });
   });
 
-  it('records nobody new once a server is over its rate, or has brought as many people as any house has', async () => {
+  it("records nobody new once a server is over its rate, or has brought as many people as any house has", async () => {
     const crowded = await twoSharingServers({ perServer: 100, perPerson: 100, people: 2 });
 
     await crowded.animeSharing.changeSharing(crowded.filmsAtAnime, { libraryIds: [FILMS] });
 
-    expect((await crowded.filmsAsks('/libraries', { profileId: 'sam', name: 'Sam' })).kind).toBe(
-      'admitted',
+    expect((await crowded.filmsAsks("/libraries", { profileId: "sam", name: "Sam" })).kind).toBe(
+      "admitted",
     );
-    expect((await crowded.filmsAsks('/libraries', { profileId: 'kai', name: 'Kai' })).kind).toBe(
-      'admitted',
+    expect((await crowded.filmsAsks("/libraries", { profileId: "kai", name: "Kai" })).kind).toBe(
+      "admitted",
     );
     expect(
-      await crowded.filmsAsks('/libraries', { profileId: 'someone-new', name: 'New' }),
+      await crowded.filmsAsks("/libraries", { profileId: "someone-new", name: "New" }),
     ).toMatchObject({ status: 429 });
-    expect((await crowded.filmsAsks('/libraries', { profileId: 'sam', name: 'Sam' })).kind).toBe(
-      'admitted',
+    expect((await crowded.filmsAsks("/libraries", { profileId: "sam", name: "Sam" })).kind).toBe(
+      "admitted",
     );
     expect(await crowded.animeSharing.people(crowded.filmsAtAnime)).toHaveLength(2);
 
     const busy = await twoSharingServers({ perServer: 1, perPerson: 100 });
 
-    await busy.filmsAsks('/libraries');
-    await busy.filmsAsks('/libraries', { profileId: 'flood', name: 'Flood' });
+    await busy.filmsAsks("/libraries");
+    await busy.filmsAsks("/libraries", { profileId: "flood", name: "Flood" });
 
     expect(await busy.animeSharing.people(busy.filmsAtAnime)).toEqual([]);
   });
 
-  it('asks whether there is room only for a person it has not seen before', async () => {
+  it("asks whether there is room only for a person it has not seen before", async () => {
     const { filmsAsks, hasRoomFor } = await twoSharingServers();
-    const sam = { profileId: 'sam', name: 'Sam' };
+    const sam = { profileId: "sam", name: "Sam" };
 
-    await filmsAsks('/libraries', sam);
-    await filmsAsks('/libraries', sam);
-    await filmsAsks('/libraries', sam);
+    await filmsAsks("/libraries", sam);
+    await filmsAsks("/libraries", sam);
+    await filmsAsks("/libraries", sam);
 
     expect(hasRoomFor).toHaveBeenCalledTimes(1);
 
-    await filmsAsks('/libraries', { profileId: 'kai', name: 'Kai' });
+    await filmsAsks("/libraries", { profileId: "kai", name: "Kai" });
 
     expect(hasRoomFor).toHaveBeenCalledTimes(2);
   });
 
-  it('sends a person’s name only where its admin lets names travel', async () => {
+  it("sends a person’s name only where its admin lets names travel", async () => {
     const { animeSharing, filmsSharing, filmsAtAnime, animeAtFilms, filmsAsks } =
       await twoSharingServers();
 
     await filmsSharing.changeSharing(animeAtFilms, { namesTravel: false });
-    await filmsAsks('/libraries', { profileId: 'sam', name: 'Sam' });
+    await filmsAsks("/libraries", { profileId: "sam", name: "Sam" });
 
     expect((await animeSharing.people(filmsAtAnime))?.[0]?.name).toBeNull();
   });
 
-  it('lets the other server read its record of their people only where its admin allows', async () => {
+  it("lets the other server read its record of their people only where its admin allows", async () => {
     const { animeSharing, filmsSharing, filmsAtAnime, animeAtFilms, filmsAsks } =
       await twoSharingServers();
 
-    await filmsAsks('/libraries', { profileId: 'sam', name: 'Sam' });
+    await filmsAsks("/libraries", { profileId: "sam", name: "Sam" });
 
     expect(await filmsSharing.theirActivity(animeAtFilms)).toEqual({
-      standing: 'notShown',
+      standing: "notShown",
       entries: [],
     });
 
@@ -441,32 +441,32 @@ describe('createLinkSharingService', () => {
 
     const theirs = await filmsSharing.theirActivity(animeAtFilms);
 
-    expect(theirs?.standing).toBe('shown');
-    expect(theirs?.entries.some((entry) => entry.personName === 'Sam')).toBe(true);
+    expect(theirs?.standing).toBe("shown");
+    expect(theirs?.entries.some((entry) => entry.personName === "Sam")).toBe(true);
   });
 
-  it('refuses to share a library it does not have, or with a server it does not know', async () => {
+  it("refuses to share a library it does not have, or with a server it does not know", async () => {
     const { animeSharing, filmsAtAnime } = await twoSharingServers();
 
     expect(
       await animeSharing.changeSharing(filmsAtAnime, {
-        libraryIds: ['00000000-0000-4000-8000-000000000000'],
+        libraryIds: ["00000000-0000-4000-8000-000000000000"],
       }),
-    ).toEqual({ kind: 'noSuchLibrary' });
+    ).toEqual({ kind: "noSuchLibrary" });
     expect(
-      await animeSharing.changeSharing('00000000-0000-4000-8000-000000000000', {
+      await animeSharing.changeSharing("00000000-0000-4000-8000-000000000000", {
         showsActivity: true,
       }),
-    ).toEqual({ kind: 'noSuchServer' });
-    expect(await animeSharing.people('00000000-0000-4000-8000-000000000000')).toBeNull();
-    expect(await animeSharing.theirLibraries('00000000-0000-4000-8000-000000000000')).toBeNull();
-    expect(await animeSharing.theirActivity('00000000-0000-4000-8000-000000000000')).toBeNull();
-    expect(await animeSharing.activity('00000000-0000-4000-8000-000000000000')).toBeNull();
+    ).toEqual({ kind: "noSuchServer" });
+    expect(await animeSharing.people("00000000-0000-4000-8000-000000000000")).toBeNull();
+    expect(await animeSharing.theirLibraries("00000000-0000-4000-8000-000000000000")).toBeNull();
+    expect(await animeSharing.theirActivity("00000000-0000-4000-8000-000000000000")).toBeNull();
+    expect(await animeSharing.activity("00000000-0000-4000-8000-000000000000")).toBeNull();
     expect(
       await animeSharing.askAs(
-        '00000000-0000-4000-8000-000000000000',
-        { profileId: 'sam', name: 'Sam' },
-        { method: 'GET', route: '/libraries' },
+        "00000000-0000-4000-8000-000000000000",
+        { profileId: "sam", name: "Sam" },
+        { method: "GET", route: "/libraries" },
       ),
     ).toBeNull();
   });

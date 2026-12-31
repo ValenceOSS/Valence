@@ -1,10 +1,10 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, { useAnimatedRef } from 'react-native-reanimated';
-import { THE_CARRIED } from '@ValenceMobile/carrying/THE_CARRIED';
-import { WAITS_FOR_DRAWING } from '@ValenceMobile/carrying/WAITS_FOR_DRAWING';
-import { useShowsHere } from '@ValenceMobile/carrying/useShowsHere';
-import type { ACarriedProps } from './ACarried.types';
+import { useLayoutEffect, useRef, useState } from "react";
+import { StyleSheet } from "react-native";
+import Animated, { useAnimatedRef } from "react-native-reanimated";
+import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
+import { WAITS_FOR_DRAWING } from "@ValenceMobile/carrying/WAITS_FOR_DRAWING";
+import { useShowsHere } from "@ValenceMobile/carrying/useShowsHere";
+import type { ACarriedProps } from "./ACarried.types";
 
 const styles = StyleSheet.create({
   hidden: { opacity: 0 },
@@ -91,6 +91,6 @@ const ACarried = ({ tag, draws, adds = null, isReady = true, children }: ACarrie
   );
 };
 
-ACarried.displayName = 'ACarried';
+ACarried.displayName = "ACarried";
 
 export { ACarried };

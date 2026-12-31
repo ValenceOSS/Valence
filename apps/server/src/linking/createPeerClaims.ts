@@ -1,4 +1,4 @@
-import type { PeerClaimKind } from './FederationReach';
+import type { PeerClaimKind } from "./FederationReach";
 
 type ClaimedTitle = { mediaId: string | null; title: string | null };
 
@@ -36,7 +36,7 @@ const createPeerClaims = (): PeerClaims => {
 
     countOf: (kind, serverId) =>
       [...claims.keys()].filter((key) => {
-        const [claimed, , server] = key.split('\n');
+        const [claimed, , server] = key.split("\n");
 
         return claimed === kind && server === serverId;
       }).length,

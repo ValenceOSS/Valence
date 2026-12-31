@@ -1,16 +1,16 @@
-import type { LogoCrop, LogoPainter } from './ProgrammeGuide.types';
+import type { LogoCrop, LogoPainter } from "./ProgrammeGuide.types";
 
 const LONGEST = 320;
 
 const painted = (width: number, height: number): LogoPainter | null => {
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
 
   canvas.width = width;
   canvas.height = height;
 
-  const context = canvas.getContext('2d');
+  const context = canvas.getContext("2d");
 
-  return context === null ? null : { context, toDataURL: () => canvas.toDataURL('image/png') };
+  return context === null ? null : { context, toDataURL: () => canvas.toDataURL("image/png") };
 };
 
 /**

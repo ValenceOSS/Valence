@@ -1,4 +1,4 @@
-import type { VideoPlayer, VideoSource } from 'expo-video';
+import type { VideoPlayer, VideoSource } from "expo-video";
 
 type AClipPlayer = {
   player: VideoPlayer;
@@ -14,7 +14,7 @@ type APreviewProps = ({ mediaId: string; hasBackdrop: boolean } | { clip: string
   onEnded?: () => void;
   onPlaying?: (isPlaying: boolean) => void;
   onClip?: (player: VideoPlayer | null) => void;
-  onFinding?: (finding: 'finding' | 'found' | 'none') => void;
+  onFinding?: (finding: "finding" | "found" | "none") => void;
 };
 
 export type { AClipPlayer, APreviewProps };

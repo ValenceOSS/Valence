@@ -1,9 +1,9 @@
-import { folderOf } from '@ValenceServer/arrEmulation/folderOf';
-import { imagesOf } from '@ValenceServer/arrEmulation/imagesOf';
-import { NEVER_ADDED } from '@ValenceServer/arrEmulation/NEVER_ADDED';
-import type { ArrImage } from '@ValenceServer/arrEmulation/imagesOf';
-import type { ArrTitle } from '@ValenceServer/arrEmulation/folderOf';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import { folderOf } from "@ValenceServer/arrEmulation/folderOf";
+import { imagesOf } from "@ValenceServer/arrEmulation/imagesOf";
+import { NEVER_ADDED } from "@ValenceServer/arrEmulation/NEVER_ADDED";
+import type { ArrImage } from "@ValenceServer/arrEmulation/imagesOf";
+import type { ArrTitle } from "@ValenceServer/arrEmulation/folderOf";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 type SonarrSeriesFacts = {
   tmdbId: number;
@@ -42,10 +42,10 @@ type SonarrSeries = {
   overview: string;
   titleSlug: string;
   images: ArrImage[];
-  status: 'continuing' | 'ended';
+  status: "continuing" | "ended";
   monitored: boolean;
   seasonFolder: boolean;
-  seriesType: 'standard';
+  seriesType: "standard";
   qualityProfileId: number;
   languageProfileId: number;
   rootFolderPath: string;
@@ -84,7 +84,7 @@ const countsOf = (onDisk: number, due: number, total: number): SonarrStatistics 
  */
 const sonarrSeriesOf = (facts: SonarrSeriesFacts): SonarrSeries => {
   const { tmdbId, tvdbId, title, isEnded, seasons, held, request, isHeld } = facts;
-  const isApproved = request?.approval === 'approved';
+  const isApproved = request?.approval === "approved";
   const folderName = folderOf(title);
   const numbers = [...new Set([...seasons.keys(), ...held.keys()])].sort((a, b) => a - b);
   const described = numbers.map((seasonNumber) => {
@@ -109,18 +109,18 @@ const sonarrSeriesOf = (facts: SonarrSeriesFacts): SonarrSeries => {
     tvdbId,
     tmdbId,
     year: title.year ?? 0,
-    overview: title.overview ?? '',
+    overview: title.overview ?? "",
     titleSlug: tmdbId.toString(),
     images: imagesOf(title.posterUrl),
-    status: isEnded ? 'ended' : 'continuing',
+    status: isEnded ? "ended" : "continuing",
     monitored: isApproved,
     seasonFolder: true,
-    seriesType: 'standard',
+    seriesType: "standard",
     qualityProfileId: facts.qualityProfileId,
     languageProfileId: 1,
     rootFolderPath: facts.rootFolderPath,
     folderName,
-    path: `${facts.rootFolderPath.replace(/\/+$/, '')}/${folderName}`,
+    path: `${facts.rootFolderPath.replace(/\/+$/, "")}/${folderName}`,
     tags: [],
     added: request?.createdAt ?? NEVER_ADDED,
     seasons: described,

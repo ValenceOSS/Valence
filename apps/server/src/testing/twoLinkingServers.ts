@@ -1,9 +1,9 @@
-import { createLinkService } from '@ValenceServer/linking/createLinkService';
-import { createMemoryLinkStore } from '@ValenceServer/linking/createMemoryLinkStore';
-import { someLinkSettings } from '@ValenceServer/testing/someLinkSettings';
-import type { LinkService } from '@ValenceServer/linking/LinkService';
-import type { LinkStore } from '@ValenceServer/linking/LinkStore';
-import type { PeerClient } from '@ValenceServer/linking/createPeerClient';
+import { createLinkService } from "@ValenceServer/linking/createLinkService";
+import { createMemoryLinkStore } from "@ValenceServer/linking/createMemoryLinkStore";
+import { someLinkSettings } from "@ValenceServer/testing/someLinkSettings";
+import type { LinkService } from "@ValenceServer/linking/LinkService";
+import type { LinkStore } from "@ValenceServer/linking/LinkStore";
+import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
 
 /**
  * A peer client that reaches whichever service answers at an address, without a network.
@@ -17,34 +17,34 @@ const reaching = (at: Map<string, LinkService>): PeerClient => ({
     const server = at.get(address);
 
     if (server === undefined) {
-      return { kind: 'unreachable' };
+      return { kind: "unreachable" };
     }
 
     const paired = await server.pair(request);
 
-    return paired.kind === 'paired'
-      ? { kind: 'answered', answer: paired.answer }
-      : { kind: 'refused', code: `error.linking.${paired.why}` };
+    return paired.kind === "paired"
+      ? { kind: "answered", answer: paired.answer }
+      : { kind: "refused", code: `error.linking.${paired.why}` };
   },
   pairingState: async (address, pairingId, token) => {
     const server = at.get(address);
 
     if (server === undefined) {
-      return { kind: 'unreachable' };
+      return { kind: "unreachable" };
     }
 
     const answer = await server.pairingState(pairingId, token);
 
     return answer === null
-      ? { kind: 'refused', code: 'error.linking.notSignedByALinkedServer' }
-      : { kind: 'answered', answer };
+      ? { kind: "refused", code: "error.linking.notSignedByALinkedServer" }
+      : { kind: "answered", answer };
   },
   tellUnlinked: async (address, token) => (await at.get(address)?.hearUnlinked(token)) ?? false,
   tellChanged: () => Promise.resolve(true),
   pictureAt: () => Promise.resolve(null),
-  libraries: () => Promise.resolve({ kind: 'unreachable' }),
-  activity: () => Promise.resolve({ kind: 'unreachable' }),
-  catalogue: () => Promise.resolve({ kind: 'unreachable' }),
+  libraries: () => Promise.resolve({ kind: "unreachable" }),
+  activity: () => Promise.resolve({ kind: "unreachable" }),
+  catalogue: () => Promise.resolve({ kind: "unreachable" }),
   passThrough: () => Promise.resolve(null),
 });
 
@@ -78,16 +78,16 @@ const twoLinkingServers = () => {
 
   const animeStore = createMemoryLinkStore();
   const filmsStore = createMemoryLinkStore();
-  const anime = add('https://anime.example', 'Anime', animeStore);
-  const films = add('https://films.example', 'Films', filmsStore);
+  const anime = add("https://anime.example", "Anime", animeStore);
+  const films = add("https://films.example", "Films", filmsStore);
 
   const link = async () => {
     const used = await films.useInvite((await anime.makeInvite()).invite);
-    const filmsAtAnime = (await anime.linking()).servers[0]?.id ?? '';
+    const filmsAtAnime = (await anime.linking()).servers[0]?.id ?? "";
 
     await anime.approve(filmsAtAnime);
 
-    const animeAtFilms = used.kind === 'used' ? used.server.id : '';
+    const animeAtFilms = used.kind === "used" ? used.server.id : "";
 
     await films.check(animeAtFilms);
 

@@ -1,15 +1,15 @@
-import { STREAMING_SERVICES } from '@ValenceCore/releases/STREAMING_SERVICES';
-import type { ReleaseSource } from '@ValenceContracts/schemas/ParsedRelease';
+import { STREAMING_SERVICES } from "@ValenceCore/releases/STREAMING_SERVICES";
+import type { ReleaseSource } from "@ValenceContracts/schemas/ParsedRelease";
 
 const SOURCES: readonly [RegExp, ReleaseSource][] = [
-  [/\b(bd|uhd)?remux\b/i, 'remux'],
-  [/\bblu-?ray\b|\bblu ray\b|\bbd(rip|25|50|mv)?\b|\bbrrip\b|\buhd ?rip\b|\bjpbd\b/i, 'bluray'],
-  [/\bweb-?rip\b|\bhdrip\b/i, 'webrip'],
-  [/\bweb(-?dl)?\b/i, 'webdl'],
-  [/\b(hd|pd)tv\b|\btvrip\b|\bdsr(ip)?\b/i, 'hdtv'],
-  [/\bdvd(rip|r|5|9|scr)?\b/i, 'dvd'],
-  [/\b(hd)?ts\b|\btelesync\b|\b(hd)?tc\b|\btelecine\b/i, 'telesync'],
-  [/\b(hd)?cam(rip)?\b/i, 'cam'],
+  [/\b(bd|uhd)?remux\b/i, "remux"],
+  [/\bblu-?ray\b|\bblu ray\b|\bbd(rip|25|50|mv)?\b|\bbrrip\b|\buhd ?rip\b|\bjpbd\b/i, "bluray"],
+  [/\bweb-?rip\b|\bhdrip\b/i, "webrip"],
+  [/\bweb(-?dl)?\b/i, "webdl"],
+  [/\b(hd|pd)tv\b|\btvrip\b|\bdsr(ip)?\b/i, "hdtv"],
+  [/\bdvd(rip|r|5|9|scr)?\b/i, "dvd"],
+  [/\b(hd)?ts\b|\btelesync\b|\b(hd)?tc\b|\btelecine\b/i, "telesync"],
+  [/\b(hd)?cam(rip)?\b/i, "cam"],
 ];
 
 /**
@@ -22,6 +22,6 @@ const SOURCES: readonly [RegExp, ReleaseSource][] = [
  */
 const readSource = (spaced: string): ReleaseSource | null =>
   SOURCES.find(([pattern]) => pattern.test(spaced))?.[1] ??
-  (STREAMING_SERVICES.test(spaced) ? 'webdl' : null);
+  (STREAMING_SERVICES.test(spaced) ? "webdl" : null);
 
 export { readSource };

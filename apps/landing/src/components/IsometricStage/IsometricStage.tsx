@@ -1,4 +1,4 @@
-import type { IsometricStageProps } from './IsometricStage.types';
+import type { IsometricStageProps } from "./IsometricStage.types";
 
 /**
  * Sets a piece of the product at a gentle angle, turned slightly away and leaning back, with a thin
@@ -15,6 +15,6 @@ const IsometricStage = ({ children }: IsometricStageProps) => (
   </span>
 );
 
-IsometricStage.displayName = 'IsometricStage';
+IsometricStage.displayName = "IsometricStage";
 
 export { IsometricStage };

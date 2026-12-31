@@ -1,33 +1,33 @@
-import { ChevronLeft, LogOut } from '@keyline-icons/react-native';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import type { ChoosingStep } from '@ValenceClient/profiles/ChoosingStep';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { chooseProfile } from '@ValenceClient/profiles/chooseProfile';
-import { checkThePassword } from '@ValenceClient/profiles/checkThePassword';
-import { sayWhoseProfiles } from '@ValenceClient/profiles/sayWhoseProfiles';
-import type { ProfileChoice } from '@ValenceClient/profiles/chooseProfile';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { Face } from '@ValenceTv/components/Face/Face';
-import { Rising } from '@ValenceTv/components/Rising/Rising';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { TextField } from '@ValenceTv/components/TextField/TextField';
-import { PinPad } from '@ValenceTv/components/PinPad/PinPad';
-import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import { useReportSpot } from '@ValenceTv/layout/useReportSpot';
-import { liftedSpot } from '@ValenceTv/layout/liftedSpot';
-import { whereOnScreen } from '@ValenceTv/layout/whereOnScreen';
-import type { Spot } from '@ValenceTv/components/Flight/Flight.types';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { LayersMark } from '@ValenceTv/components/LayersMark/LayersMark';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import type { ChooseProfileProps } from './ChooseProfile.types';
-import { t } from '@ValenceI18n/t';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { ChevronLeft, LogOut } from "@keyline-icons/react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import type { ChoosingStep } from "@ValenceClient/profiles/ChoosingStep";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { chooseProfile } from "@ValenceClient/profiles/chooseProfile";
+import { checkThePassword } from "@ValenceClient/profiles/checkThePassword";
+import { sayWhoseProfiles } from "@ValenceClient/profiles/sayWhoseProfiles";
+import type { ProfileChoice } from "@ValenceClient/profiles/chooseProfile";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { Face } from "@ValenceTv/components/Face/Face";
+import { Rising } from "@ValenceTv/components/Rising/Rising";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { TextField } from "@ValenceTv/components/TextField/TextField";
+import { PinPad } from "@ValenceTv/components/PinPad/PinPad";
+import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import { useReportSpot } from "@ValenceTv/layout/useReportSpot";
+import { liftedSpot } from "@ValenceTv/layout/liftedSpot";
+import { whereOnScreen } from "@ValenceTv/layout/whereOnScreen";
+import type { Spot } from "@ValenceTv/components/Flight/Flight.types";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import type { ChooseProfileProps } from "./ChooseProfile.types";
+import { t } from "@ValenceI18n/t";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const FACE_SIZE = 200;
 const PIN_FACE_SIZE = 180;
@@ -82,10 +82,10 @@ const ChooseProfile = ({
     }
   }, [faceAt, ownerAt, isOwnerFirst, onFaceAt]);
   const { ref: holdMark, onLayout: markLaidOut } = useReportSpot(onMarkAt);
-  const [step, setStep] = useState<ChoosingStep>({ kind: 'faces' });
-  const [pin, setPin] = useState('');
+  const [step, setStep] = useState<ChoosingStep>({ kind: "faces" });
+  const [pin, setPin] = useState("");
   const choosing = useChoosingAPin();
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [hasThePassword, setHasThePassword] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [isAsking, setIsAsking] = useState(false);
@@ -97,9 +97,9 @@ const ChooseProfile = ({
   const clear = useCallback(() => {
     passwordTurn.current += 1;
     setIsAsking(false);
-    setPin('');
+    setPin("");
     reset();
-    setPassword('');
+    setPassword("");
     setHasThePassword(false);
     setProblem(null);
   }, [reset]);
@@ -107,41 +107,41 @@ const ChooseProfile = ({
   const toFaces = useCallback(() => {
     isPicking.current = false;
     clear();
-    setStep({ kind: 'faces' });
+    setStep({ kind: "faces" });
   }, [clear]);
 
-  useMenuButton(step.kind === 'faces' ? null : toFaces);
+  useMenuButton(step.kind === "faces" ? null : toFaces);
 
   const settle = (profile: ViewerProfile, choice: ProfileChoice) => {
     isPicking.current = false;
     setIsAsking(false);
 
     switch (choice.kind) {
-      case 'chosen':
+      case "chosen":
         onChosen();
         break;
-      case 'needsPin':
-        setStep({ kind: 'pin', profile });
-        setPin('');
+      case "needsPin":
+        setStep({ kind: "pin", profile });
+        setPin("");
         choosing.reset();
         setProblem(choice.reason);
         break;
-      case 'needsNewPin':
+      case "needsNewPin":
         clear();
-        setStep({ kind: 'newPin', profile, why: choice.reason });
+        setStep({ kind: "newPin", profile, why: choice.reason });
         break;
-      case 'needsPassword':
+      case "needsPassword":
         clear();
-        setStep({ kind: 'forgot', profile, why: choice.reason });
+        setStep({ kind: "forgot", profile, why: choice.reason });
         break;
-      case 'waiting':
-      case 'refused':
-        setPin('');
+      case "waiting":
+      case "refused":
+        setPin("");
         choosing.reset();
         setProblem(choice.reason);
 
-        if (step.kind === 'forgot') {
-          setPassword('');
+        if (step.kind === "forgot") {
+          setPassword("");
           setHasThePassword(false);
         }
         break;
@@ -158,7 +158,7 @@ const ChooseProfile = ({
       onPicked(profile, liftedSpot(faceIs, personIs, tokens.FOCUS_SCALE));
     }
 
-    setStep({ kind: 'pin', profile });
+    setStep({ kind: "pin", profile });
   };
 
   const ask = async (profile: ViewerProfile, proof: Parameters<typeof chooseProfile>[1]) => {
@@ -167,7 +167,7 @@ const ChooseProfile = ({
     settle(profile, await chooseProfile(profile.id, proof));
   };
 
-  if (step.kind === 'faces') {
+  if (step.kind === "faces") {
     return (
       <View style={styles.screen}>
         <View
@@ -245,7 +245,7 @@ const ChooseProfile = ({
                     <Text style={[styles.name, isFocused && styles.nameFocused]}>{item.name}</Text>
                     {item.needsAPin === true ? (
                       <Text style={styles.waitingNote}>
-                        {t('screens.profileFace.pinSetupRequired')}
+                        {t("screens.profileFace.pinSetupRequired")}
                       </Text>
                     ) : null}
                   </View>
@@ -260,7 +260,7 @@ const ChooseProfile = ({
         <FocusGuide isRemembering style={styles.across}>
           <Rising turn={1 + profiles.length}>
             <Button
-              label={t('common.signOut')}
+              label={t("common.signOut")}
               icon={LogOut}
               isIconAfter
               isPill
@@ -275,15 +275,15 @@ const ChooseProfile = ({
   }
 
   const { profile } = step;
-  const isSettingAPin = step.kind === 'newPin' || step.kind === 'forgot';
-  const asksThePassword = step.kind === 'forgot' && !hasThePassword;
+  const isSettingAPin = step.kind === "newPin" || step.kind === "forgot";
+  const asksThePassword = step.kind === "forgot" && !hasThePassword;
 
   /**
    * Checks the account's password before the new PIN is asked for, so a wrong one is said at once,
    * keeping the button focusable while it is checked and ignoring presses meanwhile.
    */
   const takeThePassword = async () => {
-    if (password === '' || isAsking) {
+    if (password === "" || isAsking) {
       return;
     }
 
@@ -325,7 +325,7 @@ const ChooseProfile = ({
     const newPin = choosing.full(typed);
 
     if (newPin !== null) {
-      void ask(profile, step.kind === 'forgot' ? { password, newPin } : { newPin });
+      void ask(profile, step.kind === "forgot" ? { password, newPin } : { newPin });
     }
   };
 
@@ -352,11 +352,11 @@ const ChooseProfile = ({
 
         <Rising turn={1}>
           <Text style={styles.heading}>
-            {step.kind === 'newPin' ? t('screens.whoIsWatching.choosePin') : profile.name}
+            {step.kind === "newPin" ? t("screens.whoIsWatching.choosePin") : profile.name}
           </Text>
         </Rising>
 
-        {step.kind === 'newPin' ? (
+        {step.kind === "newPin" ? (
           <Rising turn={2}>
             <Text style={styles.note}>{step.why}</Text>
           </Rising>
@@ -364,7 +364,7 @@ const ChooseProfile = ({
           <Rising turn={2}>
             <Text style={styles.note}>
               {step.why ??
-                t('screens.whoIsWatching.enterThePasswordToChoose', { name: profile.name })}
+                t("screens.whoIsWatching.enterThePasswordToChoose", { name: profile.name })}
             </Text>
           </Rising>
         ) : null}
@@ -375,7 +375,7 @@ const ChooseProfile = ({
               <>
                 <TextField
                   key="password"
-                  label={t('common.password')}
+                  label={t("common.password")}
                   value={password}
                   onChange={(typed) => {
                     setProblem(null);
@@ -391,10 +391,10 @@ const ChooseProfile = ({
                 {problem === null ? null : <Text style={styles.problem}>{problem}</Text>}
 
                 <Button
-                  label={t('common.continue')}
+                  label={t("common.continue")}
                   variant="secondary"
                   isWide
-                  isDisabled={password === ''}
+                  isDisabled={password === ""}
                   onPress={() => {
                     void takeThePassword();
                   }}
@@ -404,10 +404,10 @@ const ChooseProfile = ({
               <>
                 <Text style={styles.note}>
                   {!isSettingAPin
-                    ? t('screens.whoIsWatching.pin')
+                    ? t("screens.whoIsWatching.pin")
                     : choosing.isAgain
-                      ? t('screens.whoIsWatching.typeThePinAgain')
-                      : t('screens.whoIsWatching.newPin')}
+                      ? t("screens.whoIsWatching.typeThePinAgain")
+                      : t("screens.whoIsWatching.newPin")}
                 </Text>
 
                 <PinPad
@@ -430,7 +430,7 @@ const ChooseProfile = ({
 
                 {choosing.isMismatched ? (
                   <Text style={styles.problem}>
-                    {t('screens.whoIsWatching.thosePinsDoNotMatch')}
+                    {t("screens.whoIsWatching.thosePinsDoNotMatch")}
                   </Text>
                 ) : null}
 
@@ -438,15 +438,15 @@ const ChooseProfile = ({
               </>
             )}
 
-            {step.kind === 'pin' ? (
+            {step.kind === "pin" ? (
               <FocusGuide isRemembering style={styles.across}>
                 <Button
-                  label={t('screens.whoIsWatching.forgotThePin')}
+                  label={t("screens.whoIsWatching.forgotThePin")}
                   isPill
                   variant="soft"
                   onPress={() => {
                     clear();
-                    setStep({ kind: 'forgot', profile });
+                    setStep({ kind: "forgot", profile });
                   }}
                 />
               </FocusGuide>
@@ -458,7 +458,7 @@ const ChooseProfile = ({
       <FocusGuide isRemembering style={styles.across}>
         <Rising turn={4}>
           <Button
-            label={t('common.somebodyElse')}
+            label={t("common.somebodyElse")}
             icon={ChevronLeft}
             isIconAfter
             isPill
@@ -471,7 +471,7 @@ const ChooseProfile = ({
   );
 };
 
-ChooseProfile.displayName = 'ChooseProfile';
+ChooseProfile.displayName = "ChooseProfile";
 
 /**
  * Keeps a view under its profile, or lets it go once it is gone.
@@ -491,8 +491,8 @@ const remember = (views: Map<string, View>, id: string, view: View | null) => {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     gap: tokens.space.xl,
     paddingVertical: tokens.space.xl,
   },
@@ -501,18 +501,18 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
     lineHeight: lineFor(tokens.type.hero),
-    fontWeight: '700',
-    textAlign: 'center',
+    fontWeight: "700",
+    textAlign: "center",
   },
   faces: { flexGrow: 0 },
   facesInside: {
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: tokens.space.edge,
     gap: tokens.space.lg,
     paddingVertical: 30,
   },
-  person: { alignItems: 'center', gap: tokens.space.sm, width: FACE_SIZE + 20 },
+  person: { alignItems: "center", gap: tokens.space.sm, width: FACE_SIZE + 20 },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
@@ -526,33 +526,33 @@ const styles = StyleSheet.create({
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
   },
-  nameFocused: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontWeight: '600' },
-  side: { minWidth: 700, alignItems: 'center', gap: tokens.space.md },
+  nameFocused: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontWeight: "600" },
+  side: { minWidth: 700, alignItems: "center", gap: tokens.space.md },
   heading: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
     lineHeight: lineFor(tokens.type.title),
-    fontWeight: '700',
+    fontWeight: "700",
   },
   note: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
-    textAlign: 'center',
+    textAlign: "center",
   },
-  form: { alignSelf: 'stretch', gap: tokens.space.md, alignItems: 'center' },
+  form: { alignSelf: "stretch", gap: tokens.space.md, alignItems: "center" },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.danger,
     fontSize: tokens.type.small,
     lineHeight: lineFor(tokens.type.small),
-    textAlign: 'center',
+    textAlign: "center",
   },
   hidden: { opacity: 0 },
-  across: { alignSelf: 'stretch', alignItems: 'center' },
-  mark: { position: 'absolute', top: tokens.space.xl, alignSelf: 'center' },
+  across: { alignSelf: "stretch", alignItems: "center" },
+  mark: { position: "absolute", top: tokens.space.xl, alignSelf: "center" },
   underTheMark: { paddingTop: tokens.space.xl + MARK.height + tokens.space.lg },
 });
 

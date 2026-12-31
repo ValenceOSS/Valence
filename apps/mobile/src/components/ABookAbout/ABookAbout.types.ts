@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import type { ReactNode } from "react";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 type ABookAboutProps = {
   bookId?: string;

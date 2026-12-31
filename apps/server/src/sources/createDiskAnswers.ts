@@ -1,9 +1,9 @@
-import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, readFile, readdir, rename, rm, stat, utimes, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { createHash, randomUUID } from "node:crypto";
+import { mkdir, readFile, readdir, rename, rm, stat, utimes, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type DiskAnswers = {
   read: (key: string, livesForMs: number) => Promise<JsonValue | undefined>;
@@ -27,11 +27,11 @@ const KeptSchema = z.object({ keptAt: z.number(), value: JsonValueSchema });
  */
 const createDiskAnswers = (directory: string, now: () => number = Date.now): DiskAnswers => {
   const fileOf = (key: string) =>
-    join(directory, `${createHash('sha256').update(key).digest('hex')}.json`);
+    join(directory, `${createHash("sha256").update(key).digest("hex")}.json`);
 
   return {
     read: async (key, livesForMs) => {
-      const kept = await readFile(fileOf(key), 'utf8')
+      const kept = await readFile(fileOf(key), "utf8")
         .then((text) => KeptSchema.safeParse(JSON.parse(text)))
         .catch(() => null);
 

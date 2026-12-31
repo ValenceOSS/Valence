@@ -1,4 +1,4 @@
-import type { FilterGroup } from '@ValenceLabs/core/components/FilterMenu/FilterMenu.types';
+import type { FilterGroup } from "@ValenceLabs/core/components/FilterMenu/FilterMenu.types";
 
 /**
  * The filters that are on, each named with its group.

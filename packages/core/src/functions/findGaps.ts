@@ -1,5 +1,5 @@
-import { episodeNumbersOf } from './episodeNumbersOf';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
+import { episodeNumbersOf } from "./episodeNumbersOf";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 
 type Gaps = {
   seasons: number[];

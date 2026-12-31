@@ -1,5 +1,5 @@
-import { useRef, useState, type PointerEvent, type RefObject } from 'react';
-import { boxesMeet } from './boxesMeet';
+import { useRef, useState, type PointerEvent, type RefObject } from "react";
+import { boxesMeet } from "./boxesMeet";
 
 type Marquee = { left: number; top: number; width: number; height: number };
 
@@ -36,7 +36,7 @@ const useMarquee = ({ body, selected, onSelect, enabled }: MarqueeOptions) => {
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     const el = body.current;
-    if (!enabled || el === null || event.button !== 0 || event.pointerType === 'touch') return;
+    if (!enabled || el === null || event.button !== 0 || event.pointerType === "touch") return;
     if (event.target instanceof Element && event.target.closest(IGNORED) !== null) return;
 
     const additive = event.shiftKey || event.metaKey || event.ctrlKey;
@@ -69,9 +69,9 @@ const useMarquee = ({ body, selected, onSelect, enabled }: MarqueeOptions) => {
       right: rect.left + next.left - el.scrollLeft + next.width,
       bottom: rect.top + next.top - el.scrollTop + next.height,
     };
-    const hits = [...el.querySelectorAll<HTMLElement>('[data-entry]')]
+    const hits = [...el.querySelectorAll<HTMLElement>("[data-entry]")]
       .filter((item) => boxesMeet(item.getBoundingClientRect(), onScreen))
-      .map((item) => item.dataset['entry'] ?? '');
+      .map((item) => item.dataset["entry"] ?? "");
 
     onSelect([...new Set([...from.base, ...hits])]);
   };

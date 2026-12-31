@@ -1,5 +1,5 @@
-import type { EmailSettings } from '@ValenceContracts/schemas/EmailSettings';
-import type { EmailSetupChange } from '@ValenceContracts/schemas/EmailSetup';
+import type { EmailSettings } from "@ValenceContracts/schemas/EmailSettings";
+import type { EmailSetupChange } from "@ValenceContracts/schemas/EmailSetup";
 
 /**
  * The email settings once an administrator's change is saved, keeping the stored password when the
@@ -17,9 +17,9 @@ const applyEmailChange = (current: EmailSettings, change: EmailSetupChange): Ema
   security: change.security,
   username: change.username,
   password:
-    change.username === ''
-      ? ''
-      : change.password === undefined || change.password === ''
+    change.username === ""
+      ? ""
+      : change.password === undefined || change.password === ""
         ? current.password
         : change.password,
   fromName: change.fromName.trim(),

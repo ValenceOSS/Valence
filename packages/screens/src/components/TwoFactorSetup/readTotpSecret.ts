@@ -8,7 +8,7 @@
 const readTotpSecret = (totpURI: string): string => {
   const parsed = URL.parse(totpURI);
 
-  return parsed?.searchParams.get('secret') ?? '';
+  return parsed?.searchParams.get("secret") ?? "";
 };
 
 /**
@@ -18,6 +18,6 @@ const readTotpSecret = (totpURI: string): string => {
  * @param secret - The secret as enrollment gave it.
  * @returns It, in blocks of four.
  */
-const formatTotpSecret = (secret: string): string => (secret.match(/.{1,4}/g) ?? []).join(' ');
+const formatTotpSecret = (secret: string): string => (secret.match(/.{1,4}/g) ?? []).join(" ");
 
 export { readTotpSecret, formatTotpSecret };

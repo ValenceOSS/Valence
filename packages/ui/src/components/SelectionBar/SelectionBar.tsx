@@ -1,7 +1,7 @@
-import { Button } from '@ValenceUI/Button';
-import { cn } from '@ValenceUI/cn';
-import type { SelectionBarProps } from './SelectionBar.types';
-import { t } from '@ValenceI18n/t';
+import { Button } from "@ValenceUI/Button";
+import { cn } from "@ValenceUI/cn";
+import type { SelectionBarProps } from "./SelectionBar.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What can be done to the rows ticked in a table, all at once, standing where the table's own
@@ -28,27 +28,27 @@ const SelectionBar = ({
 }: SelectionBarProps) => (
   <div
     role="toolbar"
-    aria-label={t('common.count.selected', { count })}
-    className={cn('flex min-h-7 flex-wrap items-center gap-2', className)}
+    aria-label={t("common.count.selected", { count })}
+    className={cn("flex min-h-7 flex-wrap items-center gap-2", className)}
   >
     <span className="text-sm tabular-nums text-text-muted">
-      {t('common.count.selected', { count })}
+      {t("common.count.selected", { count })}
     </span>
 
     {onSelectAll === undefined || total === undefined || total <= count ? null : (
       <Button variant="ghost" size="xs" disabled={isSelectingAll} onClick={onSelectAll}>
-        {t('ui.selectionBar.count.selectAll', { count: total })}
+        {t("ui.selectionBar.count.selectAll", { count: total })}
       </Button>
     )}
 
     {children}
 
     <Button variant="ghost" size="xs" onClick={onClear}>
-      {t('common.clear')}
+      {t("common.clear")}
     </Button>
   </div>
 );
 
-SelectionBar.displayName = 'SelectionBar';
+SelectionBar.displayName = "SelectionBar";
 
 export { SelectionBar };

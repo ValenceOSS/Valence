@@ -1,6 +1,6 @@
-import ts from 'typescript6';
-import { ANIMATION_LIBRARIES } from './ANIMATION_LIBRARIES';
-import { upstreamOf } from './upstreamOf';
+import ts from "typescript6";
+import { ANIMATION_LIBRARIES } from "./ANIMATION_LIBRARIES";
+import { upstreamOf } from "./upstreamOf";
 
 /**
  * Reads which third-party UI libraries a component is built on, from the imports in its files, so
@@ -17,7 +17,7 @@ const readBuiltOn = (sources: readonly string[]): { name: string; url: string }[
 
   for (const text of sources) {
     const source = ts.createSourceFile(
-      'file.tsx',
+      "file.tsx",
       text,
       ts.ScriptTarget.Latest,
       false,

@@ -1,6 +1,6 @@
-import { VIDEO_FILE_EXTENSIONS } from '@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS';
-import { isInRenditionDirectory } from './isInRenditionDirectory';
-import { isKeptCopy } from './isKeptCopy';
+import { VIDEO_FILE_EXTENSIONS } from "@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS";
+import { isInRenditionDirectory } from "./isInRenditionDirectory";
+import { isKeptCopy } from "./isKeptCopy";
 
 /**
  * Decides whether a file is worth probing, from its path alone. A library holds artwork, subtitles,
@@ -17,7 +17,7 @@ import { isKeptCopy } from './isKeptCopy';
  * @returns Whether it looks like something to play.
  */
 const isMediaFile = (path: string): boolean => {
-  const extension = path.split('.').pop()?.toLowerCase() ?? '';
+  const extension = path.split(".").pop()?.toLowerCase() ?? "";
 
   return !isInRenditionDirectory(path) && !isKeptCopy(path) && VIDEO_FILE_EXTENSIONS.has(extension);
 };

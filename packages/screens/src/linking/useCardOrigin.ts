@@ -1,7 +1,7 @@
-import { inkFor } from '@ValenceClient/library/inkFor';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { serverPictureUrl } from '@ValenceClient/linking/serverPictureUrl';
-import type { CardOrigin } from '@ValenceScreens/linking/CardOrigin';
+import { inkFor } from "@ValenceClient/library/inkFor";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
+import type { CardOrigin } from "@ValenceScreens/linking/CardOrigin";
 
 /**
  * The mark a card carries for something from a linked server, as a set of props to spread onto it:

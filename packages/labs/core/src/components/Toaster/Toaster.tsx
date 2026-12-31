@@ -1,17 +1,17 @@
-import { useEffect } from 'react';
-import { Toast } from '@base-ui/react/toast';
-import type { ToastData, ToasterProps } from '@ValenceLabs/core/components/Toast/Toast.types';
-import { ToastCard } from '@ValenceLabs/core/components/Toast/components/ToastCard/ToastCard';
-import { forgetToasts } from '@ValenceLabs/core/components/Toast/forgetToasts';
-import { toastManager } from '@ValenceLabs/core/components/Toast/toastManager';
-import './toast.css';
+import { useEffect } from "react";
+import { Toast } from "@base-ui/react/toast";
+import type { ToastData, ToasterProps } from "@ValenceLabs/core/components/Toast/Toast.types";
+import { ToastCard } from "@ValenceLabs/core/components/Toast/components/ToastCard/ToastCard";
+import { forgetToasts } from "@ValenceLabs/core/components/Toast/forgetToasts";
+import { toastManager } from "@ValenceLabs/core/components/Toast/toastManager";
+import "./toast.css";
 
 const Toasts = ({
   position,
   label,
   contained,
 }: {
-  position: 'bottom-right' | 'top-center';
+  position: "bottom-right" | "top-center";
   label: string;
   contained: boolean;
 }) => {
@@ -27,21 +27,21 @@ const Toasts = ({
         <ToastCard
           key={toast.id}
           toast={toast}
-          swipe={position === 'top-center' ? 'up' : 'right'}
+          swipe={position === "top-center" ? "up" : "right"}
           onAct={() => close(toast.id)}
         />
       ))}
     </Toast.Viewport>
   );
 };
-Toasts.displayName = 'Toasts';
+Toasts.displayName = "Toasts";
 
 /** Where toasts arrive, mounted once near the root, or once more inside something that goes fullscreen, like the player, which then takes only the toasts sent to it. */
 const Toaster = ({
-  where = 'page',
-  position = 'bottom-right',
+  where = "page",
+  position = "bottom-right",
   limit = 4,
-  label = 'Notifications',
+  label = "Notifications",
   contained = false,
 }: ToasterProps) => {
   useEffect(
@@ -63,6 +63,6 @@ const Toaster = ({
     </Toast.Provider>
   );
 };
-Toaster.displayName = 'Toaster';
+Toaster.displayName = "Toaster";
 
 export { Toaster };

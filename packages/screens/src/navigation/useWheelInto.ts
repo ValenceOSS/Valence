@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import type { RefObject } from 'react';
+import { useEffect } from "react";
+import type { RefObject } from "react";
 
 const SCROLLS_ITSELF =
   '[role="dialog"], [role="menu"], [role="listbox"], [data-radix-popper-content-wrapper]';
@@ -37,10 +37,10 @@ const useWheelInto = (holder: RefObject<HTMLElement | null>): void => {
       box.scrollBy({ top: event.deltaY * by, left: 0 });
     };
 
-    window.addEventListener('wheel', onWheel, { passive: true });
+    window.addEventListener("wheel", onWheel, { passive: true });
 
     return () => {
-      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener("wheel", onWheel);
     };
   }, [holder]);
 };

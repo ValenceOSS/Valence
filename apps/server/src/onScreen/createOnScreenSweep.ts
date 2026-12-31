@@ -1,6 +1,6 @@
-import { TranscoderError } from '@ValenceServer/transcoder/TranscoderClient';
-import type { HeldAppearances, HeldSongs } from './HeldOnScreen';
-import type { OnScreenStore, TitleToLookThrough } from './createOnScreenStore';
+import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
+import type { HeldAppearances, HeldSongs } from "./HeldOnScreen";
+import type { OnScreenStore, TitleToLookThrough } from "./createOnScreenStore";
 
 const UNREADABLE = 415;
 
@@ -142,7 +142,7 @@ const createOnScreenSweep = ({
         wanted.songs &&
         !title.hasSongs &&
         (await attempt(
-          'songs',
+          "songs",
           mediaId,
           title,
           () => findSongs(mediaId, title, correlationId),
@@ -153,7 +153,7 @@ const createOnScreenSweep = ({
         !title.hasFaces &&
         !isCancelled() &&
         (await attempt(
-          'faces',
+          "faces",
           mediaId,
           title,
           () => findFaces(title, correlationId),

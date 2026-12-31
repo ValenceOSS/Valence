@@ -1,7 +1,7 @@
-import { readScanState } from './fetchLibrary';
-import type { ScanProgress, ScanState } from './fetchLibrary';
+import { readScanState } from "./fetchLibrary";
+import type { ScanProgress, ScanState } from "./fetchLibrary";
 
-const TERMINAL_STATES: ReadonlySet<ScanState> = new Set(['completed', 'failed', 'unknown']);
+const TERMINAL_STATES: ReadonlySet<ScanState> = new Set(["completed", "failed", "unknown"]);
 const POLL_INTERVAL_MS = 800;
 
 /**

@@ -1,6 +1,6 @@
-import { sql } from 'drizzle-orm';
-import { mediaArtworkChoice, mediaItem } from '#dialect/Schema';
-import { qualified } from '@ValenceDatabase/qualified';
+import { sql } from "drizzle-orm";
+import { mediaArtworkChoice, mediaItem } from "#dialect/Schema";
+import { qualified } from "@ValenceDatabase/qualified";
 
 const SUMMARY_COLUMNS = {
   id: mediaItem.id,

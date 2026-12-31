@@ -1,6 +1,6 @@
-import { t } from '@ValenceI18n/t';
-import { codeOf } from '@ValenceServer/logging/codeOf';
-import { failuresWithin } from '@ValenceServer/logging/failuresWithin';
+import { t } from "@ValenceI18n/t";
+import { codeOf } from "@ValenceServer/logging/codeOf";
+import { failuresWithin } from "@ValenceServer/logging/failuresWithin";
 
 /**
  * Says what went wrong in one line, following the causes underneath.
@@ -23,14 +23,14 @@ const describeFailure = (error: Error): string => {
     const code = codeOf(held);
     const line = code === null ? held.message : `${held.message} (${code})`;
 
-    if (line !== '' && !said.includes(line)) {
+    if (line !== "" && !said.includes(line)) {
       said.push(line);
     }
   }
 
   return said.length === 0
-    ? t('server.logging.describeFailure.itFailedAndSaidNothingAbout')
-    : said.join(': ');
+    ? t("server.logging.describeFailure.itFailedAndSaidNothingAbout")
+    : said.join(": ");
 };
 
 export { describeFailure };

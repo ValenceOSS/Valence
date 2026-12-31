@@ -1,4 +1,4 @@
-import type { FilterGroup } from '@ValenceClient/library/FilterGroup';
+import type { FilterGroup } from "@ValenceClient/library/FilterGroup";
 
 type FilterPanelProps = {
   groups: readonly FilterGroup[];

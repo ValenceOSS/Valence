@@ -1,30 +1,30 @@
-import { MusicNote } from '@keyline-icons/react-native';
-import { useCallback, useMemo, useState } from 'react';
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { ANothingHere } from '@ValenceMobile/components/ANothingHere/ANothingHere';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { ATrackList } from '@ValenceMobile/components/ATrackList/ATrackList';
-import { AWhenDrawn } from '@ValenceMobile/components/AWhenDrawn/AWhenDrawn';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { SongsWanted } from '@ValenceClient/music/SongsWanted';
-import type { MusicSongSort } from '@ValenceContracts/schemas/MusicSongs';
-import type { TheSongsProps } from './TheSongs.types';
-import { t } from '@ValenceI18n/t';
+import { MusicNote } from "@keyline-icons/react-native";
+import { useCallback, useMemo, useState } from "react";
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { ATrackList } from "@ValenceMobile/components/ATrackList/ATrackList";
+import { AWhenDrawn } from "@ValenceMobile/components/AWhenDrawn/AWhenDrawn";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { SongsWanted } from "@ValenceClient/music/SongsWanted";
+import type { MusicSongSort } from "@ValenceContracts/schemas/MusicSongs";
+import type { TheSongsProps } from "./TheSongs.types";
+import { t } from "@ValenceI18n/t";
 
 const NEAR_THE_END = 20;
 
-const SOURCE = { kind: 'tracks', id: null, name: t('common.songs2') } as const;
+const SOURCE = { kind: "tracks", id: null, name: t("common.songs2") } as const;
 
 const SORTS: readonly { id: MusicSongSort; label: string }[] = [
-  { id: 'title', label: t('common.aZ') },
-  { id: 'artist', label: t('common.artist') },
-  { id: 'added', label: t('common.recentlyAdded') },
-  { id: 'plays', label: t('common.mostPlayed') },
+  { id: "title", label: t("common.aZ") },
+  { id: "artist", label: t("common.artist") },
+  { id: "added", label: t("common.recentlyAdded") },
+  { id: "plays", label: t("common.mostPlayed") },
 ];
 
 /**
@@ -41,11 +41,11 @@ const SORTS: readonly { id: MusicSongSort; label: string }[] = [
  */
 const TheSongs = ({ header, onAlbum, onArtist, onPlaylist, onScrolled }: TheSongsProps) => {
   const colours = useTheColours();
-  const [sort, setSort] = useState<MusicSongSort>('title');
+  const [sort, setSort] = useState<MusicSongSort>("title");
   const wanted: SongsWanted = {
     sort,
-    order: sort === 'added' || sort === 'plays' ? 'desc' : 'asc',
-    q: '',
+    order: sort === "added" || sort === "plays" ? "desc" : "asc",
+    q: "",
     genre: null,
     isLiked: false,
     quality: null,
@@ -67,22 +67,22 @@ const TheSongs = ({ header, onAlbum, onArtist, onPlaylist, onScrolled }: TheSong
     <>
       {header}
       <SegmentedRow
-        label={t('phone.audio.putTheSongsInOrderBy')}
+        label={t("phone.audio.putTheSongsInOrderBy")}
         items={SORTS}
         value={sort}
         onSelect={(id) => {
-          setSort(SORTS.find((one) => one.id === id)?.id ?? 'title');
+          setSort(SORTS.find((one) => one.id === id)?.id ?? "title");
         }}
       />
       {first === undefined ? null : (
         <Words size="small" tone="muted">
-          {t('common.count.songs', { count: first.total })} · {formatDuration(first.totalSeconds)}
+          {t("common.count.songs", { count: first.total })} · {formatDuration(first.totalSeconds)}
         </Words>
       )}
       {asked.isPending ? <ASpinner colour={colours.textMuted} /> : null}
-      {asked.isError ? <Words tone="danger">{t('common.theSongsCouldNotBeRead')}</Words> : null}
+      {asked.isError ? <Words tone="danger">{t("common.theSongsCouldNotBeRead")}</Words> : null}
       {asked.isSuccess && tracks.length === 0 ? (
-        <ANothingHere of={MusicNote} title={t('common.noMusicYet')} />
+        <ANothingHere of={MusicNote} title={t("common.noMusicYet")} />
       ) : null}
     </>
   );
@@ -120,6 +120,6 @@ const TheSongs = ({ header, onAlbum, onArtist, onPlaylist, onScrolled }: TheSong
   );
 };
 
-TheSongs.displayName = 'TheSongs';
+TheSongs.displayName = "TheSongs";
 
 export { TheSongs };

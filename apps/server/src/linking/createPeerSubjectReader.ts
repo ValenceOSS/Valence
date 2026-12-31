@@ -1,12 +1,12 @@
-import { bookHasSomethingStillThere } from '@ValenceServer/visibility/bookHasSomethingStillThere';
-import { artistHasSomethingStillThere } from '@ValenceServer/visibility/artistHasSomethingStillThere';
-import { albumHasSomethingStillThere } from '@ValenceServer/visibility/albumHasSomethingStillThere';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { and, eq } from 'drizzle-orm';
-import { book, mediaItem, musicAlbum, musicArtist, musicTrack } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { PeerSubject } from './FederationReach';
-import type { PeerItem } from './PeerItem';
+import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSomethingStillThere";
+import { artistHasSomethingStillThere } from "@ValenceServer/visibility/artistHasSomethingStillThere";
+import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { and, eq } from "drizzle-orm";
+import { book, mediaItem, musicAlbum, musicArtist, musicTrack } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { PeerSubject } from "./FederationReach";
+import type { PeerItem } from "./PeerItem";
 
 /**
  * Reads what a linked server asks about as the federation gate weighs it: the library it is in, the
@@ -19,7 +19,7 @@ import type { PeerItem } from './PeerItem';
 const createPeerSubjectReader =
   (db: AnyValenceDatabase) =>
   async ({ kind, id }: PeerSubject): Promise<PeerItem | null> => {
-    if (kind === 'item') {
+    if (kind === "item") {
       const [row] = await db
         .select({
           id: mediaItem.id,
@@ -44,12 +44,12 @@ const createPeerSubjectReader =
     }
 
     const [row] =
-      kind === 'book'
+      kind === "book"
         ? await db
             .select({ id: book.id, title: book.title, libraryId: book.libraryId })
             .from(book)
             .where(and(eq(book.id, id), bookHasSomethingStillThere(db)))
-        : kind === 'album'
+        : kind === "album"
           ? await db
               .select({
                 id: musicAlbum.id,

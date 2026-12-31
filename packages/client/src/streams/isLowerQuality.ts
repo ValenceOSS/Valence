@@ -1,6 +1,6 @@
-import type { StreamOffer } from '@ValenceContracts/schemas/StreamOffer';
+import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
 
-const LOWER: ReadonlySet<StreamOffer['source']> = new Set(['cam', 'telesync']);
+const LOWER: ReadonlySet<StreamOffer["source"]> = new Set(["cam", "telesync"]);
 
 /**
  * Whether an offer is a copy filmed in a cinema rather than a release of the film, which is never
@@ -9,6 +9,6 @@ const LOWER: ReadonlySet<StreamOffer['source']> = new Set(['cam', 'telesync']);
  * @param offer - The offer.
  * @returns Whether it is.
  */
-const isLowerQuality = (offer: Pick<StreamOffer, 'source'>): boolean => LOWER.has(offer.source);
+const isLowerQuality = (offer: Pick<StreamOffer, "source">): boolean => LOWER.has(offer.source);
 
 export { isLowerQuality };

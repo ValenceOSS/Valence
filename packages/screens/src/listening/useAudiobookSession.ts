@@ -1,16 +1,16 @@
-import { useEffect, useRef } from 'react';
-import { bookCoverUrl } from '@ValenceClient/books/fetchBooks';
-import { artworkTheSystemAccepts } from '@ValenceScreens/playback/artworkTheSystemAccepts';
-import { claimTheSystemsControls } from '@ValenceScreens/playback/claimTheSystemsControls';
-import { goToChapterBeside } from '@ValenceClient/books/goToChapterBeside';
-import { LISTENING_CHOICES } from '@ValenceClient/books/LISTENING_CHOICES';
-import type { Claim } from '@ValenceScreens/playback/claimTheSystemsControls';
+import { useEffect, useRef } from "react";
+import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
+import { artworkTheSystemAccepts } from "@ValenceScreens/playback/artworkTheSystemAccepts";
+import { claimTheSystemsControls } from "@ValenceScreens/playback/claimTheSystemsControls";
+import { goToChapterBeside } from "@ValenceClient/books/goToChapterBeside";
+import { LISTENING_CHOICES } from "@ValenceClient/books/LISTENING_CHOICES";
+import type { Claim } from "@ValenceScreens/playback/claimTheSystemsControls";
 import type {
   AudiobookPlayer,
   AudiobookPlayerState,
-} from '@ValenceClient/books/createAudiobookPlayer';
+} from "@ValenceClient/books/createAudiobookPlayer";
 
-const COVER_SIZES = ['256x384', '512x768'] as const;
+const COVER_SIZES = ["256x384", "512x768"] as const;
 
 /**
  * Puts the book playing on the lock screen, the keyboard's media keys and the system's own
@@ -22,8 +22,8 @@ const COVER_SIZES = ['256x384', '512x768'] as const;
 const useAudiobookSession = (state: AudiobookPlayerState, player: AudiobookPlayer): void => {
   const { book } = state;
   const bookId = book?.id ?? null;
-  const title = book?.title ?? '';
-  const authors = book?.authors?.join(', ') ?? '';
+  const title = book?.title ?? "";
+  const authors = book?.authors?.join(", ") ?? "";
   const hasCover = book?.hasCover === true;
   const claimRef = useRef<Claim | null>(null);
 
@@ -41,28 +41,28 @@ const useAudiobookSession = (state: AudiobookPlayerState, player: AudiobookPlaye
         artwork: cover === null ? [] : COVER_SIZES.map((sizes) => ({ src: cover, sizes })),
       },
       handlers: [
-        ['play', () => player.play()],
-        ['pause', () => player.pause()],
+        ["play", () => player.play()],
+        ["pause", () => player.pause()],
         [
-          'seekbackward',
+          "seekbackward",
           (details) => {
             player.skip(-(details.seekOffset ?? LISTENING_CHOICES.backSeconds));
           },
         ],
         [
-          'seekforward',
+          "seekforward",
           (details) => {
             player.skip(details.seekOffset ?? LISTENING_CHOICES.forwardSeconds);
           },
         ],
         [
-          'previoustrack',
+          "previoustrack",
           () => {
             goToChapterBeside(player, -1);
           },
         ],
         [
-          'nexttrack',
+          "nexttrack",
           () => {
             goToChapterBeside(player, 1);
           },

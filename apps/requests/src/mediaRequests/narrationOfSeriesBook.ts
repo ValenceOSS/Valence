@@ -1,4 +1,4 @@
-import type { SeriesBook } from '@ValenceContracts/schemas/MediaRequest';
+import type { SeriesBook } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Which narration of a series' book is fetched without asking: the only one; the one read by
@@ -12,7 +12,7 @@ import type { SeriesBook } from '@ValenceContracts/schemas/MediaRequest';
  * @returns The narration chosen, by its Audible id, or null for a choice to be made.
  */
 const narrationOfSeriesBook = (
-  book: Pick<SeriesBook, 'narrations'>,
+  book: Pick<SeriesBook, "narrations">,
   libraryNarrators: readonly string[],
   chosenReaders: readonly (readonly string[])[],
   keepsOneNarrator: boolean,

@@ -1,5 +1,5 @@
-import { extname } from 'node:path';
-import { AUDIO_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS';
+import { extname } from "node:path";
+import { AUDIO_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS";
 
 /**
  * Whether a file is a track a music library reads, by what it is named.

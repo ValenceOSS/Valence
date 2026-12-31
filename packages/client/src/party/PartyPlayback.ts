@@ -1,4 +1,4 @@
-import type { SequencedCommand } from '@ValenceContracts/schemas/WatchParty';
+import type { SequencedCommand } from "@ValenceContracts/schemas/WatchParty";
 
 type PartyPlayback = {
   id: string;
@@ -18,7 +18,7 @@ type PartyPlayback = {
     isWatching: boolean;
     isReady: boolean;
   }) => void;
-  onCommand: (command: { kind: 'play' | 'pause' | 'seek'; atSeconds: number }) => void;
+  onCommand: (command: { kind: "play" | "pause" | "seek"; atSeconds: number }) => void;
 };
 
 export type { PartyPlayback };

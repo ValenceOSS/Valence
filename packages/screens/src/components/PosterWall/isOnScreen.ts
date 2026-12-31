@@ -1,6 +1,6 @@
-import { fisheyeAt } from './fisheyeAt';
-import { placeOnWall } from './placeOnWall';
-import type { WallCell, WallGrid, WallLens, WallPoint } from './PosterWall.types';
+import { fisheyeAt } from "./fisheyeAt";
+import { placeOnWall } from "./placeOnWall";
+import type { WallCell, WallGrid, WallLens, WallPoint } from "./PosterWall.types";
 
 const MARGIN = 0.25;
 

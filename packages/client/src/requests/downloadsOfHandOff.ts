@@ -1,6 +1,6 @@
-import type { HandOffDownload } from '@ValenceContracts/schemas/ArrApp';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { RequestDownload } from '@ValenceClient/requests/downloadsOfRequest';
+import type { HandOffDownload } from "@ValenceContracts/schemas/ArrApp";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { RequestDownload } from "@ValenceClient/requests/downloadsOfRequest";
 
 /**
  * What a request handed to a connected app has downloading there, one row a download as Valence's
@@ -11,7 +11,7 @@ import type { RequestDownload } from '@ValenceClient/requests/downloadsOfRequest
  * @returns Its downloads.
  */
 const downloadsOfHandOff = (
-  request: Pick<MediaRequest, 'items'>,
+  request: Pick<MediaRequest, "items">,
   downloads: readonly HandOffDownload[],
 ): RequestDownload[] =>
   downloads.map((download) => ({
@@ -19,7 +19,7 @@ const downloadsOfHandOff = (
     releaseTitle: download.releaseTitle,
     items: request.items.filter((item) => download.itemIds.includes(item.id)),
     queued: {
-      state: 'downloading',
+      state: "downloading",
       wasPaused: false,
       progress: download.progress,
       secondsLeft: download.secondsLeft,
@@ -28,7 +28,7 @@ const downloadsOfHandOff = (
       uploadBytesPerSecond: null,
       clientName: download.clientName,
       indexerName: null,
-      sentAt: '',
+      sentAt: "",
     },
   }));
 

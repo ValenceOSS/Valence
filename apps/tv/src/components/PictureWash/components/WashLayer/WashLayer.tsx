@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import type { WashLayerProps } from './WashLayer.types';
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import type { WashLayerProps } from "./WashLayer.types";
 
 const STRENGTH_BY_ROW = [0.75, 0.6, 0.5] as const;
 
@@ -52,6 +52,6 @@ const WashLayer = ({ lights, isArriving }: WashLayerProps) => {
   );
 };
 
-WashLayer.displayName = 'WashLayer';
+WashLayer.displayName = "WashLayer";
 
 export { WashLayer };

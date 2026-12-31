@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const DUPLICATE_ENTRY = 1062;
 
@@ -7,7 +7,7 @@ const DEEPEST = 5;
 const NUMBERED = z.object({ errno: z.number() });
 
 const CAUSED = z.object({
-  cause: z.custom<object>((value) => typeof value === 'object' && value !== null),
+  cause: z.custom<object>((value) => typeof value === "object" && value !== null),
 });
 
 /**

@@ -1,7 +1,7 @@
-import type { Statistics } from '@ValenceContracts/schemas/Statistics';
+import type { Statistics } from "@ValenceContracts/schemas/Statistics";
 
 type PlaybackModeShareProps = {
-  modes: Statistics['modes'];
+  modes: Statistics["modes"];
 };
 
 export type { PlaybackModeShareProps };

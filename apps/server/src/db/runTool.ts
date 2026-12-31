@@ -1,4 +1,4 @@
-import { execFile } from 'node:child_process';
+import { execFile } from "node:child_process";
 
 /**
  * Runs a command-line tool and waits for it.
@@ -17,22 +17,22 @@ const runTool = (
   command: string,
   args: readonly string[],
   env: Record<string, string> = {},
-): Promise<'ran' | 'missing'> =>
+): Promise<"ran" | "missing"> =>
   new Promise((resolve, reject) => {
     execFile(command, [...args], { env: { ...process.env, ...env } }, (error, _output, said) => {
       if (error === null) {
-        resolve('ran');
+        resolve("ran");
 
         return;
       }
 
-      if (error.code === 'ENOENT') {
-        resolve('missing');
+      if (error.code === "ENOENT") {
+        resolve("missing");
 
         return;
       }
 
-      reject(new Error(said.trim() === '' ? error.message : said.trim()));
+      reject(new Error(said.trim() === "" ? error.message : said.trim()));
     });
   });
 

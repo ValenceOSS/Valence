@@ -1,5 +1,5 @@
-import * as SecureStore from 'expo-secure-store';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import * as SecureStore from "expo-secure-store";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 /**
  * Where this television keeps what belongs to it rather than to an account — which server it watches,

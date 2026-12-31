@@ -1,4 +1,4 @@
-import type { VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
+import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
 
 /**
  * How far through a film another device is now, from what it last said: moved on by the time since
@@ -11,7 +11,7 @@ import type { VideoNowWatching } from '@ValenceContracts/schemas/VideoRemote';
 const whereItHasGot = (
   watching: Pick<
     VideoNowWatching,
-    'positionSeconds' | 'durationSeconds' | 'isPlaying' | 'reportedAtMs'
+    "positionSeconds" | "durationSeconds" | "isPlaying" | "reportedAtMs"
   >,
   now: number,
 ): number => {

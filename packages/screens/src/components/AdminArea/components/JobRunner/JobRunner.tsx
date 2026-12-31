@@ -1,21 +1,21 @@
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { useCallback, useEffect, useState } from 'react';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { JOB_GROUPS } from '@ValenceContracts/schemas/JobGroup';
-import { ClearLibraryPartsDialog } from '@ValenceScreens/components/AdminArea/components/ClearLibraryPartsDialog/ClearLibraryPartsDialog';
-import { RunLibraryJobDialog } from '@ValenceScreens/components/AdminArea/components/RunLibraryJobDialog/RunLibraryJobDialog';
-import { RunningWorkDialog } from '@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog';
-import { nextRunOf } from '@ValenceClient/admin/nextRunOf';
-import { JobRunnerRow } from './components/JobRunnerRow/JobRunnerRow';
-import { describeJobGroup } from './describeJobGroup';
-import { summariseProgress } from './summariseProgress';
-import type { JobDefinition, JobTrigger } from '@ValenceClient/admin/fetchAdmin';
-import type { JobRunnerProps } from './JobRunner.types';
-import { usePageIsShown } from '@ValenceScreens/visibility/usePageIsShown';
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { useCallback, useEffect, useState } from "react";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { JOB_GROUPS } from "@ValenceContracts/schemas/JobGroup";
+import { ClearLibraryPartsDialog } from "@ValenceScreens/components/AdminArea/components/ClearLibraryPartsDialog/ClearLibraryPartsDialog";
+import { RunLibraryJobDialog } from "@ValenceScreens/components/AdminArea/components/RunLibraryJobDialog/RunLibraryJobDialog";
+import { RunningWorkDialog } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog";
+import { nextRunOf } from "@ValenceClient/admin/nextRunOf";
+import { JobRunnerRow } from "./components/JobRunnerRow/JobRunnerRow";
+import { describeJobGroup } from "./describeJobGroup";
+import { summariseProgress } from "./summariseProgress";
+import type { JobDefinition, JobTrigger } from "@ValenceClient/admin/fetchAdmin";
+import type { JobRunnerProps } from "./JobRunner.types";
+import { usePageIsShown } from "@ValenceScreens/visibility/usePageIsShown";
 
 const NO_TRIGGERS: JobTrigger[] = [];
 
@@ -98,7 +98,7 @@ const JobRunner = ({
       new Set(
         [...progress.values()]
           .filter((entry) => entry.kind === kind && entry.jobId !== null)
-          .map((entry) => entry.jobId ?? ''),
+          .map((entry) => entry.jobId ?? ""),
       ),
     [progress],
   );
@@ -215,12 +215,12 @@ const JobRunner = ({
       />
 
       <RunningWorkDialog
-        title={translateMessageIfAny(watching?.label) ?? ''}
+        title={translateMessageIfAny(watching?.label) ?? ""}
         isOpen={watching !== null}
         progress={
           watchedSummary === null
             ? []
-            : [{ label: translateMessageIfAny(watching?.label) ?? '', ...watchedSummary }]
+            : [{ label: translateMessageIfAny(watching?.label) ?? "", ...watchedSummary }]
         }
         tasks={
           watching === null
@@ -239,17 +239,17 @@ const JobRunner = ({
         open={confirming !== null}
         title={
           confirming === null
-            ? t('screens.adminArea.jobRunner.runThisJob')
+            ? t("screens.adminArea.jobRunner.runThisJob")
             : `${translateMessage(confirming.label)}?`
         }
         detail={
           confirming === null
-            ? ''
-            : t('common.descriptionThisCannotBeUndone', {
+            ? ""
+            : t("common.descriptionThisCannotBeUndone", {
                 description: translateMessage(confirming.description),
               })
         }
-        confirmLabel={translateMessageIfAny(confirming?.label) ?? t('common.run')}
+        confirmLabel={translateMessageIfAny(confirming?.label) ?? t("common.run")}
         destructive
         onOpenChange={(open) => {
           if (!open) {
@@ -270,13 +270,13 @@ const JobRunner = ({
         open={stopping !== null}
         title={
           stopping === null
-            ? t('screens.adminArea.jobRunner.stopThisJob')
-            : t('screens.adminArea.jobRunner.stopLabel', {
+            ? t("screens.adminArea.jobRunner.stopThisJob")
+            : t("screens.adminArea.jobRunner.stopLabel", {
                 label: translateMessage(stopping.label),
               })
         }
-        detail={t('screens.adminArea.jobRunner.whatItHasDoneSoFar')}
-        confirmLabel={t('screens.adminArea.jobRunner.stopIt')}
+        detail={t("screens.adminArea.jobRunner.whatItHasDoneSoFar")}
+        confirmLabel={t("screens.adminArea.jobRunner.stopIt")}
         destructive
         onOpenChange={(open) => {
           if (!open) {
@@ -296,6 +296,6 @@ const JobRunner = ({
   );
 };
 
-JobRunner.displayName = 'JobRunner';
+JobRunner.displayName = "JobRunner";
 
 export { JobRunner };

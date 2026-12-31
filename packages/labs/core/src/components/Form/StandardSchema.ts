@@ -6,7 +6,7 @@ type SchemaIssue = {
 type SchemaOutcome = { readonly issues?: ReadonlyArray<SchemaIssue> | undefined };
 
 type StandardSchema<In> = {
-  readonly '~standard': {
+  readonly "~standard": {
     readonly validate: (value: In) => SchemaOutcome | Promise<SchemaOutcome>;
   };
 };

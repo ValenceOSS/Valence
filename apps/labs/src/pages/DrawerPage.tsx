@@ -1,32 +1,32 @@
-import { ListMusic, SlidersHorizontal } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Drawer } from '@ValenceLabs/core/components/Drawer/Drawer';
-import { Radio } from '@ValenceLabs/core/components/Radio/Radio';
-import { RadioGroup } from '@ValenceLabs/core/components/RadioGroup/RadioGroup';
+import { ListMusic, SlidersHorizontal } from "@keyline-icons/react";
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Drawer } from "@ValenceLabs/core/components/Drawer/Drawer";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
 
 const QUEUE = [
-  { title: 'Nightcall', artist: 'Kavinsky', length: '4:18' },
-  { title: 'A Real Hero', artist: 'College & Electric Youth', length: '4:28' },
-  { title: 'Tick of the Clock', artist: 'Chromatics', length: '4:49' },
-  { title: 'Under Your Spell', artist: 'Desire', length: '5:00' },
-  { title: 'Oh My Love', artist: 'Riz Ortolani', length: '3:46' },
-  { title: 'Rubber Head', artist: 'Cliff Martinez', length: '3:21' },
-  { title: 'Hammer', artist: 'Cliff Martinez', length: '5:58' },
-  { title: 'Bride of Deluxe', artist: 'Cliff Martinez', length: '2:55' },
-  { title: 'Wrong Floor', artist: 'Cliff Martinez', length: '2:36' },
-  { title: 'Skull Crushing', artist: 'Cliff Martinez', length: '2:14' },
-  { title: 'My Name on a Car', artist: 'Cliff Martinez', length: '2:53' },
-  { title: 'They Broke His Neck', artist: 'Cliff Martinez', length: '1:57' },
+  { title: "Nightcall", artist: "Kavinsky", length: "4:18" },
+  { title: "A Real Hero", artist: "College & Electric Youth", length: "4:28" },
+  { title: "Tick of the Clock", artist: "Chromatics", length: "4:49" },
+  { title: "Under Your Spell", artist: "Desire", length: "5:00" },
+  { title: "Oh My Love", artist: "Riz Ortolani", length: "3:46" },
+  { title: "Rubber Head", artist: "Cliff Martinez", length: "3:21" },
+  { title: "Hammer", artist: "Cliff Martinez", length: "5:58" },
+  { title: "Bride of Deluxe", artist: "Cliff Martinez", length: "2:55" },
+  { title: "Wrong Floor", artist: "Cliff Martinez", length: "2:36" },
+  { title: "Skull Crushing", artist: "Cliff Martinez", length: "2:14" },
+  { title: "My Name on a Car", artist: "Cliff Martinez", length: "2:53" },
+  { title: "They Broke His Neck", artist: "Cliff Martinez", length: "1:57" },
 ];
 
 const Queue = () => {
@@ -59,11 +59,11 @@ const Queue = () => {
     </>
   );
 };
-Queue.displayName = 'Queue';
+Queue.displayName = "Queue";
 
 const FilterDrawer = () => {
   const [open, setOpen] = useState(false);
-  const [sort, setSort] = useState('added');
+  const [sort, setSort] = useState("added");
   return (
     <>
       <Button variant="secondary" icon={SlidersHorizontal} onClick={() => setOpen(true)}>
@@ -89,14 +89,14 @@ const FilterDrawer = () => {
           </div>
         </DialogContent>
         <DialogFooter
-          dismiss={{ label: 'Reset' }}
-          confirm={{ label: 'Show 128 films', onChoose: () => setOpen(false) }}
+          dismiss={{ label: "Reset" }}
+          confirm={{ label: "Show 128 films", onChoose: () => setOpen(false) }}
         />
       </Drawer>
     </>
   );
 };
-FilterDrawer.displayName = 'FilterDrawer';
+FilterDrawer.displayName = "FilterDrawer";
 
 const DrawerPage = () => (
   <Section
@@ -115,6 +115,6 @@ const DrawerPage = () => (
     </Demo>
   </Section>
 );
-DrawerPage.displayName = 'DrawerPage';
+DrawerPage.displayName = "DrawerPage";
 
 export { DrawerPage };

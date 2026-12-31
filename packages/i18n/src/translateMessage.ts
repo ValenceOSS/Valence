@@ -1,9 +1,9 @@
-import type { CountedKey } from './CountedKey';
-import { i18n } from './i18n';
-import type { Message } from './MessageSchema';
-import type { StringKey } from './StringKey';
-import { t } from './t';
-import { wordsFor } from './wordsFor';
+import type { CountedKey } from "./CountedKey";
+import { i18n } from "./i18n";
+import type { Message } from "./MessageSchema";
+import type { StringKey } from "./StringKey";
+import { t } from "./t";
+import { wordsFor } from "./wordsFor";
 
 /**
  * Whether this app's own strings hold a key a server sent.
@@ -25,7 +25,7 @@ const isKnown = (code: string, count: number | undefined): code is StringKey | C
 const translateMessage = (message: Message): string => {
   const { code } = message;
   const { count } = message.values;
-  const counted = typeof count === 'number' ? count : undefined;
+  const counted = typeof count === "number" ? count : undefined;
 
   if (code === null || !isKnown(code, counted)) {
     return message.message;

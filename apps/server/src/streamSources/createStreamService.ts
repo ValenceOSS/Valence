@@ -1,25 +1,25 @@
-import type { StreamOffers, StreamPlayed } from '@ValenceContracts/schemas/StreamOffer';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { StreamTitle } from '@ValenceSDK/sources/StreamTitleSchema';
-import type { Metadata } from '@ValenceServer/library/MetadataProvider';
-import { NOT_AN_EPISODE } from '@ValenceServer/library/placement/NOT_AN_EPISODE';
-import type { MediaRow } from '@ValenceServer/library/scanLibrary';
-import type { PluginSource } from '@ValenceServer/plugins/service/createContributionCalls';
-import type { MediaProbe, RemoteFile } from '@ValenceServer/transcoder/TranscoderClient';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { StreamedFilms } from './createDatabaseStreamedFilms';
-import type { Link, StreamedLinks } from './createStreamedLinks';
-import type { StreamOffersService } from './createStreamOffers';
-import { refusalOf } from './refusalOf';
-import { remoteKeyOf } from './remoteKeyOf';
-import { StreamRefusal } from './StreamRefusal';
-import { streamedPathOf } from './streamedPathOf';
+import type { StreamOffers, StreamPlayed } from "@ValenceContracts/schemas/StreamOffer";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { StreamTitle } from "@ValenceSDK/sources/StreamTitleSchema";
+import type { Metadata } from "@ValenceServer/library/MetadataProvider";
+import { NOT_AN_EPISODE } from "@ValenceServer/library/placement/NOT_AN_EPISODE";
+import type { MediaRow } from "@ValenceServer/library/scanLibrary";
+import type { PluginSource } from "@ValenceServer/plugins/service/createContributionCalls";
+import type { MediaProbe, RemoteFile } from "@ValenceServer/transcoder/TranscoderClient";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { StreamedFilms } from "./createDatabaseStreamedFilms";
+import type { Link, StreamedLinks } from "./createStreamedLinks";
+import type { StreamOffersService } from "./createStreamOffers";
+import { refusalOf } from "./refusalOf";
+import { remoteKeyOf } from "./remoteKeyOf";
+import { StreamRefusal } from "./StreamRefusal";
+import { streamedPathOf } from "./streamedPathOf";
 
 type CreateStreamServiceOptions = {
-  offers: Pick<StreamOffersService, 'offersFor' | 'held'>;
-  films: Pick<StreamedFilms, 'libraryId' | 'itemOf' | 'choiceOf' | 'choose'>;
-  links: Pick<StreamedLinks, 'remember'>;
-  source: (pluginId: string, sourceId: string) => Pick<PluginSource, 'resolve'>;
+  offers: Pick<StreamOffersService, "offersFor" | "held">;
+  films: Pick<StreamedFilms, "libraryId" | "itemOf" | "choiceOf" | "choose">;
+  links: Pick<StreamedLinks, "remember">;
+  source: (pluginId: string, sourceId: string) => Pick<PluginSource, "resolve">;
   linkHostsOf: (pluginId: string) => Promise<string[]>;
   register: (key: string, remote: RemoteFile) => Promise<void>;
   probeRemote: (key: string) => Promise<MediaProbe>;
@@ -40,8 +40,8 @@ type CreateStreamServiceOptions = {
  */
 const aboveTheirReach = (): StreamRefusal =>
   new StreamRefusal(
-    toMessage('server.streamSources.createStreamService.thisFilmIsAboveTheAge'),
-    'unreadable',
+    toMessage("server.streamSources.createStreamService.thisFilmIsAboveTheAge"),
+    "unreadable",
   );
 
 /**
@@ -51,8 +51,8 @@ const aboveTheirReach = (): StreamRefusal =>
  */
 const notForThem = (): StreamRefusal =>
   new StreamRefusal(
-    toMessage('server.streamSources.createStreamService.thisFilmIsNotAvailableTo'),
-    'unreadable',
+    toMessage("server.streamSources.createStreamService.thisFilmIsNotAvailableTo"),
+    "unreadable",
   );
 
 /**
@@ -120,7 +120,7 @@ const createStreamService = ({
         chosen.streamKey === held.stream.key;
 
       if (isTheSame || (chosen !== null && isWatchedByOthers(existing, viewer))) {
-        return { kind: 'ready', mediaId: existing };
+        return { kind: "ready", mediaId: existing };
       }
     }
 
@@ -143,12 +143,12 @@ const createStreamService = ({
       },
     });
 
-    if (answer.kind === 'refused') {
+    if (answer.kind === "refused") {
       throw refusalOf(answer.reason, held.sourceName);
     }
 
-    if (answer.kind === 'preparing') {
-      return { kind: 'preparing', progress: answer.progress };
+    if (answer.kind === "preparing") {
+      return { kind: "preparing", progress: answer.progress };
     }
 
     const link: Link = {
@@ -171,7 +171,7 @@ const createStreamService = ({
     const probe = await probeRemote(link.key);
 
     if (probe.video === null) {
-      throw refusalOf('noVideoFile', held.sourceName);
+      throw refusalOf("noVideoFile", held.sourceName);
     }
 
     const mediaId = await upsert({
@@ -190,7 +190,7 @@ const createStreamService = ({
     });
 
     if (mediaId === null) {
-      throw refusalOf('noVideoFile', held.sourceName);
+      throw refusalOf("noVideoFile", held.sourceName);
     }
 
     await films.choose({
@@ -209,7 +209,7 @@ const createStreamService = ({
       throw notForThem();
     }
 
-    return { kind: 'ready', mediaId };
+    return { kind: "ready", mediaId };
   },
 });
 

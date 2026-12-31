@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { WatchProgressListSchema } from '@ValenceContracts/schemas/WatchProgress';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { WatchProgressListSchema } from "@ValenceContracts/schemas/WatchProgress";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 const REPORT_EVERY_MILLISECONDS = 10_000;
 
@@ -11,7 +11,7 @@ const SERVER_FAILED = 500;
  * part-watched row and what a card's progress bar is drawn from.
  */
 const fetchWatchProgress = async (): Promise<WatchProgress[]> => {
-  return (await readFromServer('/api/progress', WatchProgressListSchema)).progress;
+  return (await readFromServer("/api/progress", WatchProgressListSchema)).progress;
 };
 
 /**
@@ -32,8 +32,8 @@ const reportWatchProgress = async (
 ): Promise<boolean> => {
   try {
     const answer = await fetch(`/api/media/${mediaId}/progress`, {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json' },
+      method: "PUT",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({ isFinished: false, ...report }),
       keepalive: isLeaving,
     });

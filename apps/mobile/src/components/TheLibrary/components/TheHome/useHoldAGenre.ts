@@ -1,11 +1,11 @@
-import { useCallback } from 'react';
-import { Alert } from 'react-native';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { useHomePreferences } from '@ValenceClient/home/useHomePreferences';
-import { useWatchingMay } from '@ValenceClient/profiles/useWatchingMay';
-import { leavingOff } from '@ValenceClient/home/leavingOff';
-import { showActionSheet } from '@ValenceMobile/platform/showActionSheet';
-import { t } from '@ValenceI18n/t';
+import { useCallback } from "react";
+import { Alert } from "react-native";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { useHomePreferences } from "@ValenceClient/home/useHomePreferences";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
+import { leavingOff } from "@ValenceClient/home/leavingOff";
+import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Offers to keep the genre a home row is drawn from off the home page when its name is held down,
@@ -15,8 +15,8 @@ import { t } from '@ValenceI18n/t';
  *   or the profile watching may not change its settings.
  */
 const useHoldAGenre = (): ((genre: string) => void) | null => {
-  const mayChangeSettings = useWatchingMay('mayChangeSettings');
-  const canLeaveOut = useServerHas('home.leavesOut') === true && mayChangeSettings;
+  const mayChangeSettings = useWatchingMay("mayChangeSettings");
+  const canLeaveOut = useServerHas("home.leavesOut") === true && mayChangeSettings;
   const { change } = useHomePreferences(canLeaveOut);
 
   const hold = useCallback(
@@ -24,7 +24,7 @@ const useHoldAGenre = (): ((genre: string) => void) | null => {
       showActionSheet(
         {
           title: genre,
-          options: [t('common.hideGenreFromHome', { genre }), t('common.cancel')],
+          options: [t("common.hideGenreFromHome", { genre }), t("common.cancel")],
           cancelButtonIndex: 1,
         },
         (picked) => {
@@ -32,9 +32,9 @@ const useHoldAGenre = (): ((genre: string) => void) | null => {
             return;
           }
 
-          void change(leavingOff('genre', genre, true)).then((isKept) => {
+          void change(leavingOff("genre", genre, true)).then((isKept) => {
             if (!isKept) {
-              Alert.alert(t('common.couldNotHideGenreFromHome', { genre }));
+              Alert.alert(t("common.couldNotHideGenreFromHome", { genre }));
             }
           });
         },

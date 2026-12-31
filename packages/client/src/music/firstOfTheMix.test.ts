@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { aTrack } from '@ValenceClient/testing/aTrack';
-import { firstOfTheMix } from './firstOfTheMix';
-import type { ArtistTopSong } from '@ValenceContracts/schemas/ArtistTopSongs';
+import { describe, expect, it } from "vitest";
+import { aTrack } from "@ValenceClient/testing/aTrack";
+import { firstOfTheMix } from "./firstOfTheMix";
+import type { ArtistTopSong } from "@ValenceContracts/schemas/ArtistTopSongs";
 
 const GONE: ArtistTopSong = {
-  title: 'Gone',
+  title: "Gone",
   album: null,
   seconds: null,
   previewUrl: null,
@@ -12,8 +12,8 @@ const GONE: ArtistTopSong = {
   track: null,
 };
 
-describe('firstOfTheMix', () => {
-  it('keeps the first rows, counting the songs the library does not have', () => {
+describe("firstOfTheMix", () => {
+  it("keeps the first rows, counting the songs the library does not have", () => {
     const mixed = {
       tracks: [aTrack(1), aTrack(2), aTrack(3), aTrack(4)],
       missing: [
@@ -32,7 +32,7 @@ describe('firstOfTheMix', () => {
     });
   });
 
-  it('keeps everything where it fits', () => {
+  it("keeps everything where it fits", () => {
     const mixed = { tracks: [aTrack(1)], missing: [{ before: 1, song: GONE }] };
 
     expect(firstOfTheMix(mixed, 10)).toEqual(mixed);

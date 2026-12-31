@@ -1,1 +1,1 @@
-export { jsonLiteral } from '#dialect/jsonLiteral';
+export { jsonLiteral } from "#dialect/jsonLiteral";

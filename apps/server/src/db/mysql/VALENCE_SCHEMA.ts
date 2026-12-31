@@ -1,4 +1,4 @@
-import { authSchema, valenceSchema } from '@ValenceServer/db/mysql/Schema';
+import { authSchema, valenceSchema } from "@ValenceServer/db/mysql/Schema";
 
 const VALENCE_SCHEMA = { ...authSchema, ...valenceSchema };
 

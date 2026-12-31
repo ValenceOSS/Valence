@@ -1,14 +1,14 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { chapterAt } from '@ValenceClient/playback/chapterAt';
-import { nameOfChapter } from '@ValenceClient/playback/nameOfChapter';
-import { timelineMarks } from '@ValenceClient/playback/timelineMarks';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { TrickplayThumb } from '@ValenceTv/screens/Player/components/TrickplayThumb/TrickplayThumb';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ScrubberProps } from './Scrubber.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { chapterAt } from "@ValenceClient/playback/chapterAt";
+import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
+import { timelineMarks } from "@ValenceClient/playback/timelineMarks";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { TrickplayThumb } from "@ValenceTv/screens/Player/components/TrickplayThumb/TrickplayThumb";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ScrubberProps } from "./Scrubber.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const TRACK = 8;
 
@@ -56,7 +56,7 @@ const Scrubber = ({
 
   return (
     <Focusable
-      label={t('tv.player.scrubber.scrub')}
+      label={t("tv.player.scrubber.scrub")}
       scale={1}
       onFocus={onFocus}
       onBlur={onBlur}
@@ -147,12 +147,12 @@ const Scrubber = ({
   );
 };
 
-Scrubber.displayName = 'Scrubber';
+Scrubber.displayName = "Scrubber";
 
 const styles = StyleSheet.create({
   scrubber: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.md,
     paddingVertical: tokens.space.sm,
   },
@@ -160,40 +160,40 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
     minWidth: 120,
   },
-  along: { flex: 1, justifyContent: 'center' },
-  lane: { position: 'absolute', left: 0, right: 0, flexDirection: 'row' },
-  anchor: { width: 0, alignItems: 'center' },
-  preview: { width: PREVIEW_WIDTH, alignItems: 'center', gap: tokens.space.xs },
+  along: { flex: 1, justifyContent: "center" },
+  lane: { position: "absolute", left: 0, right: 0, flexDirection: "row" },
+  anchor: { width: 0, alignItems: "center" },
+  preview: { width: PREVIEW_WIDTH, alignItems: "center", gap: tokens.space.xs },
   previewTime: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
+    fontWeight: "700",
+    fontVariant: ["tabular-nums"],
   },
   track: {
-    backgroundColor: 'rgba(255,255,255,0.3)',
-    flexDirection: 'row',
-    alignItems: 'center',
+    backgroundColor: "rgba(255,255,255,0.3)",
+    flexDirection: "row",
+    alignItems: "center",
   },
-  gone: { alignSelf: 'stretch', backgroundColor: '#ffffff' },
-  ahead: { alignSelf: 'stretch', backgroundColor: 'rgba(255,255,255,0.6)' },
-  overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, flexDirection: 'row' },
-  stretch: { alignSelf: 'stretch', backgroundColor: '#f5d589' },
+  gone: { alignSelf: "stretch", backgroundColor: "#ffffff" },
+  ahead: { alignSelf: "stretch", backgroundColor: "rgba(255,255,255,0.6)" },
+  overlay: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, flexDirection: "row" },
+  stretch: { alignSelf: "stretch", backgroundColor: "#f5d589" },
   notch: {
-    alignSelf: 'stretch',
+    alignSelf: "stretch",
     width: 3,
     marginHorizontal: -1.5,
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: "rgba(0,0,0,0.7)",
   },
   previewChapter: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
-    fontWeight: '600',
+    fontWeight: "600",
     maxWidth: PREVIEW_WIDTH,
   },
   thumb: {
@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
     height: THUMB,
     borderRadius: THUMB / 2,
     marginHorizontal: -THUMB / 2,
-    backgroundColor: '#ffffff',
+    backgroundColor: "#ffffff",
     opacity: 0,
   },
   thumbFocused: { opacity: 1 },

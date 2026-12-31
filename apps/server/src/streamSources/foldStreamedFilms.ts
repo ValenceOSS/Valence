@@ -1,7 +1,7 @@
-import { and, eq, inArray, isNotNull, isNull } from 'drizzle-orm';
-import { library, mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { carryOverViewing } from '@ValenceServer/library/carryOverViewing';
+import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
+import { library, mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { carryOverViewing } from "@ValenceServer/library/carryOverViewing";
 
 /**
  * Hands what people watched of a film played from a source over to the same film once it arrives
@@ -29,7 +29,7 @@ const foldStreamedFilms = async (
       and(
         inArray(mediaItem.id, [...arrivedIds]),
         eq(library.isStreamed, false),
-        eq(library.kind, 'movies'),
+        eq(library.kind, "movies"),
         isNotNull(mediaItem.externalId),
         isNull(mediaItem.seriesId),
         isNull(mediaItem.extraKind),

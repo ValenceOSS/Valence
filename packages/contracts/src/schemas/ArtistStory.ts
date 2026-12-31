@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { ReleaseTypeSchema } from '@ValenceContracts/schemas/MediaRequest';
+import { z } from "zod";
+import { ReleaseTypeSchema } from "@ValenceContracts/schemas/MediaRequest";
 
 const MissingAlbumSchema = z.object({
   releaseGroupId: z.string().uuid(),

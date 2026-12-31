@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import type { ChooseEpisodesProps } from './ChooseEpisodes.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import type { ChooseEpisodesProps } from "./ChooseEpisodes.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Picks which episodes of a programme to download: every season with its episodes under it, a
@@ -57,7 +57,7 @@ const ChooseEpisodes = ({
 
   return (
     <Dialog
-      label={t('screens.showDialog.chooseEpisodes.chooseEpisodesOfTitle', { title })}
+      label={t("screens.showDialog.chooseEpisodes.chooseEpisodesOfTitle", { title })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -65,8 +65,8 @@ const ChooseEpisodes = ({
         }
       }}
     >
-      <DialogHeader closeLabel={t('common.close')}>
-        <DialogTitle>{t('common.chooseEpisodes')}</DialogTitle>
+      <DialogHeader closeLabel={t("common.close")}>
+        <DialogTitle>{t("common.chooseEpisodes")}</DialogTitle>
         <DialogSubtitle>{title}</DialogSubtitle>
       </DialogHeader>
 
@@ -79,7 +79,7 @@ const ChooseEpisodes = ({
             const chosen = open.filter((id) => picked.has(id)).length;
 
             return (
-              <section key={season.seasonNumber ?? 'other'} className="flex flex-col gap-2">
+              <section key={season.seasonNumber ?? "other"} className="flex flex-col gap-2">
                 <Checkbox
                   label={nameSeason(season.seasonNumber)}
                   checked={open.length > 0 && chosen === open.length}
@@ -94,8 +94,8 @@ const ChooseEpisodes = ({
                   {season.episodes.map((episode) => (
                     <li key={episode.id}>
                       <Checkbox
-                        label={`${episode.episodeNumber === null || episode.episodeNumber === undefined ? '' : `${episode.episodeNumber.toString()}. `}${episode.title}`}
-                        {...(held.has(episode.id) ? { description: t('common.onThisDevice') } : {})}
+                        label={`${episode.episodeNumber === null || episode.episodeNumber === undefined ? "" : `${episode.episodeNumber.toString()}. `}${episode.title}`}
+                        {...(held.has(episode.id) ? { description: t("common.onThisDevice") } : {})}
                         checked={picked.has(episode.id)}
                         disabled={held.has(episode.id)}
                         onCheckedChange={(isOn) => {
@@ -112,14 +112,14 @@ const ChooseEpisodes = ({
       </DialogContent>
 
       <DialogFooter
-        dismiss={{ label: t('common.cancel'), onChoose: close }}
+        dismiss={{ label: t("common.cancel"), onChoose: close }}
         confirm={{
           label:
             picked.size === 0
-              ? t('common.pickSomeEpisodes')
+              ? t("common.pickSomeEpisodes")
               : picked.size === 1
-                ? t('screens.showDialog.chooseEpisodes.download1Episode')
-                : t('screens.showDialog.chooseEpisodes.downloadSizeEpisodes', {
+                ? t("screens.showDialog.chooseEpisodes.download1Episode")
+                : t("screens.showDialog.chooseEpisodes.downloadSizeEpisodes", {
                     size: picked.size.toString(),
                   }),
           disabled: picked.size === 0,
@@ -135,6 +135,6 @@ const ChooseEpisodes = ({
   );
 };
 
-ChooseEpisodes.displayName = 'ChooseEpisodes';
+ChooseEpisodes.displayName = "ChooseEpisodes";
 
 export { ChooseEpisodes };

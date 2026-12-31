@@ -1,5 +1,5 @@
-import { ProxyAgent, fetch as fetchThrough } from 'undici';
-import { FINAL_ADDRESS } from './FINAL_ADDRESS';
+import { ProxyAgent, fetch as fetchThrough } from "undici";
+import { FINAL_ADDRESS } from "./FINAL_ADDRESS";
 
 /**
  * How live TV reaches the outside world: straight out, or through a proxy where one is set, such as
@@ -11,7 +11,7 @@ import { FINAL_ADDRESS } from './FINAL_ADDRESS';
  *   response through the proxy cannot carry it the usual way.
  */
 const createLiveFetch = (proxy: string): typeof fetch => {
-  if (proxy === '') {
+  if (proxy === "") {
     return fetch;
   }
 
@@ -20,7 +20,7 @@ const createLiveFetch = (proxy: string): typeof fetch => {
   return async (input, init) => {
     const address = input instanceof Request ? input.url : input.toString();
     const answered = await fetchThrough(address, {
-      method: init?.method ?? 'GET',
+      method: init?.method ?? "GET",
       headers: [...new Headers(init?.headers).entries()],
       ...(init?.signal === undefined || init.signal === null ? {} : { signal: init.signal }),
       dispatcher,

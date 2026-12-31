@@ -1,6 +1,6 @@
-import { getTableColumns } from 'drizzle-orm';
-import { incoming } from '@ValenceDatabase/incoming';
-import type { Column, SQL, Table } from 'drizzle-orm';
+import { getTableColumns } from "drizzle-orm";
+import { incoming } from "@ValenceDatabase/incoming";
+import type { Column, SQL, Table } from "drizzle-orm";
 
 /**
  * What to change on a row already there when the same row is written again: every column but its

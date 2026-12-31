@@ -1,6 +1,6 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { FeedRowProps } from './FeedRow.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { FeedRowProps } from "./FeedRow.types";
 
 /** One thing in a feed, such as a notification, pressed as a whole: a picture, its title with when it came, a line or two more, and a dot while it is unread. */
 const FeedRow = ({
@@ -17,7 +17,7 @@ const FeedRow = ({
     morph={false}
     tooltip={false}
     className="v-feed-row h-auto w-full items-start justify-start gap-3 rounded-[calc(14px*var(--round))] px-2.5 py-2.5 text-start font-[inherit] whitespace-normal"
-    data-unread={unread ? '' : undefined}
+    data-unread={unread ? "" : undefined}
     onClick={onPress}
   >
     {media === undefined ? null : <span className="flex shrink-0">{media}</span>}
@@ -25,8 +25,8 @@ const FeedRow = ({
       <span className="flex items-baseline gap-2">
         <span
           className={cn(
-            'min-w-0 flex-1 truncate text-[15px] leading-snug',
-            unread ? 'font-medium text-text' : 'text-muted',
+            "min-w-0 flex-1 truncate text-[15px] leading-snug",
+            unread ? "font-medium text-text" : "text-muted",
           )}
         >
           {title}
@@ -46,6 +46,6 @@ const FeedRow = ({
     </span>
   </Button>
 );
-FeedRow.displayName = 'FeedRow';
+FeedRow.displayName = "FeedRow";
 
 export { FeedRow };

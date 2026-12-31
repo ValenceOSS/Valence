@@ -1,8 +1,8 @@
-import { constants } from 'node:fs';
-import { access, stat } from 'node:fs/promises';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { notAllowedTo } from './notAllowedTo';
+import { constants } from "node:fs";
+import { access, stat } from "node:fs/promises";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { notAllowedTo } from "./notAllowedTo";
 
 /**
  * Finds what stops a file being read before its contents are even looked at: it has gone, this
@@ -17,12 +17,12 @@ const accessProblemOf = async (path: string): Promise<Message | null> => {
     (error: NodeJS.ErrnoException) => ({ stats: null, code: error.code ?? null }),
   );
 
-  if (found.code === 'ENOENT') {
-    return toMessage('server.library.unreadable.isGone');
+  if (found.code === "ENOENT") {
+    return toMessage("server.library.unreadable.isGone");
   }
 
-  if (found.code === 'EACCES' || found.code === 'EPERM') {
-    return notAllowedTo('file');
+  if (found.code === "EACCES" || found.code === "EPERM") {
+    return notAllowedTo("file");
   }
 
   const readable = await access(path, constants.R_OK).then(
@@ -31,11 +31,11 @@ const accessProblemOf = async (path: string): Promise<Message | null> => {
   );
 
   if (!readable) {
-    return notAllowedTo('file');
+    return notAllowedTo("file");
   }
 
   return found.stats?.isFile() === true && found.stats.size === 0
-    ? toMessage('server.library.unreadable.isEmpty')
+    ? toMessage("server.library.unreadable.isEmpty")
     : null;
 };
 

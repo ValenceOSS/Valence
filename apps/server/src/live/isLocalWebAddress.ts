@@ -1,7 +1,7 @@
-import { isIP } from 'node:net';
-import { isPublicAddress } from '@ValenceCore/network/isPublicAddress';
-import type { Resolve } from './isPublicWebAddress';
-import { resolveAll } from '@ValenceServer/web/resolveAll';
+import { isIP } from "node:net";
+import { isPublicAddress } from "@ValenceCore/network/isPublicAddress";
+import type { Resolve } from "./isPublicWebAddress";
+import { resolveAll } from "@ValenceServer/web/resolveAll";
 
 /**
  * Whether a web address positively leads only to this machine or its own network: a private or
@@ -17,11 +17,11 @@ const isLocalWebAddress = async (
 ): Promise<boolean> => {
   const url = URL.parse(address);
 
-  if (url === null || (url.protocol !== 'http:' && url.protocol !== 'https:')) {
+  if (url === null || (url.protocol !== "http:" && url.protocol !== "https:")) {
     return false;
   }
 
-  const host = url.hostname.replace(/^\[(.*)\]$/u, '$1');
+  const host = url.hostname.replace(/^\[(.*)\]$/u, "$1");
 
   if (isIP(host) !== 0) {
     return !isPublicAddress(host);

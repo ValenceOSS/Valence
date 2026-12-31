@@ -1,8 +1,8 @@
-import { howItIsCarried } from '@ValenceMobile/carrying/howItIsCarried';
-import { whereIs } from '@ValenceMobile/carrying/whereIs';
-import type { ReactNode } from 'react';
-import type { AnimatedRef } from 'react-native-reanimated';
-import type { ACarriedPlace, AFlight, TheCarried, TheCarriedNow } from './makeTheCarried.types';
+import { howItIsCarried } from "@ValenceMobile/carrying/howItIsCarried";
+import { whereIs } from "@ValenceMobile/carrying/whereIs";
+import type { ReactNode } from "react";
+import type { AnimatedRef } from "react-native-reanimated";
+import type { ACarriedPlace, AFlight, TheCarried, TheCarriedNow } from "./makeTheCarried.types";
 
 const LANDS_WITHIN = 1000;
 
@@ -174,7 +174,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
           flight.id,
           setTimeout(() => {
             handingBack.delete(flight.id);
-            handBack(flight.id, at, 'tooLong');
+            handBack(flight.id, at, "tooLong");
           }, HANDED_BACK_WITHIN),
         );
       }
@@ -194,7 +194,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
 
     holders.forEach((id, tag) => {
       if (was.holders.get(tag) !== id) {
-        tell('shown', { tag, place: id });
+        tell("shown", { tag, place: id });
       }
     });
   };
@@ -211,7 +211,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
 
     flights.delete(flight.tag);
     holders.set(flight.tag, flight.to);
-    tell('handedBack', { tag: flight.tag, flight: id, to: flight.to, why });
+    tell("handedBack", { tag: flight.tag, flight: id, to: flight.to, why });
     commit(holders, flights, new Map(now.places));
   };
 
@@ -227,7 +227,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
     const places = new Map(now.places);
 
     flights.delete(flight.tag);
-    tell('dropped', { tag: flight.tag, flight: id });
+    tell("dropped", { tag: flight.tag, flight: id });
     settle(flight.tag, holders, flights, places);
     commit(holders, flights, places);
   };
@@ -242,7 +242,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
     const flights = new Map(now.flights);
 
     flights.set(tag, { ...flight, isLetGo: true });
-    tell('letGo', { tag, flight: flight.id });
+    tell("letGo", { tag, flight: flight.id });
     commit(new Map(now.holders), flights, new Map(now.places));
   };
 
@@ -277,7 +277,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
 
       places.set(id, place);
       kept.set(place.tag, place.draws);
-      tell('joined', { tag: place.tag, place: id, isReady: place.isReady });
+      tell("joined", { tag: place.tag, place: id, isReady: place.isReady });
       changed(place.tag, places);
     },
     redraw: (id, change) => {
@@ -298,7 +298,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
       const places = new Map(now.places);
 
       places.set(id, { ...place, isReady });
-      tell('ready', { tag: place.tag, place: id, isReady });
+      tell("ready", { tag: place.tag, place: id, isReady });
       changed(place.tag, places);
     },
     drawn: (id, isDrawn) => {
@@ -315,7 +315,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
       );
 
       if (isDrawn && landing !== undefined) {
-        handBack(landing.id, id, 'drawn');
+        handBack(landing.id, id, "drawn");
       }
     },
     leave: (id) => {
@@ -335,7 +335,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
         holders.delete(place.tag);
       }
 
-      tell('left', { tag: place.tag, place: id });
+      tell("left", { tag: place.tag, place: id });
       settle(place.tag, holders, flights, places);
       commit(holders, flights, places);
     },
@@ -354,7 +354,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
             wasHeaded: false,
             isLanding: false,
           });
-          tell('carriedOn', { tag, flight: flying.id, from: flying.to });
+          tell("carriedOn", { tag, flight: flying.id, from: flying.to });
           settle(tag, holders, flights, now.places);
 
           return;
@@ -370,7 +370,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
         const from = whereIs(place.at, layer);
 
         if (from === null) {
-          tell('notLifted', { tag, place: id });
+          tell("notLifted", { tag, place: id });
 
           return;
         }
@@ -388,7 +388,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
           isLanding: false,
           isLetGo: false,
         });
-        tell('lifted', {
+        tell("lifted", {
           tag,
           flight: flown,
           from: id,
@@ -413,7 +413,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
       }
 
       if (now.places.get(flight.to)?.isDrawn !== false) {
-        handBack(id, at, 'arrived');
+        handBack(id, at, "arrived");
 
         return;
       }
@@ -421,10 +421,10 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
       const flights = new Map(now.flights);
 
       flights.set(flight.tag, { ...flight, isLanding: true });
-      tell('waitingToBeDrawn', { tag: flight.tag, flight: id, to: flight.to });
+      tell("waitingToBeDrawn", { tag: flight.tag, flight: id, to: flight.to });
       commit(new Map(now.holders), flights, new Map(now.places));
       setTimeout(() => {
-        handBack(id, at, 'notDrawnInTime');
+        handBack(id, at, "notDrawnInTime");
       }, LANDS_WITHIN);
     },
     gone: (id) => {
@@ -439,7 +439,7 @@ const makeTheCarried = (tell: ATelling): TheCarried => {
       const places = new Map(now.places);
 
       flights.delete(flight.tag);
-      tell('gone', { tag: flight.tag, flight: id });
+      tell("gone", { tag: flight.tag, flight: id });
       settle(flight.tag, holders, flights, places);
       commit(holders, flights, places);
     },

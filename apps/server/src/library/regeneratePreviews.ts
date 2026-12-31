@@ -1,12 +1,12 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { mapWithLimit } from '@ValenceCore/functions/mapWithLimit';
-import { askUntilReady } from './askUntilReady';
-import { previewRequestFor } from './previewRequestFor';
-import type { PreviewMoment } from '@ValenceContracts/schemas/Library';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
-import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
+import { askUntilReady } from "./askUntilReady";
+import { previewRequestFor } from "./previewRequestFor";
+import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
+import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 type PreviewStore = {
   listOutstanding: (libraryId: string) => Promise<
@@ -88,7 +88,7 @@ const regeneratePreviews = async ({
 
       const request = {
         ...previewRequestFor(item, generation, defaultAudioLanguage, quality),
-        ...(hardwareAccel === undefined || hardwareAccel === '' ? {} : { hardwareAccel }),
+        ...(hardwareAccel === undefined || hardwareAccel === "" ? {} : { hardwareAccel }),
         wait: false,
         ...(correlationId === undefined ? {} : { correlationId }),
       };

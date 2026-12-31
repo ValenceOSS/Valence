@@ -1,4 +1,4 @@
-import { tidyTheCode } from '@ValenceCore/functions/tidyTheCode';
+import { tidyTheCode } from "@ValenceCore/functions/tidyTheCode";
 
 const AN_ADDRESS = /^[a-z][a-z0-9+.-]*:\/\//iu;
 
@@ -17,10 +17,10 @@ const A_CARRIED_CODE = /[?&]user_code=([^&#]*)/u;
  */
 const theCodeInAScan = (scanned: string): string | null => {
   const said = scanned.trim();
-  const carried = AN_ADDRESS.test(said) ? (A_CARRIED_CODE.exec(said)?.[1] ?? '') : said;
+  const carried = AN_ADDRESS.test(said) ? (A_CARRIED_CODE.exec(said)?.[1] ?? "") : said;
   const code = tidyTheCode(carried);
 
-  return code === '' ? null : code;
+  return code === "" ? null : code;
 };
 
 export { theCodeInAScan };

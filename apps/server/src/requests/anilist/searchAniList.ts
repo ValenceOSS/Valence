@@ -1,9 +1,9 @@
 /* oxlint-disable valence/no-hard-coded-strings -- AniList's GraphQL query and its own format names, read by AniList rather than by people */
-import { z } from 'zod';
-import type { AniListEntry } from '@ValenceServer/requests/anilist/AniListEntry';
-import type { QueryWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { AniListEntry } from "@ValenceServer/requests/anilist/AniListEntry";
+import type { QueryWeb } from "@ValenceServer/music/web/createMusicWeb";
 
-const ANILIST = 'https://graphql.anilist.co';
+const ANILIST = "https://graphql.anilist.co";
 
 const FIELDS = `id idMal format episodes status type title { romaji english native } synonyms startDate { year month day }`;
 
@@ -53,7 +53,7 @@ const AnswerSchema = z.object({
   }),
 });
 
-const RELATED = new Set(['SEQUEL', 'PREQUEL', 'PARENT', 'SIDE_STORY', 'ALTERNATIVE']);
+const RELATED = new Set(["SEQUEL", "PREQUEL", "PARENT", "SIDE_STORY", "ALTERNATIVE"]);
 
 const MOST_SYNONYMS = 10;
 
@@ -63,7 +63,7 @@ const MOST_SYNONYMS = 10;
  * @param date - Its year, month and day.
  * @returns The date, or null.
  */
-const dateOf = (date: z.infer<typeof MediaSchema>['startDate']): string | null =>
+const dateOf = (date: z.infer<typeof MediaSchema>["startDate"]): string | null =>
   date?.year === null ||
   date?.year === undefined ||
   date.month === null ||
@@ -71,7 +71,7 @@ const dateOf = (date: z.infer<typeof MediaSchema>['startDate']): string | null =
   date.day === null ||
   date.day === undefined
     ? null
-    : `${date.year.toString()}-${date.month.toString().padStart(2, '0')}-${date.day.toString().padStart(2, '0')}`;
+    : `${date.year.toString()}-${date.month.toString().padStart(2, "0")}-${date.day.toString().padStart(2, "0")}`;
 
 /**
  * One of AniList's entries as an anime request reads it.
@@ -89,7 +89,7 @@ const entryOf = (media: z.infer<typeof MediaSchema>): AniListEntry => ({
   synonyms: (media.synonyms ?? []).slice(0, MOST_SYNONYMS),
   startDate: dateOf(media.startDate),
   episodes: media.episodes ?? null,
-  isAiring: media.status === 'RELEASING' || media.status === 'NOT_YET_RELEASED',
+  isAiring: media.status === "RELEASING" || media.status === "NOT_YET_RELEASED",
 });
 
 /**
@@ -114,9 +114,9 @@ const searchAniList = async (web: QueryWeb, search: string): Promise<AniListEntr
     ...(media.relations?.edges ?? [])
       .filter(
         (edge) =>
-          edge.node.type === 'ANIME' &&
+          edge.node.type === "ANIME" &&
           edge.relationType !== null &&
-          RELATED.has(edge.relationType ?? ''),
+          RELATED.has(edge.relationType ?? ""),
       )
       .map((edge) => edge.node),
   ]);

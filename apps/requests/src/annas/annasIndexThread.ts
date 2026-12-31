@@ -1,6 +1,6 @@
-import { parentPort, workerData } from 'node:worker_threads';
-import { z } from 'zod';
-import { readAnnasIndexFile } from '@ValenceRequests/annas/readAnnasIndexFile';
+import { parentPort, workerData } from "node:worker_threads";
+import { z } from "zod";
+import { readAnnasIndexFile } from "@ValenceRequests/annas/readAnnasIndexFile";
 
 const AskedSchema = z.object({
   file: z.string(),
@@ -17,7 +17,7 @@ const AskedSchema = z.object({
  */
 const untilKept = (): Promise<void> =>
   new Promise((resolve) => {
-    parentPort?.once('message', () => {
+    parentPort?.once("message", () => {
       resolve();
     });
   });
@@ -46,19 +46,19 @@ const readTheFile = async (): Promise<void> => {
 
           const kept = untilKept();
 
-          parentPort?.postMessage({ kind: 'batch', books });
+          parentPort?.postMessage({ kind: "batch", books });
           await kept;
         },
         onRead: (count) => {
-          parentPort?.postMessage({ kind: 'read', read: count });
+          parentPort?.postMessage({ kind: "read", read: count });
         },
       },
     );
 
-    parentPort?.postMessage({ kind: 'done', read });
+    parentPort?.postMessage({ kind: "done", read });
   } catch (error) {
     parentPort?.postMessage({
-      kind: 'failed',
+      kind: "failed",
       message: error instanceof Error ? error.message : String(error),
     });
   }

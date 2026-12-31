@@ -1,13 +1,13 @@
-import { CircleDot, Layers } from '@keyline-icons/react';
-import { Heart, Play } from '@keyline-icons/react/fill';
-import { useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { CheckboxMark } from '@ValenceLabs/core/components/CheckboxMark/CheckboxMark';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { PhotoTileProps } from './PhotoTile.types';
-import { photoTileCheckStyles } from './photoTileCheckStyles';
-import { photoTileCoverStyles } from './photoTileCoverStyles';
-import { photoTileStyles } from './photoTileStyles';
+import { CircleDot, Layers } from "@keyline-icons/react";
+import { Heart, Play } from "@keyline-icons/react/fill";
+import { useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { CheckboxMark } from "@ValenceLabs/core/components/CheckboxMark/CheckboxMark";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { PhotoTileProps } from "./PhotoTile.types";
+import { photoTileCheckStyles } from "./photoTileCheckStyles";
+import { photoTileCoverStyles } from "./photoTileCoverStyles";
+import { photoTileStyles } from "./photoTileStyles";
 
 const HOLD_MS = 450;
 
@@ -31,9 +31,9 @@ const PhotoTile = ({
     hold.current = null;
   };
   const marked =
-    photo.kind === 'video' ||
-    photo.kind === 'live' ||
-    photo.kind === 'burst' ||
+    photo.kind === "video" ||
+    photo.kind === "live" ||
+    photo.kind === "burst" ||
     photo.favourite === true;
   return (
     <div
@@ -70,7 +70,7 @@ const PhotoTile = ({
         className={photoTileCoverStyles()}
         onPointerDown={(event) => {
           held.current = false;
-          if (event.pointerType !== 'touch' || onToggle === undefined) return;
+          if (event.pointerType !== "touch" || onToggle === undefined) return;
           hold.current = setTimeout(() => {
             held.current = true;
             onToggle(false);
@@ -100,7 +100,7 @@ const PhotoTile = ({
           aria-label={selectLabel ?? `Select ${photo.alt}`}
           className={photoTileCheckStyles()}
           onPointerDown={(event) => {
-            if (event.pointerType === 'mouse' && event.button === 0) onPaintStart?.();
+            if (event.pointerType === "mouse" && event.button === 0) onPaintStart?.();
           }}
           onClick={(event) => onToggle(event.shiftKey)}
         >
@@ -113,9 +113,9 @@ const PhotoTile = ({
           className="pointer-events-none absolute start-1.5 bottom-1.5 z-2 flex h-6 items-center gap-1.5 rounded-[calc(20px*var(--round))] bg-(--glass-fill) px-2 text-[11.5px] font-semibold text-(--photo-ink) tabular-nums [backdrop-filter:blur(14px)_saturate(1.6)] [&_svg]:size-3.5"
         >
           {photo.favourite === true ? <Heart /> : null}
-          {photo.kind === 'live' ? <CircleDot /> : null}
-          {photo.kind === 'burst' ? <Layers /> : null}
-          {photo.kind === 'video' ? (
+          {photo.kind === "live" ? <CircleDot /> : null}
+          {photo.kind === "burst" ? <Layers /> : null}
+          {photo.kind === "video" ? (
             <>
               <Play className="size-3!" />
               {photo.duration}
@@ -126,6 +126,6 @@ const PhotoTile = ({
     </div>
   );
 };
-PhotoTile.displayName = 'PhotoTile';
+PhotoTile.displayName = "PhotoTile";
 
 export { PhotoTile };

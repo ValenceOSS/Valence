@@ -1,4 +1,4 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 /**
  * Whether this client can show what somebody is watching in their Discord status.
@@ -10,6 +10,6 @@ import { platformInUse } from '@ValenceClient/platform/installPlatform';
  *
  * @returns Whether to offer the setting at all.
  */
-const canShowOnDiscord = (): boolean => platformInUse().thisClientKind() === 'desktop';
+const canShowOnDiscord = (): boolean => platformInUse().thisClientKind() === "desktop";
 
 export { canShowOnDiscord };

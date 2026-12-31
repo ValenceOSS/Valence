@@ -1,4 +1,4 @@
-import type { IndexerStart } from '@ValenceScreens/components/AdminArea/IndexerStart';
+import type { IndexerStart } from "@ValenceScreens/components/AdminArea/IndexerStart";
 
 type IndexerCatalogueDialogProps = {
   isOpen: boolean;

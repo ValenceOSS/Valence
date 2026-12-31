@@ -1,4 +1,4 @@
-import { fitWithin } from '@ValenceScreens/playback/engine/fitWithin';
+import { fitWithin } from "@ValenceScreens/playback/engine/fitWithin";
 
 const FRAMES_PER_SECOND = 30;
 
@@ -25,15 +25,15 @@ const currentLines = (video: HTMLVideoElement): string[] => {
   const lines: string[] = [];
 
   for (const track of Array.from(video.textTracks)) {
-    if (track.mode === 'disabled') {
+    if (track.mode === "disabled") {
       continue;
     }
 
     for (const cue of Array.from(track.activeCues ?? [])) {
-      const text = 'text' in cue && typeof cue.text === 'string' ? cue.text : '';
+      const text = "text" in cue && typeof cue.text === "string" ? cue.text : "";
 
-      for (const line of text.replaceAll(/<[^>]*>/g, '').split('\n')) {
-        if (line.trim() !== '') {
+      for (const line of text.replaceAll(/<[^>]*>/g, "").split("\n")) {
+        if (line.trim() !== "") {
           lines.push(line.trim());
         }
       }
@@ -77,12 +77,12 @@ const compose = (
   const size = Math.round(height * TEXT_SCALE);
 
   context.font = `600 ${size.toString()}px system-ui, sans-serif`;
-  context.textAlign = 'center';
-  context.textBaseline = 'bottom';
-  context.lineJoin = 'round';
+  context.textAlign = "center";
+  context.textBaseline = "bottom";
+  context.lineJoin = "round";
   context.lineWidth = Math.max(2, size * 0.16);
-  context.strokeStyle = 'rgba(0, 0, 0, 0.85)';
-  context.fillStyle = '#ffffff';
+  context.strokeStyle = "rgba(0, 0, 0, 0.85)";
+  context.fillStyle = "#ffffff";
 
   const bottom = height - height * BASELINE;
 
@@ -126,31 +126,31 @@ const popOutWithCaptions = async (
   const width = Math.min(pictureWidth === 0 ? MAX_WIDTH : pictureWidth, MAX_WIDTH);
   const height = Math.round(width * ratio);
 
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
 
   canvas.width = width;
   canvas.height = height;
 
-  const context = canvas.getContext('2d');
+  const context = canvas.getContext("2d");
 
   if (context === null) {
     return null;
   }
 
-  const surface = document.createElement('video');
+  const surface = document.createElement("video");
 
-  surface.style.position = 'fixed';
-  surface.style.opacity = '0';
-  surface.style.pointerEvents = 'none';
-  surface.style.width = '1px';
-  surface.style.height = '1px';
+  surface.style.position = "fixed";
+  surface.style.opacity = "0";
+  surface.style.pointerEvents = "none";
+  surface.style.width = "1px";
+  surface.style.height = "1px";
   surface.muted = true;
   surface.playsInline = true;
   surface.srcObject = canvas.captureStream(FRAMES_PER_SECOND);
 
   document.body.append(surface);
 
-  const byItsFrames = drawn === null && typeof video.requestVideoFrameCallback === 'function';
+  const byItsFrames = drawn === null && typeof video.requestVideoFrameCallback === "function";
   let frame = 0;
 
   const tick = () => {
@@ -169,15 +169,15 @@ const popOutWithCaptions = async (
     surface.remove();
   };
 
-  surface.addEventListener('pause', () => {
+  surface.addEventListener("pause", () => {
     video.pause();
   });
 
-  surface.addEventListener('play', () => {
+  surface.addEventListener("play", () => {
     void video.play().catch(() => {});
   });
 
-  surface.addEventListener('leavepictureinpicture', stop, { once: true });
+  surface.addEventListener("leavepictureinpicture", stop, { once: true });
 
   try {
     tick();

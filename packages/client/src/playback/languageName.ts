@@ -8,7 +8,7 @@
  */
 const languageName = (code: string): string => {
   try {
-    return new Intl.DisplayNames(undefined, { type: 'language' }).of(code) ?? code.toUpperCase();
+    return new Intl.DisplayNames(undefined, { type: "language" }).of(code) ?? code.toUpperCase();
   } catch {
     return code.toUpperCase();
   }

@@ -1,26 +1,26 @@
-import { useState } from 'react';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { attachOrphanedEdits } from '@ValenceClient/admin/attachOrphanedEdits';
-import { forgetOrphanedEdits } from '@ValenceClient/admin/forgetOrphanedEdits';
-import { useSettled } from '@ValenceClient/timing/useSettled';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import type { OrphanedEditsDialogProps } from './OrphanedEditsDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { attachOrphanedEdits } from "@ValenceClient/admin/attachOrphanedEdits";
+import { forgetOrphanedEdits } from "@ValenceClient/admin/forgetOrphanedEdits";
+import { useSettled } from "@ValenceClient/timing/useSettled";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import type { OrphanedEditsDialogProps } from "./OrphanedEditsDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const SEARCH_SETTLES_MS = 250;
 
@@ -37,19 +37,19 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
   const cache = useQueryClient();
   const orphans = useQuery({ ...adminQueries.orphanedEdits(libraryId), enabled: isOpen });
   const [attaching, setAttaching] = useState<string | null>(null);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [forgetting, setForgetting] = useState<string | null>(null);
   const settled = useSettled(search, SEARCH_SETTLES_MS);
   const found = useQuery({
     ...adminQueries.titleKeys({
       libraryId,
-      sort: 'title',
+      sort: "title",
       isDescending: false,
       search: settled,
-      show: 'all',
+      show: "all",
       filters: [],
     }),
-    enabled: attaching !== null && settled.trim() !== '',
+    enabled: attaching !== null && settled.trim() !== "",
   });
 
   /**
@@ -70,13 +70,13 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
     void attachOrphanedEdits({ libraryId, key, toId })
       .then((outcome) => {
         worked(
-          t('screens.adminArea.orphanedEditsDialog.count.movedEditsToName', {
+          t("screens.adminArea.orphanedEditsDialog.count.movedEditsToName", {
             name,
             count: outcome.edits,
           }),
         );
         setAttaching(null);
-        setSearch('');
+        setSearch("");
         readAgain();
       })
       .catch((error: Error) => {
@@ -93,7 +93,7 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
     void forgetOrphanedEdits({ libraryId, key })
       .then((outcome) => {
         worked(
-          t('screens.adminArea.orphanedEditsDialog.count.threwAwayEdits', { count: outcome.edits }),
+          t("screens.adminArea.orphanedEditsDialog.count.threwAwayEdits", { count: outcome.edits }),
         );
         readAgain();
       })
@@ -104,7 +104,7 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
 
   return (
     <Dialog
-      label={t('screens.adminArea.orphanedEditsDialog.editsWithoutATitle')}
+      label={t("screens.adminArea.orphanedEditsDialog.editsWithoutATitle")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -113,20 +113,20 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
       }}
       size="stage"
     >
-      <DialogHeader close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.adminArea.orphanedEditsDialog.editsWithoutATitle')}</DialogTitle>
+      <DialogHeader close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.orphanedEditsDialog.editsWithoutATitle")}</DialogTitle>
         <DialogSubtitle>
-          {t('screens.adminArea.orphanedEditsDialog.theseTitlesWereEditedButTheirFiles')}
+          {t("screens.adminArea.orphanedEditsDialog.theseTitlesWereEditedButTheirFiles")}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-3">
           {orphans.isPending ? (
-            <Spinner center="area" size="sm" label={t('common.loading')} />
+            <Spinner center="area" size="sm" label={t("common.loading")} />
           ) : (orphans.data?.orphans.length ?? 0) === 0 ? (
             <p className="text-[0.8125rem] text-muted">
-              {t('screens.adminArea.orphanedEditsDialog.everyEditHasATitle')}
+              {t("screens.adminArea.orphanedEditsDialog.everyEditHasATitle")}
             </p>
           ) : (
             <ul className="flex flex-col divide-y divide-line">
@@ -137,12 +137,12 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
                       <span className="flex items-center gap-2 text-sm font-medium text-text">
                         {orphan.name ?? orphan.key}
                         <Badge size="sm">
-                          {orphan.kind === 'show' ? t('common.show') : t('common.film')}
+                          {orphan.kind === "show" ? t("common.show") : t("common.film")}
                         </Badge>
                       </span>
                       <span className="text-xs text-muted">
-                        {t('screens.adminArea.orphanedEditsDialog.fieldsEditedWhen', {
-                          fields: t('screens.adminArea.bulkEditDialog.count.fields', {
+                        {t("screens.adminArea.orphanedEditsDialog.fieldsEditedWhen", {
+                          fields: t("screens.adminArea.bulkEditDialog.count.fields", {
                             count: orphan.fields,
                           }),
                           when: describeSince(orphan.setAt, Date.now()),
@@ -154,10 +154,10 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
                       size="xs"
                       onClick={() => {
                         setAttaching(attaching === orphan.key ? null : orphan.key);
-                        setSearch(orphan.name ?? '');
+                        setSearch(orphan.name ?? "");
                       }}
                     >
-                      {t('screens.adminArea.orphanedEditsDialog.attachToATitle')}
+                      {t("screens.adminArea.orphanedEditsDialog.attachToATitle")}
                     </Button>
                     <Button
                       variant="ghost"
@@ -166,17 +166,17 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
                         setForgetting(orphan.key);
                       }}
                     >
-                      {t('common.delete')}
+                      {t("common.delete")}
                     </Button>
                   </span>
 
                   {attaching === orphan.key ? (
                     <div className="flex flex-col gap-2 rounded-lg border border-line p-3">
-                      <Field label={t('common.findATitle')} hideLabel>
+                      <Field label={t("common.findATitle")} hideLabel>
                         <Input
                           type="search"
                           size="sm"
-                          placeholder={t('common.findATitle')}
+                          placeholder={t("common.findATitle")}
                           value={search}
                           onValueChange={setSearch}
                           autoFocus
@@ -207,14 +207,14 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
         </div>
       </DialogContent>
 
-      <DialogFooter dismiss={{ onChoose: onClose, label: t('common.done') }} />
+      <DialogFooter dismiss={{ onChoose: onClose, label: t("common.done") }} />
 
       <AlertDialog
         open={forgetting !== null}
         destructive
-        title={t('screens.adminArea.orphanedEditsDialog.throwTheseEditsAway')}
-        detail={t('screens.adminArea.orphanedEditsDialog.theyCannotBeGotBack')}
-        confirmLabel={t('common.delete')}
+        title={t("screens.adminArea.orphanedEditsDialog.throwTheseEditsAway")}
+        detail={t("screens.adminArea.orphanedEditsDialog.theyCannotBeGotBack")}
+        confirmLabel={t("common.delete")}
         onOpenChange={(open) => {
           if (!open) {
             setForgetting(null);
@@ -232,6 +232,6 @@ const OrphanedEditsDialog = ({ libraryId, isOpen, onClose }: OrphanedEditsDialog
   );
 };
 
-OrphanedEditsDialog.displayName = 'OrphanedEditsDialog';
+OrphanedEditsDialog.displayName = "OrphanedEditsDialog";
 
 export { OrphanedEditsDialog };

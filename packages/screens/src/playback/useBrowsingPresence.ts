@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { nowWatching } from '@ValenceScreens/desktop/theDesktopShell';
-import { theIdleStatus } from '@ValenceScreens/playback/theIdleStatus';
-import { DEFAULT_DISCORD_PRESENCE } from '@ValenceContracts/schemas/DiscordPresence';
+import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { nowWatching } from "@ValenceScreens/desktop/theDesktopShell";
+import { theIdleStatus } from "@ValenceScreens/playback/theIdleStatus";
+import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 
 /**
  * Says that somebody has Valence open, so their status stands between the things they watch.

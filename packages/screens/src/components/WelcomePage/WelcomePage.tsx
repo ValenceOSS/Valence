@@ -1,27 +1,27 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from '@tanstack/react-router';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Key as KeyIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import { readSetupLink } from '@ValenceClient/setup/readSetupLink';
-import { redeemSetupLink } from '@ValenceClient/setup/redeemSetupLink';
-import { giveFirstPassword } from '@ValenceClient/setup/giveFirstPassword';
-import { registerPasskey } from '@ValenceClient/session/auth';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import { UsernameSchema } from '@ValenceContracts/schemas/SetupLink';
-import { isPasskeySupported } from '@ValenceScreens/passkeys/isPasskeySupported';
-import { t } from '@ValenceI18n/t';
-import type { WelcomePageProps } from '@ValenceScreens/components/WelcomePage/WelcomePage.types';
-import { EMAIL_PATTERN } from '@ValenceContracts/constants/EMAIL_PATTERN';
+import { useState } from "react";
+import { useNavigate, useParams } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Key as KeyIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import { readSetupLink } from "@ValenceClient/setup/readSetupLink";
+import { redeemSetupLink } from "@ValenceClient/setup/redeemSetupLink";
+import { giveFirstPassword } from "@ValenceClient/setup/giveFirstPassword";
+import { registerPasskey } from "@ValenceClient/session/auth";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import { UsernameSchema } from "@ValenceContracts/schemas/SetupLink";
+import { isPasskeySupported } from "@ValenceScreens/passkeys/isPasskeySupported";
+import { t } from "@ValenceI18n/t";
+import type { WelcomePageProps } from "@ValenceScreens/components/WelcomePage/WelcomePage.types";
+import { EMAIL_PATTERN } from "@ValenceContracts/constants/EMAIL_PATTERN";
 
-type Finish = 'choosing' | 'passkeyFailed' | 'needsSignIn';
+type Finish = "choosing" | "passkeyFailed" | "needsSignIn";
 
 /**
  * Where a setup link lands, for somebody signed out: welcomes them by name and asks for what their
@@ -35,27 +35,27 @@ type Finish = 'choosing' | 'passkeyFailed' | 'needsSignIn';
  * @param name - What this instance is called.
  */
 const WelcomePage = ({ name }: WelcomePageProps) => {
-  const { token = '' } = useParams({ strict: false });
+  const { token = "" } = useParams({ strict: false });
   const cache = useQueryClient();
   const navigate = useNavigate();
   const asked = useQuery({
-    queryKey: ['setup-link', token],
+    queryKey: ["setup-link", token],
     queryFn: () => readSetupLink(token),
     retry: false,
     staleTime: Infinity,
   });
   const wayIn = useQuery(sessionQueries.wayIn());
   const [username, setUsername] = useState<string | null>(null);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isUsingPasskey, setIsUsingPasskey] = useState(false);
   const [isFinishing, setIsFinishing] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-  const [finish, setFinish] = useState<Finish>('choosing');
+  const [finish, setFinish] = useState<Finish>("choosing");
 
   const details = asked.data ?? null;
   const mayRename = details !== null && !details.hasPassword;
-  const chosenUsername = (username ?? details?.suggestedUsername ?? '').trim();
+  const chosenUsername = (username ?? details?.suggestedUsername ?? "").trim();
   const chosenEmail = email.trim();
   const canPasskey = isPasskeySupported();
 
@@ -63,8 +63,8 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
    * Takes them into Valence, signed in.
    */
   const goIn = async () => {
-    await cache.invalidateQueries({ queryKey: ['session'] });
-    await navigate({ to: '/' });
+    await cache.invalidateQueries({ queryKey: ["session"] });
+    await navigate({ to: "/" });
   };
 
   /**
@@ -74,18 +74,18 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
     setIsFinishing(true);
     setProblem(null);
 
-    const made = await registerPasskey(t('common.thisDevice'));
+    const made = await registerPasskey(t("common.thisDevice"));
 
     setIsFinishing(false);
 
-    if (made.kind === 'registered') {
+    if (made.kind === "registered") {
       await goIn();
 
       return;
     }
 
-    setFinish('passkeyFailed');
-    setProblem(made.kind === 'failed' ? made.reason : null);
+    setFinish("passkeyFailed");
+    setProblem(made.kind === "failed" ? made.reason : null);
   };
 
   const submit = async () => {
@@ -97,21 +97,21 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
     setProblem(null);
 
     const redeemed = await redeemSetupLink(token, {
-      ...(mayRename && chosenUsername !== '' ? { username: chosenUsername } : {}),
-      ...(!details.hasEmail && chosenEmail !== '' ? { email: chosenEmail } : {}),
+      ...(mayRename && chosenUsername !== "" ? { username: chosenUsername } : {}),
+      ...(!details.hasEmail && chosenEmail !== "" ? { email: chosenEmail } : {}),
       ...(isUsingPasskey ? {} : { password }),
     });
 
     setIsFinishing(false);
 
-    if (redeemed.kind === 'refused') {
+    if (redeemed.kind === "refused") {
       setProblem(redeemed.refusal?.message ?? null);
 
       return;
     }
 
     if (!redeemed.value.isSignedIn) {
-      setFinish('needsSignIn');
+      setFinish("needsSignIn");
 
       return;
     }
@@ -145,15 +145,15 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
   const isReady =
     details !== null &&
     (!mayRename || UsernameSchema.safeParse(chosenUsername).success) &&
-    (chosenEmail === '' || EMAIL_PATTERN.test(chosenEmail)) &&
+    (chosenEmail === "" || EMAIL_PATTERN.test(chosenEmail)) &&
     (isUsingPasskey || password.length >= MINIMUM_PASSWORD_LENGTH);
 
-  const title = 'text-4xl font-semibold text-text sm:text-5xl';
+  const title = "text-4xl font-semibold text-text sm:text-5xl";
 
   const passwordField = (error: string | null, isFirst: boolean) => (
     <Field
-      label={t('common.password')}
-      description={t('common.atLeastCountCharacters', { count: MINIMUM_PASSWORD_LENGTH })}
+      label={t("common.password")}
+      description={t("common.atLeastCountCharacters", { count: MINIMUM_PASSWORD_LENGTH })}
       className="w-full"
       {...(error === null ? {} : { error })}
     >
@@ -177,35 +177,35 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
         {asked.isPending ? (
-          <Spinner label={t('screens.welcomePage.readingYourLink')} size="lg" />
+          <Spinner label={t("screens.welcomePage.readingYourLink")} size="lg" />
         ) : details === null ? (
           <>
-            <h1 className={title}>{t('server.email.composeLinkEmail.setUpYourAccount')}</h1>
+            <h1 className={title}>{t("server.email.composeLinkEmail.setUpYourAccount")}</h1>
 
             <p role="alert" className="text-base text-muted">
-              {t('error.setupLink.thatLinkNoLongerWorks')}
+              {t("error.setupLink.thatLinkNoLongerWorks")}
             </p>
 
-            <Link href="/">{t('screens.profileGate.signIn')}</Link>
+            <Link href="/">{t("screens.profileGate.signIn")}</Link>
           </>
-        ) : finish === 'needsSignIn' ? (
+        ) : finish === "needsSignIn" ? (
           <>
             <h1 className={title}>
-              {t('server.email.composeLinkEmail.welcomeName', { name: details.name })}
+              {t("server.email.composeLinkEmail.welcomeName", { name: details.name })}
             </h1>
 
             <p role="status" className="text-base text-muted">
-              {t('screens.welcomePage.yourPasswordIsSetSignInWithIt')}
+              {t("screens.welcomePage.yourPasswordIsSetSignInWithIt")}
             </p>
 
-            <Link href="/">{t('screens.profileGate.signIn')}</Link>
+            <Link href="/">{t("screens.profileGate.signIn")}</Link>
           </>
-        ) : finish === 'passkeyFailed' ? (
+        ) : finish === "passkeyFailed" ? (
           <>
-            <h1 className={title}>{t('screens.welcomePage.yourPasskeyWasNotMade')}</h1>
+            <h1 className={title}>{t("screens.welcomePage.yourPasskeyWasNotMade")}</h1>
 
             <p className="text-base text-muted">
-              {t('screens.welcomePage.yourAccountIsSetUpTryThePasskeyAgain')}
+              {t("screens.welcomePage.yourAccountIsSetUpTryThePasskeyAgain")}
             </p>
 
             <Button
@@ -217,7 +217,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                 void makePasskey();
               }}
             >
-              {t('screens.welcomePage.tryThePasskeyAgain')}
+              {t("screens.welcomePage.tryThePasskeyAgain")}
             </Button>
 
             {passwordField(problem, false)}
@@ -230,7 +230,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                 void setPasswordInstead();
               }}
             >
-              {t('screens.welcomePage.useThisPasswordInstead')}
+              {t("screens.welcomePage.useThisPasswordInstead")}
             </Button>
           </>
         ) : (
@@ -243,19 +243,19 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
             }}
           >
             <h1 className={title}>
-              {t('server.email.composeLinkEmail.welcomeName', { name: details.name })}
+              {t("server.email.composeLinkEmail.welcomeName", { name: details.name })}
             </h1>
 
             <p className="text-base text-muted">
               {details.hasPassword
-                ? t('screens.welcomePage.chooseANewPasswordOrAPasskey')
-                : t('screens.welcomePage.chooseHowYouSignIn', { server: name })}
+                ? t("screens.welcomePage.chooseANewPasswordOrAPasskey")
+                : t("screens.welcomePage.chooseHowYouSignIn", { server: name })}
             </p>
 
             {mayRename ? (
               <Field
-                label={t('common.username')}
-                description={t('screens.welcomePage.youSignInWithThisOrYourEmail')}
+                label={t("common.username")}
+                description={t("screens.welcomePage.youSignInWithThisOrYourEmail")}
                 className="w-full"
               >
                 <Input
@@ -267,18 +267,18 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
               </Field>
             ) : (
               <p className="text-base text-text">
-                {t('screens.welcomePage.yourUsernameIsUsername', {
-                  username: details.username ?? '',
+                {t("screens.welcomePage.yourUsernameIsUsername", {
+                  username: details.username ?? "",
                 })}
               </p>
             )}
 
             {details.hasEmail ? null : (
               <Field
-                label={t('screens.addAccountDialog.emailOptional')}
+                label={t("screens.addAccountDialog.emailOptional")}
                 className="w-full"
                 {...(details.canResetPassword
-                  ? { description: t('screens.welcomePage.anAddressLetsYouResetYourPassword') }
+                  ? { description: t("screens.welcomePage.anAddressLetsYouResetYourPassword") }
                   : {})}
               >
                 <Input type="email" autoComplete="email" value={email} onValueChange={setEmail} />
@@ -287,7 +287,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
 
             {isUsingPasskey ? (
               <p className="text-base text-muted">
-                {t('screens.welcomePage.yourDeviceWillAskToMakeAPasskey')}
+                {t("screens.welcomePage.yourDeviceWillAskToMakeAPasskey")}
               </p>
             ) : (
               passwordField(null, !mayRename)
@@ -307,7 +307,7 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                 loading={isFinishing}
                 disabled={!isReady}
               >
-                {t('common.continue')}
+                {t("common.continue")}
               </Button>
 
               {!canPasskey ? null : (
@@ -321,8 +321,8 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
                   }}
                 >
                   {isUsingPasskey
-                    ? t('screens.welcomePage.useAPasswordInstead')
-                    : t('screens.welcomePage.createAPasskeyInstead')}
+                    ? t("screens.welcomePage.useAPasswordInstead")
+                    : t("screens.welcomePage.createAPasskeyInstead")}
                 </Button>
               )}
             </div>
@@ -333,6 +333,6 @@ const WelcomePage = ({ name }: WelcomePageProps) => {
   );
 };
 
-WelcomePage.displayName = 'WelcomePage';
+WelcomePage.displayName = "WelcomePage";
 
 export { WelcomePage };

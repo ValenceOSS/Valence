@@ -1,61 +1,61 @@
 const FORMAT_WORDS = new Set([
-  'dts',
-  'dtshd',
-  'dtshdma',
-  'dtsx',
-  'hdma',
-  'hd',
-  'ma',
-  'hra',
-  'hr',
-  'es',
-  'x',
-  'master',
-  'audio',
-  'high',
-  'resolution',
-  'dolby',
-  'digital',
-  'plus',
-  'surround',
-  'ex',
-  'truehd',
-  'true',
-  'atmos',
-  'ac3',
-  'ac',
-  'eac3',
-  'ddp',
-  'ddpa',
-  'dd',
-  'aac',
-  'lc',
-  'he',
-  'flac',
-  'alac',
-  'pcm',
-  'lpcm',
-  'opus',
-  'mp3',
-  'core',
-  'lossless',
-  'lossy',
-  'compatibility',
-  'stereo',
-  'mono',
-  'ch',
-  'channel',
-  'channels',
-  'kbps',
-  'kb',
-  'mbps',
-  'mb',
-  's',
-  'khz',
-  'hz',
-  'bit',
-  'bits',
-  'track',
+  "dts",
+  "dtshd",
+  "dtshdma",
+  "dtsx",
+  "hdma",
+  "hd",
+  "ma",
+  "hra",
+  "hr",
+  "es",
+  "x",
+  "master",
+  "audio",
+  "high",
+  "resolution",
+  "dolby",
+  "digital",
+  "plus",
+  "surround",
+  "ex",
+  "truehd",
+  "true",
+  "atmos",
+  "ac3",
+  "ac",
+  "eac3",
+  "ddp",
+  "ddpa",
+  "dd",
+  "aac",
+  "lc",
+  "he",
+  "flac",
+  "alac",
+  "pcm",
+  "lpcm",
+  "opus",
+  "mp3",
+  "core",
+  "lossless",
+  "lossy",
+  "compatibility",
+  "stereo",
+  "mono",
+  "ch",
+  "channel",
+  "channels",
+  "kbps",
+  "kb",
+  "mbps",
+  "mb",
+  "s",
+  "khz",
+  "hz",
+  "bit",
+  "bits",
+  "track",
 ]);
 
 const DOLBY_DIGITAL = /(^|[^\p{L}\p{M}\p{N}])(e?)[-\s]?ac[-\s]?3(?!\p{N})/gu;
@@ -77,14 +77,14 @@ const TRACK_NUMBER = /(^|[^\p{L}\p{M}\p{N}])track[-\s#]*\d+(?!\p{N})/gu;
  */
 const wordsOf = (text: string): string[] =>
   text
-    .normalize('NFC')
+    .normalize("NFC")
     .toLowerCase()
-    .replace(DOLBY_DIGITAL, '$1$2ac3')
-    .replace(MEASURE, '$1 ')
-    .replace(SURROUND_LAYOUT, '$1 ')
-    .replace(TRACK_NUMBER, '$1')
+    .replace(DOLBY_DIGITAL, "$1$2ac3")
+    .replace(MEASURE, "$1 ")
+    .replace(SURROUND_LAYOUT, "$1 ")
+    .replace(TRACK_NUMBER, "$1")
     .split(/[^\p{L}\p{M}\p{N}]+/u)
-    .filter((word) => word !== '');
+    .filter((word) => word !== "");
 
 /**
  * What a soundtrack's title says apart from its format, so two tracks can be told to be the same
@@ -103,7 +103,7 @@ const wordsBesideTheFormat = (
     .map(wordsOf)
     .filter((name) => name.length > 0)
     .sort((left, right) => right.length - left.length);
-  const words = wordsOf(title ?? '');
+  const words = wordsOf(title ?? "");
   const left: string[] = [];
 
   for (let at = 0; at < words.length;) {
@@ -118,7 +118,7 @@ const wordsBesideTheFormat = (
     at += name?.length ?? 1;
   }
 
-  return left.filter((word) => !FORMAT_WORDS.has(word)).join(' ');
+  return left.filter((word) => !FORMAT_WORDS.has(word)).join(" ");
 };
 
 export { wordsBesideTheFormat };

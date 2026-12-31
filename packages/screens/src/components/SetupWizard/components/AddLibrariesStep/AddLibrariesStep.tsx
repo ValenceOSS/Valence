@@ -1,18 +1,18 @@
-import { useEffect, useState } from 'react';
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { fetchLibraries, scanLibrary } from '@ValenceClient/library/fetchLibrary';
-import { t } from '@ValenceI18n/t';
-import { AddLibraryDialog } from '@ValenceScreens/components/AddLibraryDialog/AddLibraryDialog';
-import { LIBRARY_KIND_NAMES } from '@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES';
-import { ScanFollower } from '@ValenceScreens/components/ScanFollower/ScanFollower';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import type { AddLibrariesStepProps } from '@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep.types';
+import { useEffect, useState } from "react";
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { fetchLibraries, scanLibrary } from "@ValenceClient/library/fetchLibrary";
+import { t } from "@ValenceI18n/t";
+import { AddLibraryDialog } from "@ValenceScreens/components/AddLibraryDialog/AddLibraryDialog";
+import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
+import { ScanFollower } from "@ValenceScreens/components/ScanFollower/ScanFollower";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import type { AddLibrariesStepProps } from "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep.types";
 
 /**
  * Where the media is: each library added the way the admin area adds one, then read straight away,
@@ -52,25 +52,25 @@ const AddLibrariesStep = ({
 
   return (
     <SetupStepFrame
-      title={t('screens.setupWizard.addLibrariesStep.yourLibraries')}
-      lead={t('screens.setupWizard.addLibrariesStep.aLibraryIsAFolderOfOneKind')}
+      title={t("screens.setupWizard.addLibrariesStep.yourLibraries")}
+      lead={t("screens.setupWizard.addLibrariesStep.aLibraryIsAFolderOfOneKind")}
       onBack={onBack}
       actions={
         <>
           <Button variant="primary" morph={false} disabled={!hasAny} onClick={onContinue}>
-            {t('common.continue')}
+            {t("common.continue")}
           </Button>
 
           {hasAny ? null : (
             <Button morph={false} onClick={onContinue}>
-              {t('screens.setupWizard.skipForNow')}
+              {t("screens.setupWizard.skipForNow")}
             </Button>
           )}
         </>
       }
     >
       {libraries === null ? (
-        <Spinner label={t('screens.importWizard.librariesStep.readingTheLibraries')} />
+        <Spinner label={t("screens.importWizard.librariesStep.readingTheLibraries")} />
       ) : (
         <div className="flex flex-col gap-3">
           {hasAny ? (
@@ -85,7 +85,7 @@ const AddLibrariesStep = ({
 
                       {jobId === null ? (
                         <span className="text-sm text-muted">
-                          {t('common.count.items', { count: library.itemCount })}
+                          {t("common.count.items", { count: library.itemCount })}
                         </span>
                       ) : (
                         <ScanFollower
@@ -109,8 +109,8 @@ const AddLibrariesStep = ({
               }}
             >
               {hasAny
-                ? t('screens.setupWizard.addLibrariesStep.addAnother')
-                : t('common.addALibrary')}
+                ? t("screens.setupWizard.addLibrariesStep.addAnother")
+                : t("common.addALibrary")}
             </Button>
           </span>
         </div>
@@ -118,11 +118,11 @@ const AddLibrariesStep = ({
 
       {hasAny ? (
         <p className="text-sm text-muted">
-          {t('screens.setupWizard.addLibrariesStep.readingCarriesOn')}
+          {t("screens.setupWizard.addLibrariesStep.readingCarriesOn")}
         </p>
       ) : (
         <p className="text-sm text-muted">
-          {t('screens.setupWizard.addLibrariesStep.comingFromAnotherServer')}
+          {t("screens.setupWizard.addLibrariesStep.comingFromAnotherServer")}
         </p>
       )}
 
@@ -143,6 +143,6 @@ const AddLibrariesStep = ({
   );
 };
 
-AddLibrariesStep.displayName = 'AddLibrariesStep';
+AddLibrariesStep.displayName = "AddLibrariesStep";
 
 export { AddLibrariesStep };

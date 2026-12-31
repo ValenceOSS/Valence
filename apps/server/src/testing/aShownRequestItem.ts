@@ -1,4 +1,4 @@
-import type { RequestItem } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * A film, episode or album a request waits for, wanted unless the test says otherwise.
@@ -11,9 +11,9 @@ const aShownRequestItem = (overrides: Partial<RequestItem>): RequestItem => ({
   musicBrainzId: null,
   season: null,
   episode: null,
-  title: 'Dune',
+  title: "Dune",
   airDate: null,
-  state: 'wanted',
+  state: "wanted",
   problem: null,
   problemCode: null,
   releaseTitle: null,
@@ -22,7 +22,7 @@ const aShownRequestItem = (overrides: Partial<RequestItem>): RequestItem => ({
   score: null,
   isFollowed: true,
   lastSearchedAt: null,
-  updatedAt: '2026-09-19T00:00:00.000Z',
+  updatedAt: "2026-09-19T00:00:00.000Z",
   ...overrides,
 });
 

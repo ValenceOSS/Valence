@@ -37,7 +37,7 @@ definePlugin({
       const trending = await readTrending(valence);
       const found = await Promise.all(
         trending.map((title) =>
-          valence.library.findByExternalId('tmdb', title.tmdbId, { profileId }),
+          valence.library.findByExternalId("tmdb", title.tmdbId, { profileId }),
         ),
       );
 

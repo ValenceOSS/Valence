@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash } from "node:crypto";
 
 /**
  * The public half of a secret a phone keeps to itself while it signs in through a browser.
@@ -11,6 +11,6 @@ import { createHash } from 'node:crypto';
  * @returns What it may say out loud.
  */
 const theChallengeFor = (secret: string): string =>
-  createHash('sha256').update(secret, 'utf8').digest('hex');
+  createHash("sha256").update(secret, "utf8").digest("hex");
 
 export { theChallengeFor };

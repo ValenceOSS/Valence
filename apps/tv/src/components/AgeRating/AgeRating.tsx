@@ -1,11 +1,11 @@
-import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Image } from 'expo-image';
-import { ageRatingOf } from '@ValenceCore/functions/ageRatingOf';
-import { RATING_PICTURES } from '@ValenceNative/library/RATING_PICTURES';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { AgeRatingProps } from './AgeRating.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { Image } from "expo-image";
+import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
+import { RATING_PICTURES } from "@ValenceNative/library/RATING_PICTURES";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { AgeRatingProps } from "./AgeRating.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HIGH = 40;
 
@@ -51,7 +51,7 @@ const AgeRating = ({ certification, region }: AgeRatingProps) => {
   );
 };
 
-AgeRating.displayName = 'AgeRating';
+AgeRating.displayName = "AgeRating";
 
 const styles = StyleSheet.create({
   written: {
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.canvas,
     fontSize: tokens.type.small - 4,
-    fontWeight: '800',
+    fontWeight: "800",
   },
 });
 

@@ -8,9 +8,9 @@
  */
 const spacedName = (name: string): string =>
   name
-    .replace(/[._]+/g, ' ')
-    .replace(/\b(bd|hd|fhd|uhd|web|dvd)(?=(?:2160|1080|720|576|480)[pi]\b)/gi, '$1 ')
-    .replace(/\s+/g, ' ')
+    .replace(/[._]+/g, " ")
+    .replace(/\b(bd|hd|fhd|uhd|web|dvd)(?=(?:2160|1080|720|576|480)[pi]\b)/gi, "$1 ")
+    .replace(/\s+/g, " ")
     .trim();
 
 export { spacedName };

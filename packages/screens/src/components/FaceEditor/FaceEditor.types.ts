@@ -1,4 +1,4 @@
-import type { Avatar, ProfileColour, ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { Avatar, ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type FaceChoice = {
   avatar: Avatar;
@@ -9,7 +9,7 @@ type FaceChoice = {
 type FaceEditorProps = {
   isOpen: boolean;
   onClose: () => void;
-  profile: Pick<ViewerProfile, 'id' | 'name' | 'avatar' | 'updatedAt'> & {
+  profile: Pick<ViewerProfile, "id" | "name" | "avatar" | "updatedAt"> & {
     pictureUrl?: string | undefined;
   };
   start: FaceChoice;

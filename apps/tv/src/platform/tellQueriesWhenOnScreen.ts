@@ -1,5 +1,5 @@
-import { AppState } from 'react-native';
-import { focusManager } from '@tanstack/react-query';
+import { AppState } from "react-native";
+import { focusManager } from "@tanstack/react-query";
 
 /**
  * Tells the shared cache when the app comes back to the screen, which a browser tells it by itself
@@ -11,8 +11,8 @@ import { focusManager } from '@tanstack/react-query';
  */
 const tellQueriesWhenOnScreen = (): void => {
   focusManager.setEventListener((setFocused) => {
-    const listening = AppState.addEventListener('change', (state) => {
-      setFocused(state === 'active');
+    const listening = AppState.addEventListener("change", (state) => {
+      setFocused(state === "active");
     });
 
     return () => {

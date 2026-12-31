@@ -1,8 +1,8 @@
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { useOriginOf } from '@ValenceClient/linking/useOriginOf';
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
-import type { ShowSummary } from '@ValenceContracts/schemas/Show';
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import type { ShowSummary } from "@ValenceContracts/schemas/Show";
 
 type ShowCopy = {
   show: ShowSummary;
@@ -19,12 +19,12 @@ type ShowCopy = {
  */
 const keyOf = (title: string): string =>
   title
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
-    .replace(/^the /u, '');
+    .replace(/^the /u, "");
 
 /**
  * Every copy of a programme the libraries hold — this server's own and each linked server's — so

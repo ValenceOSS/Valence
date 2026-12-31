@@ -1,8 +1,8 @@
-import { mkdir, readFile, utimes, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import sharp from 'sharp';
-import { snapWidth } from './snapWidth';
-import type { BookPageBytes } from './BookFile';
+import { mkdir, readFile, utimes, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import sharp from "sharp";
+import { snapWidth } from "./snapWidth";
+import type { BookPageBytes } from "./BookFile";
 
 type CreateBookPageCacheOptions = {
   directory: string;
@@ -12,12 +12,12 @@ type CreateBookPageCacheOptions = {
 const WEBP_QUALITY = 82;
 
 const EXTENSIONS = new Map([
-  ['image/webp', 'webp'],
-  ['image/jpeg', 'jpg'],
-  ['image/png', 'png'],
-  ['image/gif', 'gif'],
-  ['image/avif', 'avif'],
-  ['image/bmp', 'bmp'],
+  ["image/webp", "webp"],
+  ["image/jpeg", "jpg"],
+  ["image/png", "png"],
+  ["image/gif", "gif"],
+  ["image/avif", "avif"],
+  ["image/bmp", "bmp"],
 ]);
 
 /**
@@ -42,7 +42,7 @@ const createBookPageCache = ({ directory, openPage }: CreateBookPageCacheOptions
   const cachedAt = (chapterId: string, page: number, width: number, contentType: string): string =>
     join(
       chapterAt(chapterId),
-      `${page.toString()}@${width.toString()}.${EXTENSIONS.get(contentType) ?? 'bin'}`,
+      `${page.toString()}@${width.toString()}.${EXTENSIONS.get(contentType) ?? "bin"}`,
     );
 
   const readCached = async (
@@ -99,7 +99,7 @@ const createBookPageCache = ({ directory, openPage }: CreateBookPageCacheOptions
       .toBuffer()
       .catch(() => null);
 
-    return drawn === null ? held : { bytes: new Uint8Array(drawn), contentType: 'image/webp' };
+    return drawn === null ? held : { bytes: new Uint8Array(drawn), contentType: "image/webp" };
   };
 
   return async (chapterId: string, page: number, width?: number): Promise<BookPageBytes | null> => {

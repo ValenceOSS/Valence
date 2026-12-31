@@ -1,23 +1,23 @@
-import { Cell, Pie, PieChart, ResponsiveContainer } from 'recharts';
-import { ScrollFade } from '@ValenceUI/ScrollFade';
-import type { ShareChartProps } from './ShareChart.types';
+import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
+import { ScrollFade } from "@ValenceUI/ScrollFade";
+import type { ShareChartProps } from "./ShareChart.types";
 
 const SLICE_COLOURS = [
-  'var(--color-accent)',
-  'var(--color-success)',
-  'var(--color-highlight)',
-  'var(--color-busy)',
-  'var(--color-danger)',
-  'var(--color-text-muted)',
+  "var(--color-accent)",
+  "var(--color-success)",
+  "var(--color-highlight)",
+  "var(--color-busy)",
+  "var(--color-danger)",
+  "var(--color-text-muted)",
 ] as const;
 
 const SLICE_CLASSES = [
-  'text-accent',
-  'text-success',
-  'text-highlight',
-  'text-busy',
-  'text-danger',
-  'text-text-muted',
+  "text-accent",
+  "text-success",
+  "text-highlight",
+  "text-busy",
+  "text-danger",
+  "text-text-muted",
 ] as const;
 
 /**
@@ -61,7 +61,7 @@ const ShareChart = ({ label, slices, total, totalLabel, emptyMessage }: ShareCha
                     key={slice.id}
                     fill={
                       SLICE_COLOURS[slices.indexOf(slice) % SLICE_COLOURS.length] ??
-                      'var(--color-text-muted)'
+                      "var(--color-text-muted)"
                     }
                   />
                 ))}
@@ -81,7 +81,7 @@ const ShareChart = ({ label, slices, total, totalLabel, emptyMessage }: ShareCha
             <li key={slice.id} className="flex items-center gap-2.5">
               <span
                 aria-hidden
-                className={`size-2 shrink-0 rounded-full bg-current ${SLICE_CLASSES[at % SLICE_CLASSES.length] ?? ''}`}
+                className={`size-2 shrink-0 rounded-full bg-current ${SLICE_CLASSES[at % SLICE_CLASSES.length] ?? ""}`}
               />
               <span className="min-w-0 flex-1 truncate text-text">{slice.label}</span>
               <span className="shrink-0 tabular-nums text-text-muted">{slice.shown}</span>
@@ -96,6 +96,6 @@ const ShareChart = ({ label, slices, total, totalLabel, emptyMessage }: ShareCha
   );
 };
 
-ShareChart.displayName = 'ShareChart';
+ShareChart.displayName = "ShareChart";
 
 export { ShareChart };

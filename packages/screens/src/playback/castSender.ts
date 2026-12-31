@@ -1,10 +1,10 @@
-import type { CastCarrier, CastConnectionState, CastContext, ScriptHost } from './castSender.types';
+import type { CastCarrier, CastConnectionState, CastContext, ScriptHost } from "./castSender.types";
 
-const SENDER_URL = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1';
+const SENDER_URL = "https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1";
 
 const PATIENCE_MILLISECONDS = 8000;
 
-const RECEIVER = 'CC1AD845';
+const RECEIVER = "CC1AD845";
 
 /**
  * Loads the casting library on demand and hands back what it provides. Loaded only when somebody
@@ -56,11 +56,11 @@ const loadCastSender = (
       resolve(null);
     };
 
-    const script = host.createElement('script');
+    const script = host.createElement("script");
 
     script.src = SENDER_URL;
     script.async = true;
-    script.addEventListener('error', () => {
+    script.addEventListener("error", () => {
       clearTimeout(timer);
       resolve(null);
     });
@@ -79,7 +79,7 @@ const loadCastSender = (
  * @returns The state, as Valence describes it.
  */
 const castStateOf = (context: CastContext | null): CastConnectionState =>
-  context === null ? 'NO_DEVICES_AVAILABLE' : context.getCastState();
+  context === null ? "NO_DEVICES_AVAILABLE" : context.getCastState();
 
 /**
  * Sends a stream to whichever device the viewer chose, along with what it is and where to start, so
@@ -100,7 +100,7 @@ const castStream = async (
   }
 
   try {
-    const media = new chromecast.media.MediaInfo(url, 'application/x-mpegurl');
+    const media = new chromecast.media.MediaInfo(url, "application/x-mpegurl");
     const metadata = new chromecast.media.GenericMediaMetadata();
 
     metadata.title = title;

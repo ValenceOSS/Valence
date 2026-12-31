@@ -1,17 +1,17 @@
-import { z } from 'zod';
-import { ProfileColourSchema } from './ViewerProfile';
+import { z } from "zod";
+import { ProfileColourSchema } from "./ViewerProfile";
 
-const LINK_PROTOCOL = 'valence-link/1';
+const LINK_PROTOCOL = "valence-link/1";
 
-const LINK_INVITE_PREFIX = 'valence-link:';
+const LINK_INVITE_PREFIX = "valence-link:";
 
 const LINK_STATES = [
-  'awaitingThem',
-  'awaitingUs',
-  'linked',
-  'refused',
-  'unlinkedByThem',
-  'unlinked',
+  "awaitingThem",
+  "awaitingUs",
+  "linked",
+  "refused",
+  "unlinkedByThem",
+  "unlinked",
 ] as const;
 
 const LinkStateSchema = z.enum(LINK_STATES);
@@ -20,11 +20,11 @@ const LinkAddressSchema = z
   .string()
   .url()
   .refine((address) => /^https?:\/\//u.test(address))
-  .transform((address) => address.replace(/\/+$/u, ''));
+  .transform((address) => address.replace(/\/+$/u, ""));
 
 const PublicServerKeySchema = z.object({
-  kty: z.literal('OKP'),
-  crv: z.literal('Ed25519'),
+  kty: z.literal("OKP"),
+  crv: z.literal("Ed25519"),
   x: z.string().min(1),
 });
 

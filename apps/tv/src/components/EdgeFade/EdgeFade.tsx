@@ -1,7 +1,7 @@
-import { requireNativeView } from 'expo';
-import type { EdgeFadeProps } from './EdgeFade.types';
+import { requireNativeView } from "expo";
+import type { EdgeFadeProps } from "./EdgeFade.types";
 
-const NativeFade = requireNativeView<EdgeFadeProps>('ValenceEdgeFade');
+const NativeFade = requireNativeView<EdgeFadeProps>("ValenceEdgeFade");
 
 /**
  * Fades what it holds out to nothing towards one edge, so a picture melts into the glow behind the
@@ -18,6 +18,6 @@ const EdgeFade = ({ edge, reach, style, children }: EdgeFadeProps) => (
   </NativeFade>
 );
 
-EdgeFade.displayName = 'EdgeFade';
+EdgeFade.displayName = "EdgeFade";
 
 export { EdgeFade };

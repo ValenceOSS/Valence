@@ -1,11 +1,11 @@
-import { randomUUID } from 'node:crypto';
-import { and, asc, eq, gt, isNull } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { toIso } from '@ValenceCore/functions/toIso';
-import { linkDecline, linkInvite, linkedServer } from '#dialect/Schema';
-import { LinkStateSchema, PublicServerKeySchema } from '@ValenceContracts/schemas/LinkedServer';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { LinkStore, StoredLinkedServer } from './LinkStore';
+import { randomUUID } from "node:crypto";
+import { and, asc, eq, gt, isNull } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { toIso } from "@ValenceCore/functions/toIso";
+import { linkDecline, linkInvite, linkedServer } from "#dialect/Schema";
+import { LinkStateSchema, PublicServerKeySchema } from "@ValenceContracts/schemas/LinkedServer";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { LinkStore, StoredLinkedServer } from "./LinkStore";
 
 /**
  * A stored server as the rest of the server reads it, or nothing where the row has been tampered
@@ -122,7 +122,7 @@ const createDatabaseLinkStore = (db: AnyValenceDatabase): LinkStore => {
         id,
         ...server,
         createdAt: now,
-        linkedAt: server.state === 'linked' ? now : null,
+        linkedAt: server.state === "linked" ? now : null,
         lastSeenAt: null,
       });
 

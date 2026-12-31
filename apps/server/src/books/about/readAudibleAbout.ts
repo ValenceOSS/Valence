@@ -1,15 +1,15 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audible's and Audnexus's own hosts, field values and query terms, read by machines rather than by people */
-import { z } from 'zod';
-import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
-import { audnexusRegionOf } from '@ValenceServer/books/matching/audnexusRegionOf';
-import { titleWordsOf } from '@ValenceServer/books/matching/titleWordsOf';
-import { includesTitle } from './includesTitle';
-import type { AudibleMarket } from '@ValenceServer/books/discover/audibleMarketOf';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
-import type { BookAboutFound } from './BookAboutFound';
+import { z } from "zod";
+import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
+import { audnexusRegionOf } from "@ValenceServer/books/matching/audnexusRegionOf";
+import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
+import { includesTitle } from "./includesTitle";
+import type { AudibleMarket } from "@ValenceServer/books/discover/audibleMarketOf";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
+import type { BookAboutFound } from "./BookAboutFound";
 
-const COVER_SIZE = '500';
+const COVER_SIZE = "500";
 
 const MOST_SEARCHED = 10;
 
@@ -17,10 +17,10 @@ const MOST_SHOWN = 12;
 
 const MOST_SUBJECTS = 8;
 
-const BOOKS = new Set(['SinglePartBook', 'MultiPartBook']);
+const BOOKS = new Set(["SinglePartBook", "MultiPartBook"]);
 
 const GROUPS =
-  'contributors,product_attrs,product_desc,product_extended_attrs,media,category_ladders,rating';
+  "contributors,product_attrs,product_desc,product_extended_attrs,media,category_ladders,rating";
 
 const ContributorSchema = z.object({ name: z.string(), asin: z.string().nullish() });
 
@@ -95,10 +95,10 @@ const booksIn = (products: readonly (Product | null)[]): Product[] =>
  * @returns The title.
  */
 const titleOf = (product: Product): UnstoodTitle => {
-  const year = Number.parseInt(product.release_date?.slice(0, 4) ?? '', 10);
+  const year = Number.parseInt(product.release_date?.slice(0, 4) ?? "", 10);
 
   return {
-    kind: 'book',
+    kind: "book",
     id: `asin:${product.asin}`,
     title: product.title,
     subtitle: product.authors[0]?.name ?? null,
@@ -159,7 +159,7 @@ const readAudibleAbout = async (
                 title: ask.title,
                 ...(ask.author === null ? {} : { author: ask.author }),
                 num_results: MOST_SEARCHED.toString(),
-                products_sort_by: 'Relevance',
+                products_sort_by: "Relevance",
               }).toString()}`,
             ),
           ).data?.products ?? [],
@@ -190,7 +190,7 @@ const readAudibleAbout = async (
                 ...common,
                 author: writer.name,
                 num_results: (MOST_SHOWN * 2).toString(),
-                products_sort_by: 'Relevance',
+                products_sort_by: "Relevance",
               }).toString()}`,
             ),
           ).data?.products ?? [],
@@ -201,7 +201,7 @@ const readAudibleAbout = async (
         await web.json(
           `${base}/${encodeURIComponent(product.asin)}/sims?${new URLSearchParams({
             ...common,
-            similarity_type: 'RawSimilarities',
+            similarity_type: "RawSimilarities",
             num_results: MOST_SHOWN.toString(),
           }).toString()}`,
         ),
@@ -220,7 +220,7 @@ const readAudibleAbout = async (
   const ratings = distribution?.num_ratings ?? 0;
 
   return {
-    source: 'audible',
+    source: "audible",
     openLibraryId: null,
     overview: summary === null ? null : plainTextOf(summary) || null,
     subjects: [

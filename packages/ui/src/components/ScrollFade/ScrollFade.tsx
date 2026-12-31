@@ -1,7 +1,7 @@
-import { useRef } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { useScrollEdges } from '@ValenceUI/useScrollEdges';
-import type { ScrollFadeProps } from './ScrollFade.types';
+import { useRef } from "react";
+import { cn } from "@ValenceUI/cn";
+import { useScrollEdges } from "@ValenceUI/useScrollEdges";
+import type { ScrollFadeProps } from "./ScrollFade.types";
 
 /**
  * A box that scrolls up and down and fades its top and bottom edges into nothing only where there is
@@ -21,7 +21,7 @@ const ScrollFade = ({
   children,
   fade = 32,
   label,
-  slot = 'scroll-fade',
+  slot = "scroll-fade",
   className,
 }: ScrollFadeProps) => {
   const scroller = useRef<HTMLDivElement>(null);
@@ -31,12 +31,12 @@ const ScrollFade = ({
     <div
       ref={scroller}
       data-slot={slot}
-      {...(isBefore ? { 'data-more-above': '' } : {})}
-      {...(isAfter ? { 'data-more-below': '' } : {})}
+      {...(isBefore ? { "data-more-above": "" } : {})}
+      {...(isAfter ? { "data-more-below": "" } : {})}
       {...(isBefore || isAfter ? { tabIndex: 0 } : {})}
-      {...(label === undefined ? {} : { role: 'region', 'aria-label': label })}
+      {...(label === undefined ? {} : { role: "region", "aria-label": label })}
       className={cn(
-        'valence-scrollbar min-h-0 overflow-y-auto overscroll-contain rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
+        "valence-scrollbar min-h-0 overflow-y-auto overscroll-contain rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent",
         className,
       )}
       style={{ maskImage }}
@@ -46,6 +46,6 @@ const ScrollFade = ({
   );
 };
 
-ScrollFade.displayName = 'ScrollFade';
+ScrollFade.displayName = "ScrollFade";
 
 export { ScrollFade };

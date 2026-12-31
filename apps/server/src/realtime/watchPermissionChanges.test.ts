@@ -1,12 +1,12 @@
-import { describe, expect, it } from 'vitest';
-import { watchPermissionChanges } from './watchPermissionChanges';
-import type { PermissionService } from '@ValenceServer/auth/PermissionService';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+import { describe, expect, it } from "vitest";
+import { watchPermissionChanges } from "./watchPermissionChanges";
+import type { PermissionService } from "@ValenceServer/auth/PermissionService";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 const createService = (): PermissionService => ({
   resolve: () => Promise.resolve(new Set<Permission>()),
   listRoles: () => Promise.resolve([]),
-  createRole: (role) => Promise.resolve({ ...role, id: 'role' }),
+  createRole: (role) => Promise.resolve({ ...role, id: "role" }),
   updateRole: () => Promise.resolve(null),
   deleteRole: () => Promise.resolve(true),
   rankRoles: () => Promise.resolve(),
@@ -36,88 +36,88 @@ const createWatcher = () => {
   };
 };
 
-describe('watchPermissionChanges', () => {
-  it('announces the account whose role was granted', async () => {
+describe("watchPermissionChanges", () => {
+  it("announces the account whose role was granted", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    await watched.assignRole('someone', 'role');
+    await watched.assignRole("someone", "role");
 
-    expect(seen.accounts).toStrictEqual(['someone']);
+    expect(seen.accounts).toStrictEqual(["someone"]);
   });
 
-  it('announces the account whose role was taken away', async () => {
+  it("announces the account whose role was taken away", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    await watched.removeRole('someone', 'role');
+    await watched.removeRole("someone", "role");
 
-    expect(seen.accounts).toStrictEqual(['someone']);
+    expect(seen.accounts).toStrictEqual(["someone"]);
   });
 
-  it('announces the account whose override was set', async () => {
+  it("announces the account whose override was set", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    await watched.setOverride('someone', { permission: 'server.monitor', effect: 'deny' });
+    await watched.setOverride("someone", { permission: "server.monitor", effect: "deny" });
 
-    expect(seen.accounts).toStrictEqual(['someone']);
+    expect(seen.accounts).toStrictEqual(["someone"]);
   });
 
-  it('announces the account whose override was cleared', async () => {
+  it("announces the account whose override was cleared", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    await watched.clearOverride('someone', 'server.monitor');
+    await watched.clearOverride("someone", "server.monitor");
 
-    expect(seen.accounts).toStrictEqual(['someone']);
+    expect(seen.accounts).toStrictEqual(["someone"]);
   });
 
-  it('announces everyone when a role itself is edited, since many people hold it', async () => {
+  it("announces everyone when a role itself is edited, since many people hold it", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    await watched.updateRole('role', { permissions: [] });
+    await watched.updateRole("role", { permissions: [] });
 
     expect(seen.everyone()).toBe(1);
   });
 
-  it('announces everyone when a role is deleted', async () => {
+  it("announces everyone when a role is deleted", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    await watched.deleteRole('role');
+    await watched.deleteRole("role");
 
     expect(seen.everyone()).toBe(1);
   });
 
-  it('announces everyone when the roles are put in a new order', async () => {
+  it("announces everyone when the roles are put in a new order", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    await watched.rankRoles(new Map([['role', 0]]));
+    await watched.rankRoles(new Map([["role", 0]]));
 
     expect(seen.everyone()).toBe(1);
   });
 
-  it('says nothing for a plain read', async () => {
+  it("says nothing for a plain read", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    await watched.resolve('someone');
+    await watched.resolve("someone");
     await watched.listRoles();
-    await watched.rolesFor('someone');
-    await watched.overridesFor('someone');
+    await watched.rolesFor("someone");
+    await watched.overridesFor("someone");
 
     expect(seen.accounts).toStrictEqual([]);
     expect(seen.everyone()).toBe(0);
   });
 
-  it('still answers with what the wrapped service returned', async () => {
+  it("still answers with what the wrapped service returned", async () => {
     const seen = createWatcher();
     const watched = watchPermissionChanges(createService(), seen.watcher);
 
-    expect(await watched.deleteRole('role')).toBe(true);
+    expect(await watched.deleteRole("role")).toBe(true);
     expect(await watched.countAdministrators()).toBe(1);
   });
 });

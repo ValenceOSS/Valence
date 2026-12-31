@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import type { AudioQuality } from '@ValenceContracts/schemas/Music';
+import { z } from "zod";
+import type { AudioQuality } from "@ValenceContracts/schemas/Music";
 
 const CastAddressSchema = z.object({ address: z.string().min(1) });
 
@@ -17,7 +17,7 @@ const castTrackAddressOf = async (
 ): Promise<string | null> => {
   const answer = await fetch(
     `/api/music/tracks/${encodeURIComponent(trackId)}/cast?quality=${quality}`,
-    { method: 'POST' },
+    { method: "POST" },
   ).catch(() => null);
   const read = answer?.ok === true ? await answer.json().catch(() => null) : null;
   const parsed = CastAddressSchema.safeParse(read);

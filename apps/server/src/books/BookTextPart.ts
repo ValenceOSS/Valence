@@ -1,4 +1,4 @@
-import type { TypesetBlock } from '@ValenceContracts/schemas/BookText';
+import type { TypesetBlock } from "@ValenceContracts/schemas/BookText";
 
 type BookTextPart = { blocks: TypesetBlock[]; html: string };
 

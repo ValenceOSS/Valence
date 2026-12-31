@@ -16,7 +16,7 @@ const differingTailsOf = (from: string, to: string): { from: string; to: string 
     shared += 1;
   }
 
-  return { from: was.slice(shared).join('/'), to: will.slice(shared).join('/') };
+  return { from: was.slice(shared).join("/"), to: will.slice(shared).join("/") };
 };
 
 export { differingTailsOf };

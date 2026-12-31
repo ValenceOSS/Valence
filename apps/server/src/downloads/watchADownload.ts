@@ -1,4 +1,4 @@
-import type { Download } from '@ValenceContracts/schemas/Download';
+import type { Download } from "@ValenceContracts/schemas/Download";
 
 const EVERY_MS = 3000;
 
@@ -30,20 +30,20 @@ const watchADownload = async ({
     const download = await find();
 
     if (download === null) {
-      throw new Error('It was thrown away before it was ready.');
+      throw new Error("It was thrown away before it was ready.");
     }
 
-    if (download.state === 'failed') {
-      throw new Error(download.failure?.message ?? 'It could not be prepared.');
+    if (download.state === "failed") {
+      throw new Error(download.failure?.message ?? "It could not be prepared.");
     }
 
-    if (download.state === 'ready') {
+    if (download.state === "ready") {
       report(100, null);
 
       return;
     }
 
-    if (download.state === 'paused' || isCancelled()) {
+    if (download.state === "paused" || isCancelled()) {
       return;
     }
 

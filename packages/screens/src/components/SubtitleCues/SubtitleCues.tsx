@@ -1,30 +1,30 @@
-import { useEffect, useState } from 'react';
-import { useSubtitleCues } from '@ValenceClient/playback/useSubtitleCues';
-import { arrangeSubtitleLines } from '@ValenceClient/playback/arrangeSubtitleLines';
-import { linesAt } from '@ValenceScreens/playback/linesAt';
-import { toCuePlacement } from '@ValenceScreens/playback/toCuePlacement';
-import { SubtitleLine } from './components/SubtitleLine/SubtitleLine';
-import { pictureBox } from './pictureBox';
-import { usePictureRatio } from './usePictureRatio';
-import type { CSSProperties } from 'react';
-import type { SubtitleRow } from '@ValenceClient/playback/arrangeSubtitleLines';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
-import type { SubtitleCuesProps } from './SubtitleCues.types';
+import { useEffect, useState } from "react";
+import { useSubtitleCues } from "@ValenceClient/playback/useSubtitleCues";
+import { arrangeSubtitleLines } from "@ValenceClient/playback/arrangeSubtitleLines";
+import { linesAt } from "@ValenceScreens/playback/linesAt";
+import { toCuePlacement } from "@ValenceScreens/playback/toCuePlacement";
+import { SubtitleLine } from "./components/SubtitleLine/SubtitleLine";
+import { pictureBox } from "./pictureBox";
+import { usePictureRatio } from "./usePictureRatio";
+import type { CSSProperties } from "react";
+import type { SubtitleRow } from "@ValenceClient/playback/arrangeSubtitleLines";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
+import type { SubtitleCuesProps } from "./SubtitleCues.types";
 
-const CLEAR_OF_THE_CONTROLS = '18%';
+const CLEAR_OF_THE_CONTROLS = "18%";
 
-const CLEAR_OF_THE_CARDS = 'max(18%, 14rem)';
+const CLEAR_OF_THE_CARDS = "max(18%, 14rem)";
 
-const NEAR_THE_EDGE = '8%';
+const NEAR_THE_EDGE = "8%";
 
-const NEAR_THE_FOOT = '4%';
+const NEAR_THE_FOOT = "4%";
 
-const ROWS = ['top', 'middle', 'bottom'] as const satisfies readonly SubtitleRow[];
+const ROWS = ["top", "middle", "bottom"] as const satisfies readonly SubtitleRow[];
 
 const STACKED: Record<SubtitleRow, string> = {
-  top: 'flex-col',
-  middle: 'flex-col',
-  bottom: 'flex-col-reverse',
+  top: "flex-col",
+  middle: "flex-col",
+  bottom: "flex-col-reverse",
 };
 
 type LiveMoment = {
@@ -105,7 +105,7 @@ const SubtitleCues = ({
         const seconds = element.currentTime - offsetSeconds;
         const showing = linesAt(cues, seconds)
           .map((line) => `${line.from.toString()}:${line.to.toString()}`)
-          .join(' ');
+          .join(" ");
 
         if (showing !== shown) {
           shown = showing;
@@ -136,7 +136,7 @@ const SubtitleCues = ({
 
   const rowAt: Record<SubtitleRow, CSSProperties> = {
     top: { top: isLifted ? CLEAR_OF_THE_CONTROLS : NEAR_THE_EDGE },
-    middle: { top: '50%', transform: 'translateY(-50%)' },
+    middle: { top: "50%", transform: "translateY(-50%)" },
     bottom: {
       bottom: isOverCards ? CLEAR_OF_THE_CARDS : isLifted ? CLEAR_OF_THE_CONTROLS : NEAR_THE_FOOT,
     },
@@ -184,6 +184,6 @@ const SubtitleCues = ({
   );
 };
 
-SubtitleCues.displayName = 'SubtitleCues';
+SubtitleCues.displayName = "SubtitleCues";
 
 export { SubtitleCues };

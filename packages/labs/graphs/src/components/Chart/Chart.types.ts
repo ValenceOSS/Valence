@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type ChartTone = 'accent' | 'success' | 'info' | 'warning' | 'attention' | 'error' | 'quiet';
+type ChartTone = "accent" | "success" | "info" | "warning" | "attention" | "error" | "quiet";
 
 type ChartPoint = { label: string; value: number };
 
@@ -22,7 +22,7 @@ type ChosenSpan = { start: number; end: number };
 type ChartFigure = {
   label: ReactNode;
   value: ReactNode;
-  align?: 'start' | 'center' | 'end' | undefined;
+  align?: "start" | "center" | "end" | undefined;
 };
 
 type Point = { x: number; y: number };

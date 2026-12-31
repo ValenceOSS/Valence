@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type SliderTone = 'default' | 'overlay' | 'glass' | 'film';
+type SliderTone = "default" | "overlay" | "glass" | "film";
 
 type SliderProps = {
   label: string;

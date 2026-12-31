@@ -1,10 +1,10 @@
-import { and, inArray, notInArray } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { book, library } from '#dialect/Schema';
-import { bookHasSomethingStillThere } from '@ValenceServer/visibility/bookHasSomethingStillThere';
-import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, inArray, notInArray } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { book, library } from "#dialect/Schema";
+import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSomethingStillThere";
+import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * The condition that keeps a book out of sight of somebody who may not see it.
@@ -22,8 +22,8 @@ import type { Viewer } from '@ValenceServer/visibility/Viewer';
  * @returns The condition to add to a query of books, or nothing where every book is in sight.
  */
 const booksVisibleToViewer = (db: AnyValenceDatabase, viewer: Viewer): SQL | undefined => {
-  const visible = viewer.kind === 'server' ? undefined : librariesVisibleToViewer(db, viewer);
-  const locked = viewer.kind === 'account' ? (viewer.lockedLibraries ?? []) : [];
+  const visible = viewer.kind === "server" ? undefined : librariesVisibleToViewer(db, viewer);
+  const locked = viewer.kind === "account" ? (viewer.lockedLibraries ?? []) : [];
 
   return and(
     bookHasSomethingStillThere(db),

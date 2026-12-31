@@ -1,6 +1,6 @@
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { WebhookRequest } from '@ValenceContracts/schemas/Webhook';
-import { nameOfAsker } from '@ValenceContracts/functions/nameOfAsker';
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { WebhookRequest } from "@ValenceContracts/schemas/Webhook";
+import { nameOfAsker } from "@ValenceContracts/functions/nameOfAsker";
 
 /**
  * What a webhook says about a request: what was asked for, by whom first and who else wants it, and

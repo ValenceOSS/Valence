@@ -1,9 +1,9 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { HomePreferencesSchema } from '@ValenceContracts/schemas/HomePreferences';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { HomePreferencesSchema } from "@ValenceContracts/schemas/HomePreferences";
 import type {
   HomePreferences,
   HomePreferencesChange,
-} from '@ValenceContracts/schemas/HomePreferences';
+} from "@ValenceContracts/schemas/HomePreferences";
 
 /**
  * Changes what this profile keeps off its home page, leaving a list it does not name as it was.
@@ -13,9 +13,9 @@ import type {
  */
 const saveHomePreferences = (change: HomePreferencesChange): Promise<HomePreferences | null> =>
   changeOnServer(
-    '/api/home-preferences',
+    "/api/home-preferences",
     {
-      method: 'PATCH',
+      method: "PATCH",
       json: {
         ...(change.leftOutLibraryIds === undefined
           ? {}
@@ -23,7 +23,7 @@ const saveHomePreferences = (change: HomePreferencesChange): Promise<HomePrefere
         ...(change.leftOutGenres === undefined ? {} : { leftOutGenres: change.leftOutGenres }),
       },
     },
-    '',
+    "",
   )
     .then((answer) => {
       const read = HomePreferencesSchema.safeParse(answer);

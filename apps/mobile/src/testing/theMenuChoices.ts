@@ -1,4 +1,4 @@
-import { theMenu } from '@ValenceMobile/testing/theMenu';
+import { theMenu } from "@ValenceMobile/testing/theMenu";
 
 /**
  * What a system pop-up menu offers, in the order it offers it.
@@ -8,7 +8,7 @@ import { theMenu } from '@ValenceMobile/testing/theMenu';
  */
 const theMenuChoices = (label: string): string[] =>
   theMenu(label)
-    .queryAll((one) => typeof one.props.text === 'string')
+    .queryAll((one) => typeof one.props.text === "string")
     .map((one) => String(one.props.text));
 
 export { theMenuChoices };

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { turnTheVideoTo } from '@ValenceTv/playback/turnTheVideoTo';
+import { useCallback, useEffect, useState } from "react";
+import { turnTheVideoTo } from "@ValenceTv/playback/turnTheVideoTo";
 
 const SHOWN_FOR_MS = 2_500;
 

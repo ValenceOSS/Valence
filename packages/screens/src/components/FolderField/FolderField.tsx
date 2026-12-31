@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { Folder as FolderIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { InputGroup } from '@ValenceLabs/core/components/InputGroup/InputGroup';
-import { FolderBrowser } from '@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser';
-import type { FolderFieldProps } from './FolderField.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Folder as FolderIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
+import { FolderBrowser } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser";
+import type { FolderFieldProps } from "./FolderField.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * A folder on the server, typed or found: the path in a field with a way to browse the server's
@@ -33,7 +33,7 @@ const FolderField = ({
   isLabelHidden = false,
 }: FolderFieldProps) => {
   const [isBrowsing, setIsBrowsing] = useState(false);
-  const [before, setBefore] = useState('');
+  const [before, setBefore] = useState("");
 
   return (
     <div className="flex flex-col gap-3">
@@ -59,7 +59,7 @@ const FolderField = ({
               }}
               icon={FolderIcon}
             >
-              {t('screens.adminArea.addLibraryDialog.browse')}
+              {t("screens.adminArea.addLibraryDialog.browse")}
             </Button>
           )}
         </InputGroup>
@@ -68,7 +68,7 @@ const FolderField = ({
       {isBrowsing ? (
         <FolderBrowser
           start={value}
-          chooseLabel={t('common.done')}
+          chooseLabel={t("common.done")}
           onBrowse={onValueChange}
           onChoose={(chosen) => {
             onValueChange(chosen);
@@ -84,6 +84,6 @@ const FolderField = ({
   );
 };
 
-FolderField.displayName = 'FolderField';
+FolderField.displayName = "FolderField";
 
 export { FolderField };

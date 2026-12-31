@@ -1,4 +1,4 @@
-import type { Collection, CollectionEntryKind } from '@ValenceContracts/schemas/Collection';
+import type { Collection, CollectionEntryKind } from "@ValenceContracts/schemas/Collection";
 
 /**
  * The collections for a page of films, or of programmes: those holding that kind of title.

@@ -1,15 +1,15 @@
-import { useContext } from 'react';
-import { StyleSheet } from 'react-native';
-import Animated, { useAnimatedStyle } from 'react-native-reanimated';
-import { faceMarkOf } from '@ValenceNative/pictures/faceMarkOf';
-import { CARRIED_SCALE } from '@ValenceMobile/carrying/CARRIED_SCALE';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AFaceMarkProps } from './AFaceMark.types';
+import { useContext } from "react";
+import { StyleSheet } from "react-native";
+import Animated, { useAnimatedStyle } from "react-native-reanimated";
+import { faceMarkOf } from "@ValenceNative/pictures/faceMarkOf";
+import { CARRIED_SCALE } from "@ValenceMobile/carrying/CARRIED_SCALE";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AFaceMarkProps } from "./AFaceMark.types";
 
 const styles = StyleSheet.create({
   chip: {
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.3,
     shadowRadius: 3,
@@ -48,7 +48,7 @@ const AFaceMark = ({ side, corner, of, colour, label }: AFaceMarkProps) => {
 
     return {
       transform: [
-        { translateX: corner === 'end' ? -shift : shift },
+        { translateX: corner === "end" ? -shift : shift },
         { translateY: -shift },
         { scale: width / drawn.width },
       ],
@@ -65,6 +65,6 @@ const AFaceMark = ({ side, corner, of, colour, label }: AFaceMarkProps) => {
   );
 };
 
-AFaceMark.displayName = 'AFaceMark';
+AFaceMark.displayName = "AFaceMark";
 
 export { AFaceMark };

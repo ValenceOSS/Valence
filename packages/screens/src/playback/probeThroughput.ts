@@ -1,4 +1,4 @@
-import { createThroughputMeter } from '@ValenceScreens/playback/engine/createThroughputMeter';
+import { createThroughputMeter } from "@ValenceScreens/playback/engine/createThroughputMeter";
 
 const PROBE_BYTES = 4 * 1024 * 1024;
 
@@ -32,8 +32,8 @@ const probeThroughput = (
     try {
       const response = await meter.fetchFn(url, {
         headers: { Range: `bytes=0-${(PROBE_BYTES - 1).toString()}` },
-        cache: 'no-store',
-        credentials: 'include',
+        cache: "no-store",
+        credentials: "include",
         signal: state.aborts.signal,
       });
 

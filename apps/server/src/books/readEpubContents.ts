@@ -1,6 +1,6 @@
-import { decodeXmlText } from './decodeXmlText';
-import { insideTheBook } from './readEpubPackage';
-import { tagsOf } from './tagsOf';
+import { decodeXmlText } from "./decodeXmlText";
+import { insideTheBook } from "./readEpubPackage";
+import { tagsOf } from "./tagsOf";
 
 type ContentsEntry = {
   title: string;
@@ -27,7 +27,7 @@ const MOST_LABEL_CHARACTERS = 2000;
  */
 const placeOf = (base: string, written: string): { href: string; anchor: string | null } | null => {
   const href = insideTheBook(base, written);
-  const hash = written.indexOf('#');
+  const hash = written.indexOf("#");
 
   return href === null
     ? null
@@ -53,18 +53,18 @@ const placeOf = (base: string, written: string): { href: string; anchor: string 
 const readEpubContents = (
   contentsAt: string,
   xml: string,
-  kind: 'nav' | 'ncx',
+  kind: "nav" | "ncx",
 ): ContentsEntry[] => {
-  const base = contentsAt.includes('/') ? contentsAt.slice(0, contentsAt.lastIndexOf('/')) : '';
+  const base = contentsAt.includes("/") ? contentsAt.slice(0, contentsAt.lastIndexOf("/")) : "";
   const entries: ContentsEntry[] = [];
   let depth = -1;
   let labelFrom: number | null = null;
   let written: string | null = null;
   let title: string | null = null;
-  let inNav = kind === 'ncx';
+  let inNav = kind === "ncx";
 
   for (const tag of tagsOf(xml)) {
-    if (kind === 'nav' && tag.name === 'nav') {
+    if (kind === "nav" && tag.name === "nav") {
       if (inNav && tag.isClosing) {
         break;
       }
@@ -82,27 +82,27 @@ const readEpubContents = (
         ? null
         : decodeXmlText(xml.slice(labelFrom, tag.starts));
 
-    if (kind === 'nav') {
-      if (tag.name === 'ol') {
+    if (kind === "nav") {
+      if (tag.name === "ol") {
         depth += tag.isClosing ? -1 : 1;
-      } else if (tag.name === 'a' && !tag.isClosing) {
+      } else if (tag.name === "a" && !tag.isClosing) {
         written = HREF.exec(tag.attributes)?.[1] ?? null;
         labelFrom = written === null ? null : tag.ends;
-      } else if (tag.name === 'a' && written !== null) {
+      } else if (tag.name === "a" && written !== null) {
         const place = placeOf(base, written);
         const named = label();
 
-        if (place !== null && named !== null && named !== '') {
+        if (place !== null && named !== null && named !== "") {
           entries.push({ title: named, ...place, depth: Math.max(depth, 0) });
         }
 
         written = null;
         labelFrom = null;
       }
-    } else if (tag.name === 'navpoint') {
+    } else if (tag.name === "navpoint") {
       depth += tag.isClosing ? -1 : 1;
       title = tag.isClosing ? title : null;
-    } else if (tag.name === 'text') {
+    } else if (tag.name === "text") {
       if (tag.isClosing) {
         title = label();
         labelFrom = null;
@@ -110,11 +110,11 @@ const readEpubContents = (
         labelFrom = tag.ends;
       }
     } else if (
-      tag.name === 'content' &&
+      tag.name === "content" &&
       !tag.isClosing &&
       depth >= 0 &&
       title !== null &&
-      title !== ''
+      title !== ""
     ) {
       const src = SRC.exec(tag.attributes)?.[1];
       const place = src === undefined ? null : placeOf(base, src);

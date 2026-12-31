@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
-import { backPresses } from '@ValenceTv/navigation/backPresses';
-import { buttonOfKey } from '@ValenceTv/remote/buttonOfKey';
-import type { useMenuButton as onTheTelevision } from '@ValenceTv/navigation/useMenuButton';
+import { useEffect } from "react";
+import { backPresses } from "@ValenceTv/navigation/backPresses";
+import { buttonOfKey } from "@ValenceTv/remote/buttonOfKey";
+import type { useMenuButton as onTheTelevision } from "@ValenceTv/navigation/useMenuButton";
 
 let isListening = false;
 
@@ -17,14 +17,14 @@ const listenForBack = (page: Document): void => {
   }
 
   isListening = true;
-  page.addEventListener('keydown', (event) => {
+  page.addEventListener("keydown", (event) => {
     const isTyping =
       (page.activeElement instanceof HTMLInputElement ||
         page.activeElement instanceof HTMLTextAreaElement) &&
-      event.key === 'Backspace';
+      event.key === "Backspace";
     const back = backPresses[backPresses.length - 1];
 
-    if (isTyping || back === undefined || buttonOfKey(event.key, event.keyCode) !== 'back') {
+    if (isTyping || back === undefined || buttonOfKey(event.key, event.keyCode) !== "back") {
       return;
     }
 

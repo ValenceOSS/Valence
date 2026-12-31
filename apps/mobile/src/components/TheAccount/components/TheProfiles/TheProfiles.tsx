@@ -1,26 +1,26 @@
-import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { Plus, UserPlus } from '@keyline-icons/react-native';
-import { MOST_PROFILES } from '@ValenceContracts/constants/MOST_PROFILES';
-import { colourOfTheNextProfile } from '@ValenceContracts/functions/colourOfTheNextProfile';
-import { addProfile } from '@ValenceClient/profiles/addProfile';
-import { useManageProfiles } from '@ValenceClient/profiles/useManageProfiles';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { ABottomSheet } from '@ValenceMobile/components/ABottomSheet/ABottomSheet';
-import { whenNoSheetIsLeaving } from '@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { SegmentedRow } from '@ValenceMobile/components/SegmentedRow/SegmentedRow';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { AProfileRow } from '@ValenceMobile/components/TheAccount/components/TheProfiles/components/AProfileRow/AProfileRow';
-import { useOwnersPinFirst } from '@ValenceMobile/components/TheAccount/useOwnersPinFirst';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { TheProfilesProps } from './TheProfiles.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { Alert, StyleSheet, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { Plus, UserPlus } from "@keyline-icons/react-native";
+import { MOST_PROFILES } from "@ValenceContracts/constants/MOST_PROFILES";
+import { colourOfTheNextProfile } from "@ValenceContracts/functions/colourOfTheNextProfile";
+import { addProfile } from "@ValenceClient/profiles/addProfile";
+import { useManageProfiles } from "@ValenceClient/profiles/useManageProfiles";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
+import { whenNoSheetIsLeaving } from "@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { AProfileRow } from "@ValenceMobile/components/TheAccount/components/TheProfiles/components/AProfileRow/AProfileRow";
+import { useOwnersPinFirst } from "@ValenceMobile/components/TheAccount/useOwnersPinFirst";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { TheProfilesProps } from "./TheProfiles.types";
+import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({
   adding: { gap: 12, paddingBottom: 12 },
@@ -40,7 +40,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
   const list = useQuery(profileQueries.list());
   const manage = useManageProfiles();
   const [isAdding, setIsAdding] = useState(false);
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const [isKids, setIsKids] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -48,7 +48,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
 
   if (list.data === undefined) {
     return list.isError ? (
-      <Words tone="danger">{t('screens.householdProfiles.theProfilesCouldNotBeRead')}</Words>
+      <Words tone="danger">{t("screens.householdProfiles.theProfilesCouldNotBeRead")}</Words>
     ) : (
       <ASpinner colour={colours.textMuted} />
     );
@@ -58,7 +58,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
 
   const close = () => {
     setIsAdding(false);
-    setName('');
+    setName("");
     setIsKids(false);
     setProblem(null);
   };
@@ -80,7 +80,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
       colour: colourOfTheNextProfile(profiles.length),
     });
 
-    if ('refused' in made) {
+    if ("refused" in made) {
       setIsSending(false);
       setProblem(made.refused);
       void whenNoSheetIsLeaving().then(() => {
@@ -93,7 +93,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
     const refused = isAChild
       ? await manage({
           path: `/${made.added.id}/controls`,
-          method: 'PATCH',
+          method: "PATCH",
           body: { isKids: true },
         })
       : null;
@@ -112,7 +112,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
   const add = () => {
     const wanted = name.trim();
 
-    if (wanted === '' || isSending) {
+    if (wanted === "" || isSending) {
       return;
     }
 
@@ -132,7 +132,7 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
 
   return (
     <>
-      <AGroup title={t('common.profiles')}>
+      <AGroup title={t("common.profiles")}>
         {profiles.map((profile) => (
           <AProfileRow
             key={profile.id}
@@ -147,12 +147,12 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
       <AGroup>
         {profiles.length >= MOST_PROFILES ? (
           <View style={styles.full}>
-            <Words tone="muted">{t('screens.householdProfiles.anAccountHoldsSixProfiles')}</Words>
+            <Words tone="muted">{t("screens.householdProfiles.anAccountHoldsSixProfiles")}</Words>
           </View>
         ) : (
           <AnAccountRow
             icon={UserPlus}
-            says={t('screens.setupWizard.householdStep.addSomebody')}
+            says={t("screens.setupWizard.householdStep.addSomebody")}
             onPress={() => {
               setIsAdding(true);
             }}
@@ -162,30 +162,30 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
 
       <ABottomSheet
         isOpen={isAdding}
-        label={t('screens.setupWizard.householdStep.addSomebody')}
-        title={t('screens.setupWizard.householdStep.addSomebody')}
+        label={t("screens.setupWizard.householdStep.addSomebody")}
+        title={t("screens.setupWizard.householdStep.addSomebody")}
         onClose={close}
       >
         <View style={styles.adding}>
           <TextField
-            label={t('common.name')}
+            label={t("common.name")}
             value={name}
             onValueChange={setName}
-            placeholder={t('common.name')}
+            placeholder={t("common.name")}
             onSubmit={add}
             hasFocusOnMount
             isLabelHidden
           />
 
           <SegmentedRow
-            label={t('screens.householdProfiles.ageGroup')}
+            label={t("screens.householdProfiles.ageGroup")}
             items={[
-              { id: 'adult', label: t('screens.householdProfiles.adult') },
-              { id: 'child', label: t('screens.householdProfiles.child') },
+              { id: "adult", label: t("screens.householdProfiles.adult") },
+              { id: "child", label: t("screens.householdProfiles.child") },
             ]}
-            value={isKids ? 'child' : 'adult'}
+            value={isKids ? "child" : "adult"}
             onSelect={(id) => {
-              setIsKids(id === 'child');
+              setIsKids(id === "child");
             }}
             fills
           />
@@ -196,10 +196,10 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
             tone="bold"
             icon={Plus}
             isBusy={isSending}
-            isDisabled={name.trim() === ''}
+            isDisabled={name.trim() === ""}
             onPress={add}
           >
-            {t('common.add')}
+            {t("common.add")}
           </Button>
         </View>
       </ABottomSheet>
@@ -209,6 +209,6 @@ const TheProfiles = ({ onOpen }: TheProfilesProps) => {
   );
 };
 
-TheProfiles.displayName = 'TheProfiles';
+TheProfiles.displayName = "TheProfiles";
 
 export { TheProfiles };

@@ -1,4 +1,4 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 type UnreadableExplainer = {
   accessProblemOf?: (path: string) => Promise<Message | null>;

@@ -7,17 +7,17 @@
  * @param output - Where to write it, as a JPEG.
  * @returns The arguments.
  */
-const coverArguments = (colour: string, shape: 'album' | 'book', output: string): string[] => [
-  '-hide_banner',
-  '-loglevel',
-  'error',
-  '-y',
-  '-f',
-  'lavfi',
-  '-i',
-  `color=c=0x${colour}:s=${shape === 'album' ? '600x600' : '600x900'}`,
-  '-frames:v',
-  '1',
+const coverArguments = (colour: string, shape: "album" | "book", output: string): string[] => [
+  "-hide_banner",
+  "-loglevel",
+  "error",
+  "-y",
+  "-f",
+  "lavfi",
+  "-i",
+  `color=c=0x${colour}:s=${shape === "album" ? "600x600" : "600x900"}`,
+  "-frames:v",
+  "1",
   output,
 ];
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 /**
  * Whether the page matches a media query now, answered again whenever that changes.
@@ -12,13 +12,13 @@ import { useEffect, useState } from 'react';
  */
 const useMatchesMedia = (query: string): boolean => {
   const [matches, setMatches] = useState(() =>
-    typeof window === 'undefined' || typeof window.matchMedia !== 'function'
+    typeof window === "undefined" || typeof window.matchMedia !== "function"
       ? true
       : window.matchMedia(query).matches,
   );
 
   useEffect(() => {
-    if (typeof window.matchMedia !== 'function') {
+    if (typeof window.matchMedia !== "function") {
       return;
     }
 
@@ -30,10 +30,10 @@ const useMatchesMedia = (query: string): boolean => {
 
     answer();
 
-    asked.addEventListener('change', answer);
+    asked.addEventListener("change", answer);
 
     return () => {
-      asked.removeEventListener('change', answer);
+      asked.removeEventListener("change", answer);
     };
   }, [query]);
 

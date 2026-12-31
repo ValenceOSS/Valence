@@ -1,5 +1,5 @@
 type DatabaseTls = {
-  mode: 'off' | 'require' | 'verify-full';
+  mode: "off" | "require" | "verify-full";
   ca: string | null;
 };
 

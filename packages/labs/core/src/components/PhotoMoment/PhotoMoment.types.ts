@@ -1,5 +1,5 @@
-import type { Photo } from '@ValenceLabs/core/components/PhotoTile/PhotoTile.types';
-import type { PhotoGroup } from '@ValenceLabs/core/components/PhotoGrid/PhotoGrid.types';
+import type { Photo } from "@ValenceLabs/core/components/PhotoTile/PhotoTile.types";
+import type { PhotoGroup } from "@ValenceLabs/core/components/PhotoGrid/PhotoGrid.types";
 
 type PhotoMomentProps = {
   group: PhotoGroup;

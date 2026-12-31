@@ -1,19 +1,19 @@
-import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
-import { useId } from 'react';
-import { CheckboxTick } from '@ValenceLabs/core/components/Checkbox/components/CheckboxTick/CheckboxTick';
-import type { CheckboxProps } from './Checkbox.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import './checkbox.css';
-import { checkBoxStyles } from './checkBoxStyles';
-import { checkStyles } from './checkStyles';
+import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
+import { useId } from "react";
+import { CheckboxTick } from "@ValenceLabs/core/components/Checkbox/components/CheckboxTick/CheckboxTick";
+import type { CheckboxProps } from "./Checkbox.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import "./checkbox.css";
+import { checkBoxStyles } from "./checkBoxStyles";
+import { checkStyles } from "./checkStyles";
 
 /** A labelled box to tick, for a choice that's part of a form, drawing its tick on as it's ticked and a dash when it stands for a mix. */
 const Checkbox = ({
   label,
   description,
   hideLabel = false,
-  size = 'md',
-  look = 'plain',
+  size = "md",
+  look = "plain",
   className,
   ...rest
 }: CheckboxProps) => {
@@ -29,8 +29,8 @@ const Checkbox = ({
     >
       <BaseCheckbox.Root
         {...rest}
-        className={checkBoxStyles({ shape: 'box', described })}
-        {...(description === undefined ? {} : { 'aria-describedby': descId })}
+        className={checkBoxStyles({ shape: "box", described })}
+        {...(description === undefined ? {} : { "aria-describedby": descId })}
       >
         <BaseCheckbox.Indicator
           className="group/ind grid size-full [&_svg]:size-full [&_svg]:fill-none [&_svg]:stroke-current [&_svg]:[stroke-linecap:round] [&_svg]:[stroke-linejoin:round] [&_svg]:[stroke-width:2.2]"
@@ -42,9 +42,9 @@ const Checkbox = ({
       {label === undefined && description === undefined ? null : (
         <span
           className={cn(
-            'grid min-w-0 gap-0.5',
-            look === 'card' && '-order-1 flex-1',
-            hideLabel && 'sr-only',
+            "grid min-w-0 gap-0.5",
+            look === "card" && "-order-1 flex-1",
+            hideLabel && "sr-only",
           )}
         >
           {label === undefined ? null : <span className="font-medium">{label}</span>}
@@ -61,6 +61,6 @@ const Checkbox = ({
     </label>
   );
 };
-Checkbox.displayName = 'Checkbox';
+Checkbox.displayName = "Checkbox";
 
 export { Checkbox };

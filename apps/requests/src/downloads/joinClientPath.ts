@@ -5,6 +5,6 @@
  * @param path - The path, starting with a slash.
  * @returns The whole address.
  */
-const joinClientPath = (base: string, path: string): string => `${base.replace(/\/+$/, '')}${path}`;
+const joinClientPath = (base: string, path: string): string => `${base.replace(/\/+$/, "")}${path}`;
 
 export { joinClientPath };

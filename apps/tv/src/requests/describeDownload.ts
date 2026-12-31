@@ -1,6 +1,6 @@
-import { partsOfDownload } from '@ValenceTv/requests/partsOfDownload';
-import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
-import { t } from '@ValenceI18n/t';
+import { partsOfDownload } from "@ValenceTv/requests/partsOfDownload";
+import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How a download is going, on one line, as the web's request pages say it: how far through it is,
@@ -16,10 +16,10 @@ const describeDownload = (progress: RequestProgress): string => {
     percent,
     arrived,
     speed,
-    left === null ? null : t('common.durationLeft', { timeLeft: left }),
+    left === null ? null : t("common.durationLeft", { timeLeft: left }),
   ]
     .filter((part) => part !== null)
-    .join(' · ');
+    .join(" · ");
 };
 
 export { describeDownload };

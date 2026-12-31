@@ -5,18 +5,18 @@ type AResolving = {
 };
 
 const DRAWN_AS_ON_THE_WEB_IN_JEST = [
-  'initializers',
-  'mutables',
-  'mappers',
-  'ConfigHelper',
-  'UpdateLayoutAnimations',
-  'useAnimatedRef',
-  'useAnimatedStyle',
-  'WorkletEventHandler',
-  'JSPropsUpdater',
-  'updateProps',
-  'util',
-  'css/component/AnimatedComponent',
+  "initializers",
+  "mutables",
+  "mappers",
+  "ConfigHelper",
+  "UpdateLayoutAnimations",
+  "useAnimatedRef",
+  "useAnimatedStyle",
+  "WorkletEventHandler",
+  "JSPropsUpdater",
+  "updateProps",
+  "util",
+  "css/component/AnimatedComponent",
 ];
 
 /**
@@ -45,25 +45,25 @@ const sync = (request: string, options: AResolving): string => {
     ...options,
     ...(options.extensions === undefined
       ? {}
-      : { extensions: options.extensions.filter((extension) => !extension.includes('native')) }),
+      : { extensions: options.extensions.filter((extension) => !extension.includes("native")) }),
   };
-  const named = request.split('/').at(-1);
+  const named = request.split("/").at(-1);
   const isDrawnAsOnTheWeb = DRAWN_AS_ON_THE_WEB_IN_JEST.some((entry) =>
-    entry.includes('/') ? request.endsWith(entry) : named === entry,
+    entry.includes("/") ? request.endsWith(entry) : named === entry,
   );
 
   if (
-    request.startsWith('.') &&
+    request.startsWith(".") &&
     isDrawnAsOnTheWeb &&
-    isInside(options.basedir, 'react-native-reanimated')
+    isInside(options.basedir, "react-native-reanimated")
   ) {
     return options.defaultResolver(request, asOnTheWeb);
   }
 
   if (
-    isInside(options.basedir, 'react-native-worklets') ||
-    request === 'react-native-worklets' ||
-    request.startsWith('react-native-worklets/')
+    isInside(options.basedir, "react-native-worklets") ||
+    request === "react-native-worklets" ||
+    request.startsWith("react-native-worklets/")
   ) {
     return options.defaultResolver(request, asOnTheWeb);
   }

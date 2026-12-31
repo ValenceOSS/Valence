@@ -1,6 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import type { EmailSend } from '@ValenceContracts/schemas/EmailSend';
-import type { EmailSendStore } from './EmailSendStore';
+import { randomUUID } from "node:crypto";
+import type { EmailSend } from "@ValenceContracts/schemas/EmailSend";
+import type { EmailSendStore } from "./EmailSendStore";
 
 /**
  * Every email tried, held in memory by its idempotency key, for a server built without a database.
@@ -12,7 +12,7 @@ const createMemoryEmailSendStore = (now: () => Date = () => new Date()): EmailSe
   const sends = new Map<string, EmailSend>();
 
   return {
-    wasSent: (idempotencyKey) => Promise.resolve(sends.get(idempotencyKey)?.state === 'sent'),
+    wasSent: (idempotencyKey) => Promise.resolve(sends.get(idempotencyKey)?.state === "sent"),
 
     record: ({ kind, recipient, idempotencyKey, failure }) => {
       sends.delete(idempotencyKey);
@@ -20,7 +20,7 @@ const createMemoryEmailSendStore = (now: () => Date = () => new Date()): EmailSe
         id: randomUUID(),
         kind,
         recipient,
-        state: failure === null ? 'sent' : 'failed',
+        state: failure === null ? "sent" : "failed",
         failure,
         createdAt: now().toISOString(),
       });

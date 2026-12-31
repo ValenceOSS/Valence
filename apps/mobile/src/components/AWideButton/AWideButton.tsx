@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import type { AWideButtonProps } from './AWideButton.types';
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import type { AWideButtonProps } from "./AWideButton.types";
 
 const TALL = 52;
 
@@ -12,13 +12,13 @@ const CORNER = 14;
 
 const styles = StyleSheet.create({
   button: {
-    alignItems: 'center',
-    alignSelf: 'stretch',
+    alignItems: "center",
+    alignSelf: "stretch",
     borderRadius: CORNER,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 10,
     height: TALL,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingHorizontal: 20,
   },
   said: { fontFamily: FONTS.sans.bold, fontSize: 17 },
@@ -48,6 +48,6 @@ const AWideButton = ({ icon, says, label, onPress }: AWideButtonProps) => {
   );
 };
 
-AWideButton.displayName = 'AWideButton';
+AWideButton.displayName = "AWideButton";
 
 export { AWideButton };

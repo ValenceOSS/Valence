@@ -1,105 +1,105 @@
-import { isVideoKind } from '@ValenceContracts/functions/isVideoKind';
-import { useCallback, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
-import { useQueryClient } from '@tanstack/react-query';
-import { Stepper } from '@ValenceLabs/core/components/Stepper/Stepper';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { stepSlide } from '@ValenceLabs/core/animations/stepSlide';
-import { thePageScroller } from '@ValenceLabs/core/functions/thePageScroller';
-import { useTravelDirection } from '@ValenceLabs/core/functions/useTravelDirection';
-import { signInWithUsernameOrEmail } from '@ValenceClient/session/auth';
-import { completeSetup } from '@ValenceClient/setup/completeSetup';
-import { finishSetupFlow } from '@ValenceClient/setup/finishSetupFlow';
-import { finishOnboarding } from '@ValenceClient/household/fetchHousehold';
-import { householdQueries } from '@ValenceClient/query/householdQueries';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import type { Library } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
-import { isLanguage } from '@ValenceI18n/isLanguage';
-import { chooseLanguageHere } from '@ValenceClient/language/chooseLanguageHere';
-import { chosenLanguageHere } from '@ValenceClient/language/chosenLanguageHere';
-import { SAME_AS_THE_DEVICE } from '@ValenceClient/language/SAME_AS_THE_DEVICE';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import { Logo } from '@ValenceLabs/core/components/Logo/Logo';
-import { AnimatedHeight } from '@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight';
-import { OnColour } from '@ValenceLabs/core/components/OnColour/OnColour';
-import { WayInFooter } from '@ValenceScreens/components/WayInFooter/WayInFooter';
-import { WayInThemeButton } from '@ValenceScreens/components/WayInThemeButton/WayInThemeButton';
-import { AccessStep } from '@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep';
-import { AccountStep } from '@ValenceScreens/components/SetupWizard/components/AccountStep/AccountStep';
-import { AddLibrariesStep } from '@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep';
-import { ImportFromStep } from '@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep';
-import { CatalogueStep } from '@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep';
-import { DoneStep } from '@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep';
-import { HouseholdStep } from '@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep';
-import { ProfileStep } from '@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep';
-import { WelcomeStep } from '@ValenceScreens/components/SetupWizard/components/WelcomeStep/WelcomeStep';
+import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
+import { useCallback, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Stepper } from "@ValenceLabs/core/components/Stepper/Stepper";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
+import { thePageScroller } from "@ValenceLabs/core/functions/thePageScroller";
+import { useTravelDirection } from "@ValenceLabs/core/functions/useTravelDirection";
+import { signInWithUsernameOrEmail } from "@ValenceClient/session/auth";
+import { completeSetup } from "@ValenceClient/setup/completeSetup";
+import { finishSetupFlow } from "@ValenceClient/setup/finishSetupFlow";
+import { finishOnboarding } from "@ValenceClient/household/fetchHousehold";
+import { householdQueries } from "@ValenceClient/query/householdQueries";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import type { Library } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
+import { isLanguage } from "@ValenceI18n/isLanguage";
+import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
+import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
+import { SAME_AS_THE_DEVICE } from "@ValenceClient/language/SAME_AS_THE_DEVICE";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { AnimatedHeight } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight";
+import { OnColour } from "@ValenceLabs/core/components/OnColour/OnColour";
+import { WayInFooter } from "@ValenceScreens/components/WayInFooter/WayInFooter";
+import { WayInThemeButton } from "@ValenceScreens/components/WayInThemeButton/WayInThemeButton";
+import { AccessStep } from "@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep";
+import { AccountStep } from "@ValenceScreens/components/SetupWizard/components/AccountStep/AccountStep";
+import { AddLibrariesStep } from "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep";
+import { ImportFromStep } from "@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep";
+import { CatalogueStep } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep";
+import { DoneStep } from "@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep";
+import { HouseholdStep } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep";
+import { ProfileStep } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep";
+import { WelcomeStep } from "@ValenceScreens/components/SetupWizard/components/WelcomeStep/WelcomeStep";
 import type {
   AccountDraft,
   ImportedFrom,
   SetupStepId,
   SetupWizardProps,
-} from '@ValenceScreens/components/SetupWizard/SetupWizard.types';
+} from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
 
-const WRONG_SETUP_CODE = 'error.setup.thatSetupCodeIsNotRight';
+const WRONG_SETUP_CODE = "error.setup.thatSetupCodeIsNotRight";
 
 const ORDER: readonly SetupStepId[] = [
-  'welcome',
-  'account',
-  'access',
-  'profile',
-  'household',
-  'libraries',
-  'catalogue',
-  'import',
-  'done',
+  "welcome",
+  "account",
+  "access",
+  "profile",
+  "household",
+  "libraries",
+  "catalogue",
+  "import",
+  "done",
 ];
 
 const STEPS = [
   {
-    value: 'welcome',
-    label: t('screens.setupWizard.steps.welcome'),
-    detail: t('screens.setupWizard.steps.whatSetupDoes'),
+    value: "welcome",
+    label: t("screens.setupWizard.steps.welcome"),
+    detail: t("screens.setupWizard.steps.whatSetupDoes"),
   },
   {
-    value: 'account',
-    label: t('screens.accountDialog.yourAccount'),
-    detail: t('screens.setupWizard.steps.theAdministrator'),
+    value: "account",
+    label: t("screens.accountDialog.yourAccount"),
+    detail: t("screens.setupWizard.steps.theAdministrator"),
   },
   {
-    value: 'access',
-    label: t('common.access'),
-    detail: t('screens.setupWizard.steps.addressesAndHttps'),
+    value: "access",
+    label: t("common.access"),
+    detail: t("screens.setupWizard.steps.addressesAndHttps"),
   },
   {
-    value: 'profile',
-    label: t('screens.setupWizard.profileStep.yourProfile'),
-    detail: t('screens.setupWizard.steps.howYouAppear'),
+    value: "profile",
+    label: t("screens.setupWizard.profileStep.yourProfile"),
+    detail: t("screens.setupWizard.steps.howYouAppear"),
   },
   {
-    value: 'household',
-    label: t('screens.setupWizard.steps.yourHousehold'),
-    detail: t('screens.setupWizard.steps.whoWatchesHere'),
+    value: "household",
+    label: t("screens.setupWizard.steps.yourHousehold"),
+    detail: t("screens.setupWizard.steps.whoWatchesHere"),
   },
   {
-    value: 'libraries',
-    label: t('common.libraries'),
-    detail: t('screens.setupWizard.steps.whereYourMediaIs'),
+    value: "libraries",
+    label: t("common.libraries"),
+    detail: t("screens.setupWizard.steps.whereYourMediaIs"),
   },
   {
-    value: 'catalogue',
-    label: t('screens.setupWizard.catalogueStep.titlesAndArtwork'),
-    detail: t('screens.setupWizard.steps.aFreeCatalogueKey'),
+    value: "catalogue",
+    label: t("screens.setupWizard.catalogueStep.titlesAndArtwork"),
+    detail: t("screens.setupWizard.steps.aFreeCatalogueKey"),
   },
   {
-    value: 'import',
-    label: t('screens.setupWizard.steps.importFromAnotherServer'),
-    detail: t('screens.setupWizard.steps.ifYouAreMovingIn'),
+    value: "import",
+    label: t("screens.setupWizard.steps.importFromAnotherServer"),
+    detail: t("screens.setupWizard.steps.ifYouAreMovingIn"),
   },
   {
-    value: 'done',
-    label: t('common.done'),
-    detail: t('screens.setupWizard.steps.intoValence'),
+    value: "done",
+    label: t("common.done"),
+    detail: t("screens.setupWizard.steps.intoValence"),
   },
 ] as const;
 
@@ -115,30 +115,30 @@ const STEPS = [
  * @param startsAt - Where to begin: the welcome, or the profile for an administrator coming back to
  *   finish.
  */
-const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardProps) => {
+const SetupWizard = ({ status, onComplete, startsAt = "welcome" }: SetupWizardProps) => {
   const cache = useQueryClient();
   const prefersReducedMotion = useReducedMotionConfig();
   const [step, setStep] = useState<SetupStepId>(startsAt);
   const direction = useTravelDirection(ORDER, step);
   const [draft, setDraft] = useState<AccountDraft>({
-    name: '',
-    username: '',
-    email: '',
-    password: '',
-    again: '',
+    name: "",
+    username: "",
+    email: "",
+    password: "",
+    again: "",
   });
-  const [setupCode, setSetupCode] = useState('');
+  const [setupCode, setSetupCode] = useState("");
   const [origins, setOrigins] = useState<string[]>([...status.suggestedTrustedOrigins]);
   const [cookieSecure, setCookieSecure] = useState(status.isSecureContext);
   const [sharesUsageStatistics, setSharesUsageStatistics] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-  const [isMade, setIsMade] = useState(startsAt !== 'welcome');
+  const [isMade, setIsMade] = useState(startsAt !== "welcome");
   const [restartRequired, setRestartRequired] = useState(false);
   const [hasCatalogueKey, setHasCatalogueKey] = useState<boolean | null>(null);
   const [libraries, setLibraries] = useState<Library[] | null>(null);
   const needsCatalogue = (libraries ?? []).some((library) => isVideoKind(library.kind));
-  const shownSteps = needsCatalogue ? STEPS : STEPS.filter((one) => one.value !== 'catalogue');
+  const shownSteps = needsCatalogue ? STEPS : STEPS.filter((one) => one.value !== "catalogue");
   const [scans, setScans] = useState<ReadonlyMap<string, string>>(new Map());
   const [imported, setImported] = useState<ImportedFrom | null>(null);
 
@@ -159,7 +159,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
         name: draft.name.trim(),
         username: draft.username.trim(),
         password: draft.password,
-        ...(email === '' ? {} : { email }),
+        ...(email === "" ? {} : { email }),
       },
       trustedOrigins: origins,
       cookieSecure,
@@ -167,14 +167,14 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
       language: chosenLanguageHere(),
     });
 
-    if (made.kind === 'refused') {
+    if (made.kind === "refused") {
       setIsCreating(false);
 
       if (made.refusal?.code === WRONG_SETUP_CODE) {
-        go('welcome');
+        go("welcome");
       }
 
-      setProblem(made.refusal?.message ?? t('screens.setupWizard.setupCouldNotBeCompletedCheck'));
+      setProblem(made.refusal?.message ?? t("screens.setupWizard.setupCouldNotBeCompletedCheck"));
 
       return;
     }
@@ -187,7 +187,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
     setIsCreating(false);
     setIsMade(true);
     setRestartRequired(made.value.restartRequired);
-    go('profile');
+    go("profile");
   };
 
   const finish = async () => {
@@ -203,7 +203,7 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
 
   const content = (() => {
     switch (step) {
-      case 'welcome':
+      case "welcome":
         return (
           <WelcomeStep
             language={chosenLanguageHere() ?? SAME_AS_THE_DEVICE}
@@ -218,24 +218,24 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
             }}
             problem={problem}
             onBegin={() => {
-              go('account');
+              go("account");
             }}
           />
         );
-      case 'account':
+      case "account":
         return (
           <AccountStep
             draft={draft}
             onChange={setDraft}
             onBack={() => {
-              go('welcome');
+              go("welcome");
             }}
             onContinue={() => {
-              go('access');
+              go("access");
             }}
           />
         );
-      case 'access':
+      case "access":
         return (
           <AccessStep
             detectedOrigin={status.detectedOrigin}
@@ -250,49 +250,49 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
             isCreating={isCreating}
             problem={problem}
             onBack={() => {
-              go('account');
+              go("account");
             }}
             onCreate={() => {
               void create();
             }}
           />
         );
-      case 'profile':
+      case "profile":
         return (
           <ProfileStep
             onContinue={() => {
-              go('household');
+              go("household");
             }}
           />
         );
-      case 'household':
+      case "household":
         return (
           <HouseholdStep
             onBack={() => {
-              go('profile');
+              go("profile");
             }}
             onContinue={() => {
-              go('libraries');
+              go("libraries");
             }}
           />
         );
-      case 'catalogue':
+      case "catalogue":
         return (
           <CatalogueStep
             onBack={() => {
-              go('libraries');
+              go("libraries");
             }}
             onSaved={() => {
               setHasCatalogueKey(true);
-              go('import');
+              go("import");
             }}
             onSkip={() => {
               setHasCatalogueKey(false);
-              go('import');
+              go("import");
             }}
           />
         );
-      case 'libraries':
+      case "libraries":
         return (
           <AddLibrariesStep
             libraries={libraries}
@@ -306,30 +306,30 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
               }
             }}
             onBack={() => {
-              go('household');
+              go("household");
             }}
             onContinue={() => {
-              go(needsCatalogue ? 'catalogue' : 'import');
+              go(needsCatalogue ? "catalogue" : "import");
             }}
           />
         );
-      case 'import':
+      case "import":
         return (
           <ImportFromStep
             onBack={() => {
-              go(needsCatalogue ? 'catalogue' : 'libraries');
+              go(needsCatalogue ? "catalogue" : "libraries");
             }}
             onDone={(what) => {
               setImported(what);
-              go('done');
+              go("done");
             }}
           />
         );
-      case 'done':
+      case "done":
         return (
           <DoneStep
-            username={isMade && draft.username !== '' ? draft.username.trim() : null}
-            origins={startsAt === 'welcome' ? origins : []}
+            username={isMade && draft.username !== "" ? draft.username.trim() : null}
+            origins={startsAt === "welcome" ? origins : []}
             hasCatalogueKey={hasCatalogueKey}
             libraryCount={libraries?.length ?? 0}
             imported={imported}
@@ -354,16 +354,16 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
             transition={revealTransition(prefersReducedMotion)}
             className="flex justify-center"
           >
-            <Logo size={32} isSolid label={t('common.valence')} />
+            <Logo size={32} isSolid label={t("common.valence")} />
           </motion.div>
 
           <Stepper
-            label={t('screens.setupWizard.setUpValence')}
+            label={t("screens.setupWizard.setUpValence")}
             steps={shownSteps}
             current={step}
             shape="bar"
-            stepText={(number, total) => t('common.stepNumberOfTotal', { number, total })}
-            doneText={t('common.done')}
+            stepText={(number, total) => t("common.stepNumberOfTotal", { number, total })}
+            doneText={t("common.done")}
           />
 
           <AnimatedHeight>
@@ -395,6 +395,6 @@ const SetupWizard = ({ status, onComplete, startsAt = 'welcome' }: SetupWizardPr
   );
 };
 
-SetupWizard.displayName = 'SetupWizard';
+SetupWizard.displayName = "SetupWizard";
 
 export { SetupWizard };

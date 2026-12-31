@@ -1,37 +1,37 @@
-import { z } from 'zod';
-import { BrowserSchema } from '@ValenceContracts/schemas/Browser';
+import { z } from "zod";
+import { BrowserSchema } from "@ValenceContracts/schemas/Browser";
 
-const DEVICE_APPS = ['browser', 'webApp', 'desktop', 'phone', 'tv', 'kodi'] as const;
+const DEVICE_APPS = ["browser", "webApp", "desktop", "phone", "tv", "kodi"] as const;
 
 const DEVICE_SYSTEMS = [
-  'ios',
-  'ipados',
-  'android',
-  'macos',
-  'windows',
-  'linux',
-  'chromeos',
-  'tvos',
-  'androidTv',
-  'fireOs',
-  'webos',
-  'tizen',
-  'xbox',
+  "ios",
+  "ipados",
+  "android",
+  "macos",
+  "windows",
+  "linux",
+  "chromeos",
+  "tvos",
+  "androidTv",
+  "fireOs",
+  "webos",
+  "tizen",
+  "xbox",
 ] as const;
 
-const DEVICE_FORMS = ['phone', 'tablet', 'computer', 'tv', 'console'] as const;
+const DEVICE_FORMS = ["phone", "tablet", "computer", "tv", "console"] as const;
 
 const IN_APP_BROWSERS = [
-  'facebook',
-  'messenger',
-  'instagram',
-  'whatsapp',
-  'tiktok',
-  'snapchat',
-  'linkedin',
-  'line',
-  'pinterest',
-  'unnamed',
+  "facebook",
+  "messenger",
+  "instagram",
+  "whatsapp",
+  "tiktok",
+  "snapchat",
+  "linkedin",
+  "line",
+  "pinterest",
+  "unnamed",
 ] as const;
 
 const DEVICE_WORDS_LONGEST = 80;
@@ -47,7 +47,7 @@ const InAppBrowserSchema = z.enum(IN_APP_BROWSERS);
 const DeviceWordsSchema = z.string().trim().min(1).max(DEVICE_WORDS_LONGEST);
 
 const DeviceIdentitySchema = z.object({
-  app: DeviceAppSchema.catch('browser'),
+  app: DeviceAppSchema.catch("browser"),
   system: DeviceSystemSchema.nullable().catch(null),
   form: DeviceFormSchema.nullable().catch(null),
   browser: BrowserSchema.nullable().catch(null),

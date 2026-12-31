@@ -1,16 +1,16 @@
-import { useEffect, useRef } from 'react';
-import { useAnimate, useReducedMotionConfig } from 'motion/react';
-import { FIELD_TEXT } from '@ValenceUI/tokens/FIELD_TEXT';
-import { cn } from '@ValenceUI/cn';
-import { TextField } from '@ValenceUI/TextField';
-import { PinPad } from './components/PinPad/PinPad';
-import type { PinFieldProps } from './PinField.types';
+import { useEffect, useRef } from "react";
+import { useAnimate, useReducedMotionConfig } from "motion/react";
+import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
+import { cn } from "@ValenceUI/cn";
+import { TextField } from "@ValenceUI/TextField";
+import { PinPad } from "./components/PinPad/PinPad";
+import type { PinFieldProps } from "./PinField.types";
 
 const FULL_AFTER = 180;
 
 const SHAKE = { x: [0, -12, 10, -8, 6, -3, 0] };
 
-const SHAKES_FOR = { duration: 0.3, ease: 'easeOut' } as const;
+const SHAKES_FOR = { duration: 0.3, ease: "easeOut" } as const;
 
 /**
  * Where a PIN is typed: a box for each of its digits, each typed digit shown as a dot and the box the
@@ -84,7 +84,7 @@ const PinField = ({
       return;
     }
 
-    const kept = typed.replace(/\D/gu, '').slice(0, digits);
+    const kept = typed.replace(/\D/gu, "").slice(0, digits);
 
     onValueChange(kept);
 
@@ -97,14 +97,14 @@ const PinField = ({
   };
 
   return (
-    <div data-slot="pin-field" className={cn('flex flex-col items-center gap-4', className)}>
+    <div data-slot="pin-field" className={cn("flex flex-col items-center gap-4", className)}>
       <div className="group/pin flex flex-col items-center gap-1.5">
         <span aria-hidden className="text-[0.8125rem] font-medium text-text">
           {label}
         </span>
 
         {description === undefined ? null : (
-          <p aria-hidden className={cn(FIELD_TEXT.note, 'text-center')}>
+          <p aria-hidden className={cn(FIELD_TEXT.note, "text-center")}>
             {description}
           </p>
         )}
@@ -116,10 +116,10 @@ const PinField = ({
               aria-hidden
               data-slot="pin-box"
               className={cn(
-                'flex h-14 w-12 items-center justify-center rounded-lg border bg-[var(--surface-hover)] backdrop-blur-xl',
-                'transition-[border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none',
-                error === undefined ? 'border-[var(--surface-line)]' : 'border-destructive',
-                at === next ? 'group-focus-within/pin:focus-ring' : '',
+                "flex h-14 w-12 items-center justify-center rounded-lg border bg-[var(--surface-hover)] backdrop-blur-xl",
+                "transition-[border-color,box-shadow] duration-[var(--duration-instant)] ease-[var(--ease-out)] motion-reduce:transition-none",
+                error === undefined ? "border-[var(--surface-line)]" : "border-destructive",
+                at === next ? "group-focus-within/pin:focus-ring" : "",
               )}
             >
               {at < value.length ? (
@@ -137,21 +137,21 @@ const PinField = ({
             onValueChange={take}
             type="password"
             inputMode="numeric"
-            autoComplete={isNew ? 'new-password' : 'off'}
+            autoComplete={isNew ? "new-password" : "off"}
             isLabelHidden
             isBare
             hasFocusOnMount={hasFocusOnMount}
             {...(description === undefined ? {} : { description })}
             className={cn(
-              'absolute inset-0 gap-0',
-              '[&>span]:h-full [&>span]:border-0 [&>span]:p-0 [&_input]:h-full [&_input]:cursor-text [&_input]:opacity-0',
-              '[&_p]:sr-only',
+              "absolute inset-0 gap-0",
+              "[&>span]:h-full [&>span]:border-0 [&>span]:p-0 [&_input]:h-full [&_input]:cursor-text [&_input]:opacity-0",
+              "[&_p]:sr-only",
             )}
           />
         </div>
       </div>
 
-      <p role="alert" className={cn(FIELD_TEXT.error, 'min-h-5 text-center')}>
+      <p role="alert" className={cn(FIELD_TEXT.error, "min-h-5 text-center")}>
         {error}
       </p>
 
@@ -168,6 +168,6 @@ const PinField = ({
   );
 };
 
-PinField.displayName = 'PinField';
+PinField.displayName = "PinField";
 
 export { PinField };

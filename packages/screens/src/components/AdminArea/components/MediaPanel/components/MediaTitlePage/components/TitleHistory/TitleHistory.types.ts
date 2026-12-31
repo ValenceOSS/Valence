@@ -1,5 +1,5 @@
-import type { TitleScope } from '@ValenceClient/admin/fetchTitleMetadata';
-import type { TitleSubjectKind } from '@ValenceContracts/schemas/TitleEdit';
+import type { TitleScope } from "@ValenceClient/admin/fetchTitleMetadata";
+import type { TitleSubjectKind } from "@ValenceContracts/schemas/TitleEdit";
 
 type TitleHistoryProps = {
   mediaId: string;

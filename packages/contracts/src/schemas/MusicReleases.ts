@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { CatalogueTitleSchema } from './CatalogueTitle';
+import { z } from "zod";
+import { CatalogueTitleSchema } from "./CatalogueTitle";
 
 const MusicReleasesSchema = z.object({
   releases: z.array(

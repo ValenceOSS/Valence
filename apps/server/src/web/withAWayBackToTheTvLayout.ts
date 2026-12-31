@@ -1,7 +1,7 @@
-import { LAYOUT_COOKIE } from '@ValenceCore/functions/LAYOUT_COOKIE';
-import { LAYOUT_COOKIE_SECONDS } from '@ValenceCore/functions/LAYOUT_COOKIE_SECONDS';
-import { LAYOUT_KEPT_COOKIE } from '@ValenceCore/functions/LAYOUT_KEPT_COOKIE';
-import { LAYOUT_ON_TRIAL_COOKIE } from '@ValenceCore/functions/LAYOUT_ON_TRIAL_COOKIE';
+import { LAYOUT_COOKIE } from "@ValenceCore/functions/LAYOUT_COOKIE";
+import { LAYOUT_COOKIE_SECONDS } from "@ValenceCore/functions/LAYOUT_COOKIE_SECONDS";
+import { LAYOUT_KEPT_COOKIE } from "@ValenceCore/functions/LAYOUT_KEPT_COOKIE";
+import { LAYOUT_ON_TRIAL_COOKIE } from "@ValenceCore/functions/LAYOUT_ON_TRIAL_COOKIE";
 
 const WAITS_MILLISECONDS = 10_000;
 
@@ -46,6 +46,6 @@ const WAY_BACK = `<script>(function () {
  * @returns The page with the way back in it.
  */
 const withAWayBackToTheTvLayout = (page: string): string =>
-  page.includes('</body>') ? page.replace('</body>', `${WAY_BACK}</body>`) : `${page}${WAY_BACK}`;
+  page.includes("</body>") ? page.replace("</body>", `${WAY_BACK}</body>`) : `${page}${WAY_BACK}`;
 
 export { withAWayBackToTheTvLayout };

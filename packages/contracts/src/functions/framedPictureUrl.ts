@@ -6,6 +6,6 @@
  * @returns Where the framed square is.
  */
 const framedPictureUrl = (address: string): string =>
-  `${address}${address.includes('?') ? '&' : '?'}framed=1`;
+  `${address}${address.includes("?") ? "&" : "?"}framed=1`;
 
 export { framedPictureUrl };

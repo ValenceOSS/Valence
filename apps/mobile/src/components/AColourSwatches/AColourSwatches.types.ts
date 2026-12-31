@@ -1,4 +1,4 @@
-import type { StringKey } from '@ValenceI18n/StringKey';
+import type { StringKey } from "@ValenceI18n/StringKey";
 
 type AColourSwatchesProps = {
   value: string;

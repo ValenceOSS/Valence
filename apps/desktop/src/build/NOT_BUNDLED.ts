@@ -1,3 +1,3 @@
-const NOT_BUNDLED = ['electron', 'conf', 'zod'];
+const NOT_BUNDLED = ["electron", "conf", "zod"];
 
 export { NOT_BUNDLED };

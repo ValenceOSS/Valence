@@ -1,19 +1,19 @@
-import { Bin, Download, FolderOpen, ListPlus, SearchX, SquarePen } from '@keyline-icons/react';
-import { useEffect, useRef, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Avatar } from '@ValenceLabs/core/components/Avatar/Avatar';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { rowActionsColumn } from '@ValenceLabs/core/components/DataTable/rowActionsColumn';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { Separator } from '@ValenceLabs/core/components/Separator/Separator';
+import { Bin, Download, FolderOpen, ListPlus, SearchX, SquarePen } from "@keyline-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Avatar } from "@ValenceLabs/core/components/Avatar/Avatar";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { rowActionsColumn } from "@ValenceLabs/core/components/DataTable/rowActionsColumn";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 
 type Film = {
   id: string;
@@ -28,73 +28,73 @@ type Film = {
 };
 
 const TITLES = [
-  'Dune: Part Two',
-  'Arrival',
-  'Blade Runner 2049',
-  'The Prestige',
-  'Sicario',
-  'Prisoners',
-  'Enemy',
-  'Incendies',
-  'Interstellar',
-  'Memento',
-  'Heat',
-  'Collateral',
-  'Alien',
-  'Aliens',
-  'Annihilation',
-  'Ex Machina',
-  'Her',
-  'Drive',
-  'Gravity',
-  'Moon',
-  'Contact',
-  'Solaris',
-  'Stalker',
-  'Children of Men',
-  'Roma',
-  'Zodiac',
-  'Se7en',
-  'Fargo',
-  'No Country for Old Men',
-  'Parasite',
-  'Oldboy',
-  'Mother',
-  'Burning',
-  'Decision to Leave',
-  'The Handmaiden',
-  'Past Lives',
-  'Aftersun',
-  'Tár',
-  'Whiplash',
-  'La La Land',
-  'First Man',
-  'The Batman',
-  'Tenet',
-  'Inception',
-  'Dunkirk',
-  'Oppenheimer',
-  'Mad Max: Fury Road',
-  'Akira',
-  'Paprika',
-  'Perfect Blue',
-  'Spirited Away',
-  'Princess Mononoke',
+  "Dune: Part Two",
+  "Arrival",
+  "Blade Runner 2049",
+  "The Prestige",
+  "Sicario",
+  "Prisoners",
+  "Enemy",
+  "Incendies",
+  "Interstellar",
+  "Memento",
+  "Heat",
+  "Collateral",
+  "Alien",
+  "Aliens",
+  "Annihilation",
+  "Ex Machina",
+  "Her",
+  "Drive",
+  "Gravity",
+  "Moon",
+  "Contact",
+  "Solaris",
+  "Stalker",
+  "Children of Men",
+  "Roma",
+  "Zodiac",
+  "Se7en",
+  "Fargo",
+  "No Country for Old Men",
+  "Parasite",
+  "Oldboy",
+  "Mother",
+  "Burning",
+  "Decision to Leave",
+  "The Handmaiden",
+  "Past Lives",
+  "Aftersun",
+  "Tár",
+  "Whiplash",
+  "La La Land",
+  "First Man",
+  "The Batman",
+  "Tenet",
+  "Inception",
+  "Dunkirk",
+  "Oppenheimer",
+  "Mad Max: Fury Road",
+  "Akira",
+  "Paprika",
+  "Perfect Blue",
+  "Spirited Away",
+  "Princess Mononoke",
 ];
-const KINDS = ['Film', 'Film', 'Film', 'Documentary', 'Short'];
-const QUALITIES = ['4K', '1080p', '4K', '720p', '1080p'];
-const PEOPLE = ['Maya Okafor', 'Theo Lindqvist', 'Ana Ruiz', 'Jun Park'];
-const TONES: Record<string, BadgeTone> = { '4K': 'accent', '1080p': 'info', '720p': 'quiet' };
+const KINDS = ["Film", "Film", "Film", "Documentary", "Short"];
+const QUALITIES = ["4K", "1080p", "4K", "720p", "1080p"];
+const PEOPLE = ["Maya Okafor", "Theo Lindqvist", "Ana Ruiz", "Jun Park"];
+const TONES: Record<string, BadgeTone> = { "4K": "accent", "1080p": "info", "720p": "quiet" };
 
 const FILMS: Film[] = TITLES.map((title, at) => ({
   id: `f${at}`,
   title,
   year: 1979 + ((at * 7) % 45),
-  kind: KINDS[at % KINDS.length] ?? 'Film',
-  quality: QUALITIES[(at * 3) % QUALITIES.length] ?? '1080p',
+  kind: KINDS[at % KINDS.length] ?? "Film",
+  quality: QUALITIES[(at * 3) % QUALITIES.length] ?? "1080p",
   size: Math.round((4 + ((at * 37) % 60)) * 10) / 10,
-  added: `2026-${String(1 + (at % 12)).padStart(2, '0')}-${String(1 + ((at * 5) % 28)).padStart(2, '0')}`,
-  by: PEOPLE[at % PEOPLE.length] ?? 'Maya Okafor',
+  added: `2026-${String(1 + (at % 12)).padStart(2, "0")}-${String(1 + ((at * 5) % 28)).padStart(2, "0")}`,
+  by: PEOPLE[at % PEOPLE.length] ?? "Maya Okafor",
   watched: (at * 23) % 101,
 }));
 
@@ -112,47 +112,47 @@ const filmActions = (film: Film) => (
 
 const FILM_COLUMNS: DataTableColumn<Film>[] = [
   {
-    accessorKey: 'title',
-    header: 'Title',
+    accessorKey: "title",
+    header: "Title",
     size: 240,
     meta: { fills: true },
     cell: ({ row }) => <span className="dt-title">{row.original.title}</span>,
   },
-  { accessorKey: 'year', header: 'Year', enableHiding: true, size: 90, meta: { end: true } },
+  { accessorKey: "year", header: "Year", enableHiding: true, size: 90, meta: { end: true } },
   {
-    accessorKey: 'kind',
-    header: 'Type',
+    accessorKey: "kind",
+    header: "Type",
     enableHiding: true,
     size: 140,
     meta: {
       filterOptions: [
-        { id: 'Film', label: 'Films' },
-        { id: 'Documentary', label: 'Documentaries' },
-        { id: 'Short', label: 'Shorts' },
+        { id: "Film", label: "Films" },
+        { id: "Documentary", label: "Documentaries" },
+        { id: "Short", label: "Shorts" },
       ],
     },
   },
   {
-    accessorKey: 'quality',
-    header: 'Quality',
+    accessorKey: "quality",
+    header: "Quality",
     enableHiding: true,
     size: 130,
     meta: {
       filterOptions: [
-        { id: '4K', label: '4K' },
-        { id: '1080p', label: '1080p' },
-        { id: '720p', label: '720p' },
+        { id: "4K", label: "4K" },
+        { id: "1080p", label: "1080p" },
+        { id: "720p", label: "720p" },
       ],
     },
     cell: ({ row }) => (
-      <Badge tone={TONES[row.original.quality] ?? 'quiet'} soft icon={null}>
+      <Badge tone={TONES[row.original.quality] ?? "quiet"} soft icon={null}>
         {row.original.quality}
       </Badge>
     ),
   },
   {
-    accessorKey: 'watched',
-    header: 'Watched',
+    accessorKey: "watched",
+    header: "Watched",
     enableHiding: true,
     size: 160,
     cell: ({ row }) => (
@@ -160,21 +160,21 @@ const FILM_COLUMNS: DataTableColumn<Film>[] = [
         label={`${row.original.title} watched`}
         value={row.original.watched}
         thin
-        tone={row.original.watched === 100 ? 'success' : 'primary'}
+        tone={row.original.watched === 100 ? "success" : "primary"}
       />
     ),
   },
   {
-    accessorKey: 'size',
-    header: 'Size',
+    accessorKey: "size",
+    header: "Size",
     enableHiding: true,
     size: 100,
     meta: { end: true },
     cell: ({ row }) => `${row.original.size} GB`,
   },
   {
-    accessorKey: 'by',
-    header: 'Added by',
+    accessorKey: "by",
+    header: "Added by",
     enableHiding: true,
     size: 170,
     meta: { hidesOnPhones: true },
@@ -185,7 +185,7 @@ const FILM_COLUMNS: DataTableColumn<Film>[] = [
       </span>
     ),
   },
-  { accessorKey: 'added', header: 'Added', enableHiding: true, size: 120, meta: { end: true } },
+  { accessorKey: "added", header: "Added", enableHiding: true, size: 120, meta: { end: true } },
   rowActionsColumn<Film>((film) => film.title, filmActions),
 ];
 
@@ -194,41 +194,41 @@ type Request = {
   title: string;
   who: string;
   when: string;
-  state: 'Waiting' | 'Downloading' | 'Ready' | 'Declined';
+  state: "Waiting" | "Downloading" | "Ready" | "Declined";
 };
 
-const REQUEST_TONES: Record<Request['state'], BadgeTone> = {
-  Waiting: 'pending',
-  Downloading: 'info',
-  Ready: 'success',
-  Declined: 'error',
+const REQUEST_TONES: Record<Request["state"], BadgeTone> = {
+  Waiting: "pending",
+  Downloading: "info",
+  Ready: "success",
+  Declined: "error",
 };
 
 const REQUESTS: Request[] = [
-  { id: 'r1', title: 'Past Lives', who: 'Maya Okafor', when: '2 min ago', state: 'Waiting' },
-  { id: 'r2', title: 'Aftersun', who: 'Jun Park', when: '18 min ago', state: 'Downloading' },
-  { id: 'r3', title: 'Perfect Days', who: 'Ana Ruiz', when: '1 h ago', state: 'Ready' },
+  { id: "r1", title: "Past Lives", who: "Maya Okafor", when: "2 min ago", state: "Waiting" },
+  { id: "r2", title: "Aftersun", who: "Jun Park", when: "18 min ago", state: "Downloading" },
+  { id: "r3", title: "Perfect Days", who: "Ana Ruiz", when: "1 h ago", state: "Ready" },
   {
-    id: 'r4',
-    title: 'The Zone of Interest',
-    who: 'Theo Lindqvist',
-    when: 'Yesterday',
-    state: 'Declined',
+    id: "r4",
+    title: "The Zone of Interest",
+    who: "Theo Lindqvist",
+    when: "Yesterday",
+    state: "Declined",
   },
-  { id: 'r5', title: 'Anatomy of a Fall', who: 'Maya Okafor', when: 'Yesterday', state: 'Ready' },
+  { id: "r5", title: "Anatomy of a Fall", who: "Maya Okafor", when: "Yesterday", state: "Ready" },
 ];
 
 const REQUEST_COLUMNS: DataTableColumn<Request>[] = [
   {
-    accessorKey: 'title',
-    header: 'Film',
+    accessorKey: "title",
+    header: "Film",
     size: 220,
     meta: { fills: true },
     cell: ({ row }) => <span className="dt-title">{row.original.title}</span>,
   },
   {
-    accessorKey: 'who',
-    header: 'Asked by',
+    accessorKey: "who",
+    header: "Asked by",
     size: 180,
     cell: ({ row }) => (
       <span className="dt-person">
@@ -237,10 +237,10 @@ const REQUEST_COLUMNS: DataTableColumn<Request>[] = [
       </span>
     ),
   },
-  { accessorKey: 'when', header: 'When', size: 120 },
+  { accessorKey: "when", header: "When", size: 120 },
   {
-    accessorKey: 'state',
-    header: 'State',
+    accessorKey: "state",
+    header: "State",
     size: 140,
     cell: ({ row }) => (
       <Badge tone={REQUEST_TONES[row.original.state]} soft>
@@ -271,15 +271,15 @@ type Show = {
 };
 
 const SHOWS: Show[] = [
-  { name: 'Severance', seasons: [9, 10] },
-  { name: 'The Bear', seasons: [8, 10, 10] },
-  { name: 'Shōgun', seasons: [10] },
-  { name: 'Slow Horses', seasons: [6, 6, 6, 6] },
-  { name: 'Andor', seasons: [12, 12] },
+  { name: "Severance", seasons: [9, 10] },
+  { name: "The Bear", seasons: [8, 10, 10] },
+  { name: "Shōgun", seasons: [10] },
+  { name: "Slow Horses", seasons: [6, 6, 6, 6] },
+  { name: "Andor", seasons: [12, 12] },
 ].map((show, at) => ({
   id: `s${at}`,
   title: show.name,
-  detail: `${show.seasons.length} season${show.seasons.length === 1 ? '' : 's'}`,
+  detail: `${show.seasons.length} season${show.seasons.length === 1 ? "" : "s"}`,
   episodes: show.seasons.reduce((sum, count) => sum + count, 0),
   size: show.seasons.reduce((sum, count) => sum + count, 0) * 2.4,
   children: show.seasons.map((count, season) => ({
@@ -292,12 +292,12 @@ const SHOWS: Show[] = [
 }));
 
 const SHOW_COLUMNS: DataTableColumn<Show>[] = [
-  { accessorKey: 'title', header: 'Show', size: 220, meta: { fills: true } },
-  { accessorKey: 'detail', header: 'Seasons', size: 140 },
-  { accessorKey: 'episodes', header: 'Episodes', size: 110, meta: { end: true } },
+  { accessorKey: "title", header: "Show", size: 220, meta: { fills: true } },
+  { accessorKey: "detail", header: "Seasons", size: 140 },
+  { accessorKey: "episodes", header: "Episodes", size: 110, meta: { end: true } },
   {
-    accessorKey: 'size',
-    header: 'Size',
+    accessorKey: "size",
+    header: "Size",
     size: 110,
     meta: { end: true },
     cell: ({ row }) => `${row.original.size.toFixed(1)} GB`,
@@ -307,13 +307,13 @@ const SHOW_COLUMNS: DataTableColumn<Show>[] = [
 type Queued = { id: string; title: string; state: string };
 
 const QUEUE_COLUMNS: DataTableColumn<Queued>[] = [
-  { accessorKey: 'title', header: 'Up next', size: 260, meta: { fills: true } },
+  { accessorKey: "title", header: "Up next", size: 260, meta: { fills: true } },
   {
-    accessorKey: 'state',
-    header: 'State',
+    accessorKey: "state",
+    header: "State",
     size: 140,
     cell: ({ row }) => (
-      <Badge tone={row.original.state === 'Ready' ? 'success' : 'pending'} soft>
+      <Badge tone={row.original.state === "Ready" ? "success" : "pending"} soft>
         {row.original.state}
       </Badge>
     ),
@@ -322,50 +322,50 @@ const QUEUE_COLUMNS: DataTableColumn<Queued>[] = [
 
 type Line = { id: string; at: string; level: string; message: string };
 
-const LEVELS: Record<string, BadgeTone> = { info: 'info', warn: 'warning', error: 'error' };
+const LEVELS: Record<string, BadgeTone> = { info: "info", warn: "warning", error: "error" };
 const MESSAGES = [
-  'scan: matched file',
-  'transcode: segment written',
-  'http: GET /api/items 200',
-  'thumbnail: made',
-  'scan: no match for file',
-  'auth: token refreshed',
-  'transcode: falling back to software',
-  'http: GET /api/stream 206',
+  "scan: matched file",
+  "transcode: segment written",
+  "http: GET /api/items 200",
+  "thumbnail: made",
+  "scan: no match for file",
+  "auth: token refreshed",
+  "transcode: falling back to software",
+  "http: GET /api/stream 206",
 ];
 const makeLines = (from: number, count: number): Line[] =>
   Array.from({ length: count }, (_, at) => {
     const n = from + at;
-    const level = n % 17 === 0 ? 'error' : n % 7 === 0 ? 'warn' : 'info';
+    const level = n % 17 === 0 ? "error" : n % 7 === 0 ? "warn" : "info";
     return {
       id: `l${n}`,
-      at: `21:${String(Math.floor(n / 60) % 60).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}.${String((n * 37) % 1000).padStart(3, '0')}`,
+      at: `21:${String(Math.floor(n / 60) % 60).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}.${String((n * 37) % 1000).padStart(3, "0")}`,
       level,
-      message: `${MESSAGES[n % MESSAGES.length] ?? ''} #${n + 1}`,
+      message: `${MESSAGES[n % MESSAGES.length] ?? ""} #${n + 1}`,
     };
   });
 const LOG_TOTAL = 5000;
 
 const LINE_COLUMNS: DataTableColumn<Line>[] = [
   {
-    accessorKey: 'at',
-    header: 'Time',
+    accessorKey: "at",
+    header: "Time",
     size: 130,
     cell: ({ row }) => <span className="dt-mono">{row.original.at}</span>,
   },
   {
-    accessorKey: 'level',
-    header: 'Level',
+    accessorKey: "level",
+    header: "Level",
     size: 100,
     cell: ({ row }) => (
-      <Badge tone={LEVELS[row.original.level] ?? 'quiet'} soft icon={null} size="sm">
+      <Badge tone={LEVELS[row.original.level] ?? "quiet"} soft icon={null} size="sm">
         {row.original.level}
       </Badge>
     ),
   },
   {
-    accessorKey: 'message',
-    header: 'Message',
+    accessorKey: "message",
+    header: "Message",
     size: 360,
     meta: { fills: true },
     cell: ({ row }) => <span className="dt-mono">{row.original.message}</span>,
@@ -400,7 +400,7 @@ const Library = () => {
             </Button>
           </>
         )}
-        pinned={{ start: ['title'], end: ['actions'] }}
+        pinned={{ start: ["title"], end: ["actions"] }}
         pageSize={10}
         onChooseRow={(film) => setChosen(film.title)}
         empty={
@@ -417,18 +417,18 @@ const Library = () => {
           </Button>
         }
       />
-      <p className="dt-note">{chosen === null ? 'Press a row to open it.' : `Opened ${chosen}.`}</p>
+      <p className="dt-note">{chosen === null ? "Press a row to open it." : `Opened ${chosen}.`}</p>
     </div>
   );
 };
-Library.displayName = 'Library';
+Library.displayName = "Library";
 
 const Queue = () => {
   const [queue, setQueue] = useState<Queued[]>(
-    ['Arrival', 'Heat', 'Moon', 'Her', 'Drive', 'Akira'].map((title, at) => ({
+    ["Arrival", "Heat", "Moon", "Her", "Drive", "Akira"].map((title, at) => ({
       id: `q${at}`,
       title,
-      state: at < 3 ? 'Ready' : 'Downloading',
+      state: at < 3 ? "Ready" : "Downloading",
     })),
   );
   return (
@@ -443,7 +443,7 @@ const Queue = () => {
     />
   );
 };
-Queue.displayName = 'Queue';
+Queue.displayName = "Queue";
 
 const Logs = () => {
   const [lines, setLines] = useState(() => makeLines(0, 100));
@@ -473,7 +473,7 @@ const Logs = () => {
     />
   );
 };
-Logs.displayName = 'Logs';
+Logs.displayName = "Logs";
 
 const DataTablePage = () => (
   <Section
@@ -544,6 +544,6 @@ const DataTablePage = () => (
     </Demo>
   </Section>
 );
-DataTablePage.displayName = 'DataTablePage';
+DataTablePage.displayName = "DataTablePage";
 
 export { DataTablePage };

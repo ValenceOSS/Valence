@@ -1,6 +1,6 @@
-import { useMatchesMedia } from '@ValenceUI/useMatchesMedia';
+import { useMatchesMedia } from "@ValenceUI/useMatchesMedia";
 
-const BESIDE_FROM = '(min-width: 40rem)';
+const BESIDE_FROM = "(min-width: 40rem)";
 
 /**
  * Whether there is room to stand one panel beside another, which is the small breakpoint and nothing

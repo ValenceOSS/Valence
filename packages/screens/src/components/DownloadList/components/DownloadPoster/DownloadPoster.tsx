@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { posterForAFile } from '@ValenceClient/downloads/keepingFiles';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import type { DownloadPosterProps } from './DownloadPoster.types';
+import { useState } from "react";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { posterForAFile } from "@ValenceClient/downloads/keepingFiles";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import type { DownloadPosterProps } from "./DownloadPoster.types";
 
 const POSTER_ASPECT = 2 / 3;
 
@@ -20,7 +20,7 @@ const DownloadPoster = ({ downloadId, mediaId, isEpisode, hasKeptPoster }: Downl
   const [isMissing, setIsMissing] = useState(false);
   const src = hasKeptPoster
     ? posterForAFile(downloadId)
-    : artworkUrl(mediaId, 'poster', { isOfTitle: isEpisode, size: 'small' });
+    : artworkUrl(mediaId, "poster", { isOfTitle: isEpisode, size: "small" });
 
   return (
     <span className="w-10 shrink-0 overflow-hidden rounded-[calc(20px*var(--round))] bg-wash">
@@ -40,6 +40,6 @@ const DownloadPoster = ({ downloadId, mediaId, isEpisode, hasKeptPoster }: Downl
   );
 };
 
-DownloadPoster.displayName = 'DownloadPoster';
+DownloadPoster.displayName = "DownloadPoster";
 
 export { DownloadPoster };

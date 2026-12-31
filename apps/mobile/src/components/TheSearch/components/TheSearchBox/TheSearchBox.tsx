@@ -1,29 +1,29 @@
-import { Search } from '@keyline-icons/react-native';
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, View } from 'react-native';
-import { useSettled } from '@ValenceClient/timing/useSettled';
-import { AGlass } from '@ValenceMobile/components/AGlass/AGlass';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { hasLiquidGlass } from '@ValenceMobile/platform/hasLiquidGlass';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import type { TheSearchBoxProps } from './TheSearchBox.types';
-import { t } from '@ValenceI18n/t';
+import { Search } from "@keyline-icons/react-native";
+import { useEffect, useState } from "react";
+import { Animated, StyleSheet, View } from "react-native";
+import { useSettled } from "@ValenceClient/timing/useSettled";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import type { TheSearchBoxProps } from "./TheSearchBox.types";
+import { t } from "@ValenceI18n/t";
 
 const HOLD_STILL_FOR = 250;
 
 const SHOWS_OVER = 260;
 
 const styles = StyleSheet.create({
-  inside: { alignItems: 'center', flex: 1, flexDirection: 'row', gap: 10 },
+  inside: { alignItems: "center", flex: 1, flexDirection: "row", gap: 10 },
   capsule: {
-    alignItems: 'center',
+    alignItems: "center",
     flexGrow: 1,
     borderRadius: 999,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 10,
-    overflow: 'hidden',
+    overflow: "hidden",
     paddingHorizontal: 18,
   },
 });
@@ -58,7 +58,7 @@ const TheSearchBox = ({
       useNativeDriver: true,
     }).start();
   }, [isShown, seen]);
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState("");
   const searchingFor = useSettled(typed.trim(), HOLD_STILL_FOR);
 
   useEffect(() => {
@@ -67,7 +67,7 @@ const TheSearchBox = ({
 
   const field = (
     <TextField
-      label={t('common.search')}
+      label={t("common.search")}
       value={typed}
       onValueChange={setTyped}
       placeholder={placeholder}
@@ -103,6 +103,6 @@ const TheSearchBox = ({
   );
 };
 
-TheSearchBox.displayName = 'TheSearchBox';
+TheSearchBox.displayName = "TheSearchBox";
 
 export { TheSearchBox };

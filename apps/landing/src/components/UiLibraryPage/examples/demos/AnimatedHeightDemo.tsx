@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { AnimatedHeight } from '@ValenceUI/AnimatedHeight';
-import { Button } from '@ValenceUI/Button';
+import { useState } from "react";
+import { AnimatedHeight } from "@ValenceUI/AnimatedHeight";
+import { Button } from "@ValenceUI/Button";
 
 /**
  * A card that grows and shrinks to what it holds as more of it is shown, easing rather than
@@ -30,12 +30,12 @@ const AnimatedHeightDemo = () => {
           setIsMore((was) => !was);
         }}
       >
-        {isMore ? 'Show less' : 'Show more'}
+        {isMore ? "Show less" : "Show more"}
       </Button>
     </div>
   );
 };
 
-AnimatedHeightDemo.displayName = 'AnimatedHeightDemo';
+AnimatedHeightDemo.displayName = "AnimatedHeightDemo";
 
 export { AnimatedHeightDemo };

@@ -5,7 +5,7 @@ const eventKey = (
     | { key: string; metaKey: boolean; ctrlKey: boolean; altKey: boolean; shiftKey: boolean },
 ) => {
   const key = e.key.toLowerCase();
-  return `${e.metaKey || e.ctrlKey ? 'mod+' : ''}${e.altKey ? 'alt+' : ''}${e.shiftKey && key.length > 1 ? 'shift+' : ''}${key}`;
+  return `${e.metaKey || e.ctrlKey ? "mod+" : ""}${e.altKey ? "alt+" : ""}${e.shiftKey && key.length > 1 ? "shift+" : ""}${key}`;
 };
 
 export { eventKey };

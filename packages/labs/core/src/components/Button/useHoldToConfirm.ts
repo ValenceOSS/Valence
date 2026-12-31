@@ -5,7 +5,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
-} from 'react';
+} from "react";
 
 type Hold = { onConfirm: () => void; duration?: number | undefined };
 
@@ -45,7 +45,7 @@ const useHoldToConfirm = (hold: Hold | undefined) => {
     clear();
     setHolding(false);
   };
-  const isHoldKey = (event: KeyboardEvent) => event.key === ' ' || event.key === 'Enter';
+  const isHoldKey = (event: KeyboardEvent) => event.key === " " || event.key === "Enter";
   return {
     holding,
     confirmed,

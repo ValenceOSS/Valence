@@ -1,4 +1,4 @@
-import type { AskingTheServer } from '@ValenceDesktop/main/keepADownload';
+import type { AskingTheServer } from "@ValenceDesktop/main/keepADownload";
 
 type ServerReach = {
   isReachable: () => boolean;
@@ -59,8 +59,8 @@ const theServerReach = (needs: WhatReachNeeds): ServerReach => {
 
   const isAnswering = async (server: string): Promise<boolean> =>
     needs
-      .fetching(new URL('/api/health', server).toString(), {
-        method: 'GET',
+      .fetching(new URL("/api/health", server).toString(), {
+        method: "GET",
         signal: AbortSignal.timeout(within),
       })
       .then(() => true)
@@ -100,7 +100,7 @@ const theServerReach = (needs: WhatReachNeeds): ServerReach => {
     asking = setTimeout(() => {
       const server = needs.where();
 
-      if (server === '') {
+      if (server === "") {
         keepAsking();
 
         return;
@@ -131,7 +131,7 @@ const theServerReach = (needs: WhatReachNeeds): ServerReach => {
     checkNow: () => {
       const server = needs.where();
 
-      if (!isReachable || isChecking || server === '') {
+      if (!isReachable || isChecking || server === "") {
         return;
       }
 

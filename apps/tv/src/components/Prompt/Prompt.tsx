@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { FocusGuide } from '@ValenceTv/components/FocusGuide/FocusGuide';
-import { useMenuButton } from '@ValenceTv/navigation/useMenuButton';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { PromptProps } from './Prompt.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { PromptProps } from "./Prompt.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const WIDTH = 880;
 
@@ -19,7 +19,7 @@ const WIDTH = 880;
  * @param onAnswered - Told once any answer is chosen, before what it does.
  */
 const Prompt = ({ prompt, onAnswered }: PromptProps) => {
-  const cancel = prompt.buttons.find((button) => button.style === 'cancel') ?? null;
+  const cancel = prompt.buttons.find((button) => button.style === "cancel") ?? null;
   const startsOn = cancel ?? prompt.buttons[0] ?? null;
 
   useMenuButton(() => {
@@ -31,7 +31,7 @@ const Prompt = ({ prompt, onAnswered }: PromptProps) => {
     <View style={styles.scrim}>
       <View style={styles.card} accessibilityRole="alert">
         <Text style={styles.title}>{prompt.title}</Text>
-        {prompt.message === undefined || prompt.message === '' ? null : (
+        {prompt.message === undefined || prompt.message === "" ? null : (
           <Text style={styles.message}>{prompt.message}</Text>
         )}
 
@@ -41,11 +41,11 @@ const Prompt = ({ prompt, onAnswered }: PromptProps) => {
               key={button.text}
               label={button.text}
               variant={
-                button.style === 'destructive'
-                  ? 'danger'
+                button.style === "destructive"
+                  ? "danger"
                   : button === startsOn
-                    ? 'primary'
-                    : 'secondary'
+                    ? "primary"
+                    : "secondary"
               }
               hasPreferredFocus={button === startsOn}
               onPress={() => {
@@ -60,18 +60,18 @@ const Prompt = ({ prompt, onAnswered }: PromptProps) => {
   );
 };
 
-Prompt.displayName = 'Prompt';
+Prompt.displayName = "Prompt";
 
 const styles = StyleSheet.create({
   scrim: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     right: 0,
     bottom: 0,
     left: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "rgba(0,0,0,0.7)",
   },
   card: {
     width: WIDTH,
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
-    fontWeight: '700',
+    fontWeight: "700",
   },
   message: {
     fontFamily: FONT_FAMILIES.sans,
@@ -93,8 +93,8 @@ const styles = StyleSheet.create({
     lineHeight: 38,
   },
   answers: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: tokens.space.sm,
     marginTop: tokens.space.sm,
   },

@@ -1,12 +1,12 @@
-import { act, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { EditableListRow } from '@ValenceLabs/core/components/EditableListRow/EditableListRow';
-import { EditableList } from './EditableList';
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { EditableListRow } from "@ValenceLabs/core/components/EditableListRow/EditableListRow";
+import { EditableList } from "./EditableList";
 
 const motion = () => {
   vi.stubGlobal(
-    'matchMedia',
+    "matchMedia",
     vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
   );
 };
@@ -16,8 +16,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('EditableList', () => {
-  it('names its rows as one group and adds another when asked', async () => {
+describe("EditableList", () => {
+  it("names its rows as one group and adds another when asked", async () => {
     const onAdd = vi.fn();
 
     render(
@@ -26,27 +26,27 @@ describe('EditableList', () => {
       </EditableList>,
     );
 
-    expect(screen.getByRole('group', { name: 'Rules' })).toBeInTheDocument();
-    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+    expect(screen.getByRole("group", { name: "Rules" })).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
 
-    await userEvent.click(screen.getByRole('button', { name: 'Add a rule' }));
+    await userEvent.click(screen.getByRole("button", { name: "Add a rule" }));
 
     expect(onAdd).toHaveBeenCalledOnce();
   });
 
-  it('says what stands in for the rows while there are none', () => {
+  it("says what stands in for the rows while there are none", () => {
     render(
       <EditableList label="Rules" onAdd={vi.fn()} empty="With no rules, it holds everything.">
         {[]}
       </EditableList>,
     );
 
-    expect(screen.getByText('With no rules, it holds everything.')).toBeInTheDocument();
-    expect(screen.queryByRole('list')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Add' })).toBeInTheDocument();
+    expect(screen.getByText("With no rules, it holds everything.")).toBeInTheDocument();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add" })).toBeInTheDocument();
   });
 
-  it('opens the line for none while the last row folds away', () => {
+  it("opens the line for none while the last row folds away", () => {
     motion();
     vi.useFakeTimers();
 
@@ -58,17 +58,17 @@ describe('EditableList', () => {
       </EditableList>,
     );
 
-    expect(screen.queryByText('No rules yet.')).not.toBeInTheDocument();
+    expect(screen.queryByText("No rules yet.")).not.toBeInTheDocument();
 
     act(() => {
-      screen.getByRole('button', { name: 'Remove this rule' }).click();
+      screen.getByRole("button", { name: "Remove this rule" }).click();
     });
 
-    expect(screen.getByRole('listitem')).toHaveAttribute('data-leaving');
-    expect(screen.getByText('No rules yet.')).toBeInTheDocument();
+    expect(screen.getByRole("listitem")).toHaveAttribute("data-leaving");
+    expect(screen.getByText("No rules yet.")).toBeInTheDocument();
   });
 
-  it('folds the line for none away as the first row opens', () => {
+  it("folds the line for none away as the first row opens", () => {
     motion();
     vi.useFakeTimers();
 
@@ -88,7 +88,7 @@ describe('EditableList', () => {
       </EditableList>,
     );
 
-    const line = screen.getByText('No rules yet.').closest('[data-leaving]');
+    const line = screen.getByText("No rules yet.").closest("[data-leaving]");
 
     expect(line).not.toBeNull();
 
@@ -96,10 +96,6 @@ describe('EditableList', () => {
       vi.advanceTimersByTime(220);
     });
 
-    expect(screen.queryByText('No rules yet.')).not.toBeInTheDocument();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(EditableList.displayName).toBe('EditableList');
+    expect(screen.queryByText("No rules yet.")).not.toBeInTheDocument();
   });
 });

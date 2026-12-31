@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { goToChapterBeside } from '@ValenceClient/books/goToChapterBeside';
-import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { aFakeAudiobookPlayer } from '@ValenceClient/testing/aFakeAudiobookPlayer';
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
+import { describe, expect, it } from "vitest";
+import { goToChapterBeside } from "@ValenceClient/books/goToChapterBeside";
+import { tracksOf } from "@ValenceClient/books/tracksOf";
+import { aFakeAudiobookPlayer } from "@ValenceClient/testing/aFakeAudiobookPlayer";
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 
 /**
  * A player partway into the book, ready to move.
@@ -15,16 +15,16 @@ const partway = (positionSeconds: number) => {
   const { book, chapters } = anAudiobook();
 
   fake.player.open(book, tracksOf(chapters), {
-    chapterId: chapters[0]?.id ?? '',
+    chapterId: chapters[0]?.id ?? "",
     positionSeconds,
   });
-  fake.audio.fire('loadedmetadata');
+  fake.audio.fire("loadedmetadata");
 
   return fake;
 };
 
-describe('goToChapterBeside', () => {
-  it('goes on to the next chapter', () => {
+describe("goToChapterBeside", () => {
+  it("goes on to the next chapter", () => {
     const { player } = partway(10);
 
     goToChapterBeside(player, 1);
@@ -32,7 +32,7 @@ describe('goToChapterBeside', () => {
     expect(player.read().bookPositionSeconds).toBe(900);
   });
 
-  it('goes back to the start of the chapter playing, once it is a few seconds in', () => {
+  it("goes back to the start of the chapter playing, once it is a few seconds in", () => {
     const { player } = partway(310);
 
     goToChapterBeside(player, -1);
@@ -40,7 +40,7 @@ describe('goToChapterBeside', () => {
     expect(player.read().bookPositionSeconds).toBe(900);
   });
 
-  it('goes back to the chapter before where one has only just begun', () => {
+  it("goes back to the chapter before where one has only just begun", () => {
     const { player } = partway(301);
 
     goToChapterBeside(player, -1);

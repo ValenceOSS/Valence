@@ -1,4 +1,4 @@
-import type { PlaylistMissingSong } from '@ValenceContracts/schemas/Playlist';
+import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
 
 type MissingSongToAsk = {
   key: string;

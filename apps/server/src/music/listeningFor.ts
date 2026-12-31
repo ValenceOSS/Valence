@@ -1,6 +1,6 @@
-import { renditionFor } from './renditionFor';
-import type { ListeningSession, MusicNowPlaying } from '@ValenceContracts/schemas/MusicRemote';
-import type { TrackFile } from './MusicService';
+import { renditionFor } from "./renditionFor";
+import type { ListeningSession, MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
+import type { TrackFile } from "./MusicService";
 
 /**
  * What an operator is told about a device playing music: the song, where it has got to, and how it
@@ -13,7 +13,7 @@ import type { TrackFile } from './MusicService';
  */
 const listeningFor = (nowPlaying: MusicNowPlaying, file: TrackFile | null): ListeningSession => {
   const rendition = file === null ? null : renditionFor(file, nowPlaying.quality);
-  const isEncoded = rendition?.kind === 'encoded';
+  const isEncoded = rendition?.kind === "encoded";
 
   return {
     trackId: nowPlaying.trackId,
@@ -26,9 +26,9 @@ const listeningFor = (nowPlaying: MusicNowPlaying, file: TrackFile | null): List
     durationSeconds: nowPlaying.durationSeconds,
     reportedAtMs: nowPlaying.reportedAtMs,
     quality: nowPlaying.quality,
-    delivery: isEncoded ? 'encoded' : 'direct',
-    codec: isEncoded ? 'aac' : (file?.codec ?? null),
-    kbps: rendition?.kind === 'encoded' ? rendition.kbps : (file?.bitrateKbps ?? null),
+    delivery: isEncoded ? "encoded" : "direct",
+    codec: isEncoded ? "aac" : (file?.codec ?? null),
+    kbps: rendition?.kind === "encoded" ? rendition.kbps : (file?.bitrateKbps ?? null),
   };
 };
 

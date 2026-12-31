@@ -1,4 +1,4 @@
-import { ORIGIN } from '@ValenceDesktop/main/serveTheApplication';
+import { ORIGIN } from "@ValenceDesktop/main/serveTheApplication";
 
 /**
  * Whether an address the window is being sent to is one of the application's own pages, which are

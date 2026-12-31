@@ -1,22 +1,22 @@
-import { Check, Plus } from '@keyline-icons/react-native';
-import { useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ASheet } from '@ValenceMobile/components/ASheet/ASheet';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { TextField } from '@ValenceMobile/components/TextField/TextField';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { addToCollection, createCollection } from '@ValenceClient/collections/fetchCollections';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import type { AnAddToCollectionSheetProps } from './AnAddToCollectionSheet.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+import { Check, Plus } from "@keyline-icons/react-native";
+import { useState } from "react";
+import { Alert, StyleSheet, View } from "react-native";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ASheet } from "@ValenceMobile/components/ASheet/ASheet";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { TextField } from "@ValenceMobile/components/TextField/TextField";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { addToCollection, createCollection } from "@ValenceClient/collections/fetchCollections";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import type { AnAddToCollectionSheetProps } from "./AnAddToCollectionSheet.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const styles = StyleSheet.create({
   make: { gap: 10, paddingTop: 12 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 12 },
+  row: { alignItems: "center", flexDirection: "row", gap: 12, paddingVertical: 12 },
   rowSaid: { flex: 1, gap: 2 },
   whole: { gap: 4 },
 });
@@ -37,16 +37,16 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
   const every = useQuery({ ...collectionQueries.all(true), enabled: isOpen });
   const addable = (every.data ?? []).filter((one) => !one.isSmart);
   const holding = useQuery({
-    ...collectionQueries.containing(subject ?? { mediaItemId: '' }),
+    ...collectionQueries.containing(subject ?? { mediaItemId: "" }),
     enabled: isOpen,
   });
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const [isBusy, setIsBusy] = useState(false);
   const already = new Set((holding.data ?? []).map((one) => one.id));
 
   const done = (said: string) => {
     void cache.invalidateQueries({ queryKey: collectionQueries.key });
-    setName('');
+    setName("");
     onClose();
     Alert.alert(said);
   };
@@ -61,10 +61,10 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
       .then((isAdded) => {
         if (isAdded) {
           done(
-            t('screens.addToCollectionDialog.titleIsNowInName', { title, name: collectionName }),
+            t("screens.addToCollectionDialog.titleIsNowInName", { title, name: collectionName }),
           );
         } else {
-          Alert.alert(t('screens.addToCollectionDialog.thatCouldNotBeAdded'));
+          Alert.alert(t("screens.addToCollectionDialog.thatCouldNotBeAdded"));
         }
       })
       .finally(() => {
@@ -73,7 +73,7 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
   };
 
   const makeAndAdd = () => {
-    if (subject === null || name.trim() === '') {
+    if (subject === null || name.trim() === "") {
       return;
     }
 
@@ -81,9 +81,9 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
     void createCollection({ name: name.trim(), entries: [subject] })
       .then((made) => {
         if (made === null) {
-          Alert.alert(t('screens.addToCollectionDialog.thatCouldNotBeAdded'));
+          Alert.alert(t("screens.addToCollectionDialog.thatCouldNotBeAdded"));
         } else {
-          done(t('screens.addToCollectionDialog.titleIsInANewCollection', { title }));
+          done(t("screens.addToCollectionDialog.titleIsInANewCollection", { title }));
         }
       })
       .finally(() => {
@@ -94,14 +94,14 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
   return (
     <ASheet
       isOpen={isOpen}
-      title={t('screens.addToCollectionDialog.addTitleToACollection', { title })}
+      title={t("screens.addToCollectionDialog.addTitleToACollection", { title })}
       onClose={onClose}
     >
       <View style={styles.whole}>
         {every.isPending ? (
           <ASpinner colour={colours.textMuted} />
         ) : addable.length === 0 ? (
-          <Words tone="muted">{t('screens.addToCollectionDialog.thereAreNoCollectionsYet')}</Words>
+          <Words tone="muted">{t("screens.addToCollectionDialog.thereAreNoCollectionsYet")}</Words>
         ) : (
           addable.map((collection) => {
             const isIn = already.has(collection.id);
@@ -121,7 +121,7 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
                     <Words isStrong>{collection.name}</Words>
                     {isIn ? (
                       <Words size="small" tone="muted">
-                        {t('screens.addToCollectionDialog.alreadyInIt')}
+                        {t("screens.addToCollectionDialog.alreadyInIt")}
                       </Words>
                     ) : null}
                   </View>
@@ -134,14 +134,14 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
 
         <View style={styles.make}>
           <TextField
-            label={t('common.newCollection')}
-            placeholder={t('common.newCollection')}
+            label={t("common.newCollection")}
+            placeholder={t("common.newCollection")}
             value={name}
             onValueChange={setName}
             onSubmit={makeAndAdd}
           />
-          <Button isBusy={isBusy} isDisabled={name.trim() === ''} onPress={makeAndAdd}>
-            {t('common.newCollection')}
+          <Button isBusy={isBusy} isDisabled={name.trim() === ""} onPress={makeAndAdd}>
+            {t("common.newCollection")}
           </Button>
         </View>
       </View>
@@ -149,6 +149,6 @@ const AnAddToCollectionSheet = ({ subject, title, onClose }: AnAddToCollectionSh
   );
 };
 
-AnAddToCollectionSheet.displayName = 'AnAddToCollectionSheet';
+AnAddToCollectionSheet.displayName = "AnAddToCollectionSheet";
 
 export { AnAddToCollectionSheet };

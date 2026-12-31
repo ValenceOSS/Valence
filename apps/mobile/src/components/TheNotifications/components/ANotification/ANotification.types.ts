@@ -1,4 +1,4 @@
-import type { Notification } from '@ValenceContracts/schemas/Notification';
+import type { Notification } from "@ValenceContracts/schemas/Notification";
 
 type ANotificationProps = {
   notification: Notification;

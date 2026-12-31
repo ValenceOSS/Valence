@@ -1,11 +1,11 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Hardcover's own query language, read by Hardcover rather than by people */
-import { z } from 'zod';
-import { plainTextOf } from '@ValenceCore/functions/plainTextOf';
-import { askHardcover } from '@ValenceServer/books/discover/askHardcover';
-import { titleWordsOf } from '@ValenceServer/books/matching/titleWordsOf';
-import { includesTitle } from './includesTitle';
-import type { UnstoodTitle } from '@ValenceServer/requests/catalogue/UnstoodTitle';
-import type { BookAboutFound } from './BookAboutFound';
+import { z } from "zod";
+import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
+import { askHardcover } from "@ValenceServer/books/discover/askHardcover";
+import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
+import { includesTitle } from "./includesTitle";
+import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
+import type { BookAboutFound } from "./BookAboutFound";
 
 const MOST_SEARCHED = 8;
 
@@ -74,7 +74,7 @@ const SearchSchema = z.object({
               z.object({
                 document: z.object({
                   id: z.coerce.number().int(),
-                  title: z.string().catch(''),
+                  title: z.string().catch(""),
                   author_names: z.array(z.string()).catch([]),
                 }),
               }),
@@ -115,14 +115,14 @@ const isWrittenBy = (authors: readonly string[], author: string | null): boolean
       ?.toLowerCase()
       .split(/\s+/u)
       .at(-1)
-      ?.replace(/[^\p{L}]/gu, '') ?? '';
+      ?.replace(/[^\p{L}]/gu, "") ?? "";
 
   return (
-    surname === '' ||
+    surname === "" ||
     authors.some((one) =>
       one
         .toLowerCase()
-        .replace(/[^\p{L}\s]/gu, ' ')
+        .replace(/[^\p{L}\s]/gu, " ")
         .split(/\s+/u)
         .includes(surname),
     )
@@ -207,7 +207,7 @@ const readHardcoverAbout = async (
     book.contributions.find(
       (one) =>
         one.author !== null &&
-        ((one.contribution ?? null) === null || one.contribution?.toLowerCase() === 'author'),
+        ((one.contribution ?? null) === null || one.contribution?.toLowerCase() === "author"),
     )?.author ?? null;
   const others =
     writer === null
@@ -229,7 +229,7 @@ const readHardcoverAbout = async (
     )
     .slice(0, MOST_SHOWN)
     .map((one) => ({
-      kind: 'book',
+      kind: "book",
       id: `hardcover:${one.id.toString()}`,
       title: one.title,
       subtitle: writer?.name ?? null,
@@ -240,7 +240,7 @@ const readHardcoverAbout = async (
   const ratings = book.ratings_count ?? 0;
 
   return {
-    source: 'hardcover',
+    source: "hardcover",
     openLibraryId: null,
     overview:
       book.description === null || book.description === undefined

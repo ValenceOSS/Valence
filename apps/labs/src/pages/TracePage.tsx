@@ -1,53 +1,53 @@
-import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
-import { Globe, Lightbulb } from '@keyline-icons/react';
-import { useEffect, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Trace } from '@ValenceLabs/core/components/Trace/Trace';
-import type { TraceStep } from '@ValenceLabs/core/components/Trace/Trace.types';
-import '@ValenceLabsSite/styles/trace-demo.css';
+import { CodeBlock } from "@ValenceLabs/core/components/CodeBlock/CodeBlock";
+import { Globe, Lightbulb } from "@keyline-icons/react";
+import { useEffect, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Trace } from "@ValenceLabs/core/components/Trace/Trace";
+import type { TraceStep } from "@ValenceLabs/core/components/Trace/Trace.types";
+import "@ValenceLabsSite/styles/trace-demo.css";
 
 const RUN: readonly TraceStep[] = [
-  { id: 'think', label: 'Thought for 4s', status: 'done', icon: Lightbulb },
+  { id: "think", label: "Thought for 4s", status: "done", icon: Lightbulb },
   {
-    id: 'file',
-    label: 'Read the file’s details',
-    status: 'done',
+    id: "file",
+    label: "Read the file’s details",
+    status: "done",
     detail: (
       <CodeBlock
         language="text"
         numbers={false}
-        code={'Arrival (2016).mkv\nVideo  HEVC Main 10, 3840×2160, HDR10\nAudio  TrueHD 7.1 Atmos'}
+        code={"Arrival (2016).mkv\nVideo  HEVC Main 10, 3840×2160, HDR10\nAudio  TrueHD 7.1 Atmos"}
       />
     ),
   },
   {
-    id: 'tv',
-    label: 'Checked what the Bedroom TV can play',
-    status: 'done',
+    id: "tv",
+    label: "Checked what the Bedroom TV can play",
+    status: "done",
     detail: (
       <CodeBlock
         language="text"
         numbers={false}
-        code={'Video  H.264, HEVC Main\nAudio  AAC, AC-3, E-AC-3'}
+        code={"Video  H.264, HEVC Main\nAudio  AAC, AC-3, E-AC-3"}
       />
     ),
   },
   {
-    id: 'convert',
-    label: 'Failed to start converting the audio',
-    status: 'failed',
+    id: "convert",
+    label: "Failed to start converting the audio",
+    status: "failed",
     detail: (
       <CodeBlock
         language="text"
         numbers={false}
         marked={[2]}
-        code={'No encoder for TrueHD on this server.\nffmpeg exited with code 1.'}
+        code={"No encoder for TrueHD on this server.\nffmpeg exited with code 1."}
       />
     ),
   },
-  { id: 'sources', label: 'Used 2 sources', status: 'done', icon: Globe },
+  { id: "sources", label: "Used 2 sources", status: "done", icon: Globe },
 ];
 
 /** A trace that plays through as it would live, each step running then settling, with a way to play it again. */
@@ -67,7 +67,7 @@ const Agent = () => {
   const steps = RUN.slice(0, shown).map((step, at) =>
     at < settled
       ? step
-      : { ...step, status: 'running' as const, icon: undefined, detail: undefined },
+      : { ...step, status: "running" as const, icon: undefined, detail: undefined },
   );
   const finished = settled === RUN.length;
   return (
@@ -89,7 +89,7 @@ const Agent = () => {
     </div>
   );
 };
-Agent.displayName = 'Agent';
+Agent.displayName = "Agent";
 
 const TracePage = () => (
   <Section
@@ -105,16 +105,16 @@ const TracePage = () => (
           look="joined"
           label="Where your request for Dune: Part Two is"
           steps={[
-            { id: 'released', label: 'Released', status: 'done' },
-            { id: 'find', label: 'Find a release', status: 'done' },
-            { id: 'import', label: 'Import it into the library', status: 'running' },
-            { id: 'ready', label: 'Ready to watch', status: 'waiting' },
+            { id: "released", label: "Released", status: "done" },
+            { id: "find", label: "Find a release", status: "done" },
+            { id: "import", label: "Import it into the library", status: "running" },
+            { id: "ready", label: "Ready to watch", status: "waiting" },
           ]}
         />
       </div>
     </Demo>
   </Section>
 );
-TracePage.displayName = 'TracePage';
+TracePage.displayName = "TracePage";
 
 export { TracePage };

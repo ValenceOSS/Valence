@@ -10,10 +10,10 @@ const parseSmtpFrom = (from: string): { name: string; address: string } => {
   const named = NAMED_ADDRESS.exec(from);
 
   if (named === null) {
-    return { name: '', address: from.trim() };
+    return { name: "", address: from.trim() };
   }
 
-  return { name: (named[1] ?? '').trim(), address: (named[2] ?? '').trim() };
+  return { name: (named[1] ?? "").trim(), address: (named[2] ?? "").trim() };
 };
 
 export { parseSmtpFrom };

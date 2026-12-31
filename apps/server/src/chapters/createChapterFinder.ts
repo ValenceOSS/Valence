@@ -1,10 +1,10 @@
-import type { ChapterSettings } from '@ValenceContracts/schemas/ChapterSettings';
-import type { CreditFrame } from '@ValenceServer/transcoder/TranscoderClient';
-import type { ChapterFindingStore, VideoToSplit } from './ChapterFindingStore';
-import { findAudiobookChapters } from './findAudiobookChapters';
-import type { AudiobookChapterMeans } from './findAudiobookChapters';
-import { lastsAsLong } from './lastsAsLong';
-import { splitAtScenes } from './splitAtScenes';
+import type { ChapterSettings } from "@ValenceContracts/schemas/ChapterSettings";
+import type { CreditFrame } from "@ValenceServer/transcoder/TranscoderClient";
+import type { ChapterFindingStore, VideoToSplit } from "./ChapterFindingStore";
+import { findAudiobookChapters } from "./findAudiobookChapters";
+import type { AudiobookChapterMeans } from "./findAudiobookChapters";
+import { lastsAsLong } from "./lastsAsLong";
+import { splitAtScenes } from "./splitAtScenes";
 
 const SHORTEST_SPLIT_SECONDS = 15 * 60;
 
@@ -14,11 +14,11 @@ const FAILURES_BEFORE_GIVING_UP = 3;
 
 type ChapterFinderOptions = Pick<
   AudiobookChapterMeans,
-  'readContents' | 'lookUp' | 'onProblem' | 'now'
+  "readContents" | "lookUp" | "onProblem" | "now"
 > & {
   store: ChapterFindingStore;
   readSettings: () => Promise<ChapterSettings>;
-  readListener: () => Promise<AudiobookChapterMeans['hear']>;
+  readListener: () => Promise<AudiobookChapterMeans["hear"]>;
   readLooks: ((path: string) => Promise<CreditFrame[]>) | null;
 };
 
@@ -57,7 +57,7 @@ const createChapterFinder = ({
     const ebooks = audiobookIds.length === 0 ? [] : await store.ebooks();
     const hear = settings.listens
       ? await readListener().catch((error: Error) => {
-          onProblem('', error.message);
+          onProblem("", error.message);
 
           return null;
         })
@@ -131,8 +131,8 @@ const createChapterFinder = ({
         const chapters = splitAtScenes(looks, video.durationSeconds);
 
         await store.keepForMedia(video.id, {
-          foundBy: chapters.length === 0 ? null : 'scenes',
-          tried: ['scenes'],
+          foundBy: chapters.length === 0 ? null : "scenes",
+          tried: ["scenes"],
           lookedAt: now().toISOString(),
           lastsSeconds: video.durationSeconds,
           chapters,

@@ -1,4 +1,4 @@
-import type { BookFormat } from '@ValenceContracts/schemas/MediaRequest';
+import type { BookFormat } from "@ValenceContracts/schemas/MediaRequest";
 
 const BOOK_CATEGORIES: Readonly<Record<BookFormat, readonly number[]>> = {
   ebook: [7000, 7020],

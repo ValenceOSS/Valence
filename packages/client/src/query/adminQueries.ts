@@ -1,36 +1,36 @@
-import { fetchCatalogueSeasons } from '@ValenceClient/admin/fetchCatalogueSeasons';
-import { fetchSeasonSource } from '@ValenceClient/admin/fetchSeasonSource';
-import { fetchTitleValues } from '@ValenceClient/admin/fetchTitleValues';
-import { fetchTitleFiles } from '@ValenceClient/admin/fetchTitleFiles';
-import { fetchTitlePage } from '@ValenceClient/admin/fetchTitlePage';
-import { fetchTitleKeys } from '@ValenceClient/admin/fetchTitleKeys';
-import { fetchTitleChoices } from '@ValenceClient/admin/fetchTitleChoices';
-import { fetchLibraryProblems } from '@ValenceClient/admin/fetchLibraryProblems';
-import { fetchOrphanedEdits } from '@ValenceClient/admin/fetchOrphanedEdits';
-import type { TitleListAsk } from '@ValenceClient/admin/TitleListAsk.types';
-import type { TitleValueField } from '@ValenceContracts/schemas/TitleList';
-import { fetchMatchPreview } from '@ValenceClient/admin/fetchMatchPreview';
-import { fetchTitleHistory, fetchTitleMetadata } from '@ValenceClient/admin/fetchTitleMetadata';
-import type { TitleScope } from '@ValenceClient/admin/fetchTitleMetadata';
-import { fetchRecentViewings } from '@ValenceClient/admin/fetchRecentViewings';
-import { fetchStatistics } from '@ValenceClient/admin/fetchStatistics';
-import { fetchLibraryHealth } from '@ValenceClient/admin/fetchLibraryHealth';
-import { fetchUpdateCheck } from '@ValenceClient/admin/fetchUpdateCheck';
-import { fetchAuditPage } from '@ValenceClient/admin/fetchAuditPage';
-import type { AuditFilter } from '@ValenceClient/admin/fetchAuditPage';
-import { fetchBackups } from '@ValenceClient/admin/fetchBackups';
-import { fetchTelemetryPreview } from '@ValenceClient/admin/fetchTelemetryPreview';
-import type { StatisticsRange } from '@ValenceContracts/schemas/Statistics';
-import { fetchLinking } from '@ValenceClient/admin/fetchLinking';
-import { fetchLinkActivity } from '@ValenceClient/admin/fetchLinkActivity';
-import { fetchLinkSharing } from '@ValenceClient/admin/fetchLinkSharing';
-import { fetchRemotePeople } from '@ValenceClient/admin/fetchRemotePeople';
-import { fetchTheirActivity } from '@ValenceClient/admin/fetchTheirActivity';
-import { fetchTheirLibraries } from '@ValenceClient/admin/fetchTheirLibraries';
-import { fetchAlbums } from '@ValenceClient/music/fetchMusic';
-import { fetchBooks } from '@ValenceClient/books/fetchBooks';
-import { fetchSegmentMarkers } from '@ValenceClient/admin/fetchSegmentMarkers';
-import { infiniteQueryOptions, keepPreviousData, queryOptions } from '@tanstack/react-query';
+import { fetchCatalogueSeasons } from "@ValenceClient/admin/fetchCatalogueSeasons";
+import { fetchSeasonSource } from "@ValenceClient/admin/fetchSeasonSource";
+import { fetchTitleValues } from "@ValenceClient/admin/fetchTitleValues";
+import { fetchTitleFiles } from "@ValenceClient/admin/fetchTitleFiles";
+import { fetchTitlePage } from "@ValenceClient/admin/fetchTitlePage";
+import { fetchTitleKeys } from "@ValenceClient/admin/fetchTitleKeys";
+import { fetchTitleChoices } from "@ValenceClient/admin/fetchTitleChoices";
+import { fetchLibraryProblems } from "@ValenceClient/admin/fetchLibraryProblems";
+import { fetchOrphanedEdits } from "@ValenceClient/admin/fetchOrphanedEdits";
+import type { TitleListAsk } from "@ValenceClient/admin/TitleListAsk.types";
+import type { TitleValueField } from "@ValenceContracts/schemas/TitleList";
+import { fetchMatchPreview } from "@ValenceClient/admin/fetchMatchPreview";
+import { fetchTitleHistory, fetchTitleMetadata } from "@ValenceClient/admin/fetchTitleMetadata";
+import type { TitleScope } from "@ValenceClient/admin/fetchTitleMetadata";
+import { fetchRecentViewings } from "@ValenceClient/admin/fetchRecentViewings";
+import { fetchStatistics } from "@ValenceClient/admin/fetchStatistics";
+import { fetchLibraryHealth } from "@ValenceClient/admin/fetchLibraryHealth";
+import { fetchUpdateCheck } from "@ValenceClient/admin/fetchUpdateCheck";
+import { fetchAuditPage } from "@ValenceClient/admin/fetchAuditPage";
+import type { AuditFilter } from "@ValenceClient/admin/fetchAuditPage";
+import { fetchBackups } from "@ValenceClient/admin/fetchBackups";
+import { fetchTelemetryPreview } from "@ValenceClient/admin/fetchTelemetryPreview";
+import type { StatisticsRange } from "@ValenceContracts/schemas/Statistics";
+import { fetchLinking } from "@ValenceClient/admin/fetchLinking";
+import { fetchLinkActivity } from "@ValenceClient/admin/fetchLinkActivity";
+import { fetchLinkSharing } from "@ValenceClient/admin/fetchLinkSharing";
+import { fetchRemotePeople } from "@ValenceClient/admin/fetchRemotePeople";
+import { fetchTheirActivity } from "@ValenceClient/admin/fetchTheirActivity";
+import { fetchTheirLibraries } from "@ValenceClient/admin/fetchTheirLibraries";
+import { fetchAlbums } from "@ValenceClient/music/fetchMusic";
+import { fetchBooks } from "@ValenceClient/books/fetchBooks";
+import { fetchSegmentMarkers } from "@ValenceClient/admin/fetchSegmentMarkers";
+import { infiniteQueryOptions, keepPreviousData, queryOptions } from "@tanstack/react-query";
 import {
   fetchAdminOverview,
   fetchRunningScans,
@@ -40,53 +40,53 @@ import {
   fetchJobHistory,
   fetchJobHistoryIssues,
   fetchJobSchedules,
-} from '@ValenceClient/admin/fetchAdmin';
-import { fetchJobRun } from '@ValenceClient/admin/fetchJobRun';
-import { fetchTranscodeDevices } from '@ValenceClient/admin/fetchTranscodeDevices';
-import { fetchJobStats } from '@ValenceClient/admin/fetchJobStats';
-import { fetchLogFacets } from '@ValenceClient/admin/fetchLogFacets';
-import { fetchLogHistogram } from '@ValenceClient/admin/fetchLogHistogram';
-import { fetchLogs } from '@ValenceClient/admin/fetchLogs';
-import { fetchAccounts } from '@ValenceClient/admin/fetchAccounts';
-import { fetchAccountList } from '@ValenceClient/admin/fetchAccountList';
-import { fetchAccountSessions } from '@ValenceClient/admin/fetchAccountSessions';
-import { fetchFolders } from '@ValenceClient/admin/fetchFolders';
-import { searchFolders } from '@ValenceClient/admin/searchFolders';
-import { fetchLibraryFolder } from '@ValenceClient/admin/fetchLibraryFolder';
-import { fetchMediaOrigins } from '@ValenceClient/admin/fetchMediaOrigins';
-import { fetchFolderMeasure } from '@ValenceClient/admin/fetchFolderMeasure';
-import { fetchChapterSetup } from '@ValenceClient/admin/fetchChapterSetup';
-import { fetchChapterTitles } from '@ValenceClient/admin/fetchChapterTitles';
-import type { ChaptersOf } from '@ValenceClient/admin/ChaptersOf.types';
-import { fetchPreRollSetup } from '@ValenceClient/admin/fetchPreRollSetup';
-import { fetchSubtitleSetup } from '@ValenceClient/admin/fetchSubtitleSetup';
-import { fetchMediaPaths } from '@ValenceClient/admin/fetchMediaPaths';
-import { searchLibraryFiles } from '@ValenceClient/admin/searchLibraryFiles';
-import { fetchResourceHistory } from '@ValenceClient/admin/fetchResourceHistory';
+} from "@ValenceClient/admin/fetchAdmin";
+import { fetchJobRun } from "@ValenceClient/admin/fetchJobRun";
+import { fetchTranscodeDevices } from "@ValenceClient/admin/fetchTranscodeDevices";
+import { fetchJobStats } from "@ValenceClient/admin/fetchJobStats";
+import { fetchLogFacets } from "@ValenceClient/admin/fetchLogFacets";
+import { fetchLogHistogram } from "@ValenceClient/admin/fetchLogHistogram";
+import { fetchLogs } from "@ValenceClient/admin/fetchLogs";
+import { fetchAccounts } from "@ValenceClient/admin/fetchAccounts";
+import { fetchAccountList } from "@ValenceClient/admin/fetchAccountList";
+import { fetchAccountSessions } from "@ValenceClient/admin/fetchAccountSessions";
+import { fetchFolders } from "@ValenceClient/admin/fetchFolders";
+import { searchFolders } from "@ValenceClient/admin/searchFolders";
+import { fetchLibraryFolder } from "@ValenceClient/admin/fetchLibraryFolder";
+import { fetchMediaOrigins } from "@ValenceClient/admin/fetchMediaOrigins";
+import { fetchFolderMeasure } from "@ValenceClient/admin/fetchFolderMeasure";
+import { fetchChapterSetup } from "@ValenceClient/admin/fetchChapterSetup";
+import { fetchChapterTitles } from "@ValenceClient/admin/fetchChapterTitles";
+import type { ChaptersOf } from "@ValenceClient/admin/ChaptersOf.types";
+import { fetchPreRollSetup } from "@ValenceClient/admin/fetchPreRollSetup";
+import { fetchSubtitleSetup } from "@ValenceClient/admin/fetchSubtitleSetup";
+import { fetchMediaPaths } from "@ValenceClient/admin/fetchMediaPaths";
+import { searchLibraryFiles } from "@ValenceClient/admin/searchLibraryFiles";
+import { fetchResourceHistory } from "@ValenceClient/admin/fetchResourceHistory";
 import {
   fetchRoles,
   fetchPermissionCatalogue,
   fetchAccountPermissions,
-} from '@ValenceClient/admin/fetchRoles';
-import { fetchWebhooks, fetchWebhookDeliveries } from '@ValenceClient/admin/fetchWebhooks';
-import { fetchReencodes, fetchRenditions } from '@ValenceClient/admin/fetchReencodes';
-import { whenToAskAgain } from '@ValenceClient/admin/whenToAskAgain';
-import { fetchPreTranscoding } from '@ValenceClient/admin/fetchPreTranscoding';
-import { fetchEmailSetup } from '@ValenceClient/admin/fetchEmailSetup';
-import { fetchEverybodysShares } from '@ValenceClient/sharing/fetchShares';
-import { readWholeLibrary } from '@ValenceClient/library/readWholeLibrary';
-import { readArtistAliases } from '@ValenceClient/admin/readArtistAliases';
-import type { JobRunQuery } from '@ValenceContracts/schemas/JobRun';
-import type { LogFacetsQuery, LogHistogramQuery, LogQuery } from '@ValenceContracts/schemas/Log';
-import type { ResourceSampleRange } from '@ValenceContracts/schemas/ResourceSample';
-import { fetchExceptionsOn, fetchLibraryAccess } from '@ValenceClient/admin/fetchLibraryAccess';
+} from "@ValenceClient/admin/fetchRoles";
+import { fetchWebhooks, fetchWebhookDeliveries } from "@ValenceClient/admin/fetchWebhooks";
+import { fetchReencodes, fetchRenditions } from "@ValenceClient/admin/fetchReencodes";
+import { whenToAskAgain } from "@ValenceClient/admin/whenToAskAgain";
+import { fetchPreTranscoding } from "@ValenceClient/admin/fetchPreTranscoding";
+import { fetchEmailSetup } from "@ValenceClient/admin/fetchEmailSetup";
+import { fetchEverybodysShares } from "@ValenceClient/sharing/fetchShares";
+import { readWholeLibrary } from "@ValenceClient/library/readWholeLibrary";
+import { readArtistAliases } from "@ValenceClient/admin/readArtistAliases";
+import type { JobRunQuery } from "@ValenceContracts/schemas/JobRun";
+import type { LogFacetsQuery, LogHistogramQuery, LogQuery } from "@ValenceContracts/schemas/Log";
+import type { ResourceSampleRange } from "@ValenceContracts/schemas/ResourceSample";
+import { fetchExceptionsOn, fetchLibraryAccess } from "@ValenceClient/admin/fetchLibraryAccess";
 
 const MOST_ALBUMS_LISTED = 500;
 const EVERY_FILE_KEPT_FOR_MS = 5 * 60_000;
 
 const TITLE_VALUES_KEPT_FOR_MS = 60_000;
 
-const ADMIN = ['admin'] as const;
+const ADMIN = ["admin"] as const;
 
 const WATCHED_EVERY_MS = 5000;
 
@@ -101,7 +101,7 @@ const RECENT_FAILURES_EVERY_MS = 30_000;
  */
 const overview = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'overview'],
+    queryKey: [...ADMIN, "overview"],
     queryFn: () => fetchAdminOverview(),
   });
 
@@ -112,7 +112,7 @@ const overview = () =>
  */
 const scans = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'scans'],
+    queryKey: [...ADMIN, "scans"],
     queryFn: () => fetchRunningScans(),
     refetchInterval: WATCHED_EVERY_MS,
   });
@@ -124,7 +124,7 @@ const scans = () =>
  */
 const monitor = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'monitor'],
+    queryKey: [...ADMIN, "monitor"],
     queryFn: () => fetchMonitor(),
   });
 
@@ -135,7 +135,7 @@ const monitor = () =>
  */
 const transcodeDevices = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'transcodeDevices'],
+    queryKey: [...ADMIN, "transcodeDevices"],
     queryFn: () => fetchTranscodeDevices(),
     refetchInterval: WATCHED_EVERY_MS,
   });
@@ -147,7 +147,7 @@ const transcodeDevices = () =>
  */
 const sessions = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'sessions'],
+    queryKey: [...ADMIN, "sessions"],
     queryFn: () => fetchActiveSessions(),
   });
 
@@ -158,7 +158,7 @@ const sessions = () =>
  */
 const watchHistory = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'watchHistory'],
+    queryKey: [...ADMIN, "watchHistory"],
     queryFn: () => fetchRecentViewings(),
   });
 
@@ -169,7 +169,7 @@ const watchHistory = () =>
  */
 const jobs = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'jobs'],
+    queryKey: [...ADMIN, "jobs"],
     queryFn: () => fetchJobDefinitions(),
   });
 
@@ -182,7 +182,7 @@ const jobs = () =>
  */
 const jobHistory = (query: Partial<JobRunQuery>) =>
   queryOptions({
-    queryKey: [...ADMIN, 'jobHistory', query],
+    queryKey: [...ADMIN, "jobHistory", query],
     queryFn: () => fetchJobHistory(query),
   });
 
@@ -195,9 +195,9 @@ const jobHistory = (query: Partial<JobRunQuery>) =>
  */
 const recentFailures = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'recentFailures'],
+    queryKey: [...ADMIN, "recentFailures"],
     queryFn: () =>
-      fetchJobHistory({ status: 'failed', sinceMs: Date.now() - RECENT_FAILURES_MS, limit: 1 }),
+      fetchJobHistory({ status: "failed", sinceMs: Date.now() - RECENT_FAILURES_MS, limit: 1 }),
     refetchInterval: RECENT_FAILURES_EVERY_MS,
   });
 
@@ -209,8 +209,8 @@ const recentFailures = () =>
  */
 const jobHistoryIssues = (jobRunId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'jobHistoryIssues', jobRunId],
-    queryFn: () => fetchJobHistoryIssues(jobRunId ?? ''),
+    queryKey: [...ADMIN, "jobHistoryIssues", jobRunId],
+    queryFn: () => fetchJobHistoryIssues(jobRunId ?? ""),
     enabled: jobRunId !== null,
   });
 
@@ -222,7 +222,7 @@ const jobHistoryIssues = (jobRunId: string | null) =>
  */
 const logs = (query: Partial<LogQuery>) =>
   queryOptions({
-    queryKey: [...ADMIN, 'logs', query],
+    queryKey: [...ADMIN, "logs", query],
     queryFn: () => fetchLogs(query),
   });
 
@@ -236,7 +236,7 @@ const logs = (query: Partial<LogQuery>) =>
  */
 const logPages = (query: Partial<LogQuery>) =>
   infiniteQueryOptions({
-    queryKey: [...ADMIN, 'logPages', query],
+    queryKey: [...ADMIN, "logPages", query],
     initialPageParam: 0,
     queryFn: ({ pageParam }) => fetchLogs({ ...query, offset: pageParam }),
     getNextPageParam: (last, pages) => {
@@ -254,7 +254,7 @@ const logPages = (query: Partial<LogQuery>) =>
  */
 const logHistogram = (query: Partial<LogHistogramQuery>) =>
   queryOptions({
-    queryKey: [...ADMIN, 'logHistogram', query],
+    queryKey: [...ADMIN, "logHistogram", query],
     queryFn: () => fetchLogHistogram(query),
   });
 
@@ -266,7 +266,7 @@ const logHistogram = (query: Partial<LogHistogramQuery>) =>
  */
 const logFacets = (query: Partial<LogFacetsQuery>) =>
   queryOptions({
-    queryKey: [...ADMIN, 'logFacets', query],
+    queryKey: [...ADMIN, "logFacets", query],
     queryFn: () => fetchLogFacets(query),
   });
 
@@ -278,7 +278,7 @@ const logFacets = (query: Partial<LogFacetsQuery>) =>
  */
 const jobStats = (sinceMs: number) =>
   queryOptions({
-    queryKey: [...ADMIN, 'jobStats', sinceMs],
+    queryKey: [...ADMIN, "jobStats", sinceMs],
     queryFn: () => fetchJobStats(sinceMs),
   });
 
@@ -290,8 +290,8 @@ const jobStats = (sinceMs: number) =>
  */
 const jobRun = (jobRunId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'jobRun', jobRunId],
-    queryFn: () => fetchJobRun(jobRunId ?? ''),
+    queryKey: [...ADMIN, "jobRun", jobRunId],
+    queryFn: () => fetchJobRun(jobRunId ?? ""),
     enabled: jobRunId !== null,
   });
 
@@ -304,7 +304,7 @@ const jobRun = (jobRunId: string | null) =>
  */
 const resourceHistory = (range: ResourceSampleRange) =>
   queryOptions({
-    queryKey: [...ADMIN, 'resourceHistory', range],
+    queryKey: [...ADMIN, "resourceHistory", range],
     queryFn: () => fetchResourceHistory(range),
   });
 
@@ -318,7 +318,7 @@ const resourceHistory = (range: ResourceSampleRange) =>
  */
 const schedules = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'schedules'],
+    queryKey: [...ADMIN, "schedules"],
     queryFn: () => fetchJobSchedules(),
   });
 
@@ -329,7 +329,7 @@ const schedules = () =>
  */
 const accounts = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'accounts'],
+    queryKey: [...ADMIN, "accounts"],
     queryFn: () => fetchAccounts(),
   });
 
@@ -340,7 +340,7 @@ const accounts = () =>
  */
 const accountList = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'accounts', 'list'],
+    queryKey: [...ADMIN, "accounts", "list"],
     queryFn: () => fetchAccountList(),
   });
 
@@ -351,7 +351,7 @@ const accountList = () =>
  */
 const roles = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'roles'],
+    queryKey: [...ADMIN, "roles"],
     queryFn: () => fetchRoles(),
   });
 
@@ -362,7 +362,7 @@ const roles = () =>
  */
 const permissions = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'permissions'],
+    queryKey: [...ADMIN, "permissions"],
     queryFn: () => fetchPermissionCatalogue(),
   });
 
@@ -374,8 +374,8 @@ const permissions = () =>
  */
 const accountPermissions = (accountId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'accountPermissions', accountId],
-    queryFn: () => fetchAccountPermissions(accountId ?? ''),
+    queryKey: [...ADMIN, "accountPermissions", accountId],
+    queryFn: () => fetchAccountPermissions(accountId ?? ""),
     enabled: accountId !== null,
   });
 
@@ -392,14 +392,14 @@ const accountPermissions = (accountId: string | null) =>
  */
 const libraryAccess = (accountId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'libraryAccess', accountId],
-    queryFn: () => fetchLibraryAccess(accountId ?? ''),
+    queryKey: [...ADMIN, "libraryAccess", accountId],
+    queryFn: () => fetchLibraryAccess(accountId ?? ""),
     enabled: accountId !== null,
   });
 
 const webhooks = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'webhooks'],
+    queryKey: [...ADMIN, "webhooks"],
     queryFn: () => fetchWebhooks(),
   });
 
@@ -410,7 +410,7 @@ const webhooks = () =>
  */
 const linking = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'linking'],
+    queryKey: [...ADMIN, "linking"],
     queryFn: () => fetchLinking(),
   });
 
@@ -421,7 +421,7 @@ const linking = () =>
  */
 const linkSharing = (id: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'linking', id, 'sharing'],
+    queryKey: [...ADMIN, "linking", id, "sharing"],
     queryFn: () => fetchLinkSharing(id),
   });
 
@@ -432,7 +432,7 @@ const linkSharing = (id: string) =>
  */
 const remotePeople = (id: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'linking', id, 'people'],
+    queryKey: [...ADMIN, "linking", id, "people"],
     queryFn: () => fetchRemotePeople(id),
   });
 
@@ -443,7 +443,7 @@ const remotePeople = (id: string) =>
  */
 const linkActivity = (id: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'linking', id, 'activity'],
+    queryKey: [...ADMIN, "linking", id, "activity"],
     queryFn: () => fetchLinkActivity(id),
   });
 
@@ -454,7 +454,7 @@ const linkActivity = (id: string) =>
  */
 const theirLibraries = (id: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'linking', id, 'theirLibraries'],
+    queryKey: [...ADMIN, "linking", id, "theirLibraries"],
     queryFn: () => fetchTheirLibraries(id),
   });
 
@@ -465,7 +465,7 @@ const theirLibraries = (id: string) =>
  */
 const theirActivity = (id: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'linking', id, 'theirActivity'],
+    queryKey: [...ADMIN, "linking", id, "theirActivity"],
     queryFn: () => fetchTheirActivity(id),
   });
 
@@ -477,8 +477,8 @@ const theirActivity = (id: string) =>
  */
 const deliveries = (webhookId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'deliveries', webhookId],
-    queryFn: () => fetchWebhookDeliveries(webhookId ?? ''),
+    queryKey: [...ADMIN, "deliveries", webhookId],
+    queryFn: () => fetchWebhookDeliveries(webhookId ?? ""),
     enabled: webhookId !== null,
   });
 
@@ -490,8 +490,8 @@ const deliveries = (webhookId: string | null) =>
  */
 const albums = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'albums'],
-    queryFn: () => fetchAlbums('title', MOST_ALBUMS_LISTED),
+    queryKey: [...ADMIN, "albums"],
+    queryFn: () => fetchAlbums("title", MOST_ALBUMS_LISTED),
   });
 
 /**
@@ -502,7 +502,7 @@ const albums = () =>
  */
 const artistAliases = (artistId: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'artistAliases', artistId],
+    queryKey: [...ADMIN, "artistAliases", artistId],
     queryFn: () => readArtistAliases(artistId),
   });
 
@@ -515,7 +515,7 @@ const artistAliases = (artistId: string) =>
  */
 const books = (libraryIds: readonly string[]) =>
   queryOptions({
-    queryKey: [...ADMIN, 'books', [...libraryIds].sort()],
+    queryKey: [...ADMIN, "books", [...libraryIds].sort()],
     queryFn: async () => (await Promise.all(libraryIds.map((id) => fetchBooks(id)))).flat(),
     enabled: libraryIds.length > 0,
   });
@@ -532,7 +532,7 @@ const books = (libraryIds: readonly string[]) =>
  */
 const everyFile = (libraryIds: readonly string[]) =>
   queryOptions({
-    queryKey: [...ADMIN, 'everyFile', [...libraryIds].sort()],
+    queryKey: [...ADMIN, "everyFile", [...libraryIds].sort()],
     queryFn: async () => {
       const shelves = await Promise.all(libraryIds.map((id) => readWholeLibrary(id, true)));
 
@@ -549,7 +549,7 @@ const everyFile = (libraryIds: readonly string[]) =>
  */
 const shares = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'shares'],
+    queryKey: [...ADMIN, "shares"],
     queryFn: () => fetchEverybodysShares(),
   });
 
@@ -562,7 +562,7 @@ const shares = () =>
  */
 const folders = (path: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'folders', path],
+    queryKey: [...ADMIN, "folders", path],
     queryFn: () => fetchFolders(path),
     retry: false,
   });
@@ -577,7 +577,7 @@ const folders = (path: string | null) =>
  */
 const folderSearch = (words: string, within: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'folders', within, 'search', words],
+    queryKey: [...ADMIN, "folders", within, "search", words],
     queryFn: () => searchFolders(words, within),
     retry: false,
   });
@@ -590,7 +590,7 @@ const folderSearch = (words: string, within: string | null) =>
  */
 const mediaPaths = (libraryIds: readonly string[]) =>
   queryOptions({
-    queryKey: [...ADMIN, 'mediaPaths', [...libraryIds].sort()],
+    queryKey: [...ADMIN, "mediaPaths", [...libraryIds].sort()],
     queryFn: async () =>
       (await Promise.all(libraryIds.map((id) => fetchMediaPaths(id)))).reduce<
         Record<string, string>
@@ -608,7 +608,7 @@ const mediaPaths = (libraryIds: readonly string[]) =>
  */
 const libraryFolder = (path: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'files', path],
+    queryKey: [...ADMIN, "files", path],
     queryFn: () => fetchLibraryFolder(path),
     retry: false,
   });
@@ -621,7 +621,7 @@ const libraryFolder = (path: string | null) =>
  */
 const segmentMarkers = (mediaId: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'segmentMarkers', mediaId],
+    queryKey: [...ADMIN, "segmentMarkers", mediaId],
     queryFn: () => fetchSegmentMarkers(mediaId),
   });
 
@@ -633,7 +633,7 @@ const segmentMarkers = (mediaId: string) =>
  */
 const mediaOrigins = (paths: readonly string[]) =>
   queryOptions({
-    queryKey: [...ADMIN, 'files', 'origins', paths],
+    queryKey: [...ADMIN, "files", "origins", paths],
     queryFn: () => fetchMediaOrigins(paths),
     enabled: paths.length > 0,
     retry: false,
@@ -649,8 +649,8 @@ const mediaOrigins = (paths: readonly string[]) =>
  */
 const folderMeasure = (path: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'files', 'measure', path],
-    queryFn: () => fetchFolderMeasure(path ?? ''),
+    queryKey: [...ADMIN, "files", "measure", path],
+    queryFn: () => fetchFolderMeasure(path ?? ""),
     enabled: path !== null,
     retry: false,
     staleTime: 30_000,
@@ -665,7 +665,7 @@ const folderMeasure = (path: string | null) =>
  */
 const libraryFileSearch = (words: string, within: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'files', within, 'search', words],
+    queryKey: [...ADMIN, "files", within, "search", words],
     queryFn: () => searchLibraryFiles(words, within),
     retry: false,
   });
@@ -678,8 +678,8 @@ const libraryFileSearch = (words: string, within: string | null) =>
  */
 const accountSessions = (accountId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'accountSessions', accountId],
-    queryFn: () => fetchAccountSessions(accountId ?? ''),
+    queryKey: [...ADMIN, "accountSessions", accountId],
+    queryFn: () => fetchAccountSessions(accountId ?? ""),
     enabled: accountId !== null,
   });
 
@@ -689,10 +689,10 @@ const accountSessions = (accountId: string | null) =>
  * @param subject - The item or programme, or nothing while none is being decided about.
  * @returns The query.
  */
-const exceptionsOn = (subject: { kind: 'item' | 'series'; subjectId: string } | null) =>
+const exceptionsOn = (subject: { kind: "item" | "series"; subjectId: string } | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'exceptionsOn', subject?.kind ?? null, subject?.subjectId ?? null],
-    queryFn: () => fetchExceptionsOn(subject ?? { kind: 'item', subjectId: '' }),
+    queryKey: [...ADMIN, "exceptionsOn", subject?.kind ?? null, subject?.subjectId ?? null],
+    queryFn: () => fetchExceptionsOn(subject ?? { kind: "item", subjectId: "" }),
     enabled: subject !== null,
   });
 
@@ -705,7 +705,7 @@ const exceptionsOn = (subject: { kind: 'item' | 'series'; subjectId: string } | 
  */
 const titleMetadata = (mediaId: string, scope: TitleScope) =>
   queryOptions({
-    queryKey: [...ADMIN, 'title-metadata', mediaId, scope],
+    queryKey: [...ADMIN, "title-metadata", mediaId, scope],
     queryFn: () => fetchTitleMetadata(mediaId, scope),
   });
 
@@ -718,7 +718,7 @@ const titleMetadata = (mediaId: string, scope: TitleScope) =>
  */
 const titleHistory = (mediaId: string, scope: TitleScope) =>
   queryOptions({
-    queryKey: [...ADMIN, 'title-history', mediaId, scope],
+    queryKey: [...ADMIN, "title-history", mediaId, scope],
     queryFn: () => fetchTitleHistory(mediaId, scope),
   });
 
@@ -730,9 +730,9 @@ const titleHistory = (mediaId: string, scope: TitleScope) =>
  * @param kind - Whether the entry is a film or a programme.
  * @returns The query options.
  */
-const matchPreview = (mediaId: string, externalId: string, kind: 'tv' | 'movie') =>
+const matchPreview = (mediaId: string, externalId: string, kind: "tv" | "movie") =>
   queryOptions({
-    queryKey: [...ADMIN, 'match-preview', mediaId, kind, externalId],
+    queryKey: [...ADMIN, "match-preview", mediaId, kind, externalId],
     queryFn: () => fetchMatchPreview(mediaId, externalId, kind),
   });
 
@@ -745,7 +745,7 @@ const matchPreview = (mediaId: string, externalId: string, kind: 'tv' | 'movie')
  */
 const titleValues = (field: TitleValueField, libraryId?: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'title-values', field, libraryId ?? null],
+    queryKey: [...ADMIN, "title-values", field, libraryId ?? null],
     queryFn: () => fetchTitleValues(field, libraryId),
     staleTime: TITLE_VALUES_KEPT_FOR_MS,
   });
@@ -759,11 +759,11 @@ const titleValues = (field: TitleValueField, libraryId?: string) =>
  */
 const titlePages = (asked: TitleListAsk) =>
   infiniteQueryOptions({
-    queryKey: [...ADMIN, 'title-pages', asked],
-    initialPageParam: '',
-    queryFn: ({ pageParam }) => fetchTitlePage(asked, pageParam === '' ? undefined : pageParam),
+    queryKey: [...ADMIN, "title-pages", asked],
+    initialPageParam: "",
+    queryFn: ({ pageParam }) => fetchTitlePage(asked, pageParam === "" ? undefined : pageParam),
     getNextPageParam: (last) => last.next ?? undefined,
-    enabled: asked.libraryId !== '',
+    enabled: asked.libraryId !== "",
     placeholderData: keepPreviousData,
   });
 
@@ -775,7 +775,7 @@ const titlePages = (asked: TitleListAsk) =>
  */
 const titleKeys = (asked: TitleListAsk) =>
   queryOptions({
-    queryKey: [...ADMIN, 'title-keys', asked],
+    queryKey: [...ADMIN, "title-keys", asked],
     queryFn: () => fetchTitleKeys(asked),
   });
 
@@ -787,9 +787,9 @@ const titleKeys = (asked: TitleListAsk) =>
  */
 const titleChoices = (libraryId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'title-choices', libraryId],
-    queryFn: () => fetchTitleChoices(libraryId ?? ''),
-    enabled: libraryId !== null && libraryId !== '',
+    queryKey: [...ADMIN, "title-choices", libraryId],
+    queryFn: () => fetchTitleChoices(libraryId ?? ""),
+    enabled: libraryId !== null && libraryId !== "",
   });
 
 /**
@@ -800,9 +800,9 @@ const titleChoices = (libraryId: string | null) =>
  */
 const orphanedEdits = (libraryId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'orphaned-edits', libraryId],
-    queryFn: () => fetchOrphanedEdits(libraryId ?? ''),
-    enabled: libraryId !== null && libraryId !== '',
+    queryKey: [...ADMIN, "orphaned-edits", libraryId],
+    queryFn: () => fetchOrphanedEdits(libraryId ?? ""),
+    enabled: libraryId !== null && libraryId !== "",
   });
 
 /**
@@ -812,7 +812,7 @@ const orphanedEdits = (libraryId: string | null) =>
  */
 const libraryProblems = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'library-problems'],
+    queryKey: [...ADMIN, "library-problems"],
     queryFn: fetchLibraryProblems,
   });
 
@@ -824,8 +824,8 @@ const libraryProblems = () =>
  */
 const seasonSource = (mediaId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'season-source', mediaId],
-    queryFn: () => fetchSeasonSource(mediaId ?? ''),
+    queryKey: [...ADMIN, "season-source", mediaId],
+    queryFn: () => fetchSeasonSource(mediaId ?? ""),
     enabled: mediaId !== null,
   });
 
@@ -838,8 +838,8 @@ const seasonSource = (mediaId: string | null) =>
  */
 const catalogueSeasons = (mediaId: string, externalId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'catalogue-seasons', mediaId, externalId],
-    queryFn: () => fetchCatalogueSeasons(mediaId, externalId ?? ''),
+    queryKey: [...ADMIN, "catalogue-seasons", mediaId, externalId],
+    queryFn: () => fetchCatalogueSeasons(mediaId, externalId ?? ""),
     enabled: externalId !== null,
   });
 
@@ -851,8 +851,8 @@ const catalogueSeasons = (mediaId: string, externalId: string | null) =>
  */
 const titleFiles = (mediaId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'title-files', mediaId],
-    queryFn: () => fetchTitleFiles(mediaId ?? ''),
+    queryKey: [...ADMIN, "title-files", mediaId],
+    queryFn: () => fetchTitleFiles(mediaId ?? ""),
     enabled: mediaId !== null,
   });
 
@@ -871,7 +871,7 @@ const titleFiles = (mediaId: string | null) =>
  */
 const reencodes = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'reencodes'],
+    queryKey: [...ADMIN, "reencodes"],
     queryFn: () => fetchReencodes(),
     refetchInterval: ({ state }) => whenToAskAgain(state.data ?? []),
   });
@@ -884,8 +884,8 @@ const reencodes = () =>
  */
 const renditions = (mediaId: string | null) =>
   queryOptions({
-    queryKey: [...ADMIN, 'renditions', mediaId],
-    queryFn: () => fetchRenditions(mediaId ?? ''),
+    queryKey: [...ADMIN, "renditions", mediaId],
+    queryFn: () => fetchRenditions(mediaId ?? ""),
     enabled: mediaId !== null,
   });
 
@@ -897,7 +897,7 @@ const renditions = (mediaId: string | null) =>
  */
 const preTranscoding = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'preTranscoding'],
+    queryKey: [...ADMIN, "preTranscoding"],
     queryFn: () => fetchPreTranscoding(),
     refetchInterval: ({ state }) =>
       whenToAskAgain(
@@ -914,7 +914,7 @@ const preTranscoding = () =>
  */
 const emailSetup = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'email'],
+    queryKey: [...ADMIN, "email"],
     queryFn: () => fetchEmailSetup(),
   });
 
@@ -925,7 +925,7 @@ const emailSetup = () =>
  */
 const telemetryPreview = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'telemetry'],
+    queryKey: [...ADMIN, "telemetry"],
     queryFn: () => fetchTelemetryPreview(),
   });
 
@@ -936,19 +936,19 @@ const telemetryPreview = () =>
  */
 const subtitleSetup = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'subtitles'],
+    queryKey: [...ADMIN, "subtitles"],
     queryFn: () => fetchSubtitleSetup(),
   });
 
 const preRollSetup = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'preRoll'],
+    queryKey: [...ADMIN, "preRoll"],
     queryFn: () => fetchPreRollSetup(),
   });
 
 const chapterSetup = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'chapterSetup'],
+    queryKey: [...ADMIN, "chapterSetup"],
     queryFn: () => fetchChapterSetup(),
   });
 
@@ -960,7 +960,7 @@ const chapterSetup = () =>
  */
 const chapterTitles = (of: ChaptersOf) =>
   queryOptions({
-    queryKey: [...ADMIN, 'chapterTitles', of.kind, of.id],
+    queryKey: [...ADMIN, "chapterTitles", of.kind, of.id],
     queryFn: () => fetchChapterTitles(of),
   });
 
@@ -977,7 +977,7 @@ const UPDATES_EVERY_MS = 60 * 60 * 1000;
  */
 const statistics = (range: StatisticsRange, zone: string) =>
   queryOptions({
-    queryKey: [...ADMIN, 'statistics', range, zone],
+    queryKey: [...ADMIN, "statistics", range, zone],
     queryFn: () => fetchStatistics(range, zone),
   });
 
@@ -989,7 +989,7 @@ const statistics = (range: StatisticsRange, zone: string) =>
  */
 const libraryHealth = (isEnabled = true) =>
   queryOptions({
-    queryKey: [...ADMIN, 'libraryHealth'],
+    queryKey: [...ADMIN, "libraryHealth"],
     queryFn: () => fetchLibraryHealth(),
     refetchInterval: HEALTH_EVERY_MS,
     enabled: isEnabled,
@@ -1003,7 +1003,7 @@ const libraryHealth = (isEnabled = true) =>
  */
 const updateCheck = (isEnabled = true) =>
   queryOptions({
-    queryKey: [...ADMIN, 'updates'],
+    queryKey: [...ADMIN, "updates"],
     queryFn: () => fetchUpdateCheck(),
     staleTime: UPDATES_EVERY_MS,
     enabled: isEnabled,
@@ -1017,9 +1017,9 @@ const updateCheck = (isEnabled = true) =>
  */
 const auditPages = (filter: AuditFilter) =>
   infiniteQueryOptions({
-    queryKey: [...ADMIN, 'audit', filter],
-    initialPageParam: '',
-    queryFn: ({ pageParam }) => fetchAuditPage(filter, pageParam === '' ? undefined : pageParam),
+    queryKey: [...ADMIN, "audit", filter],
+    initialPageParam: "",
+    queryFn: ({ pageParam }) => fetchAuditPage(filter, pageParam === "" ? undefined : pageParam),
     getNextPageParam: (last) => last.nextCursor ?? undefined,
   });
 
@@ -1030,7 +1030,7 @@ const auditPages = (filter: AuditFilter) =>
  */
 const backups = () =>
   queryOptions({
-    queryKey: [...ADMIN, 'backups'],
+    queryKey: [...ADMIN, "backups"],
     queryFn: () => fetchBackups(),
   });
 

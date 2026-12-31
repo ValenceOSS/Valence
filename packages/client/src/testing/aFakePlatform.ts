@@ -1,5 +1,5 @@
-import { aStillPlatform } from '@ValenceClient/platform/aStillPlatform';
-import type { Platform } from '@ValenceClient/platform/Platform.types';
+import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
+import type { Platform } from "@ValenceClient/platform/Platform.types";
 
 /**
  * A platform that keeps things in memory and answers the same way every time, for tests about what
@@ -10,7 +10,7 @@ import type { Platform } from '@ValenceClient/platform/Platform.types';
  */
 const aFakePlatform = (overrides: Partial<Platform> = {}): Platform => ({
   ...aStillPlatform(),
-  describeThisClient: () => 'A test',
+  describeThisClient: () => "A test",
   describeThisDevice: () => ({}),
   ...overrides,
 });

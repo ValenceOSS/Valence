@@ -3,7 +3,7 @@ import type {
   PersonOnScreen,
   SongOnScreen,
   Stretch,
-} from '@ValenceContracts/schemas/OnScreen';
+} from "@ValenceContracts/schemas/OnScreen";
 
 type Moment = {
   people: readonly PersonOnScreen[];

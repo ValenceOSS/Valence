@@ -1,13 +1,13 @@
-import type { CastState } from '@ValenceScreens/playback/castPlayback.types';
-import type { ReactNode } from 'react';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { CaptionStyle } from '@ValenceClient/playback/captionStyle';
-import type { SubtitleTrack } from '@ValenceClient/playback/fetchSubtitles';
-import type { AutoRung } from '@ValenceClient/playback/decideAutoQuality';
-import type { QualityPreference } from '@ValenceClient/playback/qualityPreference';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { MediaSegment } from '@ValenceContracts/schemas/MediaSegment';
-import type { VideoChapter } from '@ValenceContracts/schemas/VideoChapter';
+import type { CastState } from "@ValenceScreens/playback/castPlayback.types";
+import type { ReactNode } from "react";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { CaptionStyle } from "@ValenceClient/playback/captionStyle";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
+import type { AutoRung } from "@ValenceClient/playback/decideAutoQuality";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
+import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 
 type AudioTrack = {
   index: number;

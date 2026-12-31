@@ -1,5 +1,5 @@
 ---
-title: 'Example: anime tracking'
+title: "Example: anime tracking"
 description: A walk through the official AniList and MyAnimeList plugin, which imports your list and keeps what you have watched in step.
 order: 16
 ---
@@ -93,9 +93,9 @@ const LIST = `query ($userId: Int) {
 }`;
 
 const readAniList = async (valence: ValenceHost, token: string, userId: number) => {
-  const response = await valence.http.fetch('https://graphql.anilist.co', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+  const response = await valence.http.fetch("https://graphql.anilist.co", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({ query: LIST, variables: { userId } }),
   });
 
@@ -123,11 +123,11 @@ const findSeries = async (
   const byId = [
     ...(entry.anilistId === null
       ? []
-      : await valence.library.findByExternalId('anilist', entry.anilistId, reading)),
+      : await valence.library.findByExternalId("anilist", entry.anilistId, reading)),
     ...(entry.malId === null
       ? []
-      : await valence.library.findByExternalId('mal', entry.malId, reading)),
-  ].find((media) => media.kind === 'series');
+      : await valence.library.findByExternalId("mal", entry.malId, reading)),
+  ].find((media) => media.kind === "series");
 
   if (byId !== undefined) {
     return byId;
@@ -136,7 +136,7 @@ const findSeries = async (
   const wanted = new Set(entry.titles.map(normaliseTitle));
 
   for (const title of entry.titles.slice(0, 3)) {
-    const matches = (await valence.library.search(title, ['series'], reading)).filter(
+    const matches = (await valence.library.search(title, ["series"], reading)).filter(
       (media) =>
         wanted.has(normaliseTitle(media.title)) &&
         (entry.year === null || media.year === null || Math.abs(media.year - entry.year) <= 1),
@@ -160,7 +160,7 @@ const importEntry = async (valence: ValenceHost, profileId: string, entry: Anime
   const series = await findSeries(valence, profileId, entry);
 
   if (series === null) {
-    return 'unmatched';
+    return "unmatched";
   }
 
   const episodes = (await valence.library.episodes(series.id, { profileId }))
@@ -175,7 +175,7 @@ const importEntry = async (valence: ValenceHost, profileId: string, entry: Anime
     await valence.viewing.markWatched(profileId, episode.id);
   }
 
-  return 'imported';
+  return "imported";
 };
 ```
 

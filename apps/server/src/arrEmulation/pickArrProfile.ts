@@ -1,5 +1,5 @@
-import { arrIdOf } from '@ValenceServer/arrEmulation/arrIdOf';
-import type { ArrProfile } from '@ValenceServer/arrEmulation/ArrEmulation';
+import { arrIdOf } from "@ValenceServer/arrEmulation/arrIdOf";
+import type { ArrProfile } from "@ValenceServer/arrEmulation/ArrEmulation";
 
 /**
  * The quality profile Overseerr or Jellyseerr chose, by the number it was offered under.

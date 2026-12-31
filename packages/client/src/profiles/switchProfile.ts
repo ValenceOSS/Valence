@@ -1,10 +1,10 @@
-import type { QueryClient } from '@tanstack/react-query';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { ASKING_FOR } from './ASKING_FOR';
-import { forgetChosenProfile } from './forgetChosenProfile';
-import { forgetChosenThisLaunch } from './forgetChosenThisLaunch';
-import { launchStore } from './launchStore';
-import { letGoOfTheProfile } from './letGoOfTheProfile';
+import type { QueryClient } from "@tanstack/react-query";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { ASKING_FOR } from "./ASKING_FOR";
+import { forgetChosenProfile } from "./forgetChosenProfile";
+import { forgetChosenThisLaunch } from "./forgetChosenThisLaunch";
+import { launchStore } from "./launchStore";
+import { letGoOfTheProfile } from "./letGoOfTheProfile";
 
 /**
  * Lets go of who is watching on this device, so the app asks again — with a PIN, for a profile that

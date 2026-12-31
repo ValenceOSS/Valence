@@ -1,5 +1,5 @@
 type ALeap = {
-  way: 'back' | 'forward';
+  way: "back" | "forward";
   seconds: number;
   count: number;
 };

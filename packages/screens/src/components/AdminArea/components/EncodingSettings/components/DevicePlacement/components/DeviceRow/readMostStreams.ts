@@ -1,4 +1,4 @@
-import { MOST_STREAMS_PER_DEVICE } from '@ValenceContracts/schemas/DevicePlacement';
+import { MOST_STREAMS_PER_DEVICE } from "@ValenceContracts/schemas/DevicePlacement";
 
 /**
  * Reads what was typed for the most streams one device may take.
@@ -10,7 +10,7 @@ import { MOST_STREAMS_PER_DEVICE } from '@ValenceContracts/schemas/DevicePlaceme
 const readMostStreams = (typed: string): number | null | undefined => {
   const trimmed = typed.trim();
 
-  if (trimmed === '') {
+  if (trimmed === "") {
     return null;
   }
 

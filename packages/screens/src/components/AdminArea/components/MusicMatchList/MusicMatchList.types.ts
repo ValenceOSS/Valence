@@ -1,4 +1,4 @@
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 
 type MusicMatchListProps = {
   matches: MusicCatalogueHit[];

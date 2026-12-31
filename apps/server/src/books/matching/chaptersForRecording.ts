@@ -1,12 +1,12 @@
-import { lastsAsLong } from '@ValenceServer/chapters/lastsAsLong';
-import type { AudiobookCatalogue } from './AudiobookCatalogue';
-import type { AudiobookFound } from './AudiobookFound';
-import type { BookMatchSubject } from './BookMatchSubject';
-import type { MatchedChapter } from './MatchedChapter';
-import type { RecordingChapters } from './RecordingChapters';
-import { snapToOwnChapters } from './snapToOwnChapters';
-import { titlesOnOwnChapters } from './titlesOnOwnChapters';
-import { withoutBranding } from './withoutBranding';
+import { lastsAsLong } from "@ValenceServer/chapters/lastsAsLong";
+import type { AudiobookCatalogue } from "./AudiobookCatalogue";
+import type { AudiobookFound } from "./AudiobookFound";
+import type { BookMatchSubject } from "./BookMatchSubject";
+import type { MatchedChapter } from "./MatchedChapter";
+import type { RecordingChapters } from "./RecordingChapters";
+import { snapToOwnChapters } from "./snapToOwnChapters";
+import { titlesOnOwnChapters } from "./titlesOnOwnChapters";
+import { withoutBranding } from "./withoutBranding";
 
 const SAME_COPY_WITHIN_SECONDS = 15;
 

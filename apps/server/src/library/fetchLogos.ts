@@ -1,7 +1,7 @@
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
 
 type LogolessItem = {
   id: string;
@@ -51,7 +51,7 @@ const byTitle = (items: LogolessItem[]): Title[] => {
   const titles = new Map<string, Title>();
 
   for (const item of items) {
-    const key = `${item.isSeries ? 'series' : 'film'}:${item.externalId}`;
+    const key = `${item.isSeries ? "series" : "film"}:${item.externalId}`;
     const held = titles.get(key);
 
     if (held === undefined) {
@@ -122,7 +122,7 @@ const fetchLogos = async ({
         title.firstId,
         cause instanceof Error
           ? verbatimMessage(describeFailure(cause))
-          : toMessage('server.library.fetchLogos.theCatalogueDidNotAnswer'),
+          : toMessage("server.library.fetchLogos.theCatalogueDidNotAnswer"),
       );
     }
 

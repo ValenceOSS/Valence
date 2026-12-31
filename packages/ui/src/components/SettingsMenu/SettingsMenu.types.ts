@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type SettingsChoice = {
   id: string;
@@ -10,7 +10,7 @@ type SettingsChoice = {
 };
 
 type SettingsChoiceRow = {
-  kind: 'choice';
+  kind: "choice";
   id: string;
   label: string;
   icon: ReactNode;
@@ -20,7 +20,7 @@ type SettingsChoiceRow = {
 };
 
 type SettingsToggleRow = {
-  kind: 'toggle';
+  kind: "toggle";
   id: string;
   label: string;
   icon: ReactNode;
@@ -29,7 +29,7 @@ type SettingsToggleRow = {
 };
 
 type SettingsActionRow = {
-  kind: 'action';
+  kind: "action";
   id: string;
   label: string;
   icon: ReactNode;
@@ -38,7 +38,7 @@ type SettingsActionRow = {
 };
 
 type SettingsCustomRow = {
-  kind: 'custom';
+  kind: "custom";
   id: string;
   label: string;
   icon: ReactNode;
@@ -47,7 +47,7 @@ type SettingsCustomRow = {
 };
 
 type SettingsPanelRow = {
-  kind: 'panel';
+  kind: "panel";
   id: string;
   label: string;
   icon: ReactNode;
@@ -69,7 +69,7 @@ type SettingsMenuProps = {
   rows: SettingsRow[];
   onOpenChange?: (isOpen: boolean) => void;
   isDisabled?: boolean;
-  tone?: 'default' | 'overlay';
+  tone?: "default" | "overlay";
   offset?: number;
   className?: string;
 };

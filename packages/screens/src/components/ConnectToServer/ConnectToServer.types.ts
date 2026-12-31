@@ -1,5 +1,5 @@
-import type { ServerBrand } from '@ValenceClient/session/ServerBrand';
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
+import type { ServerBrand } from "@ValenceClient/session/ServerBrand";
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
 
 type ConnectToServerProps = {
   onConnected: (address: string) => void;

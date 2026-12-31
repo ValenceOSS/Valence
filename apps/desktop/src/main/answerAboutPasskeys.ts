@@ -1,34 +1,34 @@
-import { BrowserWindow, ipcMain, shell } from 'electron';
-import { z } from 'zod';
-import { askWindowsForAPasskey } from '@ValenceDesktop/main/askWindowsForAPasskey';
-import { haveWindowsMakeAPasskey } from '@ValenceDesktop/main/haveWindowsMakeAPasskey';
-import { signInOnAPage } from '@ValenceDesktop/main/signInOnAPage';
-import { theServerAddress } from '@ValenceDesktop/main/theServerAddress';
+import { BrowserWindow, ipcMain, shell } from "electron";
+import { z } from "zod";
+import { askWindowsForAPasskey } from "@ValenceDesktop/main/askWindowsForAPasskey";
+import { haveWindowsMakeAPasskey } from "@ValenceDesktop/main/haveWindowsMakeAPasskey";
+import { signInOnAPage } from "@ValenceDesktop/main/signInOnAPage";
+import { theServerAddress } from "@ValenceDesktop/main/theServerAddress";
 import {
   ADD_ONE_IN_THE_BROWSER,
   ASK_FOR_A_PASSKEY,
   MAKE_A_PASSKEY,
   SIGN_IN_ON_A_PAGE,
-} from '@ValenceDesktop/main/passkeyChannels';
-import { PasskeyCreationOptionsSchema } from '@ValenceContracts/schemas/PasskeyCreationOptions';
-import { PasskeyRequestOptionsSchema } from '@ValenceContracts/schemas/PasskeyRequestOptions';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceDesktop/main/passkeyChannels";
+import { PasskeyCreationOptionsSchema } from "@ValenceContracts/schemas/PasskeyCreationOptions";
+import { PasskeyRequestOptionsSchema } from "@ValenceContracts/schemas/PasskeyRequestOptions";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import { t } from "@ValenceI18n/t";
 
 const ChallengeSchema = z.string().regex(/^[0-9a-f]{64}$/u);
 
 const ProfileSchema = z.string().min(1).nullable().catch(null);
 
-const NO_SERVER = { kind: 'failed', reason: t('common.noValenceHasBeenChosenYet') } as const;
+const NO_SERVER = { kind: "failed", reason: t("common.noValenceHasBeenChosenYet") } as const;
 
 const NO_WINDOW = {
-  kind: 'failed',
-  reason: t('desktop.main.answerAboutPasskeys.theWindowAskingHasGone'),
+  kind: "failed",
+  reason: t("desktop.main.answerAboutPasskeys.theWindowAskingHasGone"),
 } as const;
 
 const NOT_UNDERSTOOD = {
-  kind: 'failed',
-  reason: t('desktop.main.answerAboutPasskeys.valenceAskedForAPasskeyIn'),
+  kind: "failed",
+  reason: t("desktop.main.answerAboutPasskeys.valenceAskedForAPasskeyIn"),
 } as const;
 
 /**
@@ -53,7 +53,7 @@ const answerAboutPasskeys = (): void => {
       return NO_WINDOW;
     }
 
-    return server === ''
+    return server === ""
       ? NO_SERVER
       : await askWindowsForAPasskey(window.getNativeWindowHandle(), options.data, server);
   });
@@ -71,7 +71,7 @@ const answerAboutPasskeys = (): void => {
       return NO_WINDOW;
     }
 
-    return server === ''
+    return server === ""
       ? NO_SERVER
       : await haveWindowsMakeAPasskey(window.getNativeWindowHandle(), options.data, server);
   });
@@ -92,8 +92,8 @@ const answerAboutPasskeys = (): void => {
   ipcMain.on(ADD_ONE_IN_THE_BROWSER, () => {
     const server = theServerAddress();
 
-    if (server !== '') {
-      void shell.openExternal(new URL('/?account=security', server).toString());
+    if (server !== "") {
+      void shell.openExternal(new URL("/?account=security", server).toString());
     }
   });
 };

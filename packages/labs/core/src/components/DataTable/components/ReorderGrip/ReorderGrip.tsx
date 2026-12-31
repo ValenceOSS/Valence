@@ -1,7 +1,7 @@
-import { GripVertical } from '@keyline-icons/react';
-import { useLayoutEffect, useRef } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { ReorderGripProps } from '@ValenceLabs/core/components/DataTable/DataTable.types';
+import { GripVertical } from "@keyline-icons/react";
+import { useLayoutEffect, useRef } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { ReorderGripProps } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 
 /** The handle a row is dragged by, which also moves it a place up or down with the arrow keys and keeps focus as it goes. */
 const ReorderGrip = ({ label, onMove, onGrab }: ReorderGripProps) => {
@@ -19,13 +19,13 @@ const ReorderGrip = ({ label, onMove, onGrab }: ReorderGripProps) => {
       size="xs"
       icon={GripVertical}
       label={label}
-      shortcut={['↑', '↓']}
+      shortcut={["↑", "↓"]}
       aria-keyshortcuts="ArrowUp ArrowDown"
       className="cursor-grab"
       onPointerDown={onGrab}
       onClick={(event) => event.stopPropagation()}
       onKeyDown={(event) => {
-        const by = event.key === 'ArrowUp' ? -1 : event.key === 'ArrowDown' ? 1 : null;
+        const by = event.key === "ArrowUp" ? -1 : event.key === "ArrowDown" ? 1 : null;
         if (by === null) return;
         event.preventDefault();
         moved.current = onMove(by);
@@ -33,6 +33,6 @@ const ReorderGrip = ({ label, onMove, onGrab }: ReorderGripProps) => {
     />
   );
 };
-ReorderGrip.displayName = 'ReorderGrip';
+ReorderGrip.displayName = "ReorderGrip";
 
 export { ReorderGrip };

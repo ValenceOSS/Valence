@@ -1,8 +1,8 @@
-import { Outlet } from '@tanstack/react-router';
-import { SiteFooter } from '@ValenceUI/SiteFooter';
-import { SiteStart } from '@ValenceUI/SiteStart';
-import { DocsLink } from '@ValenceDocs/components/DocsLink/DocsLink';
-import { DocsTopBar } from '@ValenceDocs/components/DocsTopBar/DocsTopBar';
+import { Outlet } from "@tanstack/react-router";
+import { SiteFooter } from "@ValenceUI/SiteFooter";
+import { SiteStart } from "@ValenceUI/SiteStart";
+import { DocsLink } from "@ValenceDocs/components/DocsLink/DocsLink";
+import { DocsTopBar } from "@ValenceDocs/components/DocsTopBar/DocsTopBar";
 
 /**
  * The frame every page sits in: the bar every Valence site carries across the top, the page
@@ -21,6 +21,6 @@ const DocsShell = () => (
   </div>
 );
 
-DocsShell.displayName = 'DocsShell';
+DocsShell.displayName = "DocsShell";
 
 export { DocsShell };

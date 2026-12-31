@@ -1,4 +1,4 @@
-import { dirname } from 'node:path';
+import { dirname } from "node:path";
 
 const MOST_LEVELS = 6;
 

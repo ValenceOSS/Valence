@@ -1,26 +1,26 @@
-import { searchMusic } from '@ValenceClient/music/fetchMusic';
-import { sameName } from '@ValenceClient/music/sameName';
-import { searchAskable } from '@ValenceClient/requests/fetchAskable';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { MusicSearchResult } from '@ValenceContracts/schemas/MusicSearch';
+import { searchMusic } from "@ValenceClient/music/fetchMusic";
+import { sameName } from "@ValenceClient/music/sameName";
+import { searchAskable } from "@ValenceClient/requests/fetchAskable";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { MusicSearchResult } from "@ValenceContracts/schemas/MusicSearch";
 
 type NamedPlace =
-  | { view: { kind: 'artist' | 'album'; id: string } }
-  | { ask: { kind: 'artist' | 'album'; id: string } };
+  | { view: { kind: "artist" | "album"; id: string } }
+  | { ask: { kind: "artist" | "album"; id: string } };
 
 type FoundByName = { place: NamedPlace; isArtistInstead: boolean } | null;
 
 type AskedByName =
-  | { kind: 'artist'; artist: string }
-  | { kind: 'album'; album: string; artist: string };
+  | { kind: "artist"; artist: string }
+  | { kind: "album"; album: string; artist: string };
 
 type Searches = {
-  library: (query: string) => Promise<Pick<MusicSearchResult, 'artists' | 'albums'>>;
+  library: (query: string) => Promise<Pick<MusicSearchResult, "artists" | "albums">>;
   catalogue: (query: string, kind: MediaRequestKind) => Promise<CatalogueTitle[]>;
 };
 
-const NOTHING: Pick<MusicSearchResult, 'artists' | 'albums'> = { artists: [], albums: [] };
+const NOTHING: Pick<MusicSearchResult, "artists" | "albums"> = { artists: [], albums: [] };
 
 const SEARCHES: Searches = {
   library: (query) => searchMusic(query),
@@ -37,9 +37,9 @@ const CREDITED_WITH = /\s*(?:,|&|\bfeat\.?\s|\bft\.?\s|\bx\s|\bwith\s)\s*/iu;
  * @returns Its first artist.
  */
 const firstCredited = (artist: string): string => {
-  const first = artist.split(CREDITED_WITH)[0]?.trim() ?? '';
+  const first = artist.split(CREDITED_WITH)[0]?.trim() ?? "";
 
-  return first === '' ? artist : first;
+  return first === "" ? artist : first;
 };
 
 /**
@@ -67,14 +67,14 @@ const findArtist = async (artist: string, searches: Searches): Promise<NamedPlac
     const owned = library.artists.find((one) => sameName(one.name, name));
 
     if (owned !== undefined) {
-      return { view: { kind: 'artist', id: owned.id } };
+      return { view: { kind: "artist", id: owned.id } };
     }
 
-    const found = await searches.catalogue(name, 'artist').catch(() => []);
+    const found = await searches.catalogue(name, "artist").catch(() => []);
     const hit = found.find((one) => sameName(one.title, name));
 
     if (hit !== undefined) {
-      return { ask: { kind: 'artist', id: hit.id } };
+      return { ask: { kind: "artist", id: hit.id } };
     }
   }
 
@@ -95,18 +95,18 @@ const findByName = async (
   asked: AskedByName,
   searches: Searches = SEARCHES,
 ): Promise<FoundByName> => {
-  if (asked.kind === 'album') {
+  if (asked.kind === "album") {
     const library = await searches.library(asked.album).catch(() => NOTHING);
     const owned = library.albums.find(
       (one) => sameName(one.title, asked.album) && isCredited(one.artist.name, asked.artist),
     );
 
     if (owned !== undefined) {
-      return { place: { view: { kind: 'album', id: owned.id } }, isArtistInstead: false };
+      return { place: { view: { kind: "album", id: owned.id } }, isArtistInstead: false };
     }
 
     const found = await searches
-      .catalogue(`${asked.artist} ${asked.album}`, 'album')
+      .catalogue(`${asked.artist} ${asked.album}`, "album")
       .catch(() => []);
     const hit = found.find(
       (one) =>
@@ -116,13 +116,13 @@ const findByName = async (
     );
 
     if (hit !== undefined) {
-      return { place: { ask: { kind: 'album', id: hit.id } }, isArtistInstead: false };
+      return { place: { ask: { kind: "album", id: hit.id } }, isArtistInstead: false };
     }
   }
 
   const artist = await findArtist(asked.artist, searches);
 
-  return artist === null ? null : { place: artist, isArtistInstead: asked.kind === 'album' };
+  return artist === null ? null : { place: artist, isArtistInstead: asked.kind === "album" };
 };
 
 export type { AskedByName, FoundByName, NamedPlace };

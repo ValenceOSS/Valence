@@ -1,26 +1,26 @@
-import { spawn } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
-import { once } from 'node:events';
-import { createServer } from 'node:http';
-import type { IncomingMessage, ServerResponse } from 'node:http';
-import { setTimeout as wait } from 'node:timers/promises';
-import { channelLogoArguments } from './channelLogoArguments';
-import { channelPictureArguments } from './channelPictureArguments';
-import { fakeXtreamAnswer } from './fakeXtreamAnswer';
-import { fakeXtreamArguments } from './fakeXtreamArguments';
-import { fakeXtreamGuide } from './fakeXtreamGuide';
-import { fakeXtreamLineup } from './fakeXtreamLineup';
-import type { FakeXtreamStream } from './fakeXtreamLineup';
+import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import { once } from "node:events";
+import { createServer } from "node:http";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { setTimeout as wait } from "node:timers/promises";
+import { channelLogoArguments } from "./channelLogoArguments";
+import { channelPictureArguments } from "./channelPictureArguments";
+import { fakeXtreamAnswer } from "./fakeXtreamAnswer";
+import { fakeXtreamArguments } from "./fakeXtreamArguments";
+import { fakeXtreamGuide } from "./fakeXtreamGuide";
+import { fakeXtreamLineup } from "./fakeXtreamLineup";
+import type { FakeXtreamStream } from "./fakeXtreamLineup";
 
 const print = (line: string): void => {
   process.stdout.write(`${line}\n`);
 };
 
-const ffmpeg = process.env['VALENCE_FFMPEG'] ?? 'ffmpeg';
+const ffmpeg = process.env["VALENCE_FFMPEG"] ?? "ffmpeg";
 
 const serving = fakeXtreamArguments(process.argv.slice(2));
 
-if (serving.kind === 'refused') {
+if (serving.kind === "refused") {
   process.stderr.write(`${serving.message}\n`);
   process.exit(1);
 }
@@ -51,15 +51,15 @@ const logoOf = async (stream: FakeXtreamStream): Promise<Buffer | null> => {
   }
 
   const child = spawn(ffmpeg, channelLogoArguments(stream.num), {
-    stdio: ['ignore', 'pipe', 'ignore'],
+    stdio: ["ignore", "pipe", "ignore"],
   });
   const chunks: Buffer[] = [];
 
-  child.stdout.on('data', (chunk: Buffer) => chunks.push(chunk));
+  child.stdout.on("data", (chunk: Buffer) => chunks.push(chunk));
 
   const [code] = await Promise.race([
-    once(child, 'close'),
-    once(child, 'error').then(() => [null]),
+    once(child, "close"),
+    once(child, "error").then(() => [null]),
   ]);
 
   if (code !== 0) {
@@ -80,7 +80,7 @@ const logoOf = async (stream: FakeXtreamStream): Promise<Buffer | null> => {
  * @param response - Where to send it.
  */
 const sendGuide = async (response: ServerResponse): Promise<void> => {
-  response.writeHead(200, { 'content-type': 'application/xml; charset=utf-8' });
+  response.writeHead(200, { "content-type": "application/xml; charset=utf-8" });
 
   for (const piece of fakeXtreamGuide(lineup.streams, new Date())) {
     if (response.destroyed) {
@@ -88,7 +88,7 @@ const sendGuide = async (response: ServerResponse): Promise<void> => {
     }
 
     if (!response.write(piece)) {
-      await Promise.race([once(response, 'drain'), once(response, 'close')]);
+      await Promise.race([once(response, "drain"), once(response, "close")]);
     }
   }
 
@@ -109,7 +109,7 @@ const sendChannel = (
   catchUp: { from: string; minutes: number } | null,
 ): void => {
   const child = spawn(ffmpeg, channelPictureArguments(stream.name, catchUp), {
-    stdio: ['ignore', 'pipe', 'ignore'],
+    stdio: ["ignore", "pipe", "ignore"],
   });
   let closed = false;
 
@@ -123,21 +123,21 @@ const sendChannel = (
 
     closed = true;
     open -= 1;
-    child.kill('SIGKILL');
+    child.kill("SIGKILL");
     print(`  ${stream.name} closed, ${open.toString()} of ${serving.connections.toString()} open`);
   };
 
-  child.on('error', () => {
+  child.on("error", () => {
     print(`  ${ffmpeg} could not be run. Run pnpm ffmpeg:sync, or put ffmpeg on PATH.`);
     response.destroy();
     close();
   });
-  child.on('close', () => {
+  child.on("close", () => {
     response.end();
     close();
   });
-  response.on('close', close);
-  response.writeHead(200, { 'content-type': 'video/mp2t' });
+  response.on("close", close);
+  response.writeHead(200, { "content-type": "video/mp2t" });
   child.stdout.pipe(response);
 };
 
@@ -148,43 +148,43 @@ const sendChannel = (
  * @param response - Where to answer.
  */
 const answer = async (request: IncomingMessage, response: ServerResponse): Promise<void> => {
-  const url = new URL(request.url ?? '/', origin);
+  const url = new URL(request.url ?? "/", origin);
   const answered = fakeXtreamAnswer({
     url,
     serving,
     lineup,
     open,
     tokens,
-    newToken: randomBytes(12).toString('hex'),
+    newToken: randomBytes(12).toString("hex"),
     now: new Date(),
   });
 
-  const action = url.searchParams.get('action');
+  const action = url.searchParams.get("action");
 
   print(
-    `${request.method ?? 'GET'} ${url.pathname}${action === null ? '' : ` ${action}`} → ${answered.kind === 'refused' ? answered.status.toString() : answered.kind}`,
+    `${request.method ?? "GET"} ${url.pathname}${action === null ? "" : ` ${action}`} → ${answered.kind === "refused" ? answered.status.toString() : answered.kind}`,
   );
 
-  if (answered.kind === 'json' || answered.kind === 'guide' || answered.kind === 'playlist') {
+  if (answered.kind === "json" || answered.kind === "guide" || answered.kind === "playlist") {
     await wait(serving.delayMs);
   }
 
   switch (answered.kind) {
-    case 'json':
-      response.writeHead(200, { 'content-type': 'application/json' });
+    case "json":
+      response.writeHead(200, { "content-type": "application/json" });
       response.end(answered.body);
 
       return;
-    case 'playlist':
-      response.writeHead(200, { 'content-type': 'audio/x-mpegurl' });
+    case "playlist":
+      response.writeHead(200, { "content-type": "audio/x-mpegurl" });
       response.end(answered.body);
 
       return;
-    case 'guide':
+    case "guide":
       await sendGuide(response);
 
       return;
-    case 'redirect':
+    case "redirect":
       tokens.add(answered.token);
 
       for (const oldest of tokens) {
@@ -199,15 +199,15 @@ const answer = async (request: IncomingMessage, response: ServerResponse): Promi
       response.end();
 
       return;
-    case 'logo': {
+    case "logo": {
       const logo = await logoOf(answered.stream);
 
-      response.writeHead(logo === null ? 500 : 200, { 'content-type': 'image/png' });
+      response.writeHead(logo === null ? 500 : 200, { "content-type": "image/png" });
       response.end(logo ?? undefined);
 
       return;
     }
-    case 'stream':
+    case "stream":
       if (answered.token !== null) {
         tokens.delete(answered.token);
       }
@@ -215,7 +215,7 @@ const answer = async (request: IncomingMessage, response: ServerResponse): Promi
       sendChannel(answered.stream, response, answered.catchUp);
 
       return;
-    case 'refused':
+    case "refused":
       response.writeHead(answered.status);
       response.end();
   }
@@ -228,20 +228,20 @@ const server = createServer((request, response) => {
   });
 });
 
-server.on('error', (error: NodeJS.ErrnoException) => {
+server.on("error", (error: NodeJS.ErrnoException) => {
   process.stderr.write(
-    error.code === 'EADDRINUSE'
+    error.code === "EADDRINUSE"
       ? `Something is already listening on port ${serving.port.toString()}. Stop it, or pass --port.\n`
       : `The stand-in provider could not listen: ${error.message}\n`,
   );
   process.exit(1);
 });
 
-server.listen(serving.port, '127.0.0.1', () => {
+server.listen(serving.port, "127.0.0.1", () => {
   print(`A stand-in Xtream provider is listening on ${origin}`);
   print(`  Username ${serving.username}, password ${serving.password}`);
   print(
-    `  ${serving.channels.toString()} channels in ${serving.categories.toString()} categories, ${serving.connections.toString()} streams at once, account ${serving.account}${serving.redirects ? ', streams sent on first' : ''}`,
+    `  ${serving.channels.toString()} channels in ${serving.categories.toString()} categories, ${serving.connections.toString()} streams at once, account ${serving.account}${serving.redirects ? ", streams sent on first" : ""}`,
   );
   print(
     `  Account: ${origin}/player_api.php?username=${serving.username}&password=${serving.password}`,

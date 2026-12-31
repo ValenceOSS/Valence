@@ -1,23 +1,23 @@
-import { StyleSheet, View } from 'react-native';
-import { ChevronRight } from '@keyline-icons/react-native';
-import { marksOf } from '@ValenceClient/profiles/marksOf';
-import { AFace } from '@ValenceMobile/components/AFace/AFace';
-import { AFaceMarks } from '@ValenceMobile/components/AFaceMarks/AFaceMarks';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AProfileRowProps } from './AProfileRow.types';
-import { t } from '@ValenceI18n/t';
+import { StyleSheet, View } from "react-native";
+import { ChevronRight } from "@keyline-icons/react-native";
+import { marksOf } from "@ValenceClient/profiles/marksOf";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
+import { AFaceMarks } from "@ValenceMobile/components/AFaceMarks/AFaceMarks";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AProfileRowProps } from "./AProfileRow.types";
+import { t } from "@ValenceI18n/t";
 
 const FACE = 52;
 
 const styles = StyleSheet.create({
-  face: { borderRadius: FACE / 2, height: FACE, overflow: 'hidden', width: FACE },
+  face: { borderRadius: FACE / 2, height: FACE, overflow: "hidden", width: FACE },
   marked: { height: FACE, width: FACE },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 14,
     minHeight: 76,
     paddingHorizontal: 16,
@@ -39,7 +39,7 @@ const AProfileRow = ({ profile, onPress }: AProfileRowProps) => {
   const colours = useTheColours();
   const marks = [
     ...marksOf(profile),
-    ...(profile.needsAPin === true ? [t('screens.profileFace.pinSetupRequired')] : []),
+    ...(profile.needsAPin === true ? [t("screens.profileFace.pinSetupRequired")] : []),
   ];
 
   return (
@@ -57,7 +57,7 @@ const AProfileRow = ({ profile, onPress }: AProfileRowProps) => {
             {profile.name}
           </Words>
           <Words size="small" tone="muted" lines={1}>
-            {marks.join(' · ')}
+            {marks.join(" · ")}
           </Words>
         </View>
 
@@ -67,6 +67,6 @@ const AProfileRow = ({ profile, onPress }: AProfileRowProps) => {
   );
 };
 
-AProfileRow.displayName = 'AProfileRow';
+AProfileRow.displayName = "AProfileRow";
 
 export { AProfileRow };

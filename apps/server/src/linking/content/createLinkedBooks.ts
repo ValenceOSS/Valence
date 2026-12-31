@@ -1,13 +1,13 @@
-import { boundedAnswer } from '@ValenceServer/linking/boundedAnswer';
-import { cleanBookDocument } from '@ValenceServer/books/cleanBookDocument';
-import { eq } from 'drizzle-orm';
-import { book, bookChapter } from '#dialect/Schema';
-import { BookContentsSchema } from '@ValenceContracts/schemas/Book';
-import { readLinkedAddress } from '@ValenceServer/linking/catalogue/readLinkedAddress';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { BookPageBytes } from '@ValenceServer/books/BookFile';
-import type { BookContents } from '@ValenceContracts/schemas/Book';
-import type { LinkedAsker } from './createLinkedAsker';
+import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
+import { cleanBookDocument } from "@ValenceServer/books/cleanBookDocument";
+import { eq } from "drizzle-orm";
+import { book, bookChapter } from "#dialect/Schema";
+import { BookContentsSchema } from "@ValenceContracts/schemas/Book";
+import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAddress";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { BookPageBytes } from "@ValenceServer/books/BookFile";
+import type { BookContents } from "@ValenceContracts/schemas/Book";
+import type { LinkedAsker } from "./createLinkedAsker";
 
 type ReadsBooks = {
   readPage: (chapterId: string, page: number, width?: number) => Promise<BookPageBytes | null>;
@@ -31,7 +31,7 @@ const PICTURE = /^image\/(jpeg|png|gif|webp|avif|bmp)$/u;
  * @returns The bytes and their type, or nothing where there were none.
  */
 const bytesOf = async (answered: Response | null): Promise<BookPageBytes | null> => {
-  const contentType = answered?.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase();
+  const contentType = answered?.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase();
 
   return answered?.ok === true && contentType !== undefined && PICTURE.test(contentType)
     ? { bytes: new Uint8Array(await boundedAnswer(answered).arrayBuffer()), contentType }
@@ -73,7 +73,7 @@ const createLinkedBooks = <Books extends ReadsBooks>(
         ? local.readPage(chapterId, page, width)
         : bytesOf(
             await asker.askAt(
-              `${linked.path}/pages/${page.toString()}${width === undefined ? '' : `?width=${width.toString()}`}`,
+              `${linked.path}/pages/${page.toString()}${width === undefined ? "" : `?width=${width.toString()}`}`,
             ),
           );
     },
@@ -103,9 +103,9 @@ const createLinkedBooks = <Books extends ReadsBooks>(
 
       const answered = await asker.askAt(`${linked.path}/document?part=${part.toString()}`);
       const remote = readLinkedAddress(linked.path)?.route;
-      const here = addressFor('').replace(/\/resource\?href=$/u, '');
+      const here = addressFor("").replace(/\/resource\?href=$/u, "");
 
-      const ours = addressFor('');
+      const ours = addressFor("");
 
       return answered?.ok === true && remote !== undefined
         ? cleanBookDocument(

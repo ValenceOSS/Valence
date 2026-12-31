@@ -1,5 +1,5 @@
-import { searchRankOf } from '@ValenceCore/functions/searchRankOf';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { searchRankOf } from "@ValenceCore/functions/searchRankOf";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**
  * Orders what a search found across several libraries by how well each title answers it, so a show

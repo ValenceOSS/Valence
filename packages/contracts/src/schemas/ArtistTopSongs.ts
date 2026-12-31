@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { MusicTrackSchema } from './Music';
+import { z } from "zod";
+import { MusicTrackSchema } from "./Music";
 
 const ArtistTopSongSchema = z.object({
   title: z.string(),

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const CataloguePersonSchema = z.object({
   personId: z.number().int().positive(),

@@ -1,5 +1,5 @@
-import type { RefusalBody } from './RefusalBody';
-import type { Message } from './MessageSchema';
+import type { RefusalBody } from "./RefusalBody";
+import type { Message } from "./MessageSchema";
 
 /**
  * The body a server answers with when it refuses for a reason it already holds as a message,

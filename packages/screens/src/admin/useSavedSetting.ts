@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { tellOutcome } from '@ValenceScreens/admin/tellOutcome';
-import type { SavedSettingOptions } from './SavedSettingOptions';
+import { useEffect, useRef, useState } from "react";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
+import type { SavedSettingOptions } from "./SavedSettingOptions";
 
 /**
  * Holds one setting that saves as it changes: the change shows at once, is saved, and is answered

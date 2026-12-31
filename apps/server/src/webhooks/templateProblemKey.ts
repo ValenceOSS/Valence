@@ -1,5 +1,5 @@
-import type { StringKey } from '@ValenceI18n/StringKey';
-import type { TemplateProblem } from '@ValenceContracts/functions/renderWebhookTemplate';
+import type { StringKey } from "@ValenceI18n/StringKey";
+import type { TemplateProblem } from "@ValenceContracts/functions/renderWebhookTemplate";
 
 /**
  * Names the string that says why a Custom webhook's template could not be filled, for a delivery's
@@ -9,8 +9,8 @@ import type { TemplateProblem } from '@ValenceContracts/functions/renderWebhookT
  * @returns The string's key.
  */
 const templateProblemKey = (problem: TemplateProblem): StringKey =>
-  problem.kind === 'formNotAnObject'
-    ? 'error.webhook.aFormTemplateIsAnObjectOfFields'
-    : 'error.webhook.theMessageTemplateIsNotValidJson';
+  problem.kind === "formNotAnObject"
+    ? "error.webhook.aFormTemplateIsAnObjectOfFields"
+    : "error.webhook.theMessageTemplateIsNotValidJson";
 
 export { templateProblemKey };

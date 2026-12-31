@@ -11,15 +11,15 @@ const GUARDED = /^'[=+\-@\t\r]/u;
 const rowsOfCsv = (text: string): string[][] => {
   const rows: string[][] = [];
   let row: string[] = [];
-  let cell = '';
+  let cell = "";
   let isQuoted = false;
   const keep = () => {
     row.push(GUARDED.test(cell) ? cell.slice(1) : cell);
-    cell = '';
+    cell = "";
   };
 
   for (let at = 0; at < text.length; at += 1) {
-    const letter = text[at] ?? '';
+    const letter = text[at] ?? "";
 
     if (isQuoted) {
       if (letter === '"' && text[at + 1] === '"') {
@@ -30,12 +30,12 @@ const rowsOfCsv = (text: string): string[][] => {
       } else {
         cell += letter;
       }
-    } else if (letter === '"' && cell === '') {
+    } else if (letter === '"' && cell === "") {
       isQuoted = true;
-    } else if (letter === ',') {
+    } else if (letter === ",") {
       keep();
-    } else if (letter === '\n' || letter === '\r') {
-      if (letter === '\r' && text[at + 1] === '\n') {
+    } else if (letter === "\n" || letter === "\r") {
+      if (letter === "\r" && text[at + 1] === "\n") {
         at += 1;
       }
 
@@ -47,12 +47,12 @@ const rowsOfCsv = (text: string): string[][] => {
     }
   }
 
-  if (cell !== '' || row.length > 0) {
+  if (cell !== "" || row.length > 0) {
     keep();
     rows.push(row);
   }
 
-  return rows.filter((one) => one.some((value) => value !== ''));
+  return rows.filter((one) => one.some((value) => value !== ""));
 };
 
 export { rowsOfCsv };

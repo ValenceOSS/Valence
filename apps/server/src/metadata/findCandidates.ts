@@ -1,16 +1,16 @@
-import { readCatalogueReference } from '@ValenceCore/functions/readCatalogueReference';
+import { readCatalogueReference } from "@ValenceCore/functions/readCatalogueReference";
 import type {
   CatalogueDescription,
   CatalogueMatch,
   CataloguePaged,
   CatalogueSearching,
-} from '@ValenceServer/library/MetadataProvider';
+} from "@ValenceServer/library/MetadataProvider";
 
 type CandidateSources = {
   searchPages: (searching: CatalogueSearching) => Promise<CataloguePaged>;
-  describeTitle: (externalId: string, kind: 'tv' | 'movie') => Promise<CatalogueDescription | null>;
-  findByImdbId: (imdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
-  findByTvdbId?: (tvdbId: string, kind: 'tv' | 'movie') => Promise<string | null>;
+  describeTitle: (externalId: string, kind: "tv" | "movie") => Promise<CatalogueDescription | null>;
+  findByImdbId: (imdbId: string, kind: "tv" | "movie") => Promise<string | null>;
+  findByTvdbId?: (tvdbId: string, kind: "tv" | "movie") => Promise<string | null>;
 };
 
 type Candidates = { matches: CatalogueMatch[]; hasMore: boolean; total: number };
@@ -76,9 +76,9 @@ const findCandidates = async (
   const search = (words: string) => sources.searchPages({ ...asked, query: words });
   const first = await search(query);
   const other = AMPERSAND.test(query)
-    ? query.replaceAll(new RegExp(AMPERSAND, 'gu'), ' and ')
+    ? query.replaceAll(new RegExp(AMPERSAND, "gu"), " and ")
     : SPOKEN_AND.test(query)
-      ? query.replaceAll(new RegExp(SPOKEN_AND, 'giu'), ' & ')
+      ? query.replaceAll(new RegExp(SPOKEN_AND, "giu"), " & ")
       : null;
   const paged = first.matches.length === 0 && other !== null ? await search(other) : first;
   const found = paged.matches.filter((match) => match.externalId !== id || match.kind !== kind);

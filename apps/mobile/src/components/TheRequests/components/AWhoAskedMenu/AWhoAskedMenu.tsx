@@ -1,13 +1,13 @@
-import { StyleSheet, View } from 'react-native';
-import { ListFilter } from '@keyline-icons/react-native';
-import { AMenu } from '@ValenceMobile/components/AMenu/AMenu';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import type { AWhoAskedMenuProps } from './AWhoAskedMenu.types';
-import { t } from '@ValenceI18n/t';
+import { StyleSheet, View } from "react-native";
+import { ListFilter } from "@keyline-icons/react-native";
+import { AMenu } from "@ValenceMobile/components/AMenu/AMenu";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import type { AWhoAskedMenuProps } from "./AWhoAskedMenu.types";
+import { t } from "@ValenceI18n/t";
 
-const EVERYONE = 'everyone';
+const EVERYONE = "everyone";
 
-const styles = StyleSheet.create({ filter: { alignItems: 'center' } });
+const styles = StyleSheet.create({ filter: { alignItems: "center" } });
 
 /**
  * A pill saying whose requests are shown, dropping the phone's own menu of everybody who asked for
@@ -22,13 +22,13 @@ const AWhoAskedMenu = ({ people, chosen, onChoose }: AWhoAskedMenuProps) =>
   people.length < 2 ? null : (
     <View style={styles.filter}>
       <AMenu
-        label={t('phone.theRequests.showRequestsFrom')}
-        title={t('phone.theRequests.showRequestsFrom')}
+        label={t("phone.theRequests.showRequestsFrom")}
+        title={t("phone.theRequests.showRequestsFrom")}
         items={[
           {
             id: EVERYONE,
-            label: t('common.everyone'),
-            symbol: 'person.2',
+            label: t("common.everyone"),
+            symbol: "person.2",
             isChosen: chosen === null,
             onChoose: () => {
               onChoose(null);
@@ -37,7 +37,7 @@ const AWhoAskedMenu = ({ people, chosen, onChoose }: AWhoAskedMenuProps) =>
           ...people.map(([id, { name, face }], at) => ({
             id,
             label: name,
-            symbol: 'person.crop.circle' as const,
+            symbol: "person.crop.circle" as const,
             ...(face === null ? {} : { picture: face }),
             isChosen: chosen?.[0] === id,
             startsAGroup: at === 0,
@@ -48,12 +48,12 @@ const AWhoAskedMenu = ({ people, chosen, onChoose }: AWhoAskedMenuProps) =>
         ]}
       >
         <Button tone="ghost" icon={ListFilter}>
-          {chosen === null ? t('common.everyone') : chosen[1].name}
+          {chosen === null ? t("common.everyone") : chosen[1].name}
         </Button>
       </AMenu>
     </View>
   );
 
-AWhoAskedMenu.displayName = 'AWhoAskedMenu';
+AWhoAskedMenu.displayName = "AWhoAskedMenu";
 
 export { AWhoAskedMenu };

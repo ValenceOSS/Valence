@@ -1,8 +1,8 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { KEPT_PLUGIN_THEME_KEY } from '@ValenceClient/plugins/KEPT_PLUGIN_THEME_KEY';
-import { KeptPluginThemeSchema } from '@ValenceClient/plugins/KeptPluginThemeSchema';
-import type { KeptPluginTheme } from '@ValenceClient/plugins/KeptPluginThemeSchema';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { KEPT_PLUGIN_THEME_KEY } from "@ValenceClient/plugins/KEPT_PLUGIN_THEME_KEY";
+import { KeptPluginThemeSchema } from "@ValenceClient/plugins/KeptPluginThemeSchema";
+import type { KeptPluginTheme } from "@ValenceClient/plugins/KeptPluginThemeSchema";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 let lastRead: { raw: string | null; theme: KeptPluginTheme | null } = { raw: null, theme: null };
 
@@ -21,7 +21,7 @@ let lastRead: { raw: string | null; theme: KeptPluginTheme | null } = { raw: nul
  */
 const keptPluginTheme = (
   choice: string | null,
-  store: Pick<DeviceStore, 'read'> = platformInUse().store,
+  store: Pick<DeviceStore, "read"> = platformInUse().store,
 ): KeptPluginTheme | null => {
   if (choice === null) {
     return null;

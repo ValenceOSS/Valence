@@ -1,6 +1,6 @@
-import { UPLOAD_PIECE_BYTES } from '@ValenceContracts/schemas/UploadPieces';
-import { beginUploadSession } from '@ValenceServer/uploads/beginUploadSession';
-import type { UploadSession, UploadSessions } from '@ValenceServer/uploads/UploadSession';
+import { UPLOAD_PIECE_BYTES } from "@ValenceContracts/schemas/UploadPieces";
+import { beginUploadSession } from "@ValenceServer/uploads/beginUploadSession";
+import type { UploadSession, UploadSessions } from "@ValenceServer/uploads/UploadSession";
 
 const LEFT_FOR = 6 * 60 * 60 * 1000;
 

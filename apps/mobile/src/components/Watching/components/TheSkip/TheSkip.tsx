@@ -1,12 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TheSkipProps } from './TheSkip.types';
+import { StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TheSkipProps } from "./TheSkip.types";
 
-const OVER_THE_PICTURE = '#ffffff';
+const OVER_THE_PICTURE = "#ffffff";
 
-const BEHIND_IT = 'rgba(20, 20, 20, 0.82)';
+const BEHIND_IT = "rgba(20, 20, 20, 0.82)";
 
 const EDGE = 24;
 
@@ -14,13 +14,13 @@ const styles = StyleSheet.create({
   said: { color: OVER_THE_PICTURE, fontSize: 14, fontFamily: FONTS.sans.semibold },
   sitting: {
     backgroundColor: BEHIND_IT,
-    borderColor: 'rgba(255, 255, 255, 0.25)',
+    borderColor: "rgba(255, 255, 255, 0.25)",
     borderRadius: 8,
     borderWidth: 1,
     paddingHorizontal: 18,
     paddingVertical: 11,
   },
-  whole: { bottom: 0, position: 'absolute', right: 0 },
+  whole: { bottom: 0, position: "absolute", right: 0 },
 });
 
 /**
@@ -64,6 +64,6 @@ const TheSkip = ({ says, onSkip, isInline = false }: TheSkipProps) => {
   );
 };
 
-TheSkip.displayName = 'TheSkip';
+TheSkip.displayName = "TheSkip";
 
 export { TheSkip };

@@ -1,13 +1,13 @@
-import { StyleSheet, View } from 'react-native';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { RING_WIDTH } from '@ValenceMobile/components/AGlassRing/RING_WIDTH';
-import { glassOf } from '@ValenceNative/pictures/glassOf';
-import type { AGlassRingProps } from './AGlassRing.types';
+import { StyleSheet, View } from "react-native";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { RING_WIDTH } from "@ValenceMobile/components/AGlassRing/RING_WIDTH";
+import { glassOf } from "@ValenceNative/pictures/glassOf";
+import type { AGlassRingProps } from "./AGlassRing.types";
 
 const styles = StyleSheet.create({
-  disc: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  disc: { alignItems: "center", justifyContent: "center", overflow: "hidden" },
   ring: { borderWidth: StyleSheet.hairlineWidth },
 });
 
@@ -55,6 +55,6 @@ const AGlassRing = ({ side, band = RING_WIDTH, discRef, children }: AGlassRingPr
   );
 };
 
-AGlassRing.displayName = 'AGlassRing';
+AGlassRing.displayName = "AGlassRing";
 
 export { AGlassRing };

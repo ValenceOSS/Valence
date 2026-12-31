@@ -1,4 +1,4 @@
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**
  * The person using a plugin's page or panel as their playlists see them: themselves rather than an
@@ -12,10 +12,10 @@ const asPersonLooking = (
   person: { accountId: string; profileId: string },
   reads: Viewer,
 ): Viewer => {
-  const locked = reads.kind === 'account' ? (reads.lockedLibraries ?? []) : [];
+  const locked = reads.kind === "account" ? (reads.lockedLibraries ?? []) : [];
 
   return {
-    kind: 'account',
+    kind: "account",
     accountId: person.accountId,
     profileId: person.profileId,
     isAdministrator: false,

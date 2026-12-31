@@ -1,5 +1,5 @@
-import { LOSSLESS_KBPS_PER_CHANNEL } from '@ValenceCore/functions/audioKbpsOf';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
+import { LOSSLESS_KBPS_PER_CHANNEL } from "@ValenceCore/functions/audioKbpsOf";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 /**
  * Whether a track is stored losslessly, and so is both large and worth compressing.

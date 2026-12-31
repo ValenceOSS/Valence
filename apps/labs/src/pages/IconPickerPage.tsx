@@ -1,19 +1,19 @@
-import { useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { IconPicker } from '@ValenceLabs/core/components/IconPicker/IconPicker';
-import type { PickedIcon } from '@ValenceLabs/core/components/IconPicker/IconPicker.types';
+import { useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { IconPicker } from "@ValenceLabs/core/components/IconPicker/IconPicker";
+import type { PickedIcon } from "@ValenceLabs/core/components/IconPicker/IconPicker.types";
 
-const DEFAULT: PickedIcon = { kind: 'icon', name: 'film', colour: 'var(--color-periwinkle)' };
+const DEFAULT: PickedIcon = { kind: "icon", name: "film", colour: "var(--color-periwinkle)" };
 
 /** A library's name with the icon chosen for it, as on a library's settings. */
 const LibraryMark = () => {
   const [icon, setIcon] = useState<PickedIcon | null>({
-    kind: 'icon',
-    name: 'popcorn',
-    colour: 'var(--color-coral)',
+    kind: "icon",
+    name: "popcorn",
+    colour: "var(--color-coral)",
   });
   return (
     <List>
@@ -22,13 +22,13 @@ const LibraryMark = () => {
           label="Icon for Films"
           value={icon}
           onValueChange={setIcon}
-          keep={{ label: 'Use the default icon', value: DEFAULT }}
+          keep={{ label: "Use the default icon", value: DEFAULT }}
         />
       </ListRow>
     </List>
   );
 };
-LibraryMark.displayName = 'LibraryMark';
+LibraryMark.displayName = "LibraryMark";
 
 const IconPickerPage = () => (
   <Section
@@ -40,6 +40,6 @@ const IconPickerPage = () => (
     </Demo>
   </Section>
 );
-IconPickerPage.displayName = 'IconPickerPage';
+IconPickerPage.displayName = "IconPickerPage";
 
 export { IconPickerPage };

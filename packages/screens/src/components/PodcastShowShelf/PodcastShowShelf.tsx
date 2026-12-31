@@ -1,8 +1,8 @@
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import type { PodcastShowShelfProps } from './PodcastShowShelf.types';
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import type { PodcastShowShelfProps } from "./PodcastShowShelf.types";
 
 /**
  * A row of podcasts, or a grid of them, each its artwork with its name and who makes it, opening
@@ -18,7 +18,7 @@ const PodcastShowShelf = ({
   heading,
   about,
   shows,
-  layout = 'rail',
+  layout = "rail",
   action,
 }: PodcastShowShelfProps) => {
   const { open } = useMusicNavigation();
@@ -34,10 +34,10 @@ const PodcastShowShelf = ({
         tile: (
           <MusicTile
             title={show.title}
-            detail={show.author ?? show.genre ?? ''}
+            detail={show.author ?? show.genre ?? ""}
             artwork={<MusicArtwork src={show.artworkUrl} label={show.title} />}
             onOpen={() => {
-              open({ kind: 'podcast', id: show.key });
+              open({ kind: "podcast", id: show.key });
             }}
           />
         ),
@@ -46,6 +46,6 @@ const PodcastShowShelf = ({
   );
 };
 
-PodcastShowShelf.displayName = 'PodcastShowShelf';
+PodcastShowShelf.displayName = "PodcastShowShelf";
 
 export { PodcastShowShelf };

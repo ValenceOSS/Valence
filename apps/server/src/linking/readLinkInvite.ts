@@ -1,5 +1,5 @@
-import { InviteContentsSchema, LINK_INVITE_PREFIX } from '@ValenceContracts/schemas/LinkedServer';
-import type { InviteContents } from '@ValenceContracts/schemas/LinkedServer';
+import { InviteContentsSchema, LINK_INVITE_PREFIX } from "@ValenceContracts/schemas/LinkedServer";
+import type { InviteContents } from "@ValenceContracts/schemas/LinkedServer";
 
 /**
  * Reads an invite another server's admin pasted, refusing anything that is not one.
@@ -17,7 +17,7 @@ const readLinkInvite = (invite: string): InviteContents | null => {
   try {
     const read = InviteContentsSchema.safeParse(
       JSON.parse(
-        Buffer.from(trimmed.slice(LINK_INVITE_PREFIX.length), 'base64url').toString('utf8'),
+        Buffer.from(trimmed.slice(LINK_INVITE_PREFIX.length), "base64url").toString("utf8"),
       ),
     );
 

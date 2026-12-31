@@ -1,4 +1,4 @@
-import type { SourceFetch } from './createSourceCaller';
+import type { SourceFetch } from "./createSourceCaller";
 
 type FakeAsked = {
   method: string;
@@ -30,10 +30,10 @@ const aFakeSourceFetch = (answer: (asked: FakeAsked) => FakeAnswer | null) => {
 
     return Promise.resolve(
       found === null
-        ? new Response('', { status: 404 })
+        ? new Response("", { status: 404 })
         : new Response(found.body, {
             status: found.status ?? 200,
-            headers: { 'content-type': found.contentType ?? 'application/json' },
+            headers: { "content-type": found.contentType ?? "application/json" },
           }),
     );
   };

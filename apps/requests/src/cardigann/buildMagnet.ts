@@ -1,10 +1,10 @@
 const PUBLIC_TRACKERS: readonly string[] = [
-  'udp://tracker.opentrackr.org:1337/announce',
-  'udp://open.stealth.si:80/announce',
-  'udp://tracker.torrent.eu.org:451/announce',
-  'udp://exodus.desync.com:6969/announce',
-  'udp://explodie.org:6969/announce',
-  'udp://open.demonii.com:1337/announce',
+  "udp://tracker.opentrackr.org:1337/announce",
+  "udp://open.stealth.si:80/announce",
+  "udp://tracker.torrent.eu.org:451/announce",
+  "udp://exodus.desync.com:6969/announce",
+  "udp://explodie.org:6969/announce",
+  "udp://open.demonii.com:1337/announce",
 ];
 
 /**
@@ -18,6 +18,6 @@ const PUBLIC_TRACKERS: readonly string[] = [
 const buildMagnet = (infoHash: string, title: string): string =>
   `magnet:?xt=urn:btih:${infoHash}&dn=${encodeURIComponent(title)}${PUBLIC_TRACKERS.map(
     (tracker) => `&tr=${encodeURIComponent(tracker)}`,
-  ).join('')}`;
+  ).join("")}`;
 
 export { buildMagnet };

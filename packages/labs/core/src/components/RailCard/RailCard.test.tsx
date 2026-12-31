@@ -1,7 +1,7 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { RailCard } from './RailCard';
-import { useRailCardClose } from './useRailCardClose';
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { RailCard } from "./RailCard";
+import { useRailCardClose } from "./useRailCardClose";
 
 const Done = () => {
   const close = useRailCardClose();
@@ -14,7 +14,7 @@ const Done = () => {
 };
 
 const media = (matching: string[]) =>
-  vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
+  vi.spyOn(window, "matchMedia").mockImplementation((query: string) => ({
     matches: matching.some((part) => query.includes(part)),
     media: query,
     onchange: null,
@@ -27,10 +27,10 @@ const media = (matching: string[]) =>
 
 const placeCardsAt = (left: number, top = 100) =>
   vi
-    .spyOn(Element.prototype, 'getBoundingClientRect')
+    .spyOn(Element.prototype, "getBoundingClientRect")
     .mockReturnValue(DOMRect.fromRect({ x: left, y: top, width: 160, height: 240 }));
 
-const card = (name = 'Heat', grows = true) => (
+const card = (name = "Heat", grows = true) => (
   <RailCard
     picture={`/${name}.jpg`}
     details={<p>{name} details</p>}
@@ -41,8 +41,8 @@ const card = (name = 'Heat', grows = true) => (
   </RailCard>
 );
 
-const rest = async (name = 'Heat', wait = 200) => {
-  fireEvent.pointerEnter(screen.getByText(name).parentElement!, { pointerType: 'mouse' });
+const rest = async (name = "Heat", wait = 200) => {
+  fireEvent.pointerEnter(screen.getByText(name).parentElement!, { pointerType: "mouse" });
   await act(async () => {
     await vi.advanceTimersByTimeAsync(wait);
   });
@@ -55,7 +55,7 @@ const settle = async () => {
   });
 };
 
-describe('RailCard', () => {
+describe("RailCard", () => {
   beforeEach(() => {
     vi.useFakeTimers();
   });
@@ -66,39 +66,39 @@ describe('RailCard', () => {
     vi.restoreAllMocks();
   });
 
-  it('shows what it is and keeps its details for when it rises', () => {
+  it("shows what it is and keeps its details for when it rises", () => {
     render(card());
-    expect(screen.getByText('Heat')).toBeInTheDocument();
-    expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+    expect(screen.getByText("Heat")).toBeInTheDocument();
+    expect(screen.queryByText("Heat details")).not.toBeInTheDocument();
   });
 
-  it('opens out when a mouse rests on it and folds away on Escape', async () => {
-    media(['pointer: fine']);
+  it("opens out when a mouse rests on it and folds away on Escape", async () => {
+    media(["pointer: fine"]);
     placeCardsAt(100);
     render(card());
     await rest();
-    expect(screen.getByText('Heat details')).toBeInTheDocument();
-    expect(screen.getByText('Play Heat')).toBeInTheDocument();
-    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.getByText("Heat details")).toBeInTheDocument();
+    expect(screen.getByText("Play Heat")).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "Escape" });
     await settle();
-    expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+    expect(screen.queryByText("Heat details")).not.toBeInTheDocument();
   });
 
-  it('lays a preview over its opened picture', async () => {
-    media(['pointer: fine']);
+  it("lays a preview over its opened picture", async () => {
+    media(["pointer: fine"]);
     placeCardsAt(100);
     render(
       <RailCard picture="/Heat.jpg" details={<p>Heat details</p>} preview={<p>Heat trailer</p>}>
         <span data-rest="">Heat</span>
       </RailCard>,
     );
-    expect(screen.queryByText('Heat trailer')).not.toBeInTheDocument();
+    expect(screen.queryByText("Heat trailer")).not.toBeInTheDocument();
     await rest();
-    expect(screen.getByText('Heat trailer')).toBeInTheDocument();
+    expect(screen.getByText("Heat trailer")).toBeInTheDocument();
   });
 
-  it('opens what it stands for from anywhere on the opened card', async () => {
-    media(['pointer: fine']);
+  it("opens what it stands for from anywhere on the opened card", async () => {
+    media(["pointer: fine"]);
     placeCardsAt(100);
     const onPress = vi.fn();
     render(
@@ -112,12 +112,12 @@ describe('RailCard', () => {
       </RailCard>,
     );
     await rest();
-    fireEvent.click(screen.getByRole('button', { name: 'More about Heat' }));
+    fireEvent.click(screen.getByRole("button", { name: "More about Heat" }));
     expect(onPress).toHaveBeenCalledOnce();
   });
 
-  it('lets its details fold it away, as after a choice that takes the card off the row', async () => {
-    media(['pointer: fine']);
+  it("lets its details fold it away, as after a choice that takes the card off the row", async () => {
+    media(["pointer: fine"]);
     placeCardsAt(100);
     render(
       <RailCard picture="/Heat.jpg" details={<Done />}>
@@ -125,105 +125,105 @@ describe('RailCard', () => {
       </RailCard>,
     );
     await rest();
-    fireEvent.click(screen.getByRole('button', { name: 'Done with Heat' }));
+    fireEvent.click(screen.getByRole("button", { name: "Done with Heat" }));
     await settle();
-    expect(screen.queryByRole('button', { name: 'Done with Heat' })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Done with Heat" })).not.toBeInTheDocument();
   });
 
-  it('opens and closes at once when less motion is asked for', async () => {
-    media(['pointer: fine', 'reduce']);
+  it("opens and closes at once when less motion is asked for", async () => {
+    media(["pointer: fine", "reduce"]);
     placeCardsAt(100);
     render(card());
     await rest();
-    const details = screen.getByText('Heat details');
+    const details = screen.getByText("Heat details");
     fireEvent.pointerLeave(details.parentElement!.parentElement!);
-    expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+    expect(screen.queryByText("Heat details")).not.toBeInTheDocument();
   });
 
-  it('stays put for touch, a coarse pointer, or when told not to grow', async () => {
+  it("stays put for touch, a coarse pointer, or when told not to grow", async () => {
     media([]);
     placeCardsAt(100);
     const { rerender } = render(card());
-    fireEvent.pointerEnter(screen.getByText('Heat').parentElement!, { pointerType: 'touch' });
+    fireEvent.pointerEnter(screen.getByText("Heat").parentElement!, { pointerType: "touch" });
     await rest();
-    expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+    expect(screen.queryByText("Heat details")).not.toBeInTheDocument();
     vi.restoreAllMocks();
-    media(['pointer: fine']);
+    media(["pointer: fine"]);
     placeCardsAt(100);
-    rerender(card('Heat', false));
+    rerender(card("Heat", false));
     await rest();
-    expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+    expect(screen.queryByText("Heat details")).not.toBeInTheDocument();
   });
 
-  it('does not open a card that is mostly off the screen', async () => {
-    media(['pointer: fine']);
+  it("does not open a card that is mostly off the screen", async () => {
+    media(["pointer: fine"]);
     placeCardsAt(-150);
     render(card());
     await rest();
-    expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+    expect(screen.queryByText("Heat details")).not.toBeInTheDocument();
   });
 
-  it('stays open while one of its menus is open, then closes once it shuts', async () => {
-    media(['pointer: fine', 'reduce']);
+  it("stays open while one of its menus is open, then closes once it shuts", async () => {
+    media(["pointer: fine", "reduce"]);
     placeCardsAt(100);
     render(card());
     await rest();
-    const menu = document.createElement('div');
-    menu.className = 'dd-popup';
+    const menu = document.createElement("div");
+    menu.className = "dd-popup";
     document.body.append(menu);
-    const panel = screen.getByText('Heat details').parentElement!.parentElement!;
+    const panel = screen.getByText("Heat details").parentElement!.parentElement!;
     fireEvent.pointerLeave(panel);
-    fireEvent.keyDown(window, { key: 'Escape' });
+    fireEvent.keyDown(window, { key: "Escape" });
     fireEvent.pointerMove(window);
-    expect(screen.getByText('Heat details')).toBeInTheDocument();
+    expect(screen.getByText("Heat details")).toBeInTheDocument();
     menu.remove();
     fireEvent.pointerMove(window);
-    expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+    expect(screen.queryByText("Heat details")).not.toBeInTheDocument();
   });
 
-  it('lets one card open at a time, the next waiting its turn', async () => {
-    media(['pointer: fine', 'reduce']);
+  it("lets one card open at a time, the next waiting its turn", async () => {
+    media(["pointer: fine", "reduce"]);
     placeCardsAt(100);
     render(
       <>
-        {card('Heat')}
-        {card('Alien')}
+        {card("Heat")}
+        {card("Alien")}
       </>,
     );
-    await rest('Heat');
-    const alien = screen.getByText('Alien').parentElement!;
-    vi.spyOn(alien, 'matches').mockImplementation((selector) => selector === ':hover');
-    await rest('Alien');
-    expect(screen.queryByText('Alien details')).not.toBeInTheDocument();
-    fireEvent.pointerMove(alien, { pointerType: 'mouse' });
-    fireEvent.pointerLeave(screen.getByText('Heat details').parentElement!.parentElement!);
+    await rest("Heat");
+    const alien = screen.getByText("Alien").parentElement!;
+    vi.spyOn(alien, "matches").mockImplementation((selector) => selector === ":hover");
+    await rest("Alien");
+    expect(screen.queryByText("Alien details")).not.toBeInTheDocument();
+    fireEvent.pointerMove(alien, { pointerType: "mouse" });
+    fireEvent.pointerLeave(screen.getByText("Heat details").parentElement!.parentElement!);
     await act(async () => {
       await vi.advanceTimersByTimeAsync(300);
     });
-    expect(screen.getByText('Alien details')).toBeInTheDocument();
+    expect(screen.getByText("Alien details")).toBeInTheDocument();
     fireEvent.pointerLeave(alien);
   });
-  it('closes when the page scrolls, and moves its row on a sideways swipe', async () => {
-    media(['pointer: fine']);
+  it("closes when the page scrolls, and moves its row on a sideways swipe", async () => {
+    media(["pointer: fine"]);
     placeCardsAt(100);
     render(
-      <div data-testid="row" style={{ overflowX: 'auto' }}>
+      <div data-testid="row" style={{ overflowX: "auto" }}>
         {card()}
       </div>,
     );
-    const row = screen.getByTestId('row');
-    Object.defineProperty(row, 'scrollWidth', { value: 900 });
-    Object.defineProperty(row, 'clientWidth', { value: 400 });
+    const row = screen.getByTestId("row");
+    Object.defineProperty(row, "scrollWidth", { value: 900 });
+    Object.defineProperty(row, "clientWidth", { value: 400 });
     const scrollBy = vi.fn();
     row.scrollBy = scrollBy;
     await rest();
-    const panel = screen.getByText('Heat details').parentElement!.parentElement!;
+    const panel = screen.getByText("Heat details").parentElement!.parentElement!;
     fireEvent.wheel(panel, { deltaX: 40, deltaY: 2 });
     expect(scrollBy).toHaveBeenCalledWith({ left: 40 });
     fireEvent.wheel(panel, { deltaX: 1, deltaY: 30 });
     expect(scrollBy).toHaveBeenCalledOnce();
     fireEvent.scroll(window);
     await settle();
-    expect(screen.queryByText('Heat details')).not.toBeInTheDocument();
+    expect(screen.queryByText("Heat details")).not.toBeInTheDocument();
   });
 });

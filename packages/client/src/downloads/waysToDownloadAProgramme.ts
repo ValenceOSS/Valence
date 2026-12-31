@@ -1,7 +1,7 @@
-import { nameSeason } from '@ValenceClient/library/nameSeason';
-import type { ShowDetail } from '@ValenceContracts/schemas/Show';
-import type { AWayToDownload } from './waysToDownloadAProgramme.types';
-import { t } from '@ValenceI18n/t';
+import { nameSeason } from "@ValenceClient/library/nameSeason";
+import type { ShowDetail } from "@ValenceContracts/schemas/Show";
+import type { AWayToDownload } from "./waysToDownloadAProgramme.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What somebody can download of a programme, as every client offers it: the season they are
@@ -16,7 +16,7 @@ import { t } from '@ValenceI18n/t';
  * @returns The ways, in the order to offer them.
  */
 const waysToDownloadAProgramme = (
-  show: Pick<ShowDetail, 'seasons'>,
+  show: Pick<ShowDetail, "seasons">,
   showing: number | null,
 ): AWayToDownload[] => {
   const every = show.seasons.flatMap((season) => season.episodes);
@@ -28,17 +28,17 @@ const waysToDownloadAProgramme = (
       ? []
       : [
           {
-            kind: 'these' as const,
-            label: `${nameSeason(onScreen.seasonNumber)} · ${t('common.count.episodes', { count: onScreen.episodes.length })}`,
+            kind: "these" as const,
+            label: `${nameSeason(onScreen.seasonNumber)} · ${t("common.count.episodes", { count: onScreen.episodes.length })}`,
             mediaIds: onScreen.episodes.map((episode) => episode.id),
           },
         ]),
     {
-      kind: 'these',
-      label: `${isOneSeason ? t('client.downloads.waysToDownloadAProgramme.everyEpisode') : t('common.everySeason')} · ${t('common.count.episodes', { count: every.length })}`,
+      kind: "these",
+      label: `${isOneSeason ? t("client.downloads.waysToDownloadAProgramme.everyEpisode") : t("common.everySeason")} · ${t("common.count.episodes", { count: every.length })}`,
       mediaIds: undefined,
     },
-    { kind: 'choose', label: t('client.downloads.waysToDownloadAProgramme.chooseEpisodes') },
+    { kind: "choose", label: t("client.downloads.waysToDownloadAProgramme.chooseEpisodes") },
   ];
 };
 

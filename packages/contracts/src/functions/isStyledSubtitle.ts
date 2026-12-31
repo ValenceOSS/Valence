@@ -1,4 +1,4 @@
-const STYLED_FORMATS: ReadonlySet<string> = new Set(['ass', 'ssa']);
+const STYLED_FORMATS: ReadonlySet<string> = new Set(["ass", "ssa"]);
 
 /**
  * Whether a subtitle track is a script that says where its lines go and what they are dressed in,

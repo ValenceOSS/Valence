@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { StillWatchingProps } from './StillWatching.types';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { StillWatchingProps } from "./StillWatching.types";
+import { t } from "@ValenceI18n/t";
 
 const A_SECOND = 1000;
 
@@ -42,28 +42,28 @@ const StillWatching = ({ upNext, secondsToAnswer, onCarryOn, onStop }: StillWatc
 
   return (
     <Screen centres>
-      <Words size="title">{t('common.areYouStillWatching')}</Words>
+      <Words size="title">{t("common.areYouStillWatching")}</Words>
 
-      <Words>{t('phone.stillWatching.upNextIsUpNextNothingWill', { upNext })}</Words>
+      <Words>{t("phone.stillWatching.upNextIsUpNextNothingWill", { upNext })}</Words>
 
       <Words size="small" tone="muted">
         {left <= 0
-          ? t('common.stopping')
-          : t('common.stoppingInValueSeconds', {
+          ? t("common.stopping")
+          : t("common.stoppingInValueSeconds", {
               value: Math.max(0, left).toString(),
               count: left,
             })}
       </Words>
 
-      <Button onPress={onCarryOn}>{t('common.stillWatching')}</Button>
+      <Button onPress={onCarryOn}>{t("common.stillWatching")}</Button>
 
       <Button tone="quiet" onPress={onStop}>
-        {t('common.stop')}
+        {t("common.stop")}
       </Button>
     </Screen>
   );
 };
 
-StillWatching.displayName = 'StillWatching';
+StillWatching.displayName = "StillWatching";
 
 export { StillWatching };

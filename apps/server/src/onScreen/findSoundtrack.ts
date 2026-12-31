@@ -1,15 +1,15 @@
-import { z } from 'zod';
-import { webNameKey } from '@ValenceServer/music/web/webNameKey';
-import { isDeezerPreview } from '@ValenceServer/music/web/deezer/isDeezerPreview';
-import { isSoundtrackOf } from './isSoundtrackOf';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import { webNameKey } from "@ValenceServer/music/web/webNameKey";
+import { isDeezerPreview } from "@ValenceServer/music/web/deezer/isDeezerPreview";
+import { isSoundtrackOf } from "./isSoundtrackOf";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_ALBUMS = 4;
 
 const MOST_SONGS = 60;
 
 const AlbumsSchema = z.object({
-  data: z.array(z.object({ id: z.number().int().positive(), title: z.string().catch('') })),
+  data: z.array(z.object({ id: z.number().int().positive(), title: z.string().catch("") })),
 });
 
 const TracksSchema = z.object({
@@ -18,7 +18,7 @@ const TracksSchema = z.object({
       id: z.number().int().positive(),
       title: z.string(),
       artist: z.object({ name: z.string() }),
-      preview: z.string().catch(''),
+      preview: z.string().catch(""),
     }),
   ),
 });

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const PodcastShowSchema = z.object({
   key: z.string().min(1).max(255),

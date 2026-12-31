@@ -1,4 +1,4 @@
-import type { JobRunFilter, JobRunStatus } from '@ValenceContracts/schemas/JobRun';
+import type { JobRunFilter, JobRunStatus } from "@ValenceContracts/schemas/JobRun";
 
 /**
  * Turns a status chosen on the jobs page into what the run history is asked for. Done means done
@@ -13,10 +13,10 @@ const queryOfRunFilter = (
 ): { status: JobRunStatus | null; hasIssues: boolean | null } =>
   filter === undefined
     ? { status: null, hasIssues: null }
-    : filter === 'completed'
-      ? { status: 'completed', hasIssues: false }
-      : filter === 'withIssues'
-        ? { status: 'completed', hasIssues: true }
+    : filter === "completed"
+      ? { status: "completed", hasIssues: false }
+      : filter === "withIssues"
+        ? { status: "completed", hasIssues: true }
         : { status: filter, hasIssues: null };
 
 export { queryOfRunFilter };

@@ -1,4 +1,4 @@
-import type { InstalledRecord } from '@ValenceServer/plugins/store/PluginStore';
+import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
 
 /**
  * Whether a plugin may serve a child's profile: only one whose manifest says it is suitable for
@@ -9,7 +9,7 @@ import type { InstalledRecord } from '@ValenceServer/plugins/store/PluginStore';
  * @returns Whether it may.
  */
 const mayServeChild = (
-  plugin: Pick<InstalledRecord, 'id' | 'manifest'>,
+  plugin: Pick<InstalledRecord, "id" | "manifest">,
   keptAway: readonly string[],
 ): boolean => plugin.manifest.suitableForChildren === true && !keptAway.includes(plugin.id);
 

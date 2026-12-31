@@ -1,43 +1,43 @@
-import type { MotionProps, Transition, Variants } from 'motion/react';
+import type { MotionProps, Transition, Variants } from "motion/react";
 
 const easeOut: [number, number, number, number] = [0.23, 1, 0.32, 1];
 
 const spring: Transition = {
-  type: 'spring',
+  type: "spring",
   stiffness: 320,
   damping: 34,
   mass: 0.9,
 };
 
 const heavySpring: Transition = {
-  type: 'spring',
+  type: "spring",
   stiffness: 180,
   damping: 30,
   mass: 1.1,
 };
 
 const liquidSpring: Transition = {
-  type: 'spring',
+  type: "spring",
   stiffness: 380,
   damping: 34,
   mass: 1,
 };
 
 const bounceSpring: Transition = {
-  type: 'spring',
+  type: "spring",
   stiffness: 420,
   damping: 22,
   mass: 0.8,
 };
 
 const popSpring: Transition = {
-  type: 'spring',
+  type: "spring",
   stiffness: 420,
   damping: 18,
 };
 
 const openSpring: Transition = {
-  type: 'spring',
+  type: "spring",
   stiffness: 260,
   damping: 24,
   restDelta: 0.5,
@@ -45,7 +45,7 @@ const openSpring: Transition = {
 };
 
 const letterSpring: Transition = {
-  type: 'spring',
+  type: "spring",
   stiffness: 380,
   damping: 22,
 };
@@ -59,7 +59,7 @@ const settleTween: Transition = {
   ease: [0.2, 0, 0, 1],
 };
 
-const stillTransition: Transition = { duration: 0.18, ease: 'easeOut' };
+const stillTransition: Transition = { duration: 0.18, ease: "easeOut" };
 
 const RISE = 18;
 
@@ -109,17 +109,17 @@ const revealVariants = (prefersReducedMotion: boolean | null): Variants =>
  */
 const revealTransition = (
   prefersReducedMotion: boolean | null,
-  weight: 'light' | 'heavy' | 'bouncy' = 'light',
+  weight: "light" | "heavy" | "bouncy" = "light",
 ): Transition => {
   if (prefersReducedMotion === true) {
     return stillTransition;
   }
 
-  if (weight === 'bouncy') {
+  if (weight === "bouncy") {
     return bounceSpring;
   }
 
-  return weight === 'heavy' ? heavySpring : spring;
+  return weight === "heavy" ? heavySpring : spring;
 };
 
 const STAGGER_STEP = 0.045;
@@ -185,7 +185,7 @@ const revealItemVariants = (prefersReducedMotion: boolean | null): Variants => (
 const letterArrival = (
   delay: number,
   isStill: boolean,
-): Pick<MotionProps, 'initial' | 'animate' | 'transition'> =>
+): Pick<MotionProps, "initial" | "animate" | "transition"> =>
   isStill
     ? { initial: false as const, animate: LETTER_REST }
     : {
@@ -207,7 +207,7 @@ const letterArrival = (
 const popArrival = (
   delay: number,
   isStill: boolean,
-): Pick<MotionProps, 'initial' | 'animate' | 'transition'> =>
+): Pick<MotionProps, "initial" | "animate" | "transition"> =>
   isStill
     ? { initial: false as const, animate: POP_REST, transition: { duration: 0 } }
     : {

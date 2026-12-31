@@ -1,9 +1,9 @@
-import { describeLanguage, readLanguage, selectAudioStream } from './describeTrack';
-import { languageInEnglish } from './languageInEnglish';
-import { whySoundIsRefused } from './whySoundIsRefused';
-import { wordsBesideTheFormat } from './wordsBesideTheFormat';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { DeviceProfile } from '@ValenceContracts/schemas/DeviceProfile';
+import { describeLanguage, readLanguage, selectAudioStream } from "./describeTrack";
+import { languageInEnglish } from "./languageInEnglish";
+import { whySoundIsRefused } from "./whySoundIsRefused";
+import { wordsBesideTheFormat } from "./wordsBesideTheFormat";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 const STEREO = 2;
 
@@ -26,10 +26,10 @@ const whatSetsApart = (stream: AudioStream): string => {
   const code = readLanguage(stream.language);
 
   return wordsBesideTheFormat(stream.title, [
-    stream.language ?? '',
-    code ?? '',
-    describeLanguage(stream.language) ?? '',
-    code === null ? '' : (languageInEnglish(code) ?? ''),
+    stream.language ?? "",
+    code ?? "",
+    describeLanguage(stream.language) ?? "",
+    code === null ? "" : (languageInEnglish(code) ?? ""),
   ]);
 };
 

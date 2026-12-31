@@ -1,13 +1,13 @@
-import { Menu } from '@base-ui/react/menu';
-import { useState, type ComponentProps, type ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import { SwitchMark } from '@ValenceLabs/core/components/SwitchMark/SwitchMark';
-import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
-import { dropdownLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownLabelStyles';
+import { Menu } from "@base-ui/react/menu";
+import { useState, type ComponentProps, type ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import { SwitchMark } from "@ValenceLabs/core/components/SwitchMark/SwitchMark";
+import { dropdownItemStyles } from "@ValenceLabs/core/components/Dropdown/dropdownItemStyles";
+import { dropdownLabelStyles } from "@ValenceLabs/core/components/Dropdown/dropdownLabelStyles";
 
 type DropdownSwitchItemProps = Omit<
   ComponentProps<typeof Menu.CheckboxItem>,
-  'className' | 'children'
+  "className" | "children"
 > & { children: ReactNode; icon?: Glyph | undefined };
 
 /** A menu item that turns a setting on or off, showing Switch's own track and knob at its end. */
@@ -38,6 +38,6 @@ const DropdownSwitchItem = ({
     </Menu.CheckboxItem>
   );
 };
-DropdownSwitchItem.displayName = 'DropdownSwitchItem';
+DropdownSwitchItem.displayName = "DropdownSwitchItem";
 
 export { DropdownSwitchItem };

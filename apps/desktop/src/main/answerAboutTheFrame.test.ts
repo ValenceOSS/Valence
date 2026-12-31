@@ -1,13 +1,13 @@
-import { describe, expect, it, vi } from 'vitest';
-import type { WindowFrame } from '@ValenceContracts/schemas/WindowFrame';
-import { answerAboutTheFrame } from './answerAboutTheFrame';
+import { describe, expect, it, vi } from "vitest";
+import type { WindowFrame } from "@ValenceContracts/schemas/WindowFrame";
+import { answerAboutTheFrame } from "./answerAboutTheFrame";
 import {
   CLOSE_THE_WINDOW,
   FRAME_CHANGED,
   MAXIMISE_THE_WINDOW,
   MINIMISE_THE_WINDOW,
   WHAT_THE_FRAME_IS,
-} from './windowChannels';
+} from "./windowChannels";
 
 type Asking = { returnValue: WindowFrame };
 
@@ -53,14 +53,14 @@ const aWindow = (isMaximised = false) => {
   return { window, state, ask, changes };
 };
 
-describe('answerAboutTheFrame', () => {
-  it('says at once whether the window is maximised or full screen', () => {
+describe("answerAboutTheFrame", () => {
+  it("says at once whether the window is maximised or full screen", () => {
     const { ask } = aWindow(true);
 
     expect(ask(WHAT_THE_FRAME_IS)).toEqual({ isMaximised: true, isFullScreen: false });
   });
 
-  it('minimises and closes the window when the page asks', () => {
+  it("minimises and closes the window when the page asks", () => {
     const { window, ask } = aWindow();
 
     ask(MINIMISE_THE_WINDOW);
@@ -69,7 +69,7 @@ describe('answerAboutTheFrame', () => {
     expect([window.minimize.mock.calls.length, window.close.mock.calls.length]).toEqual([1, 1]);
   });
 
-  it('maximises a window that is not, and restores one that is', () => {
+  it("maximises a window that is not, and restores one that is", () => {
     const { window, ask } = aWindow();
 
     ask(MAXIMISE_THE_WINDOW);
@@ -80,17 +80,17 @@ describe('answerAboutTheFrame', () => {
     ]);
   });
 
-  it('tells the page each time the window is maximised, restored, or goes in or out of full screen', () => {
+  it("tells the page each time the window is maximised, restored, or goes in or out of full screen", () => {
     const { window, state, changes } = aWindow();
 
     state.isMaximised = true;
-    changes.get('maximize')?.();
+    changes.get("maximize")?.();
     state.isFullScreen = true;
-    changes.get('enter-full-screen')?.();
+    changes.get("enter-full-screen")?.();
     state.isFullScreen = false;
-    changes.get('leave-full-screen')?.();
+    changes.get("leave-full-screen")?.();
     state.isMaximised = false;
-    changes.get('unmaximize')?.();
+    changes.get("unmaximize")?.();
 
     expect(window.webContents.send.mock.calls).toEqual([
       [FRAME_CHANGED, { isMaximised: true, isFullScreen: false }],

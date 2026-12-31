@@ -1,4 +1,4 @@
-import type { LibraryKind } from '@ValenceContracts/schemas/Library';
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 type TheHiddenKindProps = {
   kind: LibraryKind;

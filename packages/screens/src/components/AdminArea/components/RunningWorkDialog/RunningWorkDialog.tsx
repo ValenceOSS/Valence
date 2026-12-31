@@ -1,24 +1,24 @@
-import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { runQueuedJobNow } from '@ValenceClient/admin/fetchAdmin';
-import { FormattedNumber } from '@ValenceLabs/core/components/FormattedNumber/FormattedNumber';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { ScanProgressBar } from '@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar';
-import { describeQueueKind } from '@ValenceScreens/components/AdminArea/describeQueueKind';
-import { describeJobStatus } from '@ValenceScreens/status/describeJobStatus';
-import { tallyWork } from './tallyWork';
-import type { Job } from '@ValenceClient/admin/fetchAdmin';
-import type { RunningWorkDialogProps } from './RunningWorkDialog.types';
-import { t } from '@ValenceI18n/t';
+import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { runQueuedJobNow } from "@ValenceClient/admin/fetchAdmin";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { ScanProgressBar } from "@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar";
+import { describeQueueKind } from "@ValenceScreens/components/AdminArea/describeQueueKind";
+import { describeJobStatus } from "@ValenceScreens/status/describeJobStatus";
+import { tallyWork } from "./tallyWork";
+import type { Job } from "@ValenceClient/admin/fetchAdmin";
+import type { RunningWorkDialogProps } from "./RunningWorkDialog.types";
+import { t } from "@ValenceI18n/t";
 
-const isActive = (task: Job): boolean => task.state === 'running' || task.state === 'queued';
+const isActive = (task: Job): boolean => task.state === "running" || task.state === "queued";
 
-const ORDER: Readonly<Record<Job['state'], number>> = {
+const ORDER: Readonly<Record<Job["state"], number>> = {
   running: 0,
   queued: 1,
   failed: 2,
@@ -50,23 +50,23 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
         <span className="text-xs text-muted">{describeQueueKind(task.kind)}</span>
       </span>
 
-      {task.state === 'queued' ? (
+      {task.state === "queued" ? (
         <>
           <Button
             variant="ghost"
             size="xs"
-            aria-label={t('screens.adminArea.runningWorkDialog.runSubjectNow', {
+            aria-label={t("screens.adminArea.runningWorkDialog.runSubjectNow", {
               subject: task.subject,
             })}
             onClick={() => {
               void runQueuedJobNow(task.id);
             }}
           >
-            {t('screens.adminArea.runningWorkDialog.runNow')}
+            {t("screens.adminArea.runningWorkDialog.runNow")}
           </Button>
 
           <Badge size="sm" tone="quiet">
-            {t('common.waiting')}
+            {t("common.waiting")}
           </Badge>
         </>
       ) : (
@@ -81,7 +81,7 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
 
   return (
     <Dialog
-      label={t('screens.adminArea.runningWorkDialog.whatTitleIsDoing', { title })}
+      label={t("screens.adminArea.runningWorkDialog.whatTitleIsDoing", { title })}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -89,14 +89,14 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
         }
       }}
     >
-      <DialogHeader close closeLabel={t('common.close')}>
+      <DialogHeader close closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
           {tasks.length === 0 ? (
-            t('screens.adminArea.runningWorkDialog.nothingInTheQueueIsTied')
+            t("screens.adminArea.runningWorkDialog.nothingInTheQueueIsTied")
           ) : (
             <>
-              <FormattedNumber value={running} suffix=" running" /> ·{' '}
+              <FormattedNumber value={running} suffix=" running" /> ·{" "}
               <FormattedNumber value={waiting + notYetQueued} suffix=" waiting" />
             </>
           )}
@@ -122,7 +122,7 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
 
               {entry.isStopping === true ? (
                 <p className="text-xs text-muted">
-                  {t('screens.adminArea.runningWorkDialog.finishingWhatItHasAlreadyStarted')}
+                  {t("screens.adminArea.runningWorkDialog.finishingWhatItHasAlreadyStarted")}
                 </p>
               ) : null}
             </div>
@@ -137,12 +137,12 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
                   <span className="min-w-0 flex-1 text-sm text-muted">
                     <FormattedNumber
                       value={notYetQueued}
-                      suffix={t('screens.adminArea.runningWorkDialog.moreNotStartedYet')}
+                      suffix={t("screens.adminArea.runningWorkDialog.moreNotStartedYet")}
                     />
                   </span>
 
                   <Badge size="sm" tone="quiet">
-                    {t('common.waiting')}
+                    {t("common.waiting")}
                   </Badge>
                 </li>
               )}
@@ -156,6 +156,6 @@ const RunningWorkDialog = ({ title, isOpen, progress, tasks, onClose }: RunningW
   );
 };
 
-RunningWorkDialog.displayName = 'RunningWorkDialog';
+RunningWorkDialog.displayName = "RunningWorkDialog";
 
 export { RunningWorkDialog };

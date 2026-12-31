@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type RadioLook = 'plain' | 'rows' | 'tiles' | 'swatches' | 'cards' | 'pictures';
+type RadioLook = "plain" | "rows" | "tiles" | "swatches" | "cards" | "pictures";
 
 type RadioGroupProps = {
   label?: ReactNode | undefined;
@@ -14,7 +14,7 @@ type RadioGroupProps = {
   required?: boolean | undefined;
   disabled?: boolean | undefined;
   readOnly?: boolean | undefined;
-  size?: 'sm' | 'md' | 'lg' | undefined;
+  size?: "sm" | "md" | "lg" | undefined;
   fill?: boolean | undefined;
   className?: string | undefined;
   children?: ReactNode | undefined;

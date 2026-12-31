@@ -1,9 +1,9 @@
-import { Bell as BellIcon, Film as FilmIcon } from '@keyline-icons/react';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { FeedRow } from '@ValenceLabs/core/components/FeedRow/FeedRow';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { Bell as BellIcon, Film as FilmIcon } from "@keyline-icons/react";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { FeedRow } from "@ValenceLabs/core/components/FeedRow/FeedRow";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const FeedRowPage = () => (
   <Section
@@ -40,6 +40,6 @@ const FeedRowPage = () => (
     </Demo>
   </Section>
 );
-FeedRowPage.displayName = 'FeedRowPage';
+FeedRowPage.displayName = "FeedRowPage";
 
 export { FeedRowPage };

@@ -1,15 +1,15 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createChapterSegmentProvider } from './createChapterSegmentProvider';
-import type { SegmentCandidate } from './SegmentProvider';
+import { describe, expect, it, vi } from "vitest";
+import { createChapterSegmentProvider } from "./createChapterSegmentProvider";
+import type { SegmentCandidate } from "./SegmentProvider";
 
-const aFile = (mediaId: string, chapters: SegmentCandidate['probe']['chapters']) => ({
+const aFile = (mediaId: string, chapters: SegmentCandidate["probe"]["chapters"]) => ({
   mediaId,
   path: `/media/${mediaId}.mkv`,
   durationSeconds: 1440,
   isComplete: false,
   isCreditsComplete: false,
   probe: {
-    container: 'mkv',
+    container: "mkv",
     durationSeconds: 1440,
     bitrateKbps: null,
     video: null,
@@ -19,22 +19,22 @@ const aFile = (mediaId: string, chapters: SegmentCandidate['probe']['chapters'])
   },
 });
 
-describe('createChapterSegmentProvider', () => {
-  it('reads each file’s named chapters on their own, counting each file done', async () => {
+describe("createChapterSegmentProvider", () => {
+  it("reads each file’s named chapters on their own, counting each file done", async () => {
     const done = vi.fn();
     const found = await createChapterSegmentProvider().detect(
       [
-        aFile('named', [
-          { title: 'Intro', startSeconds: 0, endSeconds: 80 },
-          { title: 'Story', startSeconds: 80, endSeconds: 1440 },
+        aFile("named", [
+          { title: "Intro", startSeconds: 0, endSeconds: 80 },
+          { title: "Story", startSeconds: 80, endSeconds: 1440 },
         ]),
-        aFile('unnamed', [{ title: null, startSeconds: 0, endSeconds: 1440 }]),
+        aFile("unnamed", [{ title: null, startSeconds: 0, endSeconds: 1440 }]),
       ],
       done,
     );
 
     expect([...found]).toEqual([
-      ['named', [{ kind: 'intro', startSeconds: 0, endSeconds: 80, source: 'chapter' }]],
+      ["named", [{ kind: "intro", startSeconds: 0, endSeconds: 80, source: "chapter" }]],
     ]);
     expect(done).toHaveBeenCalledTimes(2);
   });

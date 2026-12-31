@@ -1,4 +1,4 @@
-import type { PartyPlayback } from '@ValenceClient/party/PartyPlayback';
+import type { PartyPlayback } from "@ValenceClient/party/PartyPlayback";
 
 /**
  * Whether this player skips intros by itself: where the profile watching chose it, and, in a watch
@@ -13,7 +13,7 @@ const skipsIntrosHere = ({
   party,
 }: {
   isOn: boolean;
-  party: Pick<PartyPlayback, 'isHost'> | null | undefined;
+  party: Pick<PartyPlayback, "isHost"> | null | undefined;
 }): boolean => isOn && (party === null || party === undefined || party.isHost);
 
 export { skipsIntrosHere };

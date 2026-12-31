@@ -1,5 +1,5 @@
-import { ClientGiveUpRulesSchema } from '@ValenceContracts/schemas/GiveUpRules';
-import type { ClientGiveUpRules, GiveUpRules } from '@ValenceContracts/schemas/GiveUpRules';
+import { ClientGiveUpRulesSchema } from "@ValenceContracts/schemas/GiveUpRules";
+import type { ClientGiveUpRules, GiveUpRules } from "@ValenceContracts/schemas/GiveUpRules";
 
 /**
  * A client's own rules with one of them set, or handed back to the default where it is set to

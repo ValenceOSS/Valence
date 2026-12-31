@@ -1,4 +1,4 @@
-import type { WaitOption } from '@ValenceScreens/admin/WaitOption';
+import type { WaitOption } from "@ValenceScreens/admin/WaitOption";
 
 type WaitChoiceProps = {
   label: string;

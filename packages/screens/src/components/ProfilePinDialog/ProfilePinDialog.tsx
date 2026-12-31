@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { useChoosingAPin } from '@ValenceClient/profiles/useChoosingAPin';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { PinField } from '@ValenceLabs/core/components/PinField/PinField';
-import type { ProfilePinDialogProps } from './ProfilePinDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { PinField } from "@ValenceLabs/core/components/PinField/PinField";
+import type { ProfilePinDialogProps } from "./ProfilePinDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Asks for a new PIN for a profile, twice, so a slip of the finger does not lock somebody out, and
@@ -32,7 +32,7 @@ const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDial
     onClose();
   };
 
-  const title = t('screens.householdProfiles.pinForName', { name });
+  const title = t("screens.householdProfiles.pinForName", { name });
 
   return (
     <Dialog
@@ -53,8 +53,8 @@ const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDial
         <PinField
           label={
             choosing.isAgain
-              ? t('screens.whoIsWatching.typeThePinAgain')
-              : t('screens.whoIsWatching.newPin')
+              ? t("screens.whoIsWatching.typeThePinAgain")
+              : t("screens.whoIsWatching.newPin")
           }
           length={PIN_DIGITS}
           choosing
@@ -82,20 +82,20 @@ const ProfilePinDialog = ({ name, why, isOpen, onClose, onSave }: ProfilePinDial
             });
           }}
           {...(choosing.isMismatched
-            ? { error: t('screens.whoIsWatching.thosePinsDoNotMatch') }
+            ? { error: t("screens.whoIsWatching.thosePinsDoNotMatch") }
             : {})}
           wrongs={refusals + choosing.misses}
           disabled={isSaving}
           autoFocus
-          deleteLabel={t('common.delete')}
+          deleteLabel={t("common.delete")}
         />
       </DialogContent>
 
-      <DialogFooter dismiss={{ label: t('common.cancel'), onChoose: close }} />
+      <DialogFooter dismiss={{ label: t("common.cancel"), onChoose: close }} />
     </Dialog>
   );
 };
 
-ProfilePinDialog.displayName = 'ProfilePinDialog';
+ProfilePinDialog.displayName = "ProfilePinDialog";
 
 export { ProfilePinDialog };

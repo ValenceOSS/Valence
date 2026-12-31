@@ -1,11 +1,11 @@
-import { memo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { PlayingBars } from '@ValenceTv/components/PlayingBars/PlayingBars';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { NumberedRowProps } from './NumberedRow.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { memo } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { PlayingBars } from "@ValenceTv/components/PlayingBars/PlayingBars";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { NumberedRowProps } from "./NumberedRow.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**
  * One line in a numbered list of things to hear — a song, a chapter: where it comes in the list,
@@ -89,34 +89,34 @@ const NumberedRowLine = ({
 
 const NumberedRow = memo(NumberedRowLine);
 
-NumberedRow.displayName = 'NumberedRow';
+NumberedRow.displayName = "NumberedRow";
 
 const styles = StyleSheet.create({
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: tokens.space.md,
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
     borderRadius: tokens.radii.lg,
   },
-  focused: { backgroundColor: '#ffffff', borderRadius: tokens.radii.lg },
-  place: { width: 48, alignItems: 'center' },
+  focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.lg },
+  place: { width: 48, alignItems: "center" },
   number: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.body,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
   words: { flex: 2, gap: 2 },
-  title: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: '600' },
+  title: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: "600" },
   detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
   aside: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.small },
   length: {
     fontFamily: FONT_FAMILIES.sans,
     width: 100,
-    textAlign: 'right',
+    textAlign: "right",
     fontSize: tokens.type.small,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
 });
 

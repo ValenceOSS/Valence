@@ -1,9 +1,9 @@
-import type { ComponentProps } from 'react';
-import type { Animated } from 'react-native';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { ComponentProps } from "react";
+import type { Animated } from "react-native";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type AFaceProps = {
-  profile: Pick<ViewerProfile, 'id' | 'updatedAt' | 'avatar' | 'name' | 'colour'> & {
+  profile: Pick<ViewerProfile, "id" | "updatedAt" | "avatar" | "name" | "colour"> & {
     pictureUrl?: string | undefined;
     isKids?: boolean | undefined;
     needsAPin?: boolean | undefined;
@@ -14,7 +14,7 @@ type AFaceProps = {
   isSmall?: boolean;
   side?: number;
   isCarried?: boolean;
-  nameMotion?: ComponentProps<typeof Animated.View>['style'];
+  nameMotion?: ComponentProps<typeof Animated.View>["style"];
   isUnmarked?: boolean;
   showsPin?: boolean;
   isBare?: boolean;

@@ -1,4 +1,4 @@
-import { readPlaybackPreferences } from '@ValenceScreens/playback/playbackPreferences';
+import { readPlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
 
 /**
  * Which description of a stream the player loads: the DASH one where this device asked for DASH and
@@ -12,9 +12,9 @@ import { readPlaybackPreferences } from '@ValenceScreens/playback/playbackPrefer
 const manifestToLoad = (delivery: {
   manifestUrl: string;
   dashUrl: string | null;
-}): { url: string; format: 'hls' | 'dash' } =>
-  readPlaybackPreferences().streamingFormat === 'dash' && delivery.dashUrl !== null
-    ? { url: delivery.dashUrl, format: 'dash' }
-    : { url: delivery.manifestUrl, format: 'hls' };
+}): { url: string; format: "hls" | "dash" } =>
+  readPlaybackPreferences().streamingFormat === "dash" && delivery.dashUrl !== null
+    ? { url: delivery.dashUrl, format: "dash" }
+    : { url: delivery.manifestUrl, format: "hls" };
 
 export { manifestToLoad };

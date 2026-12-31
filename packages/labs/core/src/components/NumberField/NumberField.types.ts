@@ -14,7 +14,7 @@ type NumberFieldProps = {
   presets?: readonly NumberPreset[] | undefined;
   lessLabel?: string | undefined;
   moreLabel?: string | undefined;
-  size?: 'md' | 'lg' | undefined;
+  size?: "md" | "lg" | undefined;
   className?: string | undefined;
 };
 

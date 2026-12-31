@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type StatTileDirection = 'up' | 'down';
+type StatTileDirection = "up" | "down";
 
 type StatTileTrend = {
   direction: StatTileDirection;

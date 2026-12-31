@@ -1,16 +1,16 @@
-import type { AudioQuality, MusicTrack } from '@ValenceContracts/schemas/Music';
+import type { AudioQuality, MusicTrack } from "@ValenceContracts/schemas/Music";
 
 const TYPES: Readonly<Record<string, string>> = {
-  flac: 'audio/flac',
-  mp3: 'audio/mpeg',
-  'mpeg 1 layer 3': 'audio/mpeg',
-  'mpeg 2 layer 3': 'audio/mpeg',
+  flac: "audio/flac",
+  mp3: "audio/mpeg",
+  "mpeg 1 layer 3": "audio/mpeg",
+  "mpeg 2 layer 3": "audio/mpeg",
   aac: 'audio/mp4; codecs="mp4a.40.2"',
-  'mpeg-4/aac': 'audio/mp4; codecs="mp4a.40.2"',
+  "mpeg-4/aac": 'audio/mp4; codecs="mp4a.40.2"',
   alac: 'audio/mp4; codecs="alac"',
   opus: 'audio/ogg; codecs="opus"',
   vorbis: 'audio/ogg; codecs="vorbis"',
-  pcm: 'audio/wav',
+  pcm: "audio/wav",
 };
 
 /**
@@ -22,7 +22,7 @@ const TYPES: Readonly<Record<string, string>> = {
 const typeOfCodec = (codec: string): string | null => {
   const named = codec.toLowerCase();
 
-  return TYPES[named] ?? (named.startsWith('pcm') ? 'audio/wav' : null);
+  return TYPES[named] ?? (named.startsWith("pcm") ? "audio/wav" : null);
 };
 
 /**
@@ -38,17 +38,17 @@ const typeOfCodec = (codec: string): string | null => {
  * @returns The quality to ask for.
  */
 const playableQuality = (
-  track: Pick<MusicTrack, 'codec'>,
+  track: Pick<MusicTrack, "codec">,
   chosen: AudioQuality,
   canPlay: (type: string) => boolean,
 ): AudioQuality => {
-  if (chosen !== 'lossless') {
+  if (chosen !== "lossless") {
     return chosen;
   }
 
   const type = typeOfCodec(track.codec);
 
-  return type !== null && canPlay(type) ? 'lossless' : 'high';
+  return type !== null && canPlay(type) ? "lossless" : "high";
 };
 
 export { playableQuality, typeOfCodec };

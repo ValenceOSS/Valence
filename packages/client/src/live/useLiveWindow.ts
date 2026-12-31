@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { MINUTE_MS } from '@ValenceCore/tokens/MINUTE_MS';
-import { liveWindowAt } from '@ValenceClient/live/liveWindowAt';
+import { useEffect, useState } from "react";
+import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
+import { liveWindowAt } from "@ValenceClient/live/liveWindowAt";
 
 const PAST_THE_MINUTE_MS = 25;
 

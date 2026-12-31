@@ -1,6 +1,6 @@
-import { join } from 'node:path';
-import { Menu, Tray, app, nativeImage } from 'electron';
-import { t } from '@ValenceI18n/t';
+import { join } from "node:path";
+import { Menu, Tray, app, nativeImage } from "electron";
+import { t } from "@ValenceI18n/t";
 
 const SIZE = 16;
 
@@ -25,28 +25,28 @@ const theTray = (
   checkForUpdates: () => void,
   platform: NodeJS.Platform = process.platform,
 ): Tray | null => {
-  if (platform === 'darwin') {
+  if (platform === "darwin") {
     return null;
   }
 
-  const whole = nativeImage.createFromPath(join(app.getAppPath(), 'build/icon.png'));
+  const whole = nativeImage.createFromPath(join(app.getAppPath(), "build/icon.png"));
   const picture = nativeImage.createEmpty();
 
   for (const scale of SCALES) {
     picture.addRepresentation({
       scaleFactor: scale,
-      buffer: whole.resize({ width: SIZE * scale, height: SIZE * scale, quality: 'best' }).toPNG(),
+      buffer: whole.resize({ width: SIZE * scale, height: SIZE * scale, quality: "best" }).toPNG(),
     });
   }
 
   const tray = new Tray(picture);
 
-  tray.setToolTip(t('common.valence'));
+  tray.setToolTip(t("common.valence"));
   tray.setContextMenu(
     Menu.buildFromTemplate([
-      { label: t('common.checkForUpdates'), click: checkForUpdates },
-      { type: 'separator' },
-      { role: 'quit' },
+      { label: t("common.checkForUpdates"), click: checkForUpdates },
+      { type: "separator" },
+      { role: "quit" },
     ]),
   );
 

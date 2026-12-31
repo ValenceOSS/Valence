@@ -2,16 +2,16 @@ class StillAnimation extends EventTarget implements Animation {
   currentTime: CSSNumberish | null = null;
   effect: AnimationEffect | null = null;
   finished: Promise<Animation> = Promise.resolve(this);
-  id = '';
+  id = "";
   oncancel: ((this: Animation, ev: AnimationPlaybackEvent) => void) | null = null;
   onfinish: ((this: Animation, ev: AnimationPlaybackEvent) => void) | null = null;
   onremove: ((this: Animation, ev: AnimationPlaybackEvent) => void) | null = null;
   overallProgress: number | null = null;
   pending = false;
-  playState: AnimationPlayState = 'finished';
+  playState: AnimationPlayState = "finished";
   playbackRate = 1;
   ready: Promise<Animation> = Promise.resolve(this);
-  replaceState: AnimationReplaceState = 'active';
+  replaceState: AnimationReplaceState = "active";
   startTime: CSSNumberish | null = null;
   timeline: AnimationTimeline | null = null;
   keyframes: Keyframe[];
@@ -24,7 +24,7 @@ class StillAnimation extends EventTarget implements Animation {
   }
 
   cancel(): void {
-    this.playState = 'idle';
+    this.playState = "idle";
   }
 
   commitStyles(): void {
@@ -32,11 +32,11 @@ class StillAnimation extends EventTarget implements Animation {
   }
 
   finish(): void {
-    this.playState = 'finished';
+    this.playState = "finished";
   }
 
   pause(): void {
-    this.playState = 'paused';
+    this.playState = "paused";
   }
 
   persist(): void {
@@ -44,7 +44,7 @@ class StillAnimation extends EventTarget implements Animation {
   }
 
   play(): void {
-    this.playState = 'running';
+    this.playState = "running";
   }
 
   reverse(): void {

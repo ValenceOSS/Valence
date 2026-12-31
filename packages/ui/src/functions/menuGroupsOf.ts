@@ -1,4 +1,4 @@
-import type { MenuOption, OneOfMenuGroup } from '@ValenceUI/OptionMenu.types';
+import type { MenuOption, OneOfMenuGroup } from "@ValenceUI/OptionMenu.types";
 
 /**
  * Splits one choice's options into the groups a menu heads with their names, in the order each group

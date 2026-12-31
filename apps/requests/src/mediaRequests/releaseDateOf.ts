@@ -1,5 +1,5 @@
-import type { ReleaseWait } from '@ValenceContracts/schemas/QualityProfile';
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import type { ReleaseWait } from "@ValenceContracts/schemas/QualityProfile";
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 const DAYS_FROM_CINEMAS_TO_HOME = 90;
 
@@ -18,20 +18,20 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * @returns The day, or null where there is nothing to wait for.
  */
 const releaseDateOf = (
-  { kind, releaseDates }: Pick<MediaRequestRecord, 'kind' | 'releaseDates'>,
+  { kind, releaseDates }: Pick<MediaRequestRecord, "kind" | "releaseDates">,
   waitFor: ReleaseWait,
 ): string | null => {
-  if (kind === 'series') {
+  if (kind === "series") {
     return null;
   }
 
   const { theatrical, digital, physical } = releaseDates;
 
-  if (waitFor === 'cinemas') {
+  if (waitFor === "cinemas") {
     return theatrical ?? [digital, physical].filter((day) => day !== null).toSorted()[0] ?? null;
   }
 
-  const other = waitFor === 'digital' ? physical : digital;
+  const other = waitFor === "digital" ? physical : digital;
   const afterCinemas =
     theatrical === null
       ? null

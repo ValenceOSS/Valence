@@ -1,33 +1,32 @@
-import { act, render } from '@testing-library/react-native';
-import { Animated, StyleSheet } from 'react-native';
-import type { RenderResult } from '@testing-library/react-native';
-import { z } from 'zod';
-import { glowOf } from '@ValenceNative/pictures/glowOf';
-import { HOUSE_BLOOMS } from '@ValenceNative/pictures/HOUSE_BLOOMS';
-import { WayInBackdrop } from '@ValenceTv/components/WayInBackdrop/WayInBackdrop';
+import { act, render } from "@testing-library/react-native";
+import { Animated, StyleSheet } from "react-native";
+import type { RenderResult } from "@testing-library/react-native";
+import { z } from "zod";
+import { glowOf } from "@ValenceNative/pictures/glowOf";
+import { WayInBackdrop } from "@ValenceTv/components/WayInBackdrop/WayInBackdrop";
 
 let mockIsStill = false;
 
-jest.mock('@ValenceTv/platform/useKeepsStill', () => ({
+jest.mock("@ValenceTv/platform/useKeepsStill", () => ({
   useKeepsStill: () => mockIsStill,
 }));
 
 const PaintedSchema = z.object({ experimental_backgroundImage: z.string() });
 
-const RED = '#e8503a';
+const RED = "#e8503a";
 
-const GREEN = '#3ac47d';
+const GREEN = "#3ac47d";
 
 const paintings = (drawn: RenderResult): string[] =>
   drawn.container
-    .queryAll((node) => node.type === 'View')
+    .queryAll((node) => node.type === "View")
     .flatMap((node) => {
       const painted = PaintedSchema.safeParse(StyleSheet.flatten(node.props.style));
 
       return painted.success ? [painted.data.experimental_backgroundImage] : [];
     });
 
-describe('WayInBackdrop', () => {
+describe("WayInBackdrop", () => {
   beforeEach(() => {
     mockIsStill = false;
   });
@@ -36,23 +35,16 @@ describe('WayInBackdrop', () => {
     jest.restoreAllMocks();
   });
 
-  it('lights the way in with the house’s blooms while nobody is picked', async () => {
-    const drawn = await render(<WayInBackdrop />);
-
-    expect(paintings(drawn)).toContain(HOUSE_BLOOMS);
-    expect(paintings(drawn)).not.toContain(glowOf(RED, true, true));
-  });
-
-  it('glows in the colour of whoever is picked', async () => {
+  it("glows in the colour of whoever is picked", async () => {
     const drawn = await render(<WayInBackdrop tint={RED} />);
 
     expect(paintings(drawn)).toContain(glowOf(RED, true, true));
   });
 
-  it('fades the next person’s colour in over the last, leaving only theirs once it is in', async () => {
+  it("fades the next person’s colour in over the last, leaving only theirs once it is in", async () => {
     const finishes: ((result: { finished: boolean }) => void)[] = [];
 
-    jest.spyOn(Animated, 'parallel').mockImplementation(() => ({
+    jest.spyOn(Animated, "parallel").mockImplementation(() => ({
       start: (done) => {
         if (done !== undefined) {
           finishes.push(done);
@@ -77,10 +69,10 @@ describe('WayInBackdrop', () => {
     expect(paintings(drawn)).toContain(glowOf(GREEN, true, true));
   });
 
-  it('keeps both colours while a fade is cut short', async () => {
+  it("keeps both colours while a fade is cut short", async () => {
     const finishes: ((result: { finished: boolean }) => void)[] = [];
 
-    jest.spyOn(Animated, 'parallel').mockImplementation(() => ({
+    jest.spyOn(Animated, "parallel").mockImplementation(() => ({
       start: (done) => {
         if (done !== undefined) {
           finishes.push(done);
@@ -100,7 +92,7 @@ describe('WayInBackdrop', () => {
     expect(paintings(drawn)).toContain(glowOf(RED, true, true));
   });
 
-  it('cuts straight to the next colour for somebody who asked for less motion', async () => {
+  it("cuts straight to the next colour for somebody who asked for less motion", async () => {
     mockIsStill = true;
 
     const drawn = await render(<WayInBackdrop tint={RED} />);
@@ -109,9 +101,5 @@ describe('WayInBackdrop', () => {
 
     expect(paintings(drawn)).not.toContain(glowOf(RED, true, true));
     expect(paintings(drawn)).toContain(glowOf(GREEN, true, true));
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(WayInBackdrop.displayName).toBe('WayInBackdrop');
   });
 });

@@ -1,16 +1,16 @@
-import { describe, expect, it, vi } from 'vitest';
-import { anAudioMatcher } from '@ValenceServer/testing/anAudioMatcher';
+import { describe, expect, it, vi } from "vitest";
+import { anAudioMatcher } from "@ValenceServer/testing/anAudioMatcher";
 import {
   createFingerprintSegmentProvider,
   referencesIn,
   windowFor,
-} from './createFingerprintSegmentProvider';
-import type { SegmentCandidate } from './SegmentProvider';
+} from "./createFingerprintSegmentProvider";
+import type { SegmentCandidate } from "./SegmentProvider";
 import type {
   Fingerprint,
   MediaProbe,
   Transcoder,
-} from '@ValenceServer/transcoder/TranscoderClient';
+} from "@ValenceServer/transcoder/TranscoderClient";
 
 const FPS = 15.625;
 
@@ -32,7 +32,7 @@ const distinct = (seed: number, count: number): number[] => {
 };
 
 const probe: MediaProbe = {
-  container: 'mkv',
+  container: "mkv",
   durationSeconds: 1440,
   bitrateKbps: 4000,
   video: null,
@@ -77,34 +77,34 @@ const transcoderThat = (
 ): Transcoder => ({
   isReachable: () => Promise.resolve(true),
   measureCache: () => Promise.resolve(null),
-  sweepPreviews: () => Promise.reject(new Error('not used')),
-  forgetPreview: () => Promise.reject(new Error('not used')),
-  requestDownload: () => Promise.reject(new Error('not used')),
-  requestRendition: () => Promise.reject(new Error('not used')),
+  sweepPreviews: () => Promise.reject(new Error("not used")),
+  forgetPreview: () => Promise.reject(new Error("not used")),
+  requestDownload: () => Promise.reject(new Error("not used")),
+  requestRendition: () => Promise.reject(new Error("not used")),
   stopRendition: () => Promise.resolve(false),
   forgetRendition: () => Promise.resolve(false),
-  readDownloadFile: () => Promise.reject(new Error('not used')),
-  stopDownload: () => Promise.reject(new Error('not used')),
-  forgetDownload: () => Promise.reject(new Error('not used')),
-  forgetTrickplay: () => Promise.reject(new Error('not used')),
-  sweepTrickplay: () => Promise.reject(new Error('not used')),
+  readDownloadFile: () => Promise.reject(new Error("not used")),
+  stopDownload: () => Promise.reject(new Error("not used")),
+  forgetDownload: () => Promise.reject(new Error("not used")),
+  forgetTrickplay: () => Promise.reject(new Error("not used")),
+  sweepTrickplay: () => Promise.reject(new Error("not used")),
   probe: () => Promise.resolve(probe),
   startSession: () =>
     Promise.resolve({
-      id: 'x',
-      manifest: '/x',
+      id: "x",
+      manifest: "/x",
       encodesVideo: false,
       encodedForKeyframes: false,
-      reuse: 'none' as const,
+      reuse: "none" as const,
     }),
   readSessionFile: () => Promise.resolve(null),
   readFile: () => Promise.resolve(null),
   readAudioRendition: () => Promise.resolve(null),
   fingerprint: (request) =>
-    Promise.resolve(fingerprint(typeof request.inputPath === 'string' ? request.inputPath : '')),
+    Promise.resolve(fingerprint(typeof request.inputPath === "string" ? request.inputPath : "")),
   requestTrickplay: () =>
     Promise.resolve({
-      id: 'thumbs',
+      id: "thumbs",
       intervalSeconds: 10,
       tileWidth: 320,
       tileHeight: 180,
@@ -112,22 +112,22 @@ const transcoderThat = (
       rows: 10,
       sheets: [],
       isReady: true,
-      index: '/x',
+      index: "/x",
     }),
   readTrickplayFile: () => Promise.resolve(null),
   stopSession: () => Promise.resolve(true),
   heartbeatSession: () => Promise.resolve(true),
   listFonts: () => Promise.resolve([]),
   readFont: () => Promise.resolve(new ArrayBuffer(0)),
-  readSubtitle: () => Promise.resolve('WEBVTT\n'),
+  readSubtitle: () => Promise.resolve("WEBVTT\n"),
   readFrame: () => Promise.resolve(new ArrayBuffer(0)),
-  requestPreview: () => Promise.resolve({ id: 'p', url: '/p', isReady: true }),
+  requestPreview: () => Promise.resolve({ id: "p", url: "/p", isReady: true }),
   readPreviewFile: () => Promise.resolve(null),
   readMonitor: () => Promise.resolve({}),
   openMonitorSocket: () => Promise.resolve(null),
   capabilities: () =>
     Promise.resolve({
-      ffmpegVersion: 'test',
+      ffmpegVersion: "test",
       probeVersion: 1,
       ffmpegSupported: true,
       encoders: [],
@@ -136,7 +136,7 @@ const transcoderThat = (
       hardwareOverlays: [],
       hardwareToneMaps: [],
       rejected: [],
-      toneMapping: 'unavailable' as const,
+      toneMapping: "unavailable" as const,
       canBurnTextSubtitles: true,
       canBurnImageSubtitles: true,
       canWriteSubtitles: false,
@@ -145,8 +145,8 @@ const transcoderThat = (
     }),
 });
 
-describe('createFingerprintSegmentProvider', () => {
-  it('finds the theme a season has in common', async () => {
+describe("createFingerprintSegmentProvider", () => {
+  it("finds the theme a season has in common", async () => {
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
       transcoder: transcoderThat(season({ episodes: 4 })),
@@ -156,14 +156,14 @@ describe('createFingerprintSegmentProvider', () => {
 
     expect(found.size).toBe(4);
 
-    const first = found.get('media-1')?.[0];
+    const first = found.get("media-1")?.[0];
 
-    expect(first?.kind).toBe('intro');
-    expect(first?.source).toBe('fingerprint');
+    expect(first?.kind).toBe("intro");
+    expect(first?.source).toBe("fingerprint");
     expect(first?.endSeconds ?? 0 - (first?.startSeconds ?? 0)).toBeGreaterThan(50);
   });
 
-  it('places the theme where it actually sits in each episode', async () => {
+  it("places the theme where it actually sits in each episode", async () => {
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
       transcoder: transcoderThat(season({ episodes: 4 })),
@@ -171,11 +171,11 @@ describe('createFingerprintSegmentProvider', () => {
 
     const found = await provider.detect([candidate(1), candidate(2), candidate(3), candidate(4)]);
 
-    expect(found.get('media-1')?.[0]?.startSeconds).toBeCloseTo(5, 0);
-    expect(found.get('media-3')?.[0]?.startSeconds).toBeCloseTo(15, 0);
+    expect(found.get("media-1")?.[0]?.startSeconds).toBeCloseTo(5, 0);
+    expect(found.get("media-3")?.[0]?.startSeconds).toBeCloseTo(15, 0);
   });
 
-  it('says nothing about a season whose episodes share nothing', async () => {
+  it("says nothing about a season whose episodes share nothing", async () => {
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
       transcoder: transcoderThat((path) => ({
@@ -190,7 +190,7 @@ describe('createFingerprintSegmentProvider', () => {
     expect(found.size).toBe(0);
   });
 
-  it('refuses to guess from too few episodes', async () => {
+  it("refuses to guess from too few episodes", async () => {
     const fingerprint = vi.fn(season({ episodes: 2 }));
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
@@ -203,7 +203,7 @@ describe('createFingerprintSegmentProvider', () => {
     expect(fingerprint).not.toHaveBeenCalled();
   });
 
-  it('listens to no more of an episode than an intro could occupy', async () => {
+  it("listens to no more of an episode than an intro could occupy", async () => {
     const paths: number[] = [];
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
@@ -213,7 +213,7 @@ describe('createFingerprintSegmentProvider', () => {
           paths.push(request.durationSeconds);
 
           return Promise.resolve(
-            season({ episodes: 3 })(typeof request.inputPath === 'string' ? request.inputPath : ''),
+            season({ episodes: 3 })(typeof request.inputPath === "string" ? request.inputPath : ""),
           );
         },
       },
@@ -224,14 +224,14 @@ describe('createFingerprintSegmentProvider', () => {
     expect(paths.every((seconds) => seconds <= 600)).toBe(true);
   });
 
-  it('carries on when one episode cannot be listened to', async () => {
+  it("carries on when one episode cannot be listened to", async () => {
     const onProblem = vi.fn();
     const answers = season({ episodes: 4 });
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
       transcoder: transcoderThat((path) => {
-        if (path.endsWith('2.mkv')) {
-          throw new Error('That file has no audio to fingerprint');
+        if (path.endsWith("2.mkv")) {
+          throw new Error("That file has no audio to fingerprint");
         }
 
         return answers(path);
@@ -242,11 +242,11 @@ describe('createFingerprintSegmentProvider', () => {
     const found = await provider.detect([candidate(1), candidate(2), candidate(3), candidate(4)]);
 
     expect(onProblem).toHaveBeenCalled();
-    expect(found.has('media-1')).toBe(true);
-    expect(found.has('media-2')).toBe(false);
+    expect(found.has("media-1")).toBe(true);
+    expect(found.has("media-2")).toBe(false);
   });
 
-  it('reports each episode as its audio is decoded, not just when the season is done', async () => {
+  it("reports each episode as its audio is decoded, not just when the season is done", async () => {
     const onItemDone = vi.fn();
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
@@ -258,14 +258,14 @@ describe('createFingerprintSegmentProvider', () => {
     expect(onItemDone).toHaveBeenCalledTimes(4);
   });
 
-  it('still reports an episode that could not be listened to', async () => {
+  it("still reports an episode that could not be listened to", async () => {
     const onItemDone = vi.fn();
     const answers = season({ episodes: 4 });
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
       transcoder: transcoderThat((path) => {
-        if (path.endsWith('2.mkv')) {
-          throw new Error('That file has no audio to fingerprint');
+        if (path.endsWith("2.mkv")) {
+          throw new Error("That file has no audio to fingerprint");
         }
 
         return answers(path);
@@ -277,7 +277,7 @@ describe('createFingerprintSegmentProvider', () => {
     expect(onItemDone).toHaveBeenCalledTimes(4);
   });
 
-  it('reports nothing for a season too small to fingerprint at all', async () => {
+  it("reports nothing for a season too small to fingerprint at all", async () => {
     const onItemDone = vi.fn();
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
@@ -289,7 +289,7 @@ describe('createFingerprintSegmentProvider', () => {
     expect(onItemDone).not.toHaveBeenCalled();
   });
 
-  it('finds the intro in every episode of a long season, not just the first few', async () => {
+  it("finds the intro in every episode of a long season, not just the first few", async () => {
     const answers = season({ episodes: 9 });
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
@@ -301,10 +301,10 @@ describe('createFingerprintSegmentProvider', () => {
     );
 
     expect(found.size).toBe(9);
-    expect(found.has('media-9')).toBe(true);
+    expect(found.has("media-9")).toBe(true);
   });
 
-  it('measures each episode against a few others rather than against all of them', async () => {
+  it("measures each episode against a few others rather than against all of them", async () => {
     const answers = season({ episodes: 9 });
     let compared = 0;
     const provider = createFingerprintSegmentProvider({
@@ -321,7 +321,7 @@ describe('createFingerprintSegmentProvider', () => {
     expect(compared).toBe(9);
   });
 
-  it('finds the theme a season shares where its first episodes open differently', async () => {
+  it("finds the theme a season shares where its first episodes open differently", async () => {
     const answers = season({ episodes: 9 });
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
@@ -339,17 +339,17 @@ describe('createFingerprintSegmentProvider', () => {
     );
 
     expect([...found.keys()].toSorted()).toEqual([
-      'media-3',
-      'media-4',
-      'media-5',
-      'media-6',
-      'media-7',
-      'media-8',
-      'media-9',
+      "media-3",
+      "media-4",
+      "media-5",
+      "media-6",
+      "media-7",
+      "media-8",
+      "media-9",
     ]);
   });
 
-  it('listens only to the new episode and a few settled ones when a season grows', async () => {
+  it("listens only to the new episode and a few settled ones when a season grows", async () => {
     const seen: string[] = [];
     const answers = season({ episodes: 9 });
     const provider = createFingerprintSegmentProvider({
@@ -367,12 +367,12 @@ describe('createFingerprintSegmentProvider', () => {
 
     expect(seen).toHaveLength(4);
     expect(found.size).toBe(1);
-    expect(found.has('media-9')).toBe(true);
+    expect(found.has("media-9")).toBe(true);
   });
 });
 
-describe('when the media service has gone away', () => {
-  it('asks once and gives up, rather than failing a season one file at a time', async () => {
+describe("when the media service has gone away", () => {
+  it("asks once and gives up, rather than failing a season one file at a time", async () => {
     let asked = 0;
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
@@ -382,19 +382,19 @@ describe('when the media service has gone away', () => {
         fingerprint: () => {
           asked += 1;
 
-          return Promise.reject(new Error('fetch failed'));
+          return Promise.reject(new Error("fetch failed"));
         },
       },
     });
 
     await expect(provider.detect([candidate(1), candidate(2), candidate(3)])).rejects.toThrow(
-      'not answering',
+      "not answering",
     );
 
     expect(asked).toBe(0);
   });
 
-  it('gets on with it when the service is there', async () => {
+  it("gets on with it when the service is there", async () => {
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
       transcoder: transcoderThat(() => ({
@@ -410,16 +410,16 @@ describe('when the media service has gone away', () => {
   });
 });
 
-describe('when too little can be listened to', () => {
-  it('gives up where too few episodes could be fingerprinted at all', async () => {
+describe("when too little can be listened to", () => {
+  it("gives up where too few episodes could be fingerprinted at all", async () => {
     const answers = season({ episodes: 3 });
     const onProblem = vi.fn();
 
     const provider = createFingerprintSegmentProvider({
       matcher: anAudioMatcher(),
       transcoder: transcoderThat((path) => {
-        if (path.endsWith('2.mkv') || path.endsWith('3.mkv')) {
-          throw new Error('That file has no audio to fingerprint');
+        if (path.endsWith("2.mkv") || path.endsWith("3.mkv")) {
+          throw new Error("That file has no audio to fingerprint");
         }
 
         return answers(path);
@@ -433,7 +433,7 @@ describe('when too little can be listened to', () => {
     expect(onProblem).toHaveBeenCalledTimes(2);
   });
 
-  it('says nothing about an episode that matched only one of its neighbours', async () => {
+  it("says nothing about an episode that matched only one of its neighbours", async () => {
     const shared = distinct(1, Math.round(60 * FPS));
 
     const provider = createFingerprintSegmentProvider({
@@ -458,61 +458,61 @@ describe('when too little can be listened to', () => {
 
     const found = await provider.detect([candidate(1), candidate(2), candidate(3)]);
 
-    expect(found.has('media-3')).toBe(false);
+    expect(found.has("media-3")).toBe(false);
   });
 });
 
-describe('windowFor', () => {
-  it('listens to ten minutes of a drama, which is past where its titles start', () => {
+describe("windowFor", () => {
+  it("listens to ten minutes of a drama, which is past where its titles start", () => {
     expect(windowFor(45 * 60)).toBe(600);
   });
 
-  it('listens to a third of a short comedy rather than half the episode', () => {
+  it("listens to a third of a short comedy rather than half the episode", () => {
     expect(windowFor(22 * 60)).toBe(461);
   });
 
-  it('never drops below three minutes, which is where an intro still might be', () => {
+  it("never drops below three minutes, which is where an intro still might be", () => {
     expect(windowFor(7 * 60)).toBe(180);
   });
 
-  it('never listens past the end of a very short file', () => {
+  it("never listens past the end of a very short file", () => {
     expect(windowFor(90)).toBe(90);
   });
 
-  it('asks for nothing of a file that says it runs for no time', () => {
+  it("asks for nothing of a file that says it runs for no time", () => {
     expect(windowFor(0)).toBe(0);
   });
 });
 
-describe('referencesIn', () => {
-  it('measures against episodes that have already been through this', () => {
+describe("referencesIn", () => {
+  it("measures against episodes that have already been through this", () => {
     const group = [candidate(1), candidate(2, true), candidate(3, true), candidate(4, true)];
 
     expect(referencesIn(group).map((one) => one.mediaId)).toEqual([
-      'media-2',
-      'media-3',
-      'media-4',
+      "media-2",
+      "media-3",
+      "media-4",
     ]);
   });
 
-  it('takes the first few where nothing in the season has been done yet', () => {
+  it("takes the first few where nothing in the season has been done yet", () => {
     const group = [candidate(1), candidate(2), candidate(3), candidate(4)];
 
     expect(referencesIn(group).map((one) => one.mediaId)).toEqual([
-      'media-1',
-      'media-2',
-      'media-3',
+      "media-1",
+      "media-2",
+      "media-3",
     ]);
   });
 
-  it('does not lean on one or two settled episodes, which cannot outvote each other', () => {
+  it("does not lean on one or two settled episodes, which cannot outvote each other", () => {
     const group = [candidate(1), candidate(2), candidate(3, true), candidate(4)];
 
     expect(referencesIn(group)).toHaveLength(3);
     expect(referencesIn(group).map((one) => one.mediaId)).toEqual([
-      'media-1',
-      'media-2',
-      'media-3',
+      "media-1",
+      "media-2",
+      "media-3",
     ]);
   });
 });

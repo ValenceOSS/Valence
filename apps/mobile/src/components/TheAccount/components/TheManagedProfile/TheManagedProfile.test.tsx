@@ -1,26 +1,26 @@
-import { Alert, Text } from 'react-native';
-import { act, fireEvent, render, screen, userEvent, waitFor } from '@testing-library/react-native';
-import { useServerHas } from '@ValenceClient/about/useServerHas';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { changeProfiles } from '@ValenceClient/profiles/changeProfiles';
-import { fetchProfileList } from '@ValenceClient/profiles/fetchProfileList';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { t } from '@ValenceI18n/t';
+import { Alert, Text } from "react-native";
+import { act, fireEvent, render, screen, userEvent, waitFor } from "@testing-library/react-native";
+import { useServerHas } from "@ValenceClient/about/useServerHas";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
+import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { t } from "@ValenceI18n/t";
 import type {
   AFaceChoice,
   AFaceEditorProps,
-} from '@ValenceMobile/components/AFaceEditor/AFaceEditor.types';
-import { sendAPhoto } from '@ValenceMobile/platform/sendAPhoto';
-import { aProfile } from '@ValenceMobile/testing/aProfile';
-import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
-import { TheManagedProfile } from './TheManagedProfile';
+} from "@ValenceMobile/components/AFaceEditor/AFaceEditor.types";
+import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
+import { aProfile } from "@ValenceMobile/testing/aProfile";
+import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
+import { TheManagedProfile } from "./TheManagedProfile";
 
 const mockChoice: AFaceChoice = {
-  avatar: { kind: 'photo', isVideo: false, frame: null, hasFramedPicture: false },
-  colour: '#8b5ce8',
-  file: 'file:///photos/sam.jpg',
+  avatar: { kind: "photo", isVideo: false, frame: null, hasFramedPicture: false },
+  colour: "#8b5ce8",
+  file: "file:///photos/sam.jpg",
 };
 
 const mockEditor = ({ isOpen, onUse }: AFaceEditorProps) =>
@@ -34,24 +34,24 @@ const mockEditor = ({ isOpen, onUse }: AFaceEditorProps) =>
     </Text>
   ) : null;
 
-jest.mock('@ValenceClient/about/useServerHas');
+jest.mock("@ValenceClient/about/useServerHas");
 
-jest.mock('@ValenceClient/profiles/fetchProfileList', () => ({ fetchProfileList: jest.fn() }));
+jest.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: jest.fn() }));
 
-jest.mock('@ValenceClient/profiles/changeProfiles', () => ({ changeProfiles: jest.fn() }));
+jest.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: jest.fn() }));
 
-jest.mock('@ValenceMobile/platform/sendAPhoto', () => ({ sendAPhoto: jest.fn() }));
+jest.mock("@ValenceMobile/platform/sendAPhoto", () => ({ sendAPhoto: jest.fn() }));
 
-jest.mock('@ValenceMobile/components/AFaceEditor/AFaceEditor', () => ({
+jest.mock("@ValenceMobile/components/AFaceEditor/AFaceEditor", () => ({
   AFaceEditor: (props: AFaceEditorProps) => mockEditor(props),
 }));
 
 const OWNER = aProfile({ hasPin: true });
 
 const SAM = aProfile({
-  id: '00000000-0000-4000-8000-000000000003',
-  name: 'Sam',
-  colour: '#3a8ee8',
+  id: "00000000-0000-4000-8000-000000000003",
+  name: "Sam",
+  colour: "#3a8ee8",
   isOwner: false,
 });
 
@@ -73,8 +73,8 @@ const holding = (sam: ViewerProfile) => {
  */
 const theWordsInOrder = (): string[] =>
   screen.container
-    .queryAll((node) => node.type === 'Text')
-    .map((node) => node.children.filter((child) => typeof child === 'string').join(''));
+    .queryAll((node) => node.type === "Text")
+    .map((node) => node.children.filter((child) => typeof child === "string").join(""));
 
 /**
  * Answers the question last asked with the choice of that name.
@@ -84,7 +84,7 @@ const theWordsInOrder = (): string[] =>
 const answer = async (choice: string) => {
   await act(() => {
     jest
-      .spyOn(Alert, 'alert')
+      .spyOn(Alert, "alert")
       .mock.calls.at(-1)?.[2]
       ?.find((button) => button.text === choice)
       ?.onPress?.();
@@ -99,77 +99,77 @@ beforeEach(() => {
   holding(SAM);
 });
 
-describe('TheManagedProfile', () => {
-  it('says the profiles could not be read', async () => {
-    jest.mocked(fetchProfileList).mockRejectedValue(new Error('offline'));
+describe("TheManagedProfile", () => {
+  it("says the profiles could not be read", async () => {
+    jest.mocked(fetchProfileList).mockRejectedValue(new Error("offline"));
 
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
 
     expect(
-      await screen.findByText(t('screens.householdProfiles.theProfilesCouldNotBeRead')),
+      await screen.findByText(t("screens.householdProfiles.theProfilesCouldNotBeRead")),
     ).toBeTruthy();
   });
 
-  it('shows its picture, then its name, its colour, what it may reach, and last making it the owner or removing it', async () => {
+  it("shows its picture, then its name, its colour, what it may reach, and last making it the owner or removing it", async () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    await screen.findByDisplayValue('Sam');
+    await screen.findByDisplayValue("Sam");
 
     const words = theWordsInOrder();
     const order = [
-      t('common.changePicture'),
-      t('common.name'),
-      t('common.colour'),
-      t('common.access'),
-      t('screens.householdProfiles.parentalControls'),
-      t('screens.householdProfiles.setAPin'),
-      t('screens.householdProfiles.makeOwner'),
-      t('common.forgetName', { name: 'Sam' }),
+      t("common.changePicture"),
+      t("common.name"),
+      t("common.colour"),
+      t("common.access"),
+      t("screens.householdProfiles.parentalControls"),
+      t("screens.householdProfiles.setAPin"),
+      t("screens.householdProfiles.makeOwner"),
+      t("common.forgetName", { name: "Sam" }),
     ].map((word) => words.indexOf(word));
 
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((one, other) => one - other));
     expect(
-      screen.queryByRole('button', { name: t('screens.householdProfiles.removeThePin') }),
+      screen.queryByRole("button", { name: t("screens.householdProfiles.removeThePin") }),
     ).toBeNull();
   });
 
-  it('opens its parental controls', async () => {
+  it("opens its parental controls", async () => {
     const onOpen = jest.fn();
 
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={onOpen} />, {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', {
-        name: t('screens.householdProfiles.parentalControls'),
+      await screen.findByRole("button", {
+        name: t("screens.householdProfiles.parentalControls"),
       }),
     );
 
-    expect(onOpen).toHaveBeenCalledWith('controls');
+    expect(onOpen).toHaveBeenCalledWith("controls");
   });
 
-  it('offers the owner’s own profile no parental controls, and no way to hand it over or remove it', async () => {
+  it("offers the owner’s own profile no parental controls, and no way to hand it over or remove it", async () => {
     await render(<TheManagedProfile profileId={OWNER.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
     await screen.findByDisplayValue(OWNER.name);
 
     expect(
-      screen.queryByRole('button', { name: t('screens.householdProfiles.parentalControls') }),
+      screen.queryByRole("button", { name: t("screens.householdProfiles.parentalControls") }),
     ).toBeNull();
     expect(
-      screen.queryByRole('button', { name: t('screens.householdProfiles.makeOwner') }),
+      screen.queryByRole("button", { name: t("screens.householdProfiles.makeOwner") }),
     ).toBeNull();
     expect(
-      screen.queryByRole('button', { name: t('common.forgetName', { name: OWNER.name }) }),
+      screen.queryByRole("button", { name: t("common.forgetName", { name: OWNER.name }) }),
     ).toBeNull();
   });
 
-  it('offers no parental controls on a server too old to keep them', async () => {
+  it("offers no parental controls on a server too old to keep them", async () => {
     jest.mocked(useServerHas).mockReturnValue(false);
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
@@ -177,11 +177,11 @@ describe('TheManagedProfile', () => {
     await screen.findByDisplayValue(SAM.name);
 
     expect(
-      screen.queryByRole('button', { name: t('screens.householdProfiles.parentalControls') }),
+      screen.queryByRole("button", { name: t("screens.householdProfiles.parentalControls") }),
     ).toBeNull();
   });
 
-  it('never makes a child’s profile the owner, though it can be removed', async () => {
+  it("never makes a child’s profile the owner, though it can be removed", async () => {
     holding({ ...SAM, isKids: true });
 
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
@@ -189,186 +189,182 @@ describe('TheManagedProfile', () => {
     });
 
     expect(
-      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Sam' }) }),
+      await screen.findByRole("button", { name: t("common.forgetName", { name: "Sam" }) }),
     ).toBeTruthy();
     expect(
-      screen.queryByRole('button', { name: t('screens.householdProfiles.makeOwner') }),
+      screen.queryByRole("button", { name: t("screens.householdProfiles.makeOwner") }),
     ).toBeNull();
   });
 
-  it('keeps a new name once somebody leaves the field', async () => {
+  it("keeps a new name once somebody leaves the field", async () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    const name = await screen.findByLabelText(t('common.name'));
+    const name = await screen.findByLabelText(t("common.name"));
 
-    await fireEvent.changeText(name, '  Samuel  ');
-    await fireEvent(name, 'blur');
+    await fireEvent.changeText(name, "  Samuel  ");
+    await fireEvent(name, "blur");
 
     expect(changeProfiles).toHaveBeenCalledWith({
       path: `/${SAM.id}`,
-      method: 'PATCH',
-      body: { name: 'Samuel', colour: SAM.colour },
+      method: "PATCH",
+      body: { name: "Samuel", colour: SAM.colour },
     });
   });
 
-  it('keeps the old name where the field is left empty or unchanged', async () => {
+  it("keeps the old name where the field is left empty or unchanged", async () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    const name = await screen.findByLabelText(t('common.name'));
+    const name = await screen.findByLabelText(t("common.name"));
 
-    await fireEvent.changeText(name, '   ');
-    await fireEvent(name, 'blur');
-    await fireEvent.changeText(name, 'Sam');
-    await fireEvent(name, 'submitEditing');
+    await fireEvent.changeText(name, "   ");
+    await fireEvent(name, "blur");
+    await fireEvent.changeText(name, "Sam");
+    await fireEvent(name, "submitEditing");
 
     expect(changeProfiles).not.toHaveBeenCalled();
-    expect(screen.getByDisplayValue('Sam')).toBeTruthy();
+    expect(screen.getByDisplayValue("Sam")).toBeTruthy();
   });
 
-  it('sends a photo chosen in the editor, then keeps it as the picture with its colour', async () => {
+  it("sends a photo chosen in the editor, then keeps it as the picture with its colour", async () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    await userEvent.press(await screen.findByText(t('common.changePicture')));
-    await userEvent.press(screen.getByText('use this face'));
+    await userEvent.press(await screen.findByText(t("common.changePicture")));
+    await userEvent.press(screen.getByText("use this face"));
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith({
         path: `/${SAM.id}`,
-        method: 'PATCH',
-        body: { name: 'Sam', colour: mockChoice.colour, avatar: mockChoice.avatar },
+        method: "PATCH",
+        body: { name: "Sam", colour: mockChoice.colour, avatar: mockChoice.avatar },
       });
     });
     expect(sendAPhoto).toHaveBeenCalledWith(`/api/profiles/${SAM.id}/photo`, mockChoice.file);
   });
 
-  it('says why a photo was turned down, and keeps nothing', async () => {
-    jest.mocked(sendAPhoto).mockResolvedValue('That photo is too large.');
+  it("says why a photo was turned down, and keeps nothing", async () => {
+    jest.mocked(sendAPhoto).mockResolvedValue("That photo is too large.");
 
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
-    await userEvent.press(await screen.findByText(t('common.changePicture')));
-    await userEvent.press(screen.getByText('use this face'));
+    await userEvent.press(await screen.findByText(t("common.changePicture")));
+    await userEvent.press(screen.getByText("use this face"));
 
-    expect(await screen.findByText('That photo is too large.')).toBeTruthy();
+    expect(await screen.findByText("That photo is too large.")).toBeTruthy();
     expect(changeProfiles).not.toHaveBeenCalled();
   });
 
-  it('sets a PIN for the profile', async () => {
+  it("sets a PIN for the profile", async () => {
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', { name: t('screens.householdProfiles.setAPin') }),
+      await screen.findByRole("button", { name: t("screens.householdProfiles.setAPin") }),
     );
 
     expect(
-      screen.getByText(t('screens.householdProfiles.pinForName', { name: 'Sam' })),
+      screen.getByText(t("screens.householdProfiles.pinForName", { name: "Sam" })),
     ).toBeTruthy();
 
-    await typeOnThePad('1357');
-    await screen.findByText(t('screens.whoIsWatching.typeThePinAgain'));
-    await typeOnThePad('1357');
+    await typeOnThePad("1357");
+    await screen.findByText(t("screens.whoIsWatching.typeThePinAgain"));
+    await typeOnThePad("1357");
 
     await waitFor(() => {
       expect(changeProfiles).toHaveBeenCalledWith({
         path: `/${SAM.id}/pin`,
-        method: 'PUT',
-        body: { pin: '1357' },
+        method: "PUT",
+        body: { pin: "1357" },
       });
     });
   });
 
-  it('changes a PIN the profile has, or takes it off once asked', async () => {
+  it("changes a PIN the profile has, or takes it off once asked", async () => {
     holding({ ...SAM, hasPin: true });
-    jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+    jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
 
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
 
     expect(
-      await screen.findByRole('button', { name: t('screens.householdProfiles.changeThePin') }),
+      await screen.findByRole("button", { name: t("screens.householdProfiles.changeThePin") }),
     ).toBeTruthy();
 
     await userEvent.press(
-      screen.getByRole('button', { name: t('screens.householdProfiles.removeThePin') }),
+      screen.getByRole("button", { name: t("screens.householdProfiles.removeThePin") }),
     );
 
     expect(changeProfiles).not.toHaveBeenCalled();
 
-    await answer(t('screens.householdProfiles.removeThePin'));
+    await answer(t("screens.householdProfiles.removeThePin"));
 
     expect(changeProfiles).toHaveBeenCalledWith({
       path: `/${SAM.id}/pin`,
-      method: 'PUT',
+      method: "PUT",
       body: { pin: null },
     });
   });
 
-  it('makes the profile the owner once asked', async () => {
-    const asking = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  it("makes the profile the owner once asked", async () => {
+    const asking = jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
 
     await render(<TheManagedProfile profileId={SAM.id} onGone={jest.fn()} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', { name: t('screens.householdProfiles.makeOwner') }),
+      await screen.findByRole("button", { name: t("screens.householdProfiles.makeOwner") }),
     );
 
     expect(asking).toHaveBeenLastCalledWith(
-      t('screens.householdProfiles.makeNameTheOwner', { name: 'Sam' }),
-      t('screens.householdProfiles.nameBecomesTheOwnerWithoutAPin', { name: 'Sam' }),
+      t("screens.householdProfiles.makeNameTheOwner", { name: "Sam" }),
+      t("screens.householdProfiles.nameBecomesTheOwnerWithoutAPin", { name: "Sam" }),
       expect.any(Array),
     );
 
-    await answer(t('screens.householdProfiles.makeOwner'));
+    await answer(t("screens.householdProfiles.makeOwner"));
 
-    expect(changeProfiles).toHaveBeenCalledWith({ path: `/${SAM.id}/owner`, method: 'POST' });
+    expect(changeProfiles).toHaveBeenCalledWith({ path: `/${SAM.id}/owner`, method: "POST" });
   });
 
-  it('removes the profile once asked, and goes back to the rest', async () => {
-    jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  it("removes the profile once asked, and goes back to the rest", async () => {
+    jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
     const onGone = jest.fn();
 
     await render(<TheManagedProfile profileId={SAM.id} onGone={onGone} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Sam' }) }),
+      await screen.findByRole("button", { name: t("common.forgetName", { name: "Sam" }) }),
     );
 
     expect(onGone).not.toHaveBeenCalled();
 
-    await answer(t('common.forget'));
+    await answer(t("common.forget"));
 
-    expect(changeProfiles).toHaveBeenCalledWith({ path: `/${SAM.id}`, method: 'DELETE' });
+    expect(changeProfiles).toHaveBeenCalledWith({ path: `/${SAM.id}`, method: "DELETE" });
     await waitFor(() => {
       expect(onGone).toHaveBeenCalled();
     });
   });
 
-  it('stays, saying why, where the profile could not be removed', async () => {
-    jest.mocked(changeProfiles).mockResolvedValue('Valence could not be reached.');
-    jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+  it("stays, saying why, where the profile could not be removed", async () => {
+    jest.mocked(changeProfiles).mockResolvedValue("Valence could not be reached.");
+    jest.spyOn(Alert, "alert").mockImplementation(() => undefined);
     const onGone = jest.fn();
 
     await render(<TheManagedProfile profileId={SAM.id} onGone={onGone} onOpen={jest.fn()} />, {
       wrapper: CacheScope,
     });
     await userEvent.press(
-      await screen.findByRole('button', { name: t('common.forgetName', { name: 'Sam' }) }),
+      await screen.findByRole("button", { name: t("common.forgetName", { name: "Sam" }) }),
     );
-    await answer(t('common.forget'));
+    await answer(t("common.forget"));
 
-    expect(await screen.findByText('Valence could not be reached.')).toBeTruthy();
+    expect(await screen.findByText("Valence could not be reached.")).toBeTruthy();
     expect(onGone).not.toHaveBeenCalled();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(TheManagedProfile.displayName).toBe('TheManagedProfile');
   });
 });

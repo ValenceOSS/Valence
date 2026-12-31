@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { ReleaseTypeSchema } from './MediaRequest';
+import { z } from "zod";
+import { ReleaseTypeSchema } from "./MediaRequest";
 
 const DiscographyReleaseSchema = z.object({
   id: z.string().uuid(),

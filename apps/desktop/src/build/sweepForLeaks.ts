@@ -1,10 +1,10 @@
 /* oxlint-disable valence/no-hard-coded-strings -- debugging protocol methods and page scripts sent to the app, and a report for whoever runs the sweep, never shown in Valence */
-import { parseArgs } from 'node:util';
-import { z } from 'zod';
-import { judgeSweep } from './judgeSweep';
-import { IDLE_ROUTES } from './IDLE_ROUTES';
-import { planSweepRoutes } from './planSweepRoutes';
-import type { SweepSample } from './SweepSample';
+import { parseArgs } from "node:util";
+import { z } from "zod";
+import { judgeSweep } from "./judgeSweep";
+import { IDLE_ROUTES } from "./IDLE_ROUTES";
+import { planSweepRoutes } from "./planSweepRoutes";
+import type { SweepSample } from "./SweepSample";
 
 const TargetsSchema = z.array(
   z.object({ type: z.string(), url: z.string(), webSocketDebuggerUrl: z.string().optional() }),
@@ -87,11 +87,11 @@ const MB = 1024 * 1024;
 
 const { values } = parseArgs({
   options: {
-    port: { type: 'string', default: '9222' },
-    passes: { type: 'string', default: '5' },
-    origin: { type: 'string', default: 'valence://app' },
-    only: { type: 'string', default: '' },
-    'idle-minutes': { type: 'string', default: '2' },
+    port: { type: "string", default: "9222" },
+    passes: { type: "string", default: "5" },
+    origin: { type: "string", default: "valence://app" },
+    only: { type: "string", default: "" },
+    "idle-minutes": { type: "string", default: "2" },
   },
 });
 
@@ -117,7 +117,7 @@ const connect = async (port: string) => {
   const targets = TargetsSchema.parse(
     await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(),
   );
-  const page = targets.find((target) => target.type === 'page' && target.webSocketDebuggerUrl);
+  const page = targets.find((target) => target.type === "page" && target.webSocketDebuggerUrl);
 
   if (page?.webSocketDebuggerUrl === undefined) {
     throw new Error(`No page is open on port ${port}.`);
@@ -130,7 +130,7 @@ const connect = async (port: string) => {
   >();
   let next = 0;
 
-  socket.addEventListener('message', (event) => {
+  socket.addEventListener("message", (event) => {
     const reply = ReplySchema.safeParse(JSON.parse(String(event.data)));
 
     if (reply.success && reply.data.id !== undefined) {
@@ -140,7 +140,7 @@ const connect = async (port: string) => {
   });
 
   await new Promise((opened) => {
-    socket.addEventListener('open', opened, { once: true });
+    socket.addEventListener("open", opened, { once: true });
   });
 
   const send = async (method: string, params: Record<string, string | number | boolean> = {}) =>
@@ -176,7 +176,7 @@ const sweep = async (): Promise<void> => {
   const passes = Number(values.passes);
   const samples: SweepSample[] = [];
   const open = async (route: string) => {
-    await send('Runtime.evaluate', {
+    await send("Runtime.evaluate", {
       expression: `history.pushState({}, '', ${JSON.stringify(route)}); dispatchEvent(new PopStateEvent('popstate'));`,
     });
     await pause(SETTLE_MS);
@@ -184,38 +184,38 @@ const sweep = async (): Promise<void> => {
 
   const evaluate = async (expression: string) =>
     EvaluatedSchema.parse(
-      await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }),
+      await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }),
     ).result.value;
   const measure = async (route: string, pass: number) => {
-    if ((await evaluate('document.visibilityState')) !== 'visible') {
+    if ((await evaluate("document.visibilityState")) !== "visible") {
       close();
       throw new Error(
-        'The window is hidden, so this sweep would report leaks the app does not have. Bring it on screen and run it again.',
+        "The window is hidden, so this sweep would report leaks the app does not have. Bring it on screen and run it again.",
       );
     }
 
-    await send('HeapProfiler.collectGarbage');
+    await send("HeapProfiler.collectGarbage");
 
-    const { metrics } = MetricsSchema.parse(await send('Performance.getMetrics'));
+    const { metrics } = MetricsSchema.parse(await send("Performance.getMetrics"));
     const metric = (name: string) => metrics.find((one) => one.name === name)?.value ?? 0;
 
     samples.push({
       route,
       pass,
-      heapMb: metric('JSHeapUsedSize') / MB,
-      nodes: metric('Nodes'),
-      listeners: metric('JSEventListeners'),
+      heapMb: metric("JSHeapUsedSize") / MB,
+      nodes: metric("Nodes"),
+      listeners: metric("JSEventListeners"),
     });
   };
   const hoverTheCards = async () => {
     for (const [x, y] of PointsSchema.parse(await evaluate(CARDS_IN_VIEW))) {
-      await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      await send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y });
       await pause(HOVER_MS);
     }
 
-    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
+    await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 1, y: 1 });
   };
-  const chosen = values.only.split(',').filter((route) => route !== '');
+  const chosen = values.only.split(",").filter((route) => route !== "");
   const found = FoundSchema.parse(await evaluate(FIND_A_BOOK_AND_A_FILM));
   const routes = planSweepRoutes(found).filter(
     (route) => chosen.length === 0 || chosen.includes(route),
@@ -230,13 +230,13 @@ const sweep = async (): Promise<void> => {
   };
 
   await evaluate(MUTE_EVERY_VIDEO);
-  await send('Performance.enable');
+  await send("Performance.enable");
 
   for (const route of routes) {
     for (let pass = 1; pass <= passes; pass += 1) {
       await open(route);
 
-      if (route.startsWith('/watch/')) {
+      if (route.startsWith("/watch/")) {
         await pause(PLAY_MS);
       } else {
         await hoverTheCards();
@@ -245,28 +245,28 @@ const sweep = async (): Promise<void> => {
         await evaluate(SCROLL_TO_THE_TOP);
       }
 
-      await open(route === '/' ? '/search' : '/');
+      await open(route === "/" ? "/search" : "/");
       await open(route);
       await measure(route, pass);
     }
   }
 
-  const partyFilm = chosen.length === 0 || chosen.includes('party') ? found.film : null;
+  const partyFilm = chosen.length === 0 || chosen.includes("party") ? found.film : null;
 
   for (let pass = 1; partyFilm !== null && pass <= passes; pass += 1) {
     await open(`/watch/${partyFilm}`);
     await pause(PLAY_MS);
-    await press('Watch party');
-    await press('Start a watch party');
+    await press("Watch party");
+    await press("Start a watch party");
     await evaluate(NUDGE_THE_FILM);
     await pause(PLAY_MS);
-    await press('Watch party');
-    await press('Leave');
-    await open('/');
+    await press("Watch party");
+    await press("Leave");
+    await open("/");
     await measure(`/watch/${partyFilm} in a party`, pass);
   }
 
-  const idleSamples = Math.round((Number(values['idle-minutes']) * 60_000) / IDLE_SAMPLE_MS);
+  const idleSamples = Math.round((Number(values["idle-minutes"]) * 60_000) / IDLE_SAMPLE_MS);
 
   for (const route of idleSamples === 0 ? [] : IDLE_ROUTES) {
     await open(route);
@@ -283,7 +283,7 @@ const sweep = async (): Promise<void> => {
 
   for (const found of findings) {
     process.stdout.write(
-      `${found.isLeaking ? 'LEAKS' : 'ok   '} ${found.route.padEnd(30)} heap ${found.heapGrowthMb.toFixed(1)} MB, nodes ${found.nodeGrowth.toString()}, listeners ${found.listenerGrowth.toString()}\n`,
+      `${found.isLeaking ? "LEAKS" : "ok   "} ${found.route.padEnd(30)} heap ${found.heapGrowthMb.toFixed(1)} MB, nodes ${found.nodeGrowth.toString()}, listeners ${found.listenerGrowth.toString()}\n`,
     );
   }
 

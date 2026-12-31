@@ -1,14 +1,14 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { renderHook, waitFor } from '@testing-library/react';
-import type { ReactNode } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LanguagesInUse } from '@ValenceContracts/schemas/SpokenLanguage';
-import type { SessionUser } from '@ValenceContracts/schemas/Session';
-import { aViewerProfile } from '@ValenceClient/testing/aViewerProfile';
-import { LANGUAGES_IN_USE_KEY } from '@ValenceClient/language/LANGUAGES_IN_USE_KEY';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type * as Auth from '@ValenceClient/session/auth';
-import { useLanguageFollowsTheProfile } from './useLanguageFollowsTheProfile';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { renderHook, waitFor } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { LanguagesInUse } from "@ValenceContracts/schemas/SpokenLanguage";
+import type { SessionUser } from "@ValenceContracts/schemas/Session";
+import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
+import { LANGUAGES_IN_USE_KEY } from "@ValenceClient/language/LANGUAGES_IN_USE_KEY";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type * as Auth from "@ValenceClient/session/auth";
+import { useLanguageFollowsTheProfile } from "./useLanguageFollowsTheProfile";
 
 const asked = vi.hoisted(() => ({
   fetchSession: vi.fn<() => Promise<SessionUser | null>>(),
@@ -16,23 +16,23 @@ const asked = vi.hoisted(() => ({
   fetchLanguagesInUse: vi.fn<() => Promise<LanguagesInUse>>(),
 }));
 
-vi.mock('@ValenceClient/session/auth', async (importOriginal) => ({
+vi.mock("@ValenceClient/session/auth", async (importOriginal) => ({
   ...(await importOriginal<typeof Auth>()),
   fetchSession: asked.fetchSession,
 }));
-vi.mock('@ValenceClient/profiles/fetchProfileList', () => ({
+vi.mock("@ValenceClient/profiles/fetchProfileList", () => ({
   fetchProfileList: asked.fetchProfileList,
 }));
-vi.mock('@ValenceClient/language/fetchLanguagesInUse', () => ({
+vi.mock("@ValenceClient/language/fetchLanguagesInUse", () => ({
   fetchLanguagesInUse: asked.fetchLanguagesInUse,
 }));
 
 const USER: SessionUser = {
-  id: '00000000-0000-4000-8000-000000000001',
-  name: 'Ada',
-  email: 'ada@valence.local',
+  id: "00000000-0000-4000-8000-000000000001",
+  name: "Ada",
+  email: "ada@valence.local",
   emailVerified: true,
-  role: 'admin',
+  role: "admin",
   twoFactorEnabled: false,
 };
 
@@ -74,7 +74,7 @@ const follow = () => {
 
 beforeEach(() => {
   platformInUse().store.forget(LANGUAGES_IN_USE_KEY);
-  vi.stubGlobal('navigator', { languages: ['en-GB'] });
+  vi.stubGlobal("navigator", { languages: ["en-GB"] });
 });
 
 afterEach(() => {
@@ -82,13 +82,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('useLanguageFollowsTheProfile', () => {
-  it('starts the app again where the profile watching speaks another language', async () => {
-    const profile = aViewerProfile({ language: 'de' });
+describe("useLanguageFollowsTheProfile", () => {
+  it("starts the app again where the profile watching speaks another language", async () => {
+    const profile = aViewerProfile({ language: "de" });
 
     asked.fetchSession.mockResolvedValue(USER);
     asked.fetchProfileList.mockResolvedValue({ profiles: [profile], chosenProfileId: profile.id });
-    theServerSays({ server: null, profile: 'de' });
+    theServerSays({ server: null, profile: "de" });
 
     const startAgain = follow();
 
@@ -97,7 +97,7 @@ describe('useLanguageFollowsTheProfile', () => {
     });
   });
 
-  it('leaves the app alone where the language it started in is still the one to speak', async () => {
+  it("leaves the app alone where the language it started in is still the one to speak", async () => {
     const profile = aViewerProfile();
 
     asked.fetchSession.mockResolvedValue(USER);
@@ -112,7 +112,7 @@ describe('useLanguageFollowsTheProfile', () => {
     expect(startAgain).not.toHaveBeenCalled();
   });
 
-  it('asks nothing about profiles while nobody is signed in', async () => {
+  it("asks nothing about profiles while nobody is signed in", async () => {
     asked.fetchSession.mockResolvedValue(null);
     asked.fetchProfileList.mockClear();
     theServerSays({ server: null, profile: null });

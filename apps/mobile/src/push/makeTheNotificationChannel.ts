@@ -1,7 +1,7 @@
-import { AndroidImportance, setNotificationChannelAsync } from 'expo-notifications';
-import { Platform } from 'react-native';
-import { t } from '@ValenceI18n/t';
-import { NOTIFICATION_CHANNEL } from './NOTIFICATION_CHANNEL';
+import { AndroidImportance, setNotificationChannelAsync } from "expo-notifications";
+import { Platform } from "react-native";
+import { t } from "@ValenceI18n/t";
+import { NOTIFICATION_CHANNEL } from "./NOTIFICATION_CHANNEL";
 
 /**
  * Makes, or names again in the language now in use, the channel Android shows Valence's
@@ -9,12 +9,12 @@ import { NOTIFICATION_CHANNEL } from './NOTIFICATION_CHANNEL';
  * Nothing on an iPhone, which has no channels.
  */
 const makeTheNotificationChannel = async (): Promise<void> => {
-  if (Platform.OS !== 'android') {
+  if (Platform.OS !== "android") {
     return;
   }
 
   await setNotificationChannelAsync(NOTIFICATION_CHANNEL, {
-    name: t('phone.makeTheNotificationChannel.fromYourServer'),
+    name: t("phone.makeTheNotificationChannel.fromYourServer"),
     importance: AndroidImportance.HIGH,
   }).catch(() => null);
 };

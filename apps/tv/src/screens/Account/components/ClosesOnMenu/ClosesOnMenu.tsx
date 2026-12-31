@@ -1,5 +1,5 @@
-import { useMenuToClose } from '@ValenceTv/navigation/useMenuToClose';
-import type { ClosesOnMenuProps } from './ClosesOnMenu.types';
+import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
+import type { ClosesOnMenuProps } from "./ClosesOnMenu.types";
 
 /**
  * Takes the remote's Menu button to close a list open over the page for as long as it is drawn,
@@ -14,6 +14,6 @@ const ClosesOnMenu = ({ onClose }: ClosesOnMenuProps) => {
   return null;
 };
 
-ClosesOnMenu.displayName = 'ClosesOnMenu';
+ClosesOnMenu.displayName = "ClosesOnMenu";
 
 export { ClosesOnMenu };

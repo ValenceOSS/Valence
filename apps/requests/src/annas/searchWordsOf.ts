@@ -7,9 +7,9 @@
  */
 const searchWordsOf = (text: string): string =>
   text
-    .normalize('NFKC')
+    .normalize("NFKC")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 export { searchWordsOf };

@@ -1,8 +1,8 @@
-import { collapseToShows } from '@ValenceCore/functions/collapseToShows';
-import { HOME_ROW_SIZE } from '@ValenceContracts/constants/HOME_ROW_SIZE';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { Rail } from '@ValenceClient/library/groupIntoRails';
-import { eachOnce } from '@ValenceClient/library/eachOnce';
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
+import { HOME_ROW_SIZE } from "@ValenceContracts/constants/HOME_ROW_SIZE";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { Rail } from "@ValenceClient/library/groupIntoRails";
+import { eachOnce } from "@ValenceClient/library/eachOnce";
 
 /**
  * One row of a front page, or none where there is too little in it to be worth a row of its own.

@@ -1,5 +1,5 @@
-import type { QueryClient } from '@tanstack/react-query';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
+import type { QueryClient } from "@tanstack/react-query";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 
 /**
  * Empties the cache as somebody signs out, since everything held there belongs to the person

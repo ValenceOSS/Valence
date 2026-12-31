@@ -1,4 +1,4 @@
-import { CATALOGUE_IMAGES } from '@ValenceServer/images/CATALOGUE_IMAGES';
+import { CATALOGUE_IMAGES } from "@ValenceServer/images/CATALOGUE_IMAGES";
 
 const DRAWING = /\.svg$/iu;
 
@@ -12,6 +12,6 @@ const DRAWING = /\.svg$/iu;
  * @returns The address to fetch it from.
  */
 const rasterOfCataloguePicture = (url: string): string =>
-  url.startsWith(`${CATALOGUE_IMAGES}/`) ? url.replace(DRAWING, '.png') : url;
+  url.startsWith(`${CATALOGUE_IMAGES}/`) ? url.replace(DRAWING, ".png") : url;
 
 export { rasterOfCataloguePicture };

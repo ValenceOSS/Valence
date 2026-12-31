@@ -1,10 +1,10 @@
-import type { ElementType, HTMLAttributes, ReactNode } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from "react";
 
-type CardTone = 'raised' | 'glass' | 'plain';
+type CardTone = "raised" | "glass" | "plain";
 
-type CardPadding = 'none' | 'sm' | 'md' | 'lg';
+type CardPadding = "none" | "sm" | "md" | "lg";
 
-type CardRadius = 'md' | 'lg' | 'xl';
+type CardRadius = "md" | "lg" | "xl";
 
 type CardProps = HTMLAttributes<HTMLDivElement> & {
   children?: ReactNode;

@@ -1,5 +1,5 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import type { PanelCardActionProps } from './PanelCardAction.types';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import type { PanelCardActionProps } from "./PanelCardAction.types";
 
 /**
  * A small control in the corner of a card, so no card draws its own.
@@ -30,6 +30,6 @@ const PanelCardAction = ({
   </Button>
 );
 
-PanelCardAction.displayName = 'PanelCardAction';
+PanelCardAction.displayName = "PanelCardAction";
 
 export { PanelCardAction };

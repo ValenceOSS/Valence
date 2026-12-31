@@ -1,22 +1,22 @@
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { withEntitlementsPlist, withInfoPlist, withXcodeProject } from 'expo/config-plugins';
-import type { ConfigPlugin } from 'expo/config-plugins';
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { withEntitlementsPlist, withInfoPlist, withXcodeProject } from "expo/config-plugins";
+import type { ConfigPlugin } from "expo/config-plugins";
 
-const TARGET = 'NotificationService';
+const TARGET = "NotificationService";
 
-const SHARED_KEYCHAIN = '$(AppIdentifierPrefix)app.valence.shared';
+const SHARED_KEYCHAIN = "$(AppIdentifierPrefix)app.valence.shared";
 
-const THE_APPS_OWN_KEYCHAIN = '$(AppIdentifierPrefix)app.valence.ios';
+const THE_APPS_OWN_KEYCHAIN = "$(AppIdentifierPrefix)app.valence.ios";
 
-const SOURCES = join(import.meta.dirname, '..', 'modules', 'notificationService', 'ios');
+const SOURCES = join(import.meta.dirname, "..", "modules", "notificationService", "ios");
 
 const SWIFT = [
   {
-    name: 'NotificationService.swift',
-    from: join(SOURCES, 'extension', 'NotificationService.swift'),
+    name: "NotificationService.swift",
+    from: join(SOURCES, "extension", "NotificationService.swift"),
   },
-  { name: 'SharedSignIn.swift', from: join(SOURCES, 'shared', 'SharedSignIn.swift') },
+  { name: "SharedSignIn.swift", from: join(SOURCES, "shared", "SharedSignIn.swift") },
 ];
 
 /**
@@ -85,19 +85,19 @@ const ENTITLEMENTS = `<?xml version="1.0" encoding="UTF-8"?>
  * @returns The same project, with the extension.
  */
 const withNotificationService: ConfigPlugin = (config) => {
-  const bundleId = config.ios?.bundleIdentifier ?? 'app.valence.ios';
-  const version = config.version ?? '1.0.0';
-  const build = config.ios?.buildNumber ?? '1';
+  const bundleId = config.ios?.bundleIdentifier ?? "app.valence.ios";
+  const version = config.version ?? "1.0.0";
+  const build = config.ios?.buildNumber ?? "1";
   const appleTeam = config.ios?.appleTeamId;
 
   const withShared = withEntitlementsPlist(config, (asked) => {
-    asked.modResults['keychain-access-groups'] = [THE_APPS_OWN_KEYCHAIN, SHARED_KEYCHAIN];
+    asked.modResults["keychain-access-groups"] = [THE_APPS_OWN_KEYCHAIN, SHARED_KEYCHAIN];
 
     return asked;
   });
 
   const withGroupNamed = withInfoPlist(withShared, (asked) => {
-    asked.modResults['ValenceSharedKeychainGroup'] = SHARED_KEYCHAIN;
+    asked.modResults["ValenceSharedKeychainGroup"] = SHARED_KEYCHAIN;
 
     return asked;
   });
@@ -117,16 +117,16 @@ const withNotificationService: ConfigPlugin = (config) => {
       copyFileSync(file.from, join(folder, file.name));
     }
 
-    writeFileSync(join(folder, 'Info.plist'), infoOf(version, build));
+    writeFileSync(join(folder, "Info.plist"), infoOf(version, build));
     writeFileSync(join(folder, `${TARGET}.entitlements`), ENTITLEMENTS);
 
     const objects = project.hash.project.objects;
 
-    objects['PBXTargetDependency'] ??= {};
-    objects['PBXContainerItemProxy'] ??= {};
+    objects["PBXTargetDependency"] ??= {};
+    objects["PBXContainerItemProxy"] ??= {};
 
     const group = project.addPbxGroup(
-      [...SWIFT.map((file) => file.name), 'Info.plist', `${TARGET}.entitlements`],
+      [...SWIFT.map((file) => file.name), "Info.plist", `${TARGET}.entitlements`],
       TARGET,
       TARGET,
     );
@@ -136,41 +136,41 @@ const withNotificationService: ConfigPlugin = (config) => {
 
     const target = project.addTarget(
       TARGET,
-      'app_extension',
+      "app_extension",
       TARGET,
       `${bundleId}.NotificationService`,
     );
 
     project.addBuildPhase(
       SWIFT.map((file) => file.name),
-      'PBXSourcesBuildPhase',
-      'Sources',
+      "PBXSourcesBuildPhase",
+      "Sources",
       target.uuid,
     );
-    project.addBuildPhase([], 'PBXResourcesBuildPhase', 'Resources', target.uuid);
-    project.addBuildPhase([], 'PBXFrameworksBuildPhase', 'Frameworks', target.uuid);
+    project.addBuildPhase([], "PBXResourcesBuildPhase", "Resources", target.uuid);
+    project.addBuildPhase([], "PBXFrameworksBuildPhase", "Frameworks", target.uuid);
 
     const configurations = project.pbxXCBuildConfigurationSection();
     const team =
       appleTeam ??
       Object.values(configurations).flatMap((one) =>
-        typeof one === 'object' && typeof one.buildSettings['DEVELOPMENT_TEAM'] === 'string'
-          ? [one.buildSettings['DEVELOPMENT_TEAM']]
+        typeof one === "object" && typeof one.buildSettings["DEVELOPMENT_TEAM"] === "string"
+          ? [one.buildSettings["DEVELOPMENT_TEAM"]]
           : [],
       )[0];
 
     for (const one of Object.values(configurations)) {
-      if (typeof one !== 'object' || one.buildSettings['PRODUCT_NAME'] !== `"${TARGET}"`) {
+      if (typeof one !== "object" || one.buildSettings["PRODUCT_NAME"] !== `"${TARGET}"`) {
         continue;
       }
 
       Object.assign(one.buildSettings, {
         CODE_SIGN_ENTITLEMENTS: `${TARGET}/${TARGET}.entitlements`,
-        CODE_SIGN_STYLE: 'Automatic',
+        CODE_SIGN_STYLE: "Automatic",
         INFOPLIST_FILE: `${TARGET}/Info.plist`,
-        IPHONEOS_DEPLOYMENT_TARGET: '18.0',
+        IPHONEOS_DEPLOYMENT_TARGET: "18.0",
         PRODUCT_BUNDLE_IDENTIFIER: `${bundleId}.NotificationService`,
-        SWIFT_VERSION: '5.0',
+        SWIFT_VERSION: "5.0",
         TARGETED_DEVICE_FAMILY: '"1,2"',
         ...(team === undefined ? {} : { DEVELOPMENT_TEAM: team }),
       });

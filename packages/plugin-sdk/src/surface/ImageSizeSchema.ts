@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const ImageSizeSchema = z.enum(['small', 'medium']);
+const ImageSizeSchema = z.enum(["small", "medium"]);
 
 type ImageSize = z.infer<typeof ImageSizeSchema>;
 

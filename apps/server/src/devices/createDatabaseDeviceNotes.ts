@@ -1,7 +1,7 @@
-import { and, eq, gt, inArray, isNull } from 'drizzle-orm';
-import { deviceName, session } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { DeviceNotes } from '@ValenceServer/devices/DeviceNotes';
+import { and, eq, gt, inArray, isNull } from "drizzle-orm";
+import { deviceName, session } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { DeviceNotes } from "@ValenceServer/devices/DeviceNotes";
 
 /**
  * What the server knows about the devices an account is signed in on, kept on each sign-in: what

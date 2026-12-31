@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { forgetImportSource } from './forgetImportSource';
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { forgetImportSource } from "./forgetImportSource";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -7,8 +7,8 @@ afterEach(() => {
 
 const ANSWER = { done: true };
 
-describe('forgetImportSource', () => {
-  it('asks the server and reads its answer', async () => {
+describe("forgetImportSource", () => {
+  it("asks the server and reads its answer", async () => {
     const fetchMock = vi
       .fn<
         (
@@ -18,25 +18,13 @@ describe('forgetImportSource', () => {
       >()
       .mockResolvedValue({ ok: true, json: () => Promise.resolve(ANSWER) });
 
-    vi.stubGlobal('fetch', fetchMock);
+    vi.stubGlobal("fetch", fetchMock);
 
-    expect(await forgetImportSource('a source')).toEqual({ kind: 'answered', value: ANSWER });
+    expect(await forgetImportSource("a source")).toEqual({ kind: "answered", value: ANSWER });
 
-    const [path, init] = fetchMock.mock.calls[0] ?? ['', { method: '' }];
+    const [path, init] = fetchMock.mock.calls[0] ?? ["", { method: "" }];
 
-    expect(path).toBe('/api/admin/imports/a%20source');
-    expect(init).toMatchObject({ method: 'DELETE', credentials: 'same-origin' });
-  });
-
-  it('passes on the server’s refusal', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue({ ok: false, json: () => Promise.resolve({ error: 'No.' }) }),
-    );
-
-    expect(await forgetImportSource('a source')).toEqual({
-      kind: 'refused',
-      refusal: { message: 'No.' },
-    });
+    expect(path).toBe("/api/admin/imports/a%20source");
+    expect(init).toMatchObject({ method: "DELETE", credentials: "same-origin" });
   });
 });

@@ -1,25 +1,25 @@
-import { At, Copy, X, Eye, EyeClosed, Globe, Link, Lock, Search } from '@keyline-icons/react';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Combobox } from '@ValenceLabs/core/components/Combobox/Combobox';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Row } from '@ValenceLabsSite/lab/Row';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { At, Copy, X, Eye, EyeClosed, Globe, Link, Lock, Search } from "@keyline-icons/react";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Combobox } from "@ValenceLabs/core/components/Combobox/Combobox";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Row } from "@ValenceLabsSite/lab/Row";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const GENRES = [
-  { value: 'sci-fi', label: 'Sci-fi' },
-  { value: 'drama', label: 'Drama' },
-  { value: 'thriller', label: 'Thriller' },
-  { value: 'comedy', label: 'Comedy' },
-  { value: 'animation', label: 'Animation' },
+  { value: "sci-fi", label: "Sci-fi" },
+  { value: "drama", label: "Drama" },
+  { value: "thriller", label: "Thriller" },
+  { value: "comedy", label: "Comedy" },
+  { value: "animation", label: "Animation" },
 ];
 
-const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
+const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 
 const InputPage = () => {
-  const [query, setQuery] = useState('Arrival');
+  const [query, setQuery] = useState("Arrival");
   const [shown, setShown] = useState(false);
   return (
     <>
@@ -53,13 +53,13 @@ const InputPage = () => {
               value={query}
               onValueChange={(v) => setQuery(v)}
               end={
-                query === '' ? undefined : (
+                query === "" ? undefined : (
                   <Button
                     size="xs"
                     variant="ghost"
                     icon={X}
                     label="Clear search"
-                    onClick={() => setQuery('')}
+                    onClick={() => setQuery("")}
                   />
                 )
               }
@@ -98,7 +98,7 @@ const InputPage = () => {
         <Demo title="Password with reveal">
           <Input
             icon={Lock}
-            type={shown ? 'text' : 'password'}
+            type={shown ? "text" : "password"}
             defaultValue="correct horse"
             aria-label="Password"
             end={
@@ -106,7 +106,7 @@ const InputPage = () => {
                 size="xs"
                 variant="ghost"
                 icon={shown ? EyeClosed : Eye}
-                label={shown ? 'Hide password' : 'Show password'}
+                label={shown ? "Hide password" : "Show password"}
                 pressed={shown}
                 onClick={() => setShown(!shown)}
               />
@@ -179,7 +179,7 @@ const InputPage = () => {
             creatable
             aria-label="Genres"
             placeholder="Add a genre"
-            defaultValue={['sci-fi', 'drama']}
+            defaultValue={["sci-fi", "drama"]}
             options={GENRES}
           />
         </Demo>
@@ -214,6 +214,6 @@ const InputPage = () => {
     </>
   );
 };
-InputPage.displayName = 'InputPage';
+InputPage.displayName = "InputPage";
 
 export { InputPage };

@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { ApiKeysPicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ApiKeysVignette/components/ApiKeysPicture/ApiKeysPicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { ApiKeysPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ApiKeysVignette/components/ApiKeysPicture/ApiKeysPicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 84;
 
@@ -20,7 +20,7 @@ const ApiKeysScene = () => {
     <AbsoluteFill>
       <div
         className="absolute -top-[5.8125rem] left-4 w-[37rem]"
-        {...(isActed ? { 'data-acted': '' } : {})}
+        {...(isActed ? { "data-acted": "" } : {})}
       >
         <ApiKeysPicture isActed={isActed} isCopied={frame >= COPIES_AT} />
       </div>
@@ -41,6 +41,6 @@ const ApiKeysScene = () => {
   );
 };
 
-ApiKeysScene.displayName = 'ApiKeysScene';
+ApiKeysScene.displayName = "ApiKeysScene";
 
 export { ApiKeysScene };

@@ -1,5 +1,5 @@
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
-import type { PersonCredit } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
+import type { PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type APersonTimelineProps = {
   credits: readonly PersonCredit[];

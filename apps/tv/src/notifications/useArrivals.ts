@@ -1,9 +1,9 @@
-import { readPartyInvitation } from '@ValenceClient/party/readPartyInvitation';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { markNotificationsRead } from '@ValenceClient/notifications/fetchNotifications';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import type { Notification } from '@ValenceContracts/schemas/Notification';
+import { readPartyInvitation } from "@ValenceClient/party/readPartyInvitation";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { markNotificationsRead } from "@ValenceClient/notifications/fetchNotifications";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import type { Notification } from "@ValenceContracts/schemas/Notification";
 
 const INVITATIONS_LAST_MS = 10 * 60_000;
 
@@ -57,7 +57,7 @@ const useArrivals = (): { arrival: Notification | null; dismiss: () => void } =>
       (notice) =>
         !known.has(notice.id) &&
         notice.readAt === null &&
-        (notice.event === 'requests.available' || isALiveInvitation(notice, now)),
+        (notice.event === "requests.available" || isALiveInvitation(notice, now)),
     );
 
     for (const notice of notices) {

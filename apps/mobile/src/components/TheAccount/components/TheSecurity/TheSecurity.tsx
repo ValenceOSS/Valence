@@ -1,17 +1,17 @@
-import { AppWindow, CodeXml, KeyRound, ShieldCheck } from '@keyline-icons/react-native';
-import { useQuery } from '@tanstack/react-query';
-import { fetchApiKeys } from '@ValenceClient/account/fetchApiKeys';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { listPasskeys } from '@ValenceClient/session/auth';
-import { AGroup } from '@ValenceMobile/components/AGroup/AGroup';
-import { AnAccountRow } from '@ValenceMobile/components/AnAccountRow/AnAccountRow';
-import { PASSKEYS } from '@ValenceMobile/components/TheAccount/PASSKEYS';
-import { t } from '@ValenceI18n/t';
-import type { TheSecurityProps } from './TheSecurity.types';
+import { AppWindow, CodeXml, KeyRound, ShieldCheck } from "@keyline-icons/react-native";
+import { useQuery } from "@tanstack/react-query";
+import { fetchApiKeys } from "@ValenceClient/account/fetchApiKeys";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { listPasskeys } from "@ValenceClient/session/auth";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
+import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
+import { PASSKEYS } from "@ValenceMobile/components/TheAccount/PASSKEYS";
+import { t } from "@ValenceI18n/t";
+import type { TheSecurityProps } from "./TheSecurity.types";
 
-const API_KEYS = ['account', 'apiKeys'] as const;
+const API_KEYS = ["account", "apiKeys"] as const;
 
 const NOT_ALLOWED = 403;
 
@@ -34,21 +34,21 @@ const TheSecurity = ({ onOpen }: TheSecurityProps) => {
 
   return (
     <>
-      <AGroup title={t('common.signingIn')}>
+      <AGroup title={t("common.signingIn")}>
         <AnAccountRow
           icon={ShieldCheck}
-          says={t('common.twoStepSignIn')}
-          value={who.data?.twoFactorEnabled === true ? t('common.on') : t('common.off')}
+          says={t("common.twoStepSignIn")}
+          value={who.data?.twoFactorEnabled === true ? t("common.on") : t("common.off")}
           onPress={() => {
-            onOpen('twoFactor');
+            onOpen("twoFactor");
           }}
         />
         <AnAccountRow
           icon={KeyRound}
-          says={t('common.passkeys')}
+          says={t("common.passkeys")}
           {...(passkeyCount === 0 ? {} : { value: passkeyCount.toString() })}
           onPress={() => {
-            onOpen('passkeys');
+            onOpen("passkeys");
           }}
         />
       </AGroup>
@@ -57,17 +57,17 @@ const TheSecurity = ({ onOpen }: TheSecurityProps) => {
         <AGroup>
           <AnAccountRow
             icon={CodeXml}
-            says={t('screens.accountArea.aPIKeys')}
+            says={t("screens.accountArea.aPIKeys")}
             {...(keyCount === 0 ? {} : { value: keyCount.toString() })}
             onPress={() => {
-              onOpen('apiKeys');
+              onOpen("apiKeys");
             }}
           />
         </AGroup>
       )}
 
       {plugins.length === 0 ? null : (
-        <AGroup title={t('screens.appPasswordsPanel.appPasswords')}>
+        <AGroup title={t("screens.appPasswordsPanel.appPasswords")}>
           {plugins.map((plugin) => (
             <AnAccountRow
               key={plugin.pluginId}
@@ -84,6 +84,6 @@ const TheSecurity = ({ onOpen }: TheSecurityProps) => {
   );
 };
 
-TheSecurity.displayName = 'TheSecurity';
+TheSecurity.displayName = "TheSecurity";
 
 export { TheSecurity };

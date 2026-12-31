@@ -1,12 +1,12 @@
-import { SETTINGS_FOLD_WITHIN_MS } from '@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS';
-import { BrandSettingsSchema, NO_BRAND } from '@ValenceContracts/schemas/Brand';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { BRAND_LOGO_LIMITS } from '@ValenceServer/brand/BRAND_LOGO_LIMITS';
-import { describePictureFault } from '@ValenceServer/profiles/describePictureFault';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { OpenAPIHono } from '@hono/zod-openapi';
-import { bodyOf } from '@ValenceI18n/bodyOf';
-import { refuse } from '@ValenceI18n/refuse';
+import { SETTINGS_FOLD_WITHIN_MS } from "@ValenceServer/audit/SETTINGS_FOLD_WITHIN_MS";
+import { BrandSettingsSchema, NO_BRAND } from "@ValenceContracts/schemas/Brand";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { BRAND_LOGO_LIMITS } from "@ValenceServer/brand/BRAND_LOGO_LIMITS";
+import { describePictureFault } from "@ValenceServer/profiles/describePictureFault";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { OpenAPIHono } from "@hono/zod-openapi";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { refuse } from "@ValenceI18n/refuse";
 
 /**
  * Registers the server's own name, accent, description and logo: what replaces Valence's in the apps
@@ -23,31 +23,31 @@ const serveBrand = (app: OpenAPIHono, context: AppContext): void => {
     logo: await brandLogo.address(),
   });
 
-  app.get('/api/brand/logo', async (context) => {
+  app.get("/api/brand/logo", async (context) => {
     const picture = await brandLogo.read();
 
     if (picture === null) {
-      return context.json(refuse('error.brand.thisServerHasNoLogo'), 404);
+      return context.json(refuse("error.brand.thisServerHasNoLogo"), 404);
     }
 
-    const isVersioned = context.req.query('v') !== undefined;
+    const isVersioned = context.req.query("v") !== undefined;
 
     return context.body(picture.body.slice().buffer, 200, {
-      'content-type': picture.contentType,
-      'cache-control': isVersioned ? 'public, max-age=31536000, immutable' : 'public, max-age=60',
+      "content-type": picture.contentType,
+      "cache-control": isVersioned ? "public, max-age=31536000, immutable" : "public, max-age=60",
     });
   });
 
-  app.put('/api/admin/brand', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.put("/api/admin/brand", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const body = JsonValueSchema.safeParse(await context.req.json().catch(() => null));
     const brand = BrandSettingsSchema.safeParse(body.success ? body.data : null);
 
     if (!brand.success) {
-      return context.json(refuse('error.brand.thatBrandCouldNotBeRead'), 400);
+      return context.json(refuse("error.brand.thatBrandCouldNotBeRead"), 400);
     }
 
     const was = (await settings.read()).brand.name;
@@ -60,23 +60,23 @@ const serveBrand = (app: OpenAPIHono, context: AppContext): void => {
 
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'brand' },
+      { settings: "brand" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 
     return context.json({ brand: await brandNow() }, 200);
   });
 
-  app.put('/api/admin/brand/logo', tooBigToRead(BRAND_LOGO_LIMITS), async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.put("/api/admin/brand/logo", tooBigToRead(BRAND_LOGO_LIMITS), async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     const wrong = await brandLogo.save({
       body: new Uint8Array(await context.req.arrayBuffer()),
-      contentType: context.req.header('content-type') ?? '',
+      contentType: context.req.header("content-type") ?? "",
     });
 
     if (wrong !== null) {
@@ -87,26 +87,26 @@ const serveBrand = (app: OpenAPIHono, context: AppContext): void => {
 
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'logo' },
+      { settings: "logo" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 
     return context.json({ brand: await brandNow() }, 200);
   });
 
-  app.delete('/api/admin/brand/logo', async (context) => {
-    if (!(await requires(context.req.raw.headers, 'server.settings'))) {
-      return context.json(refuse('common.thatIsForAdministrators'), 403);
+  app.delete("/api/admin/brand/logo", async (context) => {
+    if (!(await requires(context.req.raw.headers, "server.settings"))) {
+      return context.json(refuse("common.thatIsForAdministrators"), 403);
     }
 
     await brandLogo.remove();
     await recordAudit(
       context,
-      'settings.changed',
+      "settings.changed",
       null,
-      { settings: 'logo' },
+      { settings: "logo" },
       { foldWithinMs: SETTINGS_FOLD_WITHIN_MS },
     );
 

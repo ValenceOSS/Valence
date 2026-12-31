@@ -1,4 +1,4 @@
-type BackdropLook = 'melted' | 'sharp' | 'behind';
+type BackdropLook = "melted" | "sharp" | "behind";
 
 type MusicBackdropProps = {
   src: string | null;

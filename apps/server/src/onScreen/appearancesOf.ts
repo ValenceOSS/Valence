@@ -1,7 +1,7 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import { joinedStretches } from './joinedStretches';
-import type { FaceSighting } from '@ValenceServer/transcoder/TranscoderClient';
-import type { HeldAppearances } from './HeldOnScreen';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import { joinedStretches } from "./joinedStretches";
+import type { FaceSighting } from "@ValenceServer/transcoder/TranscoderClient";
+import type { HeldAppearances } from "./HeldOnScreen";
 
 const CERTAIN = 0.45;
 

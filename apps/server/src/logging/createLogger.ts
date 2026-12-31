@@ -1,8 +1,8 @@
-import { forgottenAfterMs, sameEventKey } from '@ValenceContracts/schemas/Log';
-import { redactSecrets } from '@ValenceCore/functions/redactSecrets';
-import type { LogContext, LogLevel, LogRecord, LogSource } from '@ValenceContracts/schemas/Log';
-import type { Schedule } from '@ValenceServer/realtime/createCoalescer';
-import type { LogAside, LogStore, Logger, StoredLog } from './Logger';
+import { forgottenAfterMs, sameEventKey } from "@ValenceContracts/schemas/Log";
+import { redactSecrets } from "@ValenceCore/functions/redactSecrets";
+import type { LogContext, LogLevel, LogRecord, LogSource } from "@ValenceContracts/schemas/Log";
+import type { Schedule } from "@ValenceServer/realtime/createCoalescer";
+import type { LogAside, LogStore, Logger, StoredLog } from "./Logger";
 
 type LoggerOptions = {
   store: LogStore;
@@ -33,10 +33,10 @@ const asLine = (record: StoredLog): string => {
   const about = Object.entries(record.context)
     .filter((entry): entry is [string, string] => entry[1] !== null)
     .map(([name, value]) => `${name}=${value}`)
-    .join(' ');
+    .join(" ");
 
   const stamp = new Date(record.atMs).toISOString();
-  const tail = about === '' ? '' : ` (${about})`;
+  const tail = about === "" ? "" : ` (${about})`;
 
   return `${stamp} ${record.level} ${record.source}: ${record.message}${tail}\n`;
 };
@@ -124,7 +124,7 @@ const createLogger = ({
       .catch(() => {
         writeLine(
           `${new Date(now()).toISOString()} error server: a log could not be stored\n`,
-          'error',
+          "error",
         );
       });
   };
@@ -188,16 +188,16 @@ const createLogger = ({
 
   const withContext = (held: LogContext): Logger => ({
     debug: (source, message, aside) => {
-      write('debug', source, message, held, aside);
+      write("debug", source, message, held, aside);
     },
     info: (source, message, aside) => {
-      write('info', source, message, held, aside);
+      write("info", source, message, held, aside);
     },
     warn: (source, message, aside) => {
-      write('warn', source, message, held, aside);
+      write("warn", source, message, held, aside);
     },
     error: (source, message, aside) => {
-      write('error', source, message, held, aside);
+      write("error", source, message, held, aside);
     },
     about: (context) => withContext({ ...held, ...context }),
     flush: async () => {

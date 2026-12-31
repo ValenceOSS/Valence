@@ -1,6 +1,6 @@
 /* oxlint-disable valence/no-hard-coded-strings -- folder names on disk, which media servers read in English */
-import { basename, join } from 'node:path';
-import type { SeasonFolder } from '@ValenceContracts/schemas/MediaRequest';
+import { basename, join } from "node:path";
+import type { SeasonFolder } from "@ValenceContracts/schemas/MediaRequest";
 
 const SEASON_FOLDER = /^(?<word>season\s*)(?<number>\d+)$/iu;
 
@@ -30,12 +30,12 @@ const seasonFolderOf = (
 
     return groups?.word === undefined || groups.number === undefined ? [] : [groups];
   });
-  const word = named[0]?.word ?? 'Season ';
+  const word = named[0]?.word ?? "Season ";
   const isPadded = !named.some((one) => one.number?.length === 1);
 
   return join(
     seriesFolder,
-    `${word}${isPadded ? season.toString().padStart(2, '0') : season.toString()}`,
+    `${word}${isPadded ? season.toString().padStart(2, "0") : season.toString()}`,
   );
 };
 

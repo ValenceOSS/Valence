@@ -1,4 +1,4 @@
-import type { MediaTitle } from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types';
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 type TitleVersionsProps = {
   versions: readonly MediaTitle[];

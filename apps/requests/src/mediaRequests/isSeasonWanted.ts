@@ -1,4 +1,4 @@
-import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaRequestRecord';
+import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 
 /**
  * Whether a series request wants a season: every regular season where it named none, and otherwise
@@ -10,7 +10,7 @@ import type { MediaRequestRecord } from '@ValenceRequests/mediaRequests/MediaReq
  * @returns Whether it is wanted.
  */
 const isSeasonWanted = (
-  request: Pick<MediaRequestRecord, 'seasons' | 'followsNewSeasons' | 'followsAfter'>,
+  request: Pick<MediaRequestRecord, "seasons" | "followsNewSeasons" | "followsAfter">,
   season: number,
 ): boolean => {
   if (request.seasons === null) {

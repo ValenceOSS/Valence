@@ -1,7 +1,7 @@
-import { realpath } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import { isUnderAny } from '@ValenceServer/library/isUnderAny';
-import type { Library } from '@ValenceContracts/schemas/Library';
+import { realpath } from "node:fs/promises";
+import { dirname } from "node:path";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
+import type { Library } from "@ValenceContracts/schemas/Library";
 
 /**
  * The real place of a path, with every link in it followed — of the nearest folder above it that is

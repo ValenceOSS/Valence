@@ -1,4 +1,4 @@
-import { createHmac } from 'node:crypto';
+import { createHmac } from "node:crypto";
 
 /**
  * The token that says a library was unlocked for an account until a moment: signed with the server's
@@ -12,11 +12,11 @@ const unlockToken = (
   unlocked: { libraryId: string; accountId: string; hash: string; untilMs: number },
   secret: string,
 ): string => {
-  const signature = createHmac('sha256', secret)
+  const signature = createHmac("sha256", secret)
     .update(
       `${unlocked.libraryId}:${unlocked.accountId}:${unlocked.untilMs.toString()}:${unlocked.hash}`,
     )
-    .digest('base64url');
+    .digest("base64url");
 
   return `${unlocked.libraryId}.${unlocked.untilMs.toString()}.${signature}`;
 };

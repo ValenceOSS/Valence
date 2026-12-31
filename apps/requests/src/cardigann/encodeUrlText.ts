@@ -1,4 +1,4 @@
-import iconv from 'iconv-lite';
+import iconv from "iconv-lite";
 
 /**
  * Encodes text for a URL in the site's own character set, since a Cyrillic site that reads its query
@@ -17,9 +17,9 @@ const encodeUrlText = (text: string, encoding: string): string =>
       return /[A-Za-z0-9\-_.!*()]/.test(character)
         ? character
         : byte === 0x20
-          ? '+'
-          : `%${byte.toString(16).toUpperCase().padStart(2, '0')}`;
+          ? "+"
+          : `%${byte.toString(16).toUpperCase().padStart(2, "0")}`;
     })
-    .join('');
+    .join("");
 
 export { encodeUrlText };

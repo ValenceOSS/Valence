@@ -1,14 +1,14 @@
-import { IconTile } from '@ValenceScreens/components/IconTile/IconTile';
-import { WORDMARKS, marksOfDevice } from '@ValenceScreens/devices/marksOfDevice';
-import { nameTheAddress } from '@ValenceClient/format/nameTheAddress';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { LogOut as LogOutFilledIcon, PenLine as PenLineIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { saidWhen } from '@ValenceClient/format/saidWhen';
-import { namesOfSignedInDevice } from '@ValenceClient/account/namesOfSignedInDevice';
-import type { DeviceRowProps } from './DeviceRow.types';
-import { t } from '@ValenceI18n/t';
+import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
+import { WORDMARKS, marksOfDevice } from "@ValenceScreens/devices/marksOfDevice";
+import { nameTheAddress } from "@ValenceClient/format/nameTheAddress";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { LogOut as LogOutFilledIcon, PenLine as PenLineIcon } from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { saidWhen } from "@ValenceClient/format/saidWhen";
+import { namesOfSignedInDevice } from "@ValenceClient/account/namesOfSignedInDevice";
+import type { DeviceRowProps } from "./DeviceRow.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * One place this account is signed in: which device it is, when it was last used — on a badge of
@@ -41,34 +41,34 @@ const DeviceRow = ({ device, onRename, onEnd }: DeviceRowProps) => {
             <span>
               {[client, device.address === null ? null : nameTheAddress(device.address)]
                 .filter((part) => part !== null)
-                .join(' · ')}
+                .join(" · ")}
             </span>
           )}
           <span>
             {[
               device.isActiveNow || lastActive === null
                 ? null
-                : t('screens.accountArea.deviceList.lastActiveWhen', { when: lastActive }),
+                : t("screens.accountArea.deviceList.lastActiveWhen", { when: lastActive }),
               signedIn === null
                 ? null
-                : t('screens.accountArea.deviceList.signedInWhen', { when: signedIn }),
+                : t("screens.accountArea.deviceList.signedInWhen", { when: signedIn }),
             ]
               .filter((part) => part !== null)
-              .join(' · ')}
+              .join(" · ")}
           </span>
         </span>
       }
     >
       {device.isActiveNow ? (
         <Badge size="sm" tone="success">
-          {t('screens.adminArea.overviewPanel.activeNow')}
+          {t("screens.adminArea.overviewPanel.activeNow")}
         </Badge>
       ) : null}
       {onRename === null ? null : (
         <Button
           variant="ghost"
           size="sm"
-          label={t('common.renameName', { name })}
+          label={t("common.renameName", { name })}
           onClick={() => {
             onRename(device);
           }}
@@ -79,7 +79,7 @@ const DeviceRow = ({ device, onRename, onEnd }: DeviceRowProps) => {
         <Button
           variant="ghost"
           size="sm"
-          label={t('common.signOutNamed', { name })}
+          label={t("common.signOutNamed", { name })}
           onClick={() => {
             onEnd(device);
           }}
@@ -90,6 +90,6 @@ const DeviceRow = ({ device, onRename, onEnd }: DeviceRowProps) => {
   );
 };
 
-DeviceRow.displayName = 'DeviceRow';
+DeviceRow.displayName = "DeviceRow";
 
 export { DeviceRow };

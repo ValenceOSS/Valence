@@ -1,10 +1,10 @@
-import { defaultLogView } from '@ValenceClient/admin/defaultLogView';
-import { LOG_RANGES } from '@ValenceClient/admin/logRanges';
-import { t } from '@ValenceI18n/t';
-import type { ObservabilitySearch } from '@ValenceClient/admin/ObservabilitySearchSchema';
-import type { FilterScope } from '@ValenceLabs/core/components/FilterSplit/FilterSplit.types';
+import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
+import { LOG_RANGES } from "@ValenceClient/admin/logRanges";
+import { t } from "@ValenceI18n/t";
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import type { FilterScope } from "@ValenceLabs/core/components/FilterSplit/FilterSplit.types";
 
-const ZOOMED = 'zoomed';
+const ZOOMED = "zoomed";
 
 /**
  * The window of time a page of the observability area looks over, as a choice at the end of its
@@ -23,10 +23,10 @@ const timeRangeChoice = (
   const isZoomed = search.from !== undefined && search.until !== undefined;
 
   return {
-    label: t('screens.observabilityPage.timeRangeMenu.timeRange'),
+    label: t("screens.observabilityPage.timeRangeMenu.timeRange"),
     options: [
       ...(isZoomed
-        ? [{ id: ZOOMED, label: t('screens.observabilityPage.timeRangeMenu.zoomedIn') }]
+        ? [{ id: ZOOMED, label: t("screens.observabilityPage.timeRangeMenu.zoomedIn") }]
         : []),
       ...LOG_RANGES.map((one) => ({ id: one.id, label: one.label })),
     ],

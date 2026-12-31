@@ -1,6 +1,6 @@
-import { cn } from '@ValenceUI/cn';
-import type { WatchedBarProps } from './WatchedBar.types';
-import { t } from '@ValenceI18n/t';
+import { cn } from "@ValenceUI/cn";
+import type { WatchedBarProps } from "./WatchedBar.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How far into something somebody got, as a short bar drawn beneath its picture rather than over it,
@@ -15,9 +15,9 @@ const WatchedBar = ({ watched, className }: WatchedBarProps) => {
   return (
     <span
       role="img"
-      aria-label={t('ui.watchedBar.valueWatched', { value: Math.round(share * 100).toString() })}
+      aria-label={t("ui.watchedBar.valueWatched", { value: Math.round(share * 100).toString() })}
       className={cn(
-        'mx-auto block h-1 w-3/5 overflow-hidden rounded-full bg-on-scrim/25',
+        "mx-auto block h-1 w-3/5 overflow-hidden rounded-full bg-on-scrim/25",
         className,
       )}
     >
@@ -29,6 +29,6 @@ const WatchedBar = ({ watched, className }: WatchedBarProps) => {
   );
 };
 
-WatchedBar.displayName = 'WatchedBar';
+WatchedBar.displayName = "WatchedBar";
 
 export { WatchedBar };

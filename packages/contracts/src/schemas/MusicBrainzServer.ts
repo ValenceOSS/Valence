@@ -1,7 +1,7 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const MusicBrainzServerSchema = z.object({
-  address: z.string().default(''),
+  address: z.string().default(""),
   fallsBack: z.boolean().default(true),
 });
 
@@ -12,7 +12,7 @@ const MusicBrainzServerChangeSchema = z.object({
     .string()
     .trim()
     .max(500)
-    .refine((given) => given === '' || /^https?:\/\/[^\s/]+/u.test(given)),
+    .refine((given) => given === "" || /^https?:\/\/[^\s/]+/u.test(given)),
   fallsBack: z.boolean(),
 });
 

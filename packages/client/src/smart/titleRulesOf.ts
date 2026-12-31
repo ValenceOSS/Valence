@@ -1,7 +1,7 @@
-import { TitleRulesSchema } from '@ValenceContracts/schemas/SmartRules';
-import { titleRuleOf } from './titleRuleOf';
-import type { TitleRules } from '@ValenceContracts/schemas/SmartRules';
-import type { SmartDraft } from './SmartDraft';
+import { TitleRulesSchema } from "@ValenceContracts/schemas/SmartRules";
+import { titleRuleOf } from "./titleRuleOf";
+import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
+import type { SmartDraft } from "./SmartDraft";
 
 /**
  * The rules a smart collection being edited says, where every one of them is complete.
@@ -20,7 +20,7 @@ const titleRulesOf = (draft: SmartDraft): TitleRules | null => {
     holds: draft.holds,
     rules,
     order: draft.order,
-    limit: draft.limit.trim() === '' ? null : Number(draft.limit),
+    limit: draft.limit.trim() === "" ? null : Number(draft.limit),
   });
 
   return parsed.success ? parsed.data : null;

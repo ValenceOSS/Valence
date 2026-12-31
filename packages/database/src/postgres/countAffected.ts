@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const AFFECTED = z.union([
   z.object({ rowCount: z.number().nullable() }),
@@ -15,7 +15,7 @@ const AFFECTED = z.union([
 const countAffected = <T>(result: T): number => {
   const read = AFFECTED.parse(result);
 
-  return 'rowCount' in read ? (read.rowCount ?? 0) : read.affectedRows;
+  return "rowCount" in read ? (read.rowCount ?? 0) : read.affectedRows;
 };
 
 export { countAffected };

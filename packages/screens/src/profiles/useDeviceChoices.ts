@@ -1,7 +1,7 @@
-import { useCallback, useState } from 'react';
-import type { DeviceChoices } from './DeviceChoices';
-import { keepDeviceChoices } from './keepDeviceChoices';
-import { readDeviceChoices } from './readDeviceChoices';
+import { useCallback, useState } from "react";
+import type { DeviceChoices } from "./DeviceChoices";
+import { keepDeviceChoices } from "./keepDeviceChoices";
+import { readDeviceChoices } from "./readDeviceChoices";
 
 /**
  * What this device chooses for itself, and a way to change it that takes hold at once.

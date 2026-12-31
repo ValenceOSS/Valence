@@ -1,4 +1,4 @@
-import type { ActionMenuItem } from '@ValenceUI/ActionMenu.types';
+import type { ActionMenuItem } from "@ValenceUI/ActionMenu.types";
 
 type MenuTilesProps = {
   items: readonly ActionMenuItem[];

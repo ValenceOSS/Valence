@@ -5,6 +5,6 @@ declare global {
   }
 }
 
-type CastState = 'unavailable' | 'available' | 'connecting' | 'connected';
+type CastState = "unavailable" | "available" | "connecting" | "connected";
 
 export type { CastState };

@@ -1,7 +1,7 @@
-import { eq } from 'drizzle-orm';
-import { importLink, importSource } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { ImportedAccount } from '@ValenceServer/arrImport/ImportedAccount';
+import { eq } from "drizzle-orm";
+import { importLink, importSource } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { ImportedAccount } from "@ValenceServer/arrImport/ImportedAccount";
 
 /**
  * Every account an import from Jellyfin, Emby or Plex made or matched, with the source it came from
@@ -19,6 +19,6 @@ const readImportedAccounts = async (db: AnyValenceDatabase): Promise<ImportedAcc
     })
     .from(importLink)
     .innerJoin(importSource, eq(importLink.sourceId, importSource.id))
-    .where(eq(importLink.kind, 'account'));
+    .where(eq(importLink.kind, "account"));
 
 export { readImportedAccounts };

@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { APluginPanel } from '@ValenceMobile/components/APluginPanels/components/APluginPanel/APluginPanel';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import type { APluginPanelsProps } from './APluginPanels.types';
+import { StyleSheet, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { APluginPanel } from "@ValenceMobile/components/APluginPanels/components/APluginPanel/APluginPanel";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import type { APluginPanelsProps } from "./APluginPanels.types";
 
 const styles = StyleSheet.create({
   panels: { gap: 16 },
@@ -42,6 +42,6 @@ const APluginPanels = ({ on, subjectId, onLookAt }: APluginPanelsProps) => {
   );
 };
 
-APluginPanels.displayName = 'APluginPanels';
+APluginPanels.displayName = "APluginPanels";
 
 export { APluginPanels };

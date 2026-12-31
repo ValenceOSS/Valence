@@ -1,6 +1,6 @@
-import { albumKeyOfMissingSong } from '@ValenceCore/functions/albumKeyOfMissingSong';
-import type { PlaylistMissingEntry } from '@ValenceContracts/schemas/Playlist';
-import type { GroupedAlbum } from '@ValenceServer/requests/missingAlbums/GroupedAlbum';
+import { albumKeyOfMissingSong } from "@ValenceCore/functions/albumKeyOfMissingSong";
+import type { PlaylistMissingEntry } from "@ValenceContracts/schemas/Playlist";
+import type { GroupedAlbum } from "@ValenceServer/requests/missingAlbums/GroupedAlbum";
 
 /**
  * The albums a playlist's missing songs are on, each once however many of its songs are missing,

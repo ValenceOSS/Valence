@@ -1,4 +1,4 @@
-import type { NextEpisodeOffer } from '@ValenceClient/playback/nextEpisodeOfferAt';
+import type { NextEpisodeOffer } from "@ValenceClient/playback/nextEpisodeOfferAt";
 
 type TheNextEpisodeProps = {
   offer: NextEpisodeOffer;

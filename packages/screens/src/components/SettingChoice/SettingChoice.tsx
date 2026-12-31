@@ -1,6 +1,6 @@
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import type { SettingChoiceProps } from './SettingChoice.types';
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { SettingChoiceProps } from "./SettingChoice.types";
 
 /**
  * A choice set at the end of a setting's row, as wide as a short answer rather than the whole
@@ -28,7 +28,7 @@ const SettingChoice = ({
         onSelect(next);
       }
     }}
-    className={isFull ? 'w-full' : 'w-56 max-w-full'}
+    className={isFull ? "w-full" : "w-56 max-w-full"}
   >
     {options.map((option) => (
       <SelectItem
@@ -42,6 +42,6 @@ const SettingChoice = ({
   </Select>
 );
 
-SettingChoice.displayName = 'SettingChoice';
+SettingChoice.displayName = "SettingChoice";
 
 export { SettingChoice };

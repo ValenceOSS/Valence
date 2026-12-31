@@ -1,10 +1,10 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { useQuery } from '@tanstack/react-query';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { APoster } from '@ValenceMobile/components/APoster/APoster';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { AMediaBlockProps } from './AMediaBlock.types';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { useQuery } from "@tanstack/react-query";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { APoster } from "@ValenceMobile/components/APoster/APoster";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { AMediaBlockProps } from "./AMediaBlock.types";
 
 /**
  * A title from the library that a plugin points to, drawn as the app draws any title — from the
@@ -28,7 +28,7 @@ const AMediaBlock = ({ mediaId, onLookAt }: AMediaBlockProps) => {
       year={title.year ?? null}
       artwork={
         title.metadata.hasPoster
-          ? onThisServer(artworkUrl(title.id, 'poster', { size: 'small' }))
+          ? onThisServer(artworkUrl(title.id, "poster", { size: "small" }))
           : null
       }
     />
@@ -49,6 +49,6 @@ const AMediaBlock = ({ mediaId, onLookAt }: AMediaBlockProps) => {
   );
 };
 
-AMediaBlock.displayName = 'AMediaBlock';
+AMediaBlock.displayName = "AMediaBlock";
 
 export { AMediaBlock };

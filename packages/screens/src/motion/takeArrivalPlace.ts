@@ -1,4 +1,4 @@
-import type { ArrivalBatch } from './ArrivalBatch';
+import type { ArrivalBatch } from "./ArrivalBatch";
 
 const BATCH_GAP_MS = 300;
 

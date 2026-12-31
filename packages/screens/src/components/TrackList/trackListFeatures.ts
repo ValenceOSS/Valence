@@ -1,4 +1,4 @@
-import { createSortedRowModel, rowSortingFeature, tableFeatures } from '@tanstack/react-table';
+import { createSortedRowModel, rowSortingFeature, tableFeatures } from "@tanstack/react-table";
 
 const trackListFeatures = tableFeatures({
   rowSortingFeature,

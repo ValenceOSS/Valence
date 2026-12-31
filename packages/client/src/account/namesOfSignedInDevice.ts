@@ -1,5 +1,5 @@
-import type { SignedInDevice } from '@ValenceContracts/schemas/SignedInDevice';
-import { translateMessage } from '@ValenceI18n/translateMessage';
+import type { SignedInDevice } from "@ValenceContracts/schemas/SignedInDevice";
+import { translateMessage } from "@ValenceI18n/translateMessage";
 
 /**
  * What a signed-in device is called and what it reaches Valence through, in this client's language,

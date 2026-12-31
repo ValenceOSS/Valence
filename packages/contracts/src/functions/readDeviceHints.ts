@@ -1,5 +1,5 @@
-import { DeviceHintsSchema } from '@ValenceContracts/schemas/DeviceHints';
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
+import { DeviceHintsSchema } from "@ValenceContracts/schemas/DeviceHints";
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
 
 const LONGEST_HEADER = 2048;
 

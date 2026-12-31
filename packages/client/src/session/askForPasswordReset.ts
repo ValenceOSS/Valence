@@ -1,4 +1,4 @@
-import type { PasswordResetAsk } from '@ValenceContracts/schemas/PasswordResetRequest';
+import type { PasswordResetAsk } from "@ValenceContracts/schemas/PasswordResetRequest";
 
 /**
  * Asks for a password reset link for an account, by its username or its address, or by the face
@@ -10,10 +10,10 @@ import type { PasswordResetAsk } from '@ValenceContracts/schemas/PasswordResetRe
  * @returns Whether the server took the request.
  */
 const askForPasswordReset = async (ask: PasswordResetAsk, redirectTo: string): Promise<boolean> => {
-  const response = await fetch('/api/password-reset', {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+  const response = await fetch("/api/password-reset", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify({ ...ask, redirectTo }),
   }).catch(() => null);
 

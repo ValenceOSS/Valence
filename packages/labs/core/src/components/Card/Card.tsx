@@ -1,17 +1,17 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { useId } from 'react';
-import type { CardProps } from './Card.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { cardStyles } from './cardStyles';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { useId } from "react";
+import type { CardProps } from "./Card.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { cardStyles } from "./cardStyles";
 
 /** The surface things sit on, in one of five finishes, with an optional heading and actions held above its content. */
 const Card = ({
   children,
-  look = 'shell',
+  look = "shell",
   title,
   actions,
   tabs,
-  padding = 'md',
+  padding = "md",
   compact = false,
   highlighted = false,
   onPress,
@@ -32,7 +32,7 @@ const Card = ({
   const head = headed ? (
     <header
       className="v-card-head grid gap-1 [padding:8px_8px_8px_16px] data-tabbed:pb-0 [.v-card[data-look=shell]>&_.v-tab-list[data-look=underline]]:[box-shadow:none]! [.v-card[data-look=shell]>&]:[padding:4px_4px_8px_12px] [.v-card[data-look=shell]>&[data-tabbed]]:pb-0"
-      data-tabbed={tabs === undefined ? undefined : ''}
+      data-tabbed={tabs === undefined ? undefined : ""}
     >
       {title === undefined && actions === undefined ? null : (
         <div className="flex min-h-6 flex-wrap items-center justify-between [gap:8px_12px] [.v-card[data-look=shell]>.v-card-head_&]:min-h-8 [.v-card[data-compact]_&]:min-h-7">
@@ -53,9 +53,9 @@ const Card = ({
     </header>
   ) : null;
   const look_ = {
-    'data-look': look,
-    'data-compact': compact ? '' : undefined,
-    'data-highlighted': highlighted ? '' : undefined,
+    "data-look": look,
+    "data-compact": compact ? "" : undefined,
+    "data-highlighted": highlighted ? "" : undefined,
   };
   const classes = cn(cardStyles(), className);
   if (onPress !== undefined) {
@@ -87,6 +87,6 @@ const Card = ({
     </section>
   );
 };
-Card.displayName = 'Card';
+Card.displayName = "Card";
 
 export { Card };

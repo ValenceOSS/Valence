@@ -1,13 +1,13 @@
-import type { MediaRequest, RequestLogEntry } from '@ValenceContracts/schemas/MediaRequest';
-import type { RequestNow } from '@ValenceContracts/schemas/RequestNow';
-import type { RequestStage } from '@ValenceClient/requests/RequestStage';
-import type { RequestStep, RequestStepOutcome } from '@ValenceClient/requests/RequestStep';
-import { stageOfRequestLog } from '@ValenceClient/requests/stageOfRequestLog';
-import { toneOfRequestLog } from '@ValenceClient/requests/toneOfRequestLog';
+import type { MediaRequest, RequestLogEntry } from "@ValenceContracts/schemas/MediaRequest";
+import type { RequestNow } from "@ValenceContracts/schemas/RequestNow";
+import type { RequestStage } from "@ValenceClient/requests/RequestStage";
+import type { RequestStep, RequestStepOutcome } from "@ValenceClient/requests/RequestStep";
+import { stageOfRequestLog } from "@ValenceClient/requests/stageOfRequestLog";
+import { toneOfRequestLog } from "@ValenceClient/requests/toneOfRequestLog";
 
-const ORDER: readonly RequestStage[] = ['release', 'search', 'download', 'import'];
+const ORDER: readonly RequestStage[] = ["release", "search", "download", "import"];
 
-const ONE_INDEXER_FAILED = 'requests.mediaRequests.indexerCouldNotAnswer';
+const ONE_INDEXER_FAILED = "requests.mediaRequests.indexerCouldNotAnswer";
 
 type Run = { stage: RequestStage; lines: RequestLogEntry[] };
 
@@ -31,7 +31,7 @@ const endOf = (run: Run): RequestLogEntry | undefined =>
 const runsOf = (lines: readonly RequestLogEntry[]): Run[] =>
   lines.reduce<Run[]>((runs, line) => {
     const last = runs.at(-1);
-    const stage = stageOfRequestLog(line) ?? last?.stage ?? 'release';
+    const stage = stageOfRequestLog(line) ?? last?.stage ?? "release";
 
     if (last?.stage === stage) {
       last.lines.push(line);
@@ -54,20 +54,20 @@ const outcomeOfNewest = (run: Run): RequestStepOutcome => {
   const newest = endOf(run);
 
   if (newest === undefined) {
-    return 'current';
+    return "current";
   }
 
   const tone = toneOfRequestLog(newest);
 
-  if (tone === 'danger') {
-    return 'failed';
+  if (tone === "danger") {
+    return "failed";
   }
 
-  if (stage === 'release' || (stage === 'import' && tone === 'success')) {
-    return 'done';
+  if (stage === "release" || (stage === "import" && tone === "success")) {
+    return "done";
   }
 
-  return tone === 'highlight' ? 'stuck' : 'current';
+  return tone === "highlight" ? "stuck" : "current";
 };
 
 /**
@@ -85,16 +85,16 @@ const outcomeOfNewest = (run: Run): RequestStepOutcome => {
  * @returns The steps.
  */
 const stepsOfRequestLog = (
-  request: Pick<MediaRequest, 'approval'>,
+  request: Pick<MediaRequest, "approval">,
   lines: readonly RequestLogEntry[],
   now: RequestNow = null,
 ): RequestStep[] => {
-  if (request.approval === 'refused') {
+  if (request.approval === "refused") {
     return [
       {
-        id: 'approval',
-        stage: 'approval',
-        outcome: 'refused',
+        id: "approval",
+        stage: "approval",
+        outcome: "refused",
         lines: [],
         startedAt: null,
         endedAt: null,
@@ -111,9 +111,9 @@ const stepsOfRequestLog = (
     const outcome =
       next === undefined
         ? outcomeOfNewest(run)
-        : end !== undefined && toneOfRequestLog(end) === 'danger'
-          ? 'failed'
-          : 'done';
+        : end !== undefined && toneOfRequestLog(end) === "danger"
+          ? "failed"
+          : "done";
 
     return {
       id: `${run.stage}-${first?.id.toString() ?? at.toString()}`,
@@ -121,7 +121,7 @@ const stepsOfRequestLog = (
       outcome,
       lines: run.lines,
       startedAt: first?.at ?? null,
-      endedAt: next?.lines[0]?.at ?? (outcome === 'done' ? (run.lines.at(-1)?.at ?? null) : null),
+      endedAt: next?.lines[0]?.at ?? (outcome === "done" ? (run.lines.at(-1)?.at ?? null) : null),
       now: null,
     };
   });
@@ -132,21 +132,21 @@ const stepsOfRequestLog = (
       : last?.stage === now.stage
         ? [
             ...steps.slice(0, -1),
-            { ...last, outcome: 'current', endedAt: null, now } satisfies RequestStep,
+            { ...last, outcome: "current", endedAt: null, now } satisfies RequestStep,
           ]
         : [
             ...(last === undefined
               ? []
               : [
                   ...steps.slice(0, -1),
-                  last.outcome === 'current' || last.outcome === 'stuck'
-                    ? ({ ...last, outcome: 'done' } satisfies RequestStep)
+                  last.outcome === "current" || last.outcome === "stuck"
+                    ? ({ ...last, outcome: "done" } satisfies RequestStep)
                     : last,
                 ]),
             {
               id: `${now.stage}-now`,
               stage: now.stage,
-              outcome: 'current',
+              outcome: "current",
               lines: [],
               startedAt: null,
               endedAt: null,
@@ -155,17 +155,17 @@ const stepsOfRequestLog = (
           ];
   const newest = live.at(-1);
   const reached = newest === undefined ? -1 : ORDER.indexOf(newest.stage);
-  const isComplete = newest?.stage === 'import' && newest.outcome === 'done';
-  const isWaiting = request.approval === 'awaiting';
+  const isComplete = newest?.stage === "import" && newest.outcome === "done";
+  const isWaiting = request.approval === "awaiting";
   const toCome = isComplete ? [] : ORDER.slice(reached + 1);
 
   return [
     ...(isWaiting
       ? [
           {
-            id: 'approval',
-            stage: 'approval',
-            outcome: 'asks',
+            id: "approval",
+            stage: "approval",
+            outcome: "asks",
             lines: [],
             startedAt: null,
             endedAt: null,
@@ -177,7 +177,7 @@ const stepsOfRequestLog = (
     ...toCome.map((stage, at): RequestStep => ({
       id: `${stage}-to-come`,
       stage,
-      outcome: at === 0 && !isWaiting && newest?.outcome === 'done' ? 'current' : 'later',
+      outcome: at === 0 && !isWaiting && newest?.outcome === "done" ? "current" : "later",
       lines: [],
       startedAt: null,
       endedAt: null,

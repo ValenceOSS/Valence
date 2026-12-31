@@ -1,6 +1,6 @@
-import type { PlacementSettings } from '@ValenceServer/transcoder/buildPlacement';
-import { readPlacement } from '@ValenceServer/transcoder/readPlacement';
-import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
+import type { PlacementSettings } from "@ValenceServer/transcoder/buildPlacement";
+import { readPlacement } from "@ValenceServer/transcoder/readPlacement";
+import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 
 /**
  * Tells the media service where sessions may be placed, so it can check each device's encoders
@@ -12,7 +12,7 @@ import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
  */
 const sendPlacement = async (
   settings: () => Promise<PlacementSettings>,
-  transcoder: Pick<Transcoder, 'listDevices' | 'setPlacement'>,
+  transcoder: Pick<Transcoder, "listDevices" | "setPlacement">,
   warn: (line: string) => void,
 ): Promise<void> => {
   const { setPlacement } = transcoder;

@@ -1,23 +1,23 @@
-import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { extname, join } from "node:path";
 import {
   FACE_LIMITS,
   extensionFor,
   whatIsWrongWithThePicture,
-} from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import { PhotoFrameSchema } from '@ValenceContracts/schemas/ViewerProfile';
-import { PICTURE_FOLDERS } from '@ValenceServer/pictures/PICTURE_FOLDERS';
-import { keepFace } from '@ValenceServer/pictures/keepFace';
-import { keepPicture } from '@ValenceServer/pictures/keepPicture';
-import { framedNameOf } from '@ValenceServer/pictures/framedNameOf';
-import { processedNameOf } from '@ValenceServer/pictures/processedNameOf';
-import { readPicture } from '@ValenceServer/pictures/readPicture';
-import { upgradeFaces } from '@ValenceServer/pictures/upgradeFaces';
-import { upgradePictures } from '@ValenceServer/pictures/upgradePictures';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
-import type { PictureFault } from '@ValenceServer/profiles/whatIsWrongWithThePicture';
+} from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import { PhotoFrameSchema } from "@ValenceContracts/schemas/ViewerProfile";
+import { PICTURE_FOLDERS } from "@ValenceServer/pictures/PICTURE_FOLDERS";
+import { keepFace } from "@ValenceServer/pictures/keepFace";
+import { keepPicture } from "@ValenceServer/pictures/keepPicture";
+import { framedNameOf } from "@ValenceServer/pictures/framedNameOf";
+import { processedNameOf } from "@ValenceServer/pictures/processedNameOf";
+import { readPicture } from "@ValenceServer/pictures/readPicture";
+import { upgradeFaces } from "@ValenceServer/pictures/upgradeFaces";
+import { upgradePictures } from "@ValenceServer/pictures/upgradePictures";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
+import type { PictureFault } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 
-const KEPT_AS = ['.jpg', '.png', '.webp', '.avif', '.gif'] as const;
+const KEPT_AS = [".jpg", ".png", ".webp", ".avif", ".gif"] as const;
 
 const PLAIN_KEY = /^[A-Za-z0-9_-]+$/;
 
@@ -48,7 +48,7 @@ const createServerPictures = (directory: string, isRound = true): ServerPictures
   const frameFileOf = (key: string) => join(directory, `${key}.frame.json`);
 
   const frameOf = async (key: string): Promise<PhotoFrame | null> => {
-    const kept = await readFile(frameFileOf(key), 'utf8').catch(() => null);
+    const kept = await readFile(frameFileOf(key), "utf8").catch(() => null);
 
     if (kept === null) {
       return null;
@@ -82,7 +82,7 @@ const createServerPictures = (directory: string, isRound = true): ServerPictures
   return {
     save: async (key, picture, frame = null) => {
       if (!PLAIN_KEY.test(key)) {
-        return 'unreadable';
+        return "unreadable";
       }
 
       const wrong = await whatIsWrongWithThePicture(picture, FACE_LIMITS);
@@ -91,7 +91,7 @@ const createServerPictures = (directory: string, isRound = true): ServerPictures
         return wrong;
       }
 
-      const extension = extensionFor(picture.contentType) ?? '.png';
+      const extension = extensionFor(picture.contentType) ?? ".png";
       const name = `${key}${extension}`;
       const unkept = isRound
         ? await keepFace(directory, name, picture.body, frame)
@@ -128,7 +128,7 @@ const createServerPictures = (directory: string, isRound = true): ServerPictures
         join(directory, PICTURE_FOLDERS.processed, framedNameOf(key)),
       ).catch(() => null);
 
-      return body === null ? null : { body, contentType: 'image/webp' };
+      return body === null ? null : { body, contentType: "image/webp" };
     },
 
     remove,

@@ -1,5 +1,5 @@
-import { withTiming } from 'react-native-reanimated';
-import type { LayoutAnimation, SharedValue } from 'react-native-reanimated';
+import { withTiming } from "react-native-reanimated";
+import type { LayoutAnimation, SharedValue } from "react-native-reanimated";
 
 /**
  * How a part of a card arrives where a swipe has already slid it into place: where it stands, at
@@ -10,7 +10,7 @@ import type { LayoutAnimation, SharedValue } from 'react-native-reanimated';
  * @returns The arrival.
  */
 const arrivesInPlace = (pulled: SharedValue<number>) => (): LayoutAnimation => {
-  'worklet';
+  "worklet";
   pulled.set(0);
 
   return {

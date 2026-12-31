@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { letterNudge } from '@ValenceScreens/library/letterNudge';
-import { measureLetter } from '@ValenceScreens/library/measureLetter';
+import { useEffect, useState } from "react";
+import { letterNudge } from "@ValenceScreens/library/letterNudge";
+import { measureLetter } from "@ValenceScreens/library/measureLetter";
 
 const NUDGES = new Map<string, { x: number; y: number }>();
 
@@ -44,7 +44,7 @@ const useLetterNudge = (
       setMeasured(nudge);
     };
 
-    if (typeof document === 'undefined' || !('fonts' in document)) {
+    if (typeof document === "undefined" || !("fonts" in document)) {
       measure();
     } else {
       void document.fonts

@@ -1,29 +1,29 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
 import type {
   MediaImportReport,
   MediaImportReportPerson,
   MediaImportUnmatched,
-} from '@ValenceContracts/schemas/MediaImport';
-import { noCounts } from './noCounts';
-import { readSourceCatalogue } from './readSourceCatalogue';
-import { readValenceIndex } from './readValenceIndex';
-import { readerOfSource } from './readerOfSource';
-import { skipReasonOf } from './skipReasonOf';
-import { viewingOf } from './viewingOf';
-import type { ImportServices } from './ImportServices';
-import type { SourceItemKind } from './SourceReader';
+} from "@ValenceContracts/schemas/MediaImport";
+import { noCounts } from "./noCounts";
+import { readSourceCatalogue } from "./readSourceCatalogue";
+import { readValenceIndex } from "./readValenceIndex";
+import { readerOfSource } from "./readerOfSource";
+import { skipReasonOf } from "./skipReasonOf";
+import { viewingOf } from "./viewingOf";
+import type { ImportServices } from "./ImportServices";
+import type { SourceItemKind } from "./SourceReader";
 
 const MOST_UNMATCHED_SHOWN = 500;
 
-const UNMATCHED_KINDS: Readonly<Record<SourceItemKind, MediaImportUnmatched['kind']>> = {
-  movie: 'movie',
-  series: 'series',
-  episode: 'episode',
-  track: 'track',
-  artist: 'other',
-  album: 'other',
-  other: 'other',
+const UNMATCHED_KINDS: Readonly<Record<SourceItemKind, MediaImportUnmatched["kind"]>> = {
+  movie: "movie",
+  series: "series",
+  episode: "episode",
+  track: "track",
+  artist: "other",
+  album: "other",
+  other: "other",
 };
 
 /**
@@ -56,7 +56,7 @@ const planImport = async (
 
   jobs.reportProgress(
     jobId,
-    toMessage('server.imports.progress.readingTheLibrariesOnSource', { source: sourceName }),
+    toMessage("server.imports.progress.readingTheLibrariesOnSource", { source: sourceName }),
     0,
     1,
   );
@@ -70,7 +70,7 @@ const planImport = async (
     onLibrary: (done, total, name) => {
       jobs.reportProgress(
         jobId,
-        toMessage('server.imports.progress.readingTheLibrariesOnSource', { source: sourceName }),
+        toMessage("server.imports.progress.readingTheLibrariesOnSource", { source: sourceName }),
         done,
         total,
         name,
@@ -89,7 +89,7 @@ const planImport = async (
 
     jobs.reportProgress(
       jobId,
-      toMessage('server.imports.progress.readingWhatEachPersonWatched'),
+      toMessage("server.imports.progress.readingWhatEachPersonWatched"),
       done,
       users.length,
       user.name,
@@ -112,7 +112,7 @@ const planImport = async (
       favourites: 0,
       ratings: 0,
       playlists: 0,
-      libraries: user.libraryAccess.kind === 'all' ? null : user.libraryAccess.libraryIds.length,
+      libraries: user.libraryAccess.kind === "all" ? null : user.libraryAccess.libraryIds.length,
       maximumAge: user.ceiling?.maximumAge ?? null,
       userId: null,
       outcome: null,
@@ -144,7 +144,7 @@ const planImport = async (
 
   jobs.reportProgress(
     jobId,
-    toMessage('server.imports.progress.readingCollectionsAndPlaylists'),
+    toMessage("server.imports.progress.readingCollectionsAndPlaylists"),
     0,
     1,
   );
@@ -173,33 +173,33 @@ const planImport = async (
   counts.markers = [...catalogue.matches.entries()].filter(([itemId, match]) => {
     const kind = catalogue.byId.get(itemId)?.kind;
 
-    return match.kind === 'item' && (kind === 'movie' || kind === 'episode');
+    return match.kind === "item" && (kind === "movie" || kind === "episode");
   }).length;
 
   const notBroughtAcross: Message[] = [
-    toMessage('server.imports.planImport.passwordsStayBehind'),
-    toMessage('server.imports.planImport.languagePreferencesStayBehind'),
+    toMessage("server.imports.planImport.passwordsStayBehind"),
+    toMessage("server.imports.planImport.languagePreferencesStayBehind"),
   ];
 
-  if (source.kind === 'plex') {
-    notBroughtAcross.push(toMessage('server.imports.planImport.plexWatchlistsStayBehind'));
+  if (source.kind === "plex") {
+    notBroughtAcross.push(toMessage("server.imports.planImport.plexWatchlistsStayBehind"));
   } else {
     notBroughtAcross.push(
-      toMessage('server.imports.planImport.playCountsAreSpreadOnSource', { source: sourceName }),
-      toMessage('server.imports.planImport.likesStayBehind'),
+      toMessage("server.imports.planImport.playCountsAreSpreadOnSource", { source: sourceName }),
+      toMessage("server.imports.planImport.likesStayBehind"),
     );
   }
 
   if (unkeptFavourites > 0) {
     notBroughtAcross.push(
-      toMessage('server.imports.planImport.favouriteProgrammesStayBehind', {
+      toMessage("server.imports.planImport.favouriteProgrammesStayBehind", {
         count: unkeptFavourites,
       }),
     );
   }
 
   if (services.collections === null && collections.length > 0) {
-    notBroughtAcross.push(toMessage('server.imports.planImport.collectionsAreOff'));
+    notBroughtAcross.push(toMessage("server.imports.planImport.collectionsAreOff"));
   }
 
   const report: MediaImportReport = {
@@ -217,7 +217,7 @@ const planImport = async (
     written: null,
   };
 
-  await store.changeRun(runId, { state: 'planned', report, failure: null });
+  await store.changeRun(runId, { state: "planned", report, failure: null });
 
   return true;
 };

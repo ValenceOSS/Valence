@@ -1,6 +1,6 @@
-const DARK = '#000000';
+const DARK = "#000000";
 
-const LIGHT = '#ffffff';
+const LIGHT = "#ffffff";
 
 const A_COLOUR = /^#(?<red>[0-9a-f]{2})(?<green>[0-9a-f]{2})(?<blue>[0-9a-f]{2})$/i;
 
@@ -20,11 +20,11 @@ const haloFor = (colour: string | null): string => {
     return DARK;
   }
 
-  const channel = (hex: string | undefined): number => Number.parseInt(hex ?? '0', 16) / 255;
+  const channel = (hex: string | undefined): number => Number.parseInt(hex ?? "0", 16) / 255;
   const lightness =
-    0.2126 * channel(found.groups?.['red']) +
-    0.7152 * channel(found.groups?.['green']) +
-    0.0722 * channel(found.groups?.['blue']);
+    0.2126 * channel(found.groups?.["red"]) +
+    0.7152 * channel(found.groups?.["green"]) +
+    0.0722 * channel(found.groups?.["blue"]);
 
   return lightness >= LIGHT_FROM ? DARK : LIGHT;
 };

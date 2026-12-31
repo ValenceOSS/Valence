@@ -1,6 +1,6 @@
-import { Kbd } from '@ValenceLabs/core/components/Kbd/Kbd';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
+import { Kbd } from "@ValenceLabs/core/components/Kbd/Kbd";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
 
 const KbdPage = () => (
   <>
@@ -11,7 +11,7 @@ const KbdPage = () => (
       <Demo title="Caps" wide>
         <div className="kb-rows">
           <span className="kb-row">
-            <Kbd keys={['mod', 'K']} />
+            <Kbd keys={["mod", "K"]} />
             <span className="muted">Search everything</span>
           </span>
           <span className="kb-row">
@@ -19,24 +19,24 @@ const KbdPage = () => (
             <span className="muted">Strikethrough</span>
           </span>
           <span className="kb-row">
-            <Kbd keys={['Space']} />
+            <Kbd keys={["Space"]} />
             <span className="muted">Play or pause</span>
           </span>
           <span className="kb-row">
-            <Kbd keys={['←', '→']} />
+            <Kbd keys={["←", "→"]} />
             <span className="muted">Skip back or forward</span>
           </span>
           <span className="kb-row">
-            <Kbd keys={['Esc']} size="sm" />
+            <Kbd keys={["Esc"]} size="sm" />
             <span className="muted">Close, small</span>
           </span>
         </div>
       </Demo>
       <Demo title="Borders" wide>
         <div className="kb-rows">
-          {(['secondary', 'outline', 'dashed', 'ghost'] as const).map((v) => (
+          {(["secondary", "outline", "dashed", "ghost"] as const).map((v) => (
             <span key={v} className="kb-row">
-              <Kbd variant={v} keys={['mod', '⇧', 'P']} />
+              <Kbd variant={v} keys={["mod", "⇧", "P"]} />
               <span className="muted">{v}</span>
             </span>
           ))}
@@ -44,22 +44,22 @@ const KbdPage = () => (
       </Demo>
       <Demo title="In a sentence" wide>
         <p className="lk-copy">
-          Press <Kbd keys={['mod', 'K']} size="sm" /> to search, or <Kbd keys={['?']} size="sm" />{' '}
+          Press <Kbd keys={["mod", "K"]} size="sm" /> to search, or <Kbd keys={["?"]} size="sm" />{" "}
           to see every shortcut.
         </p>
       </Demo>
       <Demo title="Over video" wide>
         <div className="sl-video kb-video">
           <span className="kb-row">
-            <Kbd tone="overlay" keys={['F']} />
+            <Kbd tone="overlay" keys={["F"]} />
             <span>Full screen</span>
           </span>
           <span className="kb-row">
-            <Kbd tone="overlay" keys={['M']} />
+            <Kbd tone="overlay" keys={["M"]} />
             <span>Mute</span>
           </span>
           <span className="kb-row">
-            <Kbd tone="overlay" keys={['C']} />
+            <Kbd tone="overlay" keys={["C"]} />
             <span>Subtitles</span>
           </span>
         </div>
@@ -82,6 +82,6 @@ const KbdPage = () => (
     </Section>
   </>
 );
-KbdPage.displayName = 'KbdPage';
+KbdPage.displayName = "KbdPage";
 
 export { KbdPage };

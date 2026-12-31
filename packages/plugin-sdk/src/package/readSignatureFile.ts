@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const SignatureFileSchema = z.object({
   keyId: z.string().min(1).max(40),

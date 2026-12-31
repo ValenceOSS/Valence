@@ -1,23 +1,23 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { ARR_IMPORT_SOURCE_NAMES } from '@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES';
-import type { ArrImportStanding } from '@ValenceContracts/schemas/ArrImport';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { ArrLibraryChoiceRow } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow';
-import type { ArrImportPlanViewProps } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/ArrImportPlanView.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ARR_IMPORT_SOURCE_NAMES } from "@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES";
+import type { ArrImportStanding } from "@ValenceContracts/schemas/ArrImport";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { ArrLibraryChoiceRow } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow";
+import type { ArrImportPlanViewProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/ArrImportPlanView.types";
 
 const STANDINGS: Readonly<Record<ArrImportStanding, { label: string; tone: BadgeTone }>> = {
-  new: { label: t('screens.importWizard.arrImportStep.willBeAdded'), tone: 'accent' },
-  kept: { label: t('screens.importWizard.arrImportStep.alreadyInValence'), tone: 'quiet' },
+  new: { label: t("screens.importWizard.arrImportStep.willBeAdded"), tone: "accent" },
+  kept: { label: t("screens.importWizard.arrImportStep.alreadyInValence"), tone: "quiet" },
   unsupported: {
-    label: t('screens.importWizard.arrImportStep.notBroughtAcross'),
-    tone: 'warning',
+    label: t("screens.importWizard.arrImportStep.notBroughtAcross"),
+    tone: "warning",
   },
 };
 
@@ -48,10 +48,10 @@ const lineOf = (
     </span>
     <span className="text-xs text-muted">
       {detail === null
-        ? t('screens.importWizard.arrImportStep.fromApps', { apps: from.join(', ') })
-        : t('screens.importWizard.arrImportStep.detailFromApps', {
+        ? t("screens.importWizard.arrImportStep.fromApps", { apps: from.join(", ") })
+        : t("screens.importWizard.arrImportStep.detailFromApps", {
             detail,
-            apps: from.join(', '),
+            apps: from.join(", "),
           })}
     </span>
     {notes.map((note, index) => (
@@ -85,12 +85,12 @@ const ArrImportPlanView = ({
   onChoose,
 }: ArrImportPlanViewProps) => {
   const nothing = (
-    <p className="text-sm text-muted">{t('screens.importWizard.arrImportStep.nothingHere')}</p>
+    <p className="text-sm text-muted">{t("screens.importWizard.arrImportStep.nothingHere")}</p>
   );
 
   return (
     <div className="flex flex-col gap-5">
-      <Section title={t('screens.importWizard.arrImportStep.appsRead')}>
+      <Section title={t("screens.importWizard.arrImportStep.appsRead")}>
         <ul className="flex flex-col divide-y divide-line">
           {plan.sources.map((source) => (
             <li key={`${source.kind}:${source.url}`} className="flex flex-col gap-0.5 py-1.5">
@@ -104,7 +104,7 @@ const ArrImportPlanView = ({
               <span className="text-xs text-muted">
                 {source.foundThrough === null
                   ? source.url
-                  : t('screens.importWizard.arrImportStep.urlFoundThrough', {
+                  : t("screens.importWizard.arrImportStep.urlFoundThrough", {
                       url: source.url,
                       through: source.foundThrough,
                     })}
@@ -120,29 +120,29 @@ const ArrImportPlanView = ({
       </Section>
 
       {plan.secrets.length === 0 ? null : (
-        <Section title={t('screens.importWizard.arrImportStep.passwordsAndKeys')}>
+        <Section title={t("screens.importWizard.arrImportStep.passwordsAndKeys")}>
           <p className="mb-3 text-sm text-muted">
-            {t('screens.importWizard.arrImportStep.theseAppsShowSecretsMasked')}
+            {t("screens.importWizard.arrImportStep.theseAppsShowSecretsMasked")}
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {plan.secrets.map((secret) => (
               <Field
                 key={secret.key}
                 label={
-                  secret.field === 'password'
-                    ? t('screens.importWizard.arrImportStep.passwordForItem', {
+                  secret.field === "password"
+                    ? t("screens.importWizard.arrImportStep.passwordForItem", {
                         item: secret.item,
                       })
-                    : t('screens.importWizard.arrImportStep.apiKeyForItem', { item: secret.item })
+                    : t("screens.importWizard.arrImportStep.apiKeyForItem", { item: secret.item })
                 }
-                description={t('screens.importWizard.arrImportStep.fromApps', {
-                  apps: secret.from.join(', '),
+                description={t("screens.importWizard.arrImportStep.fromApps", {
+                  apps: secret.from.join(", "),
                 })}
               >
                 <Input
                   type="password"
                   autoComplete="new-password"
-                  value={secrets[secret.key] ?? ''}
+                  value={secrets[secret.key] ?? ""}
                   disabled={isDisabled}
                   onValueChange={(value) => {
                     onSecretChange(secret.key, value);
@@ -154,14 +154,14 @@ const ArrImportPlanView = ({
         </Section>
       )}
 
-      <Section title={t('common.libraries')}>
+      <Section title={t("common.libraries")}>
         <div className="flex flex-col gap-3">
           {plan.libraries.length === 0 ? nothing : null}
           {plan.libraries.map((library) => (
             <ArrLibraryChoiceRow
               key={library.libraryId}
               library={library}
-              choice={choices[library.libraryId] ?? 'handOff'}
+              choice={choices[library.libraryId] ?? "handOff"}
               isDisabled={isDisabled}
               onChoose={(choice) => {
                 onChoose(library.libraryId, choice);
@@ -171,12 +171,12 @@ const ArrImportPlanView = ({
           {plan.unplacedFolders.length === 0 ? null : (
             <Alert
               tone="warning"
-              title={t('screens.importWizard.arrImportStep.noLibraryHoldsTheseFolders')}
+              title={t("screens.importWizard.arrImportStep.noLibraryHoldsTheseFolders")}
             >
               <ul className="flex flex-col gap-0.5">
                 {plan.unplacedFolders.map((folder) => (
                   <li key={`${folder.from}:${folder.path}`}>
-                    {t('screens.importWizard.arrImportStep.pathFromApp', {
+                    {t("screens.importWizard.arrImportStep.pathFromApp", {
                       path: folder.path,
                       app: folder.from,
                     })}
@@ -188,7 +188,7 @@ const ArrImportPlanView = ({
         </div>
       </Section>
 
-      <Section title={t('screens.downloadsPanel.downloadClientsTable.downloadClients')}>
+      <Section title={t("screens.downloadsPanel.downloadClientsTable.downloadClients")}>
         {plan.clients.length === 0 ? (
           nothing
         ) : (
@@ -207,12 +207,12 @@ const ArrImportPlanView = ({
         )}
       </Section>
 
-      <Section title={t('common.indexers')}>
+      <Section title={t("common.indexers")}>
         {plan.prowlarr === null ? null : (
           <ul className="flex flex-col">
             {lineOf(
               plan.prowlarr.url,
-              t('screens.importWizard.arrImportStep.indexersThroughProwlarr', {
+              t("screens.importWizard.arrImportStep.indexersThroughProwlarr", {
                 name: plan.prowlarr.name,
                 count: plan.prowlarr.indexerCount,
               }),
@@ -238,7 +238,7 @@ const ArrImportPlanView = ({
         </ul>
       </Section>
 
-      <Section title={t('screens.importWizard.arrImportStep.qualityProfiles')}>
+      <Section title={t("screens.importWizard.arrImportStep.qualityProfiles")}>
         {plan.profiles.length === 0 ? (
           nothing
         ) : (
@@ -257,27 +257,27 @@ const ArrImportPlanView = ({
         )}
       </Section>
 
-      <Section title={t('screens.importWizard.arrImportStep.whatWasBeingWaitedFor')}>
+      <Section title={t("screens.importWizard.arrImportStep.whatWasBeingWaitedFor")}>
         <ul className="flex flex-col gap-1 text-sm text-text">
           <li>
-            {t('screens.importWizard.arrImportStep.monitoredFilms', { count: plan.wanted.films })}
+            {t("screens.importWizard.arrImportStep.monitoredFilms", { count: plan.wanted.films })}
           </li>
           <li>
-            {t('screens.importWizard.arrImportStep.monitoredSeries', { count: plan.wanted.series })}
+            {t("screens.importWizard.arrImportStep.monitoredSeries", { count: plan.wanted.series })}
           </li>
           <li>
-            {t('screens.importWizard.arrImportStep.monitoredArtists', {
+            {t("screens.importWizard.arrImportStep.monitoredArtists", {
               count: plan.wanted.artists,
             })}
           </li>
           <li>
-            {t('screens.importWizard.arrImportStep.waitingRequests', {
+            {t("screens.importWizard.arrImportStep.waitingRequests", {
               count: plan.wanted.requests,
             })}
           </li>
           {plan.wanted.unaskable === 0 ? null : (
             <li className="text-muted">
-              {t('screens.importWizard.arrImportStep.titlesWithNoId', {
+              {t("screens.importWizard.arrImportStep.titlesWithNoId", {
                 count: plan.wanted.unaskable,
               })}
             </li>
@@ -288,6 +288,6 @@ const ArrImportPlanView = ({
   );
 };
 
-ArrImportPlanView.displayName = 'ArrImportPlanView';
+ArrImportPlanView.displayName = "ArrImportPlanView";
 
 export { ArrImportPlanView };

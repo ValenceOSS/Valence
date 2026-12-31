@@ -1,5 +1,5 @@
-import type { Requester } from '@ValenceContracts/schemas/MediaRequest';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
+import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type ARequesterFacesProps = {
   askers: readonly Requester[];

@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react';
-import type { SmartDraft } from '@ValenceClient/smart/SmartDraft';
+import type { ReactNode } from "react";
+import type { SmartDraft } from "@ValenceClient/smart/SmartDraft";
 
 type SmartRulesEditorProps = {
-  of: 'songs' | 'titles';
+  of: "songs" | "titles";
   draft: SmartDraft;
   onChange: (draft: SmartDraft) => void;
   isChecked: boolean;

@@ -1,5 +1,5 @@
-import type { RequestProgress } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
+import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * How far along a request's downloads are, together: what has arrived of what they hold, how fast
@@ -10,12 +10,12 @@ import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
  * @returns Its progress, or null where nothing of it is downloading.
  */
 const progressOfRequest = (
-  request: Pick<MediaRequest, 'items'>,
+  request: Pick<MediaRequest, "items">,
   progress: readonly RequestProgress[],
 ): RequestProgress | null => {
   const ids = new Set(
     request.items.flatMap((item) =>
-      item.state === 'downloading' && item.downloadId !== null ? [item.downloadId] : [],
+      item.state === "downloading" && item.downloadId !== null ? [item.downloadId] : [],
     ),
   );
   const going = progress.filter((one) => ids.has(one.downloadId));

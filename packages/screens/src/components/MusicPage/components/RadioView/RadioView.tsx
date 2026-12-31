@@ -1,31 +1,31 @@
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { RADIO_GENRES } from '@ValenceScreens/music/RADIO_GENRES';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { RADIO_GENRES } from "@ValenceScreens/music/RADIO_GENRES";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   Globe as GlobeIcon,
   Plus as PlusIcon,
   Search as SearchIcon,
   Tag as TagIcon,
-} from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { radioQueries } from '@ValenceClient/query/radioQueries';
-import { useMusicPreferences } from '@ValenceClient/music/useMusicPreferences';
-import { StationShelf } from '@ValenceScreens/components/StationShelf/StationShelf';
-import { regionName } from '@ValenceScreens/live/regionName';
-import { AddStationDialog } from './components/AddStationDialog/AddStationDialog';
-import { t } from '@ValenceI18n/t';
-import { ButtonGroup } from '@ValenceLabs/core/components/ButtonGroup/ButtonGroup';
-import { MusicMenuButton } from '@ValenceScreens/components/MusicMenuButton/MusicMenuButton';
-import { MusicTopBar } from '@ValenceScreens/components/MusicTopBar/MusicTopBar';
+} from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
+import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
+import { StationShelf } from "@ValenceScreens/components/StationShelf/StationShelf";
+import { regionName } from "@ValenceScreens/live/regionName";
+import { AddStationDialog } from "./components/AddStationDialog/AddStationDialog";
+import { t } from "@ValenceI18n/t";
+import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
+import { MusicMenuButton } from "@ValenceScreens/components/MusicMenuButton/MusicMenuButton";
+import { MusicTopBar } from "@ValenceScreens/components/MusicTopBar/MusicTopBar";
 
-const EVERY = '';
+const EVERY = "";
 
-const ALL = '*';
+const ALL = "*";
 
 const GENRES_FOR_THEM = 3;
 
@@ -41,14 +41,14 @@ const GENRES_FOR_THEM = 3;
  * lead rather than tens of thousands from everywhere; every country is a choice away.
  */
 const RadioView = () => {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [tag, setTag] = useState(EVERY);
   const [picked, setPicked] = useState<string | null>(null);
   const { preferences } = useMusicPreferences();
   const [isAdding, setIsAdding] = useState(false);
   const mine = useQuery(radioQueries.mine());
   const browse = useQuery(radioQueries.browse());
-  const played = useQuery(musicQueries.albums('played'));
+  const played = useQuery(musicQueries.albums("played"));
   const preferencesAsked = useQuery(musicQueries.preferences());
   const isHomeKnown = !browse.isPending && !preferencesAsked.isPending;
   const countries = browse.data?.countries ?? [];
@@ -56,22 +56,22 @@ const RadioView = () => {
     countries.find((one) => one.code.toUpperCase() === preferences?.homeCountry)?.code ?? EVERY;
   const country = picked ?? home;
   const isSearching =
-    query.trim() !== '' || tag !== EVERY || (country !== EVERY && country !== home);
+    query.trim() !== "" || tag !== EVERY || (country !== EVERY && country !== home);
   const inCountry = country === EVERY ? {} : { country };
   const found = useQuery({
     ...radioQueries.search({
-      ...(query.trim() === '' ? {} : { query: query.trim() }),
+      ...(query.trim() === "" ? {} : { query: query.trim() }),
       ...(tag === EVERY ? {} : { tag }),
       ...(country === EVERY ? {} : { country }),
     }),
     enabled: isSearching,
   });
   const popular = useQuery({
-    ...radioQueries.search({ order: 'clickcount', ...inCountry }),
+    ...radioQueries.search({ order: "clickcount", ...inCountry }),
     enabled: isHomeKnown && !isSearching,
   });
   const rising = useQuery({
-    ...radioQueries.search({ order: 'trend', ...inCountry }),
+    ...radioQueries.search({ order: "trend", ...inCountry }),
     enabled: isHomeKnown && !isSearching,
   });
   const theirGenres = useMemo(() => {
@@ -94,7 +94,7 @@ const RadioView = () => {
       .map(([tag, { name }]) => ({ tag, name }));
   }, [played.data]);
   const forThem = useQuery({
-    ...radioQueries.search({ tag: theirGenres[0]?.tag ?? '', ...inCountry }),
+    ...radioQueries.search({ tag: theirGenres[0]?.tag ?? "", ...inCountry }),
     enabled: isHomeKnown && !isSearching && theirGenres.length > 0,
   });
   const genres = [...RADIO_GENRES].sort((one, other) => one.label.localeCompare(other.label));
@@ -115,12 +115,12 @@ const RadioView = () => {
               setIsAdding(true);
             }}
           >
-            {t('screens.radio.addStation')}
+            {t("screens.radio.addStation")}
           </Button>
         }
       >
         <Field
-          label={t('screens.radio.searchStations')}
+          label={t("screens.radio.searchStations")}
           hideLabel
           className="w-full sm:w-64 sm:flex-none"
         >
@@ -128,27 +128,27 @@ const RadioView = () => {
             type="search"
             size="sm"
             icon={SearchIcon}
-            placeholder={t('screens.radio.searchStations')}
+            placeholder={t("screens.radio.searchStations")}
             value={query}
             onValueChange={setQuery}
           />
         </Field>
 
-        <ButtonGroup label={t('screens.radio.whichStationsAreShown')} variant="secondary">
+        <ButtonGroup label={t("screens.radio.whichStationsAreShown")} variant="secondary">
           <MusicMenuButton
-            label={t('common.chooseAGenre')}
+            label={t("common.chooseAGenre")}
             icon={TagIcon}
             shows={
               tag === EVERY
-                ? t('screens.bookLibrary.everyGenre')
+                ? t("screens.bookLibrary.everyGenre")
                 : (genres.find((one) => one.tag === tag)?.label ?? tag)
             }
             choices={[
               {
-                label: t('common.genre'),
+                label: t("common.genre"),
                 value: tag === EVERY ? ALL : tag,
                 options: [
-                  { id: ALL, label: t('screens.bookLibrary.everyGenre') },
+                  { id: ALL, label: t("screens.bookLibrary.everyGenre") },
                   ...genres.map((one) => ({ id: one.tag, label: one.label })),
                 ],
                 onChange: (chosen) => {
@@ -158,15 +158,15 @@ const RadioView = () => {
             ]}
           />
           <MusicMenuButton
-            label={t('screens.radio.chooseACountry')}
+            label={t("screens.radio.chooseACountry")}
             icon={GlobeIcon}
-            shows={countryName ?? t('screens.radio.everyCountry')}
+            shows={countryName ?? t("screens.radio.everyCountry")}
             choices={[
               {
-                label: t('screens.adminArea.settingsPanel.country'),
+                label: t("screens.adminArea.settingsPanel.country"),
                 value: countryName === undefined ? ALL : country,
                 options: [
-                  { id: ALL, label: t('screens.radio.everyCountry') },
+                  { id: ALL, label: t("screens.radio.everyCountry") },
                   ...countries
                     .map((one) => ({ id: one.code, label: regionName(one.code.toUpperCase()) }))
                     .sort((one, other) => one.label.localeCompare(other.label)),
@@ -182,19 +182,19 @@ const RadioView = () => {
 
       {isSearching ? (
         found.data === undefined && found.isFetching ? (
-          <Spinner center="page" label={t('screens.radio.searchingStations')} />
+          <Spinner center="page" label={t("screens.radio.searchingStations")} />
         ) : (
           <StationShelf
-            heading={t('screens.radio.stationsFound')}
+            heading={t("screens.radio.stationsFound")}
             layout="grid"
             stations={found.data ?? []}
           />
         )
       ) : popular.isPending && mine.isPending ? (
-        <Spinner center="page" label={t('screens.radio.readingTheStations')} />
+        <Spinner center="page" label={t("screens.radio.readingTheStations")} />
       ) : popular.isError && rising.isError ? (
         <ErrorState
-          title={t('common.theStationsCouldNotBeRead')}
+          title={t("common.theStationsCouldNotBeRead")}
           tryingAgain={popular.isFetching}
           onTryAgain={() => {
             void popular.refetch();
@@ -204,22 +204,22 @@ const RadioView = () => {
       ) : (
         <>
           <StationShelf
-            heading={t('screens.radio.yourFavourites')}
+            heading={t("screens.radio.yourFavourites")}
             stations={mine.data?.favourites ?? []}
           />
           <StationShelf
-            heading={t('screens.musicPage.musicHome.recentlyPlayed')}
+            heading={t("screens.musicPage.musicHome.recentlyPlayed")}
             stations={mine.data?.recent ?? []}
           />
           {theirGenres[0] === undefined ? null : (
             <StationShelf
-              heading={t('screens.radio.stationsForGenre', { genre: theirGenres[0].name })}
+              heading={t("screens.radio.stationsForGenre", { genre: theirGenres[0].name })}
               stations={forThem.data ?? []}
             />
           )}
-          <StationShelf heading={t('common.mostListenedTo')} stations={popular.data ?? []} />
-          <StationShelf heading={t('common.rising')} stations={rising.data ?? []} />
-          <StationShelf heading={t('screens.radio.yourOwn')} stations={mine.data?.own ?? []} />
+          <StationShelf heading={t("common.mostListenedTo")} stations={popular.data ?? []} />
+          <StationShelf heading={t("common.rising")} stations={rising.data ?? []} />
+          <StationShelf heading={t("screens.radio.yourOwn")} stations={mine.data?.own ?? []} />
         </>
       )}
 
@@ -233,6 +233,6 @@ const RadioView = () => {
   );
 };
 
-RadioView.displayName = 'RadioView';
+RadioView.displayName = "RadioView";
 
 export { RadioView };

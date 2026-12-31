@@ -1,25 +1,25 @@
-import { useContext, useMemo } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { useQuery } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { nameTheRequestShelf } from '@ValenceClient/requests/nameTheRequestShelf';
-import { progressOfRequest } from '@ValenceClient/requests/progressOfRequest';
-import { REQUEST_SHELVES, shelfOfRequest } from '@ValenceClient/requests/shelfOfRequest';
-import { isAskedFor } from '@ValenceContracts/functions/isAskedFor';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import { REQUEST_POSTER } from '@ValenceTv/components/RequestCard/REQUEST_POSTER';
-import { ShelfSkeleton } from '@ValenceTv/screens/Account/components/ShelfSkeleton/ShelfSkeleton';
-import { AccountPane } from '@ValenceTv/screens/Account/components/AccountPane/AccountPane';
-import { ShowsThePane } from '@ValenceTv/screens/Account/ShowsThePane';
-import { RequestShelf } from '@ValenceTv/screens/Account/components/RequestShelf/RequestShelf';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { RequestsPageProps } from './RequestsPage.types';
-import { t } from '@ValenceI18n/t';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { useContext, useMemo } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { useQuery } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { nameTheRequestShelf } from "@ValenceClient/requests/nameTheRequestShelf";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
+import { REQUEST_SHELVES, shelfOfRequest } from "@ValenceClient/requests/shelfOfRequest";
+import { isAskedFor } from "@ValenceContracts/functions/isAskedFor";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import { REQUEST_POSTER } from "@ValenceTv/components/RequestCard/REQUEST_POSTER";
+import { ShelfSkeleton } from "@ValenceTv/screens/Account/components/ShelfSkeleton/ShelfSkeleton";
+import { AccountPane } from "@ValenceTv/screens/Account/components/AccountPane/AccountPane";
+import { ShowsThePane } from "@ValenceTv/screens/Account/ShowsThePane";
+import { RequestShelf } from "@ValenceTv/screens/Account/components/RequestShelf/RequestShelf";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { RequestsPageProps } from "./RequestsPage.types";
+import { t } from "@ValenceI18n/t";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
-const WATCHABLE_KINDS = new Set(['film', 'series']);
+const WATCHABLE_KINDS = new Set(["film", "series"]);
 
 /**
  * Everything that has been asked for — this viewer's own, or everyone's for somebody who approves
@@ -52,25 +52,25 @@ const RequestsPage = ({ onOpen, onTop, onBelow, isReady }: RequestsPageProps) =>
     requestsQueries.requestProgress(
       isShown &&
         shelves.some(({ requests: onIt }) =>
-          onIt.some((request) => request.state === 'downloading'),
+          onIt.some((request) => request.state === "downloading"),
         ),
     ),
   );
   const goingOf = (request: MediaRequest) => progressOfRequest(request, progress.data ?? []);
 
   return (
-    <AccountPane title={t('common.requests')}>
+    <AccountPane title={t("common.requests")}>
       {requests.isPending || !isReady ? (
         <>
           <ShelfSkeleton hasName {...REQUEST_POSTER} />
           <ShelfSkeleton hasName {...REQUEST_POSTER} />
         </>
       ) : requests.isError && requests.data === undefined ? (
-        <Text style={styles.nothing}>{t('common.thoseCouldNotBeRead')}</Text>
+        <Text style={styles.nothing}>{t("common.thoseCouldNotBeRead")}</Text>
       ) : shelves.length === 0 ? (
         <View style={styles.empty}>
-          <Text style={styles.nothing}>{t('tv.requestsPage.nothingHasBeenAskedForYet')}</Text>
-          <Text style={styles.hint}>{t('tv.requestsPage.findSomethingInSearchAndRequest')}</Text>
+          <Text style={styles.nothing}>{t("tv.requestsPage.nothingHasBeenAskedForYet")}</Text>
+          <Text style={styles.hint}>{t("tv.requestsPage.findSomethingInSearchAndRequest")}</Text>
         </View>
       ) : (
         shelves.map(({ shelf, requests: onIt }, at) => (
@@ -88,7 +88,7 @@ const RequestsPage = ({ onOpen, onTop, onBelow, isReady }: RequestsPageProps) =>
   );
 };
 
-RequestsPage.displayName = 'RequestsPage';
+RequestsPage.displayName = "RequestsPage";
 
 const styles = StyleSheet.create({
   empty: { gap: tokens.space.xs },

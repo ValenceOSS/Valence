@@ -1,7 +1,7 @@
-import { soundOf } from '@ValenceServer/library/unreadable/soundOf';
-import { parseAudioFile } from './parseAudioFile';
-import { tagsFromMetadata } from './tagsFromMetadata';
-import type { TrackTags } from './TrackTags';
+import { soundOf } from "@ValenceServer/library/unreadable/soundOf";
+import { parseAudioFile } from "./parseAudioFile";
+import { tagsFromMetadata } from "./tagsFromMetadata";
+import type { TrackTags } from "./TrackTags";
 
 /**
  * Reads a track's tags straight out of its file: ID3, Vorbis comments, MP4 atoms, whatever it

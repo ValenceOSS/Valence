@@ -1,9 +1,9 @@
-import { cornerOf } from '@ValenceClient/playback/cornerOf';
-import { howItLinesUp } from '@ValenceClient/playback/howItLinesUp';
-import type { CueColumn, CueCorner } from '@ValenceClient/playback/cornerOf';
-import type { ABox } from '@ValenceMobile/components/Watching/howBigToDrawIt';
-import type { AFrame } from '@ValenceMobile/components/Watching/fittedTo';
-import type { ItLinesUp } from '@ValenceClient/playback/howItLinesUp';
+import { cornerOf } from "@ValenceClient/playback/cornerOf";
+import { howItLinesUp } from "@ValenceClient/playback/howItLinesUp";
+import type { CueColumn, CueCorner } from "@ValenceClient/playback/cornerOf";
+import type { ABox } from "@ValenceMobile/components/Watching/howBigToDrawIt";
+import type { AFrame } from "@ValenceMobile/components/Watching/fittedTo";
+import type { ItLinesUp } from "@ValenceClient/playback/howItLinesUp";
 
 type ASignsPlace = {
   left?: number;
@@ -13,17 +13,17 @@ type ASignsPlace = {
   width?: number;
   height?: number;
   maxWidth?: number;
-  alignItems: ItLinesUp['alignSelf'];
-  justifyContent: 'flex-start' | 'center' | 'flex-end';
-  textAlign: ItLinesUp['textAlign'];
+  alignItems: ItLinesUp["alignSelf"];
+  justifyContent: "flex-start" | "center" | "flex-end";
+  textAlign: ItLinesUp["textAlign"];
 };
 
 type Across = Pick<
   ASignsPlace,
-  'left' | 'right' | 'width' | 'maxWidth' | 'alignItems' | 'textAlign'
+  "left" | "right" | "width" | "maxWidth" | "alignItems" | "textAlign"
 >;
 
-type Down = Pick<ASignsPlace, 'top' | 'bottom' | 'height' | 'justifyContent'>;
+type Down = Pick<ASignsPlace, "top" | "bottom" | "height" | "justifyContent">;
 
 const LEAST_HALF_ACROSS = 1 / 4;
 
@@ -54,7 +54,7 @@ const onTheScreen = (at: number, most: number): number =>
 const across = (x: number, column: CueColumn, wide: number): Across => {
   const { alignSelf: alignItems, textAlign } = howItLinesUp(column);
 
-  if (column === 'left') {
+  if (column === "left") {
     return {
       left: x,
       maxWidth: Math.max(wide - x, wide * LEAST_RUN_ACROSS),
@@ -63,7 +63,7 @@ const across = (x: number, column: CueColumn, wide: number): Across => {
     };
   }
 
-  if (column === 'right') {
+  if (column === "right") {
     return {
       right: wide - x,
       maxWidth: Math.max(x, wide * LEAST_RUN_ACROSS),
@@ -86,18 +86,18 @@ const across = (x: number, column: CueColumn, wide: number): Across => {
  * @param tall - The screen's height.
  * @returns The box's edges, and how its words sit in it.
  */
-const down = (y: number, row: CueCorner['down'], tall: number): Down => {
-  if (row === 'top') {
-    return { top: y, justifyContent: 'flex-start' };
+const down = (y: number, row: CueCorner["down"], tall: number): Down => {
+  if (row === "top") {
+    return { top: y, justifyContent: "flex-start" };
   }
 
-  if (row === 'bottom') {
-    return { bottom: tall - y, justifyContent: 'flex-end' };
+  if (row === "bottom") {
+    return { bottom: tall - y, justifyContent: "flex-end" };
   }
 
   const half = Math.max(Math.min(y, tall - y), tall * LEAST_HALF_DOWN);
 
-  return { top: y - half, height: half * 2, justifyContent: 'center' };
+  return { top: y - half, height: half * 2, justifyContent: "center" };
 };
 
 /**

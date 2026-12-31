@@ -1,5 +1,5 @@
-import type { PictureArea } from '@ValenceClient/playback/readPictureArea';
-import type { ABox } from '@ValenceMobile/components/Watching/howBigToDrawIt';
+import type { PictureArea } from "@ValenceClient/playback/readPictureArea";
+import type { ABox } from "@ValenceMobile/components/Watching/howBigToDrawIt";
 
 type AFrame = ABox & {
   left: number;

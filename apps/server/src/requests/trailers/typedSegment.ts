@@ -32,10 +32,10 @@ const typedSegment = async (
 
   return {
     contentType: isPicture
-      ? 'video/mp2t'
+      ? "video/mp2t"
       : isSound
-        ? 'audio/aac'
-        : (sentAs ?? 'application/octet-stream'),
+        ? "audio/aac"
+        : (sentAs ?? "application/octet-stream"),
     body: new ReadableStream<Uint8Array>({
       start: (controller) => {
         if (head.byteLength > 0) {

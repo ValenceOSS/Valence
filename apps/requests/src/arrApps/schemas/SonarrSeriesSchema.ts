@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const SonarrSeriesSchema = z.object({
   id: z.number().int().default(0),

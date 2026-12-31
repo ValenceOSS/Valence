@@ -1,4 +1,4 @@
-import type { Message } from '@ValenceI18n/MessageSchema';
+import type { Message } from "@ValenceI18n/MessageSchema";
 
 /**
  * Tells why each place a scan's walk could not look into was not read, rather than leaving whatever

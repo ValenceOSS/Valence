@@ -1,4 +1,4 @@
-import type { PluginEvent } from '@ValenceSDK/host/PluginDefinition';
+import type { PluginEvent } from "@ValenceSDK/host/PluginDefinition";
 
 /**
  * An event about a child as a plugin serving them is told of it: marked as a child's, and without

@@ -1,46 +1,46 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 import {
   ConnectMediaImportSchema,
   MediaImportReportPersonSchema,
   PlanMediaImportSchema,
   PlexPinSchema,
-} from './MediaImport';
+} from "./MediaImport";
 
-describe('MediaImport', () => {
-  it('takes a server to connect only with an address and a key', () => {
+describe("MediaImport", () => {
+  it("takes a server to connect only with an address and a key", () => {
     expect(
       ConnectMediaImportSchema.safeParse({
-        kind: 'plex',
-        url: ' http://192.168.1.10:32400 ',
-        token: ' t ',
+        kind: "plex",
+        url: " http://192.168.1.10:32400 ",
+        token: " t ",
       }),
     ).toMatchObject({
       success: true,
-      data: { url: 'http://192.168.1.10:32400', token: 't' },
+      data: { url: "http://192.168.1.10:32400", token: "t" },
     });
     expect(
-      ConnectMediaImportSchema.safeParse({ kind: 'kodi', url: 'http://x', token: 't' }).success,
+      ConnectMediaImportSchema.safeParse({ kind: "kodi", url: "http://x", token: "t" }).success,
     ).toBe(false);
     expect(
-      ConnectMediaImportSchema.safeParse({ kind: 'emby', url: 'not an address', token: 't' })
+      ConnectMediaImportSchema.safeParse({ kind: "emby", url: "not an address", token: "t" })
         .success,
     ).toBe(false);
   });
 
-  it('takes a Plex PIN of four digits only', () => {
-    expect(PlexPinSchema.safeParse({ userId: '1', pin: '0123' }).success).toBe(true);
-    expect(PlexPinSchema.safeParse({ userId: '1', pin: '123' }).success).toBe(false);
+  it("takes a Plex PIN of four digits only", () => {
+    expect(PlexPinSchema.safeParse({ userId: "1", pin: "0123" }).success).toBe(true);
+    expect(PlexPinSchema.safeParse({ userId: "1", pin: "123" }).success).toBe(false);
   });
 
-  it('plans with nobody left out and nobody named as the administrator unless said', () => {
+  it("plans with nobody left out and nobody named as the administrator unless said", () => {
     expect(PlanMediaImportSchema.parse({})).toEqual({ skipUserIds: [], meUserId: null });
   });
 
-  it('reads a person in a report written before they were brought across', () => {
+  it("reads a person in a report written before they were brought across", () => {
     expect(
       MediaImportReportPersonSchema.parse({
-        sourceUserId: 'u',
-        name: 'U',
+        sourceUserId: "u",
+        name: "U",
         username: null,
         email: null,
         isAdministrator: false,

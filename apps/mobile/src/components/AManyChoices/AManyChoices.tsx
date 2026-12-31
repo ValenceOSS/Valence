@@ -1,23 +1,23 @@
-import { Check } from '@keyline-icons/react-native';
-import { StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AManyChoicesProps } from './AManyChoices.types';
+import { Check } from "@keyline-icons/react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AManyChoicesProps } from "./AManyChoices.types";
 
 const styles = StyleSheet.create({
   chip: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 18,
     borderWidth: 1,
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: 6,
     paddingHorizontal: 14,
     paddingVertical: 8,
   },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   label: { fontFamily: FONTS.sans.semibold, fontSize: 14 },
   whole: { gap: 8 },
 });
@@ -62,7 +62,7 @@ const AManyChoices = ({ label, choices, chosen, onChange }: AManyChoicesProps) =
                 style={[
                   styles.chip,
                   {
-                    backgroundColor: isOn ? colours.accent : 'transparent',
+                    backgroundColor: isOn ? colours.accent : "transparent",
                     borderColor: isOn ? colours.accent : colours.border,
                   },
                 ]}
@@ -82,6 +82,6 @@ const AManyChoices = ({ label, choices, chosen, onChange }: AManyChoicesProps) =
   );
 };
 
-AManyChoices.displayName = 'AManyChoices';
+AManyChoices.displayName = "AManyChoices";
 
 export { AManyChoices };

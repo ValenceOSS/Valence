@@ -1,5 +1,5 @@
-import type { HeldSegment } from '@ValenceServer/segments/HeldSegment';
-import type { SourceMarker } from './SourceReader';
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
+import type { SourceMarker } from "./SourceReader";
 
 /**
  * Puts markers read from the old server beside what Valence already keeps for an item, replacing
@@ -18,12 +18,12 @@ const mergeImportedSegments = (
   let changed = false;
 
   for (const marker of imported) {
-    const held = merged.find((one) => one.kind === marker.kind && one.source === 'imported');
+    const held = merged.find((one) => one.kind === marker.kind && one.source === "imported");
     const next: HeldSegment = {
       kind: marker.kind,
       startSeconds: Math.max(marker.startSeconds, 0),
       endSeconds: marker.endSeconds,
-      source: 'imported',
+      source: "imported",
     };
 
     if (

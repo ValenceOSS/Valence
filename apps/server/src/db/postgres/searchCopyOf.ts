@@ -1,7 +1,7 @@
-import { sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
-import { searchCopyWith } from '@ValenceServer/db/searchCopyWith';
+import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
+import { searchCopyWith } from "@ValenceServer/db/searchCopyWith";
 
 /**
  * Writes some text as a piece of SQL holding it.
@@ -33,7 +33,7 @@ const searchCopyOf = (...texts: SQL[]): SQL =>
     joined: (parts) => sql`(${sql.join([...parts], sql` || `)})`,
     replaced,
     withoutAccents: (text) =>
-      sql`normalize(${replaced(sql`normalize(${text}, NFKD)`, SEARCH_PUNCTUATION.accents, '')}, NFKC)`,
+      sql`normalize(${replaced(sql`normalize(${text}, NFKD)`, SEARCH_PUNCTUATION.accents, "")}, NFKC)`,
   });
 
 export { searchCopyOf };

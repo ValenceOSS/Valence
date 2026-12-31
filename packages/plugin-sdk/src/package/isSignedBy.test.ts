@@ -1,22 +1,22 @@
-import { describe, expect, it } from 'vitest';
-import { aKeyPair } from '@ValenceSDK/testing/aKeyPair';
-import { isSignedBy } from './isSignedBy';
-import { signBytes } from './signBytes';
+import { describe, expect, it } from "vitest";
+import { aKeyPair } from "@ValenceSDK/testing/aKeyPair";
+import { isSignedBy } from "./isSignedBy";
+import { signBytes } from "./signBytes";
 
-const bytes = new TextEncoder().encode('a catalogue');
+const bytes = new TextEncoder().encode("a catalogue");
 
-describe('isSignedBy', () => {
-  it('names the key that signed, where the signature names it', () => {
+describe("isSignedBy", () => {
+  it("names the key that signed, where the signature names it", () => {
     const one = aKeyPair();
     const other = aKeyPair();
     const keys = { one: one.publicKey, other: other.publicKey };
 
     expect(
-      isSignedBy(bytes, { keyId: 'other', signature: signBytes(bytes, other.privateKey) }, keys),
-    ).toBe('other');
+      isSignedBy(bytes, { keyId: "other", signature: signBytes(bytes, other.privateKey) }, keys),
+    ).toBe("other");
   });
 
-  it('tries every key where the signature names none', () => {
+  it("tries every key where the signature names none", () => {
     const one = aKeyPair();
 
     expect(
@@ -25,20 +25,20 @@ describe('isSignedBy', () => {
         { keyId: null, signature: signBytes(bytes, one.privateKey) },
         { one: one.publicKey },
       ),
-    ).toBe('one');
+    ).toBe("one");
   });
 
-  it('refuses a signature that names a key other than the one that signed', () => {
+  it("refuses a signature that names a key other than the one that signed", () => {
     const one = aKeyPair();
     const other = aKeyPair();
     const keys = { one: one.publicKey, other: other.publicKey };
 
     expect(
-      isSignedBy(bytes, { keyId: 'one', signature: signBytes(bytes, other.privateKey) }, keys),
+      isSignedBy(bytes, { keyId: "one", signature: signBytes(bytes, other.privateKey) }, keys),
     ).toBeNull();
   });
 
-  it('refuses a key it does not know', () => {
+  it("refuses a key it does not know", () => {
     expect(
       isSignedBy(
         bytes,

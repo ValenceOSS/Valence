@@ -1,6 +1,6 @@
-import { createKeptListening } from '@ValenceClient/downloads/createKeptListening';
-import type { KeptListeningShelfKeeper } from '@ValenceClient/downloads/createKeptListening';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
+import { createKeptListening } from "@ValenceClient/downloads/createKeptListening";
+import type { KeptListeningShelfKeeper } from "@ValenceClient/downloads/createKeptListening";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
 
 let made: KeptListeningShelfKeeper | null = null;
 

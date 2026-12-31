@@ -1,17 +1,17 @@
-import { createConnection } from 'node:net';
-import type { Socket } from 'node:net';
+import { createConnection } from "node:net";
+import type { Socket } from "node:net";
 import {
   aDiscordFrame,
   FRAME,
   HANDSHAKE,
   readDiscordFrames,
-} from '@ValenceDesktop/main/aDiscordFrame';
-import { aDiscordActivity } from '@ValenceClient/discord/aDiscordActivity';
-import { whereDiscordListens } from '@ValenceDesktop/main/whereDiscordListens';
-import type { WhatIsPlaying } from '@ValenceClient/discord/aDiscordActivity';
-import type { BuildInfo } from '@ValenceClient/platform/Platform.types';
+} from "@ValenceDesktop/main/aDiscordFrame";
+import { aDiscordActivity } from "@ValenceClient/discord/aDiscordActivity";
+import { whereDiscordListens } from "@ValenceDesktop/main/whereDiscordListens";
+import type { WhatIsPlaying } from "@ValenceClient/discord/aDiscordActivity";
+import type { BuildInfo } from "@ValenceClient/platform/Platform.types";
 
-const CLIENT_ID = '1539800715281563738';
+const CLIENT_ID = "1539800715281563738";
 
 const VERSION = 1;
 
@@ -60,7 +60,7 @@ type Presence = {
 const tellDiscord = (
   temporary: string,
   openedAt = Date.now(),
-  build: Pick<BuildInfo, 'version' | 'isADevBuild'> | null = null,
+  build: Pick<BuildInfo, "version" | "isADevBuild"> | null = null,
 ): Presence => {
   let socket: Socket | null = null;
   let ready = false;
@@ -101,7 +101,7 @@ const tellDiscord = (
     lastSentAt = Date.now();
 
     send(FRAME, {
-      cmd: 'SET_ACTIVITY',
+      cmd: "SET_ACTIVITY",
       nonce: `${Date.now().toString()}`,
       args: { pid: process.pid, activity },
     });
@@ -155,7 +155,7 @@ const tellDiscord = (
 
     const trying = createConnection(first);
 
-    trying.on('error', () => {
+    trying.on("error", () => {
       trying.destroy();
 
       if (socket === trying) {
@@ -167,18 +167,18 @@ const tellDiscord = (
       connect(rest);
     });
 
-    trying.on('connect', () => {
+    trying.on("connect", () => {
       isConnecting = false;
       socket = trying;
       send(HANDSHAKE, { v: VERSION, client_id: CLIENT_ID });
     });
 
-    trying.on('data', (chunk: Buffer) => {
+    trying.on("data", (chunk: Buffer) => {
       if (socket === trying) {
         heard(chunk);
       }
     });
-    trying.on('close', () => {
+    trying.on("close", () => {
       if (socket === trying) {
         forget();
       }

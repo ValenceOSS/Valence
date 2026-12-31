@@ -9,10 +9,10 @@ const DECLARATION = /^<\?xml[^>]*\?>\s*/u;
 const addOnIndexOf = (addOns: readonly string[]): string =>
   [
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
-    '<addons>',
-    ...addOns.map((addOn) => addOn.replace(DECLARATION, '').trimEnd()),
-    '</addons>',
-    '',
-  ].join('\n');
+    "<addons>",
+    ...addOns.map((addOn) => addOn.replace(DECLARATION, "").trimEnd()),
+    "</addons>",
+    "",
+  ].join("\n");
 
 export { addOnIndexOf };

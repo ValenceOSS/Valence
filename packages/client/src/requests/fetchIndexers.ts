@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { RequestFailed } from '@ValenceClient/query/RequestFailed';
-import { sendToRequests } from '@ValenceClient/requests/sendToRequests';
+import { z } from "zod";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { sendToRequests } from "@ValenceClient/requests/sendToRequests";
 import {
   IndexerSchema,
   IndexerTestSchema,
   ReleaseSearchOutcomeSchema,
-} from '@ValenceContracts/schemas/Indexer';
-import type { Refusal } from '@ValenceClient/admin/readRefusal';
-import type { Sent } from '@ValenceClient/requests/sendToRequests';
+} from "@ValenceContracts/schemas/Indexer";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
+import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type {
   Indexer,
   IndexerChange,
@@ -16,9 +16,9 @@ import type {
   IndexerTest,
   ReleaseSearch,
   ReleaseSearchOutcome,
-} from '@ValenceContracts/schemas/Indexer';
+} from "@ValenceContracts/schemas/Indexer";
 
-const INDEXERS = '/api/admin/requests/indexers';
+const INDEXERS = "/api/admin/requests/indexers";
 
 /**
  * Reads the indexers requesting searches, without their keys.
@@ -34,7 +34,7 @@ const fetchIndexers = (): Promise<Indexer[]> => readFromServer(INDEXERS, z.array
  * @returns It as kept, or why not.
  */
 const addIndexer = (draft: IndexerDraft): Promise<Sent<Indexer>> =>
-  sendToRequests(INDEXERS, 'POST', draft, async (response) =>
+  sendToRequests(INDEXERS, "POST", draft, async (response) =>
     IndexerSchema.parse(await response.json()),
   );
 
@@ -46,7 +46,7 @@ const addIndexer = (draft: IndexerDraft): Promise<Sent<Indexer>> =>
  * @returns It as changed, or why not.
  */
 const changeIndexer = (id: string, change: IndexerChange): Promise<Sent<Indexer>> =>
-  sendToRequests(`${INDEXERS}/${id}`, 'PATCH', change, async (response) =>
+  sendToRequests(`${INDEXERS}/${id}`, "PATCH", change, async (response) =>
     IndexerSchema.parse(await response.json()),
   );
 
@@ -57,7 +57,7 @@ const changeIndexer = (id: string, change: IndexerChange): Promise<Sent<Indexer>
  * @returns Why not, where it was refused.
  */
 const removeIndexer = async (id: string): Promise<Refusal> =>
-  (await sendToRequests(`${INDEXERS}/${id}`, 'DELETE', undefined, () => Promise.resolve(null)))
+  (await sendToRequests(`${INDEXERS}/${id}`, "DELETE", undefined, () => Promise.resolve(null)))
     .refusal;
 
 /**
@@ -67,7 +67,7 @@ const removeIndexer = async (id: string): Promise<Refusal> =>
  * @returns Whether it answered, or why the question was refused.
  */
 const testIndexer = (id: string): Promise<Sent<IndexerTest>> =>
-  sendToRequests(`${INDEXERS}/${id}/test`, 'POST', undefined, async (response) =>
+  sendToRequests(`${INDEXERS}/${id}/test`, "POST", undefined, async (response) =>
     IndexerTestSchema.parse(await response.json()),
   );
 
@@ -81,7 +81,7 @@ const testIndexer = (id: string): Promise<Sent<IndexerTest>> =>
 const tryIndexer = (draft: IndexerDraft, id?: string): Promise<Sent<IndexerTest>> =>
   sendToRequests(
     id === undefined ? `${INDEXERS}/try` : `${INDEXERS}/${id}/try`,
-    'POST',
+    "POST",
     draft,
     async (response) => IndexerTestSchema.parse(await response.json()),
   );
@@ -94,11 +94,11 @@ const tryIndexer = (draft: IndexerDraft, id?: string): Promise<Sent<IndexerTest>
  * @throws RequestFailed where the search was refused or the service could not be heard.
  */
 const searchReleases = async (search: ReleaseSearch): Promise<ReleaseSearchOutcome> => {
-  const path = '/api/admin/requests/search';
+  const path = "/api/admin/requests/search";
   const response = await fetch(path, {
-    method: 'POST',
-    credentials: 'same-origin',
-    headers: { 'content-type': 'application/json' },
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(search),
   });
 
@@ -109,7 +109,7 @@ const searchReleases = async (search: ReleaseSearch): Promise<ReleaseSearchOutco
   return ReleaseSearchOutcomeSchema.parse(await response.json());
 };
 
-type SavedRelease = { kind: 'magnet'; url: string } | { kind: 'file'; file: Blob; name: string };
+type SavedRelease = { kind: "magnet"; url: string } | { kind: "file"; file: Blob; name: string };
 
 /**
  * Fetches a release through the server, with whatever the site needs to hand it over — which, for
@@ -122,21 +122,21 @@ type SavedRelease = { kind: 'magnet'; url: string } | { kind: 'file'; file: Blob
 const fetchRelease = (indexerId: string, url: string): Promise<Sent<SavedRelease>> =>
   sendToRequests(
     `${INDEXERS}/${indexerId}/download`,
-    'POST',
+    "POST",
     { url },
     async (response): Promise<SavedRelease> => {
-      if ((response.headers.get('content-type') ?? '').includes('json')) {
+      if ((response.headers.get("content-type") ?? "").includes("json")) {
         return {
-          kind: 'magnet',
+          kind: "magnet",
           url: z.object({ magnet: z.string() }).parse(await response.json()).magnet,
         };
       }
 
       const name =
-        /filename="([^"]+)"/.exec(response.headers.get('content-disposition') ?? '')?.[1] ??
-        'release.torrent';
+        /filename="([^"]+)"/.exec(response.headers.get("content-disposition") ?? "")?.[1] ??
+        "release.torrent";
 
-      return { kind: 'file', file: await response.blob(), name };
+      return { kind: "file", file: await response.blob(), name };
     },
   );
 

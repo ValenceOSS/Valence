@@ -1,4 +1,4 @@
-import { wait } from '@ValenceCore/functions/wait';
+import { wait } from "@ValenceCore/functions/wait";
 
 type CatalogueGate = {
   run: <Answer>(work: () => Promise<Answer>) => Promise<Answer>;

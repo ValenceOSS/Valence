@@ -11,12 +11,12 @@ Valence keeps its state in Postgres, MySQL or MariaDB, with Postgres the default
 The server has two schemas, one per dialect: `apps/server/src/db/postgres/Schema.ts` for Postgres and `apps/server/src/db/mysql/Schema.ts` for MySQL and MariaDB. Each sits in a dialect folder that holds the same files exporting the same members, the database's own plumbing: opening it, snapshots, restores, the ledger. Code outside those folders reaches them through `#dialect/*`, a package import the build resolves to the folder for the database it is built for, by the `mysql` build condition or its absence. In the Postgres file each table is a `pgTable`, in the MySQL one a `mysqlTable`, and both export each table by name.
 
 ```ts
-const library = pgTable('library', {
-  id: text('id').primaryKey(),
-  name: text('name').notNull(),
-  kind: text('kind').notNull(),
-  path: text('path').notNull().unique(),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
+const library = pgTable("library", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  kind: text("kind").notNull(),
+  path: text("path").notNull().unique(),
+  createdAt: timestamp("createdAt").notNull().defaultNow(),
 });
 ```
 

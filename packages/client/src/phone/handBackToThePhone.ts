@@ -1,5 +1,5 @@
-import { askTheServer } from '@ValenceClient/session/askTheServer';
-import { PhoneHandBackSchema } from '@ValenceContracts/schemas/PhoneHandBack';
+import { askTheServer } from "@ValenceClient/session/askTheServer";
+import { PhoneHandBackSchema } from "@ValenceContracts/schemas/PhoneHandBack";
 
 /**
  * Asks for a code that carries this browser's sign-in back to the app that opened it — a phone, or
@@ -13,9 +13,9 @@ const handBackToThePhone = async (
   challenge: string,
   port: number | null = null,
 ): Promise<string | null> => {
-  const response = await askTheServer('/api/phone/hand-back', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
+  const response = await askTheServer("/api/phone/hand-back", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
     body: JSON.stringify(port === null ? { challenge } : { challenge, port }),
   }).catch(() => null);
 

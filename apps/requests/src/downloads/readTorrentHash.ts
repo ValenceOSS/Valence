@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHash } from "node:crypto";
 
 const COLON = 0x3a;
 const END = 0x65;
@@ -89,8 +89,8 @@ const readTorrentHash = (bytes: Uint8Array): string | null => {
       return null;
     }
 
-    if (key === 'info') {
-      return createHash('sha1').update(bytes.subarray(keyEnd, valueEnd)).digest('hex');
+    if (key === "info") {
+      return createHash("sha1").update(bytes.subarray(keyEnd, valueEnd)).digest("hex");
     }
 
     at = valueEnd;

@@ -1,25 +1,25 @@
-import { ResolutionSchema } from '@ValenceContracts/schemas/ParsedRelease';
-import type { ReleaseSource, Resolution } from '@ValenceContracts/schemas/ParsedRelease';
+import { ResolutionSchema } from "@ValenceContracts/schemas/ParsedRelease";
+import type { ReleaseSource, Resolution } from "@ValenceContracts/schemas/ParsedRelease";
 
 type VideoQuality = { source: ReleaseSource; resolution: Resolution | null };
 
 const NAMED: readonly { pattern: RegExp; source: ReleaseSource }[] = [
-  { pattern: /^remux-(\d{3,4})p$/i, source: 'remux' },
-  { pattern: /^bluray-(\d{3,4})p remux$/i, source: 'remux' },
-  { pattern: /^bluray-(\d{3,4})p$/i, source: 'bluray' },
-  { pattern: /^webdl-(\d{3,4})p$/i, source: 'webdl' },
-  { pattern: /^webrip-(\d{3,4})p$/i, source: 'webrip' },
-  { pattern: /^hdtv-(\d{3,4})p$/i, source: 'hdtv' },
+  { pattern: /^remux-(\d{3,4})p$/i, source: "remux" },
+  { pattern: /^bluray-(\d{3,4})p remux$/i, source: "remux" },
+  { pattern: /^bluray-(\d{3,4})p$/i, source: "bluray" },
+  { pattern: /^webdl-(\d{3,4})p$/i, source: "webdl" },
+  { pattern: /^webrip-(\d{3,4})p$/i, source: "webrip" },
+  { pattern: /^hdtv-(\d{3,4})p$/i, source: "hdtv" },
 ];
 
 const PLAIN: Readonly<Record<string, VideoQuality>> = {
-  sdtv: { source: 'hdtv', resolution: '480p' },
-  dvd: { source: 'dvd', resolution: '480p' },
-  'dvd-r': { source: 'dvd', resolution: '480p' },
-  telesync: { source: 'telesync', resolution: null },
-  telecine: { source: 'telesync', resolution: null },
-  cam: { source: 'cam', resolution: null },
-  workprint: { source: 'cam', resolution: null },
+  sdtv: { source: "hdtv", resolution: "480p" },
+  dvd: { source: "dvd", resolution: "480p" },
+  "dvd-r": { source: "dvd", resolution: "480p" },
+  telesync: { source: "telesync", resolution: null },
+  telecine: { source: "telesync", resolution: null },
+  cam: { source: "cam", resolution: null },
+  workprint: { source: "cam", resolution: null },
 };
 
 /**
@@ -39,7 +39,7 @@ const videoQualityOf = (name: string): VideoQuality | null => {
 
   for (const { pattern, source } of NAMED) {
     const height = pattern.exec(name.trim())?.[1];
-    const resolution = ResolutionSchema.safeParse(`${height ?? ''}p`);
+    const resolution = ResolutionSchema.safeParse(`${height ?? ""}p`);
 
     if (height !== undefined) {
       return resolution.success ? { source, resolution: resolution.data } : null;

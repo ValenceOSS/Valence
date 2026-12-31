@@ -1,13 +1,13 @@
-import type { CatalogueTab, TitleStatus } from '@ValenceContracts/schemas/AdminCatalogue';
+import type { CatalogueTab, TitleStatus } from "@ValenceContracts/schemas/AdminCatalogue";
 
-type CatalogueKind = 'all' | 'artist' | 'album' | 'ebook' | 'audiobook';
+type CatalogueKind = "all" | "artist" | "album" | "ebook" | "audiobook";
 
-type CatalogueSort = 'recent' | 'title';
+type CatalogueSort = "recent" | "title";
 
 type CatalogueView = {
   tab: CatalogueTab;
   libraryId: string | null;
-  status: TitleStatus | 'all';
+  status: TitleStatus | "all";
   kind: CatalogueKind;
   query: string;
   sort: CatalogueSort;

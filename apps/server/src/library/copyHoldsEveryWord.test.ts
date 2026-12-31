@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { library, series } from '#dialect/Schema';
-import { copyHoldsEveryWord } from './copyHoldsEveryWord';
+import { describe, expect, it } from "vitest";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { library, series } from "#dialect/Schema";
+import { copyHoldsEveryWord } from "./copyHoldsEveryWord";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 
@@ -14,21 +14,21 @@ const STARTING_THE_DATABASE_MS = 60_000;
 const holding = async (title: string) => {
   const db = await aMigratedDatabase();
 
-  await db.insert(library).values({ id: 'l', name: 'Shows', kind: 'shows', path: '/shows' });
-  await db.insert(series).values({ id: 's', libraryId: 'l', key: 'k', title });
+  await db.insert(library).values({ id: "l", name: "Shows", kind: "shows", path: "/shows" });
+  await db.insert(series).values({ id: "s", libraryId: "l", key: "k", title });
 
   return db;
 };
 
-describe('copyHoldsEveryWord', { timeout: STARTING_THE_DATABASE_MS }, () => {
+describe("copyHoldsEveryWord", { timeout: STARTING_THE_DATABASE_MS }, () => {
   it.each([
-    ['example road', true],
-    ['town exam', true],
-    ['exam town', false],
-    ['road river', false],
-    ['road', false],
-  ])('looks for every word of %s in any order', async (typed, isThere) => {
-    const db = await holding('The Long Road to Example Town');
+    ["example road", true],
+    ["town exam", true],
+    ["exam town", false],
+    ["road river", false],
+    ["road", false],
+  ])("looks for every word of %s in any order", async (typed, isThere) => {
+    const db = await holding("The Long Road to Example Town");
     const found = await db
       .select({ id: series.id })
       .from(series)

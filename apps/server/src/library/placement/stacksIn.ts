@@ -1,5 +1,5 @@
-import { readStackPart } from '@ValenceServer/library/naming/readStackPart';
-import { pathParts } from './pathParts';
+import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
+import { pathParts } from "./pathParts";
 
 type Stack = { name: string; parts: string[] };
 
@@ -27,7 +27,7 @@ const stacksIn = (paths: readonly string[]): Map<string, Stack> => {
       continue;
     }
 
-    const key = [folder, part.name.toLowerCase(), part.kind].join('\u0000');
+    const key = [folder, part.name.toLowerCase(), part.kind].join("\u0000");
     const group = groups.get(key) ?? {
       name: part.name,
       parts: new Map<number, string>(),

@@ -1,13 +1,13 @@
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import {
   Copy as RestoreIcon,
   Minus as MinimiseIcon,
   Square as MaximiseIcon,
   X as CloseIcon,
-} from '@keyline-icons/react';
-import type { WindowControlsProps } from './WindowControls.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react";
+import type { WindowControlsProps } from "./WindowControls.types";
+import { t } from "@ValenceI18n/t";
 
 const MINIMISE_GLYPH = 13;
 
@@ -20,10 +20,10 @@ const STROKE = 1.4;
 const CLOSE_GLYPH = 17;
 
 const BLOCK =
-  'flex h-auto w-[2.875rem] items-center justify-center self-stretch rounded-none text-text hover:bg-wash-hover active:bg-wash';
+  "flex h-auto w-[2.875rem] items-center justify-center self-stretch rounded-none text-text hover:bg-wash-hover active:bg-wash";
 
 const CLOSE =
-  'flex h-auto w-[2.875rem] items-center justify-center self-stretch rounded-none text-text hover:bg-error hover:text-error-on active:bg-error/85';
+  "flex h-auto w-[2.875rem] items-center justify-center self-stretch rounded-none text-text hover:bg-error hover:text-error-on active:bg-error/85";
 
 /**
  * Minimise, maximise and close, drawn by the page at the right of the window bar on Windows and
@@ -45,7 +45,7 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
     <Button
       variant="plain"
       tooltip={false}
-      aria-label={t('screens.windowBar.minimise')}
+      aria-label={t("screens.windowBar.minimise")}
       onClick={onMinimise}
       className={BLOCK}
     >
@@ -56,7 +56,7 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
       variant="plain"
       tooltip={false}
       aria-label={
-        isMaximised ? t('screens.windowBar.restoreDown') : t('screens.windowBar.maximise')
+        isMaximised ? t("screens.windowBar.restoreDown") : t("screens.windowBar.maximise")
       }
       onClick={onMaximise}
       className={BLOCK}
@@ -65,14 +65,14 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
         of={isMaximised ? RestoreIcon : MaximiseIcon}
         size={isMaximised ? RESTORE_GLYPH : MAXIMISE_GLYPH}
         weight={STROKE}
-        className={isMaximised ? 'size-2.5' : 'size-[0.6875rem]'}
+        className={isMaximised ? "size-2.5" : "size-[0.6875rem]"}
       />
     </Button>
 
     <Button
       variant="plain"
       tooltip={false}
-      aria-label={t('common.close')}
+      aria-label={t("common.close")}
       onClick={onClose}
       className={CLOSE}
     >
@@ -81,6 +81,6 @@ const WindowControls = ({ isMaximised, onMinimise, onMaximise, onClose }: Window
   </div>
 );
 
-WindowControls.displayName = 'WindowControls';
+WindowControls.displayName = "WindowControls";
 
 export { WindowControls };

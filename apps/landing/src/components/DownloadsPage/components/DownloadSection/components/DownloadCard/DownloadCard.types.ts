@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 type DownloadCardProps = {
   title: string;
   description: string;
   mark: ReactNode;
-  tone?: 'back' | 'grey' | 'light';
+  tone?: "back" | "grey" | "light";
   aside?: ReactNode;
   children: ReactNode;
 };

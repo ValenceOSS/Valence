@@ -1,17 +1,17 @@
-import { isSingleMagnetLink } from '@ValenceRequests/indexers/isSingleMagnetLink';
-import { createHash } from 'node:crypto';
-import { z } from 'zod';
-import { IndexerFailure } from '@ValenceRequests/indexers/IndexerFailure';
-import type { IndexerKind, Release } from '@ValenceContracts/schemas/Indexer';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { isSingleMagnetLink } from "@ValenceRequests/indexers/isSingleMagnetLink";
+import { createHash } from "node:crypto";
+import { z } from "zod";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import type { IndexerKind, Release } from "@ValenceContracts/schemas/Indexer";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 const TextSchema = z.union([
   z.string(),
-  z.object({ '#text': z.string().default('') }).transform((node) => node['#text']),
+  z.object({ "#text": z.string().default("") }).transform((node) => node["#text"]),
 ]);
 
 const ItemSchema = z.object({
-  title: TextSchema.default(''),
+  title: TextSchema.default(""),
   guid: TextSchema.optional(),
   link: TextSchema.optional(),
   comments: TextSchema.optional(),
@@ -19,9 +19,9 @@ const ItemSchema = z.object({
   size: TextSchema.optional(),
   category: z.array(TextSchema).default([]),
   enclosure: z
-    .object({ '@url': z.string().optional(), '@length': z.string().optional() })
+    .object({ "@url": z.string().optional(), "@length": z.string().optional() })
     .optional(),
-  attr: z.array(z.object({ '@name': z.string(), '@value': z.string().default('') })).default([]),
+  attr: z.array(z.object({ "@name": z.string(), "@value": z.string().default("") })).default([]),
 });
 
 const FeedSchema = z.object({
@@ -29,7 +29,7 @@ const FeedSchema = z.object({
     channel: z
       .union([
         z.object({ item: z.array(z.union([z.looseObject({}), z.string()])).default([]) }),
-        z.literal('').transform(() => ({ item: [] })),
+        z.literal("").transform(() => ({ item: [] })),
       ])
       .default({ item: [] }),
   }),
@@ -44,7 +44,7 @@ type ReleaseSource = { id: string; name: string; kind: IndexerKind };
  * @returns The number, or null where there was none.
  */
 const whole = (text: string | undefined): number | null => {
-  if (text === undefined || text.trim() === '') {
+  if (text === undefined || text.trim() === "") {
     return null;
   }
 
@@ -60,7 +60,7 @@ const whole = (text: string | undefined): number | null => {
  * @returns The number, or null where there was none.
  */
 const decimal = (text: string | undefined): number | null => {
-  if (text === undefined || text.trim() === '') {
+  if (text === undefined || text.trim() === "") {
     return null;
   }
 
@@ -87,60 +87,60 @@ const readReleases = (document: object, indexer: ReleaseSource): Release[] => {
 
   if (!feed.success) {
     throw new IndexerFailure(
-      toMessage('requests.indexers.readReleases.theIndexerAnsweredASearchWith'),
+      toMessage("requests.indexers.readReleases.theIndexerAnsweredASearchWith"),
     );
   }
 
   return feed.data.rss.channel.item.flatMap((raw) => {
     const read = ItemSchema.safeParse(raw);
 
-    if (!read.success || read.data.title.trim() === '') {
+    if (!read.success || read.data.title.trim() === "") {
       return [];
     }
 
     const item = read.data;
-    const attribute = (name: string) => item.attr.find((one) => one['@name'] === name)?.['@value'];
+    const attribute = (name: string) => item.attr.find((one) => one["@name"] === name)?.["@value"];
     const attributes = (name: string) =>
-      item.attr.filter((one) => one['@name'] === name).map((one) => one['@value']);
+      item.attr.filter((one) => one["@name"] === name).map((one) => one["@value"]);
 
-    const seeders = whole(attribute('seeders'));
-    const peers = whole(attribute('peers'));
+    const seeders = whole(attribute("seeders"));
+    const peers = whole(attribute("peers"));
     const leechers =
-      whole(attribute('leechers')) ?? (peers === null ? null : Math.max(peers - (seeders ?? 0), 0));
-    const link = item.link ?? item.enclosure?.['@url'] ?? null;
+      whole(attribute("leechers")) ?? (peers === null ? null : Math.max(peers - (seeders ?? 0), 0));
+    const link = item.link ?? item.enclosure?.["@url"] ?? null;
     const named =
-      attribute('magneturl') ?? (link?.startsWith('magnet:') === true ? link : undefined) ?? null;
+      attribute("magneturl") ?? (link?.startsWith("magnet:") === true ? link : undefined) ?? null;
     const magnet = named !== null && isSingleMagnetLink(named) ? named : null;
     const published = item.pubDate === undefined ? Number.NaN : Date.parse(item.pubDate);
     const identity = item.guid ?? link ?? item.title;
 
     return [
       {
-        id: createHash('sha1').update(`${indexer.id}:${identity}`).digest('hex'),
+        id: createHash("sha1").update(`${indexer.id}:${identity}`).digest("hex"),
         title: item.title.trim(),
         indexerId: indexer.id,
         indexerName: indexer.name,
-        protocol: indexer.kind === 'torznab' ? ('torrent' as const) : ('usenet' as const),
+        protocol: indexer.kind === "torznab" ? ("torrent" as const) : ("usenet" as const),
         sizeBytes:
-          whole(attribute('size')) ?? whole(item.size) ?? whole(item.enclosure?.['@length']),
+          whole(attribute("size")) ?? whole(item.size) ?? whole(item.enclosure?.["@length"]),
         seeders,
         leechers,
-        grabs: whole(attribute('grabs')),
+        grabs: whole(attribute("grabs")),
         publishedAt: Number.isNaN(published) ? null : new Date(published).toISOString(),
         categories: [
           ...new Set(
-            [...attributes('category'), ...item.category].flatMap((one) => whole(one) ?? []),
+            [...attributes("category"), ...item.category].flatMap((one) => whole(one) ?? []),
           ),
         ],
         downloadUrl:
-          item.enclosure?.['@url'] ?? (link === null || link.startsWith('magnet:') ? null : link),
+          item.enclosure?.["@url"] ?? (link === null || link.startsWith("magnet:") ? null : link),
         magnetUrl: magnet,
         infoUrl: item.comments ?? null,
-        infoHash: attribute('infohash') ?? null,
-        downloadFactor: decimal(attribute('downloadvolumefactor')),
-        uploadFactor: decimal(attribute('uploadvolumefactor')),
-        minimumRatio: decimal(attribute('minimumratio')),
-        minimumSeedSeconds: whole(attribute('minimumseedtime')),
+        infoHash: attribute("infohash") ?? null,
+        downloadFactor: decimal(attribute("downloadvolumefactor")),
+        uploadFactor: decimal(attribute("uploadvolumefactor")),
+        minimumRatio: decimal(attribute("minimumratio")),
+        minimumSeedSeconds: whole(attribute("minimumseedtime")),
       },
     ];
   });

@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { HomeShelvesSchema } from '@ValenceContracts/schemas/HomeShelves';
-import type { HomeShelves } from '@ValenceContracts/schemas/HomeShelves';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { HomeShelvesSchema } from "@ValenceContracts/schemas/HomeShelves";
+import type { HomeShelves } from "@ValenceContracts/schemas/HomeShelves";
 
 /**
  * Reads the next page of the front page's endless shelves.
@@ -20,14 +20,14 @@ const fetchHomeShelves = ({
   cursor: string;
   count: number;
 }): Promise<HomeShelves> => {
-  const query = new URLSearchParams({ libraryIds: libraryIds.join(','), count: count.toString() });
+  const query = new URLSearchParams({ libraryIds: libraryIds.join(","), count: count.toString() });
 
   if (leaning.length > 0) {
-    query.set('leaning', leaning.join(','));
+    query.set("leaning", leaning.join(","));
   }
 
-  if (cursor !== '') {
-    query.set('cursor', cursor);
+  if (cursor !== "") {
+    query.set("cursor", cursor);
   }
 
   return readFromServer(`/api/home-shelves?${query.toString()}`, HomeShelvesSchema);

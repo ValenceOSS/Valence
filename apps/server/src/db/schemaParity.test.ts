@@ -1,10 +1,10 @@
-import { is } from 'drizzle-orm';
-import type { InferInsertModel, InferSelectModel, Table } from 'drizzle-orm';
-import { getTableConfig as getMysqlTableConfig, MySqlTable } from 'drizzle-orm/mysql-core';
-import { getTableConfig as getPostgresTableConfig, PgTable } from 'drizzle-orm/pg-core';
-import { describe, expect, expectTypeOf, it } from 'vitest';
-import * as MysqlSchema from '@ValenceServer/db/mysql/Schema';
-import * as PostgresSchema from '@ValenceServer/db/postgres/Schema';
+import { is } from "drizzle-orm";
+import type { InferInsertModel, InferSelectModel, Table } from "drizzle-orm";
+import { getTableConfig as getMysqlTableConfig, MySqlTable } from "drizzle-orm/mysql-core";
+import { getTableConfig as getPostgresTableConfig, PgTable } from "drizzle-orm/pg-core";
+import { describe, expect, expectTypeOf, it } from "vitest";
+import * as MysqlSchema from "@ValenceServer/db/mysql/Schema";
+import * as PostgresSchema from "@ValenceServer/db/postgres/Schema";
 
 type Shape = {
   name: string;
@@ -41,7 +41,7 @@ const HASHES = /Hash$/;
 
 const POSTGRES_ONLY_CHECKS = /_one_subject$/;
 
-const POSTGRES_ONLY_INDEXES = new Set(['media_item_genres_idx', 'media_item_cast_idx']);
+const POSTGRES_ONLY_INDEXES = new Set(["media_item_genres_idx", "media_item_cast_idx"]);
 
 const MYSQL_NAME_LIMIT = 64;
 
@@ -54,7 +54,7 @@ const MYSQL_NAME_LIMIT = 64;
  * @returns The name it stands in for.
  */
 const standingFor = (name: string, hashes: ReadonlySet<string>): string =>
-  hashes.has(name) ? name.replace(HASHES, '') : name;
+  hashes.has(name) ? name.replace(HASHES, "") : name;
 
 /**
  * Reads the parts of a Postgres table two dialects must agree on.
@@ -85,16 +85,16 @@ const postgresShape = (table: PgTable): Shape => {
       };
     }),
     indexes: config.indexes
-      .filter((index) => !POSTGRES_ONLY_INDEXES.has(index.config.name ?? ''))
+      .filter((index) => !POSTGRES_ONLY_INDEXES.has(index.config.name ?? ""))
       .map((index) => ({
-        name: index.config.name ?? '',
+        name: index.config.name ?? "",
         unique: index.config.unique,
         columns: index.config.columns.flatMap((column) =>
-          'name' in column && column.name !== undefined ? [column.name] : [],
+          "name" in column && column.name !== undefined ? [column.name] : [],
         ),
       })),
     uniques: config.columns.flatMap((column) =>
-      column.isUnique ? [{ name: column.uniqueName ?? '', columns: [column.name] }] : [],
+      column.isUnique ? [{ name: column.uniqueName ?? "", columns: [column.name] }] : [],
     ),
     checks: config.checks
       .map((check) => check.name)
@@ -142,12 +142,12 @@ const mysqlShape = (table: MySqlTable): Shape => {
       name: index.config.name,
       unique: index.config.unique ?? false,
       columns: index.config.columns.flatMap((column) =>
-        'name' in column ? [standingFor(column.name, hashes)] : [],
+        "name" in column ? [standingFor(column.name, hashes)] : [],
       ),
     })),
     uniques: config.columns.flatMap((column) =>
       column.isUnique
-        ? [{ name: column.uniqueName ?? '', columns: [standingFor(column.name, hashes)] }]
+        ? [{ name: column.uniqueName ?? "", columns: [standingFor(column.name, hashes)] }]
         : [],
     ),
     checks: config.checks.map((check) => check.name),
@@ -166,12 +166,12 @@ const mysqlTables = new Map(
   ),
 );
 
-describe('the Postgres and MySQL schemas', () => {
-  it('export the same tables under the same names', () => {
+describe("the Postgres and MySQL schemas", () => {
+  it("export the same tables under the same names", () => {
     expect([...mysqlTables.keys()].toSorted()).toStrictEqual([...postgresTables.keys()].toSorted());
   });
 
-  it.each([...postgresTables.keys()])('describe %s alike', (name) => {
+  it.each([...postgresTables.keys()])("describe %s alike", (name) => {
     const postgres = postgresTables.get(name);
     const mysql = mysqlTables.get(name);
 
@@ -183,7 +183,7 @@ describe('the Postgres and MySQL schemas', () => {
     }
   });
 
-  it('keep only generated hash columns of their own', () => {
+  it("keep only generated hash columns of their own", () => {
     const own = [...mysqlTables].flatMap(([name, table]) => {
       const postgres = postgresTables.get(name);
       const theirs = new Set(
@@ -196,7 +196,7 @@ describe('the Postgres and MySQL schemas', () => {
         .columns.filter((column) => !theirs.has(column.name))
         .map((column) => ({
           column: `${name}.${column.name}`,
-          isHash: HASHES.test(column.name) && column.generated?.mode === 'stored',
+          isHash: HASHES.test(column.name) && column.generated?.mode === "stored",
         }));
     });
 
@@ -204,7 +204,7 @@ describe('the Postgres and MySQL schemas', () => {
     expect(own.filter((column) => !column.isHash)).toStrictEqual([]);
   });
 
-  it('name every key short enough for MySQL to accept', () => {
+  it("name every key short enough for MySQL to accept", () => {
     const tooLong = [...mysqlTables.values()].flatMap((table) => {
       const config = getMysqlTableConfig(table);
 
@@ -213,14 +213,14 @@ describe('the Postgres and MySQL schemas', () => {
         ...config.foreignKeys.map((key) => key.getName()),
         ...config.indexes.map((index) => index.config.name),
         ...config.checks.map((check) => check.name),
-        ...config.columns.flatMap((column) => [column.name, column.uniqueName ?? '']),
+        ...config.columns.flatMap((column) => [column.name, column.uniqueName ?? ""]),
       ].filter((name) => name.length > MYSQL_NAME_LIMIT);
     });
 
     expect(tooLong).toStrictEqual([]);
   });
 
-  it('group the tables better-auth and the server bind the same way', () => {
+  it("group the tables better-auth and the server bind the same way", () => {
     expect(Object.keys(MysqlSchema.authSchema)).toStrictEqual(
       Object.keys(PostgresSchema.authSchema),
     );
@@ -229,7 +229,7 @@ describe('the Postgres and MySQL schemas', () => {
     );
   });
 
-  it('read and write rows of the same types', () => {
+  it("read and write rows of the same types", () => {
     expectTypeOf<
       WithoutOwnColumns<RowsOf<typeof MysqlSchema>, RowsOf<typeof PostgresSchema>>
     >().toEqualTypeOf<RowsOf<typeof PostgresSchema>>();

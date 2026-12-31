@@ -1,8 +1,8 @@
 import {
   RETIRED_PERMISSIONS,
   RETIRED_PERMISSION_NAMES,
-} from '@ValenceContracts/schemas/Permission';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
+} from "@ValenceContracts/schemas/Permission";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
 
 /**
  * The permission a retired one was folded into, including those whose grants are not carried over

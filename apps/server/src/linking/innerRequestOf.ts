@@ -16,7 +16,7 @@ const innerRequestOf = (
   body: ArrayBuffer | null,
 ): Request => {
   if (body !== null) {
-    headers.set('content-length', body.byteLength.toString());
+    headers.set("content-length", body.byteLength.toString());
   }
 
   return new Request(address, { method, headers, ...(body === null ? {} : { body }) });

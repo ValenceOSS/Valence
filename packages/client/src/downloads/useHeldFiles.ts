@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { HeldFile } from '@ValenceContracts/schemas/HeldFile';
+import { useEffect, useState } from "react";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 
 /**
  * What this device is holding, kept up to date as transfers move.

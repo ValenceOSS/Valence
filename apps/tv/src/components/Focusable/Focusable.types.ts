@@ -1,5 +1,5 @@
-import type { ReactNode, Ref } from 'react';
-import type { StyleProp, View, ViewStyle } from 'react-native';
+import type { ReactNode, Ref } from "react";
+import type { StyleProp, View, ViewStyle } from "react-native";
 
 type FocusableProps = {
   children: ReactNode | ((isFocused: boolean) => ReactNode);

@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { MusicShelfLayout } from '@ValenceScreens/components/MusicShelf/MusicShelf.types';
-import type { MusicAlbum } from '@ValenceContracts/schemas/Music';
+import type { ReactNode } from "react";
+import type { MusicShelfLayout } from "@ValenceScreens/components/MusicShelf/MusicShelf.types";
+import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
 
 type AlbumShelfProps = {
   heading: string;

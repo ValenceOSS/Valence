@@ -1,6 +1,6 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { namePaint } from './namePaint';
-import type { StyledNameProps } from './StyledName.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { namePaint } from "./namePaint";
+import type { StyledNameProps } from "./StyledName.types";
 
 /**
  * A name in the style somebody chose for it: a typeface, one colour or a gradient, and a glow,
@@ -24,13 +24,13 @@ const StyledName = ({
   className,
 }: StyledNameProps) => (
   <span
-    className={cn('v-styled-name inline-block max-w-full truncate', className)}
+    className={cn("v-styled-name inline-block max-w-full truncate", className)}
     style={namePaint({ family, weight, colour, to, effect })}
   >
     {children}
   </span>
 );
 
-StyledName.displayName = 'StyledName';
+StyledName.displayName = "StyledName";
 
 export { StyledName };

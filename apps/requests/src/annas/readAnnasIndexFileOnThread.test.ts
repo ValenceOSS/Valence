@@ -1,24 +1,24 @@
-import { mkdtemp, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
-import { describe, expect, it } from 'vitest';
-import { readAnnasIndexFileOnThread } from './readAnnasIndexFileOnThread';
-import { torrentKeyOf } from './torrentKeyOf';
-import type { AnnasBookRecord } from './AnnasBookRecord';
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { gzipSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import { readAnnasIndexFileOnThread } from "./readAnnasIndexFileOnThread";
+import { torrentKeyOf } from "./torrentKeyOf";
+import type { AnnasBookRecord } from "./AnnasBookRecord";
 
-const MD5 = 'b'.repeat(32);
+const MD5 = "b".repeat(32);
 
 const WANTED = {
-  torrentKeys: new Set([torrentKeyOf('libgen_rs_fic', 'f_381000.torrent')]),
-  languages: new Set(['en']),
-  formats: new Set(['epub']),
+  torrentKeys: new Set([torrentKeyOf("libgen_rs_fic", "f_381000.torrent")]),
+  languages: new Set(["en"]),
+  formats: new Set(["epub"]),
 };
 
-describe('readAnnasIndexFileOnThread', () => {
-  it('reads a file on a thread of its own and keeps what it finds here', async () => {
-    const folder = await mkdtemp(join(tmpdir(), 'annas-'));
-    const file = join(folder, 'aarecords__0.json.gz');
+describe("readAnnasIndexFileOnThread", () => {
+  it("reads a file on a thread of its own and keeps what it finds here", async () => {
+    const folder = await mkdtemp(join(tmpdir(), "annas-"));
+    const file = join(folder, "aarecords__0.json.gz");
 
     await writeFile(
       file,
@@ -27,9 +27,9 @@ describe('readAnnasIndexFileOnThread', () => {
           _id: `md5:${MD5}`,
           _source: {
             file_unified_data: {
-              title_best: 'Dune',
-              extension_best: 'epub',
-              most_likely_language_codes: ['en'],
+              title_best: "Dune",
+              extension_best: "epub",
+              most_likely_language_codes: ["en"],
               identifiers_unified: {
                 server_path: [`g3/libgenrs_fiction/libgenrs_fiction/381000/${MD5}.epub`],
               },
@@ -50,12 +50,12 @@ describe('readAnnasIndexFileOnThread', () => {
     });
 
     expect(read).toBe(1);
-    expect(kept.map((book) => book.title)).toEqual(['Dune']);
+    expect(kept.map((book) => book.title)).toEqual(["Dune"]);
   });
 
-  it('says so where the file cannot be read', async () => {
+  it("says so where the file cannot be read", async () => {
     await expect(
-      readAnnasIndexFileOnThread(join(tmpdir(), 'no-such-index.json.gz'), WANTED, {
+      readAnnasIndexFileOnThread(join(tmpdir(), "no-such-index.json.gz"), WANTED, {
         keep: () => Promise.resolve(),
         onRead: () => {},
       }),

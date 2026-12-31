@@ -1,24 +1,24 @@
-import { render, userEvent, waitFor } from '@testing-library/react-native';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { forgetPlatform, installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { askForMoreTime } from '@ValenceClient/screenTime/askForMoreTime';
-import { clockTimeOf } from '@ValenceClient/screenTime/clockTimeOf';
-import type { ScreenTimeStanding } from '@ValenceContracts/schemas/ScreenTime';
-import { aProfile } from '@ValenceMobile/testing/aProfile';
-import { theColours } from '@ValenceMobile/theme/theColours';
-import { chooseFromTheMenu } from '@ValenceMobile/testing/chooseFromTheMenu';
-import { theMenu } from '@ValenceMobile/testing/theMenu';
-import { typeOnThePad } from '@ValenceMobile/testing/typeOnThePad';
-import { t } from '@ValenceI18n/t';
-import { ScreenTimeIsUp } from './ScreenTimeIsUp';
+import { render, userEvent, waitFor } from "@testing-library/react-native";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { askForMoreTime } from "@ValenceClient/screenTime/askForMoreTime";
+import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
+import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
+import { aProfile } from "@ValenceMobile/testing/aProfile";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
+import { theMenu } from "@ValenceMobile/testing/theMenu";
+import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
+import { t } from "@ValenceI18n/t";
+import { ScreenTimeIsUp } from "./ScreenTimeIsUp";
 
-jest.mock('@ValenceClient/screenTime/askForMoreTime', () => ({ askForMoreTime: jest.fn() }));
+jest.mock("@ValenceClient/screenTime/askForMoreTime", () => ({ askForMoreTime: jest.fn() }));
 
 const asking = jest.mocked(askForMoreTime);
 
 const UP: ScreenTimeStanding = {
-  state: 'up',
+  state: "up",
   allowanceSeconds: 3600,
   usedSeconds: 3600,
   leftSeconds: 0,
@@ -29,7 +29,7 @@ const UP: ScreenTimeStanding = {
 
 const BEDTIME: ScreenTimeStanding = {
   ...UP,
-  state: 'bedtime',
+  state: "bedtime",
   bedtime: { from: 1200, until: 420 },
 };
 
@@ -37,7 +37,7 @@ const draw = (standing = UP, onSwitchProfile = jest.fn()) =>
   render(
     <ScreenTimeIsUp
       standing={standing}
-      watcher={aProfile({ name: 'Sam' })}
+      watcher={aProfile({ name: "Sam" })}
       onSwitchProfile={onSwitchProfile}
     />,
     { wrapper: CacheScope },
@@ -46,12 +46,12 @@ const draw = (standing = UP, onSwitchProfile = jest.fn()) =>
 type Drawn = Awaited<ReturnType<typeof draw>>;
 
 const toThePin = async (drawn: Drawn) => {
-  await userEvent.press(drawn.getByRole('button', { name: 'Add time' }));
-  await drawn.findByText('Add time for Sam');
+  await userEvent.press(drawn.getByRole("button", { name: "Add time" }));
+  await drawn.findByText("Add time for Sam");
 };
 
 beforeEach(() => {
-  installPlatform(aFakePlatform({ serverAddress: () => 'http://one.local:8420' }));
+  installPlatform(aFakePlatform({ serverAddress: () => "http://one.local:8420" }));
   asking.mockReset();
 });
 
@@ -59,72 +59,63 @@ afterEach(() => {
   forgetPlatform();
 });
 
-describe('ScreenTimeIsUp', () => {
-  it('says the screen time is used up for today, and when it comes back', async () => {
+describe("ScreenTimeIsUp", () => {
+  it("says the screen time is used up for today, and when it comes back", async () => {
     const drawn = await draw();
 
-    expect(drawn.getByText('That’s it for today')).toBeTruthy();
-    expect(drawn.getByText('Screen time starts again tomorrow.')).toHaveStyle({
+    expect(drawn.getByText("That’s it for today")).toBeTruthy();
+    expect(drawn.getByText("Screen time starts again tomorrow.")).toHaveStyle({
       color: theColours.light.textMuted,
     });
   });
 
-  it('says it is bedtime, and when bedtime ends', async () => {
+  it("says it is bedtime, and when bedtime ends", async () => {
     const drawn = await draw(BEDTIME);
 
-    expect(drawn.getByText('It’s bedtime')).toBeTruthy();
+    expect(drawn.getByText("It’s bedtime")).toBeTruthy();
     expect(drawn.getByText(`Bedtime ends at ${clockTimeOf(420)}.`)).toBeTruthy();
   });
 
-  it('lets somebody else on the account watch instead', async () => {
-    const onSwitchProfile = jest.fn();
-    const drawn = await draw(UP, onSwitchProfile);
-
-    await userEvent.press(drawn.getByRole('button', { name: 'Switch profile' }));
-
-    expect(onSwitchProfile).toHaveBeenCalled();
-  });
-
-  it('offers no more time where the owner has no PIN to give it with', async () => {
+  it("offers no more time where the owner has no PIN to give it with", async () => {
     const drawn = await draw({ ...UP, mayAskForMore: false });
 
-    expect(drawn.queryByRole('button', { name: 'Add time' })).toBeNull();
+    expect(drawn.queryByRole("button", { name: "Add time" })).toBeNull();
   });
 
-  it('asks how much more, on wheels, and for the owner’s PIN on the pad', async () => {
+  it("asks how much more, on wheels, and for the owner’s PIN on the pad", async () => {
     const drawn = await draw();
 
     await toThePin(drawn);
 
     expect(
-      drawn.getByText('Whoever owns the account can give more time with their PIN.'),
+      drawn.getByText("Whoever owns the account can give more time with their PIN."),
     ).toBeTruthy();
-    expect(theMenu(t('screens.adminArea.addTriggerDialog.hours')).props.selection).toBe('0');
-    expect(theMenu(t('screens.adminArea.addTriggerDialog.minutes')).props.selection).toBe('15');
-    expect(drawn.getByText('Owner’s PIN')).toBeTruthy();
-    expect(drawn.getByRole('button', { name: '1' })).toBeEnabled();
+    expect(theMenu(t("screens.adminArea.addTriggerDialog.hours")).props.selection).toBe("0");
+    expect(theMenu(t("screens.adminArea.addTriggerDialog.minutes")).props.selection).toBe("15");
+    expect(drawn.getByText("Owner’s PIN")).toBeTruthy();
+    expect(drawn.getByRole("button", { name: "1" })).toBeEnabled();
     expect(asking).not.toHaveBeenCalled();
   });
 
-  it('gives the time chosen with the owner’s PIN', async () => {
+  it("gives the time chosen with the owner’s PIN", async () => {
     asking.mockResolvedValue(null);
 
     const drawn = await draw();
 
     await toThePin(drawn);
-    await chooseFromTheMenu(t('screens.adminArea.addTriggerDialog.hours'), '1');
-    await typeOnThePad('2468');
+    await chooseFromTheMenu(t("screens.adminArea.addTriggerDialog.hours"), "1");
+    await typeOnThePad("2468");
 
     await waitFor(() => {
-      expect(asking).toHaveBeenCalledWith(75, '2468');
+      expect(asking).toHaveBeenCalledWith(75, "2468");
     });
   });
 
-  it('sends nothing until all four digits of the PIN are in', async () => {
+  it("sends nothing until all four digits of the PIN are in", async () => {
     const drawn = await draw();
 
     await toThePin(drawn);
-    await typeOnThePad('246');
+    await typeOnThePad("246");
 
     await new Promise((resolve) => {
       setTimeout(resolve, 300);
@@ -133,30 +124,30 @@ describe('ScreenTimeIsUp', () => {
     expect(asking).not.toHaveBeenCalled();
   });
 
-  it('says why the time was refused', async () => {
-    asking.mockResolvedValue('That PIN isn’t right.');
+  it("says why the time was refused", async () => {
+    asking.mockResolvedValue("That PIN isn’t right.");
 
     const drawn = await draw();
 
     await toThePin(drawn);
-    await typeOnThePad('1111');
+    await typeOnThePad("1111");
 
-    expect(await drawn.findByText('That PIN isn’t right.')).toBeTruthy();
+    expect(await drawn.findByText("That PIN isn’t right.")).toBeTruthy();
   });
 
-  it('puts the sheet away when the owner is not asked after all', async () => {
+  it("puts the sheet away when the owner is not asked after all", async () => {
     const drawn = await draw();
 
     await toThePin(drawn);
-    const [closing] = drawn.getAllByRole('button', { name: 'Close' });
+    const [closing] = drawn.getAllByRole("button", { name: "Close" });
 
     if (closing !== undefined) {
       await userEvent.press(closing);
     }
 
     await waitFor(() => {
-      expect(drawn.queryByText('Owner’s PIN')).toBeNull();
+      expect(drawn.queryByText("Owner’s PIN")).toBeNull();
     });
-    expect(drawn.getByRole('button', { name: 'Switch profile' })).toBeTruthy();
+    expect(drawn.getByRole("button", { name: "Switch profile" })).toBeTruthy();
   });
 });

@@ -1,10 +1,10 @@
-import type { FiledOrigin } from '@ValenceContracts/schemas/MediaOrigin';
-import type { MediaRequest } from '@ValenceContracts/schemas/MediaRequest';
-import type { HeldSeasonMatch } from '@ValenceServer/requests/seasonMatches/HeldSeasonMatch';
+import type { FiledOrigin } from "@ValenceContracts/schemas/MediaOrigin";
+import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
+import type { HeldSeasonMatch } from "@ValenceServer/requests/seasonMatches/HeldSeasonMatch";
 
 type OutlivedSeasonMatchesOptions = {
   matches: readonly HeldSeasonMatch[];
-  requests: readonly Pick<MediaRequest, 'kind' | 'tmdbId' | 'items'>[];
+  requests: readonly Pick<MediaRequest, "kind" | "tmdbId" | "items">[];
   originsOf: (paths: readonly string[]) => Promise<Readonly<Record<string, FiledOrigin>>>;
 };
 
@@ -25,7 +25,7 @@ const outlivedSeasonMatches = async ({
 }: OutlivedSeasonMatchesOptions): Promise<string[]> => {
   const replaced = matches.flatMap((match) => {
     const items = requests
-      .filter((one) => one.kind === 'series' && one.tmdbId?.toString() === match.showId)
+      .filter((one) => one.kind === "series" && one.tmdbId?.toString() === match.showId)
       .flatMap((one) => one.items)
       .filter((item) => item.season === match.season);
     const isFiled = match.files.every((file) =>

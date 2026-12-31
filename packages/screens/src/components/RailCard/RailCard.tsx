@@ -1,26 +1,26 @@
-import { EyeOff as EyeOffIcon, Heart as HeartIcon, X as XIcon } from '@keyline-icons/react';
-import { Heart as HeartFilledIcon } from '@keyline-icons/react/fill';
-import { RailCard as LabsRailCard } from '@ValenceLabs/core/components/RailCard/RailCard';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { cardArtworkOf } from '@ValenceClient/library/cardArtworkOf';
-import { isWatchedThrough } from '@ValenceClient/library/isWatchedThrough';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { showSlug } from '@ValenceCore/functions/showSlug';
-import { MediaFacts } from '@ValenceScreens/components/MediaFacts/MediaFacts';
-import { RailCardArt } from '@ValenceScreens/components/RailCard/components/RailCardArt/RailCardArt';
-import { RailCardDetails } from '@ValenceScreens/components/RailCard/components/RailCardDetails/RailCardDetails';
-import { RailCardPreview } from '@ValenceScreens/components/RailCard/components/RailCardPreview/RailCardPreview';
-import { RailCardRest } from '@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest';
-import { useCardOrigin } from '@ValenceScreens/linking/useCardOrigin';
-import { useHereMark } from '@ValenceScreens/linking/useHereMark';
-import { useIsHere } from '@ValenceScreens/linking/useIsHere';
-import { NOTHING_OPEN } from '@ValenceScreens/navigation/NOTHING_OPEN';
-import { useHrefOf } from '@ValenceScreens/navigation/useHrefOf';
-import { t } from '@ValenceI18n/t';
-import { memo } from 'react';
-import type { RailCardExtra } from './components/RailCardDetails/RailCardDetails.types';
-import type { RailCardProps } from './RailCard.types';
+import { EyeOff as EyeOffIcon, Heart as HeartIcon, X as XIcon } from "@keyline-icons/react";
+import { Heart as HeartFilledIcon } from "@keyline-icons/react/fill";
+import { RailCard as LabsRailCard } from "@ValenceLabs/core/components/RailCard/RailCard";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { cardArtworkOf } from "@ValenceClient/library/cardArtworkOf";
+import { isWatchedThrough } from "@ValenceClient/library/isWatchedThrough";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { showSlug } from "@ValenceCore/functions/showSlug";
+import { MediaFacts } from "@ValenceScreens/components/MediaFacts/MediaFacts";
+import { RailCardArt } from "@ValenceScreens/components/RailCard/components/RailCardArt/RailCardArt";
+import { RailCardDetails } from "@ValenceScreens/components/RailCard/components/RailCardDetails/RailCardDetails";
+import { RailCardPreview } from "@ValenceScreens/components/RailCard/components/RailCardPreview/RailCardPreview";
+import { RailCardRest } from "@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest";
+import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
+import { useHereMark } from "@ValenceScreens/linking/useHereMark";
+import { useIsHere } from "@ValenceScreens/linking/useIsHere";
+import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
+import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
+import { t } from "@ValenceI18n/t";
+import { memo } from "react";
+import type { RailCardExtra } from "./components/RailCardDetails/RailCardDetails.types";
+import type { RailCardProps } from "./RailCard.types";
 
 /**
  * A title in a row that opens out when a pointer rests on it, playing its preview and showing what
@@ -65,22 +65,22 @@ const RailCardFace = ({
   onHide,
   onDismiss,
   isSeries = false,
-  shape: askedShape = 'wide',
-  look = 'card',
+  shape: askedShape = "wide",
+  look = "card",
   drawsLarge = false,
   growsOnHover = true,
   isLazy = false,
   flag,
   badges,
 }: RailCardProps) => {
-  const shape = isSeries ? 'poster' : askedShape;
+  const shape = isSeries ? "poster" : askedShape;
   const hrefOf = useHrefOf();
   const opensShow = isSeries && onOpenShow !== undefined;
   const href =
     hrefOf === null
       ? undefined
       : opensShow
-        ? hrefOf({ ...NOTHING_OPEN, show: media.seriesId ?? showSlug(media.seriesTitle ?? '') })
+        ? hrefOf({ ...NOTHING_OPEN, show: media.seriesId ?? showSlug(media.seriesTitle ?? "") })
         : hrefOf({ ...NOTHING_OPEN, inspecting: media.id });
   const inspect = () => {
     if (opensShow) {
@@ -100,11 +100,11 @@ const RailCardFace = ({
     return mark === null ? [] : [mark];
   });
   const shownMarks = marks.some((mark) => mark !== hereMark) ? marks : [];
-  const named = media.seriesId ?? showSlug(media.seriesTitle ?? '');
+  const named = media.seriesId ?? showSlug(media.seriesTitle ?? "");
   const cache = useQueryClient();
   const mayBeSeenThrough = isSeries && unwatchedCount === 0;
   const asking = useQuery({
-    ...libraryQueries.show(media.libraryId, named === '' ? null : named),
+    ...libraryQueries.show(media.libraryId, named === "" ? null : named),
     enabled: mayBeSeenThrough,
   });
   const show = asking.data ?? null;
@@ -124,15 +124,15 @@ const RailCardFace = ({
     isSeries,
     drawsLarge,
   });
-  const logoUrl = media.hasLogo ? artworkUrl(media.id, 'logo', { size: 'medium' }) : undefined;
-  const stillUrl = look === 'art' ? wideUrl : restingUrl;
+  const logoUrl = media.hasLogo ? artworkUrl(media.id, "logo", { size: "medium" }) : undefined;
+  const stillUrl = look === "art" ? wideUrl : restingUrl;
   const extras: RailCardExtra[] = [
     ...(onToggleKept === undefined
       ? []
       : [
           {
-            id: 'keep',
-            label: isKept ? t('screens.bookDialog.stopKeeping') : t('screens.bookDialog.keep'),
+            id: "keep",
+            label: isKept ? t("screens.bookDialog.stopKeeping") : t("screens.bookDialog.keep"),
             icon: isKept ? HeartFilledIcon : HeartIcon,
             closes: false,
             onChoose: () => {
@@ -144,8 +144,8 @@ const RailCardFace = ({
       ? []
       : [
           {
-            id: 'dismiss',
-            label: t('screens.railCard.removeFromContinueWatching'),
+            id: "dismiss",
+            label: t("screens.railCard.removeFromContinueWatching"),
             icon: XIcon,
             closes: true,
             onChoose: () => {
@@ -157,8 +157,8 @@ const RailCardFace = ({
       ? []
       : [
           {
-            id: 'hide',
-            label: t('common.hide'),
+            id: "hide",
+            label: t("common.hide"),
             icon: EyeOffIcon,
             closes: true,
             onChoose: () => {
@@ -170,11 +170,11 @@ const RailCardFace = ({
 
   return (
     <LabsRailCard
-      picture={wideUrl ?? restingUrl ?? ''}
+      picture={wideUrl ?? restingUrl ?? ""}
       grows={growsOnHover}
       className="w-full"
       onPress={inspect}
-      pressLabel={t('screens.railCard.moreAboutValue', {
+      pressLabel={t("screens.railCard.moreAboutValue", {
         value: media.seriesTitle ?? media.title,
       })}
       preview={
@@ -183,8 +183,8 @@ const RailCardFace = ({
           durationSeconds={media.durationSeconds}
           backdropUrl={wideUrl ?? null}
           {...(stillUrl === undefined ? {} : { stillUrl })}
-          coversOpening={look === 'art' || restingUrl === wideUrl}
-          {...(look === 'art' && logoUrl !== undefined ? { logoUrl } : {})}
+          coversOpening={look === "art" || restingUrl === wideUrl}
+          {...(look === "art" && logoUrl !== undefined ? { logoUrl } : {})}
         />
       }
       details={
@@ -204,18 +204,18 @@ const RailCardFace = ({
       <span
         className="contents"
         onPointerEnter={(event) => {
-          if (event.pointerType !== 'mouse') {
+          if (event.pointerType !== "mouse") {
             return;
           }
 
           if (!isSeries) {
             void cache.prefetchQuery(libraryQueries.detail(media.id));
-          } else if (named !== '') {
+          } else if (named !== "") {
             void cache.prefetchQuery(libraryQueries.show(media.libraryId, named));
           }
         }}
       >
-        {look === 'art' ? (
+        {look === "art" ? (
           <RailCardArt
             title={media.seriesTitle ?? media.title}
             imageUrl={wideUrl}
@@ -241,7 +241,7 @@ const RailCardFace = ({
               ? {}
               : {
                   count: unwatchedCount,
-                  countLabel: t('common.countEpisodesLeft', { count: unwatchedCount }),
+                  countLabel: t("common.countEpisodesLeft", { count: unwatchedCount }),
                 })}
             watchedFraction={shownFraction}
             href={href}
@@ -256,6 +256,6 @@ const RailCardFace = ({
 
 const RailCard = memo(RailCardFace);
 
-RailCard.displayName = 'RailCard';
+RailCard.displayName = "RailCard";
 
 export { RailCard };

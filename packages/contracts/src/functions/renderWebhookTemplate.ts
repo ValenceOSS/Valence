@@ -1,10 +1,10 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { CustomWebhookFormat } from '@ValenceContracts/schemas/Webhook';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { CustomWebhookFormat } from "@ValenceContracts/schemas/Webhook";
 
 type TemplateProblem =
-  | { kind: 'notJson'; line: number | null; column: number | null }
-  | { kind: 'formNotAnObject' };
+  | { kind: "notJson"; line: number | null; column: number | null }
+  | { kind: "formNotAnObject" };
 
 type RenderedTemplate = { body: string; problem: TemplateProblem | null; unknown: string[] };
 
@@ -21,7 +21,7 @@ const POSITION = /position (\d+)/u;
  * @returns Whether it is.
  */
 const isRecord = (value: JsonValue | undefined): value is { [key: string]: JsonValue } =>
-  value !== null && value !== undefined && typeof value === 'object' && !Array.isArray(value);
+  value !== null && value !== undefined && typeof value === "object" && !Array.isArray(value);
 
 /**
  * Finds a value by a dotted path such as `data.item.title`.
@@ -32,7 +32,7 @@ const isRecord = (value: JsonValue | undefined): value is { [key: string]: JsonV
  */
 const valueAt = (path: string, values: JsonValue): JsonValue | undefined =>
   path
-    .split('.')
+    .split(".")
     .reduce<JsonValue | undefined>(
       (here, part) => (isRecord(here) ? here[part] : undefined),
       values,
@@ -45,7 +45,7 @@ const valueAt = (path: string, values: JsonValue): JsonValue | undefined =>
  * @returns Strings as they are, nothing as empty, and anything else as JSON.
  */
 const asText = (value: JsonValue): string =>
-  typeof value === 'string' ? value : value === null ? '' : JSON.stringify(value);
+  typeof value === "string" ? value : value === null ? "" : JSON.stringify(value);
 
 /**
  * Says where JSON that could not be read went wrong, from the message the parser gave.
@@ -58,15 +58,15 @@ const notJson = (template: string, said: string): TemplateProblem => {
   const at = POSITION.exec(said);
 
   if (at === null) {
-    return { kind: 'notJson', line: null, column: null };
+    return { kind: "notJson", line: null, column: null };
   }
 
   const before = template.slice(0, Number(at[1]));
 
   return {
-    kind: 'notJson',
-    line: before.split('\n').length,
-    column: before.length - before.lastIndexOf('\n'),
+    kind: "notJson",
+    line: before.split("\n").length,
+    column: before.length - before.lastIndexOf("\n"),
   };
 };
 
@@ -94,13 +94,13 @@ const renderWebhookTemplate = (
       if (value === undefined) {
         unknown.add(path);
 
-        return '';
+        return "";
       }
 
       return asText(value);
     });
 
-  if (format === 'text') {
+  if (format === "text") {
     return { body: fill(template), problem: null, unknown: [...unknown] };
   }
 
@@ -110,14 +110,14 @@ const renderWebhookTemplate = (
     parsed = JsonValueSchema.parse(JSON.parse(template));
   } catch (error) {
     return {
-      body: '',
-      problem: notJson(template, error instanceof Error ? error.message : ''),
+      body: "",
+      problem: notJson(template, error instanceof Error ? error.message : ""),
       unknown: [],
     };
   }
 
   const walk = (node: JsonValue): JsonValue => {
-    if (typeof node === 'string') {
+    if (typeof node === "string") {
       const path = WHOLE.exec(node)?.[1];
 
       if (path === undefined) {
@@ -146,7 +146,7 @@ const renderWebhookTemplate = (
 
   const filled = walk(parsed);
 
-  if (format === 'form') {
+  if (format === "form") {
     return isRecord(filled)
       ? {
           body: new URLSearchParams(
@@ -155,7 +155,7 @@ const renderWebhookTemplate = (
           problem: null,
           unknown: [...unknown],
         }
-      : { body: '', problem: { kind: 'formNotAnObject' }, unknown: [...unknown] };
+      : { body: "", problem: { kind: "formNotAnObject" }, unknown: [...unknown] };
   }
 
   return { body: JSON.stringify(filled, null, 2), problem: null, unknown: [...unknown] };

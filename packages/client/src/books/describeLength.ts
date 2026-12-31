@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 const UNDER_A_MINUTE = 59.5;
 
@@ -11,7 +11,7 @@ const UNDER_A_MINUTE = 59.5;
  */
 const describeLength = (seconds: number): string => {
   if (seconds < UNDER_A_MINUTE) {
-    return t('common.count.secondsShort', { count: Math.max(Math.round(seconds), 1) });
+    return t("common.count.secondsShort", { count: Math.max(Math.round(seconds), 1) });
   }
 
   const minutes = Math.round(seconds / 60);
@@ -19,12 +19,12 @@ const describeLength = (seconds: number): string => {
   const over = minutes % 60;
 
   if (hours === 0) {
-    return t('common.count.minutesShort', { count: minutes });
+    return t("common.count.minutesShort", { count: minutes });
   }
 
   return over === 0
-    ? t('common.count.hoursShort', { count: hours })
-    : t('client.books.describeLength.hoursHOverMin', {
+    ? t("common.count.hoursShort", { count: hours })
+    : t("client.books.describeLength.hoursHOverMin", {
         hours: hours.toString(),
         over: over.toString(),
       });

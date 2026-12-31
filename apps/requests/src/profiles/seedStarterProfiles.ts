@@ -1,8 +1,8 @@
-import { STARTER_PROFILES } from '@ValenceRequests/profiles/STARTER_PROFILES';
-import type { ProfileService } from '@ValenceRequests/profiles/createProfileService';
+import { STARTER_PROFILES } from "@ValenceRequests/profiles/STARTER_PROFILES";
+import type { ProfileService } from "@ValenceRequests/profiles/createProfileService";
 
 type SeedStarterProfilesOptions = {
-  profiles: Pick<ProfileService, 'list' | 'add'>;
+  profiles: Pick<ProfileService, "list" | "add">;
   seeded: () => Promise<string[]>;
   remember: (names: readonly string[]) => Promise<void>;
 };
@@ -46,15 +46,15 @@ const seedStarterProfiles = async ({
     existing.filter((profile) => profile.isFallback).map((profile) => profile.kind),
   );
   const added: string[] = [];
-  let hasMusic = existing.some((profile) => profile.kind === 'music');
+  let hasMusic = existing.some((profile) => profile.kind === "music");
 
   for (const draft of wanted) {
-    if (!taken.has(draft.name) && (draft.kind !== 'music' || !hasMusic)) {
+    if (!taken.has(draft.name) && (draft.kind !== "music" || !hasMusic)) {
       const isFallback = draft.isFallback === true && !marked.has(draft.kind);
 
       await profiles.add({ ...draft, isFallback });
       added.push(draft.name);
-      hasMusic ||= draft.kind === 'music';
+      hasMusic ||= draft.kind === "music";
 
       if (isFallback) {
         marked.add(draft.kind);

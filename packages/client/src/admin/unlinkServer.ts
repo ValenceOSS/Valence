@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { sendToLinking } from './sendToLinking';
-import type { Refusal } from './readRefusal';
+import { z } from "zod";
+import { sendToLinking } from "./sendToLinking";
+import type { Refusal } from "./readRefusal";
 
 /**
  * Unlinks from a server, or forgets one that refused or unlinked.
@@ -9,6 +9,6 @@ import type { Refusal } from './readRefusal';
  * @returns Why it was refused, or nothing where it is gone.
  */
 const unlinkServer = async (id: string): Promise<Refusal> =>
-  (await sendToLinking(`/${encodeURIComponent(id)}`, 'DELETE', z.null())).refusal;
+  (await sendToLinking(`/${encodeURIComponent(id)}`, "DELETE", z.null())).refusal;
 
 export { unlinkServer };

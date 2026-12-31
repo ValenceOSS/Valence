@@ -1,14 +1,14 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { ArtworkOption } from '@ValenceContracts/schemas/ArtworkChoice';
-import type { MetadataProvider } from '@ValenceServer/library/MetadataProvider';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { ArtworkOption } from "@ValenceContracts/schemas/ArtworkChoice";
+import type { MetadataProvider } from "@ValenceServer/library/MetadataProvider";
 
-const BASE = 'https://webservice.fanart.tv/v3';
+const BASE = "https://webservice.fanart.tv/v3";
 
 const ImageSchema = z.object({
   url: z.string().url(),
-  lang: z.string().catch(''),
+  lang: z.string().catch(""),
   likes: z.coerce.number().int().nonnegative().catch(0),
 });
 
@@ -50,11 +50,11 @@ const optionsOf = (
     .sort((one, other) => other.likes - one.likes)
     .map((image) => ({
       url: image.url,
-      previewUrl: image.url.replace('/fanart/', '/preview/'),
-      language: image.lang === '' || image.lang === '00' ? null : image.lang,
+      previewUrl: image.url.replace("/fanart/", "/preview/"),
+      language: image.lang === "" || image.lang === "00" ? null : image.lang,
       ...SIZES[kind],
       votes: image.likes,
-      source: 'fanart' as const,
+      source: "fanart" as const,
     }));
 
 /**
@@ -78,18 +78,18 @@ const createFanartProvider = ({
   readApiKey: () => Promise<string>;
   fetchImpl?: Fetcher;
 }): MetadataProvider => ({
-  name: 'fanart.tv',
+  name: "fanart.tv",
   describe: () => Promise.resolve(null),
   readArtworkOptions: async ({ externalId, isSeries, tvdbId }) => {
     const key = (await readApiKey()).trim();
     const id = isSeries ? (tvdbId ?? null) : externalId;
 
-    if (key === '' || id === null) {
+    if (key === "" || id === null) {
       return null;
     }
 
     const response = await fetchImpl(
-      `${BASE}/${isSeries ? 'tv' : 'movies'}/${encodeURIComponent(id)}?api_key=${encodeURIComponent(key)}`,
+      `${BASE}/${isSeries ? "tv" : "movies"}/${encodeURIComponent(id)}?api_key=${encodeURIComponent(key)}`,
     ).catch(() => null);
 
     if (response === null || !response.ok) {
@@ -103,9 +103,9 @@ const createFanartProvider = ({
 
       return read.success
         ? {
-            poster: optionsOf(read.data.tvposter, 'poster'),
-            backdrop: optionsOf(read.data.showbackground, 'backdrop'),
-            logo: optionsOf(read.data.hdtvlogo, 'logo'),
+            poster: optionsOf(read.data.tvposter, "poster"),
+            backdrop: optionsOf(read.data.showbackground, "backdrop"),
+            logo: optionsOf(read.data.hdtvlogo, "logo"),
           }
         : null;
     }
@@ -114,9 +114,9 @@ const createFanartProvider = ({
 
     return read.success
       ? {
-          poster: optionsOf(read.data.movieposter, 'poster'),
-          backdrop: optionsOf(read.data.moviebackground, 'backdrop'),
-          logo: optionsOf(read.data.hdmovielogo, 'logo'),
+          poster: optionsOf(read.data.movieposter, "poster"),
+          backdrop: optionsOf(read.data.moviebackground, "backdrop"),
+          logo: optionsOf(read.data.hdmovielogo, "logo"),
         }
       : null;
   },

@@ -1,22 +1,22 @@
-import { useState } from 'react';
-import { Bin as BinIcon } from '@keyline-icons/react';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { STATUS_BADGE_TONES } from '@ValenceScreens/requests/STATUS_BADGE_TONES';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import { describeRequestBadge } from '@ValenceClient/requests/describeRequestBadge';
-import { describeRequestProgress } from '@ValenceClient/requests/describeRequestProgress';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { DownloadProgressReadout } from '@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout';
-import { MusicArtwork } from '@ValenceScreens/components/MusicArtwork/MusicArtwork';
-import { REQUEST_KIND_NAMES } from '@ValenceScreens/requests/REQUEST_KIND_NAMES';
-import { costOfRequest } from '@ValenceScreens/requests/costOfRequest';
-import { describeDownloadCost } from '@ValenceScreens/requests/describeDownloadCost';
-import { t } from '@ValenceI18n/t';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import type { RequestRowProps } from './RequestRow.types';
+import { useState } from "react";
+import { Bin as BinIcon } from "@keyline-icons/react";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import { describeRequestBadge } from "@ValenceClient/requests/describeRequestBadge";
+import { describeRequestProgress } from "@ValenceClient/requests/describeRequestProgress";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { DownloadProgressReadout } from "@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout";
+import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
+import { REQUEST_KIND_NAMES } from "@ValenceScreens/requests/REQUEST_KIND_NAMES";
+import { costOfRequest } from "@ValenceScreens/requests/costOfRequest";
+import { describeDownloadCost } from "@ValenceScreens/requests/describeDownloadCost";
+import { t } from "@ValenceI18n/t";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import type { RequestRowProps } from "./RequestRow.types";
 
 const POSTER_ASPECT = 2 / 3;
 
@@ -39,11 +39,11 @@ const RequestRow = ({ request, progress, libraryName, onOpen, onCancel }: Reques
   const said = describeRequestProgress(request);
   const spent = costOfRequest(request);
   const cost = describeDownloadCost(spent.bytes, spent.seconds);
-  const isHere = request.state === 'available' && request.mediaId !== null;
+  const isHere = request.state === "available" && request.mediaId !== null;
   const note =
     request.refusedBecause === null
       ? badge.detail
-      : t('screens.requestsPage.requestsList.refusedRefusedBecause', {
+      : t("screens.requestsPage.requestsList.refusedRefusedBecause", {
           refusedBecause: translateMessage(request.refusedBecause),
         });
 
@@ -56,8 +56,8 @@ const RequestRow = ({ request, progress, libraryName, onOpen, onCancel }: Reques
         isMusicRequest(request.kind) ? (
           <MusicArtwork
             src={request.posterUrl}
-            label={t('common.theCoverOfTitle', { title: request.title })}
-            shape={request.kind === 'artist' ? 'round' : 'square'}
+            label={t("common.theCoverOfTitle", { title: request.title })}
+            shape={request.kind === "artist" ? "round" : "square"}
             className="w-12"
           />
         ) : (
@@ -82,7 +82,7 @@ const RequestRow = ({ request, progress, libraryName, onOpen, onCancel }: Reques
           <span>
             {[REQUEST_KIND_NAMES[request.kind], libraryName]
               .filter((part) => part !== null)
-              .join(' · ')}
+              .join(" · ")}
           </span>
 
           {progress === null ? (
@@ -91,7 +91,7 @@ const RequestRow = ({ request, progress, libraryName, onOpen, onCancel }: Reques
               .map((part) => <span key={part}>{part}</span>)
           ) : (
             <Progress
-              label={t('common.howFarTitleHasDownloaded', { title: request.title })}
+              label={t("common.howFarTitleHasDownloaded", { title: request.title })}
               value={Math.round(progress.progress * 1000) / 10}
               detail={<DownloadProgressReadout progress={progress} />}
             />
@@ -110,14 +110,14 @@ const RequestRow = ({ request, progress, libraryName, onOpen, onCancel }: Reques
           onOpen(request);
         }}
       >
-        {isHere ? t('common.open') : t('common.details')}
+        {isHere ? t("common.open") : t("common.details")}
       </Button>
 
       {onCancel === null ? null : (
         <Button
           variant="ghost"
           size="sm"
-          label={t('common.cancelTheRequestForTitle', { title: request.title })}
+          label={t("common.cancelTheRequestForTitle", { title: request.title })}
           onClick={() => {
             onCancel(request);
           }}
@@ -128,6 +128,6 @@ const RequestRow = ({ request, progress, libraryName, onOpen, onCancel }: Reques
   );
 };
 
-RequestRow.displayName = 'RequestRow';
+RequestRow.displayName = "RequestRow";
 
 export { RequestRow };

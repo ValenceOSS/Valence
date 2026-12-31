@@ -1,11 +1,11 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { z } from 'zod';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { z } from "zod";
 
 const HealthSchema = z.object({ version: z.string().optional() });
 
-const LOCAL = 'local.dev';
+const LOCAL = "local.dev";
 
-const UNRELEASED = new Set(['0.0.0', 'dev', '']);
+const UNRELEASED = new Set(["0.0.0", "dev", ""]);
 
 /**
  * Says a version the way it should be read — the release where there is one, and the commit where
@@ -25,7 +25,7 @@ const describeVersion = (reported: string): string =>
  * @returns The version, or nothing where the server did not say.
  */
 const readVersion = async (): Promise<string | null> => {
-  const { version } = await readFromServer('/api/health', HealthSchema);
+  const { version } = await readFromServer("/api/health", HealthSchema);
 
   return version === undefined ? null : describeVersion(version);
 };

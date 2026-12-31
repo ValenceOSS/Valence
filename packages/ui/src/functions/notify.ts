@@ -1,7 +1,7 @@
-import { createElement } from 'react';
-import { toast } from 'sonner';
-import { NoticeCard } from '@ValenceUI/NoticeCard';
-import type { NoticeTone } from '@ValenceUI/NoticeCard.types';
+import { createElement } from "react";
+import { toast } from "sonner";
+import { NoticeCard } from "@ValenceUI/NoticeCard";
+import type { NoticeTone } from "@ValenceUI/NoticeCard.types";
 
 const SHOWN_FOR_MS = 5000;
 
@@ -27,7 +27,7 @@ type Notice = {
  * @returns The identifier, for updating or dismissing it.
  */
 const show = (tone: NoticeTone, message: string, notice: Notice | undefined): string | number => {
-  const stays = notice?.staysUntilDismissed === true || tone === 'working';
+  const stays = notice?.staysUntilDismissed === true || tone === "working";
   const countdown =
     notice?.countdown === undefined || notice.countdown === false || stays
       ? undefined
@@ -66,7 +66,7 @@ const show = (tone: NoticeTone, message: string, notice: Notice | undefined): st
  * @param notice - A second line, an action, tags, a countdown, or an identifier to update later.
  * @returns The identifier, for updating or dismissing it.
  */
-const say = (message: string, notice?: Notice): string | number => show('info', message, notice);
+const say = (message: string, notice?: Notice): string | number => show("info", message, notice);
 
 /**
  * Tells the viewer that what they asked for worked.
@@ -76,7 +76,7 @@ const say = (message: string, notice?: Notice): string | number => show('info', 
  * @returns The identifier, for updating or dismissing it.
  */
 const worked = (message: string, notice?: Notice): string | number =>
-  show('worked', message, notice);
+  show("worked", message, notice);
 
 /**
  * Tells the viewer that what they asked for did not work, which is the case worth being clearest
@@ -87,7 +87,7 @@ const worked = (message: string, notice?: Notice): string | number =>
  * @returns The identifier, for updating or dismissing it.
  */
 const failed = (message: string, notice?: Notice): string | number =>
-  show('failed', message, notice);
+  show("failed", message, notice);
 
 /**
  * Tells the viewer something is under way and will finish on its own.
@@ -97,7 +97,7 @@ const failed = (message: string, notice?: Notice): string | number =>
  * @returns The identifier, which the caller passes back to say how it went.
  */
 const working = (message: string, notice?: Notice): string | number =>
-  show('working', message, notice);
+  show("working", message, notice);
 
 /**
  * Says something is under way while it runs, then turns the same message into how it went, so
@@ -121,7 +121,7 @@ const during = async <Value>(
   const value = await task;
   const said = outcome(value);
 
-  if ('worked' in said) {
+  if ("worked" in said) {
     worked(said.worked, { id });
   } else {
     failed(said.failed, { id });

@@ -1,5 +1,5 @@
-import type { SongRule, TitleRule } from '@ValenceContracts/schemas/SmartRules';
-import type { RuleDraft } from './SmartDraft';
+import type { SongRule, TitleRule } from "@ValenceContracts/schemas/SmartRules";
+import type { RuleDraft } from "./SmartDraft";
 
 /**
  * A number as a rule's field shows it, empty where there is none.
@@ -7,7 +7,7 @@ import type { RuleDraft } from './SmartDraft';
  * @param value - The number.
  * @returns What the field shows.
  */
-const textOf = (value: number | null): string => (value === null ? '' : String(value));
+const textOf = (value: number | null): string => (value === null ? "" : String(value));
 
 /**
  * A rule as the rule editor holds it while it is being changed.
@@ -17,37 +17,37 @@ const textOf = (value: number | null): string => (value === null ? '' : String(v
  * @returns The rule, ready to edit.
  */
 const draftOfRule = (rule: SongRule | TitleRule, key: string): RuleDraft => {
-  const empty = { key, kind: rule.kind, choice: '', picked: [], first: '', second: '' };
+  const empty = { key, kind: rule.kind, choice: "", picked: [], first: "", second: "" };
 
   switch (rule.kind) {
-    case 'liked':
-    case 'followedArtist':
-      return { ...empty, choice: rule.is ? 'is' : 'isNot' };
-    case 'genre':
-      return { ...empty, choice: rule.isNegated ? 'isNot' : 'is', picked: rule.anyOf };
-    case 'released':
+    case "liked":
+    case "followedArtist":
+      return { ...empty, choice: rule.is ? "is" : "isNot" };
+    case "genre":
+      return { ...empty, choice: rule.isNegated ? "isNot" : "is", picked: rule.anyOf };
+    case "released":
       return { ...empty, first: textOf(rule.from), second: textOf(rule.to) };
-    case 'plays':
+    case "plays":
       return { ...empty, first: textOf(rule.atLeast), second: textOf(rule.atMost) };
-    case 'lastPlayed':
+    case "lastPlayed":
       return {
         ...empty,
-        choice: rule.isNegated ? 'notWithin' : 'within',
+        choice: rule.isNegated ? "notWithin" : "within",
         first: textOf(rule.withinDays),
       };
-    case 'added':
+    case "added":
       return { ...empty, first: textOf(rule.withinDays) };
-    case 'runtime':
+    case "runtime":
       return { ...empty, first: textOf(rule.atLeastMinutes), second: textOf(rule.atMostMinutes) };
-    case 'watched':
+    case "watched":
       return { ...empty, choice: rule.state };
-    case 'rating':
+    case "rating":
       return { ...empty, first: textOf(rule.atLeast) };
-    case 'yourStars':
+    case "yourStars":
       return { ...empty, choice: String(rule.atLeast) };
-    case 'library':
+    case "library":
       return { ...empty, picked: rule.anyOf };
-    case 'ageRating':
+    case "ageRating":
       return { ...empty, first: textOf(rule.atMost) };
   }
 };

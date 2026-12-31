@@ -1,5 +1,5 @@
-import { relative, sep } from 'node:path';
-import { seriesFromPath } from '@ValenceServer/books/seriesFromPath';
+import { relative, sep } from "node:path";
+import { seriesFromPath } from "@ValenceServer/books/seriesFromPath";
 
 /**
  * Who wrote a book, as its folders say where its files do not: the folder its book sits in,
@@ -13,10 +13,10 @@ import { seriesFromPath } from '@ValenceServer/books/seriesFromPath';
 const authorFromPath = (root: string, bookPath: string): string | null => {
   const parts = relative(root, bookPath)
     .split(sep)
-    .filter((part) => part !== '' && part !== '.');
+    .filter((part) => part !== "" && part !== ".");
   const [top] = parts;
 
-  if (top === undefined || top === '..' || parts.length < 2) {
+  if (top === undefined || top === ".." || parts.length < 2) {
     return null;
   }
 

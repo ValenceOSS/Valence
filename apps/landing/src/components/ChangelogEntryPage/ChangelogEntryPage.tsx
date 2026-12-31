@@ -1,15 +1,15 @@
-import { Link } from '@tanstack/react-router';
-import { ArrowLeft as ArrowLeftIcon, ArrowRight as ArrowRightIcon } from '@keyline-icons/react';
-import { Icon } from '@ValenceUI/Icon';
-import { ChangelogPicture } from '@ValenceLanding/components/ChangelogPage/components/ChangelogPicture/ChangelogPicture';
-import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
-import { describeReleaseDate } from '@ValenceLanding/content/changelog/describeReleaseDate';
-import { usePagePathname } from '@ValenceLanding/components/LandingShell/usePagePathname';
-import { PageProblem } from '@ValenceLanding/components/PageProblem/PageProblem';
-import { CHANGELOG } from '@ValenceLanding/content/changelog/CHANGELOG';
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft as ArrowLeftIcon, ArrowRight as ArrowRightIcon } from "@keyline-icons/react";
+import { Icon } from "@ValenceUI/Icon";
+import { ChangelogPicture } from "@ValenceLanding/components/ChangelogPage/components/ChangelogPicture/ChangelogPicture";
+import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
+import { PageBody } from "@ValenceLanding/components/PageBody/PageBody";
+import { describeReleaseDate } from "@ValenceLanding/content/changelog/describeReleaseDate";
+import { usePagePathname } from "@ValenceLanding/components/LandingShell/usePagePathname";
+import { PageProblem } from "@ValenceLanding/components/PageProblem/PageProblem";
+import { CHANGELOG } from "@ValenceLanding/content/changelog/CHANGELOG";
 
-const PREFIX = '/changelog/';
+const PREFIX = "/changelog/";
 
 /**
  * One release on a page of its own: its version, when it shipped, what it is called and what it
@@ -19,7 +19,7 @@ const PREFIX = '/changelog/';
  */
 const ChangelogEntryPage = () => {
   const pathname = usePagePathname();
-  const slug = pathname.slice(PREFIX.length).replace(/\/+$/u, '');
+  const slug = pathname.slice(PREFIX.length).replace(/\/+$/u, "");
   const at = CHANGELOG.findIndex((entry) => entry.slug === slug);
   const entry = CHANGELOG[at];
 
@@ -35,7 +35,7 @@ const ChangelogEntryPage = () => {
       <LandingPageHero
         eyebrow={
           <>
-            {entry.version} &middot;{' '}
+            {entry.version} &middot;{" "}
             <time dateTime={entry.date}>{describeReleaseDate(entry.date)}</time>
           </>
         }
@@ -122,6 +122,6 @@ const ChangelogEntryPage = () => {
   );
 };
 
-ChangelogEntryPage.displayName = 'ChangelogEntryPage';
+ChangelogEntryPage.displayName = "ChangelogEntryPage";
 
 export { ChangelogEntryPage };

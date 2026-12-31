@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { PodcastShow } from '@ValenceContracts/schemas/Podcast';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
+import { z } from "zod";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { PodcastShow } from "@ValenceContracts/schemas/Podcast";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_FOUND = 30;
 
@@ -31,10 +31,10 @@ const ChartSchema = z.object({
       .array(
         z
           .object({
-            id: z.object({ attributes: z.object({ 'im:id': z.string() }) }),
-            'im:name': z.object({ label: z.string() }),
-            'im:artist': z.object({ label: z.string() }).optional(),
-            'im:image': z.array(z.object({ label: z.string() })).catch([]),
+            id: z.object({ attributes: z.object({ "im:id": z.string() }) }),
+            "im:name": z.object({ label: z.string() }),
+            "im:artist": z.object({ label: z.string() }).optional(),
+            "im:image": z.array(z.object({ label: z.string() })).catch([]),
             category: z.object({ attributes: z.object({ label: z.string() }) }).optional(),
           })
           .nullable()
@@ -83,7 +83,7 @@ const searchApplePodcasts = async (web: MusicWeb, term: string): Promise<Podcast
   showsOf(
     await web.json(
       `https://itunes.apple.com/search?${new URLSearchParams({
-        media: 'podcast',
+        media: "podcast",
         term,
         limit: MOST_FOUND.toString(),
       }).toString()}`,
@@ -117,7 +117,7 @@ const readApplePodcastChart = async (
 ): Promise<PodcastShow[]> => {
   const read = ChartSchema.safeParse(
     await web.json(
-      `https://itunes.apple.com/${country.toLowerCase()}/rss/toppodcasts/limit=${CHARTED.toString()}${genre === null ? '' : `/genre=${genre}`}/json`,
+      `https://itunes.apple.com/${country.toLowerCase()}/rss/toppodcasts/limit=${CHARTED.toString()}${genre === null ? "" : `/genre=${genre}`}/json`,
     ),
   );
 
@@ -127,11 +127,11 @@ const readApplePodcastChart = async (
           ? []
           : [
               {
-                key: `itunes:${one.id.attributes['im:id']}`,
-                title: one['im:name'].label,
-                author: one['im:artist']?.label ?? null,
+                key: `itunes:${one.id.attributes["im:id"]}`,
+                title: one["im:name"].label,
+                author: one["im:artist"]?.label ?? null,
                 artworkUrl:
-                  one['im:image'].at(-1)?.label.replace(/\d+x\d+bb/u, '600x600bb') ?? null,
+                  one["im:image"].at(-1)?.label.replace(/\d+x\d+bb/u, "600x600bb") ?? null,
                 feedUrl: null,
                 genre: one.category?.attributes.label ?? null,
                 isFollowed: false,

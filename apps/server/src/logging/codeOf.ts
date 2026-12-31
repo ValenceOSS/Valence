@@ -6,6 +6,6 @@
  * @returns Its code, or null where it has none.
  */
 const codeOf = (error: Error): string | null =>
-  'code' in error && typeof error.code === 'string' ? error.code : null;
+  "code" in error && typeof error.code === "string" ? error.code : null;
 
 export { codeOf };

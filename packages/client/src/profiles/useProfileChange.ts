@@ -1,14 +1,14 @@
-import { useCallback } from 'react';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { chooseLanguageHere } from '@ValenceClient/language/chooseLanguageHere';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { profileQueries } from '@ValenceClient/query/profileQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import type { ViewerProfile } from '@ValenceContracts/schemas/ViewerProfile';
-import { changeWatchingProfile } from './changeWatchingProfile';
-import type { ProfileChange } from './ProfileChange';
+import { useCallback } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { profileQueries } from "@ValenceClient/query/profileQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
+import { changeWatchingProfile } from "./changeWatchingProfile";
+import type { ProfileChange } from "./ProfileChange";
 
-const SAVING = ['profiles', 'watching', 'saving'];
+const SAVING = ["profiles", "watching", "saving"];
 
 /**
  * A way to change the profile watching that shows at once and is kept in the order it was made.
@@ -21,7 +21,7 @@ const useProfileChange = () => {
     mutationKey: SAVING,
     mutationFn: ({ profile, change }: { profile: ViewerProfile; change: ProfileChange }) =>
       changeWatchingProfile(profile, change),
-    scope: { id: SAVING.join('.') },
+    scope: { id: SAVING.join(".") },
   });
 
   return useCallback(

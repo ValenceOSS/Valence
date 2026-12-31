@@ -1,24 +1,24 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { Film, Tv } from '@keyline-icons/react';
-import { describe, expect, it, vi } from 'vitest';
-import { createRef } from 'react';
-import { SidebarGroup } from './SidebarGroup';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { Film, Tv } from "@keyline-icons/react";
+import { describe, expect, it, vi } from "vitest";
+import { createRef } from "react";
+import { SidebarGroup } from "./SidebarGroup";
 
 const groups = [
   {
-    id: 'library',
-    label: 'Library',
+    id: "library",
+    label: "Library",
     foldable: true,
     items: [
-      { value: 'films', label: 'Films', icon: Film },
-      { value: 'shows', label: 'Shows', icon: Tv, count: 3 },
+      { value: "films", label: "Films", icon: Film },
+      { value: "shows", label: "Shows", icon: Tv, count: 3 },
     ],
   },
 ];
 
-describe('SidebarGroup', () => {
-  it('folds its places away', async () => {
+describe("SidebarGroup", () => {
+  it("folds its places away", async () => {
     const [group] = groups;
     if (group === undefined) return;
     render(
@@ -34,13 +34,13 @@ describe('SidebarGroup', () => {
         onPoint={vi.fn()}
       />,
     );
-    const fold = screen.getByRole('button', { name: /Library/u });
-    expect(fold).toHaveAttribute('aria-expanded', 'true');
+    const fold = screen.getByRole("button", { name: /Library/u });
+    expect(fold).toHaveAttribute("aria-expanded", "true");
     await userEvent.click(fold);
-    expect(fold).toHaveAttribute('aria-expanded', 'false');
+    expect(fold).toHaveAttribute("aria-expanded", "false");
   });
 
-  it('says when it is folded or opened', async () => {
+  it("says when it is folded or opened", async () => {
     const [group] = groups;
     if (group === undefined) return;
     const onOpenChange = vi.fn();
@@ -58,7 +58,7 @@ describe('SidebarGroup', () => {
         onPoint={vi.fn()}
       />,
     );
-    await userEvent.click(screen.getByRole('button', { name: /Library/u }));
+    await userEvent.click(screen.getByRole("button", { name: /Library/u }));
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });

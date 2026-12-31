@@ -1,77 +1,77 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Menu as MenuIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { useMatchesMedia } from '@ValenceLabs/core/functions/useMatchesMedia';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import { setMusicPanel, useMusicPanel } from '@ValenceScreens/music/musicPanel';
-import { MusicPanelEdge } from './components/MusicPanelEdge/MusicPanelEdge';
-import { readMusicPanelCollapsed } from '@ValenceScreens/music/musicPanelCollapsed';
-import { useRoomForThePanels } from '@ValenceScreens/music/useRoomForThePanels';
-import { writeMusicView } from '@ValenceClient/music/musicView';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { useReadAheadPlayingArtists } from '@ValenceScreens/music/useReadAheadPlayingArtists';
-import { PodcastsView } from './components/PodcastsView/PodcastsView';
-import { PodcastView } from './components/PodcastView/PodcastView';
-import { PlaylistFolderView } from './components/PlaylistFolderView/PlaylistFolderView';
-import { RadioView } from './components/RadioView/RadioView';
-import { AudiobooksView } from './components/AudiobooksView/AudiobooksView';
-import { AlbumView } from './components/AlbumView/AlbumView';
-import { AlbumsView } from './components/AlbumsView/AlbumsView';
-import { ArtistView } from './components/ArtistView/ArtistView';
-import { ArtistsView } from './components/ArtistsView/ArtistsView';
-import { DevicesPanel } from './components/DevicesPanel/DevicesPanel';
-import { MusicChartView } from './components/MusicChartView/MusicChartView';
-import { LikedView } from './components/LikedView/LikedView';
-import { ListeningPartyPanel } from './components/ListeningPartyPanel/ListeningPartyPanel';
-import { MixView } from './components/MixView/MixView';
-import { LyricsView } from './components/LyricsView/LyricsView';
-import { LyricsPanel } from './components/LyricsPanel/LyricsPanel';
-import { MusicHome } from './components/MusicHome/MusicHome';
-import { MusicLibrary } from './components/MusicLibrary/MusicLibrary';
-import { MusicSidePanel } from './components/MusicSidePanel/MusicSidePanel';
-import { AskableDialog } from '@ValenceScreens/components/AskableDialog/AskableDialog';
-import { isAskedInMusic } from '@ValenceScreens/music/isAskedInMusic';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { useIsWatchingKids } from '@ValenceClient/profiles/useIsWatchingKids';
-import { NotOnAKidsProfile } from '@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile';
-import { placeOfArrival } from '@ValenceScreens/requests/placeOfArrival';
-import { MusicTitledPage } from './components/MusicTitledPage/MusicTitledPage';
-import { MusicVideoDialog } from './components/MusicVideoDialog/MusicVideoDialog';
-import { MusicSearchView } from './components/MusicSearchView/MusicSearchView';
-import { PlaylistView } from './components/PlaylistView/PlaylistView';
-import { SongsView } from '@ValenceScreens/components/MusicPage/components/SongsView/SongsView';
-import { PlaylistsView } from './components/PlaylistsView/PlaylistsView';
-import { QueuePanel } from './components/QueuePanel/QueuePanel';
-import { CoverFlight } from '@ValenceScreens/components/CoverFlight/CoverFlight';
-import { EditorsPlaylistView } from '@ValenceScreens/components/MusicPage/components/EditorsPlaylistView/EditorsPlaylistView';
-import type { MusicView } from '@ValenceClient/music/musicView';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Menu as MenuIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { setMusicPanel, useMusicPanel } from "@ValenceScreens/music/musicPanel";
+import { MusicPanelEdge } from "./components/MusicPanelEdge/MusicPanelEdge";
+import { readMusicPanelCollapsed } from "@ValenceScreens/music/musicPanelCollapsed";
+import { useRoomForThePanels } from "@ValenceScreens/music/useRoomForThePanels";
+import { writeMusicView } from "@ValenceClient/music/musicView";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { useReadAheadPlayingArtists } from "@ValenceScreens/music/useReadAheadPlayingArtists";
+import { PodcastsView } from "./components/PodcastsView/PodcastsView";
+import { PodcastView } from "./components/PodcastView/PodcastView";
+import { PlaylistFolderView } from "./components/PlaylistFolderView/PlaylistFolderView";
+import { RadioView } from "./components/RadioView/RadioView";
+import { AudiobooksView } from "./components/AudiobooksView/AudiobooksView";
+import { AlbumView } from "./components/AlbumView/AlbumView";
+import { AlbumsView } from "./components/AlbumsView/AlbumsView";
+import { ArtistView } from "./components/ArtistView/ArtistView";
+import { ArtistsView } from "./components/ArtistsView/ArtistsView";
+import { DevicesPanel } from "./components/DevicesPanel/DevicesPanel";
+import { MusicChartView } from "./components/MusicChartView/MusicChartView";
+import { LikedView } from "./components/LikedView/LikedView";
+import { ListeningPartyPanel } from "./components/ListeningPartyPanel/ListeningPartyPanel";
+import { MixView } from "./components/MixView/MixView";
+import { LyricsView } from "./components/LyricsView/LyricsView";
+import { LyricsPanel } from "./components/LyricsPanel/LyricsPanel";
+import { MusicHome } from "./components/MusicHome/MusicHome";
+import { MusicLibrary } from "./components/MusicLibrary/MusicLibrary";
+import { MusicSidePanel } from "./components/MusicSidePanel/MusicSidePanel";
+import { AskableDialog } from "@ValenceScreens/components/AskableDialog/AskableDialog";
+import { isAskedInMusic } from "@ValenceScreens/music/isAskedInMusic";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
+import { NotOnAKidsProfile } from "@ValenceScreens/components/NotOnAKidsProfile/NotOnAKidsProfile";
+import { placeOfArrival } from "@ValenceScreens/requests/placeOfArrival";
+import { MusicTitledPage } from "./components/MusicTitledPage/MusicTitledPage";
+import { MusicVideoDialog } from "./components/MusicVideoDialog/MusicVideoDialog";
+import { MusicSearchView } from "./components/MusicSearchView/MusicSearchView";
+import { PlaylistView } from "./components/PlaylistView/PlaylistView";
+import { SongsView } from "@ValenceScreens/components/MusicPage/components/SongsView/SongsView";
+import { PlaylistsView } from "./components/PlaylistsView/PlaylistsView";
+import { QueuePanel } from "./components/QueuePanel/QueuePanel";
+import { CoverFlight } from "@ValenceScreens/components/CoverFlight/CoverFlight";
+import { EditorsPlaylistView } from "@ValenceScreens/components/MusicPage/components/EditorsPlaylistView/EditorsPlaylistView";
+import type { MusicView } from "@ValenceClient/music/musicView";
+import { t } from "@ValenceI18n/t";
 
-const ALL_THREE_FIT_FROM = '(min-width: 80rem)';
+const ALL_THREE_FIT_FROM = "(min-width: 80rem)";
 
-const DEFAULT_PANEL = 'lyrics';
+const DEFAULT_PANEL = "lyrics";
 
-const HAS_A_HEAD: ReadonlySet<MusicView['kind']> = new Set([
-  'album',
-  'artist',
-  'playlist',
-  'liked',
-  'mix',
+const HAS_A_HEAD: ReadonlySet<MusicView["kind"]> = new Set([
+  "album",
+  "artist",
+  "playlist",
+  "liked",
+  "mix",
 ]);
 
 const PANEL_TITLES = {
-  queue: t('common.queue'),
-  lyrics: t('common.lyrics'),
-  devices: t('common.playOnAnotherDevice'),
-  party: t('common.listeningParty'),
+  queue: t("common.queue"),
+  lyrics: t("common.lyrics"),
+  devices: t("common.playOnAnotherDevice"),
+  party: t("common.listeningParty"),
 } as const;
 
 /**
@@ -85,88 +85,88 @@ const PANEL_TITLES = {
 const MusicViewShown = ({ view }: { view: MusicView }) => {
   const isKids = useIsWatchingKids();
 
-  if (isKids && (view.kind === 'podcasts' || view.kind === 'podcast' || view.kind === 'radio')) {
+  if (isKids && (view.kind === "podcasts" || view.kind === "podcast" || view.kind === "radio")) {
     return <NotOnAKidsProfile />;
   }
 
-  if (view.kind === 'album') {
+  if (view.kind === "album") {
     return <AlbumView albumId={view.id} />;
   }
 
-  if (view.kind === 'artist') {
+  if (view.kind === "artist") {
     return <ArtistView artistId={view.id} />;
   }
 
-  if (view.kind === 'playlist') {
+  if (view.kind === "playlist") {
     return (
       <PlaylistView playlistId={view.id} isRequestingMissing={view.isRequestingMissing === true} />
     );
   }
 
-  if (view.kind === 'editors') {
+  if (view.kind === "editors") {
     return <EditorsPlaylistView editorsId={view.id} />;
   }
 
-  if (view.kind === 'podcasts') {
-    return <PodcastsView key={view.chart ?? ''} chart={view.chart ?? null} />;
+  if (view.kind === "podcasts") {
+    return <PodcastsView key={view.chart ?? ""} chart={view.chart ?? null} />;
   }
 
-  if (view.kind === 'podcast') {
+  if (view.kind === "podcast") {
     return <PodcastView showKey={view.id} />;
   }
 
-  if (view.kind === 'folder') {
+  if (view.kind === "folder") {
     return <PlaylistFolderView folderId={view.id} />;
   }
 
-  if (view.kind === 'radio') {
+  if (view.kind === "radio") {
     return <RadioView />;
   }
 
-  if (view.kind === 'audiobooks') {
+  if (view.kind === "audiobooks") {
     return <AudiobooksView />;
   }
 
-  if (view.kind === 'liked') {
+  if (view.kind === "liked") {
     return <LikedView />;
   }
 
-  if (view.kind === 'songs') {
+  if (view.kind === "songs") {
     return <SongsView />;
   }
 
-  if (view.kind === 'chart') {
+  if (view.kind === "chart") {
     return <MusicChartView chart={view.chart} />;
   }
 
-  if (view.kind === 'mix') {
+  if (view.kind === "mix") {
     return <MixView mixId={view.id} isRequestingMissing={view.isRequestingMissing === true} />;
   }
 
-  if (view.kind === 'albums') {
+  if (view.kind === "albums") {
     return <AlbumsView />;
   }
 
-  if (view.kind === 'compilations') {
+  if (view.kind === "compilations") {
     return <AlbumsView onlyCompilations />;
   }
 
-  if (view.kind === 'artists') {
+  if (view.kind === "artists") {
     return <ArtistsView />;
   }
 
-  if (view.kind === 'playlists') {
+  if (view.kind === "playlists") {
     return <PlaylistsView />;
   }
 
-  if (view.kind === 'search') {
+  if (view.kind === "search") {
     return <MusicSearchView query={view.query} />;
   }
 
-  return view.kind === 'lyrics' ? <LyricsView /> : <MusicHome />;
+  return view.kind === "lyrics" ? <LyricsView /> : <MusicHome />;
 };
 
-MusicViewShown.displayName = 'MusicViewShown';
+MusicViewShown.displayName = "MusicViewShown";
 
 /**
  * The music section: the library down the left, the page between it and the column for the words,
@@ -188,9 +188,9 @@ const MusicPage = () => {
   const isWide = useRoomForThePanels();
   const hasRoomForAll = useMatchesMedia(ALL_THREE_FIT_FROM);
   const [isLibraryOpen, setIsLibraryOpen] = useState(false);
-  const viewKey = writeMusicView(view) ?? 'home';
+  const viewKey = writeMusicView(view) ?? "home";
   const page = view;
-  const pageKey = `${viewKey}|${place.asking ?? ''}`;
+  const pageKey = `${viewKey}|${place.asking ?? ""}`;
   const scrollerRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -231,15 +231,15 @@ const MusicPage = () => {
 
   return (
     <main>
-      <h1 className="sr-only">{t('common.music')}</h1>
+      <h1 className="sr-only">{t("common.music")}</h1>
 
       <div className="flex h-[calc(100*var(--app-svh,1svh)-var(--nav-clearance)-var(--music-bar-room,0px))] min-h-[28rem] flex-col transition-[height] duration-300 ease-out motion-reduce:transition-none lg:flex-row lg:px-2 lg:pb-2">
         {isWide ? (
           <aside
             className={cn(
-              'hidden min-h-0 w-[18.5rem] shrink-0 overflow-hidden lg:me-2',
-              'bg-panel lg:rounded-panel lg:border lg:border-line lg:shadow-[var(--shadow-raise)]',
-              panel === null ? 'lg:block' : 'xl:block',
+              "hidden min-h-0 w-[18.5rem] shrink-0 overflow-hidden lg:me-2",
+              "bg-panel lg:rounded-panel lg:border lg:border-line lg:shadow-[var(--shadow-raise)]",
+              panel === null ? "lg:block" : "xl:block",
             )}
           >
             <MusicLibrary />
@@ -254,13 +254,13 @@ const MusicPage = () => {
                 setIsLibraryOpen(true);
               }}
             >
-              {t('common.yourLibrary')}
+              {t("common.yourLibrary")}
             </Button>
           </div>
         )}
 
         <section
-          aria-label={t('common.music')}
+          aria-label={t("common.music")}
           className="relative min-h-0 min-w-0 flex-1 overflow-hidden [container-type:size] [--music-lane:1rem] sm:[--music-lane:1.5rem] bg-panel lg:rounded-panel lg:border lg:border-line lg:shadow-[var(--shadow-raise)]"
         >
           <div
@@ -307,7 +307,7 @@ const MusicPage = () => {
           <CoverFlight />
           {isWide && panel === null ? (
             <MusicPanelEdge
-              label={t('screens.musicPage.openTheSidePanel')}
+              label={t("screens.musicPage.openTheSidePanel")}
               onOpen={() => {
                 setMusicPanel(lastPanel);
               }}
@@ -319,11 +319,11 @@ const MusicPage = () => {
       </div>
 
       <Dialog
-        label={t('common.yourLibrary')}
+        label={t("common.yourLibrary")}
         open={!isWide && isLibraryOpen}
         onOpenChange={setIsLibraryOpen}
         size="sheet"
-        closeLabel={t('common.close')}
+        closeLabel={t("common.close")}
       >
         <DialogContent>
           <MusicLibrary />
@@ -331,7 +331,7 @@ const MusicPage = () => {
       </Dialog>
 
       <Dialog
-        label={panel === null ? t('common.music') : PANEL_TITLES[panel]}
+        label={panel === null ? t("common.music") : PANEL_TITLES[panel]}
         open={!isWide && panel !== null}
         onOpenChange={(open) => {
           if (!open) {
@@ -342,16 +342,16 @@ const MusicPage = () => {
       >
         {panel === null ? null : (
           <>
-            <DialogHeader close closeLabel={t('common.close')}>
+            <DialogHeader close closeLabel={t("common.close")}>
               <DialogTitle>{PANEL_TITLES[panel]}</DialogTitle>
             </DialogHeader>
 
             <DialogContent>
-              {panel === 'queue' ? (
+              {panel === "queue" ? (
                 <QueuePanel />
-              ) : panel === 'lyrics' ? (
+              ) : panel === "lyrics" ? (
                 <LyricsPanel />
-              ) : panel === 'devices' ? (
+              ) : panel === "devices" ? (
                 <DevicesPanel />
               ) : (
                 <ListeningPartyPanel />
@@ -366,6 +366,6 @@ const MusicPage = () => {
   );
 };
 
-MusicPage.displayName = 'MusicPage';
+MusicPage.displayName = "MusicPage";
 
 export { MusicPage };

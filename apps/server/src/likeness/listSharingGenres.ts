@@ -1,12 +1,12 @@
-import { and, desc, isNotNull, isNull, ne, sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { mediaItem } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import { jsonContains } from '@ValenceDatabase/jsonContains';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
+import { and, desc, isNotNull, isNull, ne, sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { mediaItem } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { jsonContains } from "@ValenceDatabase/jsonContains";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type SharingGenres = { id: string; shared: number; rating: number | null };
 
@@ -60,7 +60,7 @@ const listSharingGenres = async (
     })
     .from(mediaItem)
     .where(and(alike, isNull(mediaItem.seriesTitle), ne(mediaItem.id, source.id)))
-    .orderBy(desc(shared), nullsLast(mediaItem.rating, 'desc'), mediaItem.id)
+    .orderBy(desc(shared), nullsLast(mediaItem.rating, "desc"), mediaItem.id)
     .limit(limit);
 
   const mostShared = sql<number>`max(${shared})`.mapWith(Number);
@@ -77,7 +77,7 @@ const listSharingGenres = async (
       ),
     )
     .groupBy(mediaItem.seriesId)
-    .orderBy(desc(mostShared), nullsLast(bestRated, 'desc'), mediaItem.seriesId)
+    .orderBy(desc(mostShared), nullsLast(bestRated, "desc"), mediaItem.seriesId)
     .limit(limit);
 
   return [

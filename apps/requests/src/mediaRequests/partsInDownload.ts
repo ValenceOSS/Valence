@@ -1,10 +1,10 @@
-import { basename, extname } from 'node:path';
-import { booksInDownload } from '@ValenceRequests/mediaRequests/booksInDownload';
-import { findDownloadedFiles } from '@ValenceRequests/mediaRequests/findDownloadedFiles';
-import { isSameBook } from '@ValenceRequests/mediaRequests/isSameBook';
-import { partsOfAudiobook } from '@ValenceRequests/mediaRequests/partsOfAudiobook';
-import { readSoundTags } from '@ValenceRequests/mediaRequests/readSoundTags';
-import type { SoundTags } from '@ValenceRequests/mediaRequests/readSoundTags';
+import { basename, extname } from "node:path";
+import { booksInDownload } from "@ValenceRequests/mediaRequests/booksInDownload";
+import { findDownloadedFiles } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
+import { isSameBook } from "@ValenceRequests/mediaRequests/isSameBook";
+import { partsOfAudiobook } from "@ValenceRequests/mediaRequests/partsOfAudiobook";
+import { readSoundTags } from "@ValenceRequests/mediaRequests/readSoundTags";
+import type { SoundTags } from "@ValenceRequests/mediaRequests/readSoundTags";
 
 /**
  * How many parts an audiobook download holds, and which are missing, from the names of its audio

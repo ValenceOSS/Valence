@@ -1,6 +1,6 @@
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
-import type { ArrFetch } from '@ValenceRequests/arrApps/createArrCaller';
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
+import type { ArrFetch } from "@ValenceRequests/arrApps/createArrCaller";
 
 type FakeArrAsked = { method: string; path: string; query: URLSearchParams; body: JsonValue };
 
@@ -32,8 +32,8 @@ const aFakeArr = (routes: Record<string, FakeArrRoute>) => {
     const route = routes[`${one.method} ${one.path}`];
     const answer =
       route === undefined
-        ? { status: 404, body: { message: 'NotFound' } }
-        : typeof route === 'function'
+        ? { status: 404, body: { message: "NotFound" } }
+        : typeof route === "function"
           ? route(one)
           : route;
 

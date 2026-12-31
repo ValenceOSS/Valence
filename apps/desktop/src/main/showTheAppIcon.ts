@@ -1,7 +1,7 @@
-import { join } from 'node:path';
-import { app, nativeImage, nativeTheme } from 'electron';
-import type { BrowserWindow } from 'electron';
-import { appIconFile } from '@ValenceDesktop/main/appIconFile';
+import { join } from "node:path";
+import { app, nativeImage, nativeTheme } from "electron";
+import type { BrowserWindow } from "electron";
+import { appIconFile } from "@ValenceDesktop/main/appIconFile";
 
 /**
  * Shows Valence on the Windows taskbar with the round icon chosen on this computer, light or dark or
@@ -11,10 +11,10 @@ import { appIconFile } from '@ValenceDesktop/main/appIconFile';
  * @param chosen - The kept choice, or nothing to follow the system.
  */
 const showTheAppIcon = (
-  window: Pick<BrowserWindow, 'isDestroyed' | 'setIcon'> | null,
+  window: Pick<BrowserWindow, "isDestroyed" | "setIcon"> | null,
   chosen: string | null,
 ): void => {
-  if (process.platform !== 'win32' || window === null || window.isDestroyed()) {
+  if (process.platform !== "win32" || window === null || window.isDestroyed()) {
     return;
   }
 

@@ -1,19 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { changeMusicSources } from '@ValenceClient/requests/fetchMusicSources';
-import type { MusicSourceOrder } from '@ValenceContracts/schemas/MusicSources';
-import { useSavesInTurn } from '@ValenceScreens/admin/useSavesInTurn';
-import { MUSIC_SOURCE_NAMES } from './MUSIC_SOURCE_NAMES';
-import { inSourceOrder } from './inSourceOrder';
-import type { MusicSourceRow } from './MusicSourcesList.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { changeMusicSources } from "@ValenceClient/requests/fetchMusicSources";
+import type { MusicSourceOrder } from "@ValenceContracts/schemas/MusicSources";
+import { useSavesInTurn } from "@ValenceScreens/admin/useSavesInTurn";
+import { MUSIC_SOURCE_NAMES } from "./MUSIC_SOURCE_NAMES";
+import { inSourceOrder } from "./inSourceOrder";
+import type { MusicSourceRow } from "./MusicSourcesList.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The columns of a table of the kinds of source: each kind's name.
@@ -23,7 +23,7 @@ import { t } from '@ValenceI18n/t';
  */
 const columnsOf = (heading: string): DataTableColumn<MusicSourceRow>[] => [
   {
-    id: 'name',
+    id: "name",
     header: heading,
     enableSorting: false,
     meta: { fills: true },
@@ -48,9 +48,9 @@ const MusicSourcesList = () => {
   if (sources.isError) {
     return (
       <ErrorState
-        tryAgainLabel={t('common.tryAgain')}
+        tryAgainLabel={t("common.tryAgain")}
         size="compact"
-        title={t('screens.downloadsPanel.musicSourcesList.theMusicSourcesCouldNotBeRead')}
+        title={t("screens.downloadsPanel.musicSourcesList.theMusicSourcesCouldNotBeRead")}
         tryingAgain={sources.isFetching}
         onTryAgain={() => {
           void sources.refetch();
@@ -63,7 +63,7 @@ const MusicSourcesList = () => {
     return (
       <Spinner
         center="area"
-        label={t('screens.downloadsPanel.musicSourcesList.readingTheMusicSources')}
+        label={t("screens.downloadsPanel.musicSourcesList.readingTheMusicSources")}
         size="sm"
       />
     );
@@ -83,15 +83,15 @@ const MusicSourcesList = () => {
     <div className="px-5 pb-2 pt-2">
       <div className="flex flex-col gap-2 border-t border-[var(--surface-line)]">
         <ListRow
-          title={t('screens.downloadsPanel.musicSourcesList.musicSources')}
-          description={t('screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn')}
+          title={t("screens.downloadsPanel.musicSourcesList.musicSources")}
+          description={t("screens.downloadsPanel.musicSourcesList.aSongIsSearchedForInTurn")}
           className="pb-2"
         />
 
         <DataTable
           height="auto"
-          label={t('screens.downloadsPanel.musicSourcesList.songOrder')}
-          columns={columnsOf(t('common.songs2'))}
+          label={t("screens.downloadsPanel.musicSourcesList.songOrder")}
+          columns={columnsOf(t("common.songs2"))}
           rows={rowsOf(kept.songs)}
           getRowId={(row) => row.id}
           getRowName={(row) => MUSIC_SOURCE_NAMES[row.id]()}
@@ -99,7 +99,7 @@ const MusicSourcesList = () => {
             const songs = inSourceOrder(ids, kept.songs, offered);
 
             if (songs !== null) {
-              save({ ...kept, songs }, t('screens.downloadsPanel.musicSourcesList.songOrder'));
+              save({ ...kept, songs }, t("screens.downloadsPanel.musicSourcesList.songOrder"));
             }
           }}
           className="m-0"
@@ -107,19 +107,19 @@ const MusicSourcesList = () => {
 
         <List>
           <ListRow
-            title={t('screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder')}
+            title={t("screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder")}
             description={t(
-              'screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce',
+              "screens.downloadsPanel.musicSourcesList.offEverySourceIsSearchedAtOnce",
             )}
           >
             <Switch
-              label={t('screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder')}
+              label={t("screens.downloadsPanel.musicSourcesList.searchAlbumsInOrder")}
               hideLabel
               checked={kept.albums !== null}
               onCheckedChange={() => {
                 save(
                   { ...kept, albums: kept.albums === null ? [...kept.songs] : null },
-                  t('screens.downloadsPanel.musicSourcesList.albumOrder'),
+                  t("screens.downloadsPanel.musicSourcesList.albumOrder"),
                 );
               }}
             />
@@ -129,8 +129,8 @@ const MusicSourcesList = () => {
         {kept.albums === null ? null : (
           <DataTable
             height="auto"
-            label={t('screens.downloadsPanel.musicSourcesList.albumOrder')}
-            columns={columnsOf(t('common.albums'))}
+            label={t("screens.downloadsPanel.musicSourcesList.albumOrder")}
+            columns={columnsOf(t("common.albums"))}
             rows={rowsOf(kept.albums)}
             getRowId={(row) => row.id}
             getRowName={(row) => MUSIC_SOURCE_NAMES[row.id]()}
@@ -138,7 +138,7 @@ const MusicSourcesList = () => {
               const albums = inSourceOrder(ids, kept.albums ?? kept.songs, offered);
 
               if (albums !== null) {
-                save({ ...kept, albums }, t('screens.downloadsPanel.musicSourcesList.albumOrder'));
+                save({ ...kept, albums }, t("screens.downloadsPanel.musicSourcesList.albumOrder"));
               }
             }}
             className="m-0"
@@ -149,6 +149,6 @@ const MusicSourcesList = () => {
   );
 };
 
-MusicSourcesList.displayName = 'MusicSourcesList';
+MusicSourcesList.displayName = "MusicSourcesList";
 
 export { MusicSourcesList };

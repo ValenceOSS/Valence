@@ -1,30 +1,30 @@
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import type { Variants } from 'motion/react';
-import type { AnimatedIconProps, IconGesture } from './AnimatedIcon.types';
+import { motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import type { Variants } from "motion/react";
+import type { AnimatedIconProps, IconGesture } from "./AnimatedIcon.types";
 
-const ANSWER = { type: 'spring', bounce: 0, duration: 0.25 } as const;
+const ANSWER = { type: "spring", bounce: 0, duration: 0.25 } as const;
 
 const GESTURES: Record<IconGesture, Variants> = {
   spin: {
-    rest: { transform: 'rotate(0deg)', transition: ANSWER },
-    play: { transform: 'rotate(180deg)', transition: ANSWER },
+    rest: { transform: "rotate(0deg)", transition: ANSWER },
+    play: { transform: "rotate(180deg)", transition: ANSWER },
   },
   ring: {
-    rest: { transform: 'rotate(0deg)', transition: ANSWER },
-    play: { transform: 'rotate(-14deg)', transition: ANSWER },
+    rest: { transform: "rotate(0deg)", transition: ANSWER },
+    play: { transform: "rotate(-14deg)", transition: ANSWER },
   },
   tumble: {
-    rest: { transform: 'translateY(0px) rotate(0deg)', transition: ANSWER },
-    play: { transform: 'translateY(-2px) rotate(-10deg)', transition: ANSWER },
+    rest: { transform: "translateY(0px) rotate(0deg)", transition: ANSWER },
+    play: { transform: "translateY(-2px) rotate(-10deg)", transition: ANSWER },
   },
   fill: {
-    rest: { transform: 'scale(1)', transition: ANSWER },
-    play: { transform: 'scale(1.12)', transition: ANSWER },
+    rest: { transform: "scale(1)", transition: ANSWER },
+    play: { transform: "scale(1.12)", transition: ANSWER },
   },
   settle: {
-    rest: { transform: 'translateY(0px)', transition: ANSWER },
-    play: { transform: 'translateY(-2px)', transition: ANSWER },
+    rest: { transform: "translateY(0px)", transition: ANSWER },
+    play: { transform: "translateY(-2px)", transition: ANSWER },
   },
   none: {
     rest: {},
@@ -34,8 +34,8 @@ const GESTURES: Record<IconGesture, Variants> = {
 
 const WIPES: Partial<Record<IconGesture, Variants>> = {
   fill: {
-    rest: { clipPath: 'inset(100% 0% 0% 0%)', transition: ANSWER },
-    play: { clipPath: 'inset(0% 0% 0% 0%)', transition: ANSWER },
+    rest: { clipPath: "inset(100% 0% 0% 0%)", transition: ANSWER },
+    play: { clipPath: "inset(0% 0% 0% 0%)", transition: ANSWER },
   },
 };
 
@@ -67,7 +67,7 @@ const WIPES: Partial<Record<IconGesture, Variants>> = {
  * @param activeIcon - Its filled twin, which the filling gestures reveal over it.
  */
 const AnimatedIcon = ({
-  gesture = 'settle',
+  gesture = "settle",
   isPlaying,
   isStilled = false,
   icon,
@@ -85,12 +85,12 @@ const AnimatedIcon = ({
   return (
     <motion.span
       initial="rest"
-      animate={isPlaying && !isStilled ? 'play' : 'rest'}
+      animate={isPlaying && !isStilled ? "play" : "rest"}
       variants={GESTURES[gesture]}
       {...(settling === undefined ? {} : { transition: settling })}
       className={cn(
-        'relative flex shrink-0 items-center',
-        gesture === 'ring' ? 'origin-top' : 'origin-center',
+        "relative flex shrink-0 items-center",
+        gesture === "ring" ? "origin-top" : "origin-center",
       )}
     >
       {icon}
@@ -109,6 +109,6 @@ const AnimatedIcon = ({
   );
 };
 
-AnimatedIcon.displayName = 'AnimatedIcon';
+AnimatedIcon.displayName = "AnimatedIcon";
 
 export { AnimatedIcon };

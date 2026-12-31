@@ -1,5 +1,5 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import type { NowListening, NowReading } from '@ValenceContracts/schemas/BookRemote';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import type { NowListening, NowReading } from "@ValenceContracts/schemas/BookRemote";
 
 /**
  * Says what this device is doing with a book, which an administrator watching the server sees. It is
@@ -16,9 +16,9 @@ const tellTheServer = async (
 ): Promise<boolean> => {
   try {
     const response = await fetch(path, {
-      method: 'POST',
-      credentials: 'same-origin',
-      headers: { 'content-type': 'application/json' },
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({ clientId: platformInUse().thisClientId(), ...body }),
     });
 
@@ -35,7 +35,7 @@ const tellTheServer = async (
  * @returns Whether it was heard.
  */
 const reportNowListening = (nowListening: NowListening | null): Promise<boolean> =>
-  tellTheServer('/api/books/now-listening', { nowListening });
+  tellTheServer("/api/books/now-listening", { nowListening });
 
 /**
  * Says which book this device has open to read and where in it, or that it has none open.
@@ -44,6 +44,6 @@ const reportNowListening = (nowListening: NowListening | null): Promise<boolean>
  * @returns Whether it was heard.
  */
 const reportNowReading = (nowReading: NowReading | null): Promise<boolean> =>
-  tellTheServer('/api/books/now-reading', { nowReading });
+  tellTheServer("/api/books/now-reading", { nowReading });
 
 export { reportNowListening, reportNowReading };

@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { UpdateCheckSchema } from '@ValenceContracts/schemas/UpdateCheck';
-import type { UpdateCheck } from '@ValenceContracts/schemas/UpdateCheck';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { UpdateCheckSchema } from "@ValenceContracts/schemas/UpdateCheck";
+import type { UpdateCheck } from "@ValenceContracts/schemas/UpdateCheck";
 
 /**
  * Reads whether a newer release of Valence is out.
@@ -10,7 +10,7 @@ import type { UpdateCheck } from '@ValenceContracts/schemas/UpdateCheck';
  */
 const fetchUpdateCheck = (isForced = false): Promise<UpdateCheck> =>
   readFromServer(
-    isForced ? '/api/admin/updates?now=true' : '/api/admin/updates',
+    isForced ? "/api/admin/updates?now=true" : "/api/admin/updates",
     UpdateCheckSchema,
   );
 

@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const RESOURCE_SAMPLE_RANGES = ['24h', '3d', '7d'] as const;
+const RESOURCE_SAMPLE_RANGES = ["24h", "3d", "7d"] as const;
 
 const RESOURCE_SAMPLE_KEPT_FOR_DAYS = 7;
 
@@ -27,15 +27,15 @@ const ResourceSampleHistorySchema = z.object({
 });
 
 const ResourceSampleQuerySchema = z.object({
-  range: ResourceSampleRangeSchema.default('24h'),
+  range: ResourceSampleRangeSchema.default("24h"),
 });
 
 type ResourceSampleRange = z.infer<typeof ResourceSampleRangeSchema>;
 type ResourceSampleRecord = z.infer<typeof ResourceSampleRecordSchema>;
 const RESOURCE_SAMPLE_RANGE_MS: Readonly<Record<ResourceSampleRange, number>> = {
-  '24h': 86_400_000,
-  '3d': 3 * 86_400_000,
-  '7d': 7 * 86_400_000,
+  "24h": 86_400_000,
+  "3d": 3 * 86_400_000,
+  "7d": 7 * 86_400_000,
 };
 
 /**

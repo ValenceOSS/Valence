@@ -1,5 +1,5 @@
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
-import type { Book } from '@ValenceContracts/schemas/Book';
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
+import type { Book } from "@ValenceContracts/schemas/Book";
 
 /**
  * A book for a test about series, in one where it says so.

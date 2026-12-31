@@ -1,6 +1,6 @@
-import type { LibraryReach } from '@ValenceContracts/schemas/LibraryAccess';
-import type { ReactNode } from 'react';
-import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
+import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
+import type { ReactNode } from "react";
+import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
 
 type AgeChoice = { id: string; label: string; detail?: string | undefined };
 

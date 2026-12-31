@@ -1,44 +1,44 @@
-import { useMemo } from 'react';
-import type { KbdProps } from './Kbd.types';
-import { isApple } from './isApple';
-import { keysOf } from './keysOf';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { kbdKeyStyles } from './kbdKeyStyles';
+import { useMemo } from "react";
+import type { KbdProps } from "./Kbd.types";
+import { isApple } from "./isApple";
+import { keysOf } from "./keysOf";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { kbdKeyStyles } from "./kbdKeyStyles";
 
 const NAMES: Readonly<Record<string, string>> = {
-  '⌘': 'Command',
-  '⌃': 'Control',
-  '⌥': 'Option',
-  '⇧': 'Shift',
-  '↵': 'Enter',
-  '⏎': 'Enter',
-  '⌫': 'Backspace',
-  '⌦': 'Delete',
-  '⎋': 'Escape',
-  '⇥': 'Tab',
-  '↑': 'Up arrow',
-  '↓': 'Down arrow',
-  '←': 'Left arrow',
-  '→': 'Right arrow',
-  Ctrl: 'Control',
-  Esc: 'Escape',
+  "⌘": "Command",
+  "⌃": "Control",
+  "⌥": "Option",
+  "⇧": "Shift",
+  "↵": "Enter",
+  "⏎": "Enter",
+  "⌫": "Backspace",
+  "⌦": "Delete",
+  "⎋": "Escape",
+  "⇥": "Tab",
+  "↑": "Up arrow",
+  "↓": "Down arrow",
+  "←": "Left arrow",
+  "→": "Right arrow",
+  Ctrl: "Control",
+  Esc: "Escape",
 };
 
 /** A keyboard shortcut drawn as keys, read aloud by name, with mod showing ⌘ on Apple devices and Ctrl elsewhere. */
 const Kbd = ({
   keys,
-  look = 'cap',
-  variant = 'secondary',
-  tone = 'page',
-  size = 'md',
+  look = "cap",
+  variant = "secondary",
+  tone = "page",
+  size = "md",
   names = NAMES,
   className,
 }: KbdProps) => {
   const apple = useMemo(() => isApple(), []);
-  const shown = keysOf(keys).map((k) => (k === 'mod' ? (apple ? '⌘' : 'Ctrl') : k));
+  const shown = keysOf(keys).map((k) => (k === "mod" ? (apple ? "⌘" : "Ctrl") : k));
   return (
     <kbd
-      className={cn('v-kbd inline-flex shrink-0 align-baseline [font:inherit]', className)}
+      className={cn("v-kbd inline-flex shrink-0 align-baseline [font:inherit]", className)}
       data-look={look}
       data-variant={variant}
       data-tone={tone}
@@ -46,9 +46,9 @@ const Kbd = ({
     >
       <span
         className={cn(
-          'inline-flex items-center gap-[3px]',
-          size === 'sm' && 'gap-[2px]',
-          look === 'plain' && 'gap-[0.12em]',
+          "inline-flex items-center gap-[3px]",
+          size === "sm" && "gap-[2px]",
+          look === "plain" && "gap-[0.12em]",
         )}
         aria-hidden="true"
       >
@@ -72,10 +72,10 @@ const Kbd = ({
           </kbd>
         ))}
       </span>
-      <span className="sr-only">{shown.map((k) => names[k] ?? k).join(' ')}</span>
+      <span className="sr-only">{shown.map((k) => names[k] ?? k).join(" ")}</span>
     </kbd>
   );
 };
-Kbd.displayName = 'Kbd';
+Kbd.displayName = "Kbd";
 
 export { Kbd };

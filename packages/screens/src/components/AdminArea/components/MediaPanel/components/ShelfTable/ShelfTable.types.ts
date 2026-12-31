@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ShelfItem } from '@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types';
+import type { ReactNode } from "react";
+import type { ShelfItem } from "@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types";
 
 type ShelfTableProps = {
   label: string;

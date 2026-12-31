@@ -1,10 +1,10 @@
-import { LibrarySchema } from '@ValenceContracts/schemas/Library';
-import { aJellyfinCaller } from '@ValenceServer/jellyfin/testing/aJellyfinCaller';
-import { aJellyfinDetail } from '@ValenceServer/jellyfin/testing/aJellyfinDetail';
-import { aJellyfinFilm } from '@ValenceServer/jellyfin/testing/aJellyfinFilm';
-import { aJellyfinShow } from '@ValenceServer/jellyfin/testing/aJellyfinShow';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import type { JellyfinBackend } from '@ValenceServer/jellyfin/JellyfinBackend';
+import { LibrarySchema } from "@ValenceContracts/schemas/Library";
+import { aJellyfinCaller } from "@ValenceServer/jellyfin/testing/aJellyfinCaller";
+import { aJellyfinDetail } from "@ValenceServer/jellyfin/testing/aJellyfinDetail";
+import { aJellyfinFilm } from "@ValenceServer/jellyfin/testing/aJellyfinFilm";
+import { aJellyfinShow } from "@ValenceServer/jellyfin/testing/aJellyfinShow";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
+import type { JellyfinBackend } from "@ValenceServer/jellyfin/JellyfinBackend";
 
 type Recorded = {
   progress: { mediaId: string; positionSeconds: number; durationSeconds: number }[];
@@ -37,7 +37,7 @@ const aJellyfinBackend = (change: Partial<JellyfinBackend> = {}) => {
     stopped: [],
     signedOut: 0,
   };
-  const library = (id: string, name: string, kind: 'movies' | 'shows') =>
+  const library = (id: string, name: string, kind: "movies" | "shows") =>
     LibrarySchema.parse({
       id,
       name,
@@ -50,18 +50,18 @@ const aJellyfinBackend = (change: Partial<JellyfinBackend> = {}) => {
     });
 
   const backend: JellyfinBackend = {
-    serverId: () => Promise.resolve('5e4f0e6fc495953351a9155472d8f6e6'),
-    serverName: () => Promise.resolve('Valence'),
+    serverId: () => Promise.resolve("5e4f0e6fc495953351a9155472d8f6e6"),
+    serverName: () => Promise.resolve("Valence"),
     signIn: (asked, origin) =>
       Promise.resolve(
-        asked.password === 'correct'
-          ? { kind: 'signedIn', caller: aJellyfinCaller({ origin }) }
+        asked.password === "correct"
+          ? { kind: "signedIn", caller: aJellyfinCaller({ origin }) }
           : {
-              kind: 'refused',
+              kind: "refused",
               status: 401,
               refusal: {
-                error: 'wrong',
-                code: 'server.jellyfin.thatNameOrPasswordIsWrong',
+                error: "wrong",
+                code: "server.jellyfin.thatNameOrPasswordIsWrong",
                 values: {},
               },
             },
@@ -72,11 +72,11 @@ const aJellyfinBackend = (change: Partial<JellyfinBackend> = {}) => {
       return Promise.resolve();
     },
     callerOf: (token, origin) =>
-      Promise.resolve(token === 's.a-session' ? aJellyfinCaller({ origin }) : null),
+      Promise.resolve(token === "s.a-session" ? aJellyfinCaller({ origin }) : null),
     libraries: () =>
       Promise.resolve([
-        library(film.libraryId, 'Films', 'movies'),
-        library(show.libraryId, 'Shows', 'shows'),
+        library(film.libraryId, "Films", "movies"),
+        library(show.libraryId, "Shows", "shows"),
       ]),
     listItems: (_caller, libraryIds, options) => {
       const items = everything.filter(
@@ -107,7 +107,7 @@ const aJellyfinBackend = (change: Partial<JellyfinBackend> = {}) => {
         mediaId,
         ...report,
         isFinished: report.positionSeconds >= report.durationSeconds * 0.9,
-        updatedAt: '2026-11-14T00:00:00.000Z',
+        updatedAt: "2026-11-14T00:00:00.000Z",
       });
 
       return Promise.resolve(true);
@@ -127,9 +127,9 @@ const aJellyfinBackend = (change: Partial<JellyfinBackend> = {}) => {
       recorded.started.push(mediaId);
 
       return Promise.resolve(
-        asked.deviceProfile.directPlayProfiles.some((one) => one.container === 'mkv')
-          ? { kind: 'direct', sessionId: 'session-1' }
-          : { kind: 'hls', sessionId: 'session-1', ticket: 'aTicket' },
+        asked.deviceProfile.directPlayProfiles.some((one) => one.container === "mkv")
+          ? { kind: "direct", sessionId: "session-1" }
+          : { kind: "hls", sessionId: "session-1", ticket: "aTicket" },
       );
     },
     stopPlayback: (_caller, sessionId) => {
@@ -139,27 +139,27 @@ const aJellyfinBackend = (change: Partial<JellyfinBackend> = {}) => {
     },
     readSessionFile: (_origin, ticket, name) =>
       Promise.resolve(
-        ticket === 'aTicket'
+        ticket === "aTicket"
           ? new Response(`#EXTM3U ${name}`, {
-              headers: { 'content-type': 'application/vnd.apple.mpegurl' },
+              headers: { "content-type": "application/vnd.apple.mpegurl" },
             })
           : new Response(null, { status: 404 }),
       ),
     readDirectFile: () =>
       Promise.resolve(
-        new Response('bytes', {
+        new Response("bytes", {
           status: 206,
-          headers: { 'content-range': 'bytes 0-4/100', 'x-secret': 'kept back' },
+          headers: { "content-range": "bytes 0-4/100", "x-secret": "kept back" },
         }),
       ),
     readArtwork: (name, width) =>
       Promise.resolve(
-        name === 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
-          ? { body: new TextEncoder().encode(`w${width ?? 0}`), contentType: 'image/webp' }
+        name === "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          ? { body: new TextEncoder().encode(`w${width ?? 0}`), contentType: "image/webp" }
           : null,
       ),
     readAvatar: () =>
-      Promise.resolve({ body: new TextEncoder().encode('face'), contentType: 'image/png' }),
+      Promise.resolve({ body: new TextEncoder().encode("face"), contentType: "image/png" }),
     ...change,
   };
 

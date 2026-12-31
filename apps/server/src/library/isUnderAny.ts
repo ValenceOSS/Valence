@@ -1,4 +1,4 @@
-import { sep } from 'node:path';
+import { sep } from "node:path";
 
 /**
  * Whether a path is one of a set, or sits beneath one of them.

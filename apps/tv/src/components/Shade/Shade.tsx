@@ -1,5 +1,5 @@
-import { LinearGradient } from 'expo-linear-gradient';
-import type { ShadeProps } from './Shade.types';
+import { LinearGradient } from "expo-linear-gradient";
+import type { ShadeProps } from "./Shade.types";
 
 /**
  * Darkens part of a picture so what is written over it stays readable, as a gradient that falls
@@ -23,6 +23,6 @@ const Shade = ({ colors, locations, start, end, style }: ShadeProps) => (
   />
 );
 
-Shade.displayName = 'Shade';
+Shade.displayName = "Shade";
 
 export { Shade };

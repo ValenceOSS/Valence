@@ -1,5 +1,5 @@
-import type { Pause } from '@ValenceRequests/indexers/Pause';
-import { restOf } from '@ValenceRequests/indexers/restOf';
+import type { Pause } from "@ValenceRequests/indexers/Pause";
+import { restOf } from "@ValenceRequests/indexers/restOf";
 
 /**
  * How long an indexer rests after a failure. Most failures cost next to nothing, so it takes several

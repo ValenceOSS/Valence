@@ -1,4 +1,4 @@
-import type { ActionSheet } from '@ValenceMobile/platform/showActionSheet';
+import type { ActionSheet } from "@ValenceMobile/platform/showActionSheet";
 
 type Asked = { sheet: ActionSheet; onPicked: (index: number) => void };
 

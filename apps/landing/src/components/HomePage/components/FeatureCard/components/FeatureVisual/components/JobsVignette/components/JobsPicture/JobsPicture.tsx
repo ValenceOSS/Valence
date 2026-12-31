@@ -1,18 +1,18 @@
-import { PanelCard } from '@ValenceUI/PanelCard';
-import { Well } from '@ValenceUI/Well';
-import { JobRunnerRow } from '@ValenceScreens/components/AdminArea/components/JobRunner/components/JobRunnerRow/JobRunnerRow';
-import type { JobDefinition, JobTrigger } from '@ValenceClient/admin/fetchAdmin';
-import { ShowcaseScope } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope';
-import { nothing } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing';
-import { t } from '@ValenceI18n/t';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { JobsPictureProps } from './JobsPicture.types';
+import { PanelCard } from "@ValenceUI/PanelCard";
+import { Well } from "@ValenceUI/Well";
+import { JobRunnerRow } from "@ValenceScreens/components/AdminArea/components/JobRunner/components/JobRunnerRow/JobRunnerRow";
+import type { JobDefinition, JobTrigger } from "@ValenceClient/admin/fetchAdmin";
+import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope";
+import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
+import { t } from "@ValenceI18n/t";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { JobsPictureProps } from "./JobsPicture.types";
 
 const MINUTE = 60_000;
 
 const HOUR = 60 * MINUTE;
 
-const SHOWN_AT = Date.parse('2026-11-09T22:00:50.000Z');
+const SHOWN_AT = Date.parse("2026-11-09T22:00:50.000Z");
 
 type ShowcaseJob = {
   definition: JobDefinition;
@@ -30,13 +30,13 @@ type ShowcaseJob = {
  */
 const aJob = (
   kind: string,
-  label: JobDefinition['label'],
-  description: JobDefinition['description'],
+  label: JobDefinition["label"],
+  description: JobDefinition["description"],
 ): JobDefinition => ({
   kind,
   label,
   description,
-  group: 'library',
+  group: "library",
   needsLibrary: true,
   destructive: false,
   takesParts: false,
@@ -47,34 +47,34 @@ const aJob = (
 const JOBS: ShowcaseJob[] = [
   {
     definition: aJob(
-      'library.scan',
-      toMessage('common.scanForChanges'),
-      toMessage('server.jobs.jobDefinitions.findsNewChangedAndRemovedFiles'),
+      "library.scan",
+      toMessage("common.scanForChanges"),
+      toMessage("server.jobs.jobDefinitions.findsNewChangedAndRemovedFiles"),
     ),
-    triggers: [{ id: 'nightly-scan', trigger: { kind: 'daily', hour: 3, minute: 0 } }],
+    triggers: [{ id: "nightly-scan", trigger: { kind: "daily", hour: 3, minute: 0 } }],
     nextRunIn: 4 * HOUR + 59 * MINUTE,
   },
   {
     definition: aJob(
-      'library.regenerateTrickplay',
-      toMessage('server.jobs.jobDefinitions.generateMissingScrubPreviews'),
-      toMessage('server.jobs.jobDefinitions.rendersSeekBarThumbnailsForItems'),
+      "library.regenerateTrickplay",
+      toMessage("server.jobs.jobDefinitions.generateMissingScrubPreviews"),
+      toMessage("server.jobs.jobDefinitions.rendersSeekBarThumbnailsForItems"),
     ),
-    triggers: [{ id: 'nightly-thumbnails', trigger: { kind: 'daily', hour: 4, minute: 0 } }],
+    triggers: [{ id: "nightly-thumbnails", trigger: { kind: "daily", hour: 4, minute: 0 } }],
     nextRunIn: 5 * HOUR + 59 * MINUTE,
   },
   {
     definition: {
       ...aJob(
-        'maintenance.sweepArtefactCache',
-        toMessage('server.jobs.jobDefinitions.cleanUpCachedPreviews'),
-        toMessage('server.jobs.jobDefinitions.deletesPreviewClipsAndThumbnailsNothing'),
+        "maintenance.sweepArtefactCache",
+        toMessage("server.jobs.jobDefinitions.cleanUpCachedPreviews"),
+        toMessage("server.jobs.jobDefinitions.deletesPreviewClipsAndThumbnailsNothing"),
       ),
-      group: 'housekeeping',
+      group: "housekeeping",
       needsLibrary: false,
     },
     triggers: [
-      { id: 'weekly-sweep', trigger: { kind: 'weekly', dayOfWeek: 0, hour: 5, minute: 0 } },
+      { id: "weekly-sweep", trigger: { kind: "weekly", dayOfWeek: 0, hour: 5, minute: 0 } },
     ],
     nextRunIn: 126 * HOUR + 59 * MINUTE,
   },
@@ -89,7 +89,7 @@ const JOBS: ShowcaseJob[] = [
  */
 const JobsPicture = ({ scan = null, now = SHOWN_AT }: JobsPictureProps) => (
   <ShowcaseScope>
-    <PanelCard title={t('common.jobs')} hasFace={false} className="w-full text-left">
+    <PanelCard title={t("common.jobs")} hasFace={false} className="w-full text-left">
       <Well isFlush>
         <ul className="flex flex-col">
           {JOBS.map((job, index) => (
@@ -114,6 +114,6 @@ const JobsPicture = ({ scan = null, now = SHOWN_AT }: JobsPictureProps) => (
   </ShowcaseScope>
 );
 
-JobsPicture.displayName = 'JobsPicture';
+JobsPicture.displayName = "JobsPicture";
 
 export { JobsPicture };

@@ -1,9 +1,9 @@
-import sharp from 'sharp';
-import { frameRegion } from './frameRegion';
-import { tonedPicture } from './tonedPicture';
-import type { PictureTone } from '@ValenceCore/pictures/PictureTone';
-import type { Crop } from './Crop';
-import type { PhotoFrame } from '@ValenceContracts/schemas/ViewerProfile';
+import sharp from "sharp";
+import { frameRegion } from "./frameRegion";
+import { tonedPicture } from "./tonedPicture";
+import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
+import type { Crop } from "./Crop";
+import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**
  * Cuts the part of an upload its frame chose, in the shape it is shown in, the right way up and no
@@ -42,7 +42,7 @@ const cropPicture = async (
     .resize({
       width: longestEdge,
       height: longestEdge,
-      fit: 'inside',
+      fit: "inside",
       withoutEnlargement: true,
     })
     .webp(isToned ? { lossless: true } : { quality })

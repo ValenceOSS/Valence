@@ -1,4 +1,4 @@
-import type { Account } from '@ValenceContracts/schemas/Account';
+import type { Account } from "@ValenceContracts/schemas/Account";
 
 type AccountFaceProps = {
   account: Account;

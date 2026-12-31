@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const RadarrMovieSchema = z.object({
   id: z.number().int(),

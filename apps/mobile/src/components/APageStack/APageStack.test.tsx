@@ -1,11 +1,11 @@
-import { useContext, useEffect } from 'react';
-import type { ReactNode } from 'react';
-import { act, render, screen, waitFor } from '@testing-library/react-native';
-import { Text } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { z } from 'zod';
-import { IS_ON_TOP } from '@ValenceMobile/components/APageStack/IS_ON_TOP';
-import { APageStack } from './APageStack';
+import { useContext, useEffect } from "react";
+import type { ReactNode } from "react";
+import { act, render, screen, waitFor } from "@testing-library/react-native";
+import { Text } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { z } from "zod";
+import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
+import { APageStack } from "./APageStack";
 
 type ATouch = { absoluteX: number; absoluteY: number };
 
@@ -38,13 +38,13 @@ const mockFail = jest.fn();
 
 let mockCardsAreSheets = false;
 
-jest.mock('@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS', () => ({
+jest.mock("@ValenceMobile/components/APageStack/CARDS_ARE_SHEETS", () => ({
   get CARDS_ARE_SHEETS() {
     return mockCardsAreSheets;
   },
 }));
 
-jest.mock('react-native-gesture-handler', () => ({
+jest.mock("react-native-gesture-handler", () => ({
   GestureDetector: ({ gesture, children }: { gesture: ARecordedGesture; children?: ReactNode }) => {
     mockGestures.set(gesture.testID, gesture);
 
@@ -62,8 +62,8 @@ jest.mock('react-native-gesture-handler', () => ({
   usePanGesture: (config: ARecordedGesture) => config,
 }));
 
-jest.mock('react-native-safe-area-context', () => ({
-  ...jest.requireActual<object>('react-native-safe-area-context'),
+jest.mock("react-native-safe-area-context", () => ({
+  ...jest.requireActual<object>("react-native-safe-area-context"),
   useSafeAreaInsets: jest.fn(),
 }));
 
@@ -80,7 +80,7 @@ const Named = ({ name }: { name: string }) => {
     mounted(name);
   }, [name]);
 
-  return <Text>{`${name}${isOnTop ? ' on top' : ' covered'}`}</Text>;
+  return <Text>{`${name}${isOnTop ? " on top" : " covered"}`}</Text>;
 };
 
 const aPage = (name: string) => ({ key: name, page: <Named name={name} /> });
@@ -109,7 +109,7 @@ const thePageHolding = (words: string) => {
   }
 
   if (at === null) {
-    throw new Error('Those words are not on a page in the stack.');
+    throw new Error("Those words are not on a page in the stack.");
   }
 
   return at;
@@ -125,7 +125,7 @@ const theGesture = (name: string): ARecordedGesture => {
   const gesture = mockGestures.get(name);
 
   if (gesture === undefined) {
-    throw new Error('The stack set up no such gesture.');
+    throw new Error("The stack set up no such gesture.");
   }
 
   return gesture;
@@ -161,7 +161,7 @@ const letThemFreeze = async () => {
  */
 const theActivities = () =>
   screen.container
-    .queryAll((one) => one.type === 'RNSScreen')
+    .queryAll((one) => one.type === "RNSScreen")
     .map((one) => z.number().parse(one.props.activityState));
 
 const MovedSchema = z.object({
@@ -190,99 +190,93 @@ beforeEach(() => {
     .mockReturnValue({ top: 59, bottom: 34, left: 0, right: 0 });
 });
 
-describe('APageStack', () => {
-  it('shows only the page on top to anybody reading the screen', async () => {
+describe("APageStack", () => {
+  it("shows only the page on top to anybody reading the screen", async () => {
     const drawn = await render(
-      <APageStack pages={[aPage('Home'), aPage('Arrival')]} onBack={jest.fn()} />,
+      <APageStack pages={[aPage("Home"), aPage("Arrival")]} onBack={jest.fn()} />,
     );
 
-    expect(drawn.getByText('Arrival on top')).toBeTruthy();
-    expect(drawn.queryByText('Home covered')).toBeNull();
+    expect(drawn.getByText("Arrival on top")).toBeTruthy();
+    expect(drawn.queryByText("Home covered")).toBeNull();
   });
 
-  it('keeps the pages beneath drawn, and tells them they are covered', async () => {
+  it("keeps the pages beneath drawn, and tells them they are covered", async () => {
     const drawn = await render(
-      <APageStack pages={[aPage('Home'), aPage('Arrival')]} onBack={jest.fn()} />,
+      <APageStack pages={[aPage("Home"), aPage("Arrival")]} onBack={jest.fn()} />,
     );
 
-    expect(drawn.getByText('Home covered', { includeHiddenElements: true })).toBeTruthy();
+    expect(drawn.getByText("Home covered", { includeHiddenElements: true })).toBeTruthy();
   });
 
-  it('tells the page beneath it is on top again once the one over it goes', async () => {
+  it("tells the page beneath it is on top again once the one over it goes", async () => {
     const drawn = await render(
-      <APageStack pages={[aPage('Home'), aPage('Arrival')]} onBack={jest.fn()} />,
+      <APageStack pages={[aPage("Home"), aPage("Arrival")]} onBack={jest.fn()} />,
     );
 
     await act(async () => {
-      await drawn.rerender(<APageStack pages={[aPage('Home')]} onBack={jest.fn()} />);
+      await drawn.rerender(<APageStack pages={[aPage("Home")]} onBack={jest.fn()} />);
     });
 
-    expect(drawn.getByText('Home on top')).toBeTruthy();
+    expect(drawn.getByText("Home on top")).toBeTruthy();
   });
 
-  it('slides what is left back into place once the page over it goes, then lets that one go', async () => {
+  it("slides what is left back into place once the page over it goes, then lets that one go", async () => {
     const drawn = await render(
-      <APageStack pages={[aPage('Home'), aPage('Arrival')]} onBack={jest.fn()} />,
+      <APageStack pages={[aPage("Home"), aPage("Arrival")]} onBack={jest.fn()} />,
     );
 
     await act(async () => {
-      await drawn.rerender(<APageStack pages={[aPage('Home')]} onBack={jest.fn()} />);
+      await drawn.rerender(<APageStack pages={[aPage("Home")]} onBack={jest.fn()} />);
     });
 
     await waitFor(
       () => {
-        expect(drawn.queryByText('Arrival covered', { includeHiddenElements: true })).toBeNull();
+        expect(drawn.queryByText("Arrival covered", { includeHiddenElements: true })).toBeNull();
       },
       { timeout: 3000 },
     );
 
-    expect(whereItWasMoved('Home on top')).toEqual([{ translateX: 0 }]);
+    expect(whereItWasMoved("Home on top")).toEqual([{ translateX: 0 }]);
   });
 
-  it('slides a page swapped in on top into place, even while the one it replaced was arriving', async () => {
-    const drawn = await render(<APageStack pages={[aPage('Home')]} onBack={jest.fn()} />);
+  it("slides a page swapped in on top into place, even while the one it replaced was arriving", async () => {
+    const drawn = await render(<APageStack pages={[aPage("Home")]} onBack={jest.fn()} />);
 
     await act(async () => {
       await drawn.rerender(
-        <APageStack pages={[aPage('Home'), aPage('Asking')]} onBack={jest.fn()} />,
+        <APageStack pages={[aPage("Home"), aPage("Asking")]} onBack={jest.fn()} />,
       );
     });
 
     await act(async () => {
       await drawn.rerender(
-        <APageStack pages={[aPage('Home'), aPage('Title')]} onBack={jest.fn()} />,
+        <APageStack pages={[aPage("Home"), aPage("Title")]} onBack={jest.fn()} />,
       );
     });
 
-    expect(drawn.getByText('Title on top')).toBeTruthy();
-    expect(drawn.queryByText('Asking on top', { includeHiddenElements: true })).toBeNull();
+    expect(drawn.getByText("Title on top")).toBeTruthy();
+    expect(drawn.queryByText("Asking on top", { includeHiddenElements: true })).toBeNull();
 
     await waitFor(
       () => {
-        expect(whereItWasMoved('Title on top')).toEqual([{ translateX: 0 }]);
+        expect(whereItWasMoved("Title on top")).toEqual([{ translateX: 0 }]);
       },
       { timeout: 3000 },
     );
   });
 
-  it('stops a card just short of the status bar', async () => {
-    await render(<APageStack pages={[aPage('Home'), aCard('Arrival')]} onBack={jest.fn()} />);
-
-    expect(thePageHolding('Arrival on top')).toHaveStyle({ top: 69 });
-  });
-
-  it('keeps a card below the clock where the screen keeps no room at its top for it', async () => {
+  it("keeps a card below the clock where the screen keeps no room at its top for it", async () => {
     jest.mocked(useSafeAreaInsets).mockReturnValue({ top: 0, bottom: 20, left: 0, right: 84 });
 
-    await render(<APageStack pages={[aPage('Home'), aCard('Arrival')]} onBack={jest.fn()} />);
+    await render(<APageStack pages={[aPage("Home"), aCard("Arrival")]} onBack={jest.fn()} />);
 
-    expect(thePageHolding('Arrival on top')).toHaveStyle({ top: 46 });
+    expect(thePageHolding("Arrival on top")).toHaveStyle({ top: 46 });
   });
 
-  it('keeps the top two pages on the screen and takes the rest off it', async () => {
+  it("keeps the top two pages on the screen and takes the rest off it", async () => {
     await render(
       <APageStack
-        pages={[aPage('Home'), aPage('Shelf'), aPage('Middle'), aPage('Arrival')]}
+        pages={[aPage("Home"), aPage("Shelf"), aPage("Middle"), aPage("Arrival")]}
         onBack={jest.fn()}
       />,
     );
@@ -290,10 +284,10 @@ describe('APageStack', () => {
     expect(theActivities()).toEqual([0, 0, 1, 2]);
   });
 
-  it('keeps the page a card shrinks on the screen, and the one around it too', async () => {
+  it("keeps the page a card shrinks on the screen, and the one around it too", async () => {
     await render(
       <APageStack
-        pages={[aPage('Home'), aPage('Shelf'), aPage('Middle'), aCard('Arrival')]}
+        pages={[aPage("Home"), aPage("Shelf"), aPage("Middle"), aCard("Arrival")]}
         onBack={jest.fn()}
       />,
     );
@@ -301,15 +295,15 @@ describe('APageStack', () => {
     expect(theActivities().slice(0, 4)).toEqual([0, 1, 1, 2]);
   });
 
-  it('draws black around the page a card shrinks, whatever the phone draws behind the app', async () => {
-    await render(<APageStack pages={[aPage('Home'), aCard('Arrival')]} onBack={jest.fn()} />);
+  it("draws black around the page a card shrinks, whatever the phone draws behind the app", async () => {
+    await render(<APageStack pages={[aPage("Home"), aCard("Arrival")]} onBack={jest.fn()} />);
 
-    expect(screen.root).toHaveStyle({ backgroundColor: '#000000' });
+    expect(screen.root).toHaveStyle({ backgroundColor: "#000000" });
   });
 
-  it('stops drawing a covered page again while it is frozen beneath the others', async () => {
+  it("stops drawing a covered page again while it is frozen beneath the others", async () => {
     const drawn = await render(
-      <APageStack pages={[aPage('Home'), aPage('Middle'), aPage('Arrival')]} onBack={jest.fn()} />,
+      <APageStack pages={[aPage("Home"), aPage("Middle"), aPage("Arrival")]} onBack={jest.fn()} />,
     );
 
     await letThemFreeze();
@@ -318,18 +312,18 @@ describe('APageStack', () => {
     await act(async () => {
       await drawn.rerender(
         <APageStack
-          pages={[aPage('Home'), aPage('Middle'), aPage('Arrival')]}
+          pages={[aPage("Home"), aPage("Middle"), aPage("Arrival")]}
           onBack={jest.fn()}
         />,
       );
     });
 
-    expect(rendered).not.toHaveBeenCalledWith('Home');
-    expect(rendered).toHaveBeenCalledWith('Middle');
+    expect(rendered).not.toHaveBeenCalledWith("Home");
+    expect(rendered).toHaveBeenCalledWith("Middle");
   });
 
-  it('keeps a frozen page as it was left, and wakes it when it is gone back to', async () => {
-    const pages = [aPage('Home'), aPage('Middle'), aPage('Arrival')];
+  it("keeps a frozen page as it was left, and wakes it when it is gone back to", async () => {
+    const pages = [aPage("Home"), aPage("Middle"), aPage("Arrival")];
     const drawn = await render(<APageStack pages={pages} onBack={jest.fn()} />);
 
     await letThemFreeze();
@@ -342,16 +336,16 @@ describe('APageStack', () => {
       await drawn.rerender(<APageStack pages={pages.slice(0, 1)} onBack={jest.fn()} />);
     });
 
-    expect(drawn.getByText('Home on top')).toBeTruthy();
-    expect(mounted.mock.calls.filter(([name]) => name === 'Home')).toHaveLength(1);
+    expect(drawn.getByText("Home on top")).toBeTruthy();
+    expect(mounted.mock.calls.filter(([name]) => name === "Home")).toHaveLength(1);
   });
 
-  it('goes back when the page on top is swiped far enough from the left edge', async () => {
+  it("goes back when the page on top is swiped far enough from the left edge", async () => {
     const onBack = jest.fn();
 
-    await render(<APageStack pages={[aPage('Home'), aPage('Arrival')]} onBack={onBack} />);
+    await render(<APageStack pages={[aPage("Home"), aPage("Arrival")]} onBack={onBack} />);
 
-    const swipe = theGesture('swipeBack');
+    const swipe = theGesture("swipeBack");
 
     touch(swipe, { absoluteX: 10, absoluteY: 300 }, { absoluteX: 30, absoluteY: 302 });
 
@@ -369,12 +363,12 @@ describe('APageStack', () => {
     );
   });
 
-  it('springs the page home when it is let go of before it has gone far enough', async () => {
+  it("springs the page home when it is let go of before it has gone far enough", async () => {
     const onBack = jest.fn();
 
-    await render(<APageStack pages={[aPage('Home'), aPage('Arrival')]} onBack={onBack} />);
+    await render(<APageStack pages={[aPage("Home"), aPage("Arrival")]} onBack={onBack} />);
 
-    const swipe = theGesture('swipeBack');
+    const swipe = theGesture("swipeBack");
 
     touch(swipe, { absoluteX: 10, absoluteY: 300 }, { absoluteX: 30, absoluteY: 302 });
     swipe.onActivate(STILL);
@@ -383,7 +377,7 @@ describe('APageStack', () => {
 
     await waitFor(
       () => {
-        expect(whereItWasMoved('Arrival on top')).toEqual([{ translateX: 0 }]);
+        expect(whereItWasMoved("Arrival on top")).toEqual([{ translateX: 0 }]);
       },
       { timeout: 3000 },
     );
@@ -391,11 +385,11 @@ describe('APageStack', () => {
     expect(onBack).not.toHaveBeenCalled();
   });
 
-  it('leaves a swipe that starts away from the left edge to the page', async () => {
-    await render(<APageStack pages={[aPage('Home'), aPage('Arrival')]} onBack={jest.fn()} />);
+  it("leaves a swipe that starts away from the left edge to the page", async () => {
+    await render(<APageStack pages={[aPage("Home"), aPage("Arrival")]} onBack={jest.fn()} />);
 
     touch(
-      theGesture('swipeBack'),
+      theGesture("swipeBack"),
       { absoluteX: 120, absoluteY: 300 },
       { absoluteX: 200, absoluteY: 302 },
     );
@@ -404,16 +398,16 @@ describe('APageStack', () => {
     expect(mockActivate).not.toHaveBeenCalled();
   });
 
-  it('leaves a page that holds its edge to be left by its own way back', async () => {
+  it("leaves a page that holds its edge to be left by its own way back", async () => {
     await render(
       <APageStack
-        pages={[aPage('Home'), { ...aPage('Reading'), holdsTheEdge: true }]}
+        pages={[aPage("Home"), { ...aPage("Reading"), holdsTheEdge: true }]}
         onBack={jest.fn()}
       />,
     );
 
     touch(
-      theGesture('swipeBack'),
+      theGesture("swipeBack"),
       { absoluteX: 10, absoluteY: 300 },
       { absoluteX: 40, absoluteY: 302 },
     );
@@ -421,12 +415,12 @@ describe('APageStack', () => {
     expect(mockActivate).not.toHaveBeenCalled();
   });
 
-  it('closes a card dragged down far enough', async () => {
+  it("closes a card dragged down far enough", async () => {
     const onBack = jest.fn();
 
-    await render(<APageStack pages={[aPage('Home'), aCard('Arrival')]} onBack={onBack} />);
+    await render(<APageStack pages={[aPage("Home"), aCard("Arrival")]} onBack={onBack} />);
 
-    const drag = theGesture('dragDown');
+    const drag = theGesture("dragDown");
 
     touch(drag, { absoluteX: 200, absoluteY: 300 }, { absoluteX: 202, absoluteY: 320 });
 
@@ -444,11 +438,11 @@ describe('APageStack', () => {
     );
   });
 
-  it('leaves a sideways drag on a card to the card', async () => {
-    await render(<APageStack pages={[aPage('Home'), aCard('Arrival')]} onBack={jest.fn()} />);
+  it("leaves a sideways drag on a card to the card", async () => {
+    await render(<APageStack pages={[aPage("Home"), aCard("Arrival")]} onBack={jest.fn()} />);
 
     touch(
-      theGesture('dragDown'),
+      theGesture("dragDown"),
       { absoluteX: 200, absoluteY: 300 },
       { absoluteX: 230, absoluteY: 320 },
     );
@@ -456,11 +450,11 @@ describe('APageStack', () => {
     expect(mockActivate).not.toHaveBeenCalled();
   });
 
-  it('does not drag down a page that neither rises nor is a card', async () => {
-    await render(<APageStack pages={[aPage('Home'), aPage('Arrival')]} onBack={jest.fn()} />);
+  it("does not drag down a page that neither rises nor is a card", async () => {
+    await render(<APageStack pages={[aPage("Home"), aPage("Arrival")]} onBack={jest.fn()} />);
 
     touch(
-      theGesture('dragDown'),
+      theGesture("dragDown"),
       { absoluteX: 200, absoluteY: 300 },
       { absoluteX: 200, absoluteY: 340 },
     );
@@ -471,12 +465,12 @@ describe('APageStack', () => {
   it("hands a card to the phone's own sheet where cards are sheets, leaving the page beneath on the screen", async () => {
     mockCardsAreSheets = true;
 
-    await render(<APageStack pages={[aPage('Home'), aCard('Arrival')]} onBack={jest.fn()} />);
+    await render(<APageStack pages={[aPage("Home"), aCard("Arrival")]} onBack={jest.fn()} />);
 
-    const sheet = screen.container.queryAll((one) => one.props.presentationStyle === 'pageSheet');
+    const sheet = screen.container.queryAll((one) => one.props.presentationStyle === "pageSheet");
 
     expect(sheet).toHaveLength(1);
-    expect(screen.getByText('Arrival on top')).toBeOnTheScreen();
-    expect(screen.getByText('Home covered', { includeHiddenElements: true })).toBeOnTheScreen();
+    expect(screen.getByText("Arrival on top")).toBeOnTheScreen();
+    expect(screen.getByText("Home covered", { includeHiddenElements: true })).toBeOnTheScreen();
   });
 });

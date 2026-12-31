@@ -1,11 +1,11 @@
-import { inArray } from 'drizzle-orm';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { upsert } from '@ValenceDatabase/upsert';
-import { mediaOrigin } from '#dialect/Schema';
-import { RECORDED_SOURCES } from '@ValenceContracts/constants/RECORDED_SOURCES';
-import type { RecordedSource } from '@ValenceContracts/schemas/MediaOrigin';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MediaOriginStore } from '@ValenceServer/origins/MediaOriginStore';
+import { inArray } from "drizzle-orm";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { upsert } from "@ValenceDatabase/upsert";
+import { mediaOrigin } from "#dialect/Schema";
+import { RECORDED_SOURCES } from "@ValenceContracts/constants/RECORDED_SOURCES";
+import type { RecordedSource } from "@ValenceContracts/schemas/MediaOrigin";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MediaOriginStore } from "@ValenceServer/origins/MediaOriginStore";
 
 const MOST_AT_ONCE = 500;
 

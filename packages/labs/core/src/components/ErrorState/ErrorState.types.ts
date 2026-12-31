@@ -1,5 +1,5 @@
-import type { EmptyStateAction } from '@ValenceLabs/core/components/EmptyState/EmptyState.types';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { EmptyStateAction } from "@ValenceLabs/core/components/EmptyState/EmptyState.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type ErrorStateProps = {
   title: string;
@@ -12,7 +12,7 @@ type ErrorStateProps = {
   tryAgainIcon?: Glyph | undefined;
   quiet?: boolean | undefined;
   icon?: Glyph | undefined;
-  size?: 'compact' | 'section' | 'page' | undefined;
+  size?: "compact" | "section" | "page" | undefined;
   className?: string | undefined;
 };
 

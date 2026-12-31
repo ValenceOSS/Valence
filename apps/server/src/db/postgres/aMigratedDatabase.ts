@@ -1,11 +1,11 @@
-import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { drizzle } from 'drizzle-orm/pglite';
-import { z } from 'zod';
-import { aPreparedPGlite } from '@ValenceDatabase/postgres/aPreparedPGlite';
-import { authSchema, valenceSchema } from '@ValenceServer/db/postgres/Schema';
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { drizzle } from "drizzle-orm/pglite";
+import { z } from "zod";
+import { aPreparedPGlite } from "@ValenceDatabase/postgres/aPreparedPGlite";
+import { authSchema, valenceSchema } from "@ValenceServer/db/postgres/Schema";
 
-const MIGRATIONS = fileURLToPath(new URL('../../../drizzle/postgres/', import.meta.url));
+const MIGRATIONS = fileURLToPath(new URL("../../../drizzle/postgres/", import.meta.url));
 
 const JournalSchema = z.object({ entries: z.array(z.object({ tag: z.string() })) });
 
@@ -18,12 +18,12 @@ const JournalSchema = z.object({ entries: z.array(z.object({ tag: z.string() }))
  */
 const aMigratedDatabase = async () => {
   const journal = JournalSchema.parse(
-    JSON.parse(await readFile(`${MIGRATIONS}meta/_journal.json`, 'utf8')),
+    JSON.parse(await readFile(`${MIGRATIONS}meta/_journal.json`, "utf8")),
   );
   const migrations = await Promise.all(
-    journal.entries.map(({ tag }) => readFile(`${MIGRATIONS}${tag}.sql`, 'utf8')),
+    journal.entries.map(({ tag }) => readFile(`${MIGRATIONS}${tag}.sql`, "utf8")),
   );
-  const client = await aPreparedPGlite('server', migrations.join('\n'), async (empty) => {
+  const client = await aPreparedPGlite("server", migrations.join("\n"), async (empty) => {
     for (const sql of migrations) {
       await empty.exec(sql);
     }

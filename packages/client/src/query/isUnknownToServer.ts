@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { z } from "zod";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
-const UNKNOWN_ADDRESS = 'error.common.thisServerDoesNotHaveThatAddress';
+const UNKNOWN_ADDRESS = "error.common.thisServerDoesNotHaveThatAddress";
 
 const NOT_FOUND = 404;
 

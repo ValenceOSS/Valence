@@ -1,10 +1,10 @@
-import { act, render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ScanFollower } from './ScanFollower';
+import { act, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ScanFollower } from "./ScanFollower";
 
 type Scan = {
   jobId: string;
-  state: 'queued' | 'running' | 'completed' | 'failed' | 'unknown';
+  state: "queued" | "running" | "completed" | "failed" | "unknown";
   phase: { code: string | null; message: string; values: Record<string, string> } | null;
   processed: number | null;
   total: number | null;
@@ -13,7 +13,7 @@ type Scan = {
 
 const readScanState = vi.fn<(jobId: string) => Promise<Scan>>();
 
-vi.mock('@ValenceClient/library/fetchLibrary', () => ({
+vi.mock("@ValenceClient/library/fetchLibrary", () => ({
   readScanState: (jobId: string) => readScanState(jobId),
 }));
 
@@ -35,22 +35,22 @@ const aSecondPasses = async () => {
   });
 };
 
-describe('ScanFollower', () => {
-  it('follows a scan live until it finishes, then says so once', async () => {
+describe("ScanFollower", () => {
+  it("follows a scan live until it finishes, then says so once", async () => {
     const onSettled = vi.fn();
 
     readScanState
       .mockResolvedValueOnce({
-        jobId: 'j',
-        state: 'running',
-        phase: { code: null, message: 'Loading files', values: {} },
+        jobId: "j",
+        state: "running",
+        phase: { code: null, message: "Loading files", values: {} },
         processed: 5,
         total: 10,
         item: null,
       })
       .mockResolvedValue({
-        jobId: 'j',
-        state: 'completed',
+        jobId: "j",
+        state: "completed",
         phase: null,
         processed: 10,
         total: 10,
@@ -59,25 +59,25 @@ describe('ScanFollower', () => {
 
     render(<ScanFollower jobId="j" name="Films" onSettled={onSettled} />);
 
-    expect(screen.getByText('Queued')).toBeVisible();
+    expect(screen.getByText("Queued")).toBeVisible();
 
     await aSecondPasses();
 
-    expect(screen.getByText('Loading files')).toBeVisible();
+    expect(screen.getByText("Loading files")).toBeVisible();
 
     await aSecondPasses();
     await aSecondPasses();
 
-    expect(screen.getByText('Scanned')).toBeVisible();
-    expect(screen.getByLabelText('Scanning Films')).toBeInTheDocument();
-    expect(onSettled).toHaveBeenCalledWith('j');
+    expect(screen.getByText("Scanned")).toBeVisible();
+    expect(screen.getByLabelText("Scanning Films")).toBeInTheDocument();
+    expect(onSettled).toHaveBeenCalledWith("j");
     expect(readScanState).toHaveBeenCalledTimes(2);
   });
 
-  it('says when a scan failed', async () => {
+  it("says when a scan failed", async () => {
     readScanState.mockResolvedValue({
-      jobId: 'j',
-      state: 'failed',
+      jobId: "j",
+      state: "failed",
       phase: null,
       processed: null,
       total: null,
@@ -87,19 +87,19 @@ describe('ScanFollower', () => {
 
     await aSecondPasses();
 
-    expect(screen.getByText('The scan failed')).toBeVisible();
+    expect(screen.getByText("The scan failed")).toBeVisible();
   });
 
-  it('stops asking while the page is hidden, and asks again once it is shown', async () => {
+  it("stops asking while the page is hidden, and asks again once it is shown", async () => {
     readScanState.mockResolvedValue({
-      jobId: 'j',
-      state: 'running',
+      jobId: "j",
+      state: "running",
       phase: null,
       processed: 1,
       total: 10,
       item: null,
     });
-    const shows = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    const shows = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
 
     render(<ScanFollower jobId="j" name="Films" onSettled={vi.fn()} />);
     await aSecondPasses();
@@ -107,13 +107,13 @@ describe('ScanFollower', () => {
 
     expect(readScanState).not.toHaveBeenCalled();
 
-    shows.mockReturnValue('visible');
+    shows.mockReturnValue("visible");
     act(() => {
-      document.dispatchEvent(new Event('visibilitychange'));
+      document.dispatchEvent(new Event("visibilitychange"));
     });
     await aSecondPasses();
 
-    expect(readScanState).toHaveBeenCalledWith('j');
+    expect(readScanState).toHaveBeenCalledWith("j");
 
     shows.mockRestore();
   });

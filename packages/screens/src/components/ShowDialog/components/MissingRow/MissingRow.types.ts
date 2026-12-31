@@ -1,5 +1,5 @@
-import type { EpisodeOnTheWay } from '@ValenceContracts/schemas/CatalogueTitle';
-import type { CastMember } from '@ValenceScreens/components/CastGrid/CastGrid.types';
+import type { EpisodeOnTheWay } from "@ValenceContracts/schemas/CatalogueTitle";
+import type { CastMember } from "@ValenceScreens/components/CastGrid/CastGrid.types";
 
 type MissingRowProps = {
   showTitle: string;
@@ -14,7 +14,7 @@ type MissingRowProps = {
   genres?: readonly string[];
   onOpenPerson?: (member: CastMember) => void;
   onRequest?: () => void;
-  onTheWay?: EpisodeOnTheWay['state'] | null;
+  onTheWay?: EpisodeOnTheWay["state"] | null;
 };
 
 export type { MissingRowProps };

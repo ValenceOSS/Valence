@@ -1,10 +1,10 @@
-import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import { BookRow } from '@ValenceScreens/components/BookRow/BookRow';
-import { stillListening } from '@ValenceClient/books/stillListening';
-import type { ContinueListeningProps } from './ContinueListening.types';
-import { t } from '@ValenceI18n/t';
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
+import { stillListening } from "@ValenceClient/books/stillListening";
+import type { ContinueListeningProps } from "./ContinueListening.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The audiobooks somebody is partway through, most recently heard first, each saying the chapter
@@ -36,7 +36,7 @@ const ContinueListening = ({ onOpen }: ContinueListeningProps) => {
 
   return (
     <BookRow
-      title={t('common.continueListening')}
+      title={t("common.continueListening")}
       books={unfinished.map(({ book }) => book)}
       progress={progress}
       onOpen={onOpen}
@@ -45,6 +45,6 @@ const ContinueListening = ({ onOpen }: ContinueListeningProps) => {
   );
 };
 
-ContinueListening.displayName = 'ContinueListening';
+ContinueListening.displayName = "ContinueListening";
 
 export { ContinueListening };

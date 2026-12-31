@@ -1,8 +1,8 @@
-import { releasesAddress } from '@ValenceServer/requests/musicBrainz/releasesAddress';
-import { MusicBrainzReleasePageSchema } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleasePageSchema';
-import type { MusicBrainzRelease } from '@ValenceServer/requests/musicBrainz/MusicBrainzReleasePageSchema';
-import type { MusicWeb } from '@ValenceServer/music/web/createMusicWeb';
-import type { AlbumTrack } from '@ValenceContracts/schemas/MediaRequest';
+import { releasesAddress } from "@ValenceServer/requests/musicBrainz/releasesAddress";
+import { MusicBrainzReleasePageSchema } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleasePageSchema";
+import type { MusicBrainzRelease } from "@ValenceServer/requests/musicBrainz/MusicBrainzReleasePageSchema";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { AlbumTrack } from "@ValenceContracts/schemas/MediaRequest";
 
 type Tracklist = {
   trackCount: number;
@@ -75,13 +75,13 @@ const readTracklists = async (
 
     for (const release of read.data.releases) {
       const group =
-        release?.['release-group']?.id ?? ('releaseGroup' in of ? of.releaseGroup : null);
+        release?.["release-group"]?.id ?? ("releaseGroup" in of ? of.releaseGroup : null);
 
       if (release === null || group === null) {
         continue;
       }
 
-      const trackCount = release.media.reduce((sum, medium) => sum + medium['track-count'], 0);
+      const trackCount = release.media.reduce((sum, medium) => sum + medium["track-count"], 0);
       const known = longest.get(group);
       const pressed = editions.get(group) ?? new Map<number, Edition>();
       const edition = pressed.get(trackCount);
@@ -119,7 +119,7 @@ const readTracklists = async (
       }
     }
 
-    if ((page + 1) * RELEASES_PER_PAGE >= read.data['release-count']) {
+    if ((page + 1) * RELEASES_PER_PAGE >= read.data["release-count"]) {
       break;
     }
   }

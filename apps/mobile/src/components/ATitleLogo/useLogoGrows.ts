@@ -1,4 +1,4 @@
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 const ON_A_TABLET = 1.8;
 

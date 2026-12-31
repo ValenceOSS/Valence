@@ -1,8 +1,8 @@
-import { readdir, rmdir, stat, unlink } from 'node:fs/promises';
-import { join } from 'node:path';
-import { AUDIO_FILE_EXTENSIONS } from '@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS';
-import { BOOK_FILE_FORMATS } from '@ValenceContracts/constants/BOOK_FILE_FORMATS';
-import { extensionOf } from '@ValenceRequests/mediaRequests/extensionOf';
+import { readdir, rmdir, stat, unlink } from "node:fs/promises";
+import { join } from "node:path";
+import { AUDIO_FILE_EXTENSIONS } from "@ValenceContracts/constants/AUDIO_FILE_EXTENSIONS";
+import { BOOK_FILE_FORMATS } from "@ValenceContracts/constants/BOOK_FILE_FORMATS";
+import { extensionOf } from "@ValenceRequests/mediaRequests/extensionOf";
 
 const SIDE_FILES = /^(cover\.[a-z]+|metadata\.opf|.+\.lrc)$/iu;
 

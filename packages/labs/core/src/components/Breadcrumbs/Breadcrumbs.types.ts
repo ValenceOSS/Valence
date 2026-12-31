@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type Crumb = {
   value: string;
@@ -13,7 +13,7 @@ type BreadcrumbsProps = {
   label: string;
   crumbs: readonly Crumb[];
   onNavigate?: ((value: string) => void) | undefined;
-  size?: 'xs' | 'sm' | undefined;
+  size?: "xs" | "sm" | undefined;
   most?: number | undefined;
   moreLabel?: string | undefined;
   start?: ReactNode | undefined;

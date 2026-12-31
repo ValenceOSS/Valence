@@ -1,6 +1,6 @@
-import { z } from 'zod';
+import { z } from "zod";
 
-const BOOK_STANDINGS = ['finished', 'paused', 'dismissed'] as const;
+const BOOK_STANDINGS = ["finished", "paused", "dismissed"] as const;
 
 const BOOK_STANDING_NOTE_MOST = 500;
 

@@ -1,15 +1,15 @@
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
-import { describeShowStatus } from '@ValenceClient/library/describeShowStatus';
-import type { ShowStatusTone } from '@ValenceClient/library/describeShowStatus';
-import type { ShowStatusBadgeProps } from './ShowStatusBadge.types';
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import { describeShowStatus } from "@ValenceClient/library/describeShowStatus";
+import type { ShowStatusTone } from "@ValenceClient/library/describeShowStatus";
+import type { ShowStatusBadgeProps } from "./ShowStatusBadge.types";
 
 const TONES: Readonly<Record<ShowStatusTone, BadgeTone>> = {
-  success: 'success',
-  busy: 'working',
-  accent: 'accent',
-  quiet: 'ended',
-  danger: 'error',
+  success: "success",
+  busy: "working",
+  accent: "accent",
+  quiet: "ended",
+  danger: "error",
 };
 
 /**
@@ -23,12 +23,12 @@ const ShowStatusBadge = ({ status, className }: ShowStatusBadgeProps) => {
   const look = describeShowStatus(status);
 
   return (
-    <Badge tone={look === null ? 'quiet' : TONES[look.tone]} soft className={className}>
+    <Badge tone={look === null ? "quiet" : TONES[look.tone]} soft className={className}>
       {look?.label ?? status}
     </Badge>
   );
 };
 
-ShowStatusBadge.displayName = 'ShowStatusBadge';
+ShowStatusBadge.displayName = "ShowStatusBadge";
 
 export { ShowStatusBadge };

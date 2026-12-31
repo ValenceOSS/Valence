@@ -1,5 +1,5 @@
-import type { Page } from 'mupdf';
-import type { PdfLine, PdfPageText } from './PdfText';
+import type { Page } from "mupdf";
+import type { PdfLine, PdfPageText } from "./PdfText";
 
 /**
  * Reads the words on one page of a PDF as its blocks of lines, each line with how large and how
@@ -23,7 +23,7 @@ const readPdfPageText = (page: Page): PdfPageText => {
     right: number;
   } | null = null;
 
-  page.toStructuredText('preserve-whitespace').walk({
+  page.toStructuredText("preserve-whitespace").walk({
     beginTextBlock: () => {
       block = [];
     },
@@ -52,10 +52,10 @@ const readPdfPageText = (page: Page): PdfPageText => {
     },
     endLine: () => {
       if (line !== null && block !== null) {
-        const text = line.chars.join('').replace(/\s+/gu, ' ').trim();
+        const text = line.chars.join("").replace(/\s+/gu, " ").trim();
         const sizes = [...line.sizes].sort((a, b) => a - b);
 
-        if (text !== '') {
+        if (text !== "") {
           block.push({
             text,
             size: sizes[Math.floor(sizes.length / 2)] ?? 0,

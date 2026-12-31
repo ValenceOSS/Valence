@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { LibraryKindSchema } from './Library';
+import { z } from "zod";
+import { LibraryKindSchema } from "./Library";
 
 const ProfileLibrarySchema = z.object({
   id: z.string(),

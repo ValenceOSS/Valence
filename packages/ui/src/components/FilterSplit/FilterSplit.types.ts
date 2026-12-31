@@ -1,5 +1,5 @@
-import type { FilterGroup } from '@ValenceUI/FilterMenu.types';
-import type { ScopedChoice } from '@ValenceUI/ScopedField.types';
+import type { FilterGroup } from "@ValenceUI/FilterMenu.types";
+import type { ScopedChoice } from "@ValenceUI/ScopedField.types";
 
 type FilterSplitProps = {
   label: string;

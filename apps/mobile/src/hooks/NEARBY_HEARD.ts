@@ -1,4 +1,4 @@
-import type { NearbyValence } from '@ValenceContracts/schemas/NearbyValence';
+import type { NearbyValence } from "@ValenceContracts/schemas/NearbyValence";
 
 const NEARBY_HEARD = new Map<string, NearbyValence>();
 

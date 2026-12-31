@@ -1,12 +1,12 @@
-import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
-import { useSurprise } from './useSurprise';
-import type { Surprise } from '@ValenceClient/library/pickAnything.types';
+import { act, renderHook } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { useSurprise } from "./useSurprise";
+import type { Surprise } from "@ValenceClient/library/pickAnything.types";
 
-const A_SHOW: Surprise = { kind: 'show', showId: 'show-1' };
+const A_SHOW: Surprise = { kind: "show", showId: "show-1" };
 
-describe('useSurprise', () => {
-  it('hands over what was chosen', async () => {
+describe("useSurprise", () => {
+  it("hands over what was chosen", async () => {
     const onFound = vi.fn();
     const { result } = renderHook(() => useSurprise(() => Promise.resolve(A_SHOW), onFound));
 
@@ -18,7 +18,7 @@ describe('useSurprise', () => {
     expect(onFound).toHaveBeenCalledWith(A_SHOW);
   });
 
-  it('chooses one thing at a time however fast it is asked', async () => {
+  it("chooses one thing at a time however fast it is asked", async () => {
     let finish: (found: Surprise | null) => void = () => undefined;
     const pick = vi.fn(
       () =>
@@ -45,7 +45,7 @@ describe('useSurprise', () => {
     expect(onFound).toHaveBeenCalledTimes(1);
   });
 
-  it('chooses again once the last choice has been made', async () => {
+  it("chooses again once the last choice has been made", async () => {
     const pick = vi.fn(() => Promise.resolve(A_SHOW));
     const { result } = renderHook(() => useSurprise(pick, vi.fn()));
 
@@ -61,7 +61,7 @@ describe('useSurprise', () => {
     expect(pick).toHaveBeenCalledTimes(2);
   });
 
-  it('says nothing when there was nothing to choose', async () => {
+  it("says nothing when there was nothing to choose", async () => {
     const onFound = vi.fn();
     const { result } = renderHook(() => useSurprise(() => Promise.resolve(null), onFound));
 

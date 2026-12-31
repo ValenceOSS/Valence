@@ -1,31 +1,31 @@
-import { useState } from 'react';
-import { Bell as BellIcon, Bin, CircleCheck } from '@keyline-icons/react/fill';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { FeedRow } from '@ValenceLabs/core/components/FeedRow/FeedRow';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { Tab } from '@ValenceLabs/core/components/Tab/Tab';
-import { TabList } from '@ValenceLabs/core/components/TabList/TabList';
-import { Tabs } from '@ValenceLabs/core/components/Tabs/Tabs';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { translateMessage } from '@ValenceI18n/translateMessage';
-import { t } from '@ValenceI18n/t';
-import { PanelCardAction } from '@ValenceScreens/components/PanelCardAction/PanelCardAction';
-import { groupByDay } from '@ValenceScreens/components/NotificationBell/groupByDay';
-import type { NotificationDay } from '@ValenceScreens/components/NotificationBell/groupByDay';
-import { NotificationPicture } from '@ValenceScreens/components/NotificationBell/components/NotificationList/components/NotificationPicture/NotificationPicture';
-import { describeSince } from '@ValenceScreens/components/AdminArea/describeSince';
-import { useTicking } from '@ValenceScreens/clock/useTicking';
-import { A_CAPTION_AGES_EVERY } from '@ValenceScreens/clock/A_CAPTION_AGES_EVERY';
-import type { NotificationListProps } from './NotificationList.types';
+import { useState } from "react";
+import { Bell as BellIcon, Bin, CircleCheck } from "@keyline-icons/react/fill";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { FeedRow } from "@ValenceLabs/core/components/FeedRow/FeedRow";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { Tab } from "@ValenceLabs/core/components/Tab/Tab";
+import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
+import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { translateMessage } from "@ValenceI18n/translateMessage";
+import { t } from "@ValenceI18n/t";
+import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
+import { groupByDay } from "@ValenceScreens/components/NotificationBell/groupByDay";
+import type { NotificationDay } from "@ValenceScreens/components/NotificationBell/groupByDay";
+import { NotificationPicture } from "@ValenceScreens/components/NotificationBell/components/NotificationList/components/NotificationPicture/NotificationPicture";
+import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
+import { useTicking } from "@ValenceScreens/clock/useTicking";
+import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
+import type { NotificationListProps } from "./NotificationList.types";
 
 const DAY_NAMES: Record<NotificationDay, string> = {
-  today: t('common.today'),
-  yesterday: t('client.history.describeWhen.yesterday'),
-  earlier: t('screens.collectionDialog.earlier'),
+  today: t("common.today"),
+  yesterday: t("client.history.describeWhen.yesterday"),
+  earlier: t("screens.collectionDialog.earlier"),
 };
 
 /**
@@ -54,20 +54,20 @@ const NotificationList = ({
   isPage = false,
 }: NotificationListProps) => {
   const now = useTicking(A_CAPTION_AGES_EVERY);
-  const [showing, setShowing] = useState('all');
+  const [showing, setShowing] = useState("all");
   const shown =
-    showing === 'unread' ? notifications.filter((one) => one.readAt === null) : notifications;
+    showing === "unread" ? notifications.filter((one) => one.readAt === null) : notifications;
 
   return (
     <Tabs value={showing} onValueChange={setShowing}>
       <Card
-        {...(isPage ? {} : { title: t('common.notifications') })}
+        {...(isPage ? {} : { title: t("common.notifications") })}
         padding="none"
-        {...(isPage ? {} : { look: 'plain' as const })}
+        {...(isPage ? {} : { look: "plain" as const })}
         tabs={
-          <TabList label={t('common.notifications')} look="underline" size="sm">
-            <Tab value="all">{t('common.all')}</Tab>
-            <Tab value="unread">{t('screens.notificationBell.unread')}</Tab>
+          <TabList label={t("common.notifications")} look="underline" size="sm">
+            <Tab value="all">{t("common.all")}</Tab>
+            <Tab value="unread">{t("screens.notificationBell.unread")}</Tab>
           </TabList>
         }
         {...(unread === 0 && notifications.length === 0
@@ -77,13 +77,13 @@ const NotificationList = ({
                 <>
                   {unread === 0 ? null : (
                     <PanelCardAction icon={CircleCheck} onClick={onReadAll}>
-                      {t('common.markAllRead')}
+                      {t("common.markAllRead")}
                     </PanelCardAction>
                   )}
 
                   {notifications.length === 0 ? null : (
                     <PanelCardAction icon={Bin} onClick={onClearAll}>
-                      {t('common.clearAll')}
+                      {t("common.clearAll")}
                     </PanelCardAction>
                   )}
                 </>
@@ -94,14 +94,14 @@ const NotificationList = ({
           <EmptyState
             icon={BellIcon}
             title={
-              showing === 'unread'
-                ? t('screens.notificationBell.everythingHasBeenRead')
-                : t('screens.notificationBell.nothingYetNewFilmsAndEpisodes')
+              showing === "unread"
+                ? t("screens.notificationBell.everythingHasBeenRead")
+                : t("screens.notificationBell.nothingYetNewFilmsAndEpisodes")
             }
             size="compact"
           />
         ) : (
-          <div className={cn('flex flex-col p-1.5', isPage ? '' : 'max-h-96 overflow-y-auto')}>
+          <div className={cn("flex flex-col p-1.5", isPage ? "" : "max-h-96 overflow-y-auto")}>
             {groupByDay(shown, now).map((group) => (
               <section key={group.day} aria-label={DAY_NAMES[group.day]}>
                 <ListHeading>{DAY_NAMES[group.day]}</ListHeading>
@@ -120,7 +120,7 @@ const NotificationList = ({
                           />
                         }
                         unread={notification.readAt === null}
-                        unreadLabel={t('screens.profileEditor.readProfileForm.new')}
+                        unreadLabel={t("screens.profileEditor.readProfileForm.new")}
                         onPress={() => {
                           onRead(notification.id);
 
@@ -139,9 +139,9 @@ const NotificationList = ({
 
         {push === undefined ? null : (
           <List inset>
-            <ListRow title={t('screens.notificationBell.alsoSendTheseToThisDevice')}>
+            <ListRow title={t("screens.notificationBell.alsoSendTheseToThisDevice")}>
               <Switch
-                label={t('screens.notificationBell.alsoSendTheseToThisDevice')}
+                label={t("screens.notificationBell.alsoSendTheseToThisDevice")}
                 hideLabel
                 checked={push.isOn}
                 onCheckedChange={push.onToggle}
@@ -154,6 +154,6 @@ const NotificationList = ({
   );
 };
 
-NotificationList.displayName = 'NotificationList';
+NotificationList.displayName = "NotificationList";
 
 export { NotificationList };

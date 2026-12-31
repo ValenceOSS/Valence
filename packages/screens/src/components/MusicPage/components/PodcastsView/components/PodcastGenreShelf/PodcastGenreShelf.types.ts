@@ -1,4 +1,4 @@
-import type { PodcastGenre } from '@ValenceContracts/schemas/PodcastGenre';
+import type { PodcastGenre } from "@ValenceContracts/schemas/PodcastGenre";
 
 type PodcastGenreShelfProps = {
   genre: PodcastGenre;

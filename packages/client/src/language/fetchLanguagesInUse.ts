@@ -1,9 +1,9 @@
-import { LanguagesInUseSchema } from '@ValenceContracts/schemas/SpokenLanguage';
-import type { LanguagesInUse } from '@ValenceContracts/schemas/SpokenLanguage';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { LANGUAGES_IN_USE_KEY } from './LANGUAGES_IN_USE_KEY';
-import { readLanguagesInUse } from './readLanguagesInUse';
+import { LanguagesInUseSchema } from "@ValenceContracts/schemas/SpokenLanguage";
+import type { LanguagesInUse } from "@ValenceContracts/schemas/SpokenLanguage";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { LANGUAGES_IN_USE_KEY } from "./LANGUAGES_IN_USE_KEY";
+import { readLanguagesInUse } from "./readLanguagesInUse";
 
 /**
  * Asks the server which language it speaks and which the profile watching chose, and keeps the
@@ -13,7 +13,7 @@ import { readLanguagesInUse } from './readLanguagesInUse';
  * @returns The languages in use.
  */
 const fetchLanguagesInUse = async (): Promise<LanguagesInUse> => {
-  const heard = await readFromServer('/api/language', LanguagesInUseSchema).catch(() => null);
+  const heard = await readFromServer("/api/language", LanguagesInUseSchema).catch(() => null);
 
   if (heard === null) {
     return readLanguagesInUse();

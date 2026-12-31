@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { createCpuMeter } from './createCpuMeter';
+import { describe, expect, it } from "vitest";
+import { createCpuMeter } from "./createCpuMeter";
 
 /**
  * A meter over readings and clock times a test hands it in turn.
@@ -23,12 +23,12 @@ const aMeter = (readings: number[], times: number[]) => {
   });
 };
 
-describe('createCpuMeter', () => {
-  it('says nothing on the first reading, having nothing to compare it with', async () => {
+describe("createCpuMeter", () => {
+  it("says nothing on the first reading, having nothing to compare it with", async () => {
     await expect(aMeter([5_000_000], [0])()).resolves.toBeNull();
   });
 
-  it('reads the share of one core used since the reading before', async () => {
+  it("reads the share of one core used since the reading before", async () => {
     const meter = aMeter([1_000_000, 4_000_000, 4_500_000], [0, 2000, 3000]);
 
     await meter();
@@ -37,7 +37,7 @@ describe('createCpuMeter', () => {
     await expect(meter()).resolves.toBe(50);
   });
 
-  it('says nothing where the count went backwards or no time passed', async () => {
+  it("says nothing where the count went backwards or no time passed", async () => {
     const meter = aMeter([9_000_000, 1_000, 2_000], [0, 1000, 1000]);
 
     await meter();

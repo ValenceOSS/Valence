@@ -1,24 +1,24 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Menu } from '@base-ui/react/menu';
-import type { ComponentProps, ReactNode } from 'react';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import { Kbd } from '@ValenceLabs/core/components/Kbd/Kbd';
-import { ariaShortcut } from './ariaShortcut';
-import { isElsewhere } from '@ValenceLabs/core/components/Link/isElsewhere';
-import { isPlainClick } from '@ValenceLabs/core/components/Link/isPlainClick';
-import { shortcutKey } from '@ValenceLabs/core/components/Dropdown/shortcutKey';
-import { dropdownItemStyles } from '@ValenceLabs/core/components/Dropdown/dropdownItemStyles';
-import { dropdownLabelStyles } from '@ValenceLabs/core/components/Dropdown/dropdownLabelStyles';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Menu } from "@base-ui/react/menu";
+import type { ComponentProps, ReactNode } from "react";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import { Kbd } from "@ValenceLabs/core/components/Kbd/Kbd";
+import { ariaShortcut } from "./ariaShortcut";
+import { isElsewhere } from "@ValenceLabs/core/components/Link/isElsewhere";
+import { isPlainClick } from "@ValenceLabs/core/components/Link/isPlainClick";
+import { shortcutKey } from "@ValenceLabs/core/components/Dropdown/shortcutKey";
+import { dropdownItemStyles } from "@ValenceLabs/core/components/Dropdown/dropdownItemStyles";
+import { dropdownLabelStyles } from "@ValenceLabs/core/components/Dropdown/dropdownLabelStyles";
 
 type DropdownItemProps = Omit<
   ComponentProps<typeof Menu.Item>,
-  'className' | 'children' | 'onClick'
+  "className" | "children" | "onClick"
 > & {
   onClick?: (() => void) | undefined;
   children: ReactNode;
   icon?: Glyph | undefined;
   shortcut?: string | undefined;
-  tone?: 'error' | undefined;
+  tone?: "error" | undefined;
   badge?: ReactNode | undefined;
   href?: string | undefined;
   current?: boolean | undefined;
@@ -44,7 +44,7 @@ const DropdownItem = ({
       )}
       {shortcut ? (
         <span
-          className={cn('inline-flex', badge === undefined || badge === null ? 'ms-4' : 'ms-2')}
+          className={cn("inline-flex", badge === undefined || badge === null ? "ms-4" : "ms-2")}
           aria-hidden="true"
         >
           <Kbd look="plain" keys={shortcut} />
@@ -65,7 +65,7 @@ const DropdownItem = ({
         className={dropdownItemStyles()}
         data-tone={tone}
         data-current={current || undefined}
-        aria-current={current ? 'page' : undefined}
+        aria-current={current ? "page" : undefined}
       >
         {face}
       </Menu.LinkItem>
@@ -79,12 +79,12 @@ const DropdownItem = ({
       data-shortcut={shortcut ? shortcutKey(shortcut) : undefined}
       aria-keyshortcuts={shortcut ? ariaShortcut(shortcut) : undefined}
       data-current={current || undefined}
-      aria-current={current ? 'true' : undefined}
+      aria-current={current ? "true" : undefined}
     >
       {face}
     </Menu.Item>
   );
 };
-DropdownItem.displayName = 'DropdownItem';
+DropdownItem.displayName = "DropdownItem";
 
 export { DropdownItem };

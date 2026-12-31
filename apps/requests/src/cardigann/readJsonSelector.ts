@@ -1,10 +1,10 @@
-import { applyFilters } from '@ValenceRequests/cardigann/applyFilters';
-import { renderTemplate } from '@ValenceRequests/cardigann/renderTemplate';
-import { selectJson } from '@ValenceRequests/cardigann/selectJson';
-import { SelectorMiss } from '@ValenceRequests/cardigann/SelectorMiss';
-import type { CardigannSelector } from '@ValenceRequests/cardigann/CardigannDefinitionSchema';
-import type { FilterContext } from '@ValenceRequests/cardigann/FilterContext';
-import type { JsonNode } from '@ValenceRequests/cardigann/JsonNode';
+import { applyFilters } from "@ValenceRequests/cardigann/applyFilters";
+import { renderTemplate } from "@ValenceRequests/cardigann/renderTemplate";
+import { selectJson } from "@ValenceRequests/cardigann/selectJson";
+import { SelectorMiss } from "@ValenceRequests/cardigann/SelectorMiss";
+import type { CardigannSelector } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
+import type { FilterContext } from "@ValenceRequests/cardigann/FilterContext";
+import type { JsonNode } from "@ValenceRequests/cardigann/JsonNode";
 
 /**
  * Writes a JSON value as the text a field reads: a list as its items joined by commas, an object as
@@ -18,11 +18,11 @@ const asText = (value: JsonNode): string | null => {
     return null;
   }
 
-  if (typeof value === 'object') {
+  if (typeof value === "object") {
     return Array.isArray(value)
       ? value
-          .map((item) => (typeof item === 'object' ? JSON.stringify(item) : String(item)))
-          .join(',')
+          .map((item) => (typeof item === "object" ? JSON.stringify(item) : String(item)))
+          .join(",")
       : JSON.stringify(value);
   }
 
@@ -54,7 +54,7 @@ const readJsonSelector = (
   let value: string | null = null;
 
   if (block.selector !== undefined) {
-    const selector = renderTemplate(block.selector.replace(/^\.+/, ''), context.variables);
+    const selector = renderTemplate(block.selector.replace(/^\.+/, ""), context.variables);
     const selected = selectJson(from, selector);
 
     if (selected === undefined) {
@@ -69,7 +69,7 @@ const readJsonSelector = (
   }
 
   if (block.case !== undefined) {
-    const matched = Object.entries(block.case).find(([key]) => key === value || key === '*');
+    const matched = Object.entries(block.case).find(([key]) => key === value || key === "*");
 
     if (matched === undefined) {
       if (isRequired) {

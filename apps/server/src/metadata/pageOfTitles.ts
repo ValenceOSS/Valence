@@ -1,10 +1,10 @@
-import { z } from 'zod';
-import { readJson } from '@ValenceCore/functions/readJson';
-import { titlesAsked } from './titlesAsked';
-import { valueOfSort } from './valueOfSort';
-import { compareSorted } from './compareSorted';
-import type { ListedTitle } from './listedTitlesOf';
-import type { TitleListQuery, TitlePage } from '@ValenceContracts/schemas/TitleList';
+import { z } from "zod";
+import { readJson } from "@ValenceCore/functions/readJson";
+import { titlesAsked } from "./titlesAsked";
+import { valueOfSort } from "./valueOfSort";
+import { compareSorted } from "./compareSorted";
+import type { ListedTitle } from "./listedTitlesOf";
+import type { TitleListQuery, TitlePage } from "@ValenceContracts/schemas/TitleList";
 
 const CursorSchema = z.tuple([z.union([z.string(), z.number()]), z.string()]);
 
@@ -19,7 +19,7 @@ const readCursor = (after: string | undefined): [string | number, string] | null
     return null;
   }
 
-  const read = CursorSchema.safeParse(readJson(Buffer.from(after, 'base64url').toString('utf8')));
+  const read = CursorSchema.safeParse(readJson(Buffer.from(after, "base64url").toString("utf8")));
 
   return read.success ? read.data : null;
 };
@@ -64,8 +64,8 @@ const pageOfTitles = (
       hasMore && last !== undefined
         ? Buffer.from(
             JSON.stringify([valueOfSort(last, query.sort), last.row.key]),
-            'utf8',
-          ).toString('base64url')
+            "utf8",
+          ).toString("base64url")
         : null,
     total: sorted.length,
     counts,

@@ -1,15 +1,15 @@
-import { act, renderHook, waitFor } from '@testing-library/react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useIsInTheForeground } from '@ValenceMobile/hooks/useIsInTheForeground';
-import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
-import { theTopRow } from '@ValenceMobile/platform/theTopRow';
-import { holdAWindowOf } from '@ValenceMobile/testing/holdAWindowOf';
+import { act, renderHook, waitFor } from "@testing-library/react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useIsInTheForeground } from "@ValenceMobile/hooks/useIsInTheForeground";
+import { useWhereTheClockIs } from "@ValenceMobile/hooks/useWhereTheClockIs";
+import { theTopRow } from "@ValenceMobile/platform/theTopRow";
+import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 
-jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: jest.fn() }));
+jest.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: jest.fn() }));
 
-jest.mock('@ValenceMobile/hooks/useIsInTheForeground', () => ({ useIsInTheForeground: jest.fn() }));
+jest.mock("@ValenceMobile/hooks/useIsInTheForeground", () => ({ useIsInTheForeground: jest.fn() }));
 
-jest.mock('@ValenceMobile/platform/theTopRow', () => ({ theTopRow: jest.fn() }));
+jest.mock("@ValenceMobile/platform/theTopRow", () => ({ theTopRow: jest.fn() }));
 
 const A_FOLDING_PHONE = { top: 30, bottom: 20, left: 0, right: 0 };
 
@@ -42,24 +42,24 @@ const theClockOnceAsked = async () => {
   return result.current;
 };
 
-describe('useWhereTheClockIs', () => {
-  it('says nothing on a phone that does not fold, which keeps its clock at the left', async () => {
+describe("useWhereTheClockIs", () => {
+  it("says nothing on a phone that does not fold, which keeps its clock at the left", async () => {
     jest.mocked(theTopRow).mockResolvedValue({ hasAHinge: false, cameras: [] });
 
     expect(await theClockOnceAsked()).toBeNull();
   });
 
-  it('says nothing on a folding phone held so it shows no status along the top', async () => {
+  it("says nothing on a folding phone held so it shows no status along the top", async () => {
     jest.mocked(useSafeAreaInsets).mockReturnValue({ top: 0, bottom: 20, left: 0, right: 84 });
 
     expect(await theClockOnceAsked()).toBeNull();
   });
 
-  it('takes the clock to reach as far as it usually does where nothing is set aside', async () => {
+  it("takes the clock to reach as far as it usually does where nothing is set aside", async () => {
     expect(await theClockOnceAsked()).toBe(140);
   });
 
-  it('believes the corner the phone sets aside at the right of the row', async () => {
+  it("believes the corner the phone sets aside at the right of the row", async () => {
     jest.mocked(theTopRow).mockResolvedValue({
       hasAHinge: true,
       cameras: [{ x: 560, y: 0, width: 109, height: 40 }],
@@ -68,7 +68,7 @@ describe('useWhereTheClockIs', () => {
     expect(await theClockOnceAsked()).toBe(109);
   });
 
-  it('finds the clock at the right of an open iPhone Duo, whose camera is further down', async () => {
+  it("finds the clock at the right of an open iPhone Duo, whose camera is further down", async () => {
     holdAWindowOf(669, 951);
     jest.mocked(useSafeAreaInsets).mockReturnValue({ top: 82, bottom: 34, left: 0, right: 0 });
     jest.mocked(theTopRow).mockResolvedValue({
@@ -82,7 +82,7 @@ describe('useWhereTheClockIs', () => {
     expect(await theClockOnceAsked()).toBe(144);
   });
 
-  it('says nothing where the phone sets aside something at the left of the row', async () => {
+  it("says nothing where the phone sets aside something at the left of the row", async () => {
     jest.mocked(theTopRow).mockResolvedValue({
       hasAHinge: true,
       cameras: [{ x: 0, y: 0, width: 120, height: 40 }],
@@ -91,7 +91,7 @@ describe('useWhereTheClockIs', () => {
     expect(await theClockOnceAsked()).toBeNull();
   });
 
-  it('stays put on a phone with an island that says it has a hinge once reopened', async () => {
+  it("stays put on a phone with an island that says it has a hinge once reopened", async () => {
     const cameras = [
       { x: 0, y: 0, width: 440, height: 62 },
       { x: 146, y: 0, width: 148, height: 62 },
@@ -123,7 +123,7 @@ describe('useWhereTheClockIs', () => {
     expect(result.current).toBeNull();
   });
 
-  it('pays no heed to a camera set aside on its own, below the top of the row', async () => {
+  it("pays no heed to a camera set aside on its own, below the top of the row", async () => {
     jest.mocked(theTopRow).mockResolvedValue({
       hasAHinge: true,
       cameras: [{ x: 600, y: 8, width: 20, height: 20 }],

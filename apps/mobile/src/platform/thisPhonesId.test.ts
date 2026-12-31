@@ -1,5 +1,5 @@
-import { thisPhonesId } from './thisPhonesId';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
+import { thisPhonesId } from "./thisPhonesId";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 const aStore = (): DeviceStore => {
   const held = new Map<string, string>();
@@ -15,18 +15,18 @@ const aStore = (): DeviceStore => {
   };
 };
 
-describe('thisPhonesId', () => {
-  it('makes an identifier where the phone has none', () => {
+describe("thisPhonesId", () => {
+  it("makes an identifier where the phone has none", () => {
     expect(thisPhonesId(aStore())).toMatch(/^[0-9a-f-]{36}$/);
   });
 
-  it('keeps the same one, so closing the application is not a second device', () => {
+  it("keeps the same one, so closing the application is not a second device", () => {
     const store = aStore();
 
     expect(thisPhonesId(store)).toBe(thisPhonesId(store));
   });
 
-  it('gives two phones different ones', () => {
+  it("gives two phones different ones", () => {
     expect(thisPhonesId(aStore())).not.toBe(thisPhonesId(aStore()));
   });
 });

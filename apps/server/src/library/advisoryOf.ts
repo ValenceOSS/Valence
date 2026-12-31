@@ -1,16 +1,16 @@
-import type { Advisory } from '@ValenceContracts/schemas/Advisory';
+import type { Advisory } from "@ValenceContracts/schemas/Advisory";
 
 const WORDS: readonly (readonly [RegExp, Advisory])[] = [
-  [/violen|gore|blood|cruel|weapon|horror violence/iu, 'violence'],
-  [/language|profan|swear|coarse|obscen|crude/iu, 'language'],
-  [/nud/iu, 'nudity'],
-  [/sex|erotic/iu, 'sex'],
-  [/drug|alcohol|smok|substance|tobacco|narcot/iu, 'drugs'],
+  [/violen|gore|blood|cruel|weapon|horror violence/iu, "violence"],
+  [/language|profan|swear|coarse|obscen|crude/iu, "language"],
+  [/nud/iu, "nudity"],
+  [/sex|erotic/iu, "sex"],
+  [/drug|alcohol|smok|substance|tobacco|narcot/iu, "drugs"],
   [
     /fright|fear|scar|terror|threat|horror|disturb|distress|suicid|self-harm|self harm/iu,
-    'frightening',
+    "frightening",
   ],
-  [/discriminat|racis|hate/iu, 'discrimination'],
+  [/discriminat|racis|hate/iu, "discrimination"],
 ];
 
 /**

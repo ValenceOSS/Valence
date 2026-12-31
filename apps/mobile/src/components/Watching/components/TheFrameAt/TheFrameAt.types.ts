@@ -1,4 +1,4 @@
-import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
+import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
 
 type TheFrameAtProps = {
   trickplay: Trickplay;

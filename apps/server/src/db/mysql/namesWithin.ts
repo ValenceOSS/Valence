@@ -1,6 +1,6 @@
-import { sql } from 'drizzle-orm';
-import type { SQL } from 'drizzle-orm';
-import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
+import { sql } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
 
 const BETWEEN = sql.raw(`'${SEARCH_PUNCTUATION.between}'`);
 

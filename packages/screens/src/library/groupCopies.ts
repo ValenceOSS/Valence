@@ -1,4 +1,4 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 type GroupedCopies = {
   media: MediaSummary;
@@ -14,12 +14,12 @@ type GroupedCopies = {
  */
 const keyOfTitle = (title: string): string =>
   title
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()
-    .replace(/^the /u, '');
+    .replace(/^the /u, "");
 
 /**
  * What makes two entries the same title: a programme by its name — the year on its card is one
@@ -34,7 +34,7 @@ const keyOf = (media: MediaSummary): string =>
     ? `show:${keyOfTitle(media.seriesTitle ?? media.title)}`
     : (media.externalId ?? null) !== null
       ? `film:${String(media.externalId)}`
-      : `film:${keyOfTitle(media.title)}:${(media.year ?? '').toString()}`;
+      : `film:${keyOfTitle(media.title)}:${(media.year ?? "").toString()}`;
 
 /**
  * Folds the copies of one title — this server's own and each linked server's — into one entry, so a

@@ -1,25 +1,25 @@
-import { ChevronRight } from '@keyline-icons/react-native/fill';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { APlayerPanel } from '@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import type { TheSettingsProps } from './TheSettings.types';
-import { t } from '@ValenceI18n/t';
+import { ChevronRight } from "@keyline-icons/react-native/fill";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import type { TheSettingsProps } from "./TheSettings.types";
+import { t } from "@ValenceI18n/t";
 
 const { colours } = PLAYER_LOOK;
 
 const styles = StyleSheet.create({
   label: { color: colours.text, flex: 1, fontFamily: FONTS.sans.semibold, fontSize: 17 },
   list: { paddingTop: 10 },
-  row: { alignItems: 'center', flexDirection: 'row', gap: 16, paddingVertical: 14 },
+  row: { alignItems: "center", flexDirection: "row", gap: 16, paddingVertical: 14 },
   value: {
     color: colours.quiet,
     fontFamily: FONTS.sans.medium,
     fontSize: 15,
-    maxWidth: '45%',
-    textAlign: 'right',
+    maxWidth: "45%",
+    textAlign: "right",
   },
 });
 
@@ -33,8 +33,8 @@ const styles = StyleSheet.create({
  * @param onClose - Told to put the card away.
  */
 const TheSettings = ({ settings, onClose }: TheSettingsProps) => (
-  <APlayerPanel label={t('common.settings')} onClose={onClose} isACard>
-    <Text style={PLAYER_LOOK.styles.heading}>{t('common.settings')}</Text>
+  <APlayerPanel label={t("common.settings")} onClose={onClose} isACard>
+    <Text style={PLAYER_LOOK.styles.heading}>{t("common.settings")}</Text>
 
     <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
       {settings.map((setting) => (
@@ -57,6 +57,6 @@ const TheSettings = ({ settings, onClose }: TheSettingsProps) => (
   </APlayerPanel>
 );
 
-TheSettings.displayName = 'TheSettings';
+TheSettings.displayName = "TheSettings";
 
 export { TheSettings };

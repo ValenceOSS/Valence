@@ -1,6 +1,6 @@
-import { episodeEntryId } from '@ValenceServer/calendar/episodeEntryId';
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
-import type { CalendarEpisode } from '@ValenceServer/calendar/CalendarEpisode';
+import { episodeEntryId } from "@ValenceServer/calendar/episodeEntryId";
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
+import type { CalendarEpisode } from "@ValenceServer/calendar/CalendarEpisode";
 
 /**
  * Lays the episodes of shows already in a library out on the calendar, each on the day it airs.
@@ -19,7 +19,7 @@ const calendarEntriesOfLibrary = (
   episodes.map((episode) => ({
     id: episodeEntryId(episode.externalId, episode.seasonNumber, episode.episodeNumber),
     date: episode.airDate,
-    release: 'airs',
+    release: "airs",
     title: episode.show.title,
     episode: {
       seasonNumber: episode.seasonNumber,
@@ -31,10 +31,10 @@ const calendarEntriesOfLibrary = (
     posterUrl: null,
     backdropUrl: null,
     logoUrl: null,
-    state: episode.isHeld ? 'available' : episode.airDate > today ? 'notOutYet' : 'notHeld',
-    source: 'library',
+    state: episode.isHeld ? "available" : episode.airDate > today ? "notOutYet" : "notHeld",
+    source: "library",
     requestedBy: null,
-    opens: { kind: 'show', showId: episode.show.seriesId ?? episode.show.id },
+    opens: { kind: "show", showId: episode.show.seriesId ?? episode.show.id },
   }));
 
 export { calendarEntriesOfLibrary };

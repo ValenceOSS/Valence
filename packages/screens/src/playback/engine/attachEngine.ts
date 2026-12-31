@@ -1,20 +1,20 @@
-import { ALL_FORMATS, EncodedPacketSink, Input, UrlSource, VideoSampleSink } from 'mediabunny';
-import { createBitrateMeter } from './createBitrateMeter';
-import { createFrameQueue } from './createFrameQueue';
-import { createHdrFrameSource } from './createHdrFrameSource';
-import { loadBrowserDecoders } from './loadBrowserDecoders';
-import { createMpeg2FrameSource } from './mpeg2/createMpeg2FrameSource';
-import { createMpeg2Worker } from './mpeg2/createMpeg2Worker';
-import { isMpeg2Track } from './mpeg2/isMpeg2Track';
-import { createPicturePresenter } from './createPicturePresenter';
-import { createMediaFeed } from './createMediaFeed';
-import { soundDecodedHere } from './soundDecodedHere';
-import { createThroughputMeter } from './createThroughputMeter';
-import type { DeliveredFormat } from '@ValenceScreens/playback/attachShaka';
-import type { EngineStats } from './EngineStats';
-import type { Grade } from './createPicturePresenter';
-import type { EngineFault } from '@ValenceContracts/schemas/EngineFault';
-import { faultOf } from './faultOf';
+import { ALL_FORMATS, EncodedPacketSink, Input, UrlSource, VideoSampleSink } from "mediabunny";
+import { createBitrateMeter } from "./createBitrateMeter";
+import { createFrameQueue } from "./createFrameQueue";
+import { createHdrFrameSource } from "./createHdrFrameSource";
+import { loadBrowserDecoders } from "./loadBrowserDecoders";
+import { createMpeg2FrameSource } from "./mpeg2/createMpeg2FrameSource";
+import { createMpeg2Worker } from "./mpeg2/createMpeg2Worker";
+import { isMpeg2Track } from "./mpeg2/isMpeg2Track";
+import { createPicturePresenter } from "./createPicturePresenter";
+import { createMediaFeed } from "./createMediaFeed";
+import { soundDecodedHere } from "./soundDecodedHere";
+import { createThroughputMeter } from "./createThroughputMeter";
+import type { DeliveredFormat } from "@ValenceScreens/playback/attachShaka";
+import type { EngineStats } from "./EngineStats";
+import type { Grade } from "./createPicturePresenter";
+import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
+import { faultOf } from "./faultOf";
 
 const NEAR_THE_END_SECONDS = 0.25;
 
@@ -101,7 +101,7 @@ const attachEngine = async ({
   const throughput = createThroughputMeter();
   const input = new Input({
     source: new UrlSource(url, {
-      requestInit: { credentials: 'same-origin' },
+      requestInit: { credentials: "same-origin" },
       fetchFn: throughput.fetchFn,
     }),
     formats: ALL_FORMATS,
@@ -123,17 +123,17 @@ const attachEngine = async ({
   ) {
     input.dispose();
 
-    throw new Error('The file has no picture and sound this browser can decode.');
+    throw new Error("The file has no picture and sound this browser can decode.");
   }
 
   const presenter = await createPicturePresenter(canvas, () => {
-    fail(faultOf('drawing', null));
+    fail(faultOf("drawing", null));
   });
 
   if (presenter === null) {
     input.dispose();
 
-    throw new Error('This browser has no WebGPU to draw with.');
+    throw new Error("This browser has no WebGPU to draw with.");
   }
 
   const quarterTurns = Math.round((await video.getRotation()) / 90);
@@ -157,9 +157,9 @@ const attachEngine = async ({
       ? null
       : createMpeg2FrameSource(new EncodedPacketSink(video), mpeg2Worker, {
           primaries:
-            containerColour.primaries ?? (video.squarePixelHeight > 576 ? 'bt709' : 'smpte170m'),
-          transfer: containerColour.transfer ?? 'bt709',
-          matrix: containerColour.matrix ?? (video.squarePixelHeight > 576 ? 'bt709' : 'smpte170m'),
+            containerColour.primaries ?? (video.squarePixelHeight > 576 ? "bt709" : "smpte170m"),
+          transfer: containerColour.transfer ?? "bt709",
+          matrix: containerColour.matrix ?? (video.squarePixelHeight > 576 ? "bt709" : "smpte170m"),
           fullRange: containerColour.fullRange ?? false,
         });
   const frames = createFrameQueue<Drawable>(
@@ -205,7 +205,7 @@ const attachEngine = async ({
   );
 
   const grading: Grade = {
-    signal: hdr?.signal ?? 'sdr',
+    signal: hdr?.signal ?? "sdr",
     isWideGamut: hdr?.isWideGamut ?? false,
     sourcePeakNits: MAPPED_PEAK_NITS,
     brightness,
@@ -215,7 +215,7 @@ const attachEngine = async ({
   presenter.grade(grading);
   const soundInput = new Input({
     source: new UrlSource(url, {
-      requestInit: { credentials: 'same-origin' },
+      requestInit: { credentials: "same-origin" },
       fetchFn: throughput.fetchFn,
     }),
     formats: ALL_FORMATS,
@@ -276,7 +276,7 @@ const attachEngine = async ({
 
     if (!feed.holds(at) && at < duration - NEAR_THE_END_SECONDS) {
       void feed.startAt(at).catch((error: Error | null) => {
-        fail(faultOf('seeking', error instanceof Error ? error : null));
+        fail(faultOf("seeking", error instanceof Error ? error : null));
       });
     }
   };
@@ -287,7 +287,7 @@ const attachEngine = async ({
   frames.startAt(startSeconds);
   await feed.startAt(startSeconds);
   element.currentTime = startSeconds;
-  element.addEventListener('seeking', onSeeking);
+  element.addEventListener("seeking", onSeeking);
   redraw.observe(canvas);
   life.drawing = requestAnimationFrame(draw);
 
@@ -304,8 +304,8 @@ const attachEngine = async ({
 
         return picture === null ? null : picture + (feed.bitrateAt(element.currentTime) ?? 0);
       })(),
-      audioSampleRate: feed.sound.kind === 'carried' ? sampleRate : 48_000,
-      audioChannels: feed.sound.kind === 'carried' ? channels : feed.sound.numberOfChannels,
+      audioSampleRate: feed.sound.kind === "carried" ? sampleRate : 48_000,
+      audioChannels: feed.sound.kind === "carried" ? channels : feed.sound.numberOfChannels,
     }),
 
     readEstimatedKbps: throughput.readKbps,
@@ -315,14 +315,14 @@ const attachEngine = async ({
       const reaches = frames.reaches();
 
       return {
-        route: 'webgpu',
+        route: "webgpu",
         gpu: presenter.gpu,
         hdrSignal: hdr?.signal ?? null,
         isHdrFilm: hdr !== null,
         filmPeakNits: hdr?.peakNits ?? null,
         container,
-        sound: feed.sound.kind === 'carried' ? 'carried' : feed.sound.codec,
-        soundChannels: feed.sound.kind === 'carried' ? channels : feed.sound.numberOfChannels,
+        sound: feed.sound.kind === "carried" ? "carried" : feed.sound.codec,
+        soundChannels: feed.sound.kind === "carried" ? channels : feed.sound.numberOfChannels,
         decodedFrames: counted.decoded,
         drawnFrames: life.drawn,
         skippedFrames: counted.skipped,
@@ -342,7 +342,7 @@ const attachEngine = async ({
         cancelAnimationFrame(life.drawing);
       }
 
-      element.removeEventListener('seeking', onSeeking);
+      element.removeEventListener("seeking", onSeeking);
       redraw.disconnect();
       meter.stop();
       frames.stop();
@@ -353,7 +353,7 @@ const attachEngine = async ({
       mpeg2Worker?.stop();
       input.dispose();
       soundInput.dispose();
-      element.style.aspectRatio = '';
+      element.style.aspectRatio = "";
     },
   };
 };

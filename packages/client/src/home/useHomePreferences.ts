@@ -1,16 +1,16 @@
-import { useCallback } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { homeQueries } from '@ValenceClient/query/homeQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { viewingQueries } from '@ValenceClient/query/viewingQueries';
+import { useCallback } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { homeQueries } from "@ValenceClient/query/homeQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import type {
   HomePreferences,
   HomePreferencesChange,
-} from '@ValenceContracts/schemas/HomePreferences';
-import { saveHomePreferences } from './saveHomePreferences';
+} from "@ValenceContracts/schemas/HomePreferences";
+import { saveHomePreferences } from "./saveHomePreferences";
 
-const SAVING = ['home', 'preferences', 'saving'];
+const SAVING = ["home", "preferences", "saving"];
 
 /**
  * What this profile keeps off its home page, and a way to change it that shows at once and is kept
@@ -27,7 +27,7 @@ const useHomePreferences = (isWanted: boolean) => {
   const { mutateAsync: save } = useMutation({
     mutationKey: SAVING,
     mutationFn: saveHomePreferences,
-    scope: { id: SAVING.join('.') },
+    scope: { id: SAVING.join(".") },
   });
 
   const change = useCallback(
@@ -43,7 +43,7 @@ const useHomePreferences = (isWanted: boolean) => {
         return false;
       }
 
-      const wanted = typeof asked === 'function' ? asked(before) : asked;
+      const wanted = typeof asked === "function" ? asked(before) : asked;
 
       void cache.cancelQueries({ queryKey: key });
 
@@ -66,9 +66,9 @@ const useHomePreferences = (isWanted: boolean) => {
       }
 
       for (const rows of [
-        [...libraryQueries.key, 'across'],
-        [...libraryQueries.key, 'home-shelves'],
-        [...libraryQueries.key, 'picked-for-you'],
+        [...libraryQueries.key, "across"],
+        [...libraryQueries.key, "home-shelves"],
+        [...libraryQueries.key, "picked-for-you"],
         libraryQueries.comingUp().queryKey,
         libraryQueries.seasonalFilmsKey,
         viewingQueries.becauseYouWatched(false).queryKey,

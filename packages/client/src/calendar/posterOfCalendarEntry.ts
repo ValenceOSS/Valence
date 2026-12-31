@@ -1,5 +1,5 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 /**
  * Where the poster of something on the release calendar is: the library's own, where the library
@@ -11,6 +11,6 @@ import type { CalendarEntry } from '@ValenceContracts/schemas/ReleaseCalendar';
 const posterOfCalendarEntry = (entry: CalendarEntry): string | null =>
   entry.artworkMediaId === null
     ? entry.posterUrl
-    : artworkUrl(entry.artworkMediaId, 'poster', { size: 'small' });
+    : artworkUrl(entry.artworkMediaId, "poster", { size: "small" });
 
 export { posterOfCalendarEntry };

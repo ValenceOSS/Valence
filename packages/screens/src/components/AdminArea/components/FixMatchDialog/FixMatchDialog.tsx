@@ -1,38 +1,38 @@
-import { titleFolderOf } from '@ValenceCore/functions/titleFolderOf';
-import { folderOf } from '@ValenceCore/functions/folderOf';
-import { useEffect, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
+import { folderOf } from "@ValenceCore/functions/folderOf";
+import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   ArrowUTurnLeft as ArrowUTurnLeftIcon,
   Search as SearchIcon,
-} from '@keyline-icons/react/fill';
-import { ChevronLeft as ChevronLeftIcon } from '@keyline-icons/react';
-import { fetchTitleCandidates } from '@ValenceClient/admin/fetchTitleCandidates';
-import { scoreOfMatch } from '@ValenceClient/admin/scoreOfMatch';
-import { correctMatch, forgetCorrection } from '@ValenceClient/library/fetchLibrary';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { isSameTitleValue } from '@ValenceCore/functions/isSameTitleValue';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { CatalogueMatchList } from '@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList';
-import { MatchCompare } from './components/MatchCompare/MatchCompare';
-import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
-import type { TitleField } from '@ValenceContracts/schemas/TitleEdit';
-import type { TitleCandidates } from '@ValenceContracts/schemas/TitleList';
-import type { FixMatchDialogProps } from './FixMatchDialog.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react/fill";
+import { ChevronLeft as ChevronLeftIcon } from "@keyline-icons/react";
+import { fetchTitleCandidates } from "@ValenceClient/admin/fetchTitleCandidates";
+import { scoreOfMatch } from "@ValenceClient/admin/scoreOfMatch";
+import { correctMatch, forgetCorrection } from "@ValenceClient/library/fetchLibrary";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { CatalogueMatchList } from "@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList";
+import { MatchCompare } from "./components/MatchCompare/MatchCompare";
+import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
+import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
+import type { TitleCandidates } from "@ValenceContracts/schemas/TitleList";
+import type { FixMatchDialogProps } from "./FixMatchDialog.types";
+import { t } from "@ValenceI18n/t";
 
 const YEAR = /\b(?:19|20)\d{2}\b/gu;
 
@@ -74,12 +74,12 @@ const FixMatchDialog = ({
   onCorrected,
 }: FixMatchDialogProps) => {
   const isShow = isInShows || (media?.seriesTitle !== null && media?.seriesTitle !== undefined);
-  const name = media === null ? '' : (media.seriesTitle ?? media.title);
+  const name = media === null ? "" : (media.seriesTitle ?? media.title);
   const mediaId = media?.id ?? null;
   const files = useQuery(adminQueries.titleFiles(mediaId));
   const where = placeOfFiles(Object.values(files.data?.paths ?? {}), isShow);
-  const [kind, setKind] = useState<'tv' | 'movie'>(isShow ? 'tv' : 'movie');
-  const [query, setQuery] = useState('');
+  const [kind, setKind] = useState<"tv" | "movie">(isShow ? "tv" : "movie");
+  const [query, setQuery] = useState("");
   const [found, setFound] = useState<
     (TitleCandidates & { query: string; page: number }) | { problem: string } | null
   >(null);
@@ -90,7 +90,7 @@ const FixMatchDialog = ({
   const [isApplying, setIsApplying] = useState(false);
   const [isForgetting, setIsForgetting] = useState(false);
   const preview = useQuery({
-    ...adminQueries.matchPreview(media?.id ?? '', chosen?.externalId ?? '', chosen?.kind ?? kind),
+    ...adminQueries.matchPreview(media?.id ?? "", chosen?.externalId ?? "", chosen?.kind ?? kind),
     enabled: media !== null && chosen !== null,
   });
 
@@ -100,12 +100,12 @@ const FixMatchDialog = ({
    * @param asked - The name or id.
    * @param as - Whether to look for films or programmes.
    */
-  const look = async (asked: string, as: 'tv' | 'movie') => {
+  const look = async (asked: string, as: "tv" | "movie") => {
     setIsSearching(true);
 
     const answer = await fetchTitleCandidates(asked, as);
 
-    setFound('problem' in answer ? answer : { ...answer, query: asked, page: 1 });
+    setFound("problem" in answer ? answer : { ...answer, query: asked, page: 1 });
     setIsSearching(false);
   };
 
@@ -113,7 +113,7 @@ const FixMatchDialog = ({
    * Lists the next page of what the last search found.
    */
   const lookFurther = async () => {
-    if (found === null || 'problem' in found) {
+    if (found === null || "problem" in found) {
       return;
     }
 
@@ -123,7 +123,7 @@ const FixMatchDialog = ({
 
     setIsShowingMore(false);
 
-    if ('problem' in answer) {
+    if ("problem" in answer) {
       failed(answer.problem);
 
       return;
@@ -137,21 +137,21 @@ const FixMatchDialog = ({
     });
   };
 
-  const withoutYear = query.replace(YEAR, ' ').replace(/\s+/gu, ' ').trim();
+  const withoutYear = query.replace(YEAR, " ").replace(/\s+/gu, " ").trim();
 
   useEffect(() => {
     if (mediaId === null) {
       return;
     }
 
-    const as = isShow ? 'tv' : 'movie';
+    const as = isShow ? "tv" : "movie";
 
     setKind(as);
     setQuery(name);
     setChosen(null);
     setFound(null);
 
-    if (name.trim() !== '') {
+    if (name.trim() !== "") {
       void look(name, as);
     }
   }, [mediaId, name, isShow]);
@@ -167,8 +167,8 @@ const FixMatchDialog = ({
           .filter(
             (row) =>
               !isSameTitleValue(row.current.value, row.next) &&
-              row.current.source !== 'edited' &&
-              row.current.source !== 'locked',
+              row.current.source !== "edited" &&
+              row.current.source !== "locked",
           )
           .map((row) => row.field),
       ),
@@ -189,13 +189,13 @@ const FixMatchDialog = ({
 
     setIsApplying(false);
 
-    if ('problem' in outcome) {
+    if ("problem" in outcome) {
       failed(outcome.problem);
 
       return;
     }
 
-    worked(t('common.correctedTheMatch'));
+    worked(t("common.correctedTheMatch"));
     onCorrected(outcome.jobId);
     onClose();
   };
@@ -212,12 +212,12 @@ const FixMatchDialog = ({
     setIsForgetting(false);
 
     if (outcome === null) {
-      failed(t('common.thatCouldNotBePutBack'));
+      failed(t("common.thatCouldNotBePutBack"));
 
       return;
     }
 
-    worked(t('screens.adminArea.correctionPicker.itWillSayWhatItsFiles'));
+    worked(t("screens.adminArea.correctionPicker.itWillSayWhatItsFiles"));
     onCorrected(outcome.jobId);
     onClose();
   };
@@ -226,7 +226,7 @@ const FixMatchDialog = ({
 
   return (
     <Dialog
-      label={t('screens.adminArea.mediaTitlePage.fixMatch')}
+      label={t("screens.adminArea.mediaTitlePage.fixMatch")}
       open={media !== null}
       onOpenChange={(open) => {
         if (!open) {
@@ -236,17 +236,17 @@ const FixMatchDialog = ({
       size="stage"
       holdsOutsideClicks={chosen !== null}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('screens.adminArea.mediaTitlePage.fixMatch')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("screens.adminArea.mediaTitlePage.fixMatch")}</DialogTitle>
         <DialogSubtitle>
           <span className="flex min-w-0 flex-col gap-0.5">
             <span>
               {[
                 isComparing ? `${name} → ${chosen.title}` : name,
                 isComparing
-                  ? t('screens.adminArea.fixMatchDialog.stepCompare')
-                  : t('screens.adminArea.fixMatchDialog.stepFind'),
-              ].join(' · ')}
+                  ? t("screens.adminArea.fixMatchDialog.stepCompare")
+                  : t("screens.adminArea.fixMatchDialog.stepFind"),
+              ].join(" · ")}
             </span>
             {where === null ? null : (
               <span className="truncate font-mono text-[0.6875rem] text-muted" title={where}>
@@ -261,17 +261,17 @@ const FixMatchDialog = ({
         <div className="flex flex-col gap-5">
           {isComparing ? (
             preview.isPending ? (
-              <Spinner center="area" size="sm" label={t('common.askingTheCatalogue')} />
+              <Spinner center="area" size="sm" label={t("common.askingTheCatalogue")} />
             ) : preview.isError ? (
               <ErrorState
                 size="compact"
-                title={t('error.common.theCatalogueDoesNotKnowThat')}
+                title={t("error.common.theCatalogueDoesNotKnowThat")}
                 detail={preview.error.message}
                 onTryAgain={() => {
                   void preview.refetch();
                 }}
                 tryingAgain={preview.isFetching}
-                tryAgainLabel={t('common.tryAgain')}
+                tryAgainLabel={t("common.tryAgain")}
               />
             ) : media === null ? null : (
               <MatchCompare
@@ -299,7 +299,7 @@ const FixMatchDialog = ({
                 onSubmit={(event) => {
                   event.preventDefault();
 
-                  if (query.trim() !== '') {
+                  if (query.trim() !== "") {
                     void look(query, kind);
                   }
                 }}
@@ -309,14 +309,14 @@ const FixMatchDialog = ({
                     icon={SearchIcon}
                     type="search"
                     aria-label={
-                      kind === 'tv'
-                        ? t('screens.adminArea.matchPicker.searchForASeries')
-                        : t('screens.adminArea.matchPicker.searchForAFilm')
+                      kind === "tv"
+                        ? t("screens.adminArea.matchPicker.searchForASeries")
+                        : t("screens.adminArea.matchPicker.searchForAFilm")
                     }
                     placeholder={
-                      kind === 'tv'
-                        ? t('screens.adminArea.matchPicker.searchForASeries')
-                        : t('screens.adminArea.matchPicker.searchForAFilm')
+                      kind === "tv"
+                        ? t("screens.adminArea.matchPicker.searchForASeries")
+                        : t("screens.adminArea.matchPicker.searchForAFilm")
                     }
                     value={query}
                     onValueChange={setQuery}
@@ -324,49 +324,49 @@ const FixMatchDialog = ({
                     className="min-w-56 flex-1"
                   />
                   <Select
-                    aria-label={t('common.kind')}
+                    aria-label={t("common.kind")}
                     value={kind}
                     onValueChange={(value) => {
                       if (value !== null) {
-                        const as = value === 'tv' ? 'tv' : 'movie';
+                        const as = value === "tv" ? "tv" : "movie";
 
                         setKind(as);
 
-                        if (query.trim() !== '') {
+                        if (query.trim() !== "") {
                           void look(query, as);
                         }
                       }
                     }}
                   >
-                    <SelectItem value="movie">{t('common.film')}</SelectItem>
-                    <SelectItem value="tv">{t('common.show')}</SelectItem>
+                    <SelectItem value="movie">{t("common.film")}</SelectItem>
+                    <SelectItem value="tv">{t("common.show")}</SelectItem>
                   </Select>
                   <Button
                     type="submit"
                     variant="secondary"
-                    disabled={query.trim() === ''}
+                    disabled={query.trim() === ""}
                     loading={isSearching}
                     icon={SearchIcon}
                   >
-                    {t('common.search')}
+                    {t("common.search")}
                   </Button>
                 </div>
               </form>
 
               {isSearching ? (
-                <Spinner size="sm" label={t('common.askingTheCatalogue')} />
-              ) : found === null ? null : 'problem' in found ? (
+                <Spinner size="sm" label={t("common.askingTheCatalogue")} />
+              ) : found === null ? null : "problem" in found ? (
                 <p role="alert" className="font-body text-sm text-muted">
                   {found.problem}
                 </p>
               ) : found.matches.length === 0 ? (
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="font-body text-sm text-muted">
-                    {t('screens.adminArea.fixMatchDialog.nothingCameBackForQuery', {
+                    {t("screens.adminArea.fixMatchDialog.nothingCameBackForQuery", {
                       query: found.query,
                     })}
                   </p>
-                  {withoutYear === query.trim() || withoutYear === '' ? null : (
+                  {withoutYear === query.trim() || withoutYear === "" ? null : (
                     <Button
                       variant="ghost"
                       size="sm"
@@ -375,7 +375,7 @@ const FixMatchDialog = ({
                         void look(withoutYear, kind);
                       }}
                     >
-                      {t('screens.adminArea.fixMatchDialog.tryWithoutTheYear')}
+                      {t("screens.adminArea.fixMatchDialog.tryWithoutTheYear")}
                     </Button>
                   )}
                 </div>
@@ -393,7 +393,7 @@ const FixMatchDialog = ({
                   />
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-xs tabular-nums text-muted">
-                      {t('screens.observabilityPage.logExplorer.showingShownOfTotal', {
+                      {t("screens.observabilityPage.logExplorer.showingShownOfTotal", {
                         shown: found.matches.length.toLocaleString(),
                         total: Math.max(found.total, found.matches.length).toLocaleString(),
                       })}
@@ -407,7 +407,7 @@ const FixMatchDialog = ({
                           void lookFurther();
                         }}
                       >
-                        {t('common.showMore')}
+                        {t("common.showMore")}
                       </Button>
                     ) : null}
                   </div>
@@ -429,7 +429,7 @@ const FixMatchDialog = ({
                 setChosen(null);
               }}
             >
-              {t('common.back')}
+              {t("common.back")}
             </Button>
           ) : (
             <Button
@@ -441,15 +441,15 @@ const FixMatchDialog = ({
                 void forget();
               }}
             >
-              {t('screens.adminArea.matchPicker.forgetTheCorrection')}
+              {t("screens.adminArea.matchPicker.forgetTheCorrection")}
             </Button>
           )
         }
-        dismiss={{ onChoose: onClose, label: t('common.cancel') }}
+        dismiss={{ onChoose: onClose, label: t("common.cancel") }}
         confirm={
           isComparing
             ? {
-                label: t('screens.adminArea.fixMatchDialog.apply'),
+                label: t("screens.adminArea.fixMatchDialog.apply"),
                 onChoose: () => {
                   void apply();
                 },
@@ -463,6 +463,6 @@ const FixMatchDialog = ({
   );
 };
 
-FixMatchDialog.displayName = 'FixMatchDialog';
+FixMatchDialog.displayName = "FixMatchDialog";
 
 export { FixMatchDialog };

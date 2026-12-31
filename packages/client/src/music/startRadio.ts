@@ -1,7 +1,7 @@
-import { fetchPicks } from '@ValenceClient/music/fetchMusic';
-import type { MusicPlayer } from '@ValenceClient/music/createMusicPlayer';
-import type { MusicTrack } from '@ValenceContracts/schemas/Music';
-import { t } from '@ValenceI18n/t';
+import { fetchPicks } from "@ValenceClient/music/fetchMusic";
+import type { MusicPlayer } from "@ValenceClient/music/createMusicPlayer";
+import type { MusicTrack } from "@ValenceContracts/schemas/Music";
+import { t } from "@ValenceI18n/t";
 
 const SEEDS_PLAYED = 5;
 
@@ -29,7 +29,7 @@ const startRadio = async (
   const played = new Set(first.map((track) => track.id));
 
   player.play([...first, ...picks.filter((track) => !played.has(track.id))], 0, {
-    source: { kind: 'radio', id: from, name: t('client.music.radioOf', { name }) },
+    source: { kind: "radio", id: from, name: t("client.music.radioOf", { name }) },
   });
 };
 

@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { StreamLimitSchema } from '@ValenceContracts/schemas/StreamLimit';
-import type { StreamLimit } from '@ValenceContracts/schemas/StreamLimit';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { StreamLimitSchema } from "@ValenceContracts/schemas/StreamLimit";
+import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
 
 /**
  * Reads the limit everybody holding a role streams under.

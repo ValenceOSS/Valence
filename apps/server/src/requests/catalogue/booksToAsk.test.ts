@@ -1,137 +1,137 @@
-import { describe, expect, it } from 'vitest';
-import { booksToAsk } from './booksToAsk';
-import type { AudiobookFound } from '@ValenceServer/books/matching/AudiobookFound';
-import type { OpenLibraryBook } from '@ValenceServer/requests/openLibrary/OpenLibraryBook';
+import { describe, expect, it } from "vitest";
+import { booksToAsk } from "./booksToAsk";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import type { OpenLibraryBook } from "@ValenceServer/requests/openLibrary/OpenLibraryBook";
 
 const anAudiobook = (overrides: Partial<AudiobookFound>): AudiobookFound => ({
-  source: 'audible',
-  id: 'B08G9PRS1K',
-  asin: 'B08G9PRS1K',
-  title: 'Project Hail Mary',
+  source: "audible",
+  id: "B08G9PRS1K",
+  asin: "B08G9PRS1K",
+  title: "Project Hail Mary",
   subtitle: null,
-  authors: ['Andy Weir'],
-  narrators: ['Ray Porter'],
+  authors: ["Andy Weir"],
+  narrators: ["Ray Porter"],
   series: null,
   year: 2021,
   runtimeSeconds: 58_200,
-  language: 'English',
+  language: "English",
   publisher: null,
-  coverUrl: 'https://m.media-amazon.com/hail-mary.jpg',
+  coverUrl: "https://m.media-amazon.com/hail-mary.jpg",
   isAbridged: false,
-  overview: 'A lone astronaut wakes up.',
+  overview: "A lone astronaut wakes up.",
   genres: [],
   ...overrides,
 });
 
 const aWork = (overrides: Partial<OpenLibraryBook>): OpenLibraryBook => ({
   openLibraryId: 21_277_329,
-  title: 'Project Hail Mary',
-  author: 'Andy Weir',
+  title: "Project Hail Mary",
+  author: "Andy Weir",
   year: 2021,
   coverUrl: null,
   ...overrides,
 });
 
-describe('booksToAsk', () => {
-  it('lists an audiobook Audible sells by its Audible id, to be asked for as it is sold', () => {
-    expect(booksToAsk('hail mary', [], [anAudiobook({})])).toEqual([
+describe("booksToAsk", () => {
+  it("lists an audiobook Audible sells by its Audible id, to be asked for as it is sold", () => {
+    expect(booksToAsk("hail mary", [], [anAudiobook({})])).toEqual([
       {
-        kind: 'book',
-        id: 'asin:B08G9PRS1K',
-        title: 'Project Hail Mary',
-        subtitle: 'Andy Weir',
+        kind: "book",
+        id: "asin:B08G9PRS1K",
+        title: "Project Hail Mary",
+        subtitle: "Andy Weir",
         year: 2021,
-        overview: 'A lone astronaut wakes up.',
-        posterUrl: 'https://m.media-amazon.com/hail-mary.jpg',
+        overview: "A lone astronaut wakes up.",
+        posterUrl: "https://m.media-amazon.com/hail-mary.jpg",
       },
     ]);
   });
 
-  it('lists a book once where Audible and Open Library both know it, as Audible sells it', () => {
+  it("lists a book once where Audible and Open Library both know it, as Audible sells it", () => {
     const found = booksToAsk(
-      'project hail mary',
-      [aWork({}), aWork({ openLibraryId: 2, title: 'Artemis' })],
-      [anAudiobook({ title: 'Project Hail Mary: A Novel' })],
+      "project hail mary",
+      [aWork({}), aWork({ openLibraryId: 2, title: "Artemis" })],
+      [anAudiobook({ title: "Project Hail Mary: A Novel" })],
     );
 
-    expect(found.map((book) => book.id)).toEqual(['asin:B08G9PRS1K', '2']);
+    expect(found.map((book) => book.id)).toEqual(["asin:B08G9PRS1K", "2"]);
   });
 
-  it('keeps works only Open Library knows', () => {
-    expect(booksToAsk('dune', [aWork({ openLibraryId: 893, title: 'Dune' })], [])).toMatchObject([
-      { id: '893', title: 'Dune' },
+  it("keeps works only Open Library knows", () => {
+    expect(booksToAsk("dune", [aWork({ openLibraryId: 893, title: "Dune" })], [])).toMatchObject([
+      { id: "893", title: "Dune" },
     ]);
   });
 
-  it('leaves out abridged recordings and one of the same book read again', () => {
+  it("leaves out abridged recordings and one of the same book read again", () => {
     const found = booksToAsk(
-      'hail mary',
+      "hail mary",
       [],
       [
-        anAudiobook({ asin: 'B000000001', isAbridged: true }),
+        anAudiobook({ asin: "B000000001", isAbridged: true }),
         anAudiobook({}),
-        anAudiobook({ asin: 'B000000002', narrators: ['Somebody Else'] }),
+        anAudiobook({ asin: "B000000002", narrators: ["Somebody Else"] }),
       ],
     );
 
-    expect(found.map((book) => book.id)).toEqual(['asin:B08G9PRS1K']);
+    expect(found.map((book) => book.id)).toEqual(["asin:B08G9PRS1K"]);
   });
 
-  it('puts the closest title first, whichever catalogue found it', () => {
+  it("puts the closest title first, whichever catalogue found it", () => {
     const found = booksToAsk(
-      'the martian',
-      [aWork({ openLibraryId: 5, title: 'The Martian', author: 'Andy Weir' })],
+      "the martian",
+      [aWork({ openLibraryId: 5, title: "The Martian", author: "Andy Weir" })],
       [
         anAudiobook({
-          asin: 'B000000003',
-          title: 'The Martian Chronicles',
-          authors: ['Ray Bradbury'],
+          asin: "B000000003",
+          title: "The Martian Chronicles",
+          authors: ["Ray Bradbury"],
         }),
-        anAudiobook({ asin: 'B000000004', title: 'Artemis' }),
+        anAudiobook({ asin: "B000000004", title: "Artemis" }),
       ],
     );
 
     expect(found.map((book) => book.title)).toEqual([
-      'The Martian',
-      'The Martian Chronicles',
-      'Artemis',
+      "The Martian",
+      "The Martian Chronicles",
+      "Artemis",
     ]);
   });
 
-  it('finds a book through a typo in its title', () => {
+  it("finds a book through a typo in its title", () => {
     const found = booksToAsk(
-      'mistbron',
-      [aWork({ openLibraryId: 9, title: 'Elantris', author: 'Brandon Sanderson' })],
-      [anAudiobook({ asin: 'B000000005', title: 'Mistborn', authors: ['Brandon Sanderson'] })],
+      "mistbron",
+      [aWork({ openLibraryId: 9, title: "Elantris", author: "Brandon Sanderson" })],
+      [anAudiobook({ asin: "B000000005", title: "Mistborn", authors: ["Brandon Sanderson"] })],
     );
 
-    expect(found[0]?.title).toBe('Mistborn');
+    expect(found[0]?.title).toBe("Mistborn");
   });
 
-  it('finds a book by who reads it', () => {
+  it("finds a book by who reads it", () => {
     const found = booksToAsk(
-      'ray porter',
-      [aWork({ openLibraryId: 9, title: 'Porterhouse Blue', author: 'Tom Sharpe' })],
+      "ray porter",
+      [aWork({ openLibraryId: 9, title: "Porterhouse Blue", author: "Tom Sharpe" })],
       [anAudiobook({})],
     );
 
-    expect(found[0]?.title).toBe('Project Hail Mary');
+    expect(found[0]?.title).toBe("Project Hail Mary");
   });
 
-  it('finds a book by its series and its author together', () => {
+  it("finds a book by its series and its author together", () => {
     const found = booksToAsk(
-      'sanderson stormlight',
-      [aWork({ openLibraryId: 9, title: 'Stormlight', author: 'Somebody Else' })],
+      "sanderson stormlight",
+      [aWork({ openLibraryId: 9, title: "Stormlight", author: "Somebody Else" })],
       [
         anAudiobook({
-          asin: 'B000000006',
-          title: 'The Way of Kings',
-          authors: ['Brandon Sanderson'],
-          series: { name: 'The Stormlight Archive', position: 1 },
+          asin: "B000000006",
+          title: "The Way of Kings",
+          authors: ["Brandon Sanderson"],
+          series: { name: "The Stormlight Archive", position: 1 },
         }),
       ],
     );
 
-    expect(found[0]?.title).toBe('The Way of Kings');
+    expect(found[0]?.title).toBe("The Way of Kings");
   });
 });

@@ -1,12 +1,12 @@
-import { StyleSheet, View } from 'react-native';
-import { AChoiceMenu } from '@ValenceMobile/components/AChoiceMenu/AChoiceMenu';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import type { AChoiceRowProps } from './AChoiceRow.types';
+import { StyleSheet, View } from "react-native";
+import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import type { AChoiceRowProps } from "./AChoiceRow.types";
 
 const styles = StyleSheet.create({
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 12,
     minHeight: 52,
     paddingHorizontal: 16,
@@ -33,6 +33,6 @@ const AChoiceRow = ({ title, items, value, onSelect }: AChoiceRowProps) => (
   </View>
 );
 
-AChoiceRow.displayName = 'AChoiceRow';
+AChoiceRow.displayName = "AChoiceRow";
 
 export { AChoiceRow };

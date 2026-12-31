@@ -1,13 +1,13 @@
-import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { List } from '@ValenceLabs/core/components/List/List';
-import { ListRow } from '@ValenceLabs/core/components/ListRow/ListRow';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { chooseHomeRow } from '@ValenceClient/plugins/chooseHomeRow';
-import { t } from '@ValenceI18n/t';
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { chooseHomeRow } from "@ValenceClient/plugins/chooseHomeRow";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The rows the plugins on this server offer for the home page, each shown there only once this
@@ -26,7 +26,7 @@ const PluginHomeRowsPanel = () => {
   }
 
   return (
-    <Card title={t('screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins')} padding="none">
+    <Card title={t("screens.accountArea.pluginHomeRowsPanel.homeRowsFromPlugins")} padding="none">
       <List inset>
         {rows.map((row) => {
           const key = `${row.pluginId}/${row.rowId}`;
@@ -35,10 +35,10 @@ const PluginHomeRowsPanel = () => {
             <ListRow
               key={key}
               title={row.title}
-              description={t('common.fromPluginName', { pluginName: row.pluginName })}
+              description={t("common.fromPluginName", { pluginName: row.pluginName })}
             >
               <Switch
-                label={t('screens.accountArea.pluginHomeRowsPanel.showTitleOnHome', {
+                label={t("screens.accountArea.pluginHomeRowsPanel.showTitleOnHome", {
                   title: row.title,
                 })}
                 hideLabel
@@ -76,6 +76,6 @@ const PluginHomeRowsPanel = () => {
   );
 };
 
-PluginHomeRowsPanel.displayName = 'PluginHomeRowsPanel';
+PluginHomeRowsPanel.displayName = "PluginHomeRowsPanel";
 
 export { PluginHomeRowsPanel };

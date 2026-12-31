@@ -1,8 +1,8 @@
-import { Menu } from '@base-ui/react/menu';
-import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { DropdownContext } from '@ValenceLabs/core/components/Dropdown/DropdownContext';
+import { Menu } from "@base-ui/react/menu";
+import { useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { DropdownContext } from "@ValenceLabs/core/components/Dropdown/DropdownContext";
 
-type DropdownRootProps = Omit<ComponentProps<typeof Menu.Root>, 'children'> & {
+type DropdownRootProps = Omit<ComponentProps<typeof Menu.Root>, "children"> & {
   children: ReactNode;
 };
 
@@ -31,6 +31,6 @@ const DropdownRoot = ({
     </DropdownContext.Provider>
   );
 };
-DropdownRoot.displayName = 'DropdownRoot';
+DropdownRoot.displayName = "DropdownRoot";
 
 export { DropdownRoot };

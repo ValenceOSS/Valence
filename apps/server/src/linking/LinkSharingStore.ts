@@ -5,7 +5,7 @@ import type {
   LinkSharing,
   LinkSharingChange,
   RemotePerson,
-} from '@ValenceContracts/schemas/LinkSharing';
+} from "@ValenceContracts/schemas/LinkSharing";
 
 type AuditEntry = {
   linkedServerId: string;

@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
-import { cn } from '@ValenceUI/cn';
-import { isMouseWheel } from '@ValenceUI/isMouseWheel';
-import { ScrollTrack } from '@ValenceUI/ScrollTrack';
-import { useScrollEdges } from '@ValenceUI/useScrollEdges';
-import type { ScrollRailProps } from './ScrollRail.types';
+import { useEffect, useRef } from "react";
+import { cn } from "@ValenceUI/cn";
+import { isMouseWheel } from "@ValenceUI/isMouseWheel";
+import { ScrollTrack } from "@ValenceUI/ScrollTrack";
+import { useScrollEdges } from "@ValenceUI/useScrollEdges";
+import type { ScrollRailProps } from "./ScrollRail.types";
 
 const EDGE_FADE = 32;
 
@@ -44,10 +44,10 @@ const ScrollRail = ({ children, className, isDisabled = false }: ScrollRailProps
       }
     };
 
-    element.addEventListener('wheel', wheel, { passive: false });
+    element.addEventListener("wheel", wheel, { passive: false });
 
     return () => {
-      element.removeEventListener('wheel', wheel);
+      element.removeEventListener("wheel", wheel);
     };
   }, [isDisabled]);
 
@@ -56,8 +56,8 @@ const ScrollRail = ({ children, className, isDisabled = false }: ScrollRailProps
       <div
         ref={row}
         className={cn(
-          'valence-rail',
-          isDisabled ? 'overflow-x-hidden' : 'overflow-x-auto',
+          "valence-rail",
+          isDisabled ? "overflow-x-hidden" : "overflow-x-auto",
           className,
         )}
         style={{ maskImage }}
@@ -70,6 +70,6 @@ const ScrollRail = ({ children, className, isDisabled = false }: ScrollRailProps
   );
 };
 
-ScrollRail.displayName = 'ScrollRail';
+ScrollRail.displayName = "ScrollRail";
 
 export { ScrollRail };

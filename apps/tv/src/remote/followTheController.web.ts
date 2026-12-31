@@ -1,6 +1,6 @@
-import { keysFromTheController } from '@ValenceTv/remote/keysFromTheController';
-import { theController } from '@ValenceTv/remote/theController';
-import type { followTheController as onTheTelevision } from '@ValenceTv/remote/followTheController';
+import { keysFromTheController } from "@ValenceTv/remote/keysFromTheController";
+import { theController } from "@ValenceTv/remote/theController";
+import type { followTheController as onTheTelevision } from "@ValenceTv/remote/followTheController";
 
 const READS_EVERY_MS = 20;
 
@@ -20,20 +20,20 @@ type AskedOfTheBrowser = { gamepadInputEmulation?: string; userAgent: string };
 const followTheController: typeof onTheTelevision = (page: Document = document): void => {
   const view = page.defaultView;
 
-  if (view === null || typeof view.navigator.getGamepads !== 'function') {
+  if (view === null || typeof view.navigator.getGamepads !== "function") {
     return;
   }
 
   const asked: AskedOfTheBrowser = view.navigator;
 
-  if (typeof asked.gamepadInputEmulation === 'string') {
-    asked.gamepadInputEmulation = 'gamepad';
+  if (typeof asked.gamepadInputEmulation === "string") {
+    asked.gamepadInputEmulation = "gamepad";
   }
 
-  let holding: ReturnType<typeof keysFromTheController>['holding'] = new Map();
+  let holding: ReturnType<typeof keysFromTheController>["holding"] = new Map();
   let reading: number | null = null;
 
-  const press = (type: 'keydown' | 'keyup', key: string, isRepeat: boolean): void => {
+  const press = (type: "keydown" | "keyup", key: string, isRepeat: boolean): void => {
     const target = page.activeElement ?? page.body;
     const isUnhandled = target.dispatchEvent(
       new KeyboardEvent(type, { key, repeat: isRepeat, bubbles: true, cancelable: true }),
@@ -41,7 +41,7 @@ const followTheController: typeof onTheTelevision = (page: Document = document):
     const isNativelyPressed =
       target instanceof view.HTMLButtonElement || target instanceof view.HTMLAnchorElement;
 
-    if (type === 'keydown' && key === 'Enter' && !isRepeat && isUnhandled && isNativelyPressed) {
+    if (type === "keydown" && key === "Enter" && !isRepeat && isUnhandled && isNativelyPressed) {
       target.click();
     }
   };
@@ -59,12 +59,12 @@ const followTheController: typeof onTheTelevision = (page: Document = document):
     holding = keys.holding;
 
     for (const key of keys.up) {
-      press('keyup', key, false);
+      press("keyup", key, false);
     }
 
     for (const { key, isRepeat } of keys.down) {
       theController().hear();
-      press('keydown', key, isRepeat);
+      press("keydown", key, isRepeat);
     }
   };
 
@@ -75,7 +75,7 @@ const followTheController: typeof onTheTelevision = (page: Document = document):
     }
 
     for (const key of holding.keys()) {
-      press('keyup', key, false);
+      press("keyup", key, false);
     }
 
     holding = new Map();
@@ -87,14 +87,14 @@ const followTheController: typeof onTheTelevision = (page: Document = document):
     }
   };
 
-  view.addEventListener('gamepadconnected', start);
-  view.addEventListener('gamepaddisconnected', () => {
+  view.addEventListener("gamepadconnected", start);
+  view.addEventListener("gamepaddisconnected", () => {
     if (controllers().length === 0) {
       stop();
     }
   });
-  view.addEventListener('focus', start);
-  view.addEventListener('blur', stop);
+  view.addEventListener("focus", start);
+  view.addEventListener("blur", stop);
   start();
 };
 

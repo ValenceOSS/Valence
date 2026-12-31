@@ -1,8 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { reduceMotion } from '@ValenceLabs/core/testing/reduceMotion';
-import type { OrbGl } from './MoodBackground.types';
-import { orbsOf } from './orbsOf';
-import { paintOrbs } from './paintOrbs';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
+import type { OrbGl } from "./MoodBackground.types";
+import { orbsOf } from "./orbsOf";
+import { paintOrbs } from "./paintOrbs";
 
 const glThat = (compiles = true): OrbGl => ({
   ARRAY_BUFFER: 0x8892,
@@ -37,19 +37,19 @@ const glThat = (compiles = true): OrbGl => ({
   viewport: vi.fn(),
 });
 
-const BLUE = orbsOf([{ color: '#3355aa' }]);
-const RED = orbsOf([{ color: '#aa3322' }]);
+const BLUE = orbsOf([{ color: "#3355aa" }]);
+const RED = orbsOf([{ color: "#aa3322" }]);
 
-describe('paintOrbs', () => {
+describe("paintOrbs", () => {
   let frames: FrameRequestCallback[] = [];
 
   beforeEach(() => {
     frames = [];
-    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((next) => {
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((next) => {
       frames.push(next);
       return frames.length;
     });
-    vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => undefined);
+    vi.spyOn(window, "cancelAnimationFrame").mockImplementation(() => undefined);
   });
 
   afterEach(() => {
@@ -62,10 +62,10 @@ describe('paintOrbs', () => {
     return next !== undefined;
   };
 
-  it('sizes the canvas to its box within a pixel budget and draws', () => {
+  it("sizes the canvas to its box within a pixel budget and draws", () => {
     const gl = glThat();
-    const canvas = document.createElement('canvas');
-    vi.spyOn(canvas, 'getBoundingClientRect').mockReturnValue(
+    const canvas = document.createElement("canvas");
+    vi.spyOn(canvas, "getBoundingClientRect").mockReturnValue(
       DOMRect.fromRect({ width: 1280, height: 800 }),
     );
     paintOrbs(gl, canvas, BLUE, () => BLUE, false);
@@ -76,10 +76,10 @@ describe('paintOrbs', () => {
     expect(frames).toHaveLength(0);
   });
 
-  it('eases towards new colours until they settle, waking when asked', () => {
+  it("eases towards new colours until they settle, waking when asked", () => {
     const gl = glThat();
     let wanted = BLUE;
-    const painting = paintOrbs(gl, document.createElement('canvas'), BLUE, () => wanted, false);
+    const painting = paintOrbs(gl, document.createElement("canvas"), BLUE, () => wanted, false);
     run(performance.now());
     wanted = RED;
     painting?.wake();
@@ -92,27 +92,27 @@ describe('paintOrbs', () => {
     expect(painting?.stop()).toBe(RED);
   });
 
-  it('jumps straight to new colours when less motion is asked for, and never drifts', () => {
+  it("jumps straight to new colours when less motion is asked for, and never drifts", () => {
     reduceMotion();
     const gl = glThat();
-    paintOrbs(gl, document.createElement('canvas'), BLUE, () => RED, true);
+    paintOrbs(gl, document.createElement("canvas"), BLUE, () => RED, true);
     run(performance.now() + 1);
     expect(frames).toHaveLength(0);
     expect(gl.uniform1f).toHaveBeenCalledWith({}, 0);
   });
 
-  it('keeps drifting while asked to', () => {
+  it("keeps drifting while asked to", () => {
     const gl = glThat();
-    paintOrbs(gl, document.createElement('canvas'), BLUE, () => BLUE, true);
+    paintOrbs(gl, document.createElement("canvas"), BLUE, () => BLUE, true);
     run(performance.now() + 16);
     expect(frames).toHaveLength(1);
   });
 
-  it('gives up when the shaders will not compile', () => {
+  it("gives up when the shaders will not compile", () => {
     expect(
-      paintOrbs(glThat(false), document.createElement('canvas'), BLUE, () => BLUE, false),
+      paintOrbs(glThat(false), document.createElement("canvas"), BLUE, () => BLUE, false),
     ).toBeNull();
     const gl = { ...glThat(), createShader: vi.fn(() => null) };
-    expect(paintOrbs(gl, document.createElement('canvas'), BLUE, () => BLUE, false)).toBeNull();
+    expect(paintOrbs(gl, document.createElement("canvas"), BLUE, () => BLUE, false)).toBeNull();
   });
 });

@@ -8,74 +8,74 @@ import {
   Repeat,
   Repeat1,
   Users,
-} from '@keyline-icons/react-native';
+} from "@keyline-icons/react-native";
 import {
   Heart as HeartFilled,
   Pause as PauseFilled,
   Play as PlayFilled,
   SkipBack as SkipBackFilled,
   SkipForward as SkipForwardFilled,
-} from '@keyline-icons/react-native/fill';
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
-import { Animated, PanResponder, StyleSheet, View, useWindowDimensions } from 'react-native';
-import * as Haptics from 'expo-haptics';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { albumArtworkUrl } from '@ValenceClient/music/fetchMusic';
-import { howTheFileSounds } from '@ValenceClient/music/howTheFileSounds';
-import { useWhatIsPlaying } from '@ValenceClient/music/useWhatIsPlaying';
-import { useFavourites } from '@ValenceClient/library/useFavourites';
-import { useWatchingProfile } from '@ValenceClient/profiles/useWatchingProfile';
-import { useListeningParty } from '@ValenceClient/party/listeningParty';
-import { listenerControls } from '@ValenceClient/party/listenerControls';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { AQualitySheet } from '@ValenceMobile/components/AQualitySheet/AQualitySheet';
-import { describeAudioQuality } from '@ValenceClient/music/describeAudioQuality';
-import { APartyPanel } from '@ValenceMobile/components/APartyPanel/APartyPanel';
-import { ALitCircle } from '@ValenceMobile/components/ALitCircle/ALitCircle';
-import { ADevicesSheet } from '@ValenceMobile/components/ADevicesSheet/ADevicesSheet';
-import { AirPlayButton } from '@ValenceMobile/components/AirPlayButton/AirPlayButton';
-import { AMoodBackground } from '@ValenceMobile/components/AMoodBackground/AMoodBackground';
-import { AVolumeSlider } from '@ValenceMobile/components/AVolumeSlider/AVolumeSlider';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { PLAYERS_APART } from '@ValenceMobile/audio/PLAYERS_APART';
-import { playerColumns } from '@ValenceMobile/audio/playerColumns';
-import { TheLyrics } from '@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/TheLyrics';
-import { TheEpisodePlayer } from '@ValenceMobile/components/TheMusicPlayer/components/TheEpisodePlayer/TheEpisodePlayer';
-import { ThePlaceInTheSong } from '@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong';
-import { TheUpNext } from '@ValenceMobile/components/TheMusicPlayer/components/TheUpNext/TheUpNext';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useIsShortScreen } from '@ValenceMobile/hooks/useIsShortScreen';
-import { useTheMusic } from '@ValenceMobile/hooks/useTheMusic';
-import { usePictureLights } from '@ValenceMobile/hooks/usePictureLights';
-import { usePictureTint } from '@ValenceMobile/hooks/usePictureTint';
-import { ARoundAction } from '@ValenceMobile/components/ARoundAction/ARoundAction';
-import { ASplitButton } from '@ValenceMobile/components/ASplitButton/ASplitButton';
-import { ATintedGround } from '@ValenceMobile/components/ATintedGround/ATintedGround';
-import { trackMenuItems } from '@ValenceMobile/music/trackMenuItems';
-import { usePrefersStillness } from '@ValenceNative/motion/usePrefersStillness';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { SPRINGS } from '@ValenceMobile/theme/SPRINGS';
-import { EASINGS } from '@ValenceMobile/theme/EASINGS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import { withAlpha } from '@ValenceCore/functions/withAlpha';
-import { shuffleModeOf } from '@ValenceClient/music/shuffleModeOf';
-import { AShuffleMark } from '@ValenceMobile/components/AShuffleMark/AShuffleMark';
-import { useWhereTheClockIs } from '@ValenceMobile/hooks/useWhereTheClockIs';
-import { CLOCK_ROW_HIGH } from '@ValenceMobile/platform/CLOCK_ROW_HIGH';
-import { BESIDE_THE_ARROW } from '@ValenceMobile/audio/BESIDE_THE_ARROW';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { drawsNatively } from '@ValenceMobile/platform/drawsNatively';
-import type { TheMusicPlayerProps } from './TheMusicPlayer.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react-native/fill";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { Animated, PanResponder, StyleSheet, View, useWindowDimensions } from "react-native";
+import * as Haptics from "expo-haptics";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
+import { howTheFileSounds } from "@ValenceClient/music/howTheFileSounds";
+import { useWhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
+import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
+import { useListeningParty } from "@ValenceClient/party/listeningParty";
+import { listenerControls } from "@ValenceClient/party/listenerControls";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { AQualitySheet } from "@ValenceMobile/components/AQualitySheet/AQualitySheet";
+import { describeAudioQuality } from "@ValenceClient/music/describeAudioQuality";
+import { APartyPanel } from "@ValenceMobile/components/APartyPanel/APartyPanel";
+import { ALitCircle } from "@ValenceMobile/components/ALitCircle/ALitCircle";
+import { ADevicesSheet } from "@ValenceMobile/components/ADevicesSheet/ADevicesSheet";
+import { AirPlayButton } from "@ValenceMobile/components/AirPlayButton/AirPlayButton";
+import { AMoodBackground } from "@ValenceMobile/components/AMoodBackground/AMoodBackground";
+import { AVolumeSlider } from "@ValenceMobile/components/AVolumeSlider/AVolumeSlider";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { PLAYERS_APART } from "@ValenceMobile/audio/PLAYERS_APART";
+import { playerColumns } from "@ValenceMobile/audio/playerColumns";
+import { TheLyrics } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/TheLyrics";
+import { TheEpisodePlayer } from "@ValenceMobile/components/TheMusicPlayer/components/TheEpisodePlayer/TheEpisodePlayer";
+import { ThePlaceInTheSong } from "@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong";
+import { TheUpNext } from "@ValenceMobile/components/TheMusicPlayer/components/TheUpNext/TheUpNext";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
+import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
+import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
+import { usePictureTint } from "@ValenceMobile/hooks/usePictureTint";
+import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
+import { ASplitButton } from "@ValenceMobile/components/ASplitButton/ASplitButton";
+import { ATintedGround } from "@ValenceMobile/components/ATintedGround/ATintedGround";
+import { trackMenuItems } from "@ValenceMobile/music/trackMenuItems";
+import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
+import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import { withAlpha } from "@ValenceCore/functions/withAlpha";
+import { shuffleModeOf } from "@ValenceClient/music/shuffleModeOf";
+import { AShuffleMark } from "@ValenceMobile/components/AShuffleMark/AShuffleMark";
+import { useWhereTheClockIs } from "@ValenceMobile/hooks/useWhereTheClockIs";
+import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
+import { BESIDE_THE_ARROW } from "@ValenceMobile/audio/BESIDE_THE_ARROW";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
+import type { TheMusicPlayerProps } from "./TheMusicPlayer.types";
+import { t } from "@ValenceI18n/t";
 
 const SHUFFLE_LABELS = {
-  off: t('common.shuffle'),
-  on: t('common.smartShuffle'),
-  smart: t('common.stopShuffling'),
+  off: t("common.shuffle"),
+  on: t("common.smartShuffle"),
+  smart: t("common.stopShuffling"),
 } as const;
 
 const RESTING = 0.95;
@@ -108,35 +108,35 @@ const NAME_GAP = 12;
 
 const styles = StyleSheet.create({
   art: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 16,
-    justifyContent: 'center',
-    overflow: 'hidden',
+    justifyContent: "center",
+    overflow: "hidden",
   },
   badge: { borderRadius: 6, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 2 },
   beside: { flex: 1 },
   besideWithWays: { gap: 20 },
   column: { gap: 20 },
-  upright: { alignSelf: 'center', flex: 1 },
+  upright: { alignSelf: "center", flex: 1 },
   split: { flex: 1 },
-  sideBySide: { flexDirection: 'row', gap: PLAYERS_APART },
-  controls: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between' },
-  cover: { left: 0, position: 'absolute', top: 0, transformOrigin: 'top left' },
+  sideBySide: { flexDirection: "row", gap: PLAYERS_APART },
+  controls: { alignItems: "center", flexDirection: "row", justifyContent: "space-between" },
+  cover: { left: 0, position: "absolute", top: 0, transformOrigin: "top left" },
   floating: {
     borderRadius: 16,
-    shadowColor: '#000000',
+    shadowColor: "#000000",
     shadowOffset: { height: 16, width: 0 },
     shadowOpacity: 0.4,
     shadowRadius: 28,
   },
-  extras: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-around' },
-  fills: { height: '100%', width: '100%' },
+  extras: { alignItems: "center", flexDirection: "row", justifyContent: "space-around" },
+  fills: { height: "100%", width: "100%" },
   foot: { gap: 14 },
-  head: { alignItems: 'center', flexDirection: 'row', gap: NAME_GAP },
+  head: { alignItems: "center", flexDirection: "row", gap: NAME_GAP },
   reach: { padding: 10 },
   said: { flex: 1, gap: 2 },
   top: { flex: 1, gap: HEAD_GAP },
-  clips: { left: 0, overflow: 'hidden', position: 'absolute' },
+  clips: { left: 0, overflow: "hidden", position: "absolute" },
   whole: { flex: 1 },
 });
 
@@ -211,7 +211,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
     [everyone.data],
   );
   const favourites = useFavourites(useWatchingProfile());
-  const [beside, setBeside] = useState<'nothing' | 'queue' | 'lyrics'>('nothing');
+  const [beside, setBeside] = useState<"nothing" | "queue" | "lyrics">("nothing");
   const [topHigh, setTopHigh] = useState(0);
   const isStill = usePrefersStillness();
   const track = state.current;
@@ -220,12 +220,12 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const isBesideTheArrow = isSideBySide && clockTakes !== null;
   const travel = isSideBySide ? across / RESTING : width;
   const words = useQuery({
-    ...musicQueries.lyrics(track?.id ?? ''),
+    ...musicQueries.lyrics(track?.id ?? ""),
     enabled: track?.hasLyrics === true,
   });
   const hasWords =
     track?.hasLyrics === true && (words.isPending || (words.data?.lines.length ?? 0) > 0);
-  const opened = !isSideBySide || beside !== 'nothing' ? beside : hasWords ? 'lyrics' : 'queue';
+  const opened = !isSideBySide || beside !== "nothing" ? beside : hasWords ? "lyrics" : "queue";
   const side = Math.max(
     Math.min(
       isBesideTheArrow
@@ -244,7 +244,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const coverToRead =
     track === null || !track.album.hasArtwork
       ? null
-      : onThisServer(albumArtworkUrl(track.album.id, 'small'));
+      : onThisServer(albumArtworkUrl(track.album.id, "small"));
   const lights = usePictureLights(coverToRead);
   const tint = usePictureTint(coverToRead);
   const cache = useQueryClient();
@@ -257,13 +257,13 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const [shown, setShown] = useState({ id: track?.id ?? null, cover });
   const [leaving, setLeaving] = useState<{ id: string; cover: string | null } | null>(null);
   const leavingId = leaving?.id ?? null;
-  const isFolded = !isSideBySide && beside !== 'nothing';
+  const isFolded = !isSideBySide && beside !== "nothing";
   const isOnlyTheButtons = isFolded && isShort;
   const [besideShown, setBesideShown] = useState(opened);
-  const [besideLeaving, setBesideLeaving] = useState<'queue' | 'lyrics' | null>(null);
+  const [besideLeaving, setBesideLeaving] = useState<"queue" | "lyrics" | null>(null);
   const [switching] = useState(() => new Animated.Value(1));
   const [position] = useState(() => new Animated.Value(at));
-  const [lastAt] = useState(() => new Map<'at', number>([['at', at]]));
+  const [lastAt] = useState(() => new Map<"at", number>([["at", at]]));
   const queue = state.queue;
 
   /**
@@ -282,7 +282,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
     const place = queue.at + step;
     const isRound = place < 0 || place >= length;
 
-    if (isRound && (queue.repeat !== 'all' || length < 2)) {
+    if (isRound && (queue.repeat !== "all" || length < 2)) {
       return null;
     }
 
@@ -300,7 +300,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const [latest] = useState(
     () =>
       new Map<
-        'now',
+        "now",
         {
           at: number;
           page: number;
@@ -312,7 +312,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   );
 
   useEffect(() => {
-    latest.set('now', {
+    latest.set("now", {
       at,
       page: travel * (isPlaying ? 1 : RESTING),
       hasBefore: before !== null && !isFollowing,
@@ -336,7 +336,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       onMoveShouldSetPanResponderCapture: (_, gesture) =>
         Math.abs(gesture.dx) > 10 && Math.abs(gesture.dx) > Math.abs(gesture.dy) * 2,
       onPanResponderMove: (_, gesture) => {
-        const now = latest.get('now');
+        const now = latest.get("now");
 
         if (now === undefined) {
           return;
@@ -347,7 +347,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
         position.setValue(now.at - (canGo ? gesture.dx : gesture.dx * HELD_BACK) / now.page);
       },
       onPanResponderRelease: (_, gesture) => {
-        const now = latest.get('now');
+        const now = latest.get("now");
         const towards = (gesture.dx === 0 ? gesture.vx : gesture.dx) < 0 ? 1 : -1;
         const canGo = towards === 1 ? now?.hasAfter === true : now?.hasBefore === true;
         const isTurning =
@@ -382,19 +382,19 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       onPanResponderTerminate: () => {
         Animated.spring(position, {
           ...SPRINGS.liquid,
-          toValue: latest.get('now')?.at ?? 0,
+          toValue: latest.get("now")?.at ?? 0,
           useNativeDriver: true,
         }).start();
       },
     }),
   );
-  const shift = isStill ? 0 : SWITCH_SHIFT * (besideShown === 'queue' ? 1 : -1);
+  const shift = isStill ? 0 : SWITCH_SHIFT * (besideShown === "queue" ? 1 : -1);
   const besideComesIn = useMemo(
     () =>
       folding.interpolate({
         inputRange: [0.4, 1],
         outputRange: [0, 1],
-        extrapolate: 'clamp',
+        extrapolate: "clamp",
       }),
     [folding],
   );
@@ -428,7 +428,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       folding.interpolate({
         inputRange: [0, NEIGHBOURS_WAIT],
         outputRange: [1, 0],
-        extrapolate: 'clamp',
+        extrapolate: "clamp",
       }),
     [folding],
   );
@@ -455,7 +455,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   const { seek } = controls;
 
   if (besideShown !== opened) {
-    if (besideShown !== 'nothing' && opened !== 'nothing') {
+    if (besideShown !== "nothing" && opened !== "nothing") {
       setBesideLeaving(besideShown);
     }
 
@@ -471,9 +471,9 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   }
 
   useLayoutEffect(() => {
-    const was = lastAt.get('at') ?? at;
+    const was = lastAt.get("at") ?? at;
 
-    lastAt.set('at', at);
+    lastAt.set("at", at);
 
     if (Math.abs(at - was) === 1 && !isStill && !isFolded) {
       Animated.spring(position, { ...FOLDS, toValue: at }).start();
@@ -546,16 +546,16 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
     return (
       <Screen centres onBack={onBack} goesBackDown>
         <Words tone="muted" isCentred>
-          {t('common.nothingIsPlaying')}
+          {t("common.nothingIsPlaying")}
         </Words>
       </Screen>
     );
   }
 
   const isLiked = favourites.isKept(track.id);
-  const repeat = state.queue?.repeat ?? 'off';
+  const repeat = state.queue?.repeat ?? "off";
   const shuffling = shuffleModeOf(state.queue);
-  const sounds = howTheFileSounds(track, (state.playingQuality ?? state.quality) === 'lossless');
+  const sounds = howTheFileSounds(track, (state.playingQuality ?? state.quality) === "lossless");
   const firstArtist = track.artists[0];
 
   /**
@@ -586,7 +586,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       parts={[
         {
           icon: isLiked ? HeartFilled : Heart,
-          label: isLiked ? t('common.removeFromLikedSongs') : t('common.like'),
+          label: isLiked ? t("common.removeFromLikedSongs") : t("common.like"),
           isChosen: isLiked,
           onPress: () => {
             favourites.toggle(track.id);
@@ -594,7 +594,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
         },
         {
           icon: MoreHorizontal,
-          label: t('common.moreForTitle', { title: track.title }),
+          label: t("common.moreForTitle", { title: track.title }),
           menu: {
             title: track.title,
             items: trackMenuItems({
@@ -625,7 +625,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
         return (
           <Animated.View
             key={which}
-            pointerEvents={isLeaving ? 'none' : 'auto'}
+            pointerEvents={isLeaving ? "none" : "auto"}
             style={[
               isLeaving ? StyleSheet.absoluteFill : styles.beside,
               {
@@ -634,7 +634,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
               },
             ]}
           >
-            {which === 'queue' ? <TheUpNext /> : <TheLyrics trackId={track.id} onSeek={seek} />}
+            {which === "queue" ? <TheUpNext /> : <TheLyrics trackId={track.id} onSeek={seek} />}
           </Animated.View>
         );
       })}
@@ -650,8 +650,8 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
         tone="bare"
         label={
           firstArtist === undefined
-            ? t('common.goToArtist')
-            : t('common.openName', { name: firstArtist.name })
+            ? t("common.goToArtist")
+            : t("common.openName", { name: firstArtist.name })
         }
         onPress={() => {
           if (firstArtist !== undefined) {
@@ -660,7 +660,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
         }}
       >
         <Words tone="muted" lines={1}>
-          {track.artists.map((artist) => artist.name).join(', ')}
+          {track.artists.map((artist) => artist.name).join(", ")}
         </Words>
       </Button>
     </Animated.View>
@@ -670,22 +670,22 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
     <View style={styles.extras}>
       <ARoundAction
         icon={Mic}
-        says={t('common.lyrics')}
-        isChosen={opened === 'lyrics'}
-        isLit={opened === 'lyrics'}
-        isDisabled={!hasWords && opened !== 'lyrics'}
+        says={t("common.lyrics")}
+        isChosen={opened === "lyrics"}
+        isLit={opened === "lyrics"}
+        isDisabled={!hasWords && opened !== "lyrics"}
         onPress={() => {
-          setBeside((was) => (isSideBySide || was !== 'lyrics' ? 'lyrics' : 'nothing'));
+          setBeside((was) => (isSideBySide || was !== "lyrics" ? "lyrics" : "nothing"));
         }}
       />
 
       {drawsNatively() ? (
-        <ARoundAction drawn={<AirPlayButton isBare />} says={t('phone.theMusicPlayer.airPlay')} />
+        <ARoundAction drawn={<AirPlayButton isBare />} says={t("phone.theMusicPlayer.airPlay")} />
       ) : null}
 
       <ARoundAction
         icon={LaptopSmartphone}
-        says={t('common.devices')}
+        says={t("common.devices")}
         isChosen={state.remote !== null}
         isLit={state.remote !== null}
         onPress={() => {
@@ -696,7 +696,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
       {watchParty === undefined ? null : (
         <ARoundAction
           icon={Users}
-          says={t('phone.theMusicPlayer.party')}
+          says={t("phone.theMusicPlayer.party")}
           isChosen={listening !== null}
           isLit={listening !== null}
           onPress={() => {
@@ -707,11 +707,11 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
       <ARoundAction
         icon={ListMusic}
-        says={t('common.queue')}
-        isChosen={opened === 'queue'}
-        isLit={opened === 'queue'}
+        says={t("common.queue")}
+        isChosen={opened === "queue"}
+        isLit={opened === "queue"}
         onPress={() => {
-          setBeside((was) => (isSideBySide || was !== 'queue' ? 'queue' : 'nothing'));
+          setBeside((was) => (isSideBySide || was !== "queue" ? "queue" : "nothing"));
         }}
       />
     </View>
@@ -741,7 +741,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                 <View {...turning.panHandlers}>
                   <Button
                     tone="bare"
-                    label={t('common.openTitle', { title: track.album.title })}
+                    label={t("common.openTitle", { title: track.album.title })}
                     onPress={() => {
                       onAlbum(track.album.id);
                     }}
@@ -754,9 +754,9 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                 {isFolded ? (
                   <Button
                     tone="bare"
-                    label={t('phone.theMusicPlayer.showTheCover')}
+                    label={t("phone.theMusicPlayer.showTheCover")}
                     onPress={() => {
-                      setBeside('nothing');
+                      setBeside("nothing");
                     }}
                   >
                     <View style={{ height: SMALL, width: SMALL }} />
@@ -845,7 +845,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                   <ThePlaceInTheSong title={track.title} onSeek={seek} isFixed={!controls.maySeek}>
                     <Button
                       tone="bare"
-                      label={t('common.quality')}
+                      label={t("common.quality")}
                       isDisabled={state.remote !== null}
                       onPress={() => {
                         setIsChoosingQuality(true);
@@ -868,7 +868,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                     <Button
                       tone="bare"
                       label={SHUFFLE_LABELS[shuffling]}
-                      isChosen={shuffling !== 'off'}
+                      isChosen={shuffling !== "off"}
                       isDisabled={isFollowing}
                       onPress={() => player.cycleShuffle()}
                     >
@@ -877,7 +877,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
                     <Button
                       tone="bare"
-                      label={t('common.previous')}
+                      label={t("common.previous")}
                       isDisabled={isFollowing}
                       onPress={() => player.previous()}
                     >
@@ -888,7 +888,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
                     <Button
                       tone="bare"
-                      label={isPlaying ? t('common.pause') : t('common.play')}
+                      label={isPlaying ? t("common.pause") : t("common.play")}
                       isDisabled={!controls.mayPlayPause}
                       onPress={controls.playPause}
                     >
@@ -903,7 +903,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
                     <Button
                       tone="bare"
-                      label={t('common.next')}
+                      label={t("common.next")}
                       isDisabled={isFollowing}
                       onPress={() => player.next()}
                     >
@@ -915,20 +915,20 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
                     <Button
                       tone="bare"
                       label={
-                        repeat === 'off'
-                          ? t('common.repeatEverything')
-                          : repeat === 'all'
-                            ? t('common.repeatThisSong')
-                            : t('common.stopRepeating')
+                        repeat === "off"
+                          ? t("common.repeatEverything")
+                          : repeat === "all"
+                            ? t("common.repeatThisSong")
+                            : t("common.stopRepeating")
                       }
-                      isChosen={repeat !== 'off'}
+                      isChosen={repeat !== "off"}
                       isDisabled={isFollowing}
                       onPress={() => player.cycleRepeat()}
                     >
                       <ALitCircle
-                        of={repeat === 'one' ? Repeat1 : Repeat}
+                        of={repeat === "one" ? Repeat1 : Repeat}
                         size={20}
-                        isLit={repeat !== 'off'}
+                        isLit={repeat !== "off"}
                       />
                     </Button>
                   </View>
@@ -941,7 +941,7 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
 
               {state.remote === null ? null : (
                 <Words size="small" tone="muted" isCentred>
-                  {t('common.playingOnLabel', { label: state.remote.label })}
+                  {t("common.playingOnLabel", { label: state.remote.label })}
                 </Words>
               )}
 
@@ -993,6 +993,6 @@ const TheMusicPlayer = ({ onArtist, onAlbum, onBack, watchParty }: TheMusicPlaye
   );
 };
 
-TheMusicPlayer.displayName = 'TheMusicPlayer';
+TheMusicPlayer.displayName = "TheMusicPlayer";
 
 export { TheMusicPlayer };

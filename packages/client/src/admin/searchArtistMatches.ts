@@ -1,6 +1,6 @@
-import { searchSayingWhy } from '@ValenceClient/admin/searchSayingWhy';
-import { MusicMatchListSchema } from '@ValenceClient/admin/MusicMatchListSchema';
-import type { MusicCatalogueHit } from '@ValenceContracts/schemas/MediaRequest';
+import { searchSayingWhy } from "@ValenceClient/admin/searchSayingWhy";
+import { MusicMatchListSchema } from "@ValenceClient/admin/MusicMatchListSchema";
+import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * Searches MusicBrainz for which artist one in the library really is.

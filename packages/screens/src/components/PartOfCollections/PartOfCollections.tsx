@@ -1,11 +1,11 @@
-import { useQuery } from '@tanstack/react-query';
-import { Layers as LayersIcon } from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { collectionQueries } from '@ValenceClient/query/collectionQueries';
-import { DialogSection } from '@ValenceScreens/components/DialogSection/DialogSection';
-import { usePlace } from '@ValenceScreens/navigation/usePlace';
-import type { PartOfCollectionsProps } from './PartOfCollections.types';
-import { t } from '@ValenceI18n/t';
+import { useQuery } from "@tanstack/react-query";
+import { Layers as LayersIcon } from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { collectionQueries } from "@ValenceClient/query/collectionQueries";
+import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
+import { usePlace } from "@ValenceScreens/navigation/usePlace";
+import type { PartOfCollectionsProps } from "./PartOfCollections.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The collections a film or programme belongs to, each leading to its collection, so somebody who
@@ -17,7 +17,7 @@ import { t } from '@ValenceI18n/t';
 const PartOfCollections = ({ subject }: PartOfCollectionsProps) => {
   const { go } = usePlace();
   const asked = useQuery({
-    ...collectionQueries.containing(subject ?? { mediaItemId: '' }),
+    ...collectionQueries.containing(subject ?? { mediaItemId: "" }),
     enabled: subject !== null,
   });
   const collections = subject === null ? [] : (asked.data ?? []);
@@ -27,7 +27,7 @@ const PartOfCollections = ({ subject }: PartOfCollectionsProps) => {
   }
 
   return (
-    <DialogSection heading={t('screens.partOfCollections.partOf')}>
+    <DialogSection heading={t("screens.partOfCollections.partOf")}>
       <span className="flex flex-wrap gap-2">
         {collections.map((collection) => (
           <Button
@@ -47,6 +47,6 @@ const PartOfCollections = ({ subject }: PartOfCollectionsProps) => {
   );
 };
 
-PartOfCollections.displayName = 'PartOfCollections';
+PartOfCollections.displayName = "PartOfCollections";
 
 export { PartOfCollections };

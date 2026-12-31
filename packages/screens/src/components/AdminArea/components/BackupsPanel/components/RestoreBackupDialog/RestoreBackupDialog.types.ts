@@ -1,4 +1,4 @@
-import type { Backup } from '@ValenceContracts/schemas/Backup';
+import type { Backup } from "@ValenceContracts/schemas/Backup";
 
 type RestoreBackupDialogProps = {
   backup: Backup | null;

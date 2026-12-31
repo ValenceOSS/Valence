@@ -1,6 +1,6 @@
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import type { HandedToNoteProps } from './HandedToNote.types';
-import { t } from '@ValenceI18n/t';
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import type { HandedToNoteProps } from "./HandedToNote.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Says a title is handled by a connected app — which searches, downloads and imports it while
@@ -10,13 +10,13 @@ import { t } from '@ValenceI18n/t';
  */
 const HandedToNote = ({ handedTo }: HandedToNoteProps) => (
   <section
-    aria-label={t('screens.adminArea.titlePage.handedToNote.handledByName', {
+    aria-label={t("screens.adminArea.titlePage.handedToNote.handledByName", {
       name: handedTo.appName,
     })}
     className="flex flex-col gap-2 rounded-2xl border border-line bg-raised p-5 sm:flex-row sm:items-center"
   >
     <p className="flex-1 text-sm text-text">
-      {t('screens.adminArea.titlePage.handedToNote.nameSearchesDownloadsAndImports', {
+      {t("screens.adminArea.titlePage.handedToNote.nameSearchesDownloadsAndImports", {
         name: handedTo.appName,
       })}
     </p>
@@ -24,15 +24,15 @@ const HandedToNote = ({ handedTo }: HandedToNoteProps) => (
     {handedTo.link === null ? null : (
       <Link
         href={handedTo.link}
-        newTabText={t('common.opensInANewTab')}
+        newTabText={t("common.opensInANewTab")}
         className="text-sm font-medium text-accent"
       >
-        {t('screens.adminArea.titlePage.handedToNote.openInName', { name: handedTo.appName })}
+        {t("screens.adminArea.titlePage.handedToNote.openInName", { name: handedTo.appName })}
       </Link>
     )}
   </section>
 );
 
-HandedToNote.displayName = 'HandedToNote';
+HandedToNote.displayName = "HandedToNote";
 
 export { HandedToNote };

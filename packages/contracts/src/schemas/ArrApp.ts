@@ -1,12 +1,12 @@
-import { z } from 'zod';
-import { MessageSchema } from '@ValenceI18n/MessageSchema';
-import { ProblemCodeFieldSchema } from './ProblemCode';
+import { z } from "zod";
+import { MessageSchema } from "@ValenceI18n/MessageSchema";
+import { ProblemCodeFieldSchema } from "./ProblemCode";
 
-const ARR_APP_KINDS = ['radarr', 'sonarr', 'lidarr', 'prowlarr'] as const;
+const ARR_APP_KINDS = ["radarr", "sonarr", "lidarr", "prowlarr"] as const;
 
 const ArrAppKindSchema = z.enum(ARR_APP_KINDS);
 
-const FULFILLING_ARR_APP_KINDS = ['radarr', 'sonarr', 'lidarr'] as const;
+const FULFILLING_ARR_APP_KINDS = ["radarr", "sonarr", "lidarr"] as const;
 
 const FulfillingArrAppKindSchema = z.enum(FULFILLING_ARR_APP_KINDS);
 
@@ -14,7 +14,7 @@ const ArrPathSchema = z
   .string()
   .trim()
   .max(500)
-  .transform((path) => (path.length > 1 ? path.replace(/\/+$/, '') : path));
+  .transform((path) => (path.length > 1 ? path.replace(/\/+$/, "") : path));
 
 const ArrAppSchema = z.object({
   id: z.string().uuid(),
@@ -38,9 +38,9 @@ const ArrAppDraftSchema = z.object({
   name: z.string().trim().min(1).max(80),
   kind: ArrAppKindSchema,
   url: z.string().trim().url(),
-  apiKey: z.string().trim().max(200).default(''),
-  remotePath: ArrPathSchema.default(''),
-  localPath: ArrPathSchema.default(''),
+  apiKey: z.string().trim().max(200).default(""),
+  remotePath: ArrPathSchema.default(""),
+  localPath: ArrPathSchema.default(""),
   isEnabled: z.boolean().default(true),
 });
 

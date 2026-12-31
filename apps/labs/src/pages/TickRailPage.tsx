@@ -1,39 +1,39 @@
-import { useEffect, useRef, useState } from 'react';
-import { Demo } from '@ValenceLabsSite/lab/Demo';
-import { Section } from '@ValenceLabsSite/lab/Section';
-import { TickRail } from '@ValenceLabs/core/components/TickRail/TickRail';
-import '@ValenceLabsSite/styles/tick-rail-demo.css';
+import { useEffect, useRef, useState } from "react";
+import { Demo } from "@ValenceLabsSite/lab/Demo";
+import { Section } from "@ValenceLabsSite/lab/Section";
+import { TickRail } from "@ValenceLabs/core/components/TickRail/TickRail";
+import "@ValenceLabsSite/styles/tick-rail-demo.css";
 
 const GUIDE = [
   {
-    id: 'overview',
-    title: 'Overview',
-    detail: 'What a Valence server is, and what it keeps for you.',
+    id: "overview",
+    title: "Overview",
+    detail: "What a Valence server is, and what it keeps for you.",
   },
-  { id: 'install', title: 'Install', detail: 'Get a server running on your own machine.' },
+  { id: "install", title: "Install", detail: "Get a server running on your own machine." },
   {
-    id: 'libraries',
-    title: 'Libraries',
-    detail: 'Point Valence at your films, shows, music and books.',
+    id: "libraries",
+    title: "Libraries",
+    detail: "Point Valence at your films, shows, music and books.",
   },
-  { id: 'people', title: 'People', detail: 'Invite your household, and choose what each can see.' },
-  { id: 'remote', title: 'Away from home', detail: 'Watch from anywhere with the same account.' },
+  { id: "people", title: "People", detail: "Invite your household, and choose what each can see." },
+  { id: "remote", title: "Away from home", detail: "Watch from anywhere with the same account." },
   {
-    id: 'transcoding',
-    title: 'Transcoding',
-    detail: 'Let the graphics card convert what a device can’t play.',
+    id: "transcoding",
+    title: "Transcoding",
+    detail: "Let the graphics card convert what a device can’t play.",
   },
   {
-    id: 'requests',
-    title: 'Requests',
-    detail: 'Let people ask for films and shows you don’t have yet.',
+    id: "requests",
+    title: "Requests",
+    detail: "Let people ask for films and shows you don’t have yet.",
   },
-  { id: 'plugins', title: 'Plugins', detail: 'Add sources, metadata and new kinds of library.' },
-  { id: 'backups', title: 'Backups', detail: 'Keep your watch history and settings safe.' },
+  { id: "plugins", title: "Plugins", detail: "Add sources, metadata and new kinds of library." },
+  { id: "backups", title: "Backups", detail: "Keep your watch history and settings safe." },
   {
-    id: 'updates',
-    title: 'Updates',
-    detail: 'How to update Valence, and how to go back.',
+    id: "updates",
+    title: "Updates",
+    detail: "How to update Valence, and how to go back.",
   },
 ] as const;
 
@@ -49,11 +49,11 @@ const Guide = () => {
         const seen = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (seen !== undefined) setCurrent(seen.target.id.replace('guide-', ''));
+        if (seen !== undefined) setCurrent(seen.target.id.replace("guide-", ""));
       },
-      { root: box, rootMargin: '0px 0px -70% 0px' },
+      { root: box, rootMargin: "0px 0px -70% 0px" },
     );
-    box.querySelectorAll('section').forEach((s) => watch.observe(s));
+    box.querySelectorAll("section").forEach((s) => watch.observe(s));
     return () => watch.disconnect();
   }, []);
   return (
@@ -65,8 +65,8 @@ const Guide = () => {
         onSelect={(id) => {
           setCurrent(id);
           scroller.current?.querySelector(`#guide-${id}`)?.scrollIntoView({
-            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-            block: 'start',
+            behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            block: "start",
           });
         }}
       />
@@ -84,7 +84,7 @@ const Guide = () => {
     </div>
   );
 };
-Guide.displayName = 'Guide';
+Guide.displayName = "Guide";
 
 const TickRailPage = () => (
   <Section
@@ -96,6 +96,6 @@ const TickRailPage = () => (
     </Demo>
   </Section>
 );
-TickRailPage.displayName = 'TickRailPage';
+TickRailPage.displayName = "TickRailPage";
 
 export { TickRailPage };

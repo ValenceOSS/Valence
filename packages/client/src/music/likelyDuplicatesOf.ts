@@ -1,4 +1,4 @@
-const COMMON_WORDS = new Set(['the', 'and', 'of', 'a', 'an', 'band', 'feat', 'ft', 'with']);
+const COMMON_WORDS = new Set(["the", "and", "of", "a", "an", "band", "feat", "ft", "with"]);
 
 const MOST_SUGGESTED = 12;
 
@@ -10,11 +10,11 @@ const MOST_SUGGESTED = 12;
  */
 const wordsOf = (name: string): string[] =>
   name
-    .normalize('NFKD')
-    .replace(/\p{Diacritic}/gu, '')
+    .normalize("NFKD")
+    .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
     .split(/[^\p{L}\p{N}]+/u)
-    .filter((word) => word !== '');
+    .filter((word) => word !== "");
 
 /**
  * How many single letters must change to turn one word into another.
@@ -57,10 +57,10 @@ const distanceBetween = (one: string, other: string): number => {
 const likenessOf = (one: string, other: string): number => {
   const ownWords = wordsOf(one);
   const theirWords = wordsOf(other);
-  const own = ownWords.join('');
-  const theirs = theirWords.join('');
+  const own = ownWords.join("");
+  const theirs = theirWords.join("");
 
-  if (own === '' || theirs === '') {
+  if (own === "" || theirs === "") {
     return 0;
   }
 

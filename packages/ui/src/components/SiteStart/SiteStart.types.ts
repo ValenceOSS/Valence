@@ -1,6 +1,6 @@
-import type { ComponentType } from 'react';
-import type { ValenceSite } from '@ValenceCore/project/ValenceSite';
-import type { InSiteLinkProps } from '@ValenceUI/SiteFooter.types';
+import type { ComponentType } from "react";
+import type { ValenceSite } from "@ValenceCore/project/ValenceSite";
+import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
 
 type SiteStartProps = {
   here: ValenceSite;

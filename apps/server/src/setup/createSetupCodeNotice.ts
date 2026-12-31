@@ -1,7 +1,7 @@
-import { mkdir, rm, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import type { Logger } from '@ValenceServer/logging/Logger';
-import { drawSetupCodeBanner } from '@ValenceServer/setup/drawSetupCodeBanner';
+import { mkdir, rm, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+import type { Logger } from "@ValenceServer/logging/Logger";
+import { drawSetupCodeBanner } from "@ValenceServer/setup/drawSetupCodeBanner";
 
 const REPEATS_EVERY_MS = 5 * 60 * 1000;
 
@@ -12,7 +12,7 @@ type SetupCodeNoticeOptions = {
   path: string;
   countUsers: () => Promise<number>;
   toConsole: (text: string) => void;
-  log: Pick<Logger, 'warn'>;
+  log: Pick<Logger, "warn">;
 };
 
 /**
@@ -39,12 +39,12 @@ const createSetupCodeNotice = ({
   let keeping: Promise<void> = Promise.resolve();
 
   const warnOfCounting = (reason: string): void => {
-    log.warn('server', `Whether anybody has an account could not be read: ${reason}`);
+    log.warn("server", `Whether anybody has an account could not be read: ${reason}`);
   };
 
   const remove = async (): Promise<void> => {
     await rm(path, { force: true }).catch((error: Error) => {
-      log.warn('server', `The old setup code could not be removed: ${error.message}`);
+      log.warn("server", `The old setup code could not be removed: ${error.message}`);
     });
   };
 
@@ -64,7 +64,7 @@ const createSetupCodeNotice = ({
     try {
       await mkdir(dirname(path), { recursive: true });
       await rm(path, { force: true });
-      await writeFile(path, `${code}\n`, { mode: 0o600, flag: 'wx' });
+      await writeFile(path, `${code}\n`, { mode: 0o600, flag: "wx" });
       isKept = true;
     } catch (error) {
       if (hasWarnedOfKeeping) {
@@ -73,7 +73,7 @@ const createSetupCodeNotice = ({
 
       hasWarnedOfKeeping = true;
       log.warn(
-        'server',
+        "server",
         `The setup code could not be kept for the setup-code command, so it is only on the console: ${error instanceof Error ? error.message : String(error)}`,
       );
     }

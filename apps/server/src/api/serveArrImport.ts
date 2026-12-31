@@ -1,33 +1,33 @@
-import { isBookKind } from '@ValenceContracts/functions/isBookKind';
-import { bodyOf } from '@ValenceI18n/bodyOf';
-import { refuse } from '@ValenceI18n/refuse';
-import { messageFrom } from '@ValenceI18n/messageFrom';
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import type { OpenAPIHono } from '@hono/zod-openapi';
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { refuse } from "@ValenceI18n/refuse";
+import { messageFrom } from "@ValenceI18n/messageFrom";
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import type { OpenAPIHono } from "@hono/zod-openapi";
 import type {
   ArrImportAsk,
   ArrImportOrder,
   ArrWanted,
   ArrWantedOutcome,
-} from '@ValenceContracts/schemas/ArrImport';
-import type { MediaRequestAsk } from '@ValenceContracts/schemas/MediaRequest';
-import type { Permission } from '@ValenceContracts/schemas/Permission';
-import { readSessionOnce } from '@ValenceServer/auth/readSessionOnce';
-import { accountOfRequester } from '@ValenceServer/arrImport/accountOfRequester';
+} from "@ValenceContracts/schemas/ArrImport";
+import type { MediaRequestAsk } from "@ValenceContracts/schemas/MediaRequest";
+import type { Permission } from "@ValenceContracts/schemas/Permission";
+import { readSessionOnce } from "@ValenceServer/auth/readSessionOnce";
+import { accountOfRequester } from "@ValenceServer/arrImport/accountOfRequester";
 import {
   applyArrImportRoute,
   askArrWantedRoute,
   planArrImportRoute,
-} from '@ValenceServer/routes/ArrImportRoute';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import type { AppContext } from '@ValenceServer/api/AppContext';
-import type { CreateAppOptions } from '@ValenceServer/api/CreateAppOptions';
+} from "@ValenceServer/routes/ArrImportRoute";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import type { AppContext } from "@ValenceServer/api/AppContext";
+import type { CreateAppOptions } from "@ValenceServer/api/CreateAppOptions";
 
 const IMPORTED_GRANTS: readonly Permission[] = [
-  'requests.ask',
-  'requests.askMusic',
-  'requests.autoApprove',
+  "requests.ask",
+  "requests.askMusic",
+  "requests.autoApprove",
 ];
 
 /**
@@ -45,7 +45,7 @@ const IMPORTED_GRANTS: readonly Permission[] = [
 const serveArrImport = (
   app: OpenAPIHono,
   context: AppContext,
-  options: Pick<CreateAppOptions, 'seriesOfTvdbId' | 'importedAccounts'>,
+  options: Pick<CreateAppOptions, "seriesOfTvdbId" | "importedAccounts">,
 ): void => {
   const { auth, library, throughRequests, draftFor, sayOfAsk, listUsers, requires } = context;
   const { seriesOfTvdbId = () => Promise.resolve(null), importedAccounts } = options;
@@ -67,23 +67,23 @@ const serveArrImport = (
   });
 
   app.openapi(planArrImportRoute, async (context) => {
-    const order = await orderOf(context.req.valid('json'));
+    const order = await orderOf(context.req.valid("json"));
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       client.planArrImport(order),
     );
 
-    return answer.kind === 'answered'
+    return answer.kind === "answered"
       ? context.json(answer.value, 200)
       : context.json(bodyOf(answer), answer.status);
   });
 
   app.openapi(applyArrImportRoute, async (context) => {
-    const order = await orderOf(context.req.valid('json'));
+    const order = await orderOf(context.req.valid("json"));
     const answer = await throughRequests(context.req.raw.headers, (client) =>
       client.applyArrImport(order),
     );
 
-    if (answer.kind !== 'answered') {
+    if (answer.kind !== "answered") {
       return context.json(bodyOf(answer), answer.status);
     }
 
@@ -100,14 +100,14 @@ const serveArrImport = (
       const updated = await library.update(entry.id, {
         defaultAudioLanguage: entry.defaultAudioLanguage,
         fulfilment: setting.fulfilment,
-        ...(setting.choice === 'takeOver' && setting.profileId !== null
+        ...(setting.choice === "takeOver" && setting.profileId !== null
           ? { requestProfileId: setting.profileId }
           : {}),
       });
 
       if (updated === null) {
         problems.push(
-          toMessage('server.arrImport.libraryCouldNotBeChanged', { library: entry.name }),
+          toMessage("server.arrImport.libraryCouldNotBeChanged", { library: entry.name }),
         );
       }
     }
@@ -118,14 +118,14 @@ const serveArrImport = (
   app.openapi(askArrWantedRoute, async (context) => {
     const headers = context.req.raw.headers;
 
-    if (!(await requires(headers, 'requests.manage'))) {
-      return context.json(refuse('error.common.thatIsForWhoeverSetsUp'), 403);
+    if (!(await requires(headers, "requests.manage"))) {
+      return context.json(refuse("error.common.thatIsForWhoeverSetsUp"), 403);
     }
 
     const admin = (await readSessionOnce(auth, headers))?.user ?? null;
 
     if (admin === null) {
-      return context.json(refuse('error.common.nobodyIsSignedIn'), 403);
+      return context.json(refuse("error.common.nobodyIsSignedIn"), 403);
     }
 
     const accounts = (await listUsers?.()) ?? [];
@@ -136,7 +136,7 @@ const serveArrImport = (
       outcome.failed.push({ key: item.key, title: item.title, problem });
     };
 
-    for (const item of context.req.valid('json').items) {
+    for (const item of context.req.valid("json").items) {
       const account =
         item.requester === null
           ? { id: admin.id, name: admin.name }
@@ -150,10 +150,10 @@ const serveArrImport = (
       };
       const tmdbId =
         item.tmdbId ??
-        (item.kind === 'series' && item.tvdbId !== null ? await seriesOfTvdbId(item.tvdbId) : null);
+        (item.kind === "series" && item.tvdbId !== null ? await seriesOfTvdbId(item.tvdbId) : null);
 
-      if (item.kind !== 'artist' && tmdbId === null) {
-        fail(item, toMessage('server.arrEmulation.theCatalogueKnowsNoSeriesByThat'));
+      if (item.kind !== "artist" && tmdbId === null) {
+        fail(item, toMessage("server.arrEmulation.theCatalogueKnowsNoSeriesByThat"));
         continue;
       }
 
@@ -161,12 +161,12 @@ const serveArrImport = (
         kind: item.kind,
         ...(tmdbId === null ? {} : { tmdbId }),
         ...(item.musicBrainzId === null ? {} : { musicBrainzId: item.musicBrainzId }),
-        seasons: item.kind === 'series' ? item.seasons : null,
+        seasons: item.kind === "series" ? item.seasons : null,
         ...(item.libraryId === null ? {} : { libraryId: item.libraryId }),
       };
       const drafted = await draftFor(asker, wanted, item.profileId ?? undefined);
 
-      if (drafted.kind === 'refused') {
+      if (drafted.kind === "refused") {
         fail(item, messageFrom(bodyOf(drafted)));
         continue;
       }
@@ -182,10 +182,10 @@ const serveArrImport = (
                 ? null
                 : { ...drafted.draft.handOff, startsQuietly: true },
           }),
-        ['requests.ask', 'requests.askMusic'],
+        ["requests.ask", "requests.askMusic"],
       );
 
-      if (answer.kind !== 'answered') {
+      if (answer.kind !== "answered") {
         fail(item, messageFrom(bodyOf(answer)));
         continue;
       }

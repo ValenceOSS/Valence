@@ -1,9 +1,9 @@
-import { DEFAULT_LIMIT } from '@ValenceServer/library/LibraryService';
-import type { ListItemsOptions } from '@ValenceServer/library/LibraryService';
-import type { ItemsQuery } from '@ValenceServer/routes/LibraryRoute';
-import type { z } from '@hono/zod-openapi';
-import { OCCASIONS } from '@ValenceContracts/constants/OCCASIONS';
-import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
+import { DEFAULT_LIMIT } from "@ValenceServer/library/LibraryService";
+import type { ListItemsOptions } from "@ValenceServer/library/LibraryService";
+import type { ItemsQuery } from "@ValenceServer/routes/LibraryRoute";
+import type { z } from "@hono/zod-openapi";
+import { OCCASIONS } from "@ValenceContracts/constants/OCCASIONS";
+import type { Occasion } from "@ValenceContracts/constants/OCCASIONS";
 
 /**
  * Splits a comma-separated list asked for in a query, leaving out empty entries.
@@ -12,7 +12,7 @@ import type { Occasion } from '@ValenceContracts/constants/OCCASIONS';
  * @returns Its entries.
  */
 const listed = (value: string | undefined): string[] =>
-  value === undefined ? [] : value.split(',').filter((one) => one.trim() !== '');
+  value === undefined ? [] : value.split(",").filter((one) => one.trim() !== "");
 
 /**
  * Reads the occasions asked for, leaving out any this server does not know.
@@ -71,9 +71,9 @@ const itemsOptionsOf = (
     ...(order === undefined ? {} : { order }),
     ...(profileId === null ? {} : { profileId }),
     ...(minYourStars === undefined ? {} : { minYourStars }),
-    ...(versions === 'all' ? { withVersions: true } : {}),
-    ...(shows === 'once' ? { showsOnce: true } : {}),
-    ...(details === 'full' ? { withDetails: true } : {}),
+    ...(versions === "all" ? { withVersions: true } : {}),
+    ...(shows === "once" ? { showsOnce: true } : {}),
+    ...(details === "full" ? { withDetails: true } : {}),
     limit: limit ?? DEFAULT_LIMIT,
     offset: offset ?? 0,
   };

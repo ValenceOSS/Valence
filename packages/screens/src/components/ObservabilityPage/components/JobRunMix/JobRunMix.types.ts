@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { JobRunFilter } from '@ValenceContracts/schemas/JobRun';
+import type { ReactNode } from "react";
+import type { JobRunFilter } from "@ValenceContracts/schemas/JobRun";
 
 type JobRunMixProps = {
   running?: number;

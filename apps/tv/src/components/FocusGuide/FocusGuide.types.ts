@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { StyleProp, View, ViewStyle } from 'react-native';
+import type { ReactNode } from "react";
+import type { StyleProp, View, ViewStyle } from "react-native";
 
 type FocusGuideProps = {
   isRemembering?: boolean;

@@ -1,14 +1,14 @@
-import { Alert } from '@ValenceLabs/core/components/Alert/Alert';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Section } from '@ValenceLabs/core/components/Section/Section';
-import { Switch } from '@ValenceLabs/core/components/Switch/Switch';
-import { t } from '@ValenceI18n/t';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { TELEMETRY_DOCS } from '@ValenceScreens/admin/TELEMETRY_DOCS';
-import { OriginList } from '@ValenceScreens/components/OriginList/OriginList';
-import type { AccessStepProps } from '@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep.types';
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
+import { t } from "@ValenceI18n/t";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { TELEMETRY_DOCS } from "@ValenceScreens/admin/TELEMETRY_DOCS";
+import { OriginList } from "@ValenceScreens/components/OriginList/OriginList";
+import type { AccessStepProps } from "@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep.types";
 
 /**
  * How the server is reached: each address people open Valence on, offered from what this browser
@@ -44,12 +44,12 @@ const AccessStep = ({
   onBack,
   onCreate,
 }: AccessStepProps) => {
-  const isPlainHere = detectedOrigin.startsWith('http://');
+  const isPlainHere = detectedOrigin.startsWith("http://");
 
   return (
     <SetupStepFrame
-      title={t('common.access')}
-      lead={t('screens.setupWizard.accessStep.valenceOnlyAcceptsSignInsFrom')}
+      title={t("common.access")}
+      lead={t("screens.setupWizard.accessStep.valenceOnlyAcceptsSignInsFrom")}
       onBack={onBack}
       isBackDisabled={isCreating}
       actions={
@@ -60,11 +60,11 @@ const AccessStep = ({
           disabled={origins.length === 0}
           onClick={onCreate}
         >
-          {t('screens.setupWizard.accessStep.createMyAccount')}
+          {t("screens.setupWizard.accessStep.createMyAccount")}
         </Button>
       }
     >
-      <Section title={t('screens.setupWizard.trustedOrigins')}>
+      <Section title={t("screens.setupWizard.trustedOrigins")}>
         <OriginList
           origins={origins}
           onOriginsChange={onOriginsChange}
@@ -74,11 +74,11 @@ const AccessStep = ({
       </Section>
 
       <Switch
-        label={t('screens.setupWizard.thisServerIsReachedOverHTTPS')}
+        label={t("screens.setupWizard.thisServerIsReachedOverHTTPS")}
         description={
           cookieSecure
-            ? t('screens.setupWizard.secureCookiesWillBeUsedLogin')
-            : t('screens.setupWizard.cookiesWillNotBeMarkedSecure')
+            ? t("screens.setupWizard.secureCookiesWillBeUsedLogin")
+            : t("screens.setupWizard.cookiesWillNotBeMarkedSecure")
         }
         checked={cookieSecure}
         onCheckedChange={onCookieSecureChange}
@@ -87,7 +87,7 @@ const AccessStep = ({
       {isTelemetryOffByEnvironment ? null : (
         <div className="flex flex-col gap-2">
           <Switch
-            label={t('common.shareAnonymousUsageStatistics')}
+            label={t("common.shareAnonymousUsageStatistics")}
             checked={sharesUsageStatistics}
             onCheckedChange={onSharesUsageStatisticsChange}
           />
@@ -96,7 +96,7 @@ const AccessStep = ({
             <Sentence
               words="screens.setupWizard.accessStep.onceADayValenceSendsAFewAnonymousCountsLink"
               fillings={{
-                link: <Link href={TELEMETRY_DOCS}>{t('common.whatIsSentAndWhy')}</Link>,
+                link: <Link href={TELEMETRY_DOCS}>{t("common.whatIsSentAndWhy")}</Link>,
               }}
             />
           </p>
@@ -106,9 +106,9 @@ const AccessStep = ({
       {cookieSecure && isPlainHere ? (
         <Alert
           tone="warning"
-          title={t('screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp')}
+          title={t("screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp")}
         >
-          {t('screens.setupWizard.accessStep.signingInHereStopsWorking')}
+          {t("screens.setupWizard.accessStep.signingInHereStopsWorking")}
         </Alert>
       ) : null}
 
@@ -117,6 +117,6 @@ const AccessStep = ({
   );
 };
 
-AccessStep.displayName = 'AccessStep';
+AccessStep.displayName = "AccessStep";
 
 export { AccessStep };

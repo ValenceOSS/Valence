@@ -1,10 +1,10 @@
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Children, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { reduced } from '@ValenceLabs/core/animations/reduced';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { EditableListContext } from './EditableListContext';
-import type { EditableListProps } from './EditableList.types';
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Children, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { EditableListContext } from "./EditableListContext";
+import type { EditableListProps } from "./EditableList.types";
 
 const FOLDS_MS = 220;
 
@@ -27,7 +27,7 @@ const EditableList = ({
   label,
   children,
   onAdd,
-  addLabel = 'Add',
+  addLabel = "Add",
   addIcon = PlusIcon,
   empty,
   className,
@@ -77,7 +77,7 @@ const EditableList = ({
     () => ({
       settled,
       afterRemove: () => {
-        footRef.current?.querySelector('button')?.focus();
+        footRef.current?.querySelector("button")?.focus();
       },
       leaves,
       goes,
@@ -92,7 +92,7 @@ const EditableList = ({
         role="group"
         aria-label={label}
         className={cn(
-          'v-editable-list overflow-hidden rounded-[calc(2.75rem*var(--round))] bg-field',
+          "v-editable-list overflow-hidden rounded-[calc(2.75rem*var(--round))] bg-field",
           className,
         )}
       >
@@ -104,8 +104,8 @@ const EditableList = ({
 
         {showsEmpty ? (
           <div
-            data-fresh={settled ? '' : undefined}
-            data-leaving={isEmpty ? undefined : ''}
+            data-fresh={settled ? "" : undefined}
+            data-leaving={isEmpty ? undefined : ""}
             className="grid grid-rows-[1fr] opacity-100 [transition:grid-template-rows_0.22s_var(--ease-out),opacity_0.16s_ease-out] data-fresh:starting:grid-rows-[0fr] data-fresh:starting:opacity-0 data-leaving:grid-rows-[0fr] data-leaving:opacity-0 motion-reduce:[transition:none]"
           >
             <div className="min-h-0 overflow-hidden">
@@ -117,8 +117,8 @@ const EditableList = ({
         <div
           ref={footRef}
           className={cn(
-            'p-1.5',
-            rows.length === 0 && empty === undefined ? '' : 'border-t border-line',
+            "p-1.5",
+            rows.length === 0 && empty === undefined ? "" : "border-t border-line",
           )}
         >
           <Button variant="ghost" size="sm" icon={addIcon} onClick={onAdd}>
@@ -130,6 +130,6 @@ const EditableList = ({
   );
 };
 
-EditableList.displayName = 'EditableList';
+EditableList.displayName = "EditableList";
 
 export { EditableList };

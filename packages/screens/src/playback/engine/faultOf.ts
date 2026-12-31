@@ -1,4 +1,4 @@
-import type { EngineFault } from '@ValenceContracts/schemas/EngineFault';
+import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
 
 const LONGEST_DETAIL = 300;
 
@@ -15,10 +15,10 @@ const TICKETED = /\/direct\/[^\s/?#]+[^\s]*/g;
  * @param failure - What failed, where there is something that says.
  * @returns The fault, its detail no longer than a log line carries.
  */
-const faultOf = (stage: EngineFault['stage'], failure: { message: string } | null): EngineFault => {
-  const said = failure?.message.replace(ADDRESS, '$1').replace(TICKETED, '/direct/').trim() ?? '';
+const faultOf = (stage: EngineFault["stage"], failure: { message: string } | null): EngineFault => {
+  const said = failure?.message.replace(ADDRESS, "$1").replace(TICKETED, "/direct/").trim() ?? "";
 
-  return { stage, detail: said === '' ? null : said.slice(0, LONGEST_DETAIL) };
+  return { stage, detail: said === "" ? null : said.slice(0, LONGEST_DETAIL) };
 };
 
 export { faultOf };

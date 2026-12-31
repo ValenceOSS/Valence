@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { monthGridOf } from '@ValenceCore/functions/monthGridOf';
-import { nameTheDay } from '@ValenceClient/calendar/nameTheDay';
-import { nameTheWeekday } from '@ValenceClient/calendar/nameTheWeekday';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { ACalendarMonthProps } from './ACalendarMonth.types';
+import { StyleSheet, Text, View } from "react-native";
+import { monthGridOf } from "@ValenceCore/functions/monthGridOf";
+import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
+import { nameTheWeekday } from "@ValenceClient/calendar/nameTheWeekday";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { ACalendarMonthProps } from "./ACalendarMonth.types";
 
 const DOTS_A_DAY = 3;
 
@@ -14,26 +14,26 @@ const DAY = 40;
 const DOT = 4;
 
 const styles = StyleSheet.create({
-  cell: { alignItems: 'center', flex: 1 },
+  cell: { alignItems: "center", flex: 1 },
   day: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: DAY / 2,
     gap: 2,
     height: DAY,
-    justifyContent: 'center',
+    justifyContent: "center",
     width: DAY,
   },
   dot: { borderRadius: DOT / 2, height: DOT, width: DOT },
-  dots: { flexDirection: 'row', gap: 2, height: DOT },
+  dots: { flexDirection: "row", gap: 2, height: DOT },
   grid: { gap: 4, paddingHorizontal: 4, paddingVertical: 8 },
-  number: { fontFamily: FONTS.sans.medium, fontSize: 15, fontVariant: ['tabular-nums'] },
-  week: { flexDirection: 'row' },
+  number: { fontFamily: FONTS.sans.medium, fontSize: 15, fontVariant: ["tabular-nums"] },
+  week: { flexDirection: "row" },
   weekday: {
     fontFamily: FONTS.sans.medium,
     fontSize: 11,
     letterSpacing: 1.2,
-    textAlign: 'center',
-    textTransform: 'uppercase',
+    textAlign: "center",
+    textTransform: "uppercase",
   },
 });
 
@@ -99,7 +99,7 @@ const ACalendarMonth = ({
                     style={[
                       styles.day,
                       {
-                        backgroundColor: isPicked ? colours.accent : 'transparent',
+                        backgroundColor: isPicked ? colours.accent : "transparent",
                         opacity: isPicked || date.slice(0, 7) === month ? 1 : 0.45,
                       },
                     ]}
@@ -127,6 +127,6 @@ const ACalendarMonth = ({
   );
 };
 
-ACalendarMonth.displayName = 'ACalendarMonth';
+ACalendarMonth.displayName = "ACalendarMonth";
 
 export { ACalendarMonth };

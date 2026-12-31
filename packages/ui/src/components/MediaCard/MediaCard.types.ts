@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
-import type { IconGlyph } from '@ValenceUI/Icon.types';
-import type { OriginMarkProps } from '@ValenceUI/OriginMark.types';
-import type { BadgeTone } from '@ValenceUI/Badge.types';
+import type { ReactNode } from "react";
+import type { IconGlyph } from "@ValenceUI/Icon.types";
+import type { OriginMarkProps } from "@ValenceUI/OriginMark.types";
+import type { BadgeTone } from "@ValenceUI/Badge.types";
 
-type MediaCardShape = 'poster' | 'wide' | 'book' | 'square';
+type MediaCardShape = "poster" | "wide" | "book" | "square";
 
-type MediaCardEmphasis = 'lead' | 'standard';
+type MediaCardEmphasis = "lead" | "standard";
 
 type MediaCardCorner = {
   icon: IconGlyph;
@@ -14,11 +14,11 @@ type MediaCardCorner = {
 
 type MediaCardMeter = {
   fraction: number;
-  tone: 'busy' | 'accent' | 'success' | 'highlight' | 'danger' | 'quiet' | 'gap';
+  tone: "busy" | "accent" | "success" | "highlight" | "danger" | "quiet" | "gap";
   label: string;
 };
 
-type MediaCardOrigin = Omit<OriginMarkProps, 'className'>;
+type MediaCardOrigin = Omit<OriginMarkProps, "className">;
 
 type MediaCardBadge = {
   label: string;

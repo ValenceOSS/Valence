@@ -1,4 +1,4 @@
-import { PAGE_DOT } from '@ValenceTv/components/PageDots/PAGE_DOT';
+import { PAGE_DOT } from "@ValenceTv/components/PageDots/PAGE_DOT";
 
 /**
  * Where a page dot sits in its row and how wide it is: the current one a longer pill, and every

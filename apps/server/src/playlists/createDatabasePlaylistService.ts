@@ -1,8 +1,8 @@
-import { randomUUID } from 'node:crypto';
-import { forgetPicture } from '@ValenceServer/pictures/forgetPicture';
-import { keepPicture } from '@ValenceServer/pictures/keepPicture';
-import { CROPS } from '@ValenceServer/pictures/CROPS';
-import { readPicture } from '@ValenceServer/pictures/readPicture';
+import { randomUUID } from "node:crypto";
+import { forgetPicture } from "@ValenceServer/pictures/forgetPicture";
+import { keepPicture } from "@ValenceServer/pictures/keepPicture";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { readPicture } from "@ValenceServer/pictures/readPicture";
 import {
   and,
   asc,
@@ -16,10 +16,10 @@ import {
   max,
   or,
   sql,
-} from 'drizzle-orm';
-import type { MissingSongToKeep } from '@ValenceServer/playlists/MissingSongToKeep';
-import type { SQL } from 'drizzle-orm';
-import { countAffected } from '@ValenceDatabase/countAffected';
+} from "drizzle-orm";
+import type { MissingSongToKeep } from "@ValenceServer/playlists/MissingSongToKeep";
+import type { SQL } from "drizzle-orm";
+import { countAffected } from "@ValenceDatabase/countAffected";
 import {
   library,
   mediaItem,
@@ -32,37 +32,37 @@ import {
   playlistImport,
   songLink,
   viewerProfile,
-} from '#dialect/Schema';
-import { catalogueUrlOf } from '@ValenceServer/playlists/import/catalogueUrlOf';
-import { songLinkKeyOf } from '@ValenceServer/playlists/import/songLinkKeyOf';
-import { upsert } from '@ValenceDatabase/upsert';
-import { SongRulesSchema } from '@ValenceContracts/schemas/SmartRules';
-import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
-import { smartEntryId } from '@ValenceServer/smart/smartEntryId';
-import { rememberFor } from '@ValenceServer/smart/rememberFor';
-import { songsMatching } from '@ValenceServer/smart/songsMatching';
-import { STEP, positionBetween } from './positionBetween';
-import { isTheTrackNamed } from '@ValenceServer/music/isTheTrackNamed';
-import { chooseTrack } from '@ValenceServer/playlists/import/chooseTrack';
-import { leadArtist } from '@ValenceServer/playlists/import/leadArtist';
-import { titleCore } from '@ValenceServer/playlists/import/titleCore';
-import type { ImportedSong } from '@ValenceServer/playlists/import/ImportedSong';
-import { missingCoverUrl } from '@ValenceServer/music/web/missingCoverUrl';
-import { namedPreviewUrl } from '@ValenceServer/music/web/namedPreviewUrl';
-import { ARTWORK_LIMITS } from '@ValenceServer/playlists/ARTWORK_LIMITS';
+} from "#dialect/Schema";
+import { catalogueUrlOf } from "@ValenceServer/playlists/import/catalogueUrlOf";
+import { songLinkKeyOf } from "@ValenceServer/playlists/import/songLinkKeyOf";
+import { upsert } from "@ValenceDatabase/upsert";
+import { SongRulesSchema } from "@ValenceContracts/schemas/SmartRules";
+import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
+import { smartEntryId } from "@ValenceServer/smart/smartEntryId";
+import { rememberFor } from "@ValenceServer/smart/rememberFor";
+import { songsMatching } from "@ValenceServer/smart/songsMatching";
+import { STEP, positionBetween } from "./positionBetween";
+import { isTheTrackNamed } from "@ValenceServer/music/isTheTrackNamed";
+import { chooseTrack } from "@ValenceServer/playlists/import/chooseTrack";
+import { leadArtist } from "@ValenceServer/playlists/import/leadArtist";
+import { titleCore } from "@ValenceServer/playlists/import/titleCore";
+import type { ImportedSong } from "@ValenceServer/playlists/import/ImportedSong";
+import { missingCoverUrl } from "@ValenceServer/music/web/missingCoverUrl";
+import { namedPreviewUrl } from "@ValenceServer/music/web/namedPreviewUrl";
+import { ARTWORK_LIMITS } from "@ValenceServer/playlists/ARTWORK_LIMITS";
 import {
   extensionFor,
   whatIsWrongWithThePicture,
-} from '@ValenceServer/profiles/whatIsWrongWithThePicture';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { MediaKind } from '@ValenceContracts/schemas/MediaKind';
-import type { PlaylistEntry, PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
-import type { SongRules } from '@ValenceContracts/schemas/SmartRules';
-import type { MusicService } from '@ValenceServer/music/MusicService';
-import type { SmartSong } from '@ValenceServer/smart/songsMatching';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { PlaylistService } from './PlaylistService';
+} from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { MediaKind } from "@ValenceContracts/schemas/MediaKind";
+import type { PlaylistEntry, PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
+import type { SongRules } from "@ValenceContracts/schemas/SmartRules";
+import type { MusicService } from "@ValenceServer/music/MusicService";
+import type { SmartSong } from "@ValenceServer/smart/songsMatching";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { PlaylistService } from "./PlaylistService";
 
 const ARTWORK_TILES = 4;
 
@@ -81,7 +81,7 @@ const CHECKS_THE_LIBRARY_EVERY_MS = 30 * 1000;
  * @returns Their profile, or nothing.
  */
 const profileOf = (viewer: Viewer): string | null =>
-  viewer.kind === 'account' ? viewer.profileId : null;
+  viewer.kind === "account" ? viewer.profileId : null;
 
 /**
  * What kind of thing a playlist entry is, from the library it lives in.
@@ -91,15 +91,15 @@ const profileOf = (viewer: Viewer): string | null =>
  * @returns The kind.
  */
 const kindOf = (libraryKind: string, seriesTitle: string | null): MediaKind => {
-  if (libraryKind === 'music') {
-    return 'song';
+  if (libraryKind === "music") {
+    return "song";
   }
 
-  if (libraryKind === 'shows' || libraryKind === 'anime' || seriesTitle !== null) {
-    return 'episode';
+  if (libraryKind === "shows" || libraryKind === "anime" || seriesTitle !== null) {
+    return "episode";
   }
 
-  return libraryKind === 'movies' ? 'movie' : 'video';
+  return libraryKind === "movies" ? "movie" : "video";
 };
 
 /**
@@ -108,8 +108,8 @@ const kindOf = (libraryKind: string, seriesTitle: string | null): MediaKind => {
  * @param kept - What was kept.
  * @returns The kind, or null for an album or one not known.
  */
-const albumTypeOf = (kept: string | null): 'single' | 'ep' | null =>
-  kept === 'single' || kept === 'ep' ? kept : null;
+const albumTypeOf = (kept: string | null): "single" | "ep" | null =>
+  kept === "single" || kept === "ep" ? kept : null;
 
 /**
  * Playlists: a named, ordered list of media items, owned by a profile and shared in one action.
@@ -394,7 +394,7 @@ const createDatabasePlaylistService = (
     playlistId: string,
     items: readonly (string | MissingSongToKeep)[],
   ): Promise<number> => {
-    const asked = [...new Set(items.filter((item) => typeof item === 'string'))];
+    const asked = [...new Set(items.filter((item) => typeof item === "string"))];
     const allowed =
       asked.length === 0
         ? []
@@ -405,7 +405,7 @@ const createDatabasePlaylistService = (
             .where(and(inArray(mediaItem.id, asked), entryVisible(viewer)));
 
     const known = new Set(allowed.map((row) => row.id));
-    const kept = items.filter((item) => typeof item !== 'string' || known.has(item));
+    const kept = items.filter((item) => typeof item !== "string" || known.has(item));
 
     if (kept.length === 0) {
       return 0;
@@ -423,7 +423,7 @@ const createDatabasePlaylistService = (
         id: randomUUID(),
         playlistId,
         position: from + STEP * (at + 1),
-        ...(typeof item === 'string'
+        ...(typeof item === "string"
           ? { mediaItemId: item }
           : {
               missingTitle: item.title,
@@ -469,7 +469,7 @@ const createDatabasePlaylistService = (
       return;
     }
 
-    const waitingFor = waiting.map((entry) => entry.id).join(':');
+    const waitingFor = waiting.map((entry) => entry.id).join(":");
     const last = lastLooked.get(playlistId);
     const same = last?.waiting === waitingFor ? last : undefined;
 
@@ -513,7 +513,7 @@ const createDatabasePlaylistService = (
             entryVisible(viewer),
             or(
               ...looking.map((entry) =>
-                isTheTrackNamed(titleCore(entry.title ?? ''), leadArtist(entry.artist ?? '')),
+                isTheTrackNamed(titleCore(entry.title ?? ""), leadArtist(entry.artist ?? "")),
               ),
             ),
           ),
@@ -521,7 +521,7 @@ const createDatabasePlaylistService = (
 
       for (const entry of looking) {
         const chosen = chooseTrack(
-          { title: entry.title ?? '', artist: entry.artist ?? '', album: entry.album },
+          { title: entry.title ?? "", artist: entry.artist ?? "", album: entry.album },
           found,
         );
 
@@ -587,9 +587,9 @@ const createDatabasePlaylistService = (
       addedAt: (addedAt.get(track.id) ?? new Date(now())).toISOString(),
       item: {
         id: track.id,
-        kind: 'song',
+        kind: "song",
         title: track.title,
-        subtitle: track.artists.map((artist) => artist.name).join(', '),
+        subtitle: track.artists.map((artist) => artist.name).join(", "),
         durationSeconds: track.durationSeconds,
         track,
       },
@@ -654,7 +654,7 @@ const createDatabasePlaylistService = (
       const songs = await music.listTracks(
         viewer,
         rows.flatMap((row) =>
-          row.libraryKind === 'music' && row.mediaItemId !== null ? [row.mediaItemId] : [],
+          row.libraryKind === "music" && row.mediaItemId !== null ? [row.mediaItemId] : [],
         ),
       );
       const trackOf = new Map(songs.map((track) => [track.id, track]));
@@ -709,8 +709,8 @@ const createDatabasePlaylistService = (
             title: row.title,
             subtitle:
               track !== null
-                ? track.artists.map((artist) => artist.name).join(', ')
-                : kind === 'episode'
+                ? track.artists.map((artist) => artist.name).join(", ")
+                : kind === "episode"
                   ? row.seriesTitle
                   : row.year === null
                     ? null
@@ -1065,7 +1065,7 @@ const createDatabasePlaylistService = (
 
     saveArtwork: async (viewer, playlistId, artwork, frame = null) => {
       if (!(await owned(viewer, playlistId))) {
-        return 'notYours';
+        return "notYours";
       }
 
       const wrong = await whatIsWrongWithThePicture(artwork, ARTWORK_LIMITS);
@@ -1074,7 +1074,7 @@ const createDatabasePlaylistService = (
         return wrong;
       }
 
-      const name = `${playlistId}-${Date.now().toString()}${extensionFor(artwork.contentType) ?? '.png'}`;
+      const name = `${playlistId}-${Date.now().toString()}${extensionFor(artwork.contentType) ?? ".png"}`;
       const [was] = await db
         .select({ artworkPath: playlist.artworkPath })
         .from(playlist)

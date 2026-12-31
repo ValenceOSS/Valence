@@ -7,17 +7,17 @@
  * @returns The body, or null where it is too long.
  */
 const readCappedBody = async (
-  request: Pick<Request, 'headers' | 'body'>,
+  request: Pick<Request, "headers" | "body">,
   limit: number,
 ): Promise<string | null> => {
-  const claimed = Number(request.headers.get('content-length') ?? '0');
+  const claimed = Number(request.headers.get("content-length") ?? "0");
 
   if (Number.isFinite(claimed) && claimed > limit) {
     return null;
   }
 
   if (request.body === null) {
-    return '';
+    return "";
   }
 
   const reader = request.body.getReader();

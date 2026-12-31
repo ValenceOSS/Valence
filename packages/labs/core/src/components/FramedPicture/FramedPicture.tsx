@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { placedPicture } from '@ValenceCore/pictures/placedPicture';
-import { toneFilter } from '@ValenceCore/pictures/toneFilter';
-import type { CSSProperties } from 'react';
-import type { FramedPictureProps } from './FramedPicture.types';
+import { useState } from "react";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { placedPicture } from "@ValenceCore/pictures/placedPicture";
+import { toneFilter } from "@ValenceCore/pictures/toneFilter";
+import type { CSSProperties } from "react";
+import type { FramedPictureProps } from "./FramedPicture.types";
 
 /**
  * A picture showing the part its frame chose, filling a box of the frame's shape that holds it. A
@@ -37,8 +37,8 @@ const FramedPicture = ({
     at === null
       ? undefined
       : {
-          position: 'absolute',
-          maxWidth: 'none',
+          position: "absolute",
+          maxWidth: "none",
           width: `${(at.width * 100).toFixed(4)}%`,
           height: `${(at.height * 100).toFixed(4)}%`,
           left: `${(at.left * 100).toFixed(4)}%`,
@@ -54,7 +54,7 @@ const FramedPicture = ({
         alt=""
         draggable={false}
         style={filter === undefined ? placed : { ...placed, filter }}
-        className={cn(placed === undefined && 'h-full w-full object-cover', className)}
+        className={cn(placed === undefined && "h-full w-full object-cover", className)}
         onLoad={(event) => {
           const measured = {
             width: event.currentTarget.naturalWidth,
@@ -83,6 +83,6 @@ const FramedPicture = ({
   );
 };
 
-FramedPicture.displayName = 'FramedPicture';
+FramedPicture.displayName = "FramedPicture";
 
 export { FramedPicture };

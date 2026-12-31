@@ -1,5 +1,5 @@
-import { AndroidConfig, withAndroidManifest } from 'expo/config-plugins.js';
-import type { ConfigPlugin } from 'expo/config-plugins.js';
+import { AndroidConfig, withAndroidManifest } from "expo/config-plugins.js";
+import type { ConfigPlugin } from "expo/config-plugins.js";
 
 /**
  * Lets the Android app reach a server over plain HTTP, as the Apple side's `NSAllowsArbitraryLoads`
@@ -13,7 +13,7 @@ const withPlainHttpToServers: ConfigPlugin = (config) =>
   withAndroidManifest(config, (asked) => {
     const application = AndroidConfig.Manifest.getMainApplicationOrThrow(asked.modResults);
 
-    application.$['android:usesCleartextTraffic'] = 'true';
+    application.$["android:usesCleartextTraffic"] = "true";
 
     return asked;
   });

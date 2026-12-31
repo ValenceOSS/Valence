@@ -1,4 +1,4 @@
-import type { ScreenTimeKind } from '@ValenceContracts/schemas/ScreenTime';
+import type { ScreenTimeKind } from "@ValenceContracts/schemas/ScreenTime";
 
 type Activity = {
   clientId: string;

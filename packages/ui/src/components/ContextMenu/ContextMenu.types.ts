@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import type { ActionMenuGroup } from '@ValenceUI/ActionMenu.types';
+import type { ReactNode } from "react";
+import type { ActionMenuGroup } from "@ValenceUI/ActionMenu.types";
 
 type ContextMenuProps = {
   label: string;

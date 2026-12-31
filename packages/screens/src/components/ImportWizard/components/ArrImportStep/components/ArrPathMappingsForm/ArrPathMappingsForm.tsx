@@ -1,10 +1,10 @@
-import { Plus as PlusIcon } from '@keyline-icons/react';
-import { Bin as BinFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import type { ArrPathMappingsFormProps } from '@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrPathMappingsForm/ArrPathMappingsForm.types';
-import { t } from '@ValenceI18n/t';
+import { Plus as PlusIcon } from "@keyline-icons/react";
+import { Bin as BinFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import type { ArrPathMappingsFormProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrPathMappingsForm/ArrPathMappingsForm.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Where the apps' folders are as Valence sees them: each a folder as Radarr, Sonarr or Lidarr
@@ -19,7 +19,7 @@ const ArrPathMappingsForm = ({ mappings, isDisabled, onChange }: ArrPathMappings
   <div className="flex flex-col gap-2">
     {mappings.map((mapping, index) => (
       <div key={index} className="grid items-end gap-2 sm:grid-cols-[1fr_1fr_auto]">
-        <Field label={t('screens.importWizard.arrImportStep.folderAsTheAppsSeeIt')}>
+        <Field label={t("screens.importWizard.arrImportStep.folderAsTheAppsSeeIt")}>
           <Input
             placeholder="/movies"
             value={mapping.from}
@@ -29,7 +29,7 @@ const ArrPathMappingsForm = ({ mappings, isDisabled, onChange }: ArrPathMappings
             }}
           />
         </Field>
-        <Field label={t('screens.importWizard.arrImportStep.sameFolderAsValenceSeesIt')}>
+        <Field label={t("screens.importWizard.arrImportStep.sameFolderAsValenceSeesIt")}>
           <Input
             placeholder="/media/Films"
             value={mapping.to}
@@ -41,7 +41,7 @@ const ArrPathMappingsForm = ({ mappings, isDisabled, onChange }: ArrPathMappings
         </Field>
         <Button
           icon={BinFilledIcon}
-          label={t('screens.importWizard.arrImportStep.removeThisMapping')}
+          label={t("screens.importWizard.arrImportStep.removeThisMapping")}
           disabled={isDisabled}
           onClick={() => {
             onChange(mappings.filter((_, at) => at !== index));
@@ -56,14 +56,14 @@ const ArrPathMappingsForm = ({ mappings, isDisabled, onChange }: ArrPathMappings
       className="self-start"
       disabled={isDisabled}
       onClick={() => {
-        onChange([...mappings, { from: '', to: '' }]);
+        onChange([...mappings, { from: "", to: "" }]);
       }}
     >
-      {t('screens.importWizard.arrImportStep.addAMapping')}
+      {t("screens.importWizard.arrImportStep.addAMapping")}
     </Button>
   </div>
 );
 
-ArrPathMappingsForm.displayName = 'ArrPathMappingsForm';
+ArrPathMappingsForm.displayName = "ArrPathMappingsForm";
 
 export { ArrPathMappingsForm };

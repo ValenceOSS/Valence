@@ -1,4 +1,4 @@
-import type { ValenceHost } from '@ValenceSDK/host/ValenceHost';
+import type { ValenceHost } from "@ValenceSDK/host/ValenceHost";
 
 /**
  * Stands in for what a plugin's handlers are given, for a test to call a handler directly. Each part
@@ -9,11 +9,11 @@ import type { ValenceHost } from '@ValenceSDK/host/ValenceHost';
  */
 const aValenceHost = (parts: Partial<ValenceHost> = {}): ValenceHost => {
   const refuse = (): Promise<never> =>
-    Promise.reject(new Error('This test does not supply that part of the host.'));
+    Promise.reject(new Error("This test does not supply that part of the host."));
   const quiet = (): void => undefined;
 
   return {
-    plugin: { id: 'a-plugin', version: '1.0.0' },
+    plugin: { id: "a-plugin", version: "1.0.0" },
     settings: { read: () => Promise.resolve({}) },
     log: { info: quiet, warn: quiet, error: quiet },
     storage: { get: refuse, set: refuse, delete: refuse, keys: refuse },

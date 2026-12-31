@@ -1,25 +1,25 @@
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
-import type { RecordStore } from '@ValenceRequests/stores/RecordStore';
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
+import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 type SentDownloadRecord = Pick<
   QueuedDownload,
-  | 'id'
-  | 'clientId'
-  | 'protocol'
-  | 'libraryKind'
-  | 'title'
-  | 'indexerName'
-  | 'state'
-  | 'problem'
-  | 'problemCode'
-  | 'progress'
-  | 'sizeBytes'
-  | 'doneBytes'
-  | 'sentAt'
-  | 'finishedAt'
-  | 'filedInto'
-  | 'filingProblem'
-  | 'filingProblemCode'
+  | "id"
+  | "clientId"
+  | "protocol"
+  | "libraryKind"
+  | "title"
+  | "indexerName"
+  | "state"
+  | "problem"
+  | "problemCode"
+  | "progress"
+  | "sizeBytes"
+  | "doneBytes"
+  | "sentAt"
+  | "finishedAt"
+  | "filedInto"
+  | "filingProblem"
+  | "filingProblemCode"
 > & {
   remoteId: string;
   contentPath: string | null;

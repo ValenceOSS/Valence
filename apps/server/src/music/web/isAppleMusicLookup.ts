@@ -7,12 +7,12 @@
  */
 const isAppleMusicLookup = (url: string): boolean => {
   const { host, pathname, searchParams } = new URL(url);
-  const entity = searchParams.get('entity');
+  const entity = searchParams.get("entity");
 
   return (
-    host === 'itunes.apple.com' &&
-    ((pathname === '/search' && entity === 'musicArtist') ||
-      (pathname === '/lookup' && (entity === 'album' || entity === 'song')))
+    host === "itunes.apple.com" &&
+    ((pathname === "/search" && entity === "musicArtist") ||
+      (pathname === "/lookup" && (entity === "album" || entity === "song")))
   );
 };
 

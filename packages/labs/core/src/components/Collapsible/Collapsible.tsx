@@ -1,7 +1,7 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible';
-import { ChevronDown } from '@keyline-icons/react';
-import type { CollapsibleProps } from './Collapsible.types';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Collapsible as BaseCollapsible } from "@base-ui/react/collapsible";
+import { ChevronDown } from "@keyline-icons/react";
+import type { CollapsibleProps } from "./Collapsible.types";
 
 /** A titled part that opens and closes in place, for detail most people won't need, easing its height open and shut. */
 const Collapsible = ({
@@ -15,7 +15,7 @@ const Collapsible = ({
   className,
 }: CollapsibleProps) => (
   <BaseCollapsible.Root
-    className={cn('font-sans text-text', className)}
+    className={cn("font-sans text-text", className)}
     open={open}
     defaultOpen={defaultOpen}
     onOpenChange={onOpenChange === undefined ? undefined : (next) => onOpenChange(next)}
@@ -38,6 +38,6 @@ const Collapsible = ({
     </BaseCollapsible.Panel>
   </BaseCollapsible.Root>
 );
-Collapsible.displayName = 'Collapsible';
+Collapsible.displayName = "Collapsible";
 
 export { Collapsible };

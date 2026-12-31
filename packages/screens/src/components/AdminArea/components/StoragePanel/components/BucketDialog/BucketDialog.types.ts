@@ -1,4 +1,4 @@
-import type { Bucket } from '@ValenceContracts/schemas/Bucket';
+import type { Bucket } from "@ValenceContracts/schemas/Bucket";
 
 type BucketDialogProps = {
   isOpen: boolean;

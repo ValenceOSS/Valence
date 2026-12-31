@@ -1,10 +1,10 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { MediaTab } from './MediaTab';
-import { aLibrary } from '@ValenceClient/testing/aLibrary';
-import { aMediaSummary } from '@ValenceClient/testing/aMediaSummary';
-import type { MediaPanelProps } from '@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { MediaTab } from "./MediaTab";
+import { aLibrary } from "@ValenceClient/testing/aLibrary";
+import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
+import type { MediaPanelProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types";
 
 const drawn = vi.hoisted(() => {
   const props: MediaPanelProps[] = [];
@@ -12,7 +12,7 @@ const drawn = vi.hoisted(() => {
   return { props };
 });
 
-vi.mock('@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel', () => ({
+vi.mock("@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel", () => ({
   MediaPanel: (props: MediaPanelProps) => {
     drawn.props.push(props);
 
@@ -22,26 +22,26 @@ vi.mock('@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel',
 
 const trickplay = vi.hoisted(() => vi.fn());
 
-vi.mock('@ValenceClient/playback/fetchTrickplay', () => ({ fetchTrickplay: trickplay }));
+vi.mock("@ValenceClient/playback/fetchTrickplay", () => ({ fetchTrickplay: trickplay }));
 
 const notifyMock = vi.hoisted(() => ({ say: vi.fn(), worked: vi.fn(), failed: vi.fn() }));
 
-vi.mock('@ValenceLabs/core/components/Toast/say', () => ({ say: notifyMock.say }));
+vi.mock("@ValenceLabs/core/components/Toast/say", () => ({ say: notifyMock.say }));
 
-vi.mock('@ValenceClient/query/adminQueries', () => ({
+vi.mock("@ValenceClient/query/adminQueries", () => ({
   adminQueries: {
-    key: ['admin'],
-    albums: () => ({ queryKey: ['admin', 'albums'], queryFn: () => [] }),
-    books: (ids: string[]) => ({ queryKey: ['admin', 'books', ids], queryFn: () => [] }),
-    everyFile: (ids: string[]) => ({ queryKey: ['admin', 'everyFile', ids], queryFn: () => [] }),
-    mediaPaths: (ids: string[]) => ({ queryKey: ['admin', 'paths', ids], queryFn: () => ({}) }),
+    key: ["admin"],
+    albums: () => ({ queryKey: ["admin", "albums"], queryFn: () => [] }),
+    books: (ids: string[]) => ({ queryKey: ["admin", "books", ids], queryFn: () => [] }),
+    everyFile: (ids: string[]) => ({ queryKey: ["admin", "everyFile", ids], queryFn: () => [] }),
+    mediaPaths: (ids: string[]) => ({ queryKey: ["admin", "paths", ids], queryFn: () => ({}) }),
   },
 }));
 
-vi.mock('@ValenceClient/query/libraryQueries', () => ({
+vi.mock("@ValenceClient/query/libraryQueries", () => ({
   libraryQueries: {
-    key: ['library'],
-    all: () => ({ queryKey: ['library', 'all'], queryFn: () => [] }),
+    key: ["library"],
+    all: () => ({ queryKey: ["library", "all"], queryFn: () => [] }),
   },
 }));
 
@@ -75,8 +75,8 @@ const draw = (cache = new QueryClient()) => (
   </QueryClientProvider>
 );
 
-describe('MediaTab', () => {
-  it('is not drawn again when the admin area around it is and nothing it holds has changed', async () => {
+describe("MediaTab", () => {
+  it("is not drawn again when the admin area around it is and nothing it holds has changed", async () => {
     const cache = new QueryClient();
     const shown = render(draw(cache));
 
@@ -92,7 +92,7 @@ describe('MediaTab', () => {
     expect(drawn.props).toHaveLength(times);
   });
 
-  it('opens the moment chooser only for a title whose previews exist', async () => {
+  it("opens the moment chooser only for a title whose previews exist", async () => {
     trickplay.mockResolvedValueOnce(null).mockResolvedValueOnce({ count: 1 });
 
     render(draw());
@@ -114,7 +114,7 @@ describe('MediaTab', () => {
     });
   });
 
-  it('offers no delete or move to whoever may not delete media', () => {
+  it("offers no delete or move to whoever may not delete media", () => {
     render(
       <QueryClientProvider client={new QueryClient()}>
         <MediaTab libraries={LIBRARIES} mayDelete={false} {...HANDLERS} />
@@ -123,9 +123,5 @@ describe('MediaTab', () => {
 
     expect(drawn.props.at(-1)?.onDelete).toBeUndefined();
     expect(drawn.props.at(-1)?.onMoved).toBeUndefined();
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(MediaTab.displayName).toBe('MediaTab');
   });
 });

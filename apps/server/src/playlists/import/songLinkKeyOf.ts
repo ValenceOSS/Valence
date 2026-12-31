@@ -1,5 +1,5 @@
-import { leadArtist } from '@ValenceServer/playlists/import/leadArtist';
-import { titleCore } from '@ValenceServer/playlists/import/titleCore';
+import { leadArtist } from "@ValenceServer/playlists/import/leadArtist";
+import { titleCore } from "@ValenceServer/playlists/import/titleCore";
 
 const LONGEST_KEY = 255;
 

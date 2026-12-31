@@ -1,9 +1,9 @@
-import { addToGroup } from '@ValenceCore/functions/addToGroup';
-import type { RatingSubject } from '@ValenceServer/ratings/RatingService';
-import { spreadPlays } from './spreadPlays';
-import { starsOf } from './starsOf';
-import type { SourceCatalogue } from './readSourceCatalogue';
-import type { SourcePlay, SourceUserState } from './SourceReader';
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
+import type { RatingSubject } from "@ValenceServer/ratings/RatingService";
+import { spreadPlays } from "./spreadPlays";
+import { starsOf } from "./starsOf";
+import type { SourceCatalogue } from "./readSourceCatalogue";
+import type { SourcePlay, SourceUserState } from "./SourceReader";
 
 const MOST_PLAYS_AN_ITEM = 1000;
 
@@ -23,7 +23,7 @@ type ViewingReading = {
   userId: string;
   states: readonly SourceUserState[];
   plays: readonly SourcePlay[];
-  catalogue: Pick<SourceCatalogue, 'byId' | 'matches'>;
+  catalogue: Pick<SourceCatalogue, "byId" | "matches">;
   durations: ReadonlyMap<string, number>;
   now: Date;
 };
@@ -67,7 +67,7 @@ const viewingOf = ({
   for (const [itemId, itemPlays] of realPlays) {
     const match = catalogue.matches.get(itemId);
 
-    if (match?.kind !== 'item') {
+    if (match?.kind !== "item") {
       continue;
     }
 
@@ -89,13 +89,13 @@ const viewingOf = ({
     const match = catalogue.matches.get(state.itemId);
     const item = catalogue.byId.get(state.itemId);
 
-    if (match === undefined || match.kind === 'unmatched') {
+    if (match === undefined || match.kind === "unmatched") {
       continue;
     }
 
     const stars = starsOf(state.rating);
 
-    if (match.kind === 'series') {
+    if (match.kind === "series") {
       viewing.unkeptFavourites += state.isFavourite ? 1 : 0;
 
       if (stars !== null) {

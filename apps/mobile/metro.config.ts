@@ -1,24 +1,24 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { z } from 'zod';
-import { getDefaultConfig } from 'expo/metro-config';
-import type { MetroConfig } from 'expo/metro-config';
-import { commitBuiltFrom } from '@valence/core/src/functions/commitBuiltFrom.ts';
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import { getDefaultConfig } from "expo/metro-config";
+import type { MetroConfig } from "expo/metro-config";
+import { commitBuiltFrom } from "@valence/core/src/functions/commitBuiltFrom.ts";
 
 const ONE_COPY = [
-  'react',
-  'react-native',
-  '@tanstack/react-query',
-  '@keyline-icons/react-native',
+  "react",
+  "react-native",
+  "@tanstack/react-query",
+  "@keyline-icons/react-native",
 ] as const;
 
-const FROM_THE_PHONE = join(import.meta.dirname, 'package.json');
+const FROM_THE_PHONE = join(import.meta.dirname, "package.json");
 
-const RELEASES = join(import.meta.dirname, '..', '..', '.release-please-manifest.json');
+const RELEASES = join(import.meta.dirname, "..", "..", ".release-please-manifest.json");
 
-const ReleasesSchema = z.object({ '.': z.string() });
+const ReleasesSchema = z.object({ ".": z.string() });
 
-const UNRELEASED = '0.0.0';
+const UNRELEASED = "0.0.0";
 
 /**
  * The version of Valence this phone is built from, as the last release recorded it.
@@ -31,20 +31,20 @@ const UNRELEASED = '0.0.0';
  */
 const releasedVersion = (): string => {
   try {
-    const read = ReleasesSchema.safeParse(JSON.parse(readFileSync(RELEASES, 'utf8')));
+    const read = ReleasesSchema.safeParse(JSON.parse(readFileSync(RELEASES, "utf8")));
 
-    return read.success ? read.data['.'] : UNRELEASED;
+    return read.success ? read.data["."] : UNRELEASED;
   } catch {
     return UNRELEASED;
   }
 };
 
-process.env['EXPO_PUBLIC_VALENCE_VERSION'] = releasedVersion();
-process.env['EXPO_PUBLIC_VALENCE_COMMIT'] = commitBuiltFrom();
+process.env["EXPO_PUBLIC_VALENCE_VERSION"] = releasedVersion();
+process.env["EXPO_PUBLIC_VALENCE_COMMIT"] = commitBuiltFrom();
 
 const theDefaults: MetroConfig = getDefaultConfig(import.meta.dirname);
 
-type Resolve = NonNullable<MetroConfig['resolver']['resolveRequest']>;
+type Resolve = NonNullable<MetroConfig["resolver"]["resolveRequest"]>;
 
 /**
  * Whether an import is one of the packages the whole bundle must share a single copy of.

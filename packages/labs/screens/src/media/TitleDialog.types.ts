@@ -1,5 +1,5 @@
-import type { Film } from '@ValenceLabs/screens/media/Film.types';
-import type { Person } from '@ValenceLabs/screens/media/Person.types';
+import type { Film } from "@ValenceLabs/screens/media/Film.types";
+import type { Person } from "@ValenceLabs/screens/media/Person.types";
 
 type TitleDialogProps = {
   film: Film;

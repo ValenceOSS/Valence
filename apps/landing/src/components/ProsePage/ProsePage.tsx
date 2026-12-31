@@ -1,6 +1,6 @@
-import { LandingPageHero } from '@ValenceLanding/components/LandingPageHero/LandingPageHero';
-import { PageBody } from '@ValenceLanding/components/PageBody/PageBody';
-import type { ProsePageProps } from './ProsePage.types';
+import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
+import { PageBody } from "@ValenceLanding/components/PageBody/PageBody";
+import type { ProsePageProps } from "./ProsePage.types";
 
 /**
  * A page that is mostly reading, such as the privacy notice or the terms: its name on the opening
@@ -23,6 +23,6 @@ const ProsePage = ({ eyebrow, title, children }: ProsePageProps) => (
   </>
 );
 
-ProsePage.displayName = 'ProsePage';
+ProsePage.displayName = "ProsePage";
 
 export { ProsePage };

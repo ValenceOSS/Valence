@@ -1,6 +1,6 @@
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
-import { OfflinePicture } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/OfflineVignette/components/OfflinePicture/OfflinePicture';
-import { SceneCursor } from '@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor';
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { OfflinePicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/OfflineVignette/components/OfflinePicture/OfflinePicture";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 const ACTS_AT = 46;
 
@@ -16,8 +16,8 @@ const OfflineScene = () => {
 
   return (
     <AbsoluteFill>
-      <div className="absolute inset-0" {...(isActed ? { 'data-acted': '' } : {})}>
-        <OfflinePicture chosen={isActed ? '720p' : '1080p'} />
+      <div className="absolute inset-0" {...(isActed ? { "data-acted": "" } : {})}>
+        <OfflinePicture chosen={isActed ? "720p" : "1080p"} />
       </div>
 
       <SceneCursor
@@ -34,6 +34,6 @@ const OfflineScene = () => {
   );
 };
 
-OfflineScene.displayName = 'OfflineScene';
+OfflineScene.displayName = "OfflineScene";
 
 export { OfflineScene };

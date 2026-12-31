@@ -1,25 +1,25 @@
-import { useEffect, useRef } from 'react';
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
+import { useEffect, useRef } from "react";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import {
   artworkFetchedForTheSystem,
   artworkTheSystemAccepts,
-} from '@ValenceScreens/playback/artworkTheSystemAccepts';
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { t } from '@ValenceI18n/t';
-import { claimTheSystemsControls } from '@ValenceScreens/playback/claimTheSystemsControls';
-import type { Claim } from '@ValenceScreens/playback/claimTheSystemsControls';
+} from "@ValenceScreens/playback/artworkTheSystemAccepts";
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { t } from "@ValenceI18n/t";
+import { claimTheSystemsControls } from "@ValenceScreens/playback/claimTheSystemsControls";
+import type { Claim } from "@ValenceScreens/playback/claimTheSystemsControls";
 
 const A_SKIP = 10;
 
-const POSTER_SIZES = ['256x384', '512x768'] as const;
+const POSTER_SIZES = ["256x384", "512x768"] as const;
 
 type NowPlaying = {
-  media: Pick<MediaSummary, 'id' | 'title'> &
+  media: Pick<MediaSummary, "id" | "title"> &
     Partial<
       Pick<
         MediaSummary,
-        'seriesTitle' | 'seasonNumber' | 'episodeNumber' | 'episodeNumberEnd' | 'hasPoster'
+        "seriesTitle" | "seasonNumber" | "episodeNumber" | "episodeNumberEnd" | "hasPoster"
       >
     >;
   isPlaying: boolean;
@@ -39,7 +39,7 @@ type NowPlaying = {
  * @returns The controls, or nothing where the engine offers none.
  */
 const theSystemsControls = (): MediaSession | null =>
-  typeof navigator.mediaSession === 'object' && typeof MediaMetadata === 'function'
+  typeof navigator.mediaSession === "object" && typeof MediaMetadata === "function"
     ? navigator.mediaSession
     : null;
 
@@ -49,14 +49,14 @@ const theSystemsControls = (): MediaSession | null =>
  * @param media - What is playing.
  * @returns The line to put under the title, or nothing where there is nothing to say.
  */
-const whichEpisode = (media: NowPlaying['media']): string => {
+const whichEpisode = (media: NowPlaying["media"]): string => {
   const { seasonNumber, episodeNumber } = media;
 
-  if (typeof seasonNumber !== 'number' || typeof episodeNumber !== 'number') {
-    return '';
+  if (typeof seasonNumber !== "number" || typeof episodeNumber !== "number") {
+    return "";
   }
 
-  return t('screens.playback.useNowPlaying.seriesSeasonNumberEpisodeEpisodeNumber', {
+  return t("screens.playback.useNowPlaying.seriesSeasonNumberEpisodeEpisodeNumber", {
     seasonNumber: seasonNumber.toString(),
     episodeNumber: describeEpisodeNumbers(episodeNumber, media.episodeNumberEnd),
   });
@@ -114,24 +114,24 @@ const useNowPlaying = ({
       latest.current.onTogglePlay();
     };
     const handlers = [
-      ['play', toggle],
-      ['pause', toggle],
+      ["play", toggle],
+      ["pause", toggle],
       [
-        'seekbackward',
+        "seekbackward",
         (details) => {
           goTo(latest.current.positionSeconds - (details.seekOffset ?? A_SKIP));
         },
       ],
       [
-        'seekforward',
+        "seekforward",
         (details) => {
           goTo(latest.current.positionSeconds + (details.seekOffset ?? A_SKIP));
         },
       ],
       [
-        'seekto',
+        "seekto",
         (details) => {
-          if (typeof details.seekTime === 'number') {
+          if (typeof details.seekTime === "number") {
             goTo(details.seekTime);
           }
         },
@@ -141,14 +141,14 @@ const useNowPlaying = ({
       metadata: {
         title,
         artist:
-          typeof seriesTitle === 'string' && seriesTitle !== '' ? seriesTitle : t('common.valence'),
+          typeof seriesTitle === "string" && seriesTitle !== "" ? seriesTitle : t("common.valence"),
         album: episode,
         artwork,
       },
       handlers,
     });
 
-    const poster = artworkUrl(id, 'poster', { size: 'medium' });
+    const poster = artworkUrl(id, "poster", { size: "medium" });
     const straight = hasPoster === true ? artworkTheSystemAccepts(poster) : null;
     const claim = claimTheSystemsControls(
       controlsWith(

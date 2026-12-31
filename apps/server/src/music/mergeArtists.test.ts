@@ -1,5 +1,5 @@
-import { eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
+import { eq } from "drizzle-orm";
+import { describe, expect, it } from "vitest";
 import {
   favouriteArtist,
   mediaItem,
@@ -8,11 +8,11 @@ import {
   musicArtistAlias,
   musicTrack,
   musicTrackArtist,
-} from '#dialect/Schema';
-import { aHousehold } from '@ValenceServer/testing/aHousehold';
-import { aTrackRow } from '@ValenceServer/testing/aTrackRow';
-import { createDatabaseMusicStore } from './createDatabaseMusicStore';
-import { mergeArtists } from './mergeArtists';
+} from "#dialect/Schema";
+import { aHousehold } from "@ValenceServer/testing/aHousehold";
+import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
+import { createDatabaseMusicStore } from "./createDatabaseMusicStore";
+import { mergeArtists } from "./mergeArtists";
 
 const STARTING_POSTGRES_MS = 60_000;
 
@@ -32,7 +32,7 @@ const anAlbum = async (
   songs: { path: string; artistIds: string[] }[],
 ): Promise<string> => {
   const album = await store.keepAlbum({
-    libraryId: 'music',
+    libraryId: "music",
     artistId,
     title,
     year: null,
@@ -49,23 +49,23 @@ const anAlbum = async (
   return album.id;
 };
 
-describe('mergeArtists', { timeout: STARTING_POSTGRES_MS }, () => {
-  it('moves the other artist’s albums, songs and followers over, then removes them', async () => {
+describe("mergeArtists", { timeout: STARTING_POSTGRES_MS }, () => {
+  it("moves the other artist’s albums, songs and followers over, then removes them", async () => {
     const { db } = await aHousehold();
     const store = createDatabaseMusicStore(db);
-    const kept = await store.keepArtist('music', 'Ossian Grey', null);
-    const other = await store.keepArtist('music', 'O. Grey', 'grey-id');
+    const kept = await store.keepArtist("music", "Ossian Grey", null);
+    const other = await store.keepArtist("music", "O. Grey", "grey-id");
 
-    await anAlbum(store, kept.id, 'Shared Title', [
-      { path: '/music/a.flac', artistIds: [kept.id] },
+    await anAlbum(store, kept.id, "Shared Title", [
+      { path: "/music/a.flac", artistIds: [kept.id] },
     ]);
-    await anAlbum(store, other.id, 'Shared Title', [
-      { path: '/music/b.flac', artistIds: [other.id] },
+    await anAlbum(store, other.id, "Shared Title", [
+      { path: "/music/b.flac", artistIds: [other.id] },
     ]);
-    await anAlbum(store, other.id, 'Grey Only', [
-      { path: '/music/c.flac', artistIds: [other.id, kept.id] },
+    await anAlbum(store, other.id, "Grey Only", [
+      { path: "/music/c.flac", artistIds: [other.id, kept.id] },
     ]);
-    await db.insert(favouriteArtist).values({ profileId: 'pat', artistId: other.id });
+    await db.insert(favouriteArtist).values({ profileId: "pat", artistId: other.id });
 
     await expect(mergeArtists(db, kept.id, [other.id])).resolves.toBe(true);
 
@@ -81,14 +81,14 @@ describe('mergeArtists', { timeout: STARTING_POSTGRES_MS }, () => {
       .where(eq(musicTrackArtist.artistId, kept.id));
 
     expect(albums.map((album) => album.title).toSorted()).toEqual([
-      'Grey Only',
-      'Shared Title',
-      'Shared Title',
+      "Grey Only",
+      "Shared Title",
+      "Shared Title",
     ]);
     expect(credits.map((credit) => credit.path).toSorted()).toEqual([
-      '/music/a.flac',
-      '/music/b.flac',
-      '/music/c.flac',
+      "/music/a.flac",
+      "/music/b.flac",
+      "/music/c.flac",
     ]);
     await expect(
       db.select().from(favouriteArtist).where(eq(favouriteArtist.artistId, kept.id)),
@@ -104,40 +104,40 @@ describe('mergeArtists', { timeout: STARTING_POSTGRES_MS }, () => {
           artistId: musicArtistAlias.artistId,
         })
         .from(musicArtistAlias),
-    ).resolves.toEqual([{ name: 'O. Grey', musicbrainzId: 'grey-id', artistId: kept.id }]);
+    ).resolves.toEqual([{ name: "O. Grey", musicbrainzId: "grey-id", artistId: kept.id }]);
   });
 
-  it('files the merged name, and its id, under the artist from then on', async () => {
+  it("files the merged name, and its id, under the artist from then on", async () => {
     const { db } = await aHousehold();
     const store = createDatabaseMusicStore(db);
-    const kept = await store.keepArtist('music', 'Ossian Grey', 'ossian-id');
-    const other = await store.keepArtist('music', 'O. Grey', 'grey-id');
+    const kept = await store.keepArtist("music", "Ossian Grey", "ossian-id");
+    const other = await store.keepArtist("music", "O. Grey", "grey-id");
 
     await mergeArtists(db, kept.id, [other.id]);
 
-    await expect(store.keepArtist('music', 'o. grey', null)).resolves.toEqual(kept);
-    await expect(store.keepArtist('music', 'Grey, O.', 'grey-id')).resolves.toEqual(kept);
-    await expect(store.listArtistAliases(kept.id)).resolves.toEqual(['O. Grey']);
+    await expect(store.keepArtist("music", "o. grey", null)).resolves.toEqual(kept);
+    await expect(store.keepArtist("music", "Grey, O.", "grey-id")).resolves.toEqual(kept);
+    await expect(store.listArtistAliases(kept.id)).resolves.toEqual(["O. Grey"]);
   });
 
-  it('passes on the names merged into an artist that is merged in turn', async () => {
+  it("passes on the names merged into an artist that is merged in turn", async () => {
     const { db } = await aHousehold();
     const store = createDatabaseMusicStore(db);
-    const kept = await store.keepArtist('music', 'Ossian Grey', null);
-    const middle = await store.keepArtist('music', 'O. Grey', null);
-    const first = await store.keepArtist('music', 'Ossian G.', null);
+    const kept = await store.keepArtist("music", "Ossian Grey", null);
+    const middle = await store.keepArtist("music", "O. Grey", null);
+    const first = await store.keepArtist("music", "Ossian G.", null);
 
     await mergeArtists(db, middle.id, [first.id]);
     await mergeArtists(db, kept.id, [middle.id]);
 
-    await expect(store.listArtistAliases(kept.id)).resolves.toEqual(['O. Grey', 'Ossian G.']);
+    await expect(store.listArtistAliases(kept.id)).resolves.toEqual(["O. Grey", "Ossian G."]);
   });
 
-  it('takes the other artist’s MusicBrainz id where the one kept has none', async () => {
+  it("takes the other artist’s MusicBrainz id where the one kept has none", async () => {
     const { db } = await aHousehold();
     const store = createDatabaseMusicStore(db);
-    const kept = await store.keepArtist('music', 'Ossian Grey', null);
-    const other = await store.keepArtist('music', 'O. Grey', 'grey-id');
+    const kept = await store.keepArtist("music", "Ossian Grey", null);
+    const other = await store.keepArtist("music", "O. Grey", "grey-id");
 
     await mergeArtists(db, kept.id, [other.id]);
 
@@ -146,14 +146,14 @@ describe('mergeArtists', { timeout: STARTING_POSTGRES_MS }, () => {
         .select({ musicbrainzId: musicArtist.musicbrainzId })
         .from(musicArtist)
         .where(eq(musicArtist.id, kept.id)),
-    ).resolves.toEqual([{ musicbrainzId: 'grey-id' }]);
+    ).resolves.toEqual([{ musicbrainzId: "grey-id" }]);
   });
 
-  it('keeps no id from a joint credit, since it belongs to only one of the artists it names', async () => {
+  it("keeps no id from a joint credit, since it belongs to only one of the artists it names", async () => {
     const { db } = await aHousehold();
     const store = createDatabaseMusicStore(db);
-    const kept = await store.keepArtist('music', 'Another', null);
-    const joint = await store.keepArtist('music', 'One & Another', 'one-id');
+    const kept = await store.keepArtist("music", "Another", null);
+    const joint = await store.keepArtist("music", "One & Another", "one-id");
 
     await mergeArtists(db, kept.id, [joint.id]);
 
@@ -168,16 +168,16 @@ describe('mergeArtists', { timeout: STARTING_POSTGRES_MS }, () => {
     ).resolves.toEqual([{ musicbrainzId: null }]);
   });
 
-  it('merges nothing where an artist is missing, in another library or the one kept', async () => {
+  it("merges nothing where an artist is missing, in another library or the one kept", async () => {
     const { db } = await aHousehold();
     const store = createDatabaseMusicStore(db);
-    const kept = await store.keepArtist('music', 'Ossian Grey', null);
-    const elsewhere = await store.keepArtist('films', 'O. Grey', null);
+    const kept = await store.keepArtist("music", "Ossian Grey", null);
+    const elsewhere = await store.keepArtist("films", "O. Grey", null);
 
     await expect(mergeArtists(db, kept.id, [elsewhere.id])).resolves.toBe(false);
-    await expect(mergeArtists(db, kept.id, ['nobody'])).resolves.toBe(false);
+    await expect(mergeArtists(db, kept.id, ["nobody"])).resolves.toBe(false);
     await expect(mergeArtists(db, kept.id, [kept.id])).resolves.toBe(false);
-    await expect(mergeArtists(db, 'nobody', [kept.id])).resolves.toBe(false);
+    await expect(mergeArtists(db, "nobody", [kept.id])).resolves.toBe(false);
     await expect(db.select().from(musicArtistAlias)).resolves.toEqual([]);
   });
 });

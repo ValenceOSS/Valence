@@ -7,41 +7,41 @@ import {
   Play,
   Star,
   X,
-} from '@keyline-icons/react-native/fill';
-import { useEvent, useEventListener } from 'expo';
-import { useVideoPlayer, VideoView } from 'expo-video';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Linking, Modal, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { AirPlayButton } from '@ValenceMobile/components/AirPlayButton/AirPlayButton';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { PLAYER_LOOK } from '@ValenceMobile/components/Watching/PLAYER_LOOK';
-import { APlayerCircle } from '@ValenceMobile/components/Watching/components/APlayerCircle/APlayerCircle';
-import { APlayerCapsule } from '@ValenceMobile/components/Watching/components/APlayerCapsule/APlayerCapsule';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import { settleTheOrientation } from '@ValenceMobile/platform/settleTheOrientation';
-import { whenNoSheetIsLeaving } from '@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving';
-import { FONTS } from '@ValenceNative/theme/FONTS';
-import { channelTagsOf } from '@ValenceClient/live/channelTagsOf';
-import { liveClockTime } from '@ValenceClient/live/liveClockTime';
-import { groupRecordingsByDay } from '@ValenceClient/live/groupRecordingsByDay';
-import { watchLiveChannel } from '@ValenceClient/live/watchLiveChannel';
-import { watchLiveRecording } from '@ValenceClient/live/watchLiveRecording';
-import { liveLeftJustNow } from '@ValenceClient/live/liveLeftJustNow';
-import { rememberLiveLeft } from '@ValenceClient/live/rememberLiveLeft';
-import { recoverTheLiveStream } from '@ValenceClient/live/recoverTheLiveStream';
-import { LIVE_STALLS_AFTER_MS } from '@ValenceClient/live/LIVE_STALLS_AFTER_MS';
-import { seekInARecording } from '@ValenceClient/live/seekInARecording';
-import type { Recoveries } from '@ValenceClient/playback/recoverOrGiveUp';
-import { Slider } from '@ValenceMobile/components/Slider/Slider';
-import { TheCatchUp } from '@ValenceMobile/components/ALivePlayer/components/TheCatchUp/TheCatchUp';
-import type { LiveLeaving, LiveRecording } from '@ValenceContracts/schemas/LiveTv';
-import type { VideoSource, VideoView as VideoViewRef } from 'expo-video';
-import type { ALivePlayerProps } from './ALivePlayer.types';
-import { t } from '@ValenceI18n/t';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
+} from "@keyline-icons/react-native/fill";
+import { useEvent, useEventListener } from "expo";
+import { useVideoPlayer, VideoView } from "expo-video";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Animated, Linking, Modal, StyleSheet, Text, View } from "react-native";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
+import { AirPlayButton } from "@ValenceMobile/components/AirPlayButton/AirPlayButton";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
+import { APlayerCircle } from "@ValenceMobile/components/Watching/components/APlayerCircle/APlayerCircle";
+import { APlayerCapsule } from "@ValenceMobile/components/Watching/components/APlayerCapsule/APlayerCapsule";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import { settleTheOrientation } from "@ValenceMobile/platform/settleTheOrientation";
+import { whenNoSheetIsLeaving } from "@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving";
+import { FONTS } from "@ValenceNative/theme/FONTS";
+import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
+import { watchLiveChannel } from "@ValenceClient/live/watchLiveChannel";
+import { watchLiveRecording } from "@ValenceClient/live/watchLiveRecording";
+import { liveLeftJustNow } from "@ValenceClient/live/liveLeftJustNow";
+import { rememberLiveLeft } from "@ValenceClient/live/rememberLiveLeft";
+import { recoverTheLiveStream } from "@ValenceClient/live/recoverTheLiveStream";
+import { LIVE_STALLS_AFTER_MS } from "@ValenceClient/live/LIVE_STALLS_AFTER_MS";
+import { seekInARecording } from "@ValenceClient/live/seekInARecording";
+import type { Recoveries } from "@ValenceClient/playback/recoverOrGiveUp";
+import { Slider } from "@ValenceMobile/components/Slider/Slider";
+import { TheCatchUp } from "@ValenceMobile/components/ALivePlayer/components/TheCatchUp/TheCatchUp";
+import type { LiveLeaving, LiveRecording } from "@ValenceContracts/schemas/LiveTv";
+import type { VideoSource, VideoView as VideoViewRef } from "expo-video";
+import type { ALivePlayerProps } from "./ALivePlayer.types";
+import { t } from "@ValenceI18n/t";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const LEAVE_THEM_UP_FOR = 4000;
 
@@ -55,78 +55,78 @@ const styles = StyleSheet.create({
     borderRadius: 2,
     flex: 1,
     height: 4,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   clock: {
     color: colours.text,
     fontFamily: FONTS.sans.semibold,
     fontSize: 15,
-    fontVariant: ['tabular-nums'],
+    fontVariant: ["tabular-nums"],
   },
-  line: { alignItems: 'center', flexDirection: 'row', gap: 14 },
+  line: { alignItems: "center", flexDirection: "row", gap: 14 },
   middle: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
-  middleRow: { alignItems: 'center', flexDirection: 'row', gap: 48 },
+  middleRow: { alignItems: "center", flexDirection: "row", gap: 48 },
   playNudge: { marginLeft: 5 },
   greyed: { opacity: 0.35 },
-  backToLiveRoom: { height: PLAYER_LOOK.slot, justifyContent: 'center' },
+  backToLiveRoom: { height: PLAYER_LOOK.slot, justifyContent: "center" },
   backToLive: {
     color: colours.text,
     fontFamily: FONTS.sans.semibold,
     fontSize: 14,
     paddingHorizontal: 14,
   },
-  scrubber: { flex: 1, justifyContent: 'center' },
-  barFilled: { backgroundColor: colours.text, height: '100%' },
+  scrubber: { flex: 1, justifyContent: "center" },
+  barFilled: { backgroundColor: colours.text, height: "100%" },
   centre: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
     gap: 14,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
     padding: 40,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
   foot: { gap: 8 },
-  head: { alignItems: 'center', flexDirection: 'row', gap: 12 },
-  headEnd: { alignItems: 'center', flexDirection: 'row', gap: 10, marginLeft: 'auto' },
+  head: { alignItems: "center", flexDirection: "row", gap: 12 },
+  headEnd: { alignItems: "center", flexDirection: "row", gap: 10, marginLeft: "auto" },
   icon: {
-    alignItems: 'center',
+    alignItems: "center",
     height: PLAYER_LOOK.slot,
-    justifyContent: 'center',
+    justifyContent: "center",
     width: PLAYER_LOOK.slot,
   },
   live: {
-    backgroundColor: '#d63b3b',
+    backgroundColor: "#d63b3b",
     borderRadius: 6,
     color: colours.text,
     fontFamily: FONTS.sans.bold,
     fontSize: 12,
     letterSpacing: 1,
-    overflow: 'hidden',
+    overflow: "hidden",
     paddingHorizontal: 8,
     paddingVertical: 3,
   },
   name: { color: colours.text, flexShrink: 1, fontFamily: FONTS.sans.bold, fontSize: 18 },
   next: { color: colours.quiet, fontFamily: FONTS.sans.semibold, fontSize: 14 },
   onNow: { color: colours.text, fontFamily: FONTS.sans.bold, fontSize: 20 },
-  picture: { backgroundColor: '#000000', flex: 1 },
-  said: { color: colours.text, fontFamily: FONTS.sans.semibold, fontSize: 16, textAlign: 'center' },
+  picture: { backgroundColor: "#000000", flex: 1 },
+  said: { color: colours.text, fontFamily: FONTS.sans.semibold, fontSize: 16, textAlign: "center" },
   whole: {
     backgroundColor: colours.scrim,
     bottom: 0,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
@@ -263,12 +263,12 @@ const TheLivePicture = ({
       const stream = sent.value;
 
       if (stream === null) {
-        setRefusal(sent.refusal?.message ?? t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+        setRefusal(sent.refusal?.message ?? t("screens.liveTvPage.thatChannelCouldNotBePlayed"));
 
         return;
       }
 
-      if ('embedUrl' in stream) {
+      if ("embedUrl" in stream) {
         void Linking.openURL(stream.embedUrl);
         onClose();
 
@@ -294,8 +294,8 @@ const TheLivePicture = ({
     ready.staysActiveInBackground = true;
     ready.timeUpdateEventInterval = 1;
   });
-  const status = useEvent(player, 'statusChange', { status: player.status });
-  const { isPlaying } = useEvent(player, 'playingChange', { isPlaying: player.playing });
+  const status = useEvent(player, "statusChange", { status: player.status });
+  const { isPlaying } = useEvent(player, "playingChange", { isPlaying: player.playing });
 
   const loseTheStream = useCallback(() => {
     if (stopRecovering.current !== null) {
@@ -313,19 +313,19 @@ const TheLivePicture = ({
       },
       onGaveUp: () => {
         stopRecovering.current = null;
-        setRefusal(t('screens.liveTvPage.thatChannelCouldNotBePlayed'));
+        setRefusal(t("screens.liveTvPage.thatChannelCouldNotBePlayed"));
       },
     });
   }, [player, recording, setTunedAgain]);
 
-  useEventListener(player, 'statusChange', ({ status: now }) => {
-    if (now === 'error') {
+  useEventListener(player, "statusChange", ({ status: now }) => {
+    if (now === "error") {
       loseTheStream();
     }
   });
 
   useEffect(() => {
-    if (source === null || status.status !== 'loading') {
+    if (source === null || status.status !== "loading") {
       return;
     }
 
@@ -336,7 +336,7 @@ const TheLivePicture = ({
     };
   }, [source, status.status, loseTheStream]);
 
-  useEventListener(player, 'sourceLoad', () => {
+  useEventListener(player, "sourceLoad", () => {
     player.play();
 
     if (resumeAt.current > 0) {
@@ -345,7 +345,7 @@ const TheLivePicture = ({
     }
   });
 
-  useEventListener(player, 'timeUpdate', ({ currentTime }) => {
+  useEventListener(player, "timeUpdate", ({ currentTime }) => {
     setPlayed(currentTime);
   });
 
@@ -399,7 +399,7 @@ const TheLivePicture = ({
     ],
   };
   const hiddenWithTheControls = fade.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
-  const isWaiting = !isRefused && (source === null || status.status === 'loading');
+  const isWaiting = !isRefused && (source === null || status.status === "loading");
   const runsFor =
     recording === null
       ? 0
@@ -428,7 +428,7 @@ const TheLivePicture = ({
       <Button
         tone="bare"
         fills
-        label={areUp ? t('common.hideTheControls') : t('common.showTheControls')}
+        label={areUp ? t("common.hideTheControls") : t("common.showTheControls")}
         onPress={() => {
           if (areUp) {
             setAreUp(false);
@@ -443,7 +443,7 @@ const TheLivePicture = ({
           <Animated.View style={{ opacity: hiddenWithTheControls }}>
             <ASpinner colour={colours.text} />
           </Animated.View>
-          <Text style={styles.said}>{t('screens.liveTvPage.tuningInName', { name })}</Text>
+          <Text style={styles.said}>{t("screens.liveTvPage.tuningInName", { name })}</Text>
         </Animated.View>
       ) : null}
 
@@ -454,7 +454,7 @@ const TheLivePicture = ({
       )}
 
       <Animated.View
-        pointerEvents={areUp ? 'box-none' : 'none'}
+        pointerEvents={areUp ? "box-none" : "none"}
         style={[
           styles.whole,
           {
@@ -468,12 +468,12 @@ const TheLivePicture = ({
       >
         <View style={styles.head} pointerEvents="box-none">
           {recording === null ? (
-            <Text style={styles.live}>{t('common.live').toUpperCase()}</Text>
+            <Text style={styles.live}>{t("common.live").toUpperCase()}</Text>
           ) : (
-            <Button tone="bare" label={t('screens.liveTvPage.backToLive')} onPress={backToLive}>
+            <Button tone="bare" label={t("screens.liveTvPage.backToLive")} onPress={backToLive}>
               <APlayerCapsule>
                 <View style={styles.backToLiveRoom}>
-                  <Text style={styles.backToLive}>{t('screens.liveTvPage.backToLive')}</Text>
+                  <Text style={styles.backToLive}>{t("screens.liveTvPage.backToLive")}</Text>
                 </View>
               </APlayerCapsule>
             </Button>
@@ -488,7 +488,7 @@ const TheLivePicture = ({
                 <Button
                   tone="bare"
                   isChosen={recording !== null}
-                  label={t('screens.liveTvPage.catchUp')}
+                  label={t("screens.liveTvPage.catchUp")}
                   onPress={() => {
                     keepThemUp();
                     setIsCatchingUp(true);
@@ -505,8 +505,8 @@ const TheLivePicture = ({
                 isChosen={channel.isFavourite}
                 label={
                   channel.isFavourite
-                    ? t('screens.liveTvPage.stopKeepingName', { name })
-                    : t('screens.liveTvPage.keepName', { name })
+                    ? t("screens.liveTvPage.stopKeepingName", { name })
+                    : t("screens.liveTvPage.keepName", { name })
                 }
                 onPress={() => {
                   keepThemUp();
@@ -524,14 +524,14 @@ const TheLivePicture = ({
 
               <View
                 style={[styles.icon, isRefused && styles.greyed]}
-                pointerEvents={isRefused ? 'none' : 'auto'}
+                pointerEvents={isRefused ? "none" : "auto"}
               >
                 <AirPlayButton isOverPicture />
               </View>
 
               <Button
                 tone="bare"
-                label={t('screens.videoPlayer.playerControls.popOut')}
+                label={t("screens.videoPlayer.playerControls.popOut")}
                 isDisabled={isRefused}
                 onPress={() => {
                   void picture.current?.startPictureInPicture().catch(() => undefined);
@@ -545,7 +545,7 @@ const TheLivePicture = ({
 
             <Button
               tone="bare"
-              label={t('phone.watching.theControls.stopWatching')}
+              label={t("phone.watching.theControls.stopWatching")}
               onPress={onClose}
             >
               <APlayerCircle>
@@ -559,7 +559,7 @@ const TheLivePicture = ({
           <View style={styles.middleRow} pointerEvents="box-none">
             <Button
               tone="bare"
-              label={t('phone.liveTv.previousChannel')}
+              label={t("phone.liveTv.previousChannel")}
               isDisabled={onPrevious === undefined}
               onPress={() => {
                 onPrevious?.();
@@ -574,7 +574,7 @@ const TheLivePicture = ({
 
             <Button
               tone="bare"
-              label={isPlaying && !isRefused ? t('common.pause') : t('common.play')}
+              label={isPlaying && !isRefused ? t("common.pause") : t("common.play")}
               isDisabled={isRefused}
               onPress={() => {
                 keepThemUp();
@@ -607,7 +607,7 @@ const TheLivePicture = ({
 
             <Button
               tone="bare"
-              label={t('phone.liveTv.nextChannel')}
+              label={t("phone.liveTv.nextChannel")}
               isDisabled={onNext === undefined}
               onPress={() => {
                 onNext?.();
@@ -625,7 +625,7 @@ const TheLivePicture = ({
         {recording === null ? (
           <View style={styles.foot} pointerEvents="none">
             <Text style={styles.onNow} numberOfLines={1}>
-              {onNow === null ? t('screens.liveTvPage.liveNowNoGuide') : onNow.title}
+              {onNow === null ? t("screens.liveTvPage.liveNowNoGuide") : onNow.title}
             </Text>
 
             {onNow === null || through === null ? null : (
@@ -640,7 +640,7 @@ const TheLivePicture = ({
 
             {upNext === null ? null : (
               <Text style={styles.next} numberOfLines={1}>
-                {t('screens.liveTvPage.nextTimeTitle', {
+                {t("screens.liveTvPage.nextTimeTitle", {
                   time: liveClockTime(upNext.startsAt),
                   title: upNext.title,
                 })}
@@ -657,7 +657,7 @@ const TheLivePicture = ({
               <Text style={styles.clock}>{liveClockTime(recording.startsAt)}</Text>
               <View style={styles.scrubber}>
                 <Slider
-                  label={t('common.moveThroughTitle', { title: recording.title })}
+                  label={t("common.moveThroughTitle", { title: recording.title })}
                   value={Math.min(from + played, runsFor)}
                   furthest={runsFor}
                   colour={colours.text}
@@ -674,7 +674,7 @@ const TheLivePicture = ({
                       runsFor,
                     });
 
-                    if (seek.kind === 'within') {
+                    if (seek.kind === "within") {
                       player.seekBy(seek.to - player.currentTime);
                       setPlayed(seek.to);
 
@@ -695,8 +695,8 @@ const TheLivePicture = ({
             </View>
 
             <Text style={styles.next} numberOfLines={1}>
-              {t('screens.liveTvPage.dayStartToEnd', {
-                day: groupRecordingsByDay([recording], now)[0]?.day ?? '',
+              {t("screens.liveTvPage.dayStartToEnd", {
+                day: groupRecordingsByDay([recording], now)[0]?.day ?? "",
                 start: liveClockTime(recording.startsAt),
                 end: liveClockTime(recording.endsAt),
               })}
@@ -725,7 +725,7 @@ const TheLivePicture = ({
   );
 };
 
-TheLivePicture.displayName = 'TheLivePicture';
+TheLivePicture.displayName = "TheLivePicture";
 
 /**
  * Lays the live picture over everything, in a window of its own that turns with the phone and
@@ -779,7 +779,7 @@ const ALivePlayer = (props: ALivePlayerProps) => {
     <Modal
       visible
       animationType="fade"
-      supportedOrientations={['portrait', 'landscape']}
+      supportedOrientations={["portrait", "landscape"]}
       statusBarTranslucent
       onRequestClose={close}
     >
@@ -790,6 +790,6 @@ const ALivePlayer = (props: ALivePlayerProps) => {
   ) : null;
 };
 
-ALivePlayer.displayName = 'ALivePlayer';
+ALivePlayer.displayName = "ALivePlayer";
 
 export { ALivePlayer };

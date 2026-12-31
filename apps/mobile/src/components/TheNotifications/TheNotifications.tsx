@@ -1,9 +1,9 @@
-import { Screen } from '@ValenceMobile/components/Screen/Screen';
-import { ACardHead } from '@ValenceMobile/components/ACardHead/ACardHead';
-import { GROUPS_SEE_THROUGH } from '@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH';
-import { ANotificationsList } from '@ValenceMobile/components/TheNotifications/components/ANotificationsList/ANotificationsList';
-import type { TheNotificationsProps } from './TheNotifications.types';
-import { t } from '@ValenceI18n/t';
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
+import { ACardHead } from "@ValenceMobile/components/ACardHead/ACardHead";
+import { GROUPS_SEE_THROUGH } from "@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH";
+import { ANotificationsList } from "@ValenceMobile/components/TheNotifications/components/ANotificationsList/ANotificationsList";
+import type { TheNotificationsProps } from "./TheNotifications.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * What the server has told this account, on a card of its own with its name at its head.
@@ -14,13 +14,13 @@ import { t } from '@ValenceI18n/t';
  */
 const TheNotifications = ({ onOpen, onJoin, onBack }: TheNotificationsProps) => (
   <GROUPS_SEE_THROUGH.Provider value>
-    <Screen scrolls title={t('common.notifications')} onBack={onBack}>
-      <ACardHead title={t('common.notifications')} />
+    <Screen scrolls title={t("common.notifications")} onBack={onBack}>
+      <ACardHead title={t("common.notifications")} />
       <ANotificationsList onOpen={onOpen} onJoin={onJoin} onBack={onBack} />
     </Screen>
   </GROUPS_SEE_THROUGH.Provider>
 );
 
-TheNotifications.displayName = 'TheNotifications';
+TheNotifications.displayName = "TheNotifications";
 
 export { TheNotifications };

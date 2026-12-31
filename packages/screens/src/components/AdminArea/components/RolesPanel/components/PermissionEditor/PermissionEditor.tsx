@@ -1,25 +1,25 @@
-import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { pluginQueries } from '@ValenceClient/query/pluginQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { useRequestableKinds } from '@ValenceClient/requests/useRequestableKinds';
-import { ADMINISTRATOR } from '@ValenceContracts/schemas/Permission';
-import type { GrantedPermission, Permission } from '@ValenceContracts/schemas/Permission';
-import { TextField } from '@ValenceUI/TextField';
-import { describePermission } from '@ValenceClient/admin/describePermission';
-import { describePermissionDetail } from '@ValenceClient/admin/describePermissionDetail';
-import { groupPermissions } from '@ValenceClient/admin/groupPermissions';
-import { PermissionRow } from './components/PermissionRow/PermissionRow';
-import { PermissionGroup } from './components/PermissionGroup/PermissionGroup';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { ShieldUser as ShieldUserFilledIcon } from '@keyline-icons/react/fill';
-import type { PluginContributions } from '@ValenceContracts/schemas/Plugin';
-import type { PermissionEditorProps } from './PermissionEditor.types';
-import { t } from '@ValenceI18n/t';
+import { useMemo, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
+import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
+import type { GrantedPermission, Permission } from "@ValenceContracts/schemas/Permission";
+import { TextField } from "@ValenceUI/TextField";
+import { describePermission } from "@ValenceClient/admin/describePermission";
+import { describePermissionDetail } from "@ValenceClient/admin/describePermissionDetail";
+import { groupPermissions } from "@ValenceClient/admin/groupPermissions";
+import { PermissionRow } from "./components/PermissionRow/PermissionRow";
+import { PermissionGroup } from "./components/PermissionGroup/PermissionGroup";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { ShieldUser as ShieldUserFilledIcon } from "@keyline-icons/react/fill";
+import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
+import type { PermissionEditorProps } from "./PermissionEditor.types";
+import { t } from "@ValenceI18n/t";
 
-const NO_NODES: PluginContributions['nodes'] = [];
+const NO_NODES: PluginContributions["nodes"] = [];
 
 /**
  * Every permission a role can hold, grouped by what it is about and searchable by name — a switch
@@ -38,7 +38,7 @@ const PermissionEditor = ({
   selected,
   onToggle,
 }: PermissionEditorProps) => {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const requesting = useQuery(requestsQueries.availability());
   const kinds = useRequestableKinds();
   const isRequesting = requesting.data?.isEnabled === true;
@@ -46,7 +46,7 @@ const PermissionEditor = ({
     ...pluginQueries.contributions(),
     select: (offered) => offered.sources.length,
   });
-  const isSourceOffered = (offeredSources.data ?? 0) > 0 && catalogue.includes('requests.ask');
+  const isSourceOffered = (offeredSources.data ?? 0) > 0 && catalogue.includes("requests.ask");
   const hasEverything = selected.includes(ADMINISTRATOR);
   const isWithinEverything = (permission: string) => hasEverything && permission !== ADMINISTRATOR;
   const mine = useQuery(sessionQueries.permissions());
@@ -61,29 +61,29 @@ const PermissionEditor = ({
       return null;
     }
 
-    if (permission === 'requests.askMusic' && !kinds.has('artist') && !kinds.has('album')) {
-      return t('screens.rolesPanel.permissionEditor.noMusicLibraryTakesRequests');
+    if (permission === "requests.askMusic" && !kinds.has("artist") && !kinds.has("album")) {
+      return t("screens.rolesPanel.permissionEditor.noMusicLibraryTakesRequests");
     }
 
-    if (permission === 'sources.play' && !hasEverything && !selected.includes('requests.ask')) {
-      return t('screens.rolesPanel.permissionEditor.needsRequestFilmsAndSeriesToo');
+    if (permission === "sources.play" && !hasEverything && !selected.includes("requests.ask")) {
+      return t("screens.rolesPanel.permissionEditor.needsRequestFilmsAndSeriesToo");
     }
 
-    return permission === 'requests.ask' &&
-      !kinds.has('film') &&
-      !kinds.has('series') &&
-      !kinds.has('book')
-      ? t('screens.rolesPanel.permissionEditor.noLibraryTakesRequests')
+    return permission === "requests.ask" &&
+      !kinds.has("film") &&
+      !kinds.has("series") &&
+      !kinds.has("book")
+      ? t("screens.rolesPanel.permissionEditor.noLibraryTakesRequests")
       : null;
   };
 
   const groups = useMemo(() => {
     const query = search.trim().toLowerCase();
     const found = groupPermissions(
-      isSourceOffered ? catalogue : catalogue.filter((permission) => permission !== 'sources.play'),
+      isSourceOffered ? catalogue : catalogue.filter((permission) => permission !== "sources.play"),
     );
 
-    if (query === '') {
+    if (query === "") {
       return found;
     }
 
@@ -104,9 +104,9 @@ const PermissionEditor = ({
     const query = search.trim().toLowerCase();
     const matching = pluginNodes.filter(
       (node) =>
-        query === '' ||
+        query === "" ||
         node.title.toLowerCase().includes(query) ||
-        (node.description ?? '').toLowerCase().includes(query) ||
+        (node.description ?? "").toLowerCase().includes(query) ||
         node.pluginName.toLowerCase().includes(query) ||
         node.node.includes(query),
     );
@@ -125,11 +125,11 @@ const PermissionEditor = ({
       detail={[
         describePermissionDetail(permission),
         isOutOfMyGift(permission)
-          ? t('screens.rolesPanel.permissionEditor.youDoNotHaveThisSoYou')
+          ? t("screens.rolesPanel.permissionEditor.youDoNotHaveThisSoYou")
           : noteOf(permission),
       ]
         .filter((part) => part !== null)
-        .join(' ')}
+        .join(" ")}
       isOn={isWithinEverything(permission) || selected.includes(permission)}
       isDisabled={isWithinEverything(permission) || isOutOfMyGift(permission)}
       onToggle={() => {
@@ -163,7 +163,7 @@ const PermissionEditor = ({
     ...pluginGroups.map((group) => (
       <PermissionGroup
         key={group.pluginId}
-        heading={t('common.fromPluginName', { pluginName: group.pluginName })}
+        heading={t("common.fromPluginName", { pluginName: group.pluginName })}
         heldCount={
           hasEverything
             ? group.nodes.length
@@ -177,15 +177,15 @@ const PermissionEditor = ({
             label={node.title}
             detail={[
               node.description ??
-                t('screens.rolesPanel.permissionEditor.letsSomebodyUseThisPartOf', {
+                t("screens.rolesPanel.permissionEditor.letsSomebodyUseThisPartOf", {
                   pluginName: group.pluginName,
                 }),
               isOutOfMyGift(node.node)
-                ? t('screens.rolesPanel.permissionEditor.youDoNotHaveThisSoYou')
+                ? t("screens.rolesPanel.permissionEditor.youDoNotHaveThisSoYou")
                 : null,
             ]
               .filter((part) => part !== null)
-              .join(' ')}
+              .join(" ")}
             isOn={hasEverything || selected.includes(node.node)}
             isDisabled={hasEverything || isOutOfMyGift(node.node)}
             onToggle={() => {
@@ -201,36 +201,36 @@ const PermissionEditor = ({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="shrink-0 px-5 pt-4 pb-4">
         <TextField
-          label={t('screens.rolesPanel.permissionEditor.searchPermissions')}
+          label={t("screens.rolesPanel.permissionEditor.searchPermissions")}
           isLabelHidden
           type="search"
           value={search}
           onValueChange={setSearch}
-          placeholder={t('screens.rolesPanel.permissionEditor.searchPermissions')}
+          placeholder={t("screens.rolesPanel.permissionEditor.searchPermissions")}
         />
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5">
         {groups.length === 0 && pluginGroups.length === 0 ? (
-          <p className="text-sm text-text-muted">{t('common.nothingHereMatchesThat')}</p>
+          <p className="text-sm text-text-muted">{t("common.nothingHereMatchesThat")}</p>
         ) : null}
 
         {everything === undefined ? null : (
           <div
             className={cn(
-              'mb-5 flex items-center gap-3.5 rounded-xl px-4 py-3.5 ring-1 ring-inset transition-colors duration-[var(--duration-fast)]',
+              "mb-5 flex items-center gap-3.5 rounded-xl px-4 py-3.5 ring-1 ring-inset transition-colors duration-[var(--duration-fast)]",
               hasEverything
-                ? 'bg-primary/10 ring-primary/40'
-                : 'bg-[var(--surface-hover)] ring-[var(--surface-line)]',
+                ? "bg-primary/10 ring-primary/40"
+                : "bg-[var(--surface-hover)] ring-[var(--surface-line)]",
             )}
           >
             <span
               aria-hidden
               className={cn(
-                'flex size-9 shrink-0 items-center justify-center rounded-lg',
+                "flex size-9 shrink-0 items-center justify-center rounded-lg",
                 hasEverything
-                  ? 'bg-primary/20 text-primary'
-                  : 'bg-[var(--surface-active)] text-text-muted',
+                  ? "bg-primary/20 text-primary"
+                  : "bg-[var(--surface-active)] text-text-muted",
               )}
             >
               <Icon of={ShieldUserFilledIcon} size={18} tone="inherit" />
@@ -242,21 +242,21 @@ const PermissionEditor = ({
 
         {hasEverything && rest.length > 0 ? (
           <p className="mb-4 px-1 text-sm text-text-muted">
-            {t('screens.rolesPanel.permissionEditor.everythingIsOnSoEveryPermission')}
+            {t("screens.rolesPanel.permissionEditor.everythingIsOnSoEveryPermission")}
           </p>
         ) : null}
 
         <div
           className={cn(
-            'flex flex-col gap-5 transition-opacity duration-[var(--duration-fast)]',
-            hasEverything ? 'opacity-70' : '',
+            "flex flex-col gap-5 transition-opacity duration-[var(--duration-fast)]",
+            hasEverything ? "opacity-70" : "",
           )}
         >
           {cards}
 
           {adminGroups.length === 0 ? null : (
             <h3 className="mt-3 px-1 text-base font-semibold text-text">
-              {t('screens.rolesPanel.permissionEditor.adminPermissions')}
+              {t("screens.rolesPanel.permissionEditor.adminPermissions")}
             </h3>
           )}
 
@@ -267,6 +267,6 @@ const PermissionEditor = ({
   );
 };
 
-PermissionEditor.displayName = 'PermissionEditor';
+PermissionEditor.displayName = "PermissionEditor";
 
 export { PermissionEditor };

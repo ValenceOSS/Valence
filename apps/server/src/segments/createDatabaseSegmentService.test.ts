@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-import { aMigratedDatabase } from '#dialect/aMigratedDatabase';
-import { library, mediaItem, series } from '#dialect/Schema';
-import { aMediaItemRow } from '@ValenceServer/testing/aMediaItemRow';
-import { createDatabaseSegmentService } from './createDatabaseSegmentService';
+import { describe, expect, it } from "vitest";
+import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { library, mediaItem, series } from "#dialect/Schema";
+import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
+import { createDatabaseSegmentService } from "./createDatabaseSegmentService";
 
 const STARTING_DATABASE_MS = 60_000;
 
@@ -16,100 +16,100 @@ const STARTING_DATABASE_MS = 60_000;
 const aService = async (splitsAtScenes = false) => {
   const db = await aMigratedDatabase();
 
-  await db.insert(library).values({ id: 'lib', name: 'Everything', kind: 'shows', path: '/lib' });
+  await db.insert(library).values({ id: "lib", name: "Everything", kind: "shows", path: "/lib" });
   await db
     .insert(series)
-    .values({ id: 'show', libraryId: 'lib', key: 'folder:Show', title: 'Show' });
+    .values({ id: "show", libraryId: "lib", key: "folder:Show", title: "Show" });
   await db.insert(mediaItem).values([
     {
-      ...aMediaItemRow('film', 'lib'),
-      chapters: [{ title: 'Opening', startSeconds: 0, endSeconds: 90 }],
+      ...aMediaItemRow("film", "lib"),
+      chapters: [{ title: "Opening", startSeconds: 0, endSeconds: 90 }],
     },
-    ...['e1', 'e2', 'e3'].map((id) => ({
-      ...aMediaItemRow(id, 'lib'),
-      seriesId: 'show',
+    ...["e1", "e2", "e3"].map((id) => ({
+      ...aMediaItemRow(id, "lib"),
+      seriesId: "show",
       seasonNumber: 1,
     })),
     {
-      ...aMediaItemRow('split', 'lib'),
+      ...aMediaItemRow("split", "lib"),
       durationSeconds: 1000,
       foundChapters: {
-        foundBy: 'scenes',
-        tried: ['scenes'],
-        lookedAt: '2026-12-22T00:00:00.000Z',
+        foundBy: "scenes",
+        tried: ["scenes"],
+        lookedAt: "2026-12-22T00:00:00.000Z",
         lastsSeconds: 1000,
         chapters: [{ title: null, startSeconds: 0, endSeconds: 1000 }],
       },
     },
-    { ...aMediaItemRow('extra', 'lib'), seriesId: 'show', seasonNumber: 1, extraKind: 'clip' },
-    { ...aMediaItemRow('next', 'lib'), seriesId: 'show', seasonNumber: 2 },
+    { ...aMediaItemRow("extra", "lib"), seriesId: "show", seasonNumber: 1, extraKind: "clip" },
+    { ...aMediaItemRow("next", "lib"), seriesId: "show", seasonNumber: 2 },
   ]);
 
   return createDatabaseSegmentService(db, () => Promise.resolve(splitsAtScenes));
 };
 
-describe('createDatabaseSegmentService', () => {
+describe("createDatabaseSegmentService", () => {
   it(
-    'keeps what was found and what was set by hand for the same stretch, and plays the one set by hand',
+    "keeps what was found and what was set by hand for the same stretch, and plays the one set by hand",
     async () => {
       const service = await aService();
 
-      await service.replace('film', [
-        { kind: 'intro', startSeconds: 0, endSeconds: 90, source: 'chapter' },
-        { kind: 'intro', startSeconds: 2, endSeconds: 88, source: 'fingerprint' },
-        { kind: 'intro', startSeconds: 5, endSeconds: 85, source: 'manual' },
-        { kind: 'credits', startSeconds: 0, endSeconds: 0, source: 'manual' },
-        { kind: 'credits', startSeconds: 5000, endSeconds: 5400, source: 'chapter' },
+      await service.replace("film", [
+        { kind: "intro", startSeconds: 0, endSeconds: 90, source: "chapter" },
+        { kind: "intro", startSeconds: 2, endSeconds: 88, source: "fingerprint" },
+        { kind: "intro", startSeconds: 5, endSeconds: 85, source: "manual" },
+        { kind: "credits", startSeconds: 0, endSeconds: 0, source: "manual" },
+        { kind: "credits", startSeconds: 5000, endSeconds: 5400, source: "chapter" },
       ]);
 
-      await expect(service.held('film')).resolves.toHaveLength(5);
-      await expect(service.list('film')).resolves.toEqual([
-        { kind: 'intro', startSeconds: 5, endSeconds: 85, source: 'manual' },
+      await expect(service.held("film")).resolves.toHaveLength(5);
+      await expect(service.list("film")).resolves.toEqual([
+        { kind: "intro", startSeconds: 5, endSeconds: 85, source: "manual" },
       ]);
 
-      await service.replace('film', [
-        { kind: 'intro', startSeconds: 0, endSeconds: 90, source: 'chapter' },
+      await service.replace("film", [
+        { kind: "intro", startSeconds: 0, endSeconds: 90, source: "chapter" },
       ]);
 
-      await expect(service.list('film')).resolves.toEqual([
-        { kind: 'intro', startSeconds: 0, endSeconds: 90, source: 'fingerprint' },
+      await expect(service.list("film")).resolves.toEqual([
+        { kind: "intro", startSeconds: 0, endSeconds: 90, source: "fingerprint" },
       ]);
     },
     STARTING_DATABASE_MS,
   );
 
   it(
-    'reads the chapters a file carries',
+    "reads the chapters a file carries",
     async () => {
       const service = await aService();
 
-      await expect(service.chapters('film')).resolves.toEqual([
-        { title: 'Opening', startSeconds: 0, endSeconds: 90 },
+      await expect(service.chapters("film")).resolves.toEqual([
+        { title: "Opening", startSeconds: 0, endSeconds: 90 },
       ]);
-      await expect(service.chapters('e1')).resolves.toEqual([]);
+      await expect(service.chapters("e1")).resolves.toEqual([]);
     },
     STARTING_DATABASE_MS,
   );
 
   it(
-    'splits a film without chapters only while the server splits films',
+    "splits a film without chapters only while the server splits films",
     async () => {
-      await expect((await aService()).chapters('split')).resolves.toEqual([]);
-      await expect((await aService(true)).chapters('split')).resolves.toHaveLength(1);
+      await expect((await aService()).chapters("split")).resolves.toEqual([]);
+      await expect((await aService(true)).chapters("split")).resolves.toHaveLength(1);
     },
     STARTING_DATABASE_MS,
   );
 
   it(
-    'finds the episodes of an item’s season, leaving out extras and other seasons',
+    "finds the episodes of an item’s season, leaving out extras and other seasons",
     async () => {
       const service = await aService();
 
-      expect((await service.seasonOf('e2')).toSorted()).toEqual(['e1', 'e2', 'e3']);
-      await expect(service.seasonOf('e2')).resolves.toHaveLength(3);
-      expect((await service.seasonOf('e2'))[0]).toBe('e2');
-      await expect(service.seasonOf('film')).resolves.toEqual(['film']);
-      await expect(service.seasonOf('nothing')).resolves.toEqual([]);
+      expect((await service.seasonOf("e2")).toSorted()).toEqual(["e1", "e2", "e3"]);
+      await expect(service.seasonOf("e2")).resolves.toHaveLength(3);
+      expect((await service.seasonOf("e2"))[0]).toBe("e2");
+      await expect(service.seasonOf("film")).resolves.toEqual(["film"]);
+      await expect(service.seasonOf("nothing")).resolves.toEqual([]);
     },
     STARTING_DATABASE_MS,
   );

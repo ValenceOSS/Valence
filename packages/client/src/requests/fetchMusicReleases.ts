@@ -1,6 +1,6 @@
-import { readFromServer } from '@ValenceClient/query/readFromServer';
-import { MusicReleasesSchema } from '@ValenceContracts/schemas/MusicReleases';
-import type { MusicReleases } from '@ValenceContracts/schemas/MusicReleases';
+import { readFromServer } from "@ValenceClient/query/readFromServer";
+import { MusicReleasesSchema } from "@ValenceContracts/schemas/MusicReleases";
+import type { MusicReleases } from "@ValenceContracts/schemas/MusicReleases";
 
 /**
  * Reads the records the artists in the library have just put out or have on the way, each saying
@@ -9,6 +9,6 @@ import type { MusicReleases } from '@ValenceContracts/schemas/MusicReleases';
  * @returns The records.
  */
 const fetchMusicReleases = (): Promise<MusicReleases> =>
-  readFromServer('/api/requests/catalogue/music-releases', MusicReleasesSchema);
+  readFromServer("/api/requests/catalogue/music-releases", MusicReleasesSchema);
 
 export { fetchMusicReleases };

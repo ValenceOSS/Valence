@@ -1,4 +1,4 @@
-import type { PlaybackProblem } from '@ValenceContracts/schemas/PlaybackProblem';
+import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";
 
 const NETWORK = 1;
 
@@ -19,9 +19,9 @@ const ELEMENT_COULD_NOT_DECODE = 3;
 const ELEMENT_COULD_NOT_READ = 4;
 
 type Fault =
-  | { from: 'engine'; category: number; code?: number }
-  | { from: 'element'; code: number | null }
-  | { from: 'picture' };
+  | { from: "engine"; category: number; code?: number }
+  | { from: "element"; code: number | null }
+  | { from: "picture" };
 
 /**
  * Which playback problem a fault is, once nothing more can be done about it here: a stream that
@@ -34,23 +34,23 @@ type Fault =
  * @param hasPlayed - Whether anything had played before it.
  * @returns The problem, or nothing where the fault is one to reconnect from rather than stop at.
  */
-const problemOfAFault = (fault: Fault, hasPlayed: boolean): PlaybackProblem | 'reconnect' => {
-  const undecodable = hasPlayed ? 'damaged' : 'unsupported';
+const problemOfAFault = (fault: Fault, hasPlayed: boolean): PlaybackProblem | "reconnect" => {
+  const undecodable = hasPlayed ? "damaged" : "unsupported";
 
-  if (fault.from === 'picture') {
-    return 'damaged';
+  if (fault.from === "picture") {
+    return "damaged";
   }
 
-  if (fault.from === 'element') {
+  if (fault.from === "element") {
     return fault.code === ELEMENT_LOST_THE_NETWORK
-      ? 'reconnect'
+      ? "reconnect"
       : fault.code === ELEMENT_COULD_NOT_DECODE || fault.code === ELEMENT_COULD_NOT_READ
         ? undecodable
-        : 'unknown';
+        : "unknown";
   }
 
   if (fault.code === QUOTA_EXCEEDED) {
-    return 'streamLost';
+    return "streamLost";
   }
 
   if (fault.code === CONTENT_UNSUPPORTED_BY_BROWSER) {
@@ -58,10 +58,10 @@ const problemOfAFault = (fault: Fault, hasPlayed: boolean): PlaybackProblem | 'r
   }
 
   if (fault.category === NETWORK || fault.category === MANIFEST || fault.category === STREAMING) {
-    return 'reconnect';
+    return "reconnect";
   }
 
-  return fault.category === MEDIA ? undecodable : 'unknown';
+  return fault.category === MEDIA ? undecodable : "unknown";
 };
 
 export type { Fault };

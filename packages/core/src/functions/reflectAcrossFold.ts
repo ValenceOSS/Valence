@@ -1,4 +1,4 @@
-import type { CurlFold, CurlMatrix } from '@ValenceCore/functions/pageCurl.types';
+import type { CurlFold, CurlMatrix } from "@ValenceCore/functions/pageCurl.types";
 
 /**
  * The flip that lays a flap over: every point mirrored across the crease, as a two-dimensional

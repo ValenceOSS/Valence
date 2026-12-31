@@ -1,5 +1,5 @@
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
-import type { HomePreferenceStore } from './HomePreferenceStore';
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
+import type { HomePreferenceStore } from "./HomePreferenceStore";
 
 /**
  * What each profile keeps off its home page, held in memory, so the routes can be exercised without
@@ -11,7 +11,7 @@ import type { HomePreferenceStore } from './HomePreferenceStore';
 const createMemoryHomePreferences = (
   saved: Map<string, HomePreferences> = new Map(),
 ): HomePreferenceStore => {
-  const read: HomePreferenceStore['read'] = (profileId) =>
+  const read: HomePreferenceStore["read"] = (profileId) =>
     Promise.resolve(
       saved.get(profileId) ?? { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] },
     );

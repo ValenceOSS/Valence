@@ -1,5 +1,5 @@
-import { cn } from '@ValenceUI/cn';
-import type { PictureCanvasProps } from './PictureCanvas.types';
+import { cn } from "@ValenceUI/cn";
+import type { PictureCanvasProps } from "./PictureCanvas.types";
 
 /**
  * The one place a `<canvas>` for a moving picture is written: the surface a player draws decoded
@@ -24,10 +24,10 @@ const PictureCanvas = ({ canvasRef, isShown, className, aspectRatio }: PictureCa
             width: `min(100cqw, calc(100cqh * ${aspectRatio.toString()}))`,
           },
         })}
-    className={cn('pointer-events-none bg-shade', isShown ? null : 'hidden', className)}
+    className={cn("pointer-events-none bg-shade", isShown ? null : "hidden", className)}
   />
 );
 
-PictureCanvas.displayName = 'PictureCanvas';
+PictureCanvas.displayName = "PictureCanvas";
 
 export { PictureCanvas };

@@ -1,8 +1,8 @@
-import { cornerOf } from '@ValenceClient/playback/cornerOf';
-import type { CueCorner } from '@ValenceClient/playback/cornerOf';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
+import { cornerOf } from "@ValenceClient/playback/cornerOf";
+import type { CueCorner } from "@ValenceClient/playback/cornerOf";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
-type SubtitleRow = CueCorner['down'];
+type SubtitleRow = CueCorner["down"];
 
 type ArrangedLines = {
   rows: Record<SubtitleRow, SubtitleCue[]>;
@@ -28,10 +28,10 @@ const arrangeSubtitleLines = (showing: readonly SubtitleCue[]): ArrangedLines =>
   const arranged: ArrangedLines = { rows: { top: [], middle: [], bottom: [] }, placed: [] };
 
   for (const cue of showing) {
-    const said = cue.spans.map((span) => span.text).join('');
+    const said = cue.spans.map((span) => span.text).join("");
 
-    if (said.trim() !== '') {
-      kept.set([cue.from, cue.to, cue.position?.x, cue.position?.y, said].join('\u0000'), cue);
+    if (said.trim() !== "") {
+      kept.set([cue.from, cue.to, cue.position?.x, cue.position?.y, said].join("\u0000"), cue);
     }
   }
 

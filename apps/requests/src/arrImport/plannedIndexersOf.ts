@@ -1,11 +1,11 @@
-import { toMessage } from '@ValenceI18n/toMessage';
-import type { ArrImportIndexer, ArrImportSecret } from '@ValenceContracts/schemas/ArrImport';
-import type { Indexer, IndexerDraft } from '@ValenceContracts/schemas/Indexer';
-import type { ArrSetup } from '@ValenceRequests/arrImport/ArrSetup';
-import { fieldsOf } from '@ValenceRequests/arrImport/fieldsOf';
-import { isMasked } from '@ValenceRequests/arrImport/isMasked';
-import { sameAddress } from '@ValenceRequests/arrImport/sameAddress';
-import type { ArrProvider } from '@ValenceRequests/arrImport/schemas/ArrProviderSchema';
+import { toMessage } from "@ValenceI18n/toMessage";
+import type { ArrImportIndexer, ArrImportSecret } from "@ValenceContracts/schemas/ArrImport";
+import type { Indexer, IndexerDraft } from "@ValenceContracts/schemas/Indexer";
+import type { ArrSetup } from "@ValenceRequests/arrImport/ArrSetup";
+import { fieldsOf } from "@ValenceRequests/arrImport/fieldsOf";
+import { isMasked } from "@ValenceRequests/arrImport/isMasked";
+import { sameAddress } from "@ValenceRequests/arrImport/sameAddress";
+import type { ArrProvider } from "@ValenceRequests/arrImport/schemas/ArrProviderSchema";
 
 type PlannedIndexer = {
   report: ArrImportIndexer;
@@ -14,9 +14,9 @@ type PlannedIndexer = {
   secret: ArrImportSecret | null;
 };
 
-const KINDS: Readonly<Record<string, 'torznab' | 'newznab'>> = {
-  Torznab: 'torznab',
-  Newznab: 'newznab',
+const KINDS: Readonly<Record<string, "torznab" | "newznab">> = {
+  Torznab: "torznab",
+  Newznab: "newznab",
 };
 
 const SECONDS_IN_A_MINUTE = 60;
@@ -44,10 +44,10 @@ const originOf = (url: string): string => {
  */
 const feedOf = (provider: ArrProvider): string | null => {
   const read = fieldsOf(provider.fields);
-  const base = read.text('baseUrl').replace(/\/+$/, '');
-  const path = read.text('apiPath') || '/api';
+  const base = read.text("baseUrl").replace(/\/+$/, "");
+  const path = read.text("apiPath") || "/api";
 
-  return base === '' ? null : `${base}/${path.replace(/^\/+/, '')}`;
+  return base === "" ? null : `${base}/${path.replace(/^\/+/, "")}`;
 };
 
 /**
@@ -95,7 +95,7 @@ const plannedIndexersOf = (
 
   return [...gathered.entries()].map(([key, { url, seen }]): PlannedIndexer => {
     const [first] = seen;
-    const implementation = first?.provider.implementation ?? '';
+    const implementation = first?.provider.implementation ?? "";
     const kind = KINDS[implementation] ?? null;
     const name = (first?.provider.name.trim() || implementation || key).slice(0, 80);
     const from = [...new Set(seen.map(({ setup }) => setup.source.name))];
@@ -108,9 +108,9 @@ const plannedIndexersOf = (
           kind,
           url,
           from,
-          standing: 'unsupported',
+          standing: "unsupported",
           notes: [
-            toMessage('requests.arrImport.valenceCannotUseIndexerYet', { indexer: implementation }),
+            toMessage("requests.arrImport.valenceCannotUseIndexerYet", { indexer: implementation }),
           ],
         },
         draft: null,
@@ -121,24 +121,24 @@ const plannedIndexersOf = (
 
     const read = fieldsOf(first.provider.fields);
     const keys = seen
-      .map(({ provider }) => fieldsOf(provider.fields).text('apiKey'))
-      .filter((value) => value !== '');
+      .map(({ provider }) => fieldsOf(provider.fields).text("apiKey"))
+      .filter((value) => value !== "");
     const plain = keys.find((value) => !isMasked(value));
     const secretKey = `indexer:${originOf(url)}`;
     const secret =
       plain === undefined && keys.length > 0
-        ? { key: secretKey, field: 'apiKey' as const, item: name, from }
+        ? { key: secretKey, field: "apiKey" as const, item: name, from }
         : null;
     const categories = [
       ...new Set(
         seen.flatMap(({ provider }) => [
-          ...fieldsOf(provider.fields).numbers('categories'),
-          ...fieldsOf(provider.fields).numbers('animeCategories'),
+          ...fieldsOf(provider.fields).numbers("categories"),
+          ...fieldsOf(provider.fields).numbers("animeCategories"),
         ]),
       ),
     ].toSorted((left, right) => left - right);
-    const seedRatio = read.number('seedCriteria.seedRatio');
-    const seedMinutes = read.number('seedCriteria.seedTime');
+    const seedRatio = read.number("seedCriteria.seedRatio");
+    const seedMinutes = read.number("seedCriteria.seedTime");
     const kept = existing.find((indexer) => sameAddress(indexer.url, url));
 
     return {
@@ -148,14 +148,14 @@ const plannedIndexersOf = (
         kind,
         url,
         from,
-        standing: kept === undefined ? 'new' : 'kept',
+        standing: kept === undefined ? "new" : "kept",
         notes: [],
       },
       draft: {
         name,
         kind,
         url,
-        apiKey: (plain ?? secrets[secretKey] ?? '').slice(0, 200),
+        apiKey: (plain ?? secrets[secretKey] ?? "").slice(0, 200),
         priority: Math.min(
           50,
           Math.max(1, Math.min(...seen.map(({ provider }) => provider.priority))),

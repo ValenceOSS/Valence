@@ -1,5 +1,5 @@
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import type { WatchingSummary } from '@ValenceContracts/schemas/HistorySummary';
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import type { WatchingSummary } from "@ValenceContracts/schemas/HistorySummary";
 
 type Viewing = {
   id: string;

@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { takeTurns } from '@ValenceClient/books/takeTurns';
+import { describe, expect, it, vi } from "vitest";
+import { takeTurns } from "@ValenceClient/books/takeTurns";
 
 /**
  * A player that only says whether it is playing, and can be told to.
@@ -32,8 +32,8 @@ const aPlayable = () => {
   return { player, set };
 };
 
-describe('takeTurns', () => {
-  it('pauses one as the other starts, either way round', () => {
+describe("takeTurns", () => {
+  it("pauses one as the other starts, either way round", () => {
     const book = aPlayable();
     const music = aPlayable();
 
@@ -49,7 +49,7 @@ describe('takeTurns', () => {
     expect(book.player.pause).toHaveBeenCalledTimes(1);
   });
 
-  it('leaves the other alone once it has stopped', () => {
+  it("leaves the other alone once it has stopped", () => {
     const book = aPlayable();
     const music = aPlayable();
     const stop = takeTurns(book.player, music.player);
@@ -62,8 +62,8 @@ describe('takeTurns', () => {
   });
 });
 
-describe('takeTurns, saying whose turn it is', () => {
-  it('says which started, each time one does', () => {
+describe("takeTurns, saying whose turn it is", () => {
+  it("says which started, each time one does", () => {
     const book = aPlayable();
     const music = aPlayable();
     const turns: string[] = [];
@@ -76,6 +76,6 @@ describe('takeTurns, saying whose turn it is', () => {
     music.set(false);
     book.set(true);
 
-    expect(turns).toEqual(['one', 'other', 'one']);
+    expect(turns).toEqual(["one", "other", "one"]);
   });
 });

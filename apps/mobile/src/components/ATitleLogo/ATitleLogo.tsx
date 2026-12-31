@@ -1,11 +1,11 @@
-import { artworkUrl } from '@ValenceClient/library/artworkUrl';
-import { useState } from 'react';
-import { View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import { useArtworkSize } from '@ValenceMobile/hooks/useArtworkSize';
-import type { ATitleLogoProps } from './ATitleLogo.types';
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
+import { useState } from "react";
+import { View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import { useArtworkSize } from "@ValenceMobile/hooks/useArtworkSize";
+import type { ATitleLogoProps } from "./ATitleLogo.types";
 
 /**
  * A title's name as its own lettering, where it has some, and as words where it has none or the
@@ -42,7 +42,7 @@ const ATitleLogo = ({
     uri ??
     (mediaId === null || size === null
       ? null
-      : onThisServer(artworkUrl(mediaId, 'logo', size === 'whole' ? {} : { size })));
+      : onThisServer(artworkUrl(mediaId, "logo", size === "whole" ? {} : { size })));
 
   if ((uri ?? null) === null && mediaId !== null && size === null) {
     return <View style={{ height: high, width: widest }} />;
@@ -54,7 +54,7 @@ const ATitleLogo = ({
         size="title"
         lines={2}
         isCentred={isCentred}
-        {...(isOnArtwork ? { tone: 'onArtwork' } : {})}
+        {...(isOnArtwork ? { tone: "onArtwork" } : {})}
       >
         {title}
       </Words>
@@ -79,6 +79,6 @@ const ATitleLogo = ({
   );
 };
 
-ATitleLogo.displayName = 'ATitleLogo';
+ATitleLogo.displayName = "ATitleLogo";
 
 export { ATitleLogo };

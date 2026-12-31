@@ -1,4 +1,4 @@
-import type { TableSectionProps } from './TableSection.types';
+import type { TableSectionProps } from "./TableSection.types";
 
 /**
  * One of several tables sharing a panel, under a small heading saying which part it holds.
@@ -14,6 +14,6 @@ const TableSection = ({ title, children }: TableSectionProps) => (
   </section>
 );
 
-TableSection.displayName = 'TableSection';
+TableSection.displayName = "TableSection";
 
 export { TableSection };

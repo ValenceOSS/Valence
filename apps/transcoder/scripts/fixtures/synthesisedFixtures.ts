@@ -1,6 +1,6 @@
-import type { FixtureTier } from './fixtureMatrix';
+import type { FixtureTier } from "./fixtureMatrix";
 
-type HdrSystem = 'DolbyVision' | 'HDR10Plus';
+type HdrSystem = "DolbyVision" | "HDR10Plus";
 
 type SynthesisedFixture = {
   name: string;
@@ -16,29 +16,29 @@ const FRAME_RATE = 25;
 
 const SYNTHESISED: readonly SynthesisedFixture[] = [
   {
-    name: 'dolby-vision-profile-81',
+    name: "dolby-vision-profile-81",
     tier: 2,
-    file: 'dolby-vision-profile-81.mkv',
-    system: 'DolbyVision',
+    file: "dolby-vision-profile-81.mkv",
+    system: "DolbyVision",
     frames: 240,
-    licence: 'Generated; the metadata is written rather than taken from anywhere',
+    licence: "Generated; the metadata is written rather than taken from anywhere",
     covers:
-      'Dolby Vision profile 8.1, whose base layer is HDR10 so a player without the RPU still shows a picture',
+      "Dolby Vision profile 8.1, whose base layer is HDR10 so a player without the RPU still shows a picture",
   },
   {
-    name: 'hdr10plus-dynamic',
+    name: "hdr10plus-dynamic",
     tier: 2,
-    file: 'hdr10plus-dynamic.mkv',
-    system: 'HDR10Plus',
+    file: "hdr10plus-dynamic.mkv",
+    system: "HDR10Plus",
     frames: 240,
-    licence: 'Generated; the metadata is written rather than taken from anywhere',
-    covers: 'HDR10+ dynamic metadata, which rides on frames and which no other fixture carries',
+    licence: "Generated; the metadata is written rather than taken from anywhere",
+    covers: "HDR10+ dynamic metadata, which rides on frames and which no other fixture carries",
   },
 ];
 
 const TOOLS = {
-  dovi: { version: '2.3.3', repo: 'quietvoid/dovi_tool', binary: 'dovi_tool' },
-  hdr10plus: { version: '1.7.2', repo: 'quietvoid/hdr10plus_tool', binary: 'hdr10plus_tool' },
+  dovi: { version: "2.3.3", repo: "quietvoid/dovi_tool", binary: "dovi_tool" },
+  hdr10plus: { version: "1.7.2", repo: "quietvoid/hdr10plus_tool", binary: "hdr10plus_tool" },
 } as const;
 
 /**
@@ -56,20 +56,20 @@ const toolUrl = (
   tool: keyof typeof TOOLS,
   platform: string,
   arch: string,
-): { url: string; archive: 'zip' | 'tar' } | null => {
+): { url: string; archive: "zip" | "tar" } | null => {
   const { version, repo, binary } = TOOLS[tool];
   const base = `https://github.com/${repo}/releases/download/${version}`;
 
-  if (platform === 'darwin') {
-    return { url: `${base}/${binary}-${version}-universal-macOS.zip`, archive: 'zip' };
+  if (platform === "darwin") {
+    return { url: `${base}/${binary}-${version}-universal-macOS.zip`, archive: "zip" };
   }
 
-  if (platform === 'linux') {
-    const target = arch === 'arm64' ? 'aarch64' : 'x86_64';
+  if (platform === "linux") {
+    const target = arch === "arm64" ? "aarch64" : "x86_64";
 
     return {
       url: `${base}/${binary}-${version}-${target}-unknown-linux-musl.tar.gz`,
-      archive: 'tar',
+      archive: "tar",
     };
   }
 
@@ -88,38 +88,38 @@ const toolUrl = (
  * @returns The arguments to pass to FFmpeg, without the binary itself.
  */
 const baseStreamArguments = (fixture: SynthesisedFixture, outputPath: string): string[] => [
-  '-hide_banner',
-  '-loglevel',
-  'error',
-  '-y',
-  '-f',
-  'lavfi',
-  '-i',
+  "-hide_banner",
+  "-loglevel",
+  "error",
+  "-y",
+  "-f",
+  "lavfi",
+  "-i",
   `testsrc2=size=640x360:rate=${FRAME_RATE.toString()}`,
-  '-t',
+  "-t",
   (fixture.frames / FRAME_RATE).toString(),
-  '-c:v',
-  'libx265',
-  '-pix_fmt',
-  'yuv420p10le',
-  '-x265-params',
+  "-c:v",
+  "libx265",
+  "-pix_fmt",
+  "yuv420p10le",
+  "-x265-params",
   [
-    'keyint=50',
-    'min-keyint=50',
-    'scenecut=0',
-    'open-gop=0',
-    'colorprim=bt2020',
-    'transfer=smpte2084',
-    'colormatrix=bt2020nc',
-    'master-display=G(13250,34500)B(7500,3000)R(34000,16000)WP(15635,16450)L(10000000,1)',
-    'max-cll=1000,400',
-    'hdr10=1',
-    'log-level=error',
-    'pools=1',
-    'frame-threads=1',
-  ].join(':'),
-  '-f',
-  'hevc',
+    "keyint=50",
+    "min-keyint=50",
+    "scenecut=0",
+    "open-gop=0",
+    "colorprim=bt2020",
+    "transfer=smpte2084",
+    "colormatrix=bt2020nc",
+    "master-display=G(13250,34500)B(7500,3000)R(34000,16000)WP(15635,16450)L(10000000,1)",
+    "max-cll=1000,400",
+    "hdr10=1",
+    "log-level=error",
+    "pools=1",
+    "frame-threads=1",
+  ].join(":"),
+  "-f",
+  "hevc",
   outputPath,
 ];
 
@@ -136,9 +136,9 @@ const baseStreamArguments = (fixture: SynthesisedFixture, outputPath: string): s
  * @returns The arguments to pass to mkvmerge, without the binary itself.
  */
 const muxArguments = (sourcePath: string, outputPath: string): string[] => [
-  '-o',
+  "-o",
   outputPath,
-  '--default-duration',
+  "--default-duration",
   `0:${FRAME_RATE.toString()}fps`,
   sourcePath,
 ];

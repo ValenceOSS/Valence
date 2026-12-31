@@ -1,5 +1,5 @@
-import { render } from '@testing-library/react-native';
-import type { ReactElement } from 'react';
+import { render } from "@testing-library/react-native";
+import type { ReactElement } from "react";
 
 const AN_OUTLINE = /"d":"([^"]+)"/gu;
 
@@ -13,7 +13,7 @@ const AN_OUTLINE = /"d":"([^"]+)"/gu;
 const theGlyphsDrawn = async (drawing: ReactElement): Promise<string[]> => {
   const drawn = await render(drawing);
   const outlines = [...JSON.stringify(drawn.toJSON()).matchAll(AN_OUTLINE)].map(
-    ([, outline]) => outline ?? '',
+    ([, outline]) => outline ?? "",
   );
 
   await drawn.unmount();

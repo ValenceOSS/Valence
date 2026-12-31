@@ -1,15 +1,15 @@
-import { useMayRequestMusic } from '@ValenceClient/requests/useMayRequestMusic';
-import { sourceOfMix } from '@ValenceScreens/music/sourceOfMix';
-import { fetchMix } from '@ValenceClient/music/fetchMixes';
-import { useMusicPlayer } from '@ValenceClient/music/useMusicPlayer';
-import { MusicShelf } from '@ValenceScreens/components/MusicShelf/MusicShelf';
-import { MusicTile } from '@ValenceScreens/components/MusicTile/MusicTile';
-import { MixArtwork } from '@ValenceScreens/components/MixArtwork/MixArtwork';
-import { useMusicNavigation } from '@ValenceScreens/music/useMusicNavigation';
-import { isPlayingFrom } from '@ValenceScreens/music/isPlayingFrom';
-import type { MixShelfProps } from './MixShelf.types';
-import type { MusicMixSummary } from '@ValenceContracts/schemas/MusicMix';
-import { t } from '@ValenceI18n/t';
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
+import { sourceOfMix } from "@ValenceScreens/music/sourceOfMix";
+import { fetchMix } from "@ValenceClient/music/fetchMixes";
+import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
+import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
+import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
+import { MixArtwork } from "@ValenceScreens/components/MixArtwork/MixArtwork";
+import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
+import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
+import type { MixShelfProps } from "./MixShelf.types";
+import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Whether a mix holds songs the library does not have, as well as some it does.
@@ -51,7 +51,7 @@ const MixShelf = ({ heading, about, mixes }: MixShelfProps) => {
             isTitleShown={false}
             detail={
               reachesBeyond(mix)
-                ? t('screens.mixShelf.detailOwnedOfCount', {
+                ? t("screens.mixShelf.detailOwnedOfCount", {
                     detail: mix.detail,
                     owned: (mix.ownedCount ?? 0).toString(),
                     count: mix.trackCount.toString(),
@@ -62,22 +62,22 @@ const MixShelf = ({ heading, about, mixes }: MixShelfProps) => {
               <MixArtwork
                 mix={mix}
                 reachesBeyond={reachesBeyond(mix)}
-                number={mixes.slice(0, at + 1).filter((one) => one.kind === 'daily').length}
+                number={mixes.slice(0, at + 1).filter((one) => one.kind === "daily").length}
               />
             }
             onOpen={() => {
-              open({ kind: 'mix', id: mix.id });
+              open({ kind: "mix", id: mix.id });
             }}
-            isPlaying={state.isPlaying && isPlayingFrom({ kind: 'mix', id: mix.id }, state)}
+            isPlaying={state.isPlaying && isPlayingFrom({ kind: "mix", id: mix.id }, state)}
             {...(mix.ownedCount === 0 && mayRequestMusic
               ? {
                   onRequest: () => {
-                    open({ kind: 'mix', id: mix.id, isRequestingMissing: true });
+                    open({ kind: "mix", id: mix.id, isRequestingMissing: true });
                   },
                 }
               : {
                   onPlay: () => {
-                    if (isPlayingFrom({ kind: 'mix', id: mix.id }, state)) {
+                    if (isPlayingFrom({ kind: "mix", id: mix.id }, state)) {
                       player.toggle();
 
                       return;
@@ -95,6 +95,6 @@ const MixShelf = ({ heading, about, mixes }: MixShelfProps) => {
   );
 };
 
-MixShelf.displayName = 'MixShelf';
+MixShelf.displayName = "MixShelf";
 
 export { MixShelf };

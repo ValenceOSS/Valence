@@ -1,13 +1,13 @@
-import { ArrowLeft, ArrowRight } from '@keyline-icons/react';
-import { useEffect, useRef, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { GuideChannelCell } from '@ValenceLabs/core/components/ProgrammeGuide/components/GuideChannelCell/GuideChannelCell';
-import { GuideProgrammeBlock } from '@ValenceLabs/core/components/ProgrammeGuide/components/GuideProgrammeBlock/GuideProgrammeBlock';
-import { alongTheGuide } from './alongTheGuide';
-import { GUIDE_SIZES } from './GUIDE_SIZES';
-import { minutesLeft } from './minutesLeft';
-import type { GuideProgramme, ProgrammeGuideProps } from './ProgrammeGuide.types';
+import { ArrowLeft, ArrowRight } from "@keyline-icons/react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { GuideChannelCell } from "@ValenceLabs/core/components/ProgrammeGuide/components/GuideChannelCell/GuideChannelCell";
+import { GuideProgrammeBlock } from "@ValenceLabs/core/components/ProgrammeGuide/components/GuideProgrammeBlock/GuideProgrammeBlock";
+import { alongTheGuide } from "./alongTheGuide";
+import { GUIDE_SIZES } from "./GUIDE_SIZES";
+import { minutesLeft } from "./minutesLeft";
+import type { GuideProgramme, ProgrammeGuideProps } from "./ProgrammeGuide.types";
 
 /**
  * A clock time the reader's own way, such as 19:30.
@@ -16,7 +16,7 @@ import type { GuideProgramme, ProgrammeGuideProps } from './ProgrammeGuide.types
  * @returns The time.
  */
 const clockTime = (at: number): string =>
-  new Date(at).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  new Date(at).toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
 
 /**
  * A television's programme guide: the channels down the side as their logos, or their names where
@@ -60,8 +60,8 @@ const ProgrammeGuide = ({
   timeOf = clockTime,
   timeLeftLabel = (minutes) => `${minutes.toString()} min left`,
   watchLabel = (name) => `Watch ${name}`,
-  noGuideLabel = 'Live · no guide',
-  nowLabel = 'Now',
+  noGuideLabel = "Live · no guide",
+  nowLabel = "Now",
   corner,
   empty,
   inViewId,
@@ -137,7 +137,7 @@ const ProgrammeGuide = ({
 
     element.scrollTo({
       top: Math.max(top - (height + GUIDE_SIZES.ruler - GUIDE_SIZES.row) / 2, 0),
-      behavior: hasSettled.current ? 'smooth' : 'instant',
+      behavior: hasSettled.current ? "smooth" : "instant",
     });
     hasSettled.current = true;
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- follows the channel kept in view, not every redraw of the list
@@ -155,7 +155,7 @@ const ProgrammeGuide = ({
   return (
     <div
       className={cn(
-        'v-programme-guide @container relative isolate flex min-h-0 flex-col overflow-hidden bg-raised [--guide-bg:var(--color-raised)]',
+        "v-programme-guide @container relative isolate flex min-h-0 flex-col overflow-hidden bg-raised [--guide-bg:var(--color-raised)]",
         className,
       )}
     >
@@ -204,7 +204,7 @@ const ProgrammeGuide = ({
                   data-under={
                     along(slot) < view.left + GUIDE_SIZES.slotRoom ||
                     (isMarkShown && Math.abs(along(slot) - nowAt) < GUIDE_SIZES.slotRoom)
-                      ? ''
+                      ? ""
                       : undefined
                   }
                   className="absolute inset-y-0 flex items-center gap-2 tabular-nums [transition:opacity_0.15s_ease] data-under:opacity-0 motion-reduce:transition-none"
@@ -345,7 +345,7 @@ const ProgrammeGuide = ({
             icon={isNowBehind ? ArrowLeft : ArrowRight}
             morph={false}
             onClick={() => {
-              backToNow('smooth');
+              backToNow("smooth");
             }}
           >
             {nowLabel}
@@ -355,6 +355,6 @@ const ProgrammeGuide = ({
     </div>
   );
 };
-ProgrammeGuide.displayName = 'ProgrammeGuide';
+ProgrammeGuide.displayName = "ProgrammeGuide";
 
 export { ProgrammeGuide };

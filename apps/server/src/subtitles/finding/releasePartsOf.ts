@@ -1,7 +1,7 @@
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
-import { readService } from '@ValenceCore/releases/readService';
-import { spacedName } from '@ValenceCore/releases/spacedName';
-import type { ReleaseParts } from './ReleaseParts';
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
+import { readService } from "@ValenceCore/releases/readService";
+import { spacedName } from "@ValenceCore/releases/spacedName";
+import type { ReleaseParts } from "./ReleaseParts";
 
 /**
  * Reads the parts of a release name a subtitle can be matched on: who released it, where from, at

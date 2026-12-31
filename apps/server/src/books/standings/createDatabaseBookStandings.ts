@@ -1,10 +1,10 @@
-import { and, desc, eq } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { bookStanding } from '#dialect/Schema';
-import { BookStandingStatusSchema } from '@ValenceContracts/schemas/BookStanding';
-import type { BookStanding } from '@ValenceContracts/schemas/BookStanding';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { BookStandingStore } from './BookStandingStore';
+import { and, desc, eq } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { bookStanding } from "#dialect/Schema";
+import { BookStandingStatusSchema } from "@ValenceContracts/schemas/BookStanding";
+import type { BookStanding } from "@ValenceContracts/schemas/BookStanding";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { BookStandingStore } from "./BookStandingStore";
 
 /**
  * Where each profile has left its books, kept in the database: finished, put aside for later with

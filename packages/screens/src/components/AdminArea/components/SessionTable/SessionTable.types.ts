@@ -1,6 +1,6 @@
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
-import type { Account } from '@ValenceContracts/schemas/Account';
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import type { MenuChoice } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
+import type { Account } from "@ValenceContracts/schemas/Account";
 
 type SessionRow = {
   id: string;

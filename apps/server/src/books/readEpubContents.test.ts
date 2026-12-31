@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { readEpubContents } from './readEpubContents';
+import { describe, expect, it } from "vitest";
+import { readEpubContents } from "./readEpubContents";
 
 const A_NAV = `<html><body>
   <nav epub:type="landmarks"><ol><li><a href="text/cover.xhtml">Cover</a></li></ol></nav>
@@ -34,56 +34,56 @@ const AN_NCX = `<ncx>
   </navMap>
 </ncx>`;
 
-describe('readEpubContents', () => {
-  it('reads the table of contents from a navigation page, nesting and all', () => {
-    expect(readEpubContents('OEBPS/nav.xhtml', A_NAV, 'nav')).toEqual([
-      { title: 'Chapter & One', href: 'OEBPS/text/one.xhtml', anchor: null, depth: 0 },
-      { title: 'A Section', href: 'OEBPS/text/one.xhtml', anchor: 's1', depth: 1 },
-      { title: 'Chapter Two', href: 'OEBPS/text/two.xhtml', anchor: 'start', depth: 0 },
+describe("readEpubContents", () => {
+  it("reads the table of contents from a navigation page, nesting and all", () => {
+    expect(readEpubContents("OEBPS/nav.xhtml", A_NAV, "nav")).toEqual([
+      { title: "Chapter & One", href: "OEBPS/text/one.xhtml", anchor: null, depth: 0 },
+      { title: "A Section", href: "OEBPS/text/one.xhtml", anchor: "s1", depth: 1 },
+      { title: "Chapter Two", href: "OEBPS/text/two.xhtml", anchor: "start", depth: 0 },
     ]);
   });
 
-  it('reads only the table of contents, not the landmarks beside it', () => {
-    const titles = readEpubContents('nav.xhtml', A_NAV, 'nav').map((entry) => entry.title);
+  it("reads only the table of contents, not the landmarks beside it", () => {
+    const titles = readEpubContents("nav.xhtml", A_NAV, "nav").map((entry) => entry.title);
 
-    expect(titles).not.toContain('Cover');
+    expect(titles).not.toContain("Cover");
   });
 
-  it('reads the table of contents from an older NCX, nesting and all', () => {
-    expect(readEpubContents('OEBPS/toc.ncx', AN_NCX, 'ncx')).toEqual([
-      { title: 'Chapter One', href: 'OEBPS/text/one.xhtml', anchor: null, depth: 0 },
-      { title: 'A Section', href: 'OEBPS/text/one.xhtml', anchor: 's1', depth: 1 },
-      { title: 'Chapter Two', href: 'OEBPS/text/two.xhtml', anchor: null, depth: 0 },
+  it("reads the table of contents from an older NCX, nesting and all", () => {
+    expect(readEpubContents("OEBPS/toc.ncx", AN_NCX, "ncx")).toEqual([
+      { title: "Chapter One", href: "OEBPS/text/one.xhtml", anchor: null, depth: 0 },
+      { title: "A Section", href: "OEBPS/text/one.xhtml", anchor: "s1", depth: 1 },
+      { title: "Chapter Two", href: "OEBPS/text/two.xhtml", anchor: null, depth: 0 },
     ]);
   });
 
-  it('leaves out the title of the book, which an NCX writes before its contents', () => {
-    const titles = readEpubContents('toc.ncx', AN_NCX, 'ncx').map((entry) => entry.title);
+  it("leaves out the title of the book, which an NCX writes before its contents", () => {
+    const titles = readEpubContents("toc.ncx", AN_NCX, "ncx").map((entry) => entry.title);
 
-    expect(titles).not.toContain('The Book');
+    expect(titles).not.toContain("The Book");
   });
 
-  it('reads nothing from a navigation page with no table of contents', () => {
-    expect(readEpubContents('nav.xhtml', '<html><body></body></html>', 'nav')).toEqual([]);
+  it("reads nothing from a navigation page with no table of contents", () => {
+    expect(readEpubContents("nav.xhtml", "<html><body></body></html>", "nav")).toEqual([]);
   });
 
-  it('leaves out an entry with no name', () => {
+  it("leaves out an entry with no name", () => {
     expect(
       readEpubContents(
-        'nav.xhtml',
+        "nav.xhtml",
         '<nav epub:type="toc"><ol><li><a href="one.xhtml">  </a></li></ol></nav>',
-        'nav',
+        "nav",
       ),
     ).toEqual([]);
   });
 });
 
-describe('readEpubContents on a hostile contents document', () => {
-  it('reads one made of unclosed links in moments, not minutes', () => {
+describe("readEpubContents on a hostile contents document", () => {
+  it("reads one made of unclosed links in moments, not minutes", () => {
     const hostile = `<nav epub:type="toc"><ol>${'<a href="x" '.repeat(40_000)}</ol></nav>`;
     const began = Date.now();
 
-    readEpubContents('nav.xhtml', hostile, 'nav');
+    readEpubContents("nav.xhtml", hostile, "nav");
 
     expect(Date.now() - began).toBeLessThan(5000);
   });

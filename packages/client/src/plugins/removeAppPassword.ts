@@ -1,6 +1,6 @@
-import { changeOnServer } from '@ValenceClient/query/changeOnServer';
-import { pluginPath } from '@ValenceClient/plugins/pluginPath';
-import { t } from '@ValenceI18n/t';
+import { changeOnServer } from "@ValenceClient/query/changeOnServer";
+import { pluginPath } from "@ValenceClient/plugins/pluginPath";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Removes an app password, so the app it was given to can no longer reach the plugin.
@@ -11,9 +11,9 @@ import { t } from '@ValenceI18n/t';
  */
 const removeAppPassword = async (pluginId: string, passwordId: string): Promise<void> => {
   await changeOnServer(
-    pluginPath(pluginId, 'app-passwords', passwordId),
-    { method: 'DELETE' },
-    t('client.plugins.removeAppPassword.thatAppPasswordCouldNotBeRemoved'),
+    pluginPath(pluginId, "app-passwords", passwordId),
+    { method: "DELETE" },
+    t("client.plugins.removeAppPassword.thatAppPasswordCouldNotBeRemoved"),
   );
 };
 

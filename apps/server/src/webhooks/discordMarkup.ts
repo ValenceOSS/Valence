@@ -1,4 +1,4 @@
-import type { NoticeMarkup } from './noticeBodyOf';
+import type { NoticeMarkup } from "./noticeBodyOf";
 
 const MARKDOWN = /[\\*_~`|[\]<]/g;
 
@@ -11,16 +11,16 @@ const BACKTICK = /`/g;
 const discordMarkup: NoticeMarkup = {
   escape: (text) =>
     text
-      .replace(MARKDOWN, '\\$&')
-      .replace(STARTS_A_BLOCK, '\\$1')
-      .replace(STARTS_A_NUMBERED_LIST, '$1\\.'),
+      .replace(MARKDOWN, "\\$&")
+      .replace(STARTS_A_BLOCK, "\\$1")
+      .replace(STARTS_A_NUMBERED_LIST, "$1\\."),
   bold: (escaped) => `**${escaped}**`,
-  code: (text) => `\`${text.replace(BACKTICK, 'ˋ')}\``,
+  code: (text) => `\`${text.replace(BACKTICK, "ˋ")}\``,
   quote: (escaped) =>
     escaped
-      .split('\n')
+      .split("\n")
       .map((line) => `> ${line}`)
-      .join('\n'),
+      .join("\n"),
   link: (escapedLabel, url) => `[${escapedLabel}](${url})`,
   bullet: (escaped) => `- ${escaped}`,
   small: (escaped) => `-# ${escaped}`,

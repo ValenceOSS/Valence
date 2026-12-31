@@ -1,9 +1,9 @@
-import { baseTitleOf } from '@ValenceServer/requests/musicBrainz/baseTitleOf';
-import { tidyAlbumTitle } from '@ValenceServer/music/web/tidyAlbumTitle';
-import { releaseGroupCoverUrl } from '@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl';
-import type { CatalogueAlbum } from '@ValenceContracts/schemas/MediaRequest';
-import type { DiscographyRelease } from '@ValenceContracts/schemas/ArtistDiscography';
-import type { ArtistLinks } from '@ValenceServer/music/MusicService';
+import { baseTitleOf } from "@ValenceServer/requests/musicBrainz/baseTitleOf";
+import { tidyAlbumTitle } from "@ValenceServer/music/web/tidyAlbumTitle";
+import { releaseGroupCoverUrl } from "@ValenceServer/requests/musicBrainz/releaseGroupCoverUrl";
+import type { CatalogueAlbum } from "@ValenceContracts/schemas/MediaRequest";
+import type { DiscographyRelease } from "@ValenceContracts/schemas/ArtistDiscography";
+import type { ArtistLinks } from "@ValenceServer/music/MusicService";
 
 /**
  * A title as two editions of one album share it: without what an edition adds, and only its letters
@@ -15,9 +15,9 @@ import type { ArtistLinks } from '@ValenceServer/music/MusicService';
  */
 const comparedBy = (title: string): string =>
   baseTitleOf(tidyAlbumTitle(title))
-    .normalize('NFKD')
+    .normalize("NFKD")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, '');
+    .replace(/[^\p{L}\p{N}]+/gu, "");
 
 /**
  * Everything an artist has put out, newest first, each saying which album in the library it is
@@ -46,7 +46,7 @@ const discographyOf = (
       title: album.title,
       type: album.type,
       year: album.firstReleased === null ? null : Number(album.firstReleased.slice(0, 4)),
-      released: album.firstReleased ?? '',
+      released: album.firstReleased ?? "",
       coverUrl: releaseGroupCoverUrl(album.id, {
         title: album.title,
         artist: artist.name,

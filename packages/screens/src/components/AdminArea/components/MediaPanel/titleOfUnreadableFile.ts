@@ -1,6 +1,6 @@
-import type { UnreadableFile } from '@ValenceContracts/schemas/LibraryHealth';
-import { nameOfUnreadable } from './nameOfUnreadable';
-import type { MediaTitle } from './MediaTitle.types';
+import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
+import { nameOfUnreadable } from "./nameOfUnreadable";
+import type { MediaTitle } from "./MediaTitle.types";
 
 /**
  * A file a scan could not add, or a folder it could not open, as a row of the media list: named the
@@ -17,7 +17,7 @@ const titleOfUnreadableFile = (file: UnreadableFile, libraryPath: string | null)
   return {
     id: `unreadable:${file.path}`,
     libraryId: file.libraryId,
-    kind: 'film',
+    kind: "film",
     name,
     order: name.toLowerCase(),
     year: null,
@@ -29,8 +29,8 @@ const titleOfUnreadableFile = (file: UnreadableFile, libraryPath: string | null)
       durationSeconds: 0,
       width: 0,
       height: 0,
-      videoCodec: '',
-      videoRange: '',
+      videoCodec: "",
+      videoRange: "",
       addedAt: foundAt,
       hasPoster: false,
       hasBackdrop: false,

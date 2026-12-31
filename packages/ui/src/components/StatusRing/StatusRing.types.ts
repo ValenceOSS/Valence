@@ -1,4 +1,4 @@
-type StatusRingStatus = 'pending' | 'running' | 'done' | 'failed' | 'cancelled';
+type StatusRingStatus = "pending" | "running" | "done" | "failed" | "cancelled";
 
 type StatusRingProps = {
   status?: StatusRingStatus;

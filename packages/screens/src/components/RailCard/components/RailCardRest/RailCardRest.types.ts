@@ -1,15 +1,15 @@
-import type { ReactNode } from 'react';
-import type { CardOrigin } from '@ValenceScreens/linking/CardOrigin';
+import type { ReactNode } from "react";
+import type { CardOrigin } from "@ValenceScreens/linking/CardOrigin";
 import type {
   RailCardBadge,
   RailCardShape,
-} from '@ValenceScreens/components/RailCard/RailCard.types';
+} from "@ValenceScreens/components/RailCard/RailCard.types";
 
 type RailCardRestProps = {
   title: string;
   eyebrow?: string | undefined;
   subtitle: ReactNode;
-  shape: RailCardShape | 'square';
+  shape: RailCardShape | "square";
   fitsWhole?: boolean | undefined;
   imageUrl?: string | undefined;
   badges?: readonly (string | RailCardBadge)[] | undefined;

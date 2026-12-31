@@ -1,12 +1,12 @@
-import { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
-import { askForMoreTime } from '@ValenceClient/screenTime/askForMoreTime';
-import { screenTimeQueries } from '@ValenceClient/query/screenTimeQueries';
-import { isAPin } from '@ValenceContracts/functions/isAPin';
-import { PIN_DIGITS } from '@ValenceContracts/constants/PIN_DIGITS';
-import type { MoreTime } from '@ValenceContracts/schemas/ScreenTime';
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { askForMoreTime } from "@ValenceClient/screenTime/askForMoreTime";
+import { screenTimeQueries } from "@ValenceClient/query/screenTimeQueries";
+import { isAPin } from "@ValenceContracts/functions/isAPin";
+import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
+import type { MoreTime } from "@ValenceContracts/schemas/ScreenTime";
 
-const MORE_TIME: readonly MoreTime['minutes'][] = [15, 30, 60];
+const MORE_TIME: readonly MoreTime["minutes"][] = [15, 30, 60];
 
 const FIRST_CHOICE = 15;
 
@@ -22,14 +22,14 @@ const FIRST_CHOICE = 15;
  */
 const useGivingMoreTime = () => {
   const cache = useQueryClient();
-  const [minutes, setMinutes] = useState<MoreTime['minutes']>(FIRST_CHOICE);
-  const [pin, setPin] = useState('');
+  const [minutes, setMinutes] = useState<MoreTime["minutes"]>(FIRST_CHOICE);
+  const [pin, setPin] = useState("");
   const [problem, setProblem] = useState<string | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [refusals, setRefusals] = useState(0);
 
   const typePin = (typed: string) => {
-    setPin(typed.replace(/\D/gu, '').slice(0, PIN_DIGITS));
+    setPin(typed.replace(/\D/gu, "").slice(0, PIN_DIGITS));
     setProblem(null);
   };
 
@@ -46,7 +46,7 @@ const useGivingMoreTime = () => {
 
     if (refused !== null) {
       setProblem(refused);
-      setPin('');
+      setPin("");
       setRefusals((made) => made + 1);
 
       return;
@@ -57,7 +57,7 @@ const useGivingMoreTime = () => {
 
   const startAgain = () => {
     setMinutes(FIRST_CHOICE);
-    setPin('');
+    setPin("");
     setProblem(null);
   };
 

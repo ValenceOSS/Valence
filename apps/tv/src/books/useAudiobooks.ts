@@ -1,7 +1,7 @@
-import { useQueries } from '@tanstack/react-query';
-import { bookQueries } from '@ValenceClient/query/bookQueries';
-import type { UseQueryResult } from '@tanstack/react-query';
-import type { Book } from '@ValenceContracts/schemas/Book';
+import { useQueries } from "@tanstack/react-query";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
+import type { UseQueryResult } from "@tanstack/react-query";
+import type { Book } from "@ValenceContracts/schemas/Book";
 
 type Audiobooks = { books: Book[]; isPending: boolean };
 

@@ -7,8 +7,8 @@ const WIDEST = 3840;
  * @returns The width to ask the server for.
  */
 const widthFor = (across: number): number => {
-  const screen = typeof window === 'undefined' ? 1280 : window.innerWidth;
-  const density = typeof window === 'undefined' ? 1 : Math.min(window.devicePixelRatio, 3);
+  const screen = typeof window === "undefined" ? 1280 : window.innerWidth;
+  const density = typeof window === "undefined" ? 1 : Math.min(window.devicePixelRatio, 3);
 
   return Math.min(Math.round((screen * density) / Math.max(across, 1)), WIDEST);
 };

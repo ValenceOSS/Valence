@@ -1,5 +1,5 @@
-import { createHash } from 'node:crypto';
-import type { PublicServerKey } from '@ValenceContracts/schemas/LinkedServer';
+import { createHash } from "node:crypto";
+import type { PublicServerKey } from "@ValenceContracts/schemas/LinkedServer";
 
 const FINGERPRINT_LENGTH = 32;
 
@@ -12,9 +12,9 @@ const FINGERPRINT_LENGTH = 32;
  * @returns Its fingerprint, as lowercase hex.
  */
 const fingerprintOf = (key: PublicServerKey): string =>
-  createHash('sha256')
-    .update(Buffer.from(key.x, 'base64url'))
-    .digest('hex')
+  createHash("sha256")
+    .update(Buffer.from(key.x, "base64url"))
+    .digest("hex")
     .slice(0, FINGERPRINT_LENGTH);
 
 export { fingerprintOf };

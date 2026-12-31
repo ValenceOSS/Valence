@@ -1,10 +1,10 @@
-import { ChevronDown as ChevronDownFilledIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ButtonMenu } from '@ValenceLabs/core/components/ButtonMenu/ButtonMenu';
-import { DropdownGroup } from '@ValenceLabs/core/components/DropdownGroup/DropdownGroup';
-import { DropdownItem } from '@ValenceLabs/core/components/DropdownItem/DropdownItem';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { ToolbarChoiceProps, ToolbarOption } from './ToolbarChoice.types';
+import { ChevronDown as ChevronDownFilledIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
+import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
+import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { ToolbarChoiceProps, ToolbarOption } from "./ToolbarChoice.types";
 
 /**
  * Splits the options into runs by their group, keeping the order they came in.
@@ -59,7 +59,7 @@ const ToolbarChoice = ({
       {...(shownIcon === undefined ? {} : { icon: shownIcon })}
       className="shrink-0 gap-1.5"
     >
-      <span className="max-w-48 truncate">{chosen?.label ?? ''}</span>
+      <span className="max-w-48 truncate">{chosen?.label ?? ""}</span>
       {count === undefined ? null : (
         <span className="tabular-nums text-muted">{count.toLocaleString()}</span>
       )}
@@ -92,6 +92,6 @@ const ToolbarChoice = ({
   );
 };
 
-ToolbarChoice.displayName = 'ToolbarChoice';
+ToolbarChoice.displayName = "ToolbarChoice";
 
 export { ToolbarChoice };

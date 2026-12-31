@@ -1,32 +1,32 @@
-import { useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useState } from "react";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, {
   scrollTo,
   useAnimatedReaction,
   useAnimatedRef,
   useAnimatedScrollHandler,
   useSharedValue,
-} from 'react-native-reanimated';
-import { scheduleOnRN } from 'react-native-worklets';
-import * as Haptics from 'expo-haptics';
-import { SCREEN_EDGE } from '@ValenceMobile/components/Screen/SCREEN_EDGE';
-import { SCREEN_EDGE_DRAWN } from '@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { ARowSlot } from '@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/components/ARowSlot/ARowSlot';
-import { t } from '@ValenceI18n/t';
-import type { AFaceRowProps } from './AFaceRow.types';
-import { useNarrowSide } from '@ValenceMobile/components/Screen/useNarrowSide';
-import { useHowLargeToDraw } from '@ValenceMobile/hooks/useHowLargeToDraw';
+} from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
+import * as Haptics from "expo-haptics";
+import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { ARowSlot } from "@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/components/ARowSlot/ARowSlot";
+import { t } from "@ValenceI18n/t";
+import type { AFaceRowProps } from "./AFaceRow.types";
+import { useNarrowSide } from "@ValenceMobile/components/Screen/useNarrowSide";
+import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 const FACE_SIDE = 168;
 
 const SLOT_SHARE = 0.38;
 
 const styles = StyleSheet.create({
-  named: { alignItems: 'center', gap: 4 },
+  named: { alignItems: "center", gap: 4 },
   row: { marginHorizontal: -SCREEN_EDGE },
   unseen: { opacity: 0 },
-  whole: { alignSelf: 'stretch', gap: 20 },
+  whole: { alignSelf: "stretch", gap: 20 },
 });
 
 /**
@@ -134,10 +134,10 @@ const AFaceRow = ({ profiles, startAt, drawFace, onCentred }: AFaceRowProps) => 
           <View
             style={showing.needsAPin === true ? undefined : styles.unseen}
             accessibilityElementsHidden={showing.needsAPin !== true}
-            importantForAccessibility={showing.needsAPin === true ? 'auto' : 'no-hide-descendants'}
+            importantForAccessibility={showing.needsAPin === true ? "auto" : "no-hide-descendants"}
           >
             <Words size="small" tone="muted" isCentred>
-              {t('screens.profileFace.pinSetupRequired')}
+              {t("screens.profileFace.pinSetupRequired")}
             </Words>
           </View>
         </View>
@@ -146,6 +146,6 @@ const AFaceRow = ({ profiles, startAt, drawFace, onCentred }: AFaceRowProps) => 
   );
 };
 
-AFaceRow.displayName = 'AFaceRow';
+AFaceRow.displayName = "AFaceRow";
 
 export { AFaceRow };

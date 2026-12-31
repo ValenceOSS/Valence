@@ -1,5 +1,5 @@
-import { describeEpisodeNumbers } from '@ValenceCore/functions/describeEpisodeNumbers';
-import { t } from '@ValenceI18n/t';
+import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
+import { t } from "@ValenceI18n/t";
 
 type Playing = {
   title: string;
@@ -45,13 +45,13 @@ const namePlaying = (media: Playing): { name: string; year: number | null } => {
   const where =
     season === null || episode === null
       ? null
-      : t('common.searchWhatEpisode', {
+      : t("common.searchWhatEpisode", {
           season: season.toString(),
           episode: describeEpisodeNumbers(episode, media.episodeNumberEnd),
         });
 
   return {
-    name: [series, where, media.title].filter((part) => part !== null).join(' · '),
+    name: [series, where, media.title].filter((part) => part !== null).join(" · "),
     year,
   };
 };

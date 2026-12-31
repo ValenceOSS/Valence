@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
-import { listenToTheSound } from '@ValenceTv/music/listenToTheSound';
-import { soundBands } from '@ValenceTv/music/soundBands';
-import { useKeepsStill } from '@ValenceTv/platform/useKeepsStill';
-import type { PlayingBarsProps } from './PlayingBars.types';
+import { useEffect, useRef, useState } from "react";
+import { Animated, Easing, StyleSheet, View } from "react-native";
+import { listenToTheSound } from "@ValenceTv/music/listenToTheSound";
+import { soundBands } from "@ValenceTv/music/soundBands";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import type { PlayingBarsProps } from "./PlayingBars.types";
 
 const BARS = [
   { lowest: 0.3, highest: 1, beatMs: 520 },
@@ -146,7 +146,7 @@ const PlayingBars = ({ isPlaying, colour, size = 28 }: PlayingBarsProps) => {
             height: size,
             borderRadius: width / 2,
             backgroundColor: colour,
-            transformOrigin: 'bottom',
+            transformOrigin: "bottom",
             transform: [{ scaleY: height }],
           }}
         />
@@ -155,10 +155,10 @@ const PlayingBars = ({ isPlaying, colour, size = 28 }: PlayingBarsProps) => {
   );
 };
 
-PlayingBars.displayName = 'PlayingBars';
+PlayingBars.displayName = "PlayingBars";
 
 const styles = StyleSheet.create({
-  bars: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+  bars: { flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between" },
 });
 
 export { PlayingBars };

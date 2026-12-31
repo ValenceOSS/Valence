@@ -1,19 +1,19 @@
-import { List } from '@ValenceLabs/core/components/List/List';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Link as LinkIcon } from '@keyline-icons/react';
-import { Card } from '@ValenceLabs/core/components/Card/Card';
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ErrorState } from '@ValenceLabs/core/components/ErrorState/ErrorState';
-import { AlertDialog } from '@ValenceLabs/core/components/AlertDialog/AlertDialog';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { revokeShare } from '@ValenceClient/sharing/fetchShares';
-import { shareQueries } from '@ValenceClient/query/shareQueries';
-import { shareStanding } from '@ValenceClient/sharing/shareStanding';
-import { ShareRow } from '@ValenceScreens/components/AccountArea/components/SharePanel/components/ShareRow/ShareRow';
-import type { Share } from '@ValenceContracts/schemas/Share';
-import type { SharePanelProps } from './SharePanel.types';
-import { t } from '@ValenceI18n/t';
+import { List } from "@ValenceLabs/core/components/List/List";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Link as LinkIcon } from "@keyline-icons/react";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { revokeShare } from "@ValenceClient/sharing/fetchShares";
+import { shareQueries } from "@ValenceClient/query/shareQueries";
+import { shareStanding } from "@ValenceClient/sharing/shareStanding";
+import { ShareRow } from "@ValenceScreens/components/AccountArea/components/SharePanel/components/ShareRow/ShareRow";
+import type { Share } from "@ValenceContracts/schemas/Share";
+import type { SharePanelProps } from "./SharePanel.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The links this account has handed out, those still live in one card and those ended in another,
@@ -39,15 +39,15 @@ const SharePanel = ({ now }: SharePanelProps) => {
   return (
     <>
       <AlertDialog
-        title={t('common.withdrawThisLink')}
+        title={t("common.withdrawThisLink")}
         detail={
           withdrawing === null
-            ? ''
-            : t('screens.accountArea.sharePanel.theLinkToTitleStopsWorking', {
+            ? ""
+            : t("screens.accountArea.sharePanel.theLinkToTitleStopsWorking", {
                 title: withdrawing.title,
               })
         }
-        confirmLabel={t('common.withdrawIt')}
+        confirmLabel={t("common.withdrawIt")}
         destructive
         busy={isWorking}
         open={withdrawing !== null}
@@ -74,10 +74,10 @@ const SharePanel = ({ now }: SharePanelProps) => {
         }}
       />
 
-      <Card title={t('common.live')} padding="none">
+      <Card title={t("common.live")} padding="none">
         {asked.isError ? (
           <ErrorState
-            title={t('common.yourLinksCouldNotBeRead')}
+            title={t("common.yourLinksCouldNotBeRead")}
             tryingAgain={asked.isFetching}
             onTryAgain={() => {
               void asked.refetch();
@@ -86,7 +86,7 @@ const SharePanel = ({ now }: SharePanelProps) => {
         ) : asked.isPending ? (
           <Spinner
             center="area"
-            label={t('screens.accountArea.sharePanel.readingYourLinks')}
+            label={t("screens.accountArea.sharePanel.readingYourLinks")}
             size="sm"
           />
         ) : live.length === 0 ? (
@@ -94,8 +94,8 @@ const SharePanel = ({ now }: SharePanelProps) => {
             icon={LinkIcon}
             title={
               shares.length === 0
-                ? t('screens.accountArea.sharePanel.youHaveNotHandedOutAny')
-                : t('screens.accountArea.sharePanel.noneLive')
+                ? t("screens.accountArea.sharePanel.youHaveNotHandedOutAny")
+                : t("screens.accountArea.sharePanel.noneLive")
             }
             size="compact"
           />
@@ -109,7 +109,7 @@ const SharePanel = ({ now }: SharePanelProps) => {
       </Card>
 
       {ended.length === 0 ? null : (
-        <Card title={t('common.ended')} padding="none">
+        <Card title={t("common.ended")} padding="none">
           <List inset>
             {ended.map((share) => (
               <ShareRow key={share.id} share={share} now={at} onWithdraw={setWithdrawing} />
@@ -121,6 +121,6 @@ const SharePanel = ({ now }: SharePanelProps) => {
   );
 };
 
-SharePanel.displayName = 'SharePanel';
+SharePanel.displayName = "SharePanel";
 
 export { SharePanel };

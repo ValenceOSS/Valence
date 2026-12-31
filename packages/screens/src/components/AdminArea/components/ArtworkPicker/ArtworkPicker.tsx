@@ -1,12 +1,12 @@
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { ArtworkChooser } from '@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser';
-import type { ArtworkPickerProps } from './ArtworkPicker.types';
-import { t } from '@ValenceI18n/t';
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { ArtworkChooser } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser";
+import type { ArtworkPickerProps } from "./ArtworkPicker.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Chooses the poster, backdrop and logo a film or programme is drawn with, in a dialog over the
@@ -21,7 +21,7 @@ import { t } from '@ValenceI18n/t';
  */
 const ArtworkPicker = ({ subject, onClose, onChanged }: ArtworkPickerProps) => (
   <Dialog
-    label={subject?.name ?? t('common.artwork')}
+    label={subject?.name ?? t("common.artwork")}
     open={subject !== null}
     onOpenChange={(open) => {
       if (!open) {
@@ -30,11 +30,11 @@ const ArtworkPicker = ({ subject, onClose, onChanged }: ArtworkPickerProps) => (
     }}
   >
     <DialogHeader compact>
-      <DialogTitle>{subject?.name ?? t('common.artwork')}</DialogTitle>
+      <DialogTitle>{subject?.name ?? t("common.artwork")}</DialogTitle>
       <DialogSubtitle>
         {subject?.isSeries === true
-          ? t('screens.adminArea.artworkPicker.reachesEveryEpisodeAndOutlivesEvery')
-          : t('screens.adminArea.artworkPicker.drawsThisFilmEverywhereAndEvery')}
+          ? t("screens.adminArea.artworkPicker.reachesEveryEpisodeAndOutlivesEvery")
+          : t("screens.adminArea.artworkPicker.drawsThisFilmEverywhereAndEvery")}
       </DialogSubtitle>
     </DialogHeader>
 
@@ -42,10 +42,10 @@ const ArtworkPicker = ({ subject, onClose, onChanged }: ArtworkPickerProps) => (
       {subject === null ? null : <ArtworkChooser subject={subject} onChanged={onChanged} />}
     </DialogContent>
 
-    <DialogFooter dismiss={{ label: t('common.close'), onChoose: onClose }} />
+    <DialogFooter dismiss={{ label: t("common.close"), onChoose: onClose }} />
   </Dialog>
 );
 
-ArtworkPicker.displayName = 'ArtworkPicker';
+ArtworkPicker.displayName = "ArtworkPicker";
 
 export { ArtworkPicker };

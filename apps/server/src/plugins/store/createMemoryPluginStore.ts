@@ -1,10 +1,10 @@
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type {
   ConnectionRecord,
   CredentialRecord,
   InstalledRecord,
   PluginStore,
-} from './PluginStore';
+} from "./PluginStore";
 
 /**
  * Plugins held in memory, for tests and for a server built without a database: the same rules as
@@ -276,7 +276,7 @@ const createMemoryPluginStore = (now: () => Date = () => new Date()): PluginStor
       );
 
       if (taken) {
-        return Promise.reject(new Error('That credential is already kept.'));
+        return Promise.reject(new Error("That credential is already kept."));
       }
 
       credentials.set(credential.id, { ...credential });

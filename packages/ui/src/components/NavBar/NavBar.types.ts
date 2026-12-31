@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
-import type { MenuOption } from '@ValenceUI/OptionMenu.types';
-import type { MotionValue } from 'motion/react';
-import type { IconGesture } from '@ValenceUI/AnimatedIcon.types';
+import type { ReactNode } from "react";
+import type { MenuOption } from "@ValenceUI/OptionMenu.types";
+import type { MotionValue } from "motion/react";
+import type { IconGesture } from "@ValenceUI/AnimatedIcon.types";
 
 type NavBarChoices = {
   label: string;

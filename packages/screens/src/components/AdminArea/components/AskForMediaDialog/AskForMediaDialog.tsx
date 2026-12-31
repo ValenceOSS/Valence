@@ -1,83 +1,83 @@
-import { isBookRequest } from '@ValenceContracts/functions/isBookRequest';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { whySearchFailed } from '@ValenceClient/query/whySearchFailed';
-import { DEFAULT_RELEASE_TYPES } from '@ValenceContracts/schemas/MediaRequest';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Search as SearchIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import { Toggle } from '@ValenceLabs/core/components/Toggle/Toggle';
-import { ToggleGroup } from '@ValenceLabs/core/components/ToggleGroup/ToggleGroup';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { searchCatalogue } from '@ValenceClient/admin/fetchAdmin';
-import { ReleaseSearchPanel } from '@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/ReleaseSearchPanel';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
+import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { whySearchFailed } from "@ValenceClient/query/whySearchFailed";
+import { DEFAULT_RELEASE_TYPES } from "@ValenceContracts/schemas/MediaRequest";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Search as SearchIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { searchCatalogue } from "@ValenceClient/admin/fetchAdmin";
+import { ReleaseSearchPanel } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/ReleaseSearchPanel";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import {
   askForMedia,
   findReleasesFor,
   searchMusicCatalogue,
-} from '@ValenceClient/requests/fetchMediaRequests';
-import { isMusicRequest } from '@ValenceContracts/functions/isMusicRequest';
-import { ReleaseTypeChooser } from '@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser';
-import { SeasonChooser } from '@ValenceScreens/components/SeasonChooser/SeasonChooser';
-import { ReleasePickTable } from '@ValenceScreens/components/AdminArea/components/ReleasePickTable/ReleasePickTable';
-import { CatalogueMatchList } from '@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList';
-import { MusicMatchList } from '@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList';
-import { PosterMatchList } from '@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList';
-import { searchAskable } from '@ValenceClient/requests/fetchAskable';
-import { askedBookIdOf } from '@ValenceClient/requests/askedBookIdOf';
-import type { CatalogueTitle } from '@ValenceContracts/schemas/CatalogueTitle';
-import { describeMusicMatch } from '@ValenceScreens/components/AdminArea/components/MusicMatchList/describeMusicMatch';
-import type { CatalogueMatch } from '@ValenceClient/admin/fetchAdmin';
-import type { Release, ReleaseSearchOutcome } from '@ValenceContracts/schemas/Indexer';
+} from "@ValenceClient/requests/fetchMediaRequests";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
+import { ReleaseTypeChooser } from "@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser";
+import { SeasonChooser } from "@ValenceScreens/components/SeasonChooser/SeasonChooser";
+import { ReleasePickTable } from "@ValenceScreens/components/AdminArea/components/ReleasePickTable/ReleasePickTable";
+import { CatalogueMatchList } from "@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList";
+import { MusicMatchList } from "@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList";
+import { PosterMatchList } from "@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList";
+import { searchAskable } from "@ValenceClient/requests/fetchAskable";
+import { askedBookIdOf } from "@ValenceClient/requests/askedBookIdOf";
+import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
+import { describeMusicMatch } from "@ValenceScreens/components/AdminArea/components/MusicMatchList/describeMusicMatch";
+import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
+import type { Release, ReleaseSearchOutcome } from "@ValenceContracts/schemas/Indexer";
 import type {
   MediaRequestAsk,
   MediaRequestKind,
   MusicCatalogueHit,
   ReleaseType,
-} from '@ValenceContracts/schemas/MediaRequest';
-import type { AskForMediaDialogProps } from './AskForMediaDialog.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/MediaRequest";
+import type { AskForMediaDialogProps } from "./AskForMediaDialog.types";
+import { t } from "@ValenceI18n/t";
 
-const INDEXERS = 'indexers';
+const INDEXERS = "indexers";
 
 const KINDS: readonly { id: MediaRequestKind; label: string; searchFor: string }[] = [
   {
-    id: 'film',
-    label: t('common.films'),
-    searchFor: t('screens.adminArea.matchPicker.searchForAFilm'),
+    id: "film",
+    label: t("common.films"),
+    searchFor: t("screens.adminArea.matchPicker.searchForAFilm"),
   },
   {
-    id: 'series',
-    label: t('common.series'),
-    searchFor: t('screens.adminArea.matchPicker.searchForASeries'),
+    id: "series",
+    label: t("common.series"),
+    searchFor: t("screens.adminArea.matchPicker.searchForASeries"),
   },
   {
-    id: 'artist',
-    label: t('common.artists'),
-    searchFor: t('screens.adminArea.askForMediaDialog.searchForAnArtist'),
+    id: "artist",
+    label: t("common.artists"),
+    searchFor: t("screens.adminArea.askForMediaDialog.searchForAnArtist"),
   },
   {
-    id: 'album',
-    label: t('common.albums'),
-    searchFor: t('screens.adminArea.searchForARecord'),
+    id: "album",
+    label: t("common.albums"),
+    searchFor: t("screens.adminArea.searchForARecord"),
   },
   {
-    id: 'book',
-    label: t('screens.adminArea.cataloguePanel.audiobooks'),
-    searchFor: t('screens.adminArea.askForMediaDialog.searchForAnAudiobook'),
+    id: "book",
+    label: t("screens.adminArea.cataloguePanel.audiobooks"),
+    searchFor: t("screens.adminArea.askForMediaDialog.searchForAnAudiobook"),
   },
 ];
 
@@ -113,7 +113,7 @@ const chosenFilm = (match: CatalogueMatch): Chosen => ({
  */
 const chosenMusic = (match: MusicCatalogueHit): Chosen => ({
   title: match.title,
-  year: match.kind === 'album' ? match.year : null,
+  year: match.kind === "album" ? match.year : null,
   overview: describeMusicMatch(match),
   tmdbId: null,
   musicBrainzId: match.musicBrainzId,
@@ -142,24 +142,24 @@ const chosenBook = (book: CatalogueTitle): Chosen => ({
  * @returns The line under its title.
  */
 const detailOfBook = (book: CatalogueTitle): string =>
-  [book.subtitle, book.overview].filter((part) => part !== null).join(' · ') ||
-  t('common.noSynopsis');
+  [book.subtitle, book.overview].filter((part) => part !== null).join(" · ") ||
+  t("common.noSynopsis");
 
-const THE_LIBRARYS = 'library';
+const THE_LIBRARYS = "library";
 
 const LATER_PICKS: Readonly<Record<MediaRequestKind, string>> = {
-  film: '',
-  series: t('screens.adminArea.askForMediaDialog.laterEpisodesWaitForAPick'),
-  artist: t('screens.adminArea.askForMediaDialog.laterAlbumsWaitForAPick'),
-  album: '',
-  song: '',
-  book: '',
-  bookSeries: '',
+  film: "",
+  series: t("screens.adminArea.askForMediaDialog.laterEpisodesWaitForAPick"),
+  artist: t("screens.adminArea.askForMediaDialog.laterAlbumsWaitForAPick"),
+  album: "",
+  song: "",
+  book: "",
+  bookSeries: "",
 };
 
 const PICKING = [
-  { id: 'best', label: t('screens.adminArea.askForMediaDialog.theBestByItsQuality') },
-  { id: 'hand', label: t('screens.adminArea.askForMediaDialog.iWillPickIt') },
+  { id: "best", label: t("screens.adminArea.askForMediaDialog.theBestByItsQuality") },
+  { id: "hand", label: t("screens.adminArea.askForMediaDialog.iWillPickIt") },
 ] as const;
 
 /**
@@ -175,9 +175,9 @@ const PICKING = [
  * @param onAsked - Told the request once it is made.
  */
 const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps) => {
-  const [kind, setKind] = useState<MediaRequestKind>('film');
+  const [kind, setKind] = useState<MediaRequestKind>("film");
   const [isSearchingIndexers, setIsSearchingIndexers] = useState(false);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [matches, setMatches] = useState<CatalogueMatch[] | { problem: string } | null>(null);
   const [musicMatches, setMusicMatches] = useState<
     MusicCatalogueHit[] | { problem: string } | null
@@ -200,9 +200,9 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
   const isMusic = isMusicRequest(kind);
   const isBook = isBookRequest(kind);
   const qualities = [
-    { id: THE_LIBRARYS, label: t('common.theLibrarysOwnProfile') },
+    { id: THE_LIBRARYS, label: t("common.theLibrarysOwnProfile") },
     ...(profiles.data ?? [])
-      .filter((profile) => profile.kind === (isMusic ? 'music' : 'video'))
+      .filter((profile) => profile.kind === (isMusic ? "music" : "video"))
       .map((profile) => ({ id: profile.id, label: profile.name })),
   ];
   const [problem, setProblem] = useState<string | null>(null);
@@ -210,13 +210,13 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
   const isReady =
     chosen !== null &&
     (seasons === null || seasons.length > 0) &&
-    (kind !== 'artist' || releaseTypes.length > 0);
+    (kind !== "artist" || releaseTypes.length > 0);
 
   const look = () => {
     setIsSearching(true);
     setProblem(null);
 
-    if (kind === 'artist' || kind === 'album') {
+    if (kind === "artist" || kind === "album") {
       const lookForMusic = async () => {
         try {
           setMusicMatches(await searchMusicCatalogue(query.trim(), kind));
@@ -232,10 +232,10 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
       return;
     }
 
-    if (kind === 'book') {
+    if (kind === "book") {
       const lookForBooks = async () => {
         try {
-          setBookMatches(await searchAskable(query.trim(), 'book'));
+          setBookMatches(await searchAskable(query.trim(), "book"));
         } catch (error) {
           setBookMatches({ problem: whySearchFailed(error instanceof Error ? error : null) });
         }
@@ -248,7 +248,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
       return;
     }
 
-    void searchCatalogue(query.trim(), kind === 'film' ? 'movie' : 'tv').then((found) => {
+    void searchCatalogue(query.trim(), kind === "film" ? "movie" : "tv").then((found) => {
       setMatches(found);
       setIsSearching(false);
     });
@@ -263,11 +263,11 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
           ...(chosen.musicBrainzId === null ? {} : { musicBrainzId: chosen.musicBrainzId }),
           ...(chosen.bookId === null
             ? {}
-            : { ...askedBookIdOf(chosen.bookId), bookFormats: ['audiobook' as const] }),
+            : { ...askedBookIdOf(chosen.bookId), bookFormats: ["audiobook" as const] }),
           ...(profileId === null ? {} : { profileId }),
           isPickedByHand,
-          ...(kind === 'series' ? { seasons, followsNewSeasons: followsNew } : {}),
-          ...(kind === 'artist' ? { releaseTypes } : {}),
+          ...(kind === "series" ? { seasons, followsNewSeasons: followsNew } : {}),
+          ...(kind === "artist" ? { releaseTypes } : {}),
         };
 
   const findReleases = () => {
@@ -284,7 +284,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
       .then(({ value, refusal }) => {
         if (value === null) {
           setProblem(
-            refusal?.message ?? t('screens.adminArea.askForMediaDialog.theIndexersCouldNotBeAsked'),
+            refusal?.message ?? t("screens.adminArea.askForMediaDialog.theIndexersCouldNotBeAsked"),
           );
 
           return;
@@ -311,19 +311,19 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
     void askForMedia({ ...asked, ...(release === null ? {} : { release }) })
       .then(({ value, refusal }) => {
         if (value === null) {
-          setProblem(refusal?.message ?? t('common.thatCouldNotBeRequested'));
+          setProblem(refusal?.message ?? t("common.thatCouldNotBeRequested"));
 
           return;
         }
 
-        worked(t('screens.adminArea.askForMediaDialog.askedForIt'));
+        worked(t("screens.adminArea.askForMediaDialog.askedForIt"));
         onAsked(value);
         setChosen(null);
         setMatches(null);
         setMusicMatches(null);
         setBookMatches(null);
         setFound(null);
-        setQuery('');
+        setQuery("");
         onClose();
       })
       .finally(() => {
@@ -339,7 +339,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
 
   return (
     <Dialog
-      label={t('common.requestMedia')}
+      label={t("common.requestMedia")}
       open={isOpen}
       onOpenChange={(open) => {
         if (!open) {
@@ -348,31 +348,31 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
       }}
       size="stage"
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
-        <DialogTitle>{t('common.requestMedia')}</DialogTitle>
+      <DialogHeader compact close closeLabel={t("common.close")}>
+        <DialogTitle>{t("common.requestMedia")}</DialogTitle>
         <DialogSubtitle>
-          {t('screens.adminArea.askForMediaDialog.findAFilmASeriesAn')}
+          {t("screens.adminArea.askForMediaDialog.findAFilmASeriesAn")}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div
           className={cn(
-            'flex flex-col gap-4',
+            "flex flex-col gap-4",
             (found !== null && chosen !== null) || isSearchingIndexers
-              ? 'min-h-0 flex-1 overflow-hidden'
-              : '',
+              ? "min-h-0 flex-1 overflow-hidden"
+              : "",
           )}
         >
           {isSearchingIndexers ? (
             <ReleaseSearchPanel query={query} />
           ) : found !== null && chosen !== null ? (
             <ReleasePickTable
-              kind={isMusicRequest(kind) ? 'music' : isBookRequest(kind) ? 'book' : 'video'}
+              kind={isMusicRequest(kind) ? "music" : isBookRequest(kind) ? "book" : "video"}
               found={found.outcome}
               foundAt={found.at}
               pickingId={pickingId}
-              emptyMessage={t('screens.adminArea.askForMediaDialog.nothingTheIndexersHaveIsFor')}
+              emptyMessage={t("screens.adminArea.askForMediaDialog.nothingTheIndexersHaveIsFor")}
               onPick={(release) => {
                 ask(release);
               }}
@@ -384,7 +384,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                 onSubmit={(event) => {
                   event.preventDefault();
 
-                  if (query.trim() !== '') {
+                  if (query.trim() !== "") {
                     look();
                   }
                 }}
@@ -394,17 +394,17 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                     icon={SearchIcon}
                     type="search"
                     aria-label={
-                      KINDS.find((one) => one.id === kind)?.searchFor ?? t('common.search')
+                      KINDS.find((one) => one.id === kind)?.searchFor ?? t("common.search")
                     }
                     value={query}
                     onValueChange={setQuery}
                     placeholder={
-                      KINDS.find((one) => one.id === kind)?.searchFor ?? t('common.search')
+                      KINDS.find((one) => one.id === kind)?.searchFor ?? t("common.search")
                     }
                     className="min-w-56 flex-1"
                   />
                   <Select
-                    aria-label={t('screens.adminArea.addLibraryDialog.type')}
+                    aria-label={t("screens.adminArea.addLibraryDialog.type")}
                     value={kind}
                     onValueChange={(next) => {
                       if (next !== null) {
@@ -430,7 +430,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                   >
                     {[
                       ...KINDS.map(({ id, label }) => ({ id, label })),
-                      { id: INDEXERS, label: t('common.indexers') },
+                      { id: INDEXERS, label: t("common.indexers") },
                     ].map((option) => (
                       <SelectItem key={option.id} value={option.id}>
                         {option.label}
@@ -442,24 +442,24 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                 <Button
                   type="submit"
                   variant="secondary"
-                  disabled={query.trim() === ''}
+                  disabled={query.trim() === ""}
                   loading={isSearching}
                   icon={SearchIcon}
                 >
-                  {t('common.search')}
+                  {t("common.search")}
                 </Button>
               </form>
 
-              {isSearching ? <Spinner label={t('common.askingTheCatalogue')} size="sm" /> : null}
+              {isSearching ? <Spinner label={t("common.askingTheCatalogue")} size="sm" /> : null}
 
               {isSearching ||
               (isMusic ? musicMatches : isBook ? bookMatches : matches) !== null ? null : (
                 <EmptyState
                   icon={SearchIcon}
-                  title={t('screens.adminArea.askForMediaDialog.findSomethingToRequest')}
-                  detail={t('screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr')}
+                  title={t("screens.adminArea.askForMediaDialog.findSomethingToRequest")}
+                  detail={t("screens.adminArea.askForMediaDialog.searchTheCatalogueAboveOr")}
                   action={{
-                    label: t('screens.adminArea.askForMediaDialog.searchTheIndexers'),
+                    label: t("screens.adminArea.askForMediaDialog.searchTheIndexers"),
                     onPress: () => {
                       setIsSearchingIndexers(true);
                     },
@@ -468,13 +468,13 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
               )}
 
               {isSearching ? null : isBook ? (
-                bookMatches === null ? null : 'problem' in bookMatches ? (
+                bookMatches === null ? null : "problem" in bookMatches ? (
                   <p role="alert" className="font-body text-sm text-muted">
                     {bookMatches.problem}
                   </p>
                 ) : bookMatches.length === 0 ? (
                   <p className="font-body text-sm text-muted">
-                    {t('common.nothingCameBackUnderThatName')}
+                    {t("common.nothingCameBackUnderThatName")}
                   </p>
                 ) : (
                   <PosterMatchList
@@ -495,13 +495,13 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                   />
                 )
               ) : isMusic ? (
-                musicMatches === null ? null : 'problem' in musicMatches ? (
+                musicMatches === null ? null : "problem" in musicMatches ? (
                   <p role="alert" className="font-body text-sm text-muted">
                     {musicMatches.problem}
                   </p>
                 ) : musicMatches.length === 0 ? (
                   <p className="font-body text-sm text-muted">
-                    {t('screens.adminArea.askForMediaDialog.musicBrainzKnowsNothingUnderThatName')}
+                    {t("screens.adminArea.askForMediaDialog.musicBrainzKnowsNothingUnderThatName")}
                   </p>
                 ) : (
                   <MusicMatchList
@@ -511,13 +511,13 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                     }}
                   />
                 )
-              ) : matches === null ? null : 'problem' in matches ? (
+              ) : matches === null ? null : "problem" in matches ? (
                 <p role="alert" className="font-body text-sm text-muted">
                   {matches.problem}
                 </p>
               ) : matches.length === 0 ? (
                 <p className="font-body text-sm text-muted">
-                  {t('common.nothingCameBackUnderThatName')}
+                  {t("common.nothingCameBackUnderThatName")}
                 </p>
               ) : (
                 <CatalogueMatchList
@@ -534,10 +534,10 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="text-sm font-medium text-text">
                     {chosen.title}
-                    {chosen.year === null ? '' : ` (${chosen.year.toString()})`}
+                    {chosen.year === null ? "" : ` (${chosen.year.toString()})`}
                   </span>
                   <span className="line-clamp-3 font-body text-xs text-muted">
-                    {chosen.overview ?? (isMusic ? '' : t('common.noSynopsis'))}
+                    {chosen.overview ?? (isMusic ? "" : t("common.noSynopsis"))}
                   </span>
                 </span>
 
@@ -551,18 +551,18 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                     setFound(null);
                   }}
                 >
-                  {t('common.chooseAnother')}
+                  {t("common.chooseAnother")}
                 </Button>
               </div>
 
               {isMusic || isBook ? null : (
                 <Field
-                  label={t('common.quality')}
-                  description={t('common.theProfileItsReleasesAreJudged')}
+                  label={t("common.quality")}
+                  description={t("common.theProfileItsReleasesAreJudged")}
                 >
                   <Select
                     value={profileId ?? THE_LIBRARYS}
-                    placeholder={t('common.theLibrarysOwnProfile')}
+                    placeholder={t("common.theLibrarysOwnProfile")}
                     onValueChange={(id) => {
                       if (id !== null) {
                         ((next) => {
@@ -580,11 +580,11 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
                 </Field>
               )}
 
-              {kind !== 'artist' ? null : (
+              {kind !== "artist" ? null : (
                 <ReleaseTypeChooser value={releaseTypes} onChange={setReleaseTypes} />
               )}
 
-              {kind !== 'series' || chosen.tmdbId === null ? null : (
+              {kind !== "series" || chosen.tmdbId === null ? null : (
                 <SeasonChooser
                   tmdbId={chosen.tmdbId}
                   seasons={seasons}
@@ -595,23 +595,23 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
               )}
 
               <Field
-                label={t('common.release')}
+                label={t("common.release")}
                 description={
                   isPickedByHand
-                    ? t('screens.adminArea.askForMediaDialog.youPickFromWhatTheIndexers', {
+                    ? t("screens.adminArea.askForMediaDialog.youPickFromWhatTheIndexers", {
                         LATER_PICKS: LATER_PICKS[kind],
                       })
-                    : t('screens.adminArea.askForMediaDialog.theBestReleaseByItsQuality')
+                    : t("screens.adminArea.askForMediaDialog.theBestReleaseByItsQuality")
                 }
               >
                 <ToggleGroup
-                  label={t('common.release')}
+                  label={t("common.release")}
                   size="sm"
-                  value={isPickedByHand ? 'hand' : 'best'}
+                  value={isPickedByHand ? "hand" : "best"}
                   onValueChange={(next) => {
-                    if (next !== '') {
+                    if (next !== "") {
                       ((next) => {
-                        setIsPickedByHand(next === 'hand');
+                        setIsPickedByHand(next === "hand");
                       })(next);
                     }
                   }}
@@ -630,19 +630,19 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
 
       <DialogFooter
         note={problem ?? undefined}
-        dismiss={{ label: t('common.cancel'), onChoose: close }}
+        dismiss={{ label: t("common.cancel"), onChoose: close }}
         confirm={
           found !== null || isSearchingIndexers
             ? undefined
             : isPickedByHand
               ? {
-                  label: t('screens.adminArea.askForMediaDialog.findReleases'),
+                  label: t("screens.adminArea.askForMediaDialog.findReleases"),
                   disabled: !isReady,
                   loading: isFinding,
                   onChoose: findReleases,
                 }
               : {
-                  label: t('common.request'),
+                  label: t("common.request"),
                   disabled: !isReady,
                   loading: isAsking,
                   onChoose: () => {
@@ -664,7 +664,7 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
               setFound(null);
             }}
           >
-            {t('common.back')}
+            {t("common.back")}
           </Button>
         )}
       </DialogFooter>
@@ -672,6 +672,6 @@ const AskForMediaDialog = ({ isOpen, onClose, onAsked }: AskForMediaDialogProps)
   );
 };
 
-AskForMediaDialog.displayName = 'AskForMediaDialog';
+AskForMediaDialog.displayName = "AskForMediaDialog";
 
 export { AskForMediaDialog };

@@ -1,15 +1,15 @@
-import { isIP } from 'node:net';
-import { Agent, fetch } from 'undici';
-import { createPinnedLookup } from './createPinnedLookup';
-import { isDecodedByFetch } from './isDecodedByFetch';
-import type { Resolve } from '@ValenceServer/live/isPublicWebAddress';
+import { isIP } from "node:net";
+import { Agent, fetch } from "undici";
+import { createPinnedLookup } from "./createPinnedLookup";
+import { isDecodedByFetch } from "./isDecodedByFetch";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 
 type PinnedInit = {
   headers?: Record<string, string>;
   signal?: AbortSignal;
   method?: string;
   body?: string | ArrayBuffer;
-  redirect?: 'manual';
+  redirect?: "manual";
 };
 
 const WITHOUT_BODY = new Set([101, 204, 205, 304]);
@@ -47,14 +47,14 @@ const createPinnedFetch = (
   });
 
   return async (url: string, init: PinnedInit = {}): Promise<Response> => {
-    const host = URL.parse(url)?.hostname.replace(/^\[|\]$/g, '') ?? '';
+    const host = URL.parse(url)?.hostname.replace(/^\[|\]$/g, "") ?? "";
 
     if (isIP(host) !== 0 && !isAllowed(host)) {
       throw whyRefused([host]);
     }
 
     try {
-      const answer = await fetch(url, { ...init, redirect: 'manual', dispatcher: agent });
+      const answer = await fetch(url, { ...init, redirect: "manual", dispatcher: agent });
       const { body } = answer;
       const meta = {
         status: answer.status,
@@ -68,12 +68,12 @@ const createPinnedFetch = (
         return new Response(null, meta);
       }
 
-      const isDecoded = isDecodedByFetch(answer.headers.get('content-encoding'));
+      const isDecoded = isDecodedByFetch(answer.headers.get("content-encoding"));
 
       return new Response(body.pipeThrough(new TransformStream()), {
         ...meta,
         headers: meta.headers.filter(
-          ([name]) => !isDecoded || (name !== 'content-encoding' && name !== 'content-length'),
+          ([name]) => !isDecoded || (name !== "content-encoding" && name !== "content-length"),
         ),
       });
     } catch (error) {

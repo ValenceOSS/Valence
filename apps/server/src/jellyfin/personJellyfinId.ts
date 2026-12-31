@@ -1,4 +1,4 @@
-const PERSON_MARK = 'ffffffff0000';
+const PERSON_MARK = "ffffffff0000";
 
 const NUMBER_DIGITS = 20;
 
@@ -10,6 +10,6 @@ const NUMBER_DIGITS = 20;
  * @returns Thirty-two hexadecimal digits.
  */
 const personJellyfinId = (personId: number): string =>
-  `${PERSON_MARK}${personId.toString(16).padStart(NUMBER_DIGITS, '0')}`;
+  `${PERSON_MARK}${personId.toString(16).padStart(NUMBER_DIGITS, "0")}`;
 
 export { PERSON_MARK, personJellyfinId };

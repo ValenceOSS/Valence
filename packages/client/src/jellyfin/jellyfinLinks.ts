@@ -1,9 +1,9 @@
-import { z } from 'zod';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import type { DeviceStore } from '@ValenceClient/platform/Platform.types';
-import type { JellyfinLink } from '@ValenceClient/jellyfin/JellyfinLink';
+import { z } from "zod";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
+import type { JellyfinLink } from "@ValenceClient/jellyfin/JellyfinLink";
 
-const KEY = 'valence.jellyfin.links';
+const KEY = "valence.jellyfin.links";
 
 const LinkSchema = z.object({
   address: z.string().min(1),

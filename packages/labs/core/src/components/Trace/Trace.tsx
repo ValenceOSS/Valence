@@ -1,48 +1,48 @@
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { Collapsible } from '@base-ui/react/collapsible';
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Collapsible } from "@base-ui/react/collapsible";
 import {
   ChevronDown,
   ChevronRight,
   CircleAlert,
   CircleCheck,
   CircleDashed,
-} from '@keyline-icons/react';
-import { useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Spinner } from '@ValenceLabs/core/components/Spinner/Spinner';
-import type { TraceProps, TraceStatus, TraceStep } from './Trace.types';
-import './trace.css';
+} from "@keyline-icons/react";
+import { useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import type { TraceProps, TraceStatus, TraceStep } from "./Trace.types";
+import "./trace.css";
 
 const SAID: Record<TraceStatus, string> = {
-  done: 'Done',
-  running: 'Under way',
-  failed: 'Failed',
-  waiting: 'Waiting',
-  note: '',
+  done: "Done",
+  running: "Under way",
+  failed: "Failed",
+  waiting: "Waiting",
+  note: "",
 };
 
 /** The mark at the head of a step: a spinner while it runs, otherwise its own icon or one for how it went. */
 const StepMark = ({ step }: { step: TraceStep }) => {
-  if (step.status === 'running') return <Spinner label={SAID.running} size="xs" />;
+  if (step.status === "running") return <Spinner label={SAID.running} size="xs" />;
   const Mark =
     step.icon ??
-    (step.status === 'failed'
+    (step.status === "failed"
       ? CircleAlert
-      : step.status === 'waiting'
+      : step.status === "waiting"
         ? CircleDashed
         : CircleCheck);
   return <Mark className="size-5" aria-hidden="true" />;
 };
-StepMark.displayName = 'StepMark';
+StepMark.displayName = "StepMark";
 
 /** What was done to reach something, a step to a line: how each went, marked at its head, and what it found folded beneath it, opened with the chevron; or, joined, a run of steps tied by a line, like a request making its way to the library or a career, a long one showing its first steps until the rest are asked for. */
 const Trace = ({
   label,
   steps,
-  look = 'log',
+  look = "log",
   statusText = SAID,
   shownAtFirst,
-  moreText = 'Show more',
+  moreText = "Show more",
   className,
 }: TraceProps) => {
   const [isAll, setIsAll] = useState(false);
@@ -50,10 +50,10 @@ const Trace = ({
     isAll || shownAtFirst === undefined ? steps : steps.slice(0, Math.max(shownAtFirst, 0));
 
   return (
-    <div className={cn('flex flex-col', className)}>
+    <div className={cn("flex flex-col", className)}>
       <ol
         className={cn(
-          'v-trace m-0 flex list-none flex-col gap-0.5 p-0 font-sans text-[length:var(--text-md)] text-muted data-[look=joined]:gap-0 [&_.v-trace-head]:flex [&_.v-trace-head]:min-h-9 [&_.v-trace-head]:min-w-0 [&_.v-trace-head]:items-center [&_.v-trace-head]:gap-3 data-[look=joined]:[&_.v-trace-head]:min-h-11 data-[look=joined]:[&_.v-trace-head]:text-[length:var(--text-base)] [&_.v-trace-toggle.v-btn]:w-auto [&_.v-trace-toggle.v-trace-pick.v-btn]:w-full [&_.v-trace-toggle.v-btn]:max-w-full [&_.v-trace-toggle.v-btn]:justify-start [&_.v-trace-toggle.v-btn]:rounded-[8px] [&_.v-trace-toggle.v-btn]:p-0 [&_.v-trace-toggle.v-btn]:text-start [&_.v-trace-toggle.v-btn]:text-inherit [&_.v-trace-toggle.v-btn]:[font:inherit] [&_.v-trace-toggle.v-btn>.v-btn-text]:contents pointer-fine:[&_.v-trace-toggle.v-btn:hover]:text-text [&_.v-trace-toggle.v-btn:focus-visible]:[outline:2px_solid_var(--color-ring)] [&_.v-trace-toggle.v-btn:focus-visible]:outline-offset-2',
+          "v-trace m-0 flex list-none flex-col gap-0.5 p-0 font-sans text-[length:var(--text-md)] text-muted data-[look=joined]:gap-0 [&_.v-trace-head]:flex [&_.v-trace-head]:min-h-9 [&_.v-trace-head]:min-w-0 [&_.v-trace-head]:items-center [&_.v-trace-head]:gap-3 data-[look=joined]:[&_.v-trace-head]:min-h-11 data-[look=joined]:[&_.v-trace-head]:text-[length:var(--text-base)] [&_.v-trace-toggle.v-btn]:w-auto [&_.v-trace-toggle.v-trace-pick.v-btn]:w-full [&_.v-trace-toggle.v-btn]:max-w-full [&_.v-trace-toggle.v-btn]:justify-start [&_.v-trace-toggle.v-btn]:rounded-[8px] [&_.v-trace-toggle.v-btn]:p-0 [&_.v-trace-toggle.v-btn]:text-start [&_.v-trace-toggle.v-btn]:text-inherit [&_.v-trace-toggle.v-btn]:[font:inherit] [&_.v-trace-toggle.v-btn>.v-btn-text]:contents pointer-fine:[&_.v-trace-toggle.v-btn:hover]:text-text [&_.v-trace-toggle.v-btn:focus-visible]:[outline:2px_solid_var(--color-ring)] [&_.v-trace-toggle.v-btn:focus-visible]:outline-offset-2",
         )}
         data-look={look}
         aria-label={label}
@@ -75,7 +75,7 @@ const Trace = ({
                   </span>
                 )}
               </span>
-              {said === '' ? null : <span className="sr-only">{`, ${said}`}</span>}
+              {said === "" ? null : <span className="sr-only">{`, ${said}`}</span>}
               {step.aside === undefined ? null : (
                 <span className="ms-auto flex-none text-[length:var(--text-sm)] text-muted tabular-nums">
                   {step.aside}
@@ -100,7 +100,7 @@ const Trace = ({
                 >
                   {head}
                 </Button>
-              ) : step.detail === undefined || look === 'joined' ? (
+              ) : step.detail === undefined || look === "joined" ? (
                 <div className="v-trace-head">{head}</div>
               ) : (
                 <Collapsible.Root defaultOpen={step.defaultOpen}>
@@ -146,6 +146,6 @@ const Trace = ({
     </div>
   );
 };
-Trace.displayName = 'Trace';
+Trace.displayName = "Trace";
 
 export { Trace };

@@ -2,15 +2,15 @@ import {
   Gif as GifIcon,
   Search as SearchIcon,
   TrendingUp as TrendingIcon,
-} from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ChoiceTile } from '@ValenceLabs/core/components/ChoiceTile/ChoiceTile';
-import { EmptyState } from '@ValenceLabs/core/components/EmptyState/EmptyState';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { Skeleton } from '@ValenceLabs/core/components/Skeleton/Skeleton';
-import type { GifPickerProps } from './GifPicker.types';
+} from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ChoiceTile } from "@ValenceLabs/core/components/ChoiceTile/ChoiceTile";
+import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
+import type { GifPickerProps } from "./GifPicker.types";
 
-const LOADING = ['a', 'b', 'c', 'd', 'e', 'f'] as const;
+const LOADING = ["a", "b", "c", "d", "e", "f"] as const;
 
 /**
  * Looking for a GIF: a search field, and under it either the categories to start from, trending
@@ -50,24 +50,24 @@ const GifPicker = ({
       <Input
         type="search"
         icon={SearchIcon}
-        value={query ?? ''}
-        aria-label={labels.search ?? 'Search GIFs'}
-        placeholder={labels.search ?? 'Search GIFs'}
+        value={query ?? ""}
+        aria-label={labels.search ?? "Search GIFs"}
+        placeholder={labels.search ?? "Search GIFs"}
         onValueChange={(next) => {
-          onQueryChange(next.trim() === '' ? null : next);
+          onQueryChange(next.trim() === "" ? null : next);
         }}
       />
 
       {isBrowsing ? (
         <div className="grid grid-cols-2 gap-3">
           <ChoiceTile
-            label={labels.trending ?? 'Trending GIFs'}
+            label={labels.trending ?? "Trending GIFs"}
             showsLabel
             icon={TrendingIcon}
             shape="wide"
             className="min-h-28"
             onClick={() => {
-              onQueryChange('');
+              onQueryChange("");
             }}
             backdrop={
               trendingPreview === undefined ? undefined : <img alt="" src={trendingPreview} />
@@ -93,10 +93,10 @@ const GifPicker = ({
           icon={GifIcon}
           tone="error"
           size="section"
-          title={labels.unreachable ?? 'GIFs aren’t available right now.'}
+          title={labels.unreachable ?? "GIFs aren’t available right now."}
         />
       ) : gifs !== null && gifs.length === 0 && !isLoading ? (
-        <EmptyState icon={GifIcon} size="section" title={labels.nothingFound ?? 'No GIFs found.'} />
+        <EmptyState icon={GifIcon} size="section" title={labels.nothingFound ?? "No GIFs found."} />
       ) : (
         <div className="flex flex-col gap-4">
           <div className="columns-2 gap-3 *:mb-3">
@@ -130,7 +130,7 @@ const GifPicker = ({
 
           {hasMore && !isLoading && onMore !== undefined ? (
             <Button variant="secondary" onClick={onMore} className="self-center">
-              {labels.more ?? 'Show more'}
+              {labels.more ?? "Show more"}
             </Button>
           ) : null}
         </div>
@@ -139,6 +139,6 @@ const GifPicker = ({
   );
 };
 
-GifPicker.displayName = 'GifPicker';
+GifPicker.displayName = "GifPicker";
 
 export { GifPicker };

@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import type { ReencodeSettings } from '@ValenceContracts/schemas/Reencode';
+import { useEffect, useRef } from "react";
+import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 const WEIGH_AFTER_MS = 250;
 

@@ -1,4 +1,4 @@
-import type { VideoPlayer } from 'expo-video';
+import type { VideoPlayer } from "expo-video";
 
 /**
  * Moves a video to a point in it, which is how expo-video's player is told where to play from.
@@ -6,7 +6,7 @@ import type { VideoPlayer } from 'expo-video';
  * @param player - The video's player.
  * @param seconds - Where to move it to.
  */
-const moveTheVideoTo = (player: Pick<VideoPlayer, 'currentTime'>, seconds: number): void => {
+const moveTheVideoTo = (player: Pick<VideoPlayer, "currentTime">, seconds: number): void => {
   player.currentTime = seconds;
 };
 

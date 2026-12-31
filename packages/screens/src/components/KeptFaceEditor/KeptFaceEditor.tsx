@@ -1,7 +1,7 @@
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { FaceEditor } from '@ValenceScreens/components/FaceEditor/FaceEditor';
-import { useKeepFace } from '@ValenceScreens/profiles/useKeepFace';
-import type { KeptFaceEditorProps } from './KeptFaceEditor.types';
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { FaceEditor } from "@ValenceScreens/components/FaceEditor/FaceEditor";
+import { useKeepFace } from "@ValenceScreens/profiles/useKeepFace";
+import type { KeptFaceEditorProps } from "./KeptFaceEditor.types";
 
 /**
  * The picture editor for the profile watching, keeping the face the moment it is used and saying so
@@ -44,6 +44,6 @@ const KeptFaceEditor = ({ profile, isOpen, onClose, onSending, onKept }: KeptFac
   );
 };
 
-KeptFaceEditor.displayName = 'KeptFaceEditor';
+KeptFaceEditor.displayName = "KeptFaceEditor";
 
 export { KeptFaceEditor };

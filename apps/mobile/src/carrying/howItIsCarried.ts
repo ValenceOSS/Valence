@@ -1,4 +1,4 @@
-import { MARK_TAG } from '@ValenceMobile/carrying/MARK_TAG';
+import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
 
 const MARK = { glides: true, lifts: false, waitsFor: 3000, fadesOver: 250 } as const;
 

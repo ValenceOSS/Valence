@@ -1,4 +1,4 @@
-import { CHANNELS } from './CHANNELS';
+import { CHANNELS } from "./CHANNELS";
 
 const MINUTE_MS = 60_000;
 
@@ -26,7 +26,7 @@ const scheduleOf = (from: number, until: number) =>
     let show = 0;
 
     while (at < until) {
-      const [title, minutes] = channel.shows[show % channel.shows.length] ?? ['', 30];
+      const [title, minutes] = channel.shows[show % channel.shows.length] ?? ["", 30];
       const endsAt = at + minutes * MINUTE_MS;
 
       programmes.push({

@@ -5,7 +5,7 @@ type SeriesNews = {
   title: string;
   author: string | null;
   releaseDate: string | null;
-  change: 'added' | 'dated';
+  change: "added" | "dated";
 };
 
 export type { SeriesNews };

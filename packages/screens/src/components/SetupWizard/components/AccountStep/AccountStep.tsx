@@ -1,13 +1,13 @@
-import { useId, useState } from 'react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { MINIMUM_PASSWORD_LENGTH } from '@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH';
-import { t } from '@ValenceI18n/t';
-import { SetupStepFrame } from '@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame';
-import { validateAccount } from '@ValenceScreens/components/SetupWizard/validateAccount';
-import { UsernameField } from '@ValenceScreens/components/UsernameField/UsernameField';
-import type { AccountStepProps } from '@ValenceScreens/components/SetupWizard/components/AccountStep/AccountStep.types';
+import { useId, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
+import { t } from "@ValenceI18n/t";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
+import { validateAccount } from "@ValenceScreens/components/SetupWizard/validateAccount";
+import { UsernameField } from "@ValenceScreens/components/UsernameField/UsernameField";
+import type { AccountStepProps } from "@ValenceScreens/components/SetupWizard/components/AccountStep/AccountStep.types";
 
 /**
  * The administrator's own account: their name, the username they sign in with, an address for
@@ -27,7 +27,7 @@ const AccountStep = ({ draft, onChange, onBack, onContinue }: AccountStepProps) 
   const isGood = Object.keys(errors).length === 0;
   const showsMismatch =
     errors.again !== undefined &&
-    (hasTried || (draft.again !== '' && draft.again.length >= draft.password.length));
+    (hasTried || (draft.again !== "" && draft.again.length >= draft.password.length));
 
   const change = (field: keyof typeof draft) => (value: string) => {
     onChange({ ...draft, [field]: value });
@@ -35,12 +35,12 @@ const AccountStep = ({ draft, onChange, onBack, onContinue }: AccountStepProps) 
 
   return (
     <SetupStepFrame
-      title={t('screens.accountDialog.yourAccount')}
-      lead={t('screens.setupWizard.accountStep.thisIsTheAdministrator')}
+      title={t("screens.accountDialog.yourAccount")}
+      lead={t("screens.setupWizard.accountStep.thisIsTheAdministrator")}
       onBack={onBack}
       actions={
         <Button type="submit" form={formId} variant="primary" morph={false}>
-          {t('common.continue')}
+          {t("common.continue")}
         </Button>
       }
     >
@@ -58,55 +58,55 @@ const AccountStep = ({ draft, onChange, onBack, onContinue }: AccountStepProps) 
         }}
       >
         <Field
-          label={t('common.name')}
+          label={t("common.name")}
           {...(shown.name === undefined ? {} : { error: shown.name })}
         >
-          <Input value={draft.name} onValueChange={change('name')} autoComplete="name" autoFocus />
+          <Input value={draft.name} onValueChange={change("name")} autoComplete="name" autoFocus />
         </Field>
 
         <UsernameField
           value={draft.username}
-          onValueChange={change('username')}
+          onValueChange={change("username")}
           checksAvailability={false}
           autoComplete="username"
           {...(shown.username === undefined ? {} : { problem: shown.username })}
         />
 
         <Field
-          label={t('screens.addAccountDialog.emailOptional')}
-          description={t('screens.setupWizard.accountStep.onlyForAPasswordResetLink')}
+          label={t("screens.addAccountDialog.emailOptional")}
+          description={t("screens.setupWizard.accountStep.onlyForAPasswordResetLink")}
           {...(shown.email === undefined ? {} : { error: shown.email })}
         >
           <Input
             type="email"
             value={draft.email}
-            onValueChange={change('email')}
+            onValueChange={change("email")}
             autoComplete="email"
           />
         </Field>
 
         <div className="grid gap-5 sm:grid-cols-2 sm:items-end">
           <Field
-            label={t('common.password')}
-            description={t('common.atLeastCountCharacters', { count: MINIMUM_PASSWORD_LENGTH })}
+            label={t("common.password")}
+            description={t("common.atLeastCountCharacters", { count: MINIMUM_PASSWORD_LENGTH })}
             {...(shown.password === undefined ? {} : { error: shown.password })}
           >
             <Input
               type="password"
               value={draft.password}
-              onValueChange={change('password')}
+              onValueChange={change("password")}
               autoComplete="new-password"
             />
           </Field>
 
           <Field
-            label={t('screens.resetPasswordPage.typeItAgain')}
+            label={t("screens.resetPasswordPage.typeItAgain")}
             {...(showsMismatch && errors.again !== undefined ? { error: errors.again } : {})}
           >
             <Input
               type="password"
               value={draft.again}
-              onValueChange={change('again')}
+              onValueChange={change("again")}
               autoComplete="new-password"
             />
           </Field>
@@ -116,6 +116,6 @@ const AccountStep = ({ draft, onChange, onBack, onContinue }: AccountStepProps) 
   );
 };
 
-AccountStep.displayName = 'AccountStep';
+AccountStep.displayName = "AccountStep";
 
 export { AccountStep };

@@ -1,4 +1,4 @@
-const IS_TOLD = process.env.EXPO_PUBLIC_TELL_CARRYING === '1';
+const IS_TOLD = process.env.EXPO_PUBLIC_TELL_CARRYING === "1";
 
 /**
  * Writes a step of carrying something between screens to Metro's log, with the time it happened,
@@ -16,7 +16,7 @@ const tellTheCarrying = (
   }
 
   // oxlint-disable-next-line no-console -- the log is the point: it is only written when somebody starts the phone asking for it
-  console.log('carrying', Math.round(performance.now()), what, JSON.stringify(about));
+  console.log("carrying", Math.round(performance.now()), what, JSON.stringify(about));
 };
 
 export { tellTheCarrying };

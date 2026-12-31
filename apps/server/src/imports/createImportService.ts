@@ -1,6 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import type { Message } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
+import { randomUUID } from "node:crypto";
+import type { Message } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
 import type {
   ConnectMediaImport,
   CreateImportLibraries,
@@ -15,28 +15,28 @@ import type {
   PathMapping,
   PlanMediaImport,
   PlexPin,
-} from '@ValenceContracts/schemas/MediaImport';
-import type { SetupLinkLifetime } from '@ValenceContracts/schemas/SetupLink';
-import { asTheServer } from '@ValenceServer/visibility/asTheServer';
-import { IMPORT_PLAN_JOB, IMPORT_RUN_JOB } from '@ValenceServer/jobs/JobQueue';
-import { SourceFailure } from './SourceFailure';
-import { createPlexTvCaller } from './createPlexTvCaller';
-import { createSourceReader } from './createSourceReader';
-import { libraryLinkKey } from './libraryLinkKey';
-import { locateSourceLibraries } from './locateSourceLibraries';
-import { mapSourcePath } from './mapSourcePath';
-import { planImport } from './planImport';
-import { readerOfSource } from './readerOfSource';
-import { resolvePlexHomeToken } from './resolvePlexHomeToken';
-import { runImport } from './runImport';
-import { tidyPath } from './tidyPath';
-import { touchesServerFolder } from '@ValenceServer/library/touchesServerFolder';
-import type { ImportServices } from './ImportServices';
-import type { StoredImportRun, StoredImportSource } from './ImportRecords';
+} from "@ValenceContracts/schemas/MediaImport";
+import type { SetupLinkLifetime } from "@ValenceContracts/schemas/SetupLink";
+import { asTheServer } from "@ValenceServer/visibility/asTheServer";
+import { IMPORT_PLAN_JOB, IMPORT_RUN_JOB } from "@ValenceServer/jobs/JobQueue";
+import { SourceFailure } from "./SourceFailure";
+import { createPlexTvCaller } from "./createPlexTvCaller";
+import { createSourceReader } from "./createSourceReader";
+import { libraryLinkKey } from "./libraryLinkKey";
+import { locateSourceLibraries } from "./locateSourceLibraries";
+import { mapSourcePath } from "./mapSourcePath";
+import { planImport } from "./planImport";
+import { readerOfSource } from "./readerOfSource";
+import { resolvePlexHomeToken } from "./resolvePlexHomeToken";
+import { runImport } from "./runImport";
+import { tidyPath } from "./tidyPath";
+import { touchesServerFolder } from "@ValenceServer/library/touchesServerFolder";
+import type { ImportServices } from "./ImportServices";
+import type { StoredImportRun, StoredImportSource } from "./ImportRecords";
 
-type Refused = { kind: 'refused'; reason: Message };
+type Refused = { kind: "refused"; reason: Message };
 
-const LIBRARY_LINK = 'library';
+const LIBRARY_LINK = "library";
 
 /**
  * What went wrong, as words for whoever is importing.
@@ -47,7 +47,7 @@ const LIBRARY_LINK = 'library';
 const reasonOf = (error: Error | null): Message =>
   error instanceof SourceFailure
     ? error.translatable
-    : toMessage('server.imports.importService.somethingWentWrongReadingTheSource');
+    : toMessage("server.imports.importService.somethingWentWrongReadingTheSource");
 
 /**
  * A source as an administrator's browser sees it, which never includes its key.
@@ -77,7 +77,7 @@ const createImportService = (services: ImportServices) => {
 
   const shownRun = (run: StoredImportRun): MediaImportRun => {
     const live = run.jobId === null ? null : jobs.readProgress(run.jobId);
-    const isMoving = run.state === 'planning' || run.state === 'importing';
+    const isMoving = run.state === "planning" || run.state === "importing";
 
     return {
       id: run.id,
@@ -112,20 +112,20 @@ const createImportService = (services: ImportServices) => {
 
   const finishJob = async (
     runId: string,
-    work: () => Promise<'finished' | 'cancelled' | 'missing'>,
+    work: () => Promise<"finished" | "cancelled" | "missing">,
   ): Promise<void> => {
     try {
       const ended = await work();
 
-      if (ended === 'cancelled') {
-        await store.changeRun(runId, { state: 'cancelled', finishedAt: new Date() });
+      if (ended === "cancelled") {
+        await store.changeRun(runId, { state: "cancelled", finishedAt: new Date() });
       }
     } catch (error) {
       services.log(
         `import: run ${runId} stopped: ${error instanceof Error ? error.message : String(error)}`,
       );
       await store.changeRun(runId, {
-        state: 'failed',
+        state: "failed",
         failure: reasonOf(error instanceof Error ? error : null),
         finishedAt: new Date(),
       });
@@ -141,9 +141,9 @@ const createImportService = (services: ImportServices) => {
 
     connect: async (
       asked: ConnectMediaImport,
-    ): Promise<{ kind: 'connected'; source: MediaImportSource } | Refused> => {
+    ): Promise<{ kind: "connected"; source: MediaImportSource } | Refused> => {
       const clientId = randomUUID();
-      const url = asked.url.replace(/\/+$/, '');
+      const url = asked.url.replace(/\/+$/, "");
       const reader = createSourceReader(
         { kind: asked.kind, url, token: asked.token, clientId },
         services.fetch,
@@ -153,7 +153,7 @@ const createImportService = (services: ImportServices) => {
       try {
         const identity = await reader.identify();
 
-        if (asked.kind !== 'plex') {
+        if (asked.kind !== "plex") {
           await reader.users();
         } else {
           await reader.libraries();
@@ -174,7 +174,7 @@ const createImportService = (services: ImportServices) => {
           });
 
           return {
-            kind: 'connected',
+            kind: "connected",
             source: shownSource({ ...already, name: identity.name, url, details }),
           };
         }
@@ -193,9 +193,9 @@ const createImportService = (services: ImportServices) => {
           },
         });
 
-        return { kind: 'connected', source: shownSource(source) };
+        return { kind: "connected", source: shownSource(source) };
       } catch (error) {
-        return { kind: 'refused', reason: reasonOf(error instanceof Error ? error : null) };
+        return { kind: "refused", reason: reasonOf(error instanceof Error ? error : null) };
       }
     },
 
@@ -227,21 +227,21 @@ const createImportService = (services: ImportServices) => {
           access: user.access,
         }));
       } catch (error) {
-        return { kind: 'refused', reason: reasonOf(error instanceof Error ? error : null) };
+        return { kind: "refused", reason: reasonOf(error instanceof Error ? error : null) };
       }
     },
 
-    givePin: async (sourceId: string, pin: PlexPin): Promise<'given' | Refused | null> => {
+    givePin: async (sourceId: string, pin: PlexPin): Promise<"given" | Refused | null> => {
       const source = await store.findSource(sourceId);
 
-      if (source?.kind !== 'plex') {
+      if (source?.kind !== "plex") {
         return null;
       }
 
       const plexTv = createPlexTvCaller(
         services.fetch,
         source.token,
-        source.details.clientId === '' ? source.id : source.details.clientId,
+        source.details.clientId === "" ? source.id : source.details.clientId,
       );
 
       try {
@@ -259,9 +259,9 @@ const createImportService = (services: ImportServices) => {
           },
         });
 
-        return 'given';
+        return "given";
       } catch (error) {
-        return { kind: 'refused', reason: reasonOf(error instanceof Error ? error : null) };
+        return { kind: "refused", reason: reasonOf(error instanceof Error ? error : null) };
       }
     },
 
@@ -275,7 +275,7 @@ const createImportService = (services: ImportServices) => {
       try {
         return await librariesOf(source);
       } catch (error) {
-        return { kind: 'refused', reason: reasonOf(error instanceof Error ? error : null) };
+        return { kind: "refused", reason: reasonOf(error instanceof Error ? error : null) };
       }
     },
 
@@ -302,7 +302,7 @@ const createImportService = (services: ImportServices) => {
       try {
         return await librariesOf({ ...source, details });
       } catch (error) {
-        return { kind: 'refused', reason: reasonOf(error instanceof Error ? error : null) };
+        return { kind: "refused", reason: reasonOf(error instanceof Error ? error : null) };
       }
     },
 
@@ -320,8 +320,8 @@ const createImportService = (services: ImportServices) => {
 
       if (!libraries.some((library) => library.id === asked.libraryId)) {
         return {
-          kind: 'refused',
-          reason: toMessage('server.imports.importService.thatLibraryIsNotInValence'),
+          kind: "refused",
+          reason: toMessage("server.imports.importService.thatLibraryIsNotInValence"),
         };
       }
 
@@ -335,7 +335,7 @@ const createImportService = (services: ImportServices) => {
       try {
         return await librariesOf(source);
       } catch (error) {
-        return { kind: 'refused', reason: reasonOf(error instanceof Error ? error : null) };
+        return { kind: "refused", reason: reasonOf(error instanceof Error ? error : null) };
       }
     },
 
@@ -367,7 +367,7 @@ const createImportService = (services: ImportServices) => {
             sourcePath: wanted.sourcePath,
             libraryId: null,
             jobId: null,
-            problem: toMessage('server.imports.importService.valenceCannotSeeAFolderAtPath', {
+            problem: toMessage("server.imports.importService.valenceCannotSeeAFolderAtPath", {
               path,
             }),
           });
@@ -420,7 +420,7 @@ const createImportService = (services: ImportServices) => {
       return run === null ? null : shownRun(run);
     },
 
-    start: async (runId: string): Promise<MediaImportRun | 'notPlanned' | null> => {
+    start: async (runId: string): Promise<MediaImportRun | "notPlanned" | null> => {
       const run = await store.findRun(runId);
 
       if (run === null) {
@@ -428,23 +428,23 @@ const createImportService = (services: ImportServices) => {
       }
 
       if (
-        run.state !== 'planned' &&
-        run.state !== 'completed' &&
-        run.state !== 'cancelled' &&
-        run.state !== 'failed'
+        run.state !== "planned" &&
+        run.state !== "completed" &&
+        run.state !== "cancelled" &&
+        run.state !== "failed"
       ) {
-        return 'notPlanned';
+        return "notPlanned";
       }
 
       if (run.report === null) {
-        return 'notPlanned';
+        return "notPlanned";
       }
 
       const jobId = await jobs.enqueue(IMPORT_RUN_JOB, { runId: run.id }, run.id);
-      const restarted = run.state === 'completed';
+      const restarted = run.state === "completed";
 
       await store.changeRun(run.id, {
-        state: 'importing',
+        state: "importing",
         jobId,
         failure: null,
         finishedAt: null,
@@ -453,7 +453,7 @@ const createImportService = (services: ImportServices) => {
 
       return shownRun({
         ...run,
-        state: 'importing',
+        state: "importing",
         jobId,
         failure: null,
         finishedAt: null,
@@ -467,11 +467,11 @@ const createImportService = (services: ImportServices) => {
         return null;
       }
 
-      if (run.jobId !== null && (run.state === 'planning' || run.state === 'importing')) {
+      if (run.jobId !== null && (run.state === "planning" || run.state === "importing")) {
         await jobs.cancel(run.jobId);
-        await store.changeRun(run.id, { state: 'cancelled', finishedAt: new Date() });
+        await store.changeRun(run.id, { state: "cancelled", finishedAt: new Date() });
 
-        return shownRun({ ...run, state: 'cancelled', finishedAt: new Date() });
+        return shownRun({ ...run, state: "cancelled", finishedAt: new Date() });
       }
 
       return shownRun(run);
@@ -489,10 +489,10 @@ const createImportService = (services: ImportServices) => {
         return null;
       }
 
-      const links: ImportedSetupLinks['links'] = [];
+      const links: ImportedSetupLinks["links"] = [];
 
       for (const person of run.report.people) {
-        if (person.outcome !== 'created' || person.userId === null) {
+        if (person.outcome !== "created" || person.userId === null) {
           continue;
         }
 
@@ -507,26 +507,26 @@ const createImportService = (services: ImportServices) => {
           name: person.name,
           url: issued.url,
           expiresAt: issued.expiresAt.toISOString(),
-          hasEmail: person.email !== null && person.email !== '',
+          hasEmail: person.email !== null && person.email !== "",
         });
       }
 
       return {
-        canEmail: (await services.email?.isOn('setupLinks')) ?? false,
+        canEmail: (await services.email?.isOn("setupLinks")) ?? false,
         links,
       };
     },
 
     runPlanJob: (jobId: string, runId: string): Promise<void> =>
       finishJob(runId, async () =>
-        (await planImport(services, runId, jobId)) ? 'finished' : 'cancelled',
+        (await planImport(services, runId, jobId)) ? "finished" : "cancelled",
       ),
 
     runImportJob: (jobId: string, runId: string): Promise<void> =>
       finishJob(runId, async () => {
         const ended = await runImport(services, runId, jobId);
 
-        return ended === 'completed' ? 'finished' : ended;
+        return ended === "completed" ? "finished" : ended;
       }),
   };
 };

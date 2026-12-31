@@ -1,44 +1,44 @@
-import android from '@ValenceBrands/android.svg';
-import apple from '@ValenceBrands/apple.svg';
-import brave from '@ValenceBrands/brave.svg';
-import chrome from '@ValenceBrands/googlechrome.svg';
-import discord from '@ValenceBrands/discord.svg';
-import docker from '@ValenceBrands/docker.svg';
-import firefox from '@ValenceBrands/firefoxbrowser.svg';
-import github from '@ValenceBrands/github.svg';
-import hitachi from '@ValenceBrands/hitachi.svg';
-import lg from '@ValenceBrands/lg.svg';
-import linux from '@ValenceBrands/linux.svg';
-import opera from '@ValenceBrands/opera.svg';
-import qbittorrent from '@ValenceBrands/qbittorrent.svg';
-import safari from '@ValenceBrands/safari.svg';
-import samsung from '@ValenceBrands/samsung.svg';
-import toshiba from '@ValenceBrands/toshiba.svg';
-import transmission from '@ValenceBrands/transmission.svg';
-import valence from '@ValenceBrands/valence.svg';
-import vivaldi from '@ValenceBrands/vivaldi.svg';
-import windows from '@ValenceBrands/windows.svg';
-import typescript from '@ValenceBrands/typescript.svg';
-import rust from '@ValenceBrands/rust.svg';
-import react from '@ValenceBrands/react.svg';
-import vite from '@ValenceBrands/vite.svg';
-import hono from '@ValenceBrands/hono.svg';
-import betterauth from '@ValenceBrands/betterauth.svg';
-import drizzle from '@ValenceBrands/drizzle.svg';
-import postgres from '@ValenceBrands/postgresql.svg';
-import tailwind from '@ValenceBrands/tailwindcss.svg';
-import radix from '@ValenceBrands/radixui.svg';
-import electron from '@ValenceBrands/electron.svg';
-import expo from '@ValenceBrands/expo.svg';
-import ffmpeg from '@ValenceBrands/ffmpeg.svg';
-import vitest from '@ValenceBrands/vitest.svg';
-import plex from '@ValenceBrands/plex.svg';
-import jellyfin from '@ValenceBrands/jellyfin.svg';
-import emby from '@ValenceBrands/emby.svg';
-import silo from '@ValenceBrands/silo.svg';
-import { cn } from '@ValenceUI/cn';
-import { BRAND_OPTICS } from '@ValenceUI/tokens/BRAND_OPTICS';
-import type { BrandGlyphProps, BrandMarkName } from './BrandGlyph.types';
+import android from "@ValenceBrands/android.svg";
+import apple from "@ValenceBrands/apple.svg";
+import brave from "@ValenceBrands/brave.svg";
+import chrome from "@ValenceBrands/googlechrome.svg";
+import discord from "@ValenceBrands/discord.svg";
+import docker from "@ValenceBrands/docker.svg";
+import firefox from "@ValenceBrands/firefoxbrowser.svg";
+import github from "@ValenceBrands/github.svg";
+import hitachi from "@ValenceBrands/hitachi.svg";
+import lg from "@ValenceBrands/lg.svg";
+import linux from "@ValenceBrands/linux.svg";
+import opera from "@ValenceBrands/opera.svg";
+import qbittorrent from "@ValenceBrands/qbittorrent.svg";
+import safari from "@ValenceBrands/safari.svg";
+import samsung from "@ValenceBrands/samsung.svg";
+import toshiba from "@ValenceBrands/toshiba.svg";
+import transmission from "@ValenceBrands/transmission.svg";
+import valence from "@ValenceBrands/valence.svg";
+import vivaldi from "@ValenceBrands/vivaldi.svg";
+import windows from "@ValenceBrands/windows.svg";
+import typescript from "@ValenceBrands/typescript.svg";
+import rust from "@ValenceBrands/rust.svg";
+import react from "@ValenceBrands/react.svg";
+import vite from "@ValenceBrands/vite.svg";
+import hono from "@ValenceBrands/hono.svg";
+import betterauth from "@ValenceBrands/betterauth.svg";
+import drizzle from "@ValenceBrands/drizzle.svg";
+import postgres from "@ValenceBrands/postgresql.svg";
+import tailwind from "@ValenceBrands/tailwindcss.svg";
+import radix from "@ValenceBrands/radixui.svg";
+import electron from "@ValenceBrands/electron.svg";
+import expo from "@ValenceBrands/expo.svg";
+import ffmpeg from "@ValenceBrands/ffmpeg.svg";
+import vitest from "@ValenceBrands/vitest.svg";
+import plex from "@ValenceBrands/plex.svg";
+import jellyfin from "@ValenceBrands/jellyfin.svg";
+import emby from "@ValenceBrands/emby.svg";
+import silo from "@ValenceBrands/silo.svg";
+import { cn } from "@ValenceUI/cn";
+import { BRAND_OPTICS } from "@ValenceUI/tokens/BRAND_OPTICS";
+import type { BrandGlyphProps, BrandMarkName } from "./BrandGlyph.types";
 
 const MARKS: Readonly<Record<BrandMarkName, string>> = {
   android,
@@ -105,16 +105,16 @@ const BrandGlyph = ({ of, size = 16, label, className }: BrandGlyphProps) => {
 
   return (
     <span
-      {...(label === undefined ? { 'aria-hidden': true } : { role: 'img', 'aria-label': label })}
-      className={cn('inline-block shrink-0 bg-current', className)}
+      {...(label === undefined ? { "aria-hidden": true } : { role: "img", "aria-label": label })}
+      className={cn("inline-block shrink-0 bg-current", className)}
       style={{
         width: side,
         height: side,
         maskImage: mark,
         WebkitMaskImage: mark,
-        maskSize: 'contain',
-        maskRepeat: 'no-repeat',
-        maskPosition: 'center',
+        maskSize: "contain",
+        maskRepeat: "no-repeat",
+        maskPosition: "center",
         translate: `0 ${lift.toFixed(1)}%`,
         ...(optics?.scale === undefined ? {} : { scale: optics.scale.toString() }),
       }}
@@ -122,6 +122,6 @@ const BrandGlyph = ({ of, size = 16, label, className }: BrandGlyphProps) => {
   );
 };
 
-BrandGlyph.displayName = 'BrandGlyph';
+BrandGlyph.displayName = "BrandGlyph";
 
 export { BrandGlyph };

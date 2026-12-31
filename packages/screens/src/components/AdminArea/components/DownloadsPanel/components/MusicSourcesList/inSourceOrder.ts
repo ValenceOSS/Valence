@@ -1,4 +1,4 @@
-import type { MusicSourceOrder } from '@ValenceContracts/schemas/MusicSources';
+import type { MusicSourceOrder } from "@ValenceContracts/schemas/MusicSources";
 
 /**
  * A whole order with the kinds of source that were offered put in the order their rows were dragged

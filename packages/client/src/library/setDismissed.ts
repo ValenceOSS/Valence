@@ -7,8 +7,8 @@
  */
 const setDismissed = async (mediaId: string, isDismissed: boolean): Promise<boolean> => {
   const response = await fetch(`/api/media/${mediaId}/dismissed`, {
-    method: isDismissed ? 'PUT' : 'DELETE',
-    credentials: 'same-origin',
+    method: isDismissed ? "PUT" : "DELETE",
+    credentials: "same-origin",
   }).catch(() => null);
 
   return response !== null && response.ok;

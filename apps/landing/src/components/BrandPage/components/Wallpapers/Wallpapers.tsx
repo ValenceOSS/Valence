@@ -1,5 +1,5 @@
-import { WallpaperCard } from '@ValenceLanding/components/BrandPage/components/Wallpapers/components/WallpaperCard/WallpaperCard';
-import { WALLPAPER_SET } from '@ValenceLanding/components/BrandPage/components/Wallpapers/WALLPAPER_SET';
+import { WallpaperCard } from "@ValenceLanding/components/BrandPage/components/Wallpapers/components/WallpaperCard/WallpaperCard";
+import { WALLPAPER_SET } from "@ValenceLanding/components/BrandPage/components/Wallpapers/WALLPAPER_SET";
 
 /**
  * Valence's wallpapers, each with the mark alone or with the name, for a desktop, a Mac, an
@@ -13,6 +13,6 @@ const Wallpapers = () => (
   </ul>
 );
 
-Wallpapers.displayName = 'Wallpapers';
+Wallpapers.displayName = "Wallpapers";
 
 export { Wallpapers };

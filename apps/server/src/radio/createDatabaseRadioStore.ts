@@ -1,12 +1,12 @@
-import { and, eq, inArray, or } from 'drizzle-orm';
-import { upsert } from '@ValenceDatabase/upsert';
-import { radioIcon, radioStation } from '#dialect/Schema';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
-import type { RadioIcon, RadioStore } from './RadioStore';
+import { and, eq, inArray, or } from "drizzle-orm";
+import { upsert } from "@ValenceDatabase/upsert";
+import { radioIcon, radioStation } from "#dialect/Schema";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { RadioIcon, RadioStore } from "./RadioStore";
 
-const TAG_JOINT = '\n';
+const TAG_JOINT = "\n";
 
-const EVERYONE = '*';
+const EVERYONE = "*";
 
 /**
  * The radio stations each profile keeps — favourited, played or added by hand — in the database: a
@@ -27,7 +27,7 @@ const createDatabaseRadioStore = (db: AnyValenceDatabase): RadioStore => ({
         defaultLogoUrl: null,
         iconScope: null,
         country: row.country,
-        tags: row.tags === '' ? [] : row.tags.split(TAG_JOINT),
+        tags: row.tags === "" ? [] : row.tags.split(TAG_JOINT),
         codec: null,
         bitrate: null,
         isFavourite: row.isFavourite,
@@ -99,7 +99,7 @@ const createDatabaseRadioStore = (db: AnyValenceDatabase): RadioStore => ({
       (one, other) => Number(one.ownerId !== EVERYONE) - Number(other.ownerId !== EVERYONE),
     )) {
       icons.set(row.stationKey, {
-        scope: row.ownerId === EVERYONE ? 'everyone' : 'mine',
+        scope: row.ownerId === EVERYONE ? "everyone" : "mine",
         url: row.url,
         pictureName: row.pictureName,
       });
@@ -117,7 +117,7 @@ const createDatabaseRadioStore = (db: AnyValenceDatabase): RadioStore => ({
       .limit(1);
     const now = new Date();
     const told =
-      'url' in icon
+      "url" in icon
         ? { url: icon.url, pictureName: null }
         : { url: null, pictureName: icon.pictureName };
 

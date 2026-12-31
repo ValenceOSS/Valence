@@ -1,4 +1,4 @@
-import type { PartyMember } from '@ValenceContracts/schemas/WatchParty';
+import type { PartyMember } from "@ValenceContracts/schemas/WatchParty";
 
 /**
  * Somebody in a party, watching and caught up, for a test to change what it needs.
@@ -7,11 +7,11 @@ import type { PartyMember } from '@ValenceContracts/schemas/WatchParty';
  * @returns The member.
  */
 const aPartyMember = (change: Partial<PartyMember> = {}): PartyMember => ({
-  connectionId: 'me',
-  accountId: 'account-1',
+  connectionId: "me",
+  accountId: "account-1",
   profileId: null,
-  name: 'Sam',
-  role: 'host',
+  name: "Sam",
+  role: "host",
   joinedAtMs: 0,
   isWatching: true,
   isReady: true,

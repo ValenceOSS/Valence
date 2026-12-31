@@ -1,4 +1,4 @@
-import type { AKeeping, AStackedPage } from './APageStack.types';
+import type { AKeeping, AStackedPage } from "./APageStack.types";
 
 /**
  * How each page drawn in the stack is kept: the one on top and the one beneath it, which a swipe

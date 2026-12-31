@@ -1,4 +1,4 @@
-import type { SegmentCandidate } from './SegmentProvider';
+import type { SegmentCandidate } from "./SegmentProvider";
 
 /**
  * Puts the fingerprints in the order they are to be held against the others: the references' first,

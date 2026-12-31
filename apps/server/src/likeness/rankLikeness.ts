@@ -1,5 +1,5 @@
-import type { IndexedTitle, LikenessIndex } from './indexLikeness';
-import { titleKey } from './titleKey';
+import type { IndexedTitle, LikenessIndex } from "./indexLikeness";
+import { titleKey } from "./titleKey";
 
 type Ranked = { key: string; score: number };
 

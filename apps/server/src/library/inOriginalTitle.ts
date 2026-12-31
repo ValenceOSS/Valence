@@ -1,4 +1,4 @@
-import type { Metadata } from './MetadataProvider';
+import type { Metadata } from "./MetadataProvider";
 
 /**
  * Names a title by its original title rather than the catalogue's translated one, for a library
@@ -11,7 +11,7 @@ import type { Metadata } from './MetadataProvider';
 const inOriginalTitle = (metadata: Metadata | null): Metadata | null => {
   const original = metadata?.originalTitle;
 
-  if (metadata === null || original === undefined || original === '') {
+  if (metadata === null || original === undefined || original === "") {
     return metadata;
   }
 

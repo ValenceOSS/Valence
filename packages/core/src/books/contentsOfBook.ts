@@ -1,10 +1,10 @@
-import { readableTitle } from './readableTitle';
-import type { BookContents } from '@ValenceContracts/schemas/Book';
-import type { TypesetBlock } from '@ValenceContracts/schemas/BookText';
+import { readableTitle } from "./readableTitle";
+import type { BookContents } from "@ValenceContracts/schemas/Book";
+import type { TypesetBlock } from "@ValenceContracts/schemas/BookText";
 
-type ContentsEntry = BookContents['contents'][number];
+type ContentsEntry = BookContents["contents"][number];
 
-const HEADINGS: ReadonlySet<TypesetBlock['kind']> = new Set(['title', 'heading', 'subheading']);
+const HEADINGS: ReadonlySet<TypesetBlock["kind"]> = new Set(["title", "heading", "subheading"]);
 
 /**
  * Whether a book's contents are only the list of its files, which is what the server says where the
@@ -39,7 +39,7 @@ const contentsOfBook = (
 
   const headed = parts.flatMap((blocks, part) => {
     const heading = blocks.find(
-      (block) => HEADINGS.has(block.kind) && block.runs.some((run) => run.text.trim() !== ''),
+      (block) => HEADINGS.has(block.kind) && block.runs.some((run) => run.text.trim() !== ""),
     );
 
     return heading === undefined
@@ -49,12 +49,12 @@ const contentsOfBook = (
             title: readableTitle(
               heading.runs
                 .map((run) => run.text)
-                .join('')
+                .join("")
                 .trim(),
             ),
             part,
             anchor: heading.anchors[0] ?? null,
-            depth: heading.kind === 'subheading' ? 1 : 0,
+            depth: heading.kind === "subheading" ? 1 : 0,
           },
         ];
   });

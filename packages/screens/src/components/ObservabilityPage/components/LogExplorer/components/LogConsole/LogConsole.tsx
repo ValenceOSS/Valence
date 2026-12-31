@@ -1,7 +1,7 @@
-import { describeLogTime } from '@ValenceClient/admin/describeLogTime';
-import { CodeBlock } from '@ValenceLabs/core/components/CodeBlock/CodeBlock';
-import { t } from '@ValenceI18n/t';
-import type { LogConsoleProps } from './LogConsole.types';
+import { describeLogTime } from "@ValenceClient/admin/describeLogTime";
+import { CodeBlock } from "@ValenceLabs/core/components/CodeBlock/CodeBlock";
+import { t } from "@ValenceI18n/t";
+import type { LogConsoleProps } from "./LogConsole.types";
 
 /**
  * The log as a console prints it, for reading the way the containers write it: numbered lines of
@@ -18,28 +18,28 @@ const LogConsole = ({ records, isWrapped }: LogConsoleProps) => {
   );
   const marked = printed.flatMap((text, at): (readonly [number, number])[] => {
     const record = records[at];
-    if (record === undefined || (record.level !== 'warn' && record.level !== 'error')) return [];
+    if (record === undefined || (record.level !== "warn" && record.level !== "error")) return [];
     const first = printed
       .slice(0, at)
-      .reduce((sum, earlier) => sum + earlier.split('\n').length, 1);
-    return [[first, first + text.split('\n').length - 1]];
+      .reduce((sum, earlier) => sum + earlier.split("\n").length, 1);
+    return [[first, first + text.split("\n").length - 1]];
   });
 
   return (
     <CodeBlock
-      code={printed.join('\n')}
+      code={printed.join("\n")}
       language="text"
-      label={t('screens.logExplorer.asTheConsole')}
+      label={t("screens.logExplorer.asTheConsole")}
       numbers
       marked={marked}
       wrap={isWrapped}
       copy
-      copyLabel={t('common.copy')}
-      copiedLabel={t('common.copied')}
+      copyLabel={t("common.copy")}
+      copiedLabel={t("common.copied")}
     />
   );
 };
 
-LogConsole.displayName = 'LogConsole';
+LogConsole.displayName = "LogConsole";
 
 export { LogConsole };

@@ -1,20 +1,20 @@
-import { notify } from '@ValenceUI/notify';
-import { useEffect, useState } from 'react';
-import { Button } from '@ValenceUI/Button';
-import { Dialog } from '@ValenceUI/Dialog';
-import { DialogContent } from '@ValenceUI/DialogContent';
-import { DialogFooter } from '@ValenceUI/DialogFooter';
-import { DialogTitle } from '@ValenceUI/DialogTitle';
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
-import { RangeSlider } from '@ValenceUI/RangeSlider';
-import { clipEnd } from './clipEnd';
-import { limitClip } from './limitClip';
-import { clearPreviewMoment, setPreviewMoment } from '@ValenceClient/library/fetchLibrary';
-import { fetchTrickplay } from '@ValenceClient/playback/fetchTrickplay';
-import { TrickplayFrame } from '@ValenceScreens/components/VideoPlayer/components/TrickplayFrame/TrickplayFrame';
-import type { Trickplay } from '@ValenceClient/playback/fetchTrickplay';
-import type { PreviewMomentPickerProps } from './PreviewMomentPicker.types';
-import { t } from '@ValenceI18n/t';
+import { notify } from "@ValenceUI/notify";
+import { useEffect, useState } from "react";
+import { Button } from "@ValenceUI/Button";
+import { Dialog } from "@ValenceUI/Dialog";
+import { DialogContent } from "@ValenceUI/DialogContent";
+import { DialogFooter } from "@ValenceUI/DialogFooter";
+import { DialogTitle } from "@ValenceUI/DialogTitle";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
+import { RangeSlider } from "@ValenceUI/RangeSlider";
+import { clipEnd } from "./clipEnd";
+import { limitClip } from "./limitClip";
+import { clearPreviewMoment, setPreviewMoment } from "@ValenceClient/library/fetchLibrary";
+import { fetchTrickplay } from "@ValenceClient/playback/fetchTrickplay";
+import { TrickplayFrame } from "@ValenceScreens/components/VideoPlayer/components/TrickplayFrame/TrickplayFrame";
+import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
+import type { PreviewMomentPickerProps } from "./PreviewMomentPicker.types";
+import { t } from "@ValenceI18n/t";
 
 const AUTOMATIC_POSITION = 0.2;
 
@@ -112,13 +112,13 @@ const PreviewMomentPicker = ({
 
     setIsSaving(false);
 
-    if ('problem' in answer) {
+    if ("problem" in answer) {
       setProblem(answer.problem);
 
       return;
     }
 
-    notify.worked(t('screens.previewMomentPicker.savedThePreviewMoment'));
+    notify.worked(t("screens.previewMomentPicker.savedThePreviewMoment"));
     onChanged(answer);
     onClose();
   };
@@ -132,21 +132,21 @@ const PreviewMomentPicker = ({
     setIsSaving(false);
 
     if (cleared === null) {
-      setProblem(t('screens.previewMomentPicker.theServerWouldNotPutThe'));
+      setProblem(t("screens.previewMomentPicker.theServerWouldNotPutThe"));
 
       return;
     }
 
-    notify.worked(t('screens.previewMomentPicker.putThePreviewBackToAutomatic'));
+    notify.worked(t("screens.previewMomentPicker.putThePreviewBackToAutomatic"));
     onChanged(null);
     onClose();
   };
 
   return (
-    <Dialog label={t('common.chooseThePreviewMoment')} isOpen={isOpen} onClose={onClose}>
+    <Dialog label={t("common.chooseThePreviewMoment")} isOpen={isOpen} onClose={onClose}>
       <DialogTitle
-        title={t('screens.previewMomentPicker.previewMomentForTitle', { title })}
-        detail={t('screens.previewMomentPicker.whereTheClipShownWhileA')}
+        title={t("screens.previewMomentPicker.previewMomentForTitle", { title })}
+        detail={t("screens.previewMomentPicker.whereTheClipShownWhileA")}
       />
 
       <DialogContent>
@@ -157,10 +157,10 @@ const PreviewMomentPicker = ({
           </div>
 
           <RangeSlider
-            label={t('screens.previewMomentPicker.whereTheClipStartsAndEnds')}
+            label={t("screens.previewMomentPicker.whereTheClipStartsAndEnds")}
             thumbLabels={[
-              t('screens.previewMomentPicker.whereTheClipStarts'),
-              t('screens.previewMomentPicker.whereTheClipEnds'),
+              t("screens.previewMomentPicker.whereTheClipStarts"),
+              t("screens.previewMomentPicker.whereTheClipEnds"),
             ]}
             values={[atSeconds, endsAt]}
             max={lastSecond}
@@ -189,7 +189,7 @@ const PreviewMomentPicker = ({
       <DialogFooter
         dismiss={{ onChoose: onClose }}
         confirm={{
-          label: t('screens.previewMomentPicker.useThisMoment'),
+          label: t("screens.previewMomentPicker.useThisMoment"),
           isDisabled: isSaving,
           onChoose: () => {
             void keep();
@@ -204,7 +204,7 @@ const PreviewMomentPicker = ({
               void backToAutomatic();
             }}
           >
-            {t('screens.previewMomentPicker.backToAutomatic')}
+            {t("screens.previewMomentPicker.backToAutomatic")}
           </Button>
         )}
       </DialogFooter>
@@ -212,6 +212,6 @@ const PreviewMomentPicker = ({
   );
 };
 
-PreviewMomentPicker.displayName = 'PreviewMomentPicker';
+PreviewMomentPicker.displayName = "PreviewMomentPicker";
 
 export { PreviewMomentPicker };

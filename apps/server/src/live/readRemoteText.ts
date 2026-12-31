@@ -1,6 +1,6 @@
-import { gunzip } from 'node:zlib';
-import { promisify } from 'node:util';
-import { readBodyUpTo } from '@ValenceCore/network/readBodyUpTo';
+import { gunzip } from "node:zlib";
+import { promisify } from "node:util";
+import { readBodyUpTo } from "@ValenceCore/network/readBodyUpTo";
 
 const WAITS_MS = 60_000;
 
@@ -38,7 +38,7 @@ const readRemoteText = async (
     const isZipped = body[0] === 0x1f && body[1] === 0x8b;
     const text = isZipped ? await unzipped(body, { maxOutputLength: mostBytes }) : body;
 
-    return text.length > mostBytes ? null : text.toString('utf8');
+    return text.length > mostBytes ? null : text.toString("utf8");
   } catch {
     return null;
   }

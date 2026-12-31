@@ -1,8 +1,8 @@
-import { cloneElement } from 'react';
-import * as RadixTabs from '@radix-ui/react-tabs';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import type { TabPanelProps } from './TabPanel.types';
+import { cloneElement } from "react";
+import * as RadixTabs from "@radix-ui/react-tabs";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import type { TabPanelProps } from "./TabPanel.types";
 
 const SLIDES_IN_BY_PIXELS = 24;
 
@@ -43,7 +43,7 @@ const TabPanel = ({
       className={className}
       initial={{ opacity: 0, x: travel * SLIDES_IN_BY_PIXELS }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ type: 'spring', stiffness: 420, damping: 40 }}
+      transition={{ type: "spring", stiffness: 420, damping: 40 }}
     >
       {children}
     </motion.div>
@@ -54,15 +54,15 @@ const TabPanel = ({
       value={value}
       asChild={render !== undefined}
       className={cn(
-        'outline-none',
+        "outline-none",
         isInstant
-          ? ''
+          ? ""
           : cn(
-              'data-[state=active]:animate-in data-[state=active]:fade-in-0',
-              'duration-[var(--duration-fast)] ease-[var(--ease-out)]',
-              'motion-reduce:duration-[var(--duration-instant)]',
+              "data-[state=active]:animate-in data-[state=active]:fade-in-0",
+              "duration-[var(--duration-fast)] ease-[var(--ease-out)]",
+              "motion-reduce:duration-[var(--duration-instant)]",
             ),
-        isStill ? className : '',
+        isStill ? className : "",
       )}
     >
       {render === undefined ? held : cloneElement(render, undefined, held)}
@@ -70,6 +70,6 @@ const TabPanel = ({
   );
 };
 
-TabPanel.displayName = 'TabPanel';
+TabPanel.displayName = "TabPanel";
 
 export { TabPanel };

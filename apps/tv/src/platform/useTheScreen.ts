@@ -1,4 +1,4 @@
-import { useWindowDimensions } from 'react-native';
+import { useWindowDimensions } from "react-native";
 
 /**
  * The screen the television's pages are laid out on: 1920 points across on tvOS, and on an Android

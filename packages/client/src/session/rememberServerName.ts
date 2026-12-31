@@ -1,6 +1,6 @@
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { SERVER_NAMES_KEY } from '@ValenceClient/session/SERVER_NAMES_KEY';
-import { heldServerNames } from '@ValenceClient/session/heldServerNames';
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { SERVER_NAMES_KEY } from "@ValenceClient/session/SERVER_NAMES_KEY";
+import { heldServerNames } from "@ValenceClient/session/heldServerNames";
 
 /**
  * Keeps what a server is called, so the servers used before can be offered by name rather than by

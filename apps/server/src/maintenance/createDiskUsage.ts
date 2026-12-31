@@ -5,7 +5,7 @@ type DiskUsage = {
 };
 
 type CreateDiskUsageOptions = {
-  measure: () => Promise<Omit<DiskUsage, 'atMs'>>;
+  measure: () => Promise<Omit<DiskUsage, "atMs">>;
   everyMs?: number;
 };
 

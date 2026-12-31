@@ -1,7 +1,7 @@
-import { bounceSpring } from '@ValenceLabs/core/animations/bounceSpring';
-import { heavySpring } from '@ValenceLabs/core/animations/heavySpring';
-import { spring } from '@ValenceLabs/core/animations/spring';
-import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
+import { bounceSpring } from "@ValenceLabs/core/animations/bounceSpring";
+import { heavySpring } from "@ValenceLabs/core/animations/heavySpring";
+import { spring } from "@ValenceLabs/core/animations/spring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
 
 /**
  * Picks the curve something arrives on: a spring by its weight, or a brief fade for somebody who
@@ -13,17 +13,17 @@ import { stillTransition } from '@ValenceLabs/core/animations/stillTransition';
  */
 const revealTransition = (
   prefersReducedMotion: boolean | null,
-  weight: 'light' | 'heavy' | 'bouncy' = 'light',
+  weight: "light" | "heavy" | "bouncy" = "light",
 ): typeof stillTransition | typeof bounceSpring | typeof heavySpring | typeof spring => {
   if (prefersReducedMotion === true) {
     return stillTransition;
   }
 
-  if (weight === 'bouncy') {
+  if (weight === "bouncy") {
     return bounceSpring;
   }
 
-  return weight === 'heavy' ? heavySpring : spring;
+  return weight === "heavy" ? heavySpring : spring;
 };
 
 export { revealTransition };

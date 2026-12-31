@@ -1,16 +1,16 @@
-import { StyleSheet, View } from 'react-native';
-import { ARemotePicture } from '@ValenceMobile/components/ARemotePicture/ARemotePicture';
-import { thumbnailAt } from '@ValenceClient/playback/fetchTrickplay';
-import { onThisServer } from '@ValenceMobile/platform/onThisServer';
-import type { TheFrameAtProps } from './TheFrameAt.types';
+import { StyleSheet, View } from "react-native";
+import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
+import { thumbnailAt } from "@ValenceClient/playback/fetchTrickplay";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
+import type { TheFrameAtProps } from "./TheFrameAt.types";
 
 const styles = StyleSheet.create({
   frame: {
-    backgroundColor: '#000000',
-    borderColor: 'rgba(255, 255, 255, 0.6)',
+    backgroundColor: "#000000",
+    borderColor: "rgba(255, 255, 255, 0.6)",
     borderRadius: 8,
     borderWidth: 1,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
 });
 
@@ -44,7 +44,7 @@ const TheFrameAt = ({ trickplay, seconds, wide }: TheFrameAtProps) => {
         style={{
           height: sheetHigh * scale,
           left: -thumbnail.x * scale,
-          position: 'absolute',
+          position: "absolute",
           top: -thumbnail.y * scale,
           width: sheetWide * scale,
         }}
@@ -53,6 +53,6 @@ const TheFrameAt = ({ trickplay, seconds, wide }: TheFrameAtProps) => {
   );
 };
 
-TheFrameAt.displayName = 'TheFrameAt';
+TheFrameAt.displayName = "TheFrameAt";
 
 export { TheFrameAt };

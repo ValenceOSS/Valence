@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { LidarrArtistSchema } from '@ValenceRequests/arrApps/schemas/LidarrArtistSchema';
+import { z } from "zod";
+import { LidarrArtistSchema } from "@ValenceRequests/arrApps/schemas/LidarrArtistSchema";
 
 const LidarrAlbumSchema = z.object({
   id: z.number().int().default(0),

@@ -1,6 +1,6 @@
-import type { ResourceSampleRange } from '@ValenceContracts/schemas/ResourceSample';
+import type { ResourceSampleRange } from "@ValenceContracts/schemas/ResourceSample";
 
-type LoadRange = 'minute' | ResourceSampleRange;
+type LoadRange = "minute" | ResourceSampleRange;
 
 type LoadRangeToggleProps = {
   value: LoadRange;

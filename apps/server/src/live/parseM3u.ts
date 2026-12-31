@@ -1,4 +1,4 @@
-import type { ParsedChannel } from './ParsedChannel';
+import type { ParsedChannel } from "./ParsedChannel";
 
 const ATTRIBUTE = /([a-z][a-z0-9-]*)="([^"]*)"/giu;
 
@@ -12,7 +12,7 @@ const STREAM = /^(https?|rtmp|rtsp|udp|rtp):\/\//iu;
  */
 const attributesOf = (line: string): Map<string, string> =>
   new Map(
-    [...line.matchAll(ATTRIBUTE)].map((found) => [found[1]?.toLowerCase() ?? '', found[2] ?? '']),
+    [...line.matchAll(ATTRIBUTE)].map((found) => [found[1]?.toLowerCase() ?? "", found[2] ?? ""]),
   );
 
 /**
@@ -28,14 +28,14 @@ const titleOf = (line: string): string | null => {
   for (let at = 0; at < line.length; at += 1) {
     if (line[at] === '"') {
       isQuoted = !isQuoted;
-    } else if (line[at] === ',' && !isQuoted) {
+    } else if (line[at] === "," && !isQuoted) {
       comma = at;
     }
   }
 
-  const title = comma === -1 ? '' : line.slice(comma + 1).trim();
+  const title = comma === -1 ? "" : line.slice(comma + 1).trim();
 
-  return title === '' ? null : title;
+  return title === "" ? null : title;
 };
 
 /**
@@ -51,10 +51,10 @@ const titleOf = (line: string): string | null => {
  * @returns Its channels, and the guide it names at its top, if any.
  */
 const parseM3u = (text: string): { channels: ParsedChannel[]; guideUrl: string | null } => {
-  const lines = text.replace(/^﻿/u, '').split(/\r?\n/u);
-  const header = lines.find((line) => line.trim().toUpperCase().startsWith('#EXTM3U')) ?? '';
+  const lines = text.replace(/^﻿/u, "").split(/\r?\n/u);
+  const header = lines.find((line) => line.trim().toUpperCase().startsWith("#EXTM3U")) ?? "";
   const headerAttributes = attributesOf(header);
-  const guideUrl = headerAttributes.get('url-tvg') ?? headerAttributes.get('x-tvg-url') ?? null;
+  const guideUrl = headerAttributes.get("url-tvg") ?? headerAttributes.get("x-tvg-url") ?? null;
   const channels: ParsedChannel[] = [];
   let pending: { line: string; group: string | null } | null = null;
   let group: string | null = null;
@@ -63,33 +63,33 @@ const parseM3u = (text: string): { channels: ParsedChannel[]; guideUrl: string |
   for (const raw of lines) {
     const line = raw.trim();
 
-    if (line.toUpperCase().startsWith('#EXTINF')) {
+    if (line.toUpperCase().startsWith("#EXTINF")) {
       pending = { line, group: null };
       group = null;
       options = new Map();
-    } else if (line.toUpperCase().startsWith('#EXTVLCOPT:')) {
-      const [name = '', ...value] = line.slice('#EXTVLCOPT:'.length).split('=');
+    } else if (line.toUpperCase().startsWith("#EXTVLCOPT:")) {
+      const [name = "", ...value] = line.slice("#EXTVLCOPT:".length).split("=");
 
-      options.set(name.trim().toLowerCase(), value.join('=').trim());
-    } else if (line.toUpperCase().startsWith('#EXTGRP:')) {
-      group = line.slice('#EXTGRP:'.length).trim() || null;
+      options.set(name.trim().toLowerCase(), value.join("=").trim());
+    } else if (line.toUpperCase().startsWith("#EXTGRP:")) {
+      group = line.slice("#EXTGRP:".length).trim() || null;
     } else if (STREAM.test(line)) {
-      const attributes = attributesOf(pending?.line ?? '');
+      const attributes = attributesOf(pending?.line ?? "");
       const name =
-        titleOf(pending?.line ?? '') ?? attributes.get('tvg-name') ?? `${channels.length + 1}`;
+        titleOf(pending?.line ?? "") ?? attributes.get("tvg-name") ?? `${channels.length + 1}`;
 
       channels.push({
-        number: attributes.get('tvg-chno') ?? attributes.get('channel-number') ?? null,
+        number: attributes.get("tvg-chno") ?? attributes.get("channel-number") ?? null,
         name,
-        group: attributes.get('group-title') ?? group ?? null,
-        logoUrl: attributes.get('tvg-logo') ?? null,
-        guideId: attributes.get('tvg-id') ?? null,
+        group: attributes.get("group-title") ?? group ?? null,
+        logoUrl: attributes.get("tvg-logo") ?? null,
+        guideId: attributes.get("tvg-id") ?? null,
         streamUrl: line,
-        userAgent: options.get('http-user-agent') ?? attributes.get('http-user-agent') ?? null,
+        userAgent: options.get("http-user-agent") ?? attributes.get("http-user-agent") ?? null,
         referrer:
-          options.get('http-referrer') ??
-          attributes.get('http-referrer') ??
-          attributes.get('http-referer') ??
+          options.get("http-referrer") ??
+          attributes.get("http-referrer") ??
+          attributes.get("http-referer") ??
           null,
       });
       pending = null;
@@ -111,12 +111,12 @@ const parseM3u = (text: string): { channels: ParsedChannel[]; guideUrl: string |
       .filter((channel, at) => firstAt.get(channel.streamUrl) === at)
       .map((channel) => ({
         ...channel,
-        number: channel.number === '' ? null : channel.number,
-        group: channel.group === '' ? null : channel.group,
-        logoUrl: channel.logoUrl === '' ? null : channel.logoUrl,
-        guideId: channel.guideId === '' ? null : channel.guideId,
+        number: channel.number === "" ? null : channel.number,
+        group: channel.group === "" ? null : channel.group,
+        logoUrl: channel.logoUrl === "" ? null : channel.logoUrl,
+        guideId: channel.guideId === "" ? null : channel.guideId,
       })),
-    guideUrl: guideUrl === '' ? null : guideUrl,
+    guideUrl: guideUrl === "" ? null : guideUrl,
   };
 };
 

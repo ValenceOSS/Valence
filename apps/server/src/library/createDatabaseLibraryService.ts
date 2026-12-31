@@ -1,41 +1,41 @@
-import { searchCopyOf } from '#dialect/searchCopyOf';
-import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
-import { SEARCH_PUNCTUATION } from '@ValenceCore/functions/SEARCH_PUNCTUATION';
-import { copyHoldsEveryWord } from '@ValenceServer/library/copyHoldsEveryWord';
-import { nearestNames } from '@ValenceCore/functions/nearestNames';
-import { copyHoldsWords } from '@ValenceServer/library/copyHoldsWords';
-import { answersSearch } from '@ValenceServer/library/answersSearch';
-import { mayBecomeKind } from '@ValenceContracts/functions/mayBecomeKind';
-import { coverEpisodesOf } from '@ValenceServer/library/coverEpisodesOf';
-import { dirname, isAbsolute, relative } from 'node:path';
-import { firstAnswerOf } from '@ValenceServer/library/firstAnswerOf';
-import { createVersionChoices } from './createVersionChoices';
-import { createPatternRenames } from '@ValenceServer/rename/createPatternRenames';
-import { underAnyOf } from '@ValenceServer/library/underAnyOf';
-import { hasSomethingStillThere } from '@ValenceServer/visibility/hasSomethingStillThere';
-import { isStillThere } from '@ValenceServer/visibility/isStillThere';
-import { isEpisodicKind } from '@ValenceContracts/functions/isEpisodicKind';
-import { describeFailure } from '@ValenceServer/logging/describeFailure';
-import { verbatimMessage } from '@ValenceI18n/verbatimMessage';
-import { type Message, MessageSchema } from '@ValenceI18n/MessageSchema';
-import { toMessage } from '@ValenceI18n/toMessage';
-import { readStoredCertifications } from '@ValenceServer/library/readStoredCertifications';
-import { askForLibraryWork } from '@ValenceServer/library/askForLibraryWork';
-import { artworkRevisionOf } from '@ValenceServer/library/artworkRevisionOf';
-import { SUMMARY_COLUMNS } from '@ValenceServer/library/SUMMARY_COLUMNS';
-import { summaryOfRow } from '@ValenceServer/library/summaryOfRow';
-import type { ArtworkAddressOf } from '@ValenceServer/images/ArtworkAddressOf';
-import { createArtworkChoices } from '@ValenceServer/library/createArtworkChoices';
-import { createTitleEditStore } from '@ValenceServer/metadata/createTitleEditStore';
-import { overlayShowEdits } from '@ValenceServer/metadata/overlayShowEdits';
-import { jobBehindTheKey } from '@ValenceServer/library/jobBehindTheKey';
-import { keepKidsFromLibrary } from '@ValenceServer/profiles/limits/keepKidsFromLibrary';
-import { randomUUID } from 'node:crypto';
-import { rm, stat } from 'node:fs/promises';
-import { stacksIn } from './placement/stacksIn';
-import { isMediaFile } from './isMediaFile';
-import { isUnderAny } from './isUnderAny';
-import { z } from 'zod';
+import { searchCopyOf } from "#dialect/searchCopyOf";
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
+import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
+import { copyHoldsEveryWord } from "@ValenceServer/library/copyHoldsEveryWord";
+import { nearestNames } from "@ValenceCore/functions/nearestNames";
+import { copyHoldsWords } from "@ValenceServer/library/copyHoldsWords";
+import { answersSearch } from "@ValenceServer/library/answersSearch";
+import { mayBecomeKind } from "@ValenceContracts/functions/mayBecomeKind";
+import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
+import { dirname, isAbsolute, relative } from "node:path";
+import { firstAnswerOf } from "@ValenceServer/library/firstAnswerOf";
+import { createVersionChoices } from "./createVersionChoices";
+import { createPatternRenames } from "@ValenceServer/rename/createPatternRenames";
+import { underAnyOf } from "@ValenceServer/library/underAnyOf";
+import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import { describeFailure } from "@ValenceServer/logging/describeFailure";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
+import { type Message, MessageSchema } from "@ValenceI18n/MessageSchema";
+import { toMessage } from "@ValenceI18n/toMessage";
+import { readStoredCertifications } from "@ValenceServer/library/readStoredCertifications";
+import { askForLibraryWork } from "@ValenceServer/library/askForLibraryWork";
+import { artworkRevisionOf } from "@ValenceServer/library/artworkRevisionOf";
+import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
+import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";
+import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
+import { createArtworkChoices } from "@ValenceServer/library/createArtworkChoices";
+import { createTitleEditStore } from "@ValenceServer/metadata/createTitleEditStore";
+import { overlayShowEdits } from "@ValenceServer/metadata/overlayShowEdits";
+import { jobBehindTheKey } from "@ValenceServer/library/jobBehindTheKey";
+import { keepKidsFromLibrary } from "@ValenceServer/profiles/limits/keepKidsFromLibrary";
+import { randomUUID } from "node:crypto";
+import { rm, stat } from "node:fs/promises";
+import { stacksIn } from "./placement/stacksIn";
+import { isMediaFile } from "./isMediaFile";
+import { isUnderAny } from "./isUnderAny";
+import { z } from "zod";
 import {
   and,
   asc,
@@ -51,24 +51,24 @@ import {
   ne,
   or,
   sql,
-} from 'drizzle-orm';
-import type { Column, SQL } from 'drizzle-orm';
-import { truth } from '@ValenceDatabase/truth';
-import { countAffected } from '@ValenceDatabase/countAffected';
-import { floorDivided } from '@ValenceDatabase/floorDivided';
-import { insertUnlessPresent } from '@ValenceDatabase/insertUnlessPresent';
-import { jsonContains } from '@ValenceDatabase/jsonContains';
-import { isForAnOccasion } from '@ValenceServer/library/isForAnOccasion';
-import { OCCASIONS } from '@ValenceContracts/constants/OCCASIONS';
-import { adviceFor } from '@ValenceServer/library/adviceFor';
-import { audioTracksWanted } from '@ValenceServer/library/audioTracksWanted';
-import { audioFacetsOf } from '@ValenceServer/library/audioFacetsOf';
-import { likeLiterally } from '@ValenceDatabase/likeLiterally';
-import { jsonObjectElements } from '@ValenceDatabase/jsonObjectElements';
-import { jsonTextElements } from '@ValenceDatabase/jsonTextElements';
-import { nullsLast } from '@ValenceDatabase/nullsLast';
-import { firstOfEachShow } from '@ValenceServer/library/firstOfEachShow';
-import { upsert } from '@ValenceDatabase/upsert';
+} from "drizzle-orm";
+import type { Column, SQL } from "drizzle-orm";
+import { truth } from "@ValenceDatabase/truth";
+import { countAffected } from "@ValenceDatabase/countAffected";
+import { floorDivided } from "@ValenceDatabase/floorDivided";
+import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
+import { jsonContains } from "@ValenceDatabase/jsonContains";
+import { isForAnOccasion } from "@ValenceServer/library/isForAnOccasion";
+import { OCCASIONS } from "@ValenceContracts/constants/OCCASIONS";
+import { adviceFor } from "@ValenceServer/library/adviceFor";
+import { audioTracksWanted } from "@ValenceServer/library/audioTracksWanted";
+import { audioFacetsOf } from "@ValenceServer/library/audioFacetsOf";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
+import { jsonObjectElements } from "@ValenceDatabase/jsonObjectElements";
+import { jsonTextElements } from "@ValenceDatabase/jsonTextElements";
+import { nullsLast } from "@ValenceDatabase/nullsLast";
+import { firstOfEachShow } from "@ValenceServer/library/firstOfEachShow";
+import { upsert } from "@ValenceDatabase/upsert";
 import {
   ageCeiling,
   ageException,
@@ -90,104 +90,104 @@ import {
   extraChoice,
   jobRunIssue,
   musicArtist,
-} from '#dialect/Schema';
+} from "#dialect/Schema";
 import {
   LibraryKindSchema,
   MediaDetailSchema,
   MediaSummarySchema,
-} from '@ValenceContracts/schemas/Library';
-import { AudioStreamSchema } from '@ValenceContracts/schemas/MediaItem';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
+} from "@ValenceContracts/schemas/Library";
+import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import {
   createMediaStore,
   listOutstandingFor,
   markJobComplete,
   clearJobCompletion,
   clearJobCompletions,
-} from './createMediaStore';
-import { previewRequestFor } from './previewRequestFor';
-import { fetchLogos } from './fetchLogos';
-import { scanLibrary } from './scanLibrary';
-import { marksFromProbe } from '@ValenceServer/books/marksFromProbe';
-import { scanBookLibrary } from '@ValenceServer/books/scanBookLibrary';
-import type { PreviewQuality } from '@ValenceContracts/schemas/PreviewQuality';
-import type { BookStore } from '@ValenceServer/books/scanBookLibrary';
-import { scanMusicLibrary } from '@ValenceServer/music/scanMusicLibrary';
-import { yourStars } from '@ValenceServer/library/yourStars';
-import { isNotATrack } from '@ValenceServer/music/isNotATrack';
+} from "./createMediaStore";
+import { previewRequestFor } from "./previewRequestFor";
+import { fetchLogos } from "./fetchLogos";
+import { scanLibrary } from "./scanLibrary";
+import { marksFromProbe } from "@ValenceServer/books/marksFromProbe";
+import { scanBookLibrary } from "@ValenceServer/books/scanBookLibrary";
+import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
+import type { BookStore } from "@ValenceServer/books/scanBookLibrary";
+import { scanMusicLibrary } from "@ValenceServer/music/scanMusicLibrary";
+import { yourStars } from "@ValenceServer/library/yourStars";
+import { isNotATrack } from "@ValenceServer/music/isNotATrack";
 import type {
   MusicArtwork,
   MusicFileSystem,
   MusicStore,
-} from '@ValenceServer/music/scanMusicLibrary';
-import { readEveryEpisode } from '@ValenceServer/library/readEveryEpisode';
-import { groupIntoShows, buildShowDetail } from './groupIntoShows';
-import { episodeEntryId } from '@ValenceServer/calendar/episodeEntryId';
-import { catalogueTitleKey } from '@ValenceServer/calendar/catalogueTitleKey';
-import { createAnswerKeeper } from '@ValenceServer/sources/createAnswerKeeper';
-import { troubleWatch } from '@ValenceServer/sources/troubleWatch';
-import { resolveAiringSeason, resolveNextEpisode, resolveSeriesShape } from './MetadataProvider';
-import { isSeasonHeld } from './isSeasonHeld';
-import { seasonSourcesOfFile } from './seasonSourcesOfFile';
-import { folderOfSeriesKey } from './folderOfSeriesKey';
-import { nextEpisodeOf } from '@ValenceServer/library/nextEpisodeOf';
-import { regeneratePreviews } from './regeneratePreviews';
-import { generateTrickplay } from './generateTrickplay';
-import { rebuildItemArtefacts } from './rebuildItemArtefacts';
-import { moveMediaFile } from '@ValenceServer/library/moveMediaFile';
-import { deleteMediaFile } from '@ValenceServer/library/deleteMediaFile';
-import { keptCopiesOf } from '@ValenceServer/library/keptCopiesOf';
-import type { MediaFileDeletion } from '@ValenceServer/library/deleteMediaFile';
-import { clearLibraryParts } from './clearLibraryParts';
-import { createClearableLibrary } from './createClearableLibrary';
-import { readsAgainAfterClearing } from '@ValenceCore/functions/readsAgainAfterClearing';
-import { LIBRARY_PARTS_BY_KIND } from '@ValenceContracts/schemas/LibraryPart';
-import type { LibraryPart } from '@ValenceContracts/schemas/LibraryPart';
-import { toIso } from '@ValenceCore/functions/toIso';
+} from "@ValenceServer/music/scanMusicLibrary";
+import { readEveryEpisode } from "@ValenceServer/library/readEveryEpisode";
+import { groupIntoShows, buildShowDetail } from "./groupIntoShows";
+import { episodeEntryId } from "@ValenceServer/calendar/episodeEntryId";
+import { catalogueTitleKey } from "@ValenceServer/calendar/catalogueTitleKey";
+import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import { resolveAiringSeason, resolveNextEpisode, resolveSeriesShape } from "./MetadataProvider";
+import { isSeasonHeld } from "./isSeasonHeld";
+import { seasonSourcesOfFile } from "./seasonSourcesOfFile";
+import { folderOfSeriesKey } from "./folderOfSeriesKey";
+import { nextEpisodeOf } from "@ValenceServer/library/nextEpisodeOf";
+import { regeneratePreviews } from "./regeneratePreviews";
+import { generateTrickplay } from "./generateTrickplay";
+import { rebuildItemArtefacts } from "./rebuildItemArtefacts";
+import { moveMediaFile } from "@ValenceServer/library/moveMediaFile";
+import { deleteMediaFile } from "@ValenceServer/library/deleteMediaFile";
+import { keptCopiesOf } from "@ValenceServer/library/keptCopiesOf";
+import type { MediaFileDeletion } from "@ValenceServer/library/deleteMediaFile";
+import { clearLibraryParts } from "./clearLibraryParts";
+import { createClearableLibrary } from "./createClearableLibrary";
+import { readsAgainAfterClearing } from "@ValenceCore/functions/readsAgainAfterClearing";
+import { LIBRARY_PARTS_BY_KIND } from "@ValenceContracts/schemas/LibraryPart";
+import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
+import { toIso } from "@ValenceCore/functions/toIso";
 import {
   TRICKPLAY_INTERVAL_SECONDS,
   TRICKPLAY_TILE_WIDTH,
   TRICKPLAY_COLUMNS,
   TRICKPLAY_ROWS,
-} from '@ValenceServer/playback/PlaybackService';
-import type { AnyValenceDatabase } from '#dialect/AnyValenceDatabase';
+} from "@ValenceServer/playback/PlaybackService";
+import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   Library,
   MediaDetail,
   MediaSummary,
   PreviewMoment,
   ScanResult,
-} from '@ValenceContracts/schemas/Library';
-import type { AudioStream } from '@ValenceContracts/schemas/MediaItem';
-import type { MediaFileSystem, ScanPhase, ScannedItem } from './scanLibrary';
+} from "@ValenceContracts/schemas/Library";
+import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
+import type { MediaFileSystem, ScanPhase, ScannedItem } from "./scanLibrary";
 import type {
   AiringSeason,
   CatalogueDescription,
   MetadataProvider,
   SeriesShape,
-} from './MetadataProvider';
-import { LINKED_SCHEME } from '@ValenceServer/linking/catalogue/LINKED_SCHEME';
-import type { CatalogueArtwork } from '@ValenceServer/calendar/CatalogueArtwork';
-import type { CatalogueTitleRef } from '@ValenceServer/calendar/CatalogueTitleRef';
-import type { NextEpisode } from '@ValenceServer/library/nextEpisodeOf';
-import type { ShowDetail, ShowSummary, UpNext } from '@ValenceContracts/schemas/Show';
-import { NextEpisodeSchema } from '@ValenceContracts/schemas/Show';
-import type { DiskAnswers } from '@ValenceServer/sources/createDiskAnswers';
-import { answersUnder } from '@ValenceServer/sources/answersUnder';
-import { AiringSeasonSchema } from '@ValenceServer/library/AiringSeasonSchema';
-import { isWorthResuming } from '@ValenceContracts/schemas/WatchProgress';
-import { nextEpisode } from '@ValenceCore/functions/nextEpisode';
-import type { Transcoder } from '@ValenceServer/transcoder/TranscoderClient';
-import type { Viewer } from '@ValenceServer/visibility/Viewer';
-import { librariesVisibleToViewer } from '@ValenceServer/visibility/librariesVisibleToViewer';
-import { reachableByViewer } from '@ValenceServer/visibility/reachableByViewer';
-import { visibleToViewer } from '@ValenceServer/visibility/visibleToViewer';
+} from "./MetadataProvider";
+import { LINKED_SCHEME } from "@ValenceServer/linking/catalogue/LINKED_SCHEME";
+import type { CatalogueArtwork } from "@ValenceServer/calendar/CatalogueArtwork";
+import type { CatalogueTitleRef } from "@ValenceServer/calendar/CatalogueTitleRef";
+import type { NextEpisode } from "@ValenceServer/library/nextEpisodeOf";
+import type { ShowDetail, ShowSummary, UpNext } from "@ValenceContracts/schemas/Show";
+import { NextEpisodeSchema } from "@ValenceContracts/schemas/Show";
+import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
+import { answersUnder } from "@ValenceServer/sources/answersUnder";
+import { AiringSeasonSchema } from "@ValenceServer/library/AiringSeasonSchema";
+import { isWorthResuming } from "@ValenceContracts/schemas/WatchProgress";
+import { nextEpisode } from "@ValenceCore/functions/nextEpisode";
+import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
+import type { Viewer } from "@ValenceServer/visibility/Viewer";
+import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
+import { reachableByViewer } from "@ValenceServer/visibility/reachableByViewer";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
 import type {
   AgeExceptionEntry,
   LibraryService,
   ListItemsOptions,
   SeriesDeletion,
-} from './LibraryService';
+} from "./LibraryService";
 import {
   SCAN_LIBRARY_JOB,
   READ_AGAIN_JOB,
@@ -197,12 +197,12 @@ import {
   DETECT_SEGMENTS_JOB,
   CLEAR_LIBRARY_PARTS_JOB,
   CLEANUP_ARTEFACT_CACHE_JOB,
-} from '@ValenceServer/jobs/JobQueue';
-import type { JobQueue } from '@ValenceServer/jobs/JobQueue';
-import { filesAtOnce } from '@ValenceServer/library/filesAtOnce';
-import { keptOnHome } from '@ValenceServer/home/keptOnHome';
-import type { HomePreferences } from '@ValenceContracts/schemas/HomePreferences';
-import { reasonOfMediaServiceFailure } from '@ValenceServer/transcoder/reasonOfMediaServiceFailure';
+} from "@ValenceServer/jobs/JobQueue";
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
+import { filesAtOnce } from "@ValenceServer/library/filesAtOnce";
+import { keptOnHome } from "@ValenceServer/home/keptOnHome";
+import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
+import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 const DECADE = 10;
 
@@ -235,7 +235,7 @@ type CreateDatabaseLibraryServiceOptions = {
   music?: {
     store: MusicStore;
     artwork: MusicArtwork;
-    files: Omit<MusicFileSystem, 'listFiles'>;
+    files: Omit<MusicFileSystem, "listFiles">;
   };
   onProblem?: (path: string, reason: Message) => void;
   onArrived?: (libraryId: string, item: ScannedItem) => void;
@@ -301,12 +301,12 @@ const byName = (meets: (copy: Column) => SQL | undefined) =>
  * @returns The condition to add to the query.
  */
 const matchesSearch = (search: string, isListedAsShow: boolean) =>
-  searchFormsOf(search).joined === ''
+  searchFormsOf(search).joined === ""
     ? answersSearch(search, { copies: [], shown: [mediaItem.title, mediaItem.seriesTitle] })
     : or(
         byName((copy) => answersSearch(search, { copies: [copy], shown: [] })),
-        copyHoldsWords(mediaItem.searchTitle, search, isListedAsShow ? 'whole' : 'started'),
-        copyHoldsWords(mediaItem.searchCast, search, 'whole'),
+        copyHoldsWords(mediaItem.searchTitle, search, isListedAsShow ? "whole" : "started"),
+        copyHoldsWords(mediaItem.searchCast, search, "whole"),
       );
 
 /**
@@ -318,9 +318,9 @@ const matchesSearch = (search: string, isListedAsShow: boolean) =>
  * @returns The condition to add to the query.
  */
 const describesSearch = (search: string) =>
-  searchFormsOf(search).joined === ''
+  searchFormsOf(search).joined === ""
     ? answersSearch(search, { copies: [], shown: [mediaItem.overview, mediaItem.tagline] })
-    : copyHoldsWords(mediaItem.searchDetails, search, 'whole');
+    : copyHoldsWords(mediaItem.searchDetails, search, "whole");
 
 type ReadAgainOutcome = {
   mediaIds: string[];
@@ -338,7 +338,7 @@ type DatabaseLibraryService = LibraryService & {
   runScanFolder: (libraryId: string, folder: string, jobId?: string) => Promise<ScanResult | null>;
   findByCatalogueId: (
     libraryId: string,
-    kind: 'film' | 'series',
+    kind: "film" | "series",
     externalId: string,
   ) => Promise<string | null>;
   runRegeneratePreviews: (
@@ -377,7 +377,7 @@ const UP_NEXT_LOOKS_BACK_MS = 365 * 24 * 60 * 60 * 1000;
 const searchRank = (search: string) => {
   const typed = searchFormsOf(search);
 
-  if (typed.joined === '') {
+  if (typed.joined === "") {
     const name = sql`coalesce(${mediaItem.seriesTitle}, ${mediaItem.title})`;
 
     return sql<number>`case
@@ -398,7 +398,7 @@ const searchRank = (search: string) => {
     when ${named((form) => ` ${form}`)} then 2
     when ${named((form) => form)} then 3
     when ${byName((copy) => copyHoldsEveryWord(copy, search))} then 4
-    when ${copyHoldsWords(mediaItem.searchTitle, search, 'started')} then 5
+    when ${copyHoldsWords(mediaItem.searchTitle, search, "started")} then 5
     else 6
   end`;
 };
@@ -412,13 +412,13 @@ const searchRank = (search: string) => {
  * @returns The ordering, as the clauses to apply in turn.
  */
 const standingFor = (options: ListItemsOptions) =>
-  options.search === undefined || options.search.trim() === ''
+  options.search === undefined || options.search.trim() === ""
     ? orderingFor(options)
     : [
         asc(searchRank(options.search)),
         asc(sql`case when ${mediaItem.seasonNumber} = 0 then 1 else 0 end`),
-        nullsLast(mediaItem.seasonNumber, 'asc'),
-        nullsLast(mediaItem.episodeNumber, 'asc'),
+        nullsLast(mediaItem.seasonNumber, "asc"),
+        nullsLast(mediaItem.episodeNumber, "asc"),
         asc(mediaItem.id),
       ];
 
@@ -435,24 +435,24 @@ const standingFor = (options: ListItemsOptions) =>
 const orderingFor = (options: ListItemsOptions) => {
   const byTitle = asc(sql`coalesce(${mediaItem.sortTitle}, ${mediaItem.title})`);
 
-  if (options.search !== undefined && options.search.trim() !== '') {
+  if (options.search !== undefined && options.search.trim() !== "") {
     return [
       asc(searchRank(options.search)),
-      nullsLast(mediaItem.rating, 'desc'),
+      nullsLast(mediaItem.rating, "desc"),
       byTitle,
       asc(mediaItem.id),
     ];
   }
 
-  if (options.order === 'yourRating' && options.profileId !== undefined) {
-    return [nullsLast(yourStars(options.profileId), 'desc'), byTitle, asc(mediaItem.id)];
+  if (options.order === "yourRating" && options.profileId !== undefined) {
+    return [nullsLast(yourStars(options.profileId), "desc"), byTitle, asc(mediaItem.id)];
   }
 
-  if (options.order === 'rated') {
-    return [nullsLast(mediaItem.rating, 'desc'), byTitle, asc(mediaItem.id)];
+  if (options.order === "rated") {
+    return [nullsLast(mediaItem.rating, "desc"), byTitle, asc(mediaItem.id)];
   }
 
-  return [options.order === 'newest' ? desc(mediaItem.addedAt) : byTitle, asc(mediaItem.id)];
+  return [options.order === "newest" ? desc(mediaItem.addedAt) : byTitle, asc(mediaItem.id)];
 };
 
 const FOLDERS_ASKED_AT_ONCE = 200;
@@ -480,9 +480,9 @@ const createDatabaseLibraryService = ({
   artworkUploads,
   music,
   atOnce = 1,
-  previewQuality = (): Promise<PreviewQuality> => Promise.resolve('high'),
+  previewQuality = (): Promise<PreviewQuality> => Promise.resolve("high"),
   usesKeyframeThumbnails = () => Promise.resolve(false),
-  certificationRegion = (): Promise<string> => Promise.resolve('GB'),
+  certificationRegion = (): Promise<string> => Promise.resolve("GB"),
   onProblem,
   onArrived,
   onDeparted,
@@ -542,7 +542,7 @@ const createDatabaseLibraryService = ({
       ? {}
       : {
           stored: {
-            answers: answersUnder('next-episode', keptAnswers),
+            answers: answersUnder("next-episode", keptAnswers),
             schema: NextEpisodeSchema.nullable(),
             livesForMs: SERIES_SHAPE_LIVES_FOR_MS,
           },
@@ -620,7 +620,7 @@ const createDatabaseLibraryService = ({
       ? {}
       : {
           stored: {
-            answers: answersUnder('airing-season', keptAnswers),
+            answers: answersUnder("airing-season", keptAnswers),
             schema: AiringSeasonSchema.nullable(),
             livesForMs: SERIES_SHAPE_LIVES_FOR_MS,
           },
@@ -659,7 +659,7 @@ const createDatabaseLibraryService = ({
     const externalId = row?.externalId ?? null;
     const order = row?.episodeOrder ?? null;
 
-    if (externalId === null || externalId === '') {
+    if (externalId === null || externalId === "") {
       return null;
     }
 
@@ -672,7 +672,7 @@ const createDatabaseLibraryService = ({
       ),
     ];
 
-    return shapes.keep(asked.length === 0 ? externalId : `${externalId}?${asked.join('&')}`, () =>
+    return shapes.keep(asked.length === 0 ? externalId : `${externalId}?${asked.join("&")}`, () =>
       resolveSeriesShape(
         providers ?? [],
         externalId,
@@ -816,7 +816,7 @@ const createDatabaseLibraryService = ({
     to: PreviewMoment | null,
   ): Promise<void> => {
     const quality = await previewQuality();
-    const chosenAccel = (await forcedAccel?.()) ?? '';
+    const chosenAccel = (await forcedAccel?.()) ?? "";
     const requestWith = (moment: PreviewMoment | null) =>
       previewRequestFor(
         { ...subject, previewMoment: moment },
@@ -836,7 +836,7 @@ const createDatabaseLibraryService = ({
     await transcoder
       .requestPreview({
         ...requestWith(to),
-        ...(chosenAccel === '' ? {} : { hardwareAccel: chosenAccel }),
+        ...(chosenAccel === "" ? {} : { hardwareAccel: chosenAccel }),
         wait: false,
       })
       .catch((error: Error) => {
@@ -873,7 +873,7 @@ const createDatabaseLibraryService = ({
       return null;
     }
 
-    if (row.seriesTitle === null || row.seriesTitle === '') {
+    if (row.seriesTitle === null || row.seriesTitle === "") {
       return { libraryId: row.libraryId, paths: [row.path] };
     }
 
@@ -921,7 +921,7 @@ const createDatabaseLibraryService = ({
     const library = await findLibrary(libraryId);
     const folders = new Set(paths.map((path) => dirname(path)));
 
-    if (library?.kind === 'music') {
+    if (library?.kind === "music") {
       for (const folder of folders) {
         await scanMusic({ id: libraryId, path: folder }, true, undefined, true);
       }
@@ -929,7 +929,7 @@ const createDatabaseLibraryService = ({
       return;
     }
 
-    if (library !== null && (library.kind === 'books' || library.kind === 'audiobooks')) {
+    if (library !== null && (library.kind === "books" || library.kind === "audiobooks")) {
       for (const folder of folders) {
         await scanBooks(library, true, undefined, folder);
       }
@@ -980,7 +980,7 @@ const createDatabaseLibraryService = ({
       libraryId,
       metadataLanguage: found.metadataLanguage ?? null,
       usesOriginalTitle: found.usesOriginalTitle,
-      kind: found.kind === 'anime' ? 'anime' : found.kind === 'shows' ? 'shows' : 'movies',
+      kind: found.kind === "anime" ? "anime" : found.kind === "shows" ? "shows" : "movies",
       root: found.path,
       files: {
         listFiles: () => Promise.resolve({ files: rows, unreadable: [] }),
@@ -1006,7 +1006,7 @@ const createDatabaseLibraryService = ({
         libraryId,
         metadataLanguage: found.metadataLanguage ?? null,
         usesOriginalTitle: found.usesOriginalTitle,
-        kind: found.kind === 'anime' ? 'anime' : found.kind === 'shows' ? 'shows' : 'movies',
+        kind: found.kind === "anime" ? "anime" : found.kind === "shows" ? "shows" : "movies",
         root: found.path,
         within: folder,
         files: filesFor(libraryId),
@@ -1069,7 +1069,7 @@ const createDatabaseLibraryService = ({
     >();
 
     for (const file of files) {
-      const key = `${file.seriesTitle === null ? 'movie' : 'tv'}:${file.externalId ?? ''}`;
+      const key = `${file.seriesTitle === null ? "movie" : "tv"}:${file.externalId ?? ""}`;
       const title = titles.get(key) ?? {
         externalId: file.externalId,
         isSeries: file.seriesTitle !== null,
@@ -1159,7 +1159,7 @@ const createDatabaseLibraryService = ({
    * @returns The items finished, or nothing.
    */
   const finishedBy = async (viewer: Viewer): Promise<ReadonlySet<string> | undefined> => {
-    if (viewer.kind !== 'account' || viewer.profileId === null) {
+    if (viewer.kind !== "account" || viewer.profileId === null) {
       return undefined;
     }
 
@@ -1192,7 +1192,7 @@ const createDatabaseLibraryService = ({
       .where(which);
 
     if (items.length === 0) {
-      return { kind: 'absent' };
+      return { kind: "absent" };
     }
 
     let files = 0;
@@ -1205,7 +1205,7 @@ const createDatabaseLibraryService = ({
       }
 
       const deletedPaths: string[] = [];
-      let refusal: Exclude<MediaFileDeletion, { kind: 'deleted' }> | null = null;
+      let refusal: Exclude<MediaFileDeletion, { kind: "deleted" }> | null = null;
 
       for (const item of items.filter((one) => one.libraryId === libraryId)) {
         const parts = await db
@@ -1221,7 +1221,7 @@ const createDatabaseLibraryService = ({
           later,
         );
 
-        if (deleted.kind !== 'deleted') {
+        if (deleted.kind !== "deleted") {
           refusal = deleted;
           break;
         }
@@ -1249,7 +1249,7 @@ const createDatabaseLibraryService = ({
 
     await jobs.enqueue(CLEANUP_ARTEFACT_CACHE_JOB, {}, CLEANUP_ARTEFACT_CACHE_JOB);
 
-    return { kind: 'deleted', files };
+    return { kind: "deleted", files };
   };
 
   /**
@@ -1289,7 +1289,7 @@ const createDatabaseLibraryService = ({
     const kept = libraries.filter(
       (one) =>
         (options.ids !== undefined || !one.isStreamed) &&
-        !(options.kind === 'films' && one.kind === 'shows'),
+        !(options.kind === "films" && one.kind === "shows"),
     );
     const read = libraries.map((one) => one.id);
 
@@ -1311,10 +1311,10 @@ const createDatabaseLibraryService = ({
       visibleToViewer(db, viewer, { includesStreamed: asksForStreamed }),
       ...(options.kind === undefined
         ? []
-        : options.kind === 'shows'
+        : options.kind === "shows"
           ? [isNotNull(mediaItem.seriesTitle)]
           : [isNull(mediaItem.seriesTitle)]),
-      ...(options.genre === undefined || options.genre === ''
+      ...(options.genre === undefined || options.genre === ""
         ? []
         : [jsonContains(mediaItem.genres, [options.genre])]),
       ...(options.genres === undefined || options.genres.length === 0
@@ -1412,7 +1412,7 @@ const createDatabaseLibraryService = ({
           .limit(1)
       ).length > 0;
 
-    const typed = options.search?.trim() ?? '';
+    const typed = options.search?.trim() ?? "";
 
     /**
      * Reads the page for a search nothing answers as it was typed: the names nearest to it, for
@@ -1442,10 +1442,10 @@ const createDatabaseLibraryService = ({
       ]);
     };
 
-    const answering = typed === '' ? undefined : matchesSearch(typed, options.showsOnce === true);
+    const answering = typed === "" ? undefined : matchesSearch(typed, options.showsOnce === true);
     const first = await pageOf(answering);
     const isNamed =
-      typed === '' || first.rows.length > 0 || (options.offset > 0 && (await hasAny(answering)));
+      typed === "" || first.rows.length > 0 || (options.offset > 0 && (await hasAny(answering)));
     const { rows, total } = isNamed ? first : await pageOfNearest();
     const region = isDetailed ? (await certificationRegion()).trim().toUpperCase() : null;
 
@@ -1488,7 +1488,7 @@ const createDatabaseLibraryService = ({
       libraryId: found.id,
       metadataLanguage: found.metadataLanguage ?? null,
       usesOriginalTitle: found.usesOriginalTitle ?? false,
-      kind: found.kind === 'anime' ? 'anime' : found.kind === 'shows' ? 'shows' : 'movies',
+      kind: found.kind === "anime" ? "anime" : found.kind === "shows" ? "shows" : "movies",
       root: found.path,
       files: filesFor(found.id),
       store,
@@ -1543,7 +1543,7 @@ const createDatabaseLibraryService = ({
       files: filesFor(found.id),
       store: books,
       force,
-      isListenedOnly: found.kind === 'audiobooks',
+      isListenedOnly: found.kind === "audiobooks",
       ...(within === undefined ? {} : { within }),
       readMarks: async (path, durationSeconds) =>
         marksFromProbe((await transcoder.probe(path)).chapters, durationSeconds),
@@ -1571,7 +1571,7 @@ const createDatabaseLibraryService = ({
         ? {}
         : {
             onProgress: (processed, total) =>
-              jobs.reportProgress(jobId, toMessage('server.jobs.phase.probing'), processed, total),
+              jobs.reportProgress(jobId, toMessage("server.jobs.phase.probing"), processed, total),
             isCancelled: () => jobs.isCancelled(jobId),
           }),
     });
@@ -1579,7 +1579,7 @@ const createDatabaseLibraryService = ({
     void nameChapters?.(found.id).catch(() =>
       onProblem?.(
         found.path,
-        toMessage('server.library.databaseLibraryService.itsChapterNamesCouldNotBe'),
+        toMessage("server.library.databaseLibraryService.itsChapterNamesCouldNotBe"),
       ),
     );
 
@@ -1617,7 +1617,7 @@ const createDatabaseLibraryService = ({
     return scanMusicLibrary({
       libraryId: found.id,
       root: found.path,
-      splitsArtistsOn: settings?.splitsArtistsOn ?? 'listed',
+      splitsArtistsOn: settings?.splitsArtistsOn ?? "listed",
       files: { ...music.files, listFiles: filesFor(found.id).listFiles },
       store: music.store,
       artwork: music.artwork,
@@ -1628,7 +1628,7 @@ const createDatabaseLibraryService = ({
         ? {}
         : {
             onProgress: (processed, total) =>
-              jobs.reportProgress(jobId, toMessage('server.jobs.phase.probing'), processed, total),
+              jobs.reportProgress(jobId, toMessage("server.jobs.phase.probing"), processed, total),
             isCancelled: () => jobs.isCancelled(jobId),
           }),
     });
@@ -1730,7 +1730,7 @@ const createDatabaseLibraryService = ({
     return shows.flatMap((show) => {
       const externalId = externalIds.get(show.coverMediaId) ?? null;
 
-      return externalId === null || externalId === '' ? [] : [{ show, externalId }];
+      return externalId === null || externalId === "" ? [] : [{ show, externalId }];
     });
   };
 
@@ -1811,7 +1811,7 @@ const createDatabaseLibraryService = ({
         const last = Math.max(row.episodeNumber, row.episodeNumberEnd ?? row.episodeNumber);
 
         return Array.from({ length: last - row.episodeNumber + 1 }, (_, offset) =>
-          heldKey(row.seriesId ?? '', row.seasonNumber ?? 0, (row.episodeNumber ?? 0) + offset),
+          heldKey(row.seriesId ?? "", row.seasonNumber ?? 0, (row.episodeNumber ?? 0) + offset),
         );
       }),
     );
@@ -1872,13 +1872,13 @@ const createDatabaseLibraryService = ({
       }
 
       try {
-        const described = await provider.describeTitle(externalId, 'movie');
+        const described = await provider.describeTitle(externalId, "movie");
 
         if (described !== null) {
           return described;
         }
       } catch {
-        troubleWatch.report({ source: provider.name, reason: 'faulty' });
+        troubleWatch.report({ source: provider.name, reason: "faulty" });
       }
     }
 
@@ -1903,7 +1903,7 @@ const createDatabaseLibraryService = ({
           found.logoUrl === null && provider.readLogoUrl !== undefined
             ? provider.readLogoUrl({
                 externalId: title.externalId,
-                isSeries: title.kind === 'tv',
+                isSeries: title.kind === "tv",
               })
             : Promise.resolve(null),
         ]);
@@ -1911,12 +1911,12 @@ const createDatabaseLibraryService = ({
         found.backdropUrl = found.backdropUrl ?? described?.backdropUrl ?? null;
         found.logoUrl = found.logoUrl ?? logo;
       } catch (error) {
-        troubleWatch.report({ source: provider.name, reason: 'faulty' });
+        troubleWatch.report({ source: provider.name, reason: "faulty" });
         onProblem?.(
           provider.name,
           error instanceof Error
             ? verbatimMessage(describeFailure(error))
-            : toMessage('server.library.metadataProvider.providerFailed'),
+            : toMessage("server.library.metadataProvider.providerFailed"),
         );
       }
     }
@@ -1958,7 +1958,7 @@ const createDatabaseLibraryService = ({
       const titlesIn = new Map(titles.map((total) => [total.libraryId, total]));
       const chaptersIn = new Map(chapters.map((total) => [total.libraryId, total]));
       const totalOf = (id: string, kind: string) =>
-        (kind === 'books' || kind === 'audiobooks' ? chaptersIn : titlesIn).get(id) ?? {
+        (kind === "books" || kind === "audiobooks" ? chaptersIn : titlesIn).get(id) ?? {
           itemCount: 0,
           sizeBytes: 0,
         };
@@ -2024,10 +2024,10 @@ const createDatabaseLibraryService = ({
         usesOriginalTitle: false,
         writesNfo: false,
         looksUpArtwork: true,
-        splitsArtistsOn: 'listed',
+        splitsArtistsOn: "listed",
         measuresLoudness: true,
-        coverShape: 'square',
-        higherProfileAsks: 'ask',
+        coverShape: "square",
+        higherProfileAsks: "ask",
         fulfilment: null,
       };
     },
@@ -2041,7 +2041,7 @@ const createDatabaseLibraryService = ({
 
       const becomes =
         input.kind === undefined ||
-        !mayBecomeKind(LibraryKindSchema.catch('movies').parse(before.kind), input.kind)
+        !mayBecomeKind(LibraryKindSchema.catch("movies").parse(before.kind), input.kind)
           ? null
           : input.kind;
 
@@ -2053,7 +2053,7 @@ const createDatabaseLibraryService = ({
             : {
                 kind: becomes,
                 flavour: null,
-                ...(becomes === 'anime' ? { requestFulfilment: null } : {}),
+                ...(becomes === "anime" ? { requestFulfilment: null } : {}),
               }),
           defaultAudioLanguage: input.defaultAudioLanguage,
           ...(input.filesAtOnce === undefined ? {} : { filesAtOnce: input.filesAtOnce }),
@@ -2152,7 +2152,7 @@ const createDatabaseLibraryService = ({
     },
 
     listFacets: async (viewer) => {
-      const genre = jsonTextElements(mediaItem.genres, 'genre');
+      const genre = jsonTextElements(mediaItem.genres, "genre");
       const genreRows = await db
         .select({ value: genre.value })
         .from(sql`${mediaItem}, ${genre.rows}`)
@@ -2195,18 +2195,18 @@ const createDatabaseLibraryService = ({
           ),
         );
 
-      const track = jsonObjectElements(mediaItem.audioStreams, 'track', {
-        language: 'text',
-        codec: 'text',
-        channels: 'integer',
-        isAtmos: 'boolean',
+      const track = jsonObjectElements(mediaItem.audioStreams, "track", {
+        language: "text",
+        codec: "text",
+        channels: "integer",
+        isAtmos: "boolean",
       });
       const trackRows = await db
         .select({
-          language: sql<string | null>`${track.field('language')}`,
-          codec: sql<string | null>`${track.field('codec')}`,
-          channels: sql<number | null>`${track.field('channels')}`.mapWith(Number),
-          isAtmos: truth(sql`${track.field('isAtmos')}`),
+          language: sql<string | null>`${track.field("language")}`,
+          codec: sql<string | null>`${track.field("codec")}`,
+          channels: sql<number | null>`${track.field("channels")}`.mapWith(Number),
+          isAtmos: truth(sql`${track.field("isAtmos")}`),
         })
         .from(sql`${mediaItem}, ${track.rows}`)
         .where(
@@ -2218,10 +2218,10 @@ const createDatabaseLibraryService = ({
           ),
         )
         .groupBy(
-          track.field('language'),
-          track.field('codec'),
-          track.field('channels'),
-          track.field('isAtmos'),
+          track.field("language"),
+          track.field("codec"),
+          track.field("channels"),
+          track.field("isAtmos"),
         );
 
       const occasions = await Promise.all(
@@ -2299,13 +2299,13 @@ const createDatabaseLibraryService = ({
       const found = await findLibrary(libraryId);
 
       if (found === null) {
-        return { kind: 'noLibrary' };
+        return { kind: "noLibrary" };
       }
 
-      const path = asked.path.replace(/[\\/]+$/u, '');
+      const path = asked.path.replace(/[\\/]+$/u, "");
 
       if (path === found.path || !isUnderAny(path, [found.path])) {
-        return { kind: 'outside' };
+        return { kind: "outside" };
       }
 
       const isFolder = await stat(path).then(
@@ -2321,7 +2321,7 @@ const createDatabaseLibraryService = ({
       });
 
       if (leftOut === null) {
-        return { kind: 'noLibrary' };
+        return { kind: "noLibrary" };
       }
 
       const queued = await askForLibraryWork(jobs, SCAN_LIBRARY_JOB, libraryId, {
@@ -2329,7 +2329,7 @@ const createDatabaseLibraryService = ({
         force: false,
       });
 
-      return { kind: 'left', leftOut, jobId: queued?.jobId ?? null };
+      return { kind: "left", leftOut, jobId: queued?.jobId ?? null };
     },
 
     bringBack: async (libraryId, leftOutId) => {
@@ -2358,8 +2358,8 @@ const createDatabaseLibraryService = ({
         await store.saveOverride({
           libraryId: paths.libraryId,
           path,
-          externalId: '',
-          externalKind: 'none',
+          externalId: "",
+          externalKind: "none",
           updatedBy: by,
         });
       }
@@ -2376,7 +2376,7 @@ const createDatabaseLibraryService = ({
         return null;
       }
 
-      if (mode === 'files') {
+      if (mode === "files") {
         await db
           .update(mediaItem)
           .set({ probeVersion: null })
@@ -2390,7 +2390,7 @@ const createDatabaseLibraryService = ({
         };
       }
 
-      if (mode === 'details') {
+      if (mode === "details") {
         const [held] = await db
           .select({ externalId: mediaItem.externalId, seriesTitle: mediaItem.seriesTitle })
           .from(mediaItem)
@@ -2405,10 +2405,10 @@ const createDatabaseLibraryService = ({
           const borrowed = (await seasonSourcesOfFile(db, mediaId))?.sources ?? [];
 
           for (const provider of providers ?? []) {
-            provider.forgetAnswersAbout?.(externalId, held.seriesTitle === null ? 'movie' : 'tv');
+            provider.forgetAnswersAbout?.(externalId, held.seriesTitle === null ? "movie" : "tv");
 
             for (const one of borrowed) {
-              provider.forgetAnswersAbout?.(one.externalId, 'tv');
+              provider.forgetAnswersAbout?.(one.externalId, "tv");
             }
           }
         }
@@ -2491,11 +2491,11 @@ const createDatabaseLibraryService = ({
       const subject = await previewSubjectOf(mediaId);
 
       if (subject === null) {
-        return { kind: 'absent' };
+        return { kind: "absent" };
       }
 
       if (moment.atSeconds >= subject.durationSeconds) {
-        return { kind: 'beyondTheEnd', durationSeconds: subject.durationSeconds };
+        return { kind: "beyondTheEnd", durationSeconds: subject.durationSeconds };
       }
 
       await store.savePreviewMoment({
@@ -2507,7 +2507,7 @@ const createDatabaseLibraryService = ({
       });
       await recutPreview(subject, subject.previewMoment, moment);
 
-      return { kind: 'set', moment };
+      return { kind: "set", moment };
     },
 
     clearPreviewMoment: async (mediaId) => {
@@ -2548,7 +2548,7 @@ const createDatabaseLibraryService = ({
 
     itemsForShare: async (scope) => {
       const where =
-        scope.kind === 'item'
+        scope.kind === "item"
           ? scope.mediaId === null
             ? null
             : eq(mediaItem.id, scope.mediaId)
@@ -2575,28 +2575,28 @@ const createDatabaseLibraryService = ({
     },
 
     findPeople: async (viewer, search, limit) => {
-      const member = jsonObjectElements(mediaItem.castMembers, 'member', {
-        personId: 'integer',
-        name: 'text',
-        imageUrl: 'text',
+      const member = jsonObjectElements(mediaItem.castMembers, "member", {
+        personId: "integer",
+        name: "text",
+        imageUrl: "text",
       });
       const credited = db
         .select({
-          personId: sql<number>`${member.field('personId')}`.as('personId'),
-          name: sql<string>`${member.field('name')}`.as('name'),
-          imageUrl: sql<string | null>`max(${member.field('imageUrl')})`.as('imageUrl'),
+          personId: sql<number>`${member.field("personId")}`.as("personId"),
+          name: sql<string>`${member.field("name")}`.as("name"),
+          imageUrl: sql<string | null>`max(${member.field("imageUrl")})`.as("imageUrl"),
           titleCount:
             sql<number>`count(distinct coalesce(${mediaItem.seriesId}, ${mediaItem.id}))`.as(
-              'titleCount',
+              "titleCount",
             ),
         })
         .from(sql`${mediaItem}, ${member.rows}`)
         .where(
           and(
-            sql`${member.field('personId')} > 0`,
+            sql`${member.field("personId")} > 0`,
             answersSearch(search, {
               copies: [mediaItem.searchCast],
-              shown: [member.field('name')],
+              shown: [member.field("name")],
             }),
             isNull(mediaItem.extraKind),
             isNull(mediaItem.parentId),
@@ -2604,8 +2604,8 @@ const createDatabaseLibraryService = ({
             visibleToViewer(db, viewer),
           ),
         )
-        .groupBy(member.field('personId'), member.field('name'))
-        .as('credited');
+        .groupBy(member.field("personId"), member.field("name"))
+        .as("credited");
       const titles = sql<number>`sum(${credited.titleCount})`;
       const name = sql<string>`max(${credited.name})`;
 
@@ -2756,12 +2756,12 @@ const createDatabaseLibraryService = ({
       );
 
       return rows.flatMap((row): AgeExceptionEntry[] => {
-        const effect = row.effect === 'deny' ? ('deny' as const) : ('allow' as const);
+        const effect = row.effect === "deny" ? ("deny" as const) : ("allow" as const);
 
         if (row.mediaItemId !== null && row.itemTitle !== null) {
           return [
             {
-              kind: 'item' as const,
+              kind: "item" as const,
               subjectId: row.mediaItemId,
               title: row.itemTitle,
               effect,
@@ -2773,7 +2773,7 @@ const createDatabaseLibraryService = ({
         if (row.seriesId !== null && row.seriesTitle !== null) {
           return [
             {
-              kind: 'series' as const,
+              kind: "series" as const,
               subjectId: row.seriesId,
               title: row.seriesTitle,
               effect,
@@ -2788,7 +2788,7 @@ const createDatabaseLibraryService = ({
 
     setException: async (accountId, subject, effect, grantedBy) => {
       const exists =
-        subject.kind === 'item'
+        subject.kind === "item"
           ? (
               await db
                 .select({ id: mediaItem.id })
@@ -2813,20 +2813,20 @@ const createDatabaseLibraryService = ({
           {
             id: randomUUID(),
             userId: accountId,
-            mediaItemId: subject.kind === 'item' ? subject.subjectId : null,
-            seriesId: subject.kind === 'series' ? subject.subjectId : null,
+            mediaItemId: subject.kind === "item" ? subject.subjectId : null,
+            seriesId: subject.kind === "series" ? subject.subjectId : null,
             effect,
             grantedBy,
             grantedAt: new Date(),
           },
         ],
         target:
-          subject.kind === 'item'
+          subject.kind === "item"
             ? [ageException.userId, ageException.mediaItemId]
             : [ageException.userId, ageException.seriesId],
         set: { effect, grantedBy, grantedAt: new Date() },
         targetWhere:
-          subject.kind === 'item'
+          subject.kind === "item"
             ? isNotNull(ageException.mediaItemId)
             : isNotNull(ageException.seriesId),
       });
@@ -2839,14 +2839,14 @@ const createDatabaseLibraryService = ({
         .select({ userId: ageException.userId, effect: ageException.effect })
         .from(ageException)
         .where(
-          subject.kind === 'item'
+          subject.kind === "item"
             ? eq(ageException.mediaItemId, subject.subjectId)
             : eq(ageException.seriesId, subject.subjectId),
         );
 
       return rows.map((row) => ({
         accountId: row.userId,
-        effect: row.effect === 'deny' ? ('deny' as const) : ('allow' as const),
+        effect: row.effect === "deny" ? ("deny" as const) : ("allow" as const),
       }));
     },
 
@@ -2856,7 +2856,7 @@ const createDatabaseLibraryService = ({
         .where(
           and(
             eq(ageException.userId, accountId),
-            subject.kind === 'item'
+            subject.kind === "item"
               ? eq(ageException.mediaItemId, subject.subjectId)
               : eq(ageException.seriesId, subject.subjectId),
           ),
@@ -2990,7 +2990,7 @@ const createDatabaseLibraryService = ({
               : own.cast.map((member) => ({
                   personId: member.personId,
                   name: member.name,
-                  role: member.role ?? '',
+                  role: member.role ?? "",
                   imageUrl: member.photoUrl,
                 })),
           rating: own?.rating ?? row.rating,
@@ -3088,9 +3088,9 @@ const createDatabaseLibraryService = ({
         await db
           .select({ find: wordRule.find, replace: wordRule.replace })
           .from(wordRule)
-          .where(and(eq(wordRule.libraryId, libraryId), eq(wordRule.field, 'genres')))
+          .where(and(eq(wordRule.libraryId, libraryId), eq(wordRule.field, "genres")))
           .orderBy(asc(wordRule.setAt))
-      ).map((rule) => ({ field: 'genres' as const, ...rule })),
+      ).map((rule) => ({ field: "genres" as const, ...rule })),
 
     saveWordRules: async (libraryId, rules) => {
       await db.transaction(async (tx) => {
@@ -3179,19 +3179,19 @@ const createDatabaseLibraryService = ({
         const [shape, described] = await Promise.all([
           resolveSeriesShape(providers ?? [], source.externalId),
           firstAnswerOf(providers ?? [], (provider) =>
-            provider.describeTitle?.(source.externalId, 'tv'),
+            provider.describeTitle?.(source.externalId, "tv"),
           ),
         ]);
 
         if (shape === null) {
-          return 'catalogueUnavailable';
+          return "catalogueUnavailable";
         }
 
         if (
           described === null ||
           !shape.seasons.some((one) => one.seasonNumber === source.externalSeason)
         ) {
-          return 'noSuchSeason';
+          return "noSuchSeason";
         }
 
         const chosen = {
@@ -3313,7 +3313,7 @@ const createDatabaseLibraryService = ({
         return null;
       }
 
-      return (kind === 'poster' ? row.poster : kind === 'logo' ? row.logo : row.backdrop) ?? null;
+      return (kind === "poster" ? row.poster : kind === "logo" ? row.logo : row.backdrop) ?? null;
     },
 
     scan: async (libraryId, force = false, run) => {
@@ -3376,7 +3376,7 @@ const createDatabaseLibraryService = ({
     deleteMedia: async (mediaId) => {
       const deleted = await deleteFilesWhere(eq(mediaItem.id, mediaId));
 
-      return deleted.kind === 'deleted' ? { kind: 'deleted' } : deleted;
+      return deleted.kind === "deleted" ? { kind: "deleted" } : deleted;
     },
 
     deleteSeries: (seriesId) => deleteFilesWhere(eq(mediaItem.seriesId, seriesId)),
@@ -3384,8 +3384,8 @@ const createDatabaseLibraryService = ({
     moveMedia: async (mediaIds, toLibraryId) => {
       const target = await findLibrary(toLibraryId);
 
-      if (target === null || (target.kind !== 'movies' && target.kind !== 'shows')) {
-        return { kind: 'wrongKind' };
+      if (target === null || (target.kind !== "movies" && target.kind !== "shows")) {
+        return { kind: "wrongKind" };
       }
 
       const items =
@@ -3399,15 +3399,15 @@ const createDatabaseLibraryService = ({
       const source = sourceId === null ? null : await findLibrary(sourceId);
 
       if (source === null || items.some((item) => item.libraryId !== source.id)) {
-        return { kind: 'absent' };
+        return { kind: "absent" };
       }
 
       if (source.id === target.id) {
-        return { kind: 'sameLibrary' };
+        return { kind: "sameLibrary" };
       }
 
-      if (source.kind !== 'movies' && source.kind !== 'shows') {
-        return { kind: 'wrongKind' };
+      if (source.kind !== "movies" && source.kind !== "shows") {
+        return { kind: "wrongKind" };
       }
 
       const moved: string[] = [];
@@ -3425,7 +3425,7 @@ const createDatabaseLibraryService = ({
           parts.slice(1).map((part) => part.path),
         );
 
-        if (outcome.kind !== 'moved') {
+        if (outcome.kind !== "moved") {
           await store.forgetEmptySeries?.(source.id);
 
           return moved.length === 0
@@ -3479,7 +3479,7 @@ const createDatabaseLibraryService = ({
 
       await store.forgetEmptySeries?.(source.id);
 
-      return { kind: 'moved', files: moved.length, jobId: await queueReadAgain(target.id, moved) };
+      return { kind: "moved", files: moved.length, jobId: await queueReadAgain(target.id, moved) };
     },
 
     mediaIdsAt: async (paths) => {
@@ -3611,7 +3611,7 @@ const createDatabaseLibraryService = ({
               seriesId: row.seriesId,
               title: row.title,
               seriesTitle: row.seriesTitle,
-              isMatched: row.externalId !== null && row.externalId !== '',
+              isMatched: row.externalId !== null && row.externalId !== "",
               isExtra: row.extraKind !== null,
             },
           ]),
@@ -3726,7 +3726,7 @@ const createDatabaseLibraryService = ({
           ? {}
           : {
               onProgress: (done, total) =>
-                jobs.reportProgress(jobId, toMessage('server.jobs.phase.clearing'), done, total),
+                jobs.reportProgress(jobId, toMessage("server.jobs.phase.clearing"), done, total),
               isCancelled: () => jobs.isCancelled(jobId),
             }),
       });
@@ -3856,7 +3856,7 @@ const createDatabaseLibraryService = ({
       const inside = paths.filter((path) => {
         const within = relative(found.path, path);
 
-        return within !== '' && !within.startsWith('..') && !isAbsolute(within);
+        return within !== "" && !within.startsWith("..") && !isAbsolute(within);
       });
 
       return { jobId: inside.length === 0 ? null : await queueReadAgain(libraryId, inside) };
@@ -3865,15 +3865,15 @@ const createDatabaseLibraryService = ({
     runScanFolder: async (libraryId, folder, jobId) => {
       const found = await findLibrary(libraryId);
 
-      if (found?.kind === 'books' || found?.kind === 'audiobooks') {
+      if (found?.kind === "books" || found?.kind === "audiobooks") {
         return scanBooks(found, false, jobId);
       }
 
       if (
         found === null ||
-        (found.kind !== 'movies' && found.kind !== 'shows' && found.kind !== 'anime')
+        (found.kind !== "movies" && found.kind !== "shows" && found.kind !== "anime")
       ) {
-        return found?.kind === 'music'
+        return found?.kind === "music"
           ? scanMusic({ id: libraryId, path: folder }, false, jobId, true)
           : null;
       }
@@ -3882,7 +3882,7 @@ const createDatabaseLibraryService = ({
         libraryId,
         metadataLanguage: found.metadataLanguage ?? null,
         usesOriginalTitle: found.usesOriginalTitle,
-        kind: found.kind === 'movies' ? 'movies' : found.kind === 'anime' ? 'anime' : 'shows',
+        kind: found.kind === "movies" ? "movies" : found.kind === "anime" ? "anime" : "shows",
         root: found.path,
         within: folder,
         files: filesFor(libraryId),
@@ -3908,7 +3908,7 @@ const createDatabaseLibraryService = ({
     },
 
     findByCatalogueId: async (libraryId, kind, externalId) => {
-      if (kind === 'series') {
+      if (kind === "series") {
         const [found] = await db
           .select({ id: series.id })
           .from(series)
@@ -3948,9 +3948,9 @@ const createDatabaseLibraryService = ({
         return null;
       }
 
-      const result = await (found.kind === 'books' || found.kind === 'audiobooks'
+      const result = await (found.kind === "books" || found.kind === "audiobooks"
         ? scanBooks(found, force, jobId)
-        : found.kind === 'music'
+        : found.kind === "music"
           ? scanMusic(found, force, jobId)
           : scanFilms(found, force, jobId));
 
@@ -3990,7 +3990,7 @@ const createDatabaseLibraryService = ({
               onProgress: (processed, total) =>
                 jobs.reportProgress(
                   jobId,
-                  toMessage('server.jobs.phase.previews'),
+                  toMessage("server.jobs.phase.previews"),
                   processed,
                   total,
                 ),
@@ -4039,7 +4039,7 @@ const createDatabaseLibraryService = ({
           ? {}
           : {
               onProgress: (done, total) =>
-                jobs.reportProgress(jobId, toMessage('server.jobs.phase.logos'), done, total),
+                jobs.reportProgress(jobId, toMessage("server.jobs.phase.logos"), done, total),
               isCancelled: () => jobs.isCancelled(jobId),
             }),
       });
@@ -4073,7 +4073,7 @@ const createDatabaseLibraryService = ({
               onProgress: (processed, total) =>
                 jobs.reportProgress(
                   jobId,
-                  toMessage('server.jobs.phase.trickplay'),
+                  toMessage("server.jobs.phase.trickplay"),
                   processed,
                   total,
                 ),
@@ -4086,7 +4086,7 @@ const createDatabaseLibraryService = ({
       const episodes = await readEveryEpisode({
         pageSize: EPISODES_AT_A_TIME,
         readPage: (limit, offset) =>
-          service.listItems(viewer, libraryId, { kind: 'shows', limit, offset }),
+          service.listItems(viewer, libraryId, { kind: "shows", limit, offset }),
       });
 
       return episodes === null ? null : groupIntoShows(episodes, await finishedBy(viewer));
@@ -4138,7 +4138,7 @@ const createDatabaseLibraryService = ({
     },
 
     refreshWhatAirs: async () => {
-      const shows = await showsInTheCatalogue({ kind: 'server' });
+      const shows = await showsInTheCatalogue({ kind: "server" });
       const borrowed = await borrowedSeasonsOf(
         shows.flatMap(({ show }) => (show.seriesId === null ? [] : [show.seriesId])),
       );
@@ -4154,7 +4154,7 @@ const createDatabaseLibraryService = ({
     },
 
     upNext: async (viewer, homeLeavesOut) => {
-      if (viewer.kind !== 'account' || viewer.profileId === null) {
+      if (viewer.kind !== "account" || viewer.profileId === null) {
         return [];
       }
 
@@ -4232,7 +4232,7 @@ const createDatabaseLibraryService = ({
           pageSize: EPISODES_AT_A_TIME,
           readPage: (limit, offset) =>
             service.listItems(viewer, last.libraryId, {
-              kind: 'shows',
+              kind: "shows",
               seriesId,
               limit,
               offset,
@@ -4259,7 +4259,7 @@ const createDatabaseLibraryService = ({
           : [{ episode: next, lastWatchedAt: last.updatedAt.toISOString() }];
       };
 
-      const shown: UpNext['episodes'] = [];
+      const shown: UpNext["episodes"] = [];
 
       for (
         let from = 0;
@@ -4371,7 +4371,7 @@ const createDatabaseLibraryService = ({
           pageSize: EPISODES_AT_A_TIME,
           readPage: (limit, offset) =>
             service.listItems(viewer, libraryId, {
-              kind: 'shows',
+              kind: "shows",
               limit,
               offset,
               ...(narrowed ? { seriesId: showId } : {}),
@@ -4401,7 +4401,7 @@ const createDatabaseLibraryService = ({
         .from(mediaItem)
         .where(eq(mediaItem.id, detail.coverMediaId))
         .limit(1);
-      const externalId = cover?.externalId ?? '';
+      const externalId = cover?.externalId ?? "";
       const region = (await certificationRegion()).trim().toUpperCase();
       const [placed] =
         detail.seriesId === null
@@ -4412,7 +4412,7 @@ const createDatabaseLibraryService = ({
               .where(eq(series.id, detail.seriesId))
               .limit(1);
       const showKey =
-        externalId !== ''
+        externalId !== ""
           ? `tv:${externalId}`
           : placed === undefined
             ? null
@@ -4450,7 +4450,7 @@ const createDatabaseLibraryService = ({
       }
 
       const pictured =
-        externalId === ''
+        externalId === ""
           ? new Map<string, string>()
           : await artworkChoices.partsChosen(libraryId, externalId);
       const borrowed = new Set(

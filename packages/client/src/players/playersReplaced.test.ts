@@ -1,8 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-import { playersReplaced } from '@ValenceClient/players/playersReplaced';
+import { describe, expect, it, vi } from "vitest";
+import { playersReplaced } from "@ValenceClient/players/playersReplaced";
 
-describe('playersReplaced', () => {
-  it('tells everyone listening, until each stops', async () => {
+describe("playersReplaced", () => {
+  it("tells everyone listening, until each stops", async () => {
     const one = vi.fn();
     const other = vi.fn();
     const stopOne = playersReplaced.subscribe(one);
@@ -21,7 +21,7 @@ describe('playersReplaced', () => {
     expect(other).toHaveBeenCalledTimes(2);
   });
 
-  it('tells someone listening twice over only once', async () => {
+  it("tells someone listening twice over only once", async () => {
     const listener = vi.fn();
     const stop = playersReplaced.subscribe(listener);
     const stopAgain = playersReplaced.subscribe(listener);
@@ -34,7 +34,7 @@ describe('playersReplaced', () => {
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
-  it('tells nobody until the players being let go together have all gone, and then only once', async () => {
+  it("tells nobody until the players being let go together have all gone, and then only once", async () => {
     const listener = vi.fn();
     const stop = playersReplaced.subscribe(listener);
 

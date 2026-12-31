@@ -1,13 +1,13 @@
-import { z } from 'zod';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { JsonValueSchema } from '@ValenceContracts/schemas/JsonValue';
-import { APPEARANCE_KEPT_AS } from '@ValenceClient/appearance/APPEARANCE_KEPT_AS';
-import { SERVER_NAMES_KEY } from '@ValenceClient/session/SERVER_NAMES_KEY';
-import { heldServerNames } from '@ValenceClient/session/heldServerNames';
+import { z } from "zod";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
+import { APPEARANCE_KEPT_AS } from "@ValenceClient/appearance/APPEARANCE_KEPT_AS";
+import { SERVER_NAMES_KEY } from "@ValenceClient/session/SERVER_NAMES_KEY";
+import { heldServerNames } from "@ValenceClient/session/heldServerNames";
 
-const KEY = 'valence.server.address';
+const KEY = "valence.server.address";
 
-const RECENT_KEY = 'valence.server.recent';
+const RECENT_KEY = "valence.server.recent";
 
 const RECENT_KEPT = 5;
 
@@ -24,7 +24,7 @@ const RecentSchema = z.array(z.string().min(1));
 const serverAddress = (): string | null => {
   const held = platformInUse().store.read(KEY);
 
-  return held === null || held === '' ? null : held;
+  return held === null || held === "" ? null : held;
 };
 
 /**
@@ -67,7 +67,7 @@ const rememberServerAddress = (address: string | null): void => {
     platformInUse().store.forget(APPEARANCE_KEPT_AS);
   }
 
-  if (address === null || address === '') {
+  if (address === null || address === "") {
     platformInUse().store.forget(KEY);
 
     return;

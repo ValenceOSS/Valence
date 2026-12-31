@@ -1,25 +1,25 @@
-import { useState } from 'react';
-import { useUnderTheWindowBar } from '@ValenceScreens/desktop/useUnderTheWindowBar';
-import { motion, useReducedMotionConfig } from 'motion/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Input } from '@ValenceLabs/core/components/Input/Input';
-import { ArrowRight } from '@keyline-icons/react';
-import { revealTransition } from '@ValenceLabs/core/animations/revealTransition';
-import { revealVariants } from '@ValenceLabs/core/animations/revealVariants';
-import { staggerVariants } from '@ValenceLabs/core/animations/staggerVariants';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import { WayInMark } from '@ValenceScreens/components/WayInMark/WayInMark';
-import { readServerAddress } from '@ValenceClient/session/readServerAddress';
-import { reachServer } from '@ValenceScreens/components/ConnectToServer/reachServer';
-import { ServerChoices } from '@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices';
-import type { ConnectToServerProps } from '@ValenceScreens/components/ConnectToServer/ConnectToServer.types';
-import { t } from '@ValenceI18n/t';
-import { nameWithoutItsPort } from '@ValenceClient/session/nameWithoutItsPort';
-import { readServerBrand } from '@ValenceClient/session/readServerBrand';
-import { useServerBrands } from '@ValenceClient/session/useServerBrands';
-import { useServerBackdrops } from '@ValenceClient/session/useServerBackdrops';
-import type { ServerChoice } from '@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices.types';
+import { useState } from "react";
+import { useUnderTheWindowBar } from "@ValenceScreens/desktop/useUnderTheWindowBar";
+import { motion, useReducedMotionConfig } from "motion/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { ArrowRight } from "@keyline-icons/react";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
+import { readServerAddress } from "@ValenceClient/session/readServerAddress";
+import { reachServer } from "@ValenceScreens/components/ConnectToServer/reachServer";
+import { ServerChoices } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices";
+import type { ConnectToServerProps } from "@ValenceScreens/components/ConnectToServer/ConnectToServer.types";
+import { t } from "@ValenceI18n/t";
+import { nameWithoutItsPort } from "@ValenceClient/session/nameWithoutItsPort";
+import { readServerBrand } from "@ValenceClient/session/readServerBrand";
+import { useServerBrands } from "@ValenceClient/session/useServerBrands";
+import { useServerBackdrops } from "@ValenceClient/session/useServerBackdrops";
+import type { ServerChoice } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices.types";
 
 /**
  * An address as somebody would say it, without the part a browser adds for them.
@@ -28,7 +28,7 @@ import type { ServerChoice } from '@ValenceScreens/components/ConnectToServer/co
  * @returns It, less its scheme.
  */
 
-const withoutScheme = (address: string): string => address.replace(/^https?:\/\//u, '');
+const withoutScheme = (address: string): string => address.replace(/^https?:\/\//u, "");
 
 /**
  * Asks which Valence this client is for, which a client that serves its own pages has no way of
@@ -84,7 +84,7 @@ const withoutScheme = (address: string): string => address.replace(/^https?:\/\/
  */
 const ConnectToServer = ({
   onConnected,
-  startWith = '',
+  startWith = "",
   couldNotReach,
   reach = reachServer,
   found = [],
@@ -100,7 +100,7 @@ const ConnectToServer = ({
   const [problem, setProblem] = useState<string | null>(
     couldNotReach === undefined
       ? null
-      : t('screens.connectToServer.valenceAtCouldNotReachCouldNotBe', { couldNotReach }),
+      : t("screens.connectToServer.valenceAtCouldNotReachCouldNotBe", { couldNotReach }),
   );
   const [asking, setAsking] = useState(false);
   const prefersReducedMotion = useReducedMotionConfig();
@@ -116,7 +116,7 @@ const ConnectToServer = ({
     setAsking(false);
 
     if (!answered) {
-      setProblem(t('common.nothingAnsweredAtAddressCheckThe', { address }));
+      setProblem(t("common.nothingAnsweredAtAddressCheckThe", { address }));
 
       return;
     }
@@ -127,7 +127,7 @@ const ConnectToServer = ({
   const connect = async () => {
     const read = readServerAddress(typed);
 
-    if ('problem' in read) {
+    if ("problem" in read) {
       setProblem(read.problem);
 
       return;
@@ -157,7 +157,7 @@ const ConnectToServer = ({
     return isKnown
       ? {
           address,
-          label: called ?? t('common.valence'),
+          label: called ?? t("common.valence"),
           detail: withoutScheme(address),
           logo: brand?.logo ?? null,
           backdrop: backdrops.get(address) ?? null,
@@ -181,20 +181,20 @@ const ConnectToServer = ({
         className="flex w-full max-w-md flex-col items-center gap-7"
       >
         <motion.span variants={revealVariants(prefersReducedMotion)} transition={arrives}>
-          <WayInMark name={t('common.valence')} isSmall />
+          <WayInMark name={t("common.valence")} isSmall />
         </motion.span>
 
         <motion.h1
           variants={revealVariants(prefersReducedMotion)}
-          transition={revealTransition(prefersReducedMotion, 'heavy')}
+          transition={revealTransition(prefersReducedMotion, "heavy")}
           className="text-center text-3xl font-semibold text-balance text-text sm:text-4xl"
         >
-          {t('common.whichValenceIsYours')}
+          {t("common.whichValenceIsYours")}
         </motion.h1>
 
         {isFoundOffered ? (
           <ServerChoices
-            title={t('common.foundOnYourNetwork')}
+            title={t("common.foundOnYourNetwork")}
             choices={[
               ...found.map((address) => choiceOf(address)),
               ...nearby.map((one) =>
@@ -208,7 +208,7 @@ const ConnectToServer = ({
 
         {usedBefore.length > 0 ? (
           <ServerChoices
-            title={t('common.recentlyUsed')}
+            title={t("common.recentlyUsed")}
             choices={usedBefore.map((address) =>
               choiceOf(address, names.has(address) ? (names.get(address) ?? null) : undefined),
             )}
@@ -231,8 +231,8 @@ const ConnectToServer = ({
           }}
         >
           <Field
-            label={t('common.serverAddress')}
-            description={t('common.theAddressYouWouldOpenIn')}
+            label={t("common.serverAddress")}
+            description={t("common.theAddressYouWouldOpenIn")}
             {...(problem === null ? {} : { error: problem })}
           >
             <Input
@@ -248,7 +248,7 @@ const ConnectToServer = ({
                   variant="primary"
                   size="sm"
                   icon={ArrowRight}
-                  label={asking ? t('screens.connectToServer.lookingForIt') : t('common.connect')}
+                  label={asking ? t("screens.connectToServer.lookingForIt") : t("common.connect")}
                   tooltip={false}
                   morph={false}
                   loading={asking}
@@ -260,12 +260,12 @@ const ConnectToServer = ({
       </motion.div>
 
       <p className="absolute inset-x-6 bottom-8 truncate text-center text-xs text-muted">
-        {build ?? '© Valence'}
+        {build ?? "© Valence"}
       </p>
     </main>
   );
 };
 
-ConnectToServer.displayName = 'ConnectToServer';
+ConnectToServer.displayName = "ConnectToServer";
 
 export { ConnectToServer };

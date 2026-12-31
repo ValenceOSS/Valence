@@ -1,5 +1,5 @@
-import { placeInSeries } from '@ValenceClient/books/placeInSeries';
-import type { Book } from '@ValenceContracts/schemas/Book';
+import { placeInSeries } from "@ValenceClient/books/placeInSeries";
+import type { Book } from "@ValenceContracts/schemas/Book";
 
 /**
  * What a control standing for a book says out loud, followed by the book's place in its series
@@ -12,7 +12,7 @@ import type { Book } from '@ValenceContracts/schemas/Book';
 const spokenWithPlace = (spoken: string, book: Book): string => {
   const place = placeInSeries(book);
 
-  return place === null ? spoken : [spoken, place.label].join(', ');
+  return place === null ? spoken : [spoken, place.label].join(", ");
 };
 
 export { spokenWithPlace };

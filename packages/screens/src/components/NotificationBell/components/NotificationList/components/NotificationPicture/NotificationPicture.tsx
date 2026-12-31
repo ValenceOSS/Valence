@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   BookOpen as BookOpenIcon,
   CircleCheck as CircleCheckIcon,
@@ -11,26 +11,26 @@ import {
   Tv as TvIcon,
   Unlink as UnlinkIcon,
   Users as UsersIcon,
-} from '@keyline-icons/react/fill';
-import { FramedPicture } from '@ValenceLabs/core/components/FramedPicture/FramedPicture';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import type { IconGlyph } from '@ValenceLabs/core/components/Icon/Icon.types';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { artworkOfANotification } from '@ValenceClient/notifications/artworkOfANotification';
-import { whatANotificationIsAbout } from '@ValenceClient/notifications/whatANotificationIsAbout';
-import type { NotificationSubject } from '@ValenceClient/notifications/whatANotificationIsAbout';
-import type { NotificationEvent } from '@ValenceContracts/schemas/Notification';
-import type { NotificationPictureProps } from './NotificationPicture.types';
+} from "@keyline-icons/react/fill";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { artworkOfANotification } from "@ValenceClient/notifications/artworkOfANotification";
+import { whatANotificationIsAbout } from "@ValenceClient/notifications/whatANotificationIsAbout";
+import type { NotificationSubject } from "@ValenceClient/notifications/whatANotificationIsAbout";
+import type { NotificationEvent } from "@ValenceContracts/schemas/Notification";
+import type { NotificationPictureProps } from "./NotificationPicture.types";
 
 const EVENT_ICONS: Readonly<Record<NotificationEvent, IconGlyph>> = {
-  'media.added': FilmIcon,
-  'party.invited': UsersIcon,
-  'sharing.withdrawn': UnlinkIcon,
-  'requests.available': CircleCheckIcon,
-  'downloads.ready': DownloadIcon,
-  'requests.albumsFound': MusicNoteIcon,
-  'plugins.message': SparklesIcon,
-  'profiles.pinLocked': LockIcon,
+  "media.added": FilmIcon,
+  "party.invited": UsersIcon,
+  "sharing.withdrawn": UnlinkIcon,
+  "requests.available": CircleCheckIcon,
+  "downloads.ready": DownloadIcon,
+  "requests.albumsFound": MusicNoteIcon,
+  "plugins.message": SparklesIcon,
+  "profiles.pinLocked": LockIcon,
 };
 
 const LIBRARY_ICONS: Readonly<Record<NotificationSubject, IconGlyph>> = {
@@ -40,7 +40,7 @@ const LIBRARY_ICONS: Readonly<Record<NotificationSubject, IconGlyph>> = {
   book: BookOpenIcon,
 };
 
-const MARKED_BY_LIBRARY = new Set<NotificationEvent>(['media.added', 'requests.available']);
+const MARKED_BY_LIBRARY = new Set<NotificationEvent>(["media.added", "requests.available"]);
 
 const POSTER_ASPECT = 2 / 3;
 
@@ -63,14 +63,14 @@ const NotificationPicture = ({ notification, isUnread }: NotificationPictureProp
     return (
       <span
         className={cn(
-          'w-9 shrink-0 overflow-hidden rounded-[calc(8px*var(--round))] bg-wash',
-          isUnread ? '' : 'opacity-70',
+          "w-9 shrink-0 overflow-hidden rounded-[calc(8px*var(--round))] bg-wash",
+          isUnread ? "" : "opacity-70",
         )}
       >
         <FramedPicture
           src={artwork.url}
           frame={null}
-          aspect={artwork.shape === 'square' ? 1 : POSTER_ASPECT}
+          aspect={artwork.shape === "square" ? 1 : POSTER_ASPECT}
           onError={() => {
             setIsMissing(true);
           }}
@@ -82,8 +82,8 @@ const NotificationPicture = ({ notification, isUnread }: NotificationPictureProp
   return (
     <span
       className={cn(
-        'flex size-9 shrink-0 items-center justify-center rounded-[calc(10px*var(--round))]',
-        isUnread ? 'bg-wash-hover text-text' : 'bg-wash text-muted',
+        "flex size-9 shrink-0 items-center justify-center rounded-[calc(10px*var(--round))]",
+        isUnread ? "bg-wash-hover text-text" : "bg-wash text-muted",
       )}
     >
       <Icon
@@ -94,6 +94,6 @@ const NotificationPicture = ({ notification, isUnread }: NotificationPictureProp
   );
 };
 
-NotificationPicture.displayName = 'NotificationPicture';
+NotificationPicture.displayName = "NotificationPicture";
 
 export { NotificationPicture };

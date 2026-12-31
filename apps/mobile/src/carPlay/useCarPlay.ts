@@ -1,22 +1,22 @@
-import { useEffect, useState } from 'react';
-import { z } from 'zod';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { musicQueries } from '@ValenceClient/query/musicQueries';
-import { libraryQueries } from '@ValenceClient/query/libraryQueries';
-import { sessionQueries } from '@ValenceClient/query/sessionQueries';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { theCookiesThisPhoneHolds } from '@ValenceMobile/platform/theCookiesThisPhoneHolds';
-import { theCar } from '@ValenceMobile/carPlay/theCar';
-import { theKeptListening } from '@ValenceClient/downloads/theKeptListening';
-import { useKeptListening } from '@ValenceClient/downloads/useKeptListening';
-import { shelvesForTheCar } from '@ValenceMobile/carPlay/shelvesForTheCar';
-import { playFromTheCar } from '@ValenceMobile/carPlay/playFromTheCar';
-import { CarChoiceSchema } from '@ValenceMobile/carPlay/CarChoiceSchema';
-import { t } from '@ValenceI18n/t';
+import { useEffect, useState } from "react";
+import { z } from "zod";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { musicQueries } from "@ValenceClient/query/musicQueries";
+import { libraryQueries } from "@ValenceClient/query/libraryQueries";
+import { sessionQueries } from "@ValenceClient/query/sessionQueries";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
+import { theCar } from "@ValenceMobile/carPlay/theCar";
+import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
+import { useKeptListening } from "@ValenceClient/downloads/useKeptListening";
+import { shelvesForTheCar } from "@ValenceMobile/carPlay/shelvesForTheCar";
+import { playFromTheCar } from "@ValenceMobile/carPlay/playFromTheCar";
+import { CarChoiceSchema } from "@ValenceMobile/carPlay/CarChoiceSchema";
+import { t } from "@ValenceI18n/t";
 
-const SIGN_IN_FIRST = t('phone.carPlay.useCarPlay.openValenceOnYourIPhoneAnd');
+const SIGN_IN_FIRST = t("phone.carPlay.useCarPlay.openValenceOnYourIPhoneAnd");
 
-const NO_MUSIC = t('phone.carPlay.useCarPlay.thisServerHasNoMusicLibrary');
+const NO_MUSIC = t("phone.carPlay.useCarPlay.thisServerHasNoMusicLibrary");
 
 const CarConnectionSchema = z.object({ isConnected: z.boolean() });
 
@@ -35,12 +35,12 @@ const useCarPlay = () => {
   const [isInACar, setIsInACar] = useState(() => theCar()?.isConnected() ?? false);
   const isWanted = Boolean(session.data) && isInACar;
   const liked = useQuery({ ...musicQueries.liked(), enabled: isWanted });
-  const newest = useQuery({ ...musicQueries.albums('recent'), enabled: isWanted });
-  const albums = useQuery({ ...musicQueries.albums('title'), enabled: isWanted });
+  const newest = useQuery({ ...musicQueries.albums("recent"), enabled: isWanted });
+  const albums = useQuery({ ...musicQueries.albums("title"), enabled: isWanted });
   const playlists = useQuery({ ...musicQueries.playlists(), enabled: isWanted });
   const artists = useQuery({ ...musicQueries.artists(), enabled: isWanted });
   const libraries = useQuery({ ...libraryQueries.all(), enabled: isWanted });
-  const hasMusic = libraries.data?.some((library) => library.kind === 'music') ?? null;
+  const hasMusic = libraries.data?.some((library) => library.kind === "music") ?? null;
   const kept = useKeptListening().here;
 
   useEffect(() => {
@@ -50,14 +50,14 @@ const useCarPlay = () => {
       return;
     }
 
-    const choosing = car.addListener('onChoose', (said) => {
+    const choosing = car.addListener("onChoose", (said) => {
       const choice = CarChoiceSchema.safeParse(said);
 
       if (choice.success) {
         void playFromTheCar(choice.data.id, car, cache).catch(() => undefined);
       }
     });
-    const connecting = car.addListener('onCar', (said) => {
+    const connecting = car.addListener("onCar", (said) => {
       const told = CarConnectionSchema.safeParse(said);
 
       if (told.success) {

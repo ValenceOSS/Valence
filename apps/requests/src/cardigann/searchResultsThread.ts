@@ -1,7 +1,7 @@
-import { parentPort } from 'node:worker_threads';
-import { createCategoryMap } from '@ValenceRequests/cardigann/createCategoryMap';
-import { readSearchResults } from '@ValenceRequests/cardigann/readSearchResults';
-import type { SearchResultsAsked } from '@ValenceRequests/cardigann/SearchResultsReader';
+import { parentPort } from "node:worker_threads";
+import { createCategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import { readSearchResults } from "@ValenceRequests/cardigann/readSearchResults";
+import type { SearchResultsAsked } from "@ValenceRequests/cardigann/SearchResultsReader";
 
 /**
  * Reads one page of an indexer's results sent over by the service, off its main thread: the page
@@ -32,4 +32,4 @@ const answer = (message: { id: number; asked: SearchResultsAsked }): void => {
   }
 };
 
-parentPort?.on('message', answer);
+parentPort?.on("message", answer);

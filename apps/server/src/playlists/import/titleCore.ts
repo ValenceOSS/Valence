@@ -6,9 +6,9 @@
  * @returns The part to search for.
  */
 const titleCore = (title: string): string => {
-  const core = title.split(/\s+[-–]\s+|\s*[([]/u)[0]?.trim() ?? '';
+  const core = title.split(/\s+[-–]\s+|\s*[([]/u)[0]?.trim() ?? "";
 
-  return core === '' ? title.trim() : core;
+  return core === "" ? title.trim() : core;
 };
 
 export { titleCore };

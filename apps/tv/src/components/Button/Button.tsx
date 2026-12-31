@@ -1,10 +1,10 @@
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { Focusable } from '@ValenceTv/components/Focusable/Focusable';
-import { Icon } from '@ValenceTv/components/Icon/Icon';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { ButtonProps, ButtonSize, ButtonVariant } from './Button.types';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { ButtonProps, ButtonSize, ButtonVariant } from "./Button.types";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 type Look = {
   face: string;
@@ -15,27 +15,27 @@ type Look = {
 };
 
 const LOOKS: Record<ButtonVariant, Look> = {
-  primary: { face: '#ffffff', edge: 'transparent', ink: tokens.colours.onWhite },
-  confirm: { face: '#ffffff', edge: 'transparent', ink: tokens.colours.onWhite },
+  primary: { face: "#ffffff", edge: "transparent", ink: tokens.colours.onWhite },
+  confirm: { face: "#ffffff", edge: "transparent", ink: tokens.colours.onWhite },
   secondary: { face: tokens.colours.hover, edge: tokens.colours.line, ink: tokens.colours.text },
   glossy: { face: tokens.colours.hover, edge: tokens.colours.line, ink: tokens.colours.text },
   raised: { face: tokens.colours.raised, edge: tokens.colours.line, ink: tokens.colours.text },
-  soft: { face: tokens.colours.hover, edge: 'transparent', ink: tokens.colours.text },
-  ghost: { face: 'transparent', edge: 'transparent', ink: tokens.colours.text },
-  danger: { face: tokens.colours.danger, edge: 'transparent', ink: tokens.colours.onDanger },
+  soft: { face: tokens.colours.hover, edge: "transparent", ink: tokens.colours.text },
+  ghost: { face: "transparent", edge: "transparent", ink: tokens.colours.text },
+  danger: { face: tokens.colours.danger, edge: "transparent", ink: tokens.colours.onDanger },
   overlay: {
-    face: 'rgba(128,128,128,0.5)',
-    edge: 'rgba(255,255,255,0.1)',
+    face: "rgba(128,128,128,0.5)",
+    edge: "rgba(255,255,255,0.1)",
     ink: tokens.colours.onScrim,
   },
-  glass: { face: 'rgba(85,85,85,0.7)', edge: 'transparent', ink: tokens.colours.text },
+  glass: { face: "rgba(85,85,85,0.7)", edge: "transparent", ink: tokens.colours.text },
   subtle: {
-    face: 'transparent',
-    edge: 'transparent',
+    face: "transparent",
+    edge: "transparent",
     ink: tokens.colours.muted,
     focusedInk: tokens.colours.text,
   },
-  link: { face: 'transparent', edge: 'transparent', ink: tokens.colours.text, isUnderlined: true },
+  link: { face: "transparent", edge: "transparent", ink: tokens.colours.text, isUnderlined: true },
 };
 
 const RING_GAP = 4;
@@ -48,11 +48,11 @@ const ACROSS: Record<ButtonSize, number> = { md: 24, lg: 28, xl: 40, play: 40 };
 
 const GAPS: Record<ButtonSize, number> = { md: 16, lg: 16, xl: 20, play: 20 };
 
-const WEIGHTS: Record<ButtonSize, '500' | '600' | '700'> = {
-  md: '500',
-  lg: '500',
-  xl: '600',
-  play: '700',
+const WEIGHTS: Record<ButtonSize, "500" | "600" | "700"> = {
+  md: "500",
+  lg: "500",
+  xl: "600",
+  play: "700",
 };
 
 const ICON_TO_TEXT = 1.15;
@@ -101,8 +101,8 @@ const Button = ({
   onPress,
   onFocus,
   onBlur,
-  variant = 'primary',
-  size = 'lg',
+  variant = "primary",
+  size = "lg",
   isPill = false,
   isLoading = false,
   isDisabled = false,
@@ -144,7 +144,7 @@ const Button = ({
         const corner =
           isPill || isIconOnly
             ? tokens.radii.round
-            : size === 'play'
+            : size === "play"
               ? PLAY_ROUND
               : tokens.radii.lg;
 
@@ -154,7 +154,7 @@ const Button = ({
               styles.ring,
               {
                 borderRadius: corner + RING_GAP + tokens.FOCUS_RING,
-                borderColor: isFocused && !isRingHidden ? tokens.colours.text : 'transparent',
+                borderColor: isFocused && !isRingHidden ? tokens.colours.text : "transparent",
               },
             ]}
           >
@@ -214,17 +214,17 @@ const Button = ({
   );
 };
 
-Button.displayName = 'Button';
+Button.displayName = "Button";
 
 const styles = StyleSheet.create({
-  wide: { alignSelf: 'stretch' },
+  wide: { alignSelf: "stretch" },
   hidden: { opacity: 0 },
   spinning: {
-    alignItems: 'center',
+    alignItems: "center",
     bottom: 0,
-    justifyContent: 'center',
+    justifyContent: "center",
     left: 0,
-    position: 'absolute',
+    position: "absolute",
     right: 0,
     top: 0,
   },
@@ -235,14 +235,14 @@ const styles = StyleSheet.create({
   },
   face: {
     borderWidth: 2,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: tokens.space.xs,
   },
   heldOff: { opacity: 0.5 },
-  words: { alignItems: 'center' },
-  underlined: { textDecorationLine: 'underline' },
+  words: { alignItems: "center" },
+  underlined: { textDecorationLine: "underline" },
   detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small, opacity: 0.7 },
 });
 

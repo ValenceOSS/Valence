@@ -1,9 +1,9 @@
-import { t } from '@ValenceI18n/t';
-import { Link } from '@ValenceLabs/core/components/Link/Link';
-import { Progress } from '@ValenceLabs/core/components/Progress/Progress';
-import type { Film } from '@ValenceLabs/screens/media/Film.types';
-import { opener } from '@ValenceLabs/screens/media/opener';
-import './media.css';
+import { t } from "@ValenceI18n/t";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
+import type { Film } from "@ValenceLabs/screens/media/Film.types";
+import { opener } from "@ValenceLabs/screens/media/opener";
+import "./media.css";
 
 type StillTileProps = { film: Film; onOpen?: ((film: Film) => void) | undefined };
 
@@ -15,7 +15,7 @@ const StillTile = ({ film, onOpen }: StillTileProps) => (
     aria-label={
       film.left === undefined
         ? film.title
-        : t('phone.theVideoRemote.aRemoteChoice.labelValue', {
+        : t("phone.theVideoRemote.aRemoteChoice.labelValue", {
             label: film.title,
             value: film.left,
           })
@@ -26,7 +26,7 @@ const StillTile = ({ film, onOpen }: StillTileProps) => (
       <img src={film.backdrop} alt="" loading="lazy" />
       {film.watched === undefined ? null : (
         <span className="mx-still-progress">
-          <Progress label={t('common.watched')} value={film.watched} thin full />
+          <Progress label={t("common.watched")} value={film.watched} thin full />
         </span>
       )}
     </span>
@@ -36,6 +36,6 @@ const StillTile = ({ film, onOpen }: StillTileProps) => (
     </span>
   </Link>
 );
-StillTile.displayName = 'StillTile';
+StillTile.displayName = "StillTile";
 
 export { StillTile };

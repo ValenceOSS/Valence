@@ -1,18 +1,18 @@
-import type { ClientKind } from '@ValenceContracts/schemas/ClientKind';
-import type { DeviceHints } from '@ValenceContracts/schemas/DeviceHints';
-import { DeviceWordsSchema } from '@ValenceContracts/schemas/DeviceIdentity';
+import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
+import type { DeviceHints } from "@ValenceContracts/schemas/DeviceHints";
+import { DeviceWordsSchema } from "@ValenceContracts/schemas/DeviceIdentity";
 import type {
   DeviceApp,
   DeviceForm,
   DeviceIdentity,
   DeviceSystem,
-} from '@ValenceContracts/schemas/DeviceIdentity';
-import { browserOf } from '@ValenceCore/functions/browserOf';
-import { inAppBrowserOf } from '@ValenceCore/functions/inAppBrowserOf';
-import { systemOf } from '@ValenceCore/functions/systemOf';
-import { tvBrowserOf } from '@ValenceCore/functions/tvBrowserOf';
-import type { TvBrowser } from '@ValenceCore/functions/TvBrowser';
-import { tvMakerOf } from '@ValenceCore/functions/tvMakerOf';
+} from "@ValenceContracts/schemas/DeviceIdentity";
+import { browserOf } from "@ValenceCore/functions/browserOf";
+import { inAppBrowserOf } from "@ValenceCore/functions/inAppBrowserOf";
+import { systemOf } from "@ValenceCore/functions/systemOf";
+import { tvBrowserOf } from "@ValenceCore/functions/tvBrowserOf";
+import type { TvBrowser } from "@ValenceCore/functions/TvBrowser";
+import { tvMakerOf } from "@ValenceCore/functions/tvMakerOf";
 
 type DeviceAsked = {
   userAgent: string | null | undefined;
@@ -26,60 +26,60 @@ const OUR_APP = /^Valence \((?<device>[^)]+)\)/u;
 /* oxlint-disable valence/no-hard-coded-strings -- what older Valence apps wrote into their user agents, and the names a system gives every device of a kind, matched rather than shown */
 const ON_ANDROID = / on Android$/u;
 
-const NAMES_EVERY_DEVICE_HAS = new Set(['iPhone', 'iPad', 'iPod touch', 'Apple TV']);
+const NAMES_EVERY_DEVICE_HAS = new Set(["iPhone", "iPad", "iPod touch", "Apple TV"]);
 
-const ELECTRON = 'Electron/';
+const ELECTRON = "Electron/";
 
-const APPLE_NETWORKING = 'CFNetwork/';
+const APPLE_NETWORKING = "CFNetwork/";
 
-const ANDROID_NETWORKING = 'okhttp/';
+const ANDROID_NETWORKING = "okhttp/";
 
-const OUR_NETWORKING = 'Valence/';
+const OUR_NETWORKING = "Valence/";
 /* oxlint-enable valence/no-hard-coded-strings */
 
 const TELEVISIONS: Readonly<Record<TvBrowser, { system: DeviceSystem | null; form: DeviceForm }>> =
   {
-    lgTv: { system: 'webos', form: 'tv' },
-    samsungTv: { system: 'tizen', form: 'tv' },
-    xbox: { system: 'xbox', form: 'console' },
-    smartTv: { system: null, form: 'tv' },
+    lgTv: { system: "webos", form: "tv" },
+    samsungTv: { system: "tizen", form: "tv" },
+    xbox: { system: "xbox", form: "console" },
+    smartTv: { system: null, form: "tv" },
   };
 
 const FORM_OF_SYSTEM: Readonly<Partial<Record<DeviceSystem, DeviceForm>>> = {
-  ios: 'phone',
-  ipados: 'tablet',
-  macos: 'computer',
-  windows: 'computer',
-  linux: 'computer',
-  chromeos: 'computer',
-  tvos: 'tv',
-  androidTv: 'tv',
-  fireOs: 'tv',
-  webos: 'tv',
-  tizen: 'tv',
-  xbox: 'console',
+  ios: "phone",
+  ipados: "tablet",
+  macos: "computer",
+  windows: "computer",
+  linux: "computer",
+  chromeos: "computer",
+  tvos: "tv",
+  androidTv: "tv",
+  fireOs: "tv",
+  webos: "tv",
+  tizen: "tv",
+  xbox: "console",
 };
 
 const TELEVISION_OF_SYSTEM: Readonly<Record<DeviceSystem, DeviceSystem | null>> = {
-  ios: 'tvos',
-  ipados: 'tvos',
-  tvos: 'tvos',
-  android: 'androidTv',
-  androidTv: 'androidTv',
-  fireOs: 'fireOs',
+  ios: "tvos",
+  ipados: "tvos",
+  tvos: "tvos",
+  android: "androidTv",
+  androidTv: "androidTv",
+  fireOs: "fireOs",
   macos: null,
   windows: null,
   linux: null,
   chromeos: null,
-  webos: 'webos',
-  tizen: 'tizen',
-  xbox: 'xbox',
+  webos: "webos",
+  tizen: "tizen",
+  xbox: "xbox",
 };
 
 const FORM_OF_APP: Readonly<Partial<Record<DeviceApp, DeviceForm>>> = {
-  phone: 'phone',
-  tv: 'tv',
-  desktop: 'computer',
+  phone: "phone",
+  tv: "tv",
+  desktop: "computer",
 };
 
 /**
@@ -92,19 +92,19 @@ const FORM_OF_APP: Readonly<Partial<Record<DeviceApp, DeviceForm>>> = {
  * @returns The client.
  */
 const appOf = (kind: ClientKind | null, userAgent: string, isOurApp: boolean): DeviceApp => {
-  if (kind === 'phone' || kind === 'tv' || kind === 'desktop') {
+  if (kind === "phone" || kind === "tv" || kind === "desktop") {
     return kind;
   }
 
   if (userAgent.includes(ELECTRON)) {
-    return 'desktop';
+    return "desktop";
   }
 
   return isOurApp ||
     userAgent.startsWith(OUR_NETWORKING) ||
     userAgent.startsWith(ANDROID_NETWORKING)
-    ? 'phone'
-    : 'browser';
+    ? "phone"
+    : "browser";
 };
 
 /**
@@ -125,11 +125,11 @@ const systemOfAnOlderApp = (
     (ourName !== undefined && ON_ANDROID.test(ourName)) ||
     userAgent.startsWith(ANDROID_NETWORKING)
   ) {
-    return 'android';
+    return "android";
   }
 
   if (userAgent.includes(APPLE_NETWORKING)) {
-    return 'ios';
+    return "ios";
   }
 
   return seen?.system ?? null;
@@ -154,17 +154,17 @@ const identifyDevice = ({
   kind = null,
   hints = {},
 }: DeviceAsked): DeviceIdentity => {
-  const said = userAgent ?? '';
-  const ourName = OUR_APP.exec(said)?.groups?.['device']?.trim();
+  const said = userAgent ?? "";
+  const ourName = OUR_APP.exec(said)?.groups?.["device"]?.trim();
   const television = tvBrowserOf(said);
   const seen = television === null ? systemOf(said) : TELEVISIONS[television];
   const app =
-    hints.app ?? (television === null ? appOf(kind, said, ourName !== undefined) : 'browser');
-  const isOurNativeApp = app === 'phone' || (app === 'tv' && television === null);
+    hints.app ?? (television === null ? appOf(kind, said, ourName !== undefined) : "browser");
+  const isOurNativeApp = app === "phone" || (app === "tv" && television === null);
   const olderAppsSystem = isOurNativeApp ? systemOfAnOlderApp(said, ourName, seen) : null;
   const system =
     hints.system ??
-    (app === 'tv' && olderAppsSystem !== null
+    (app === "tv" && olderAppsSystem !== null
       ? TELEVISION_OF_SYSTEM[olderAppsSystem]
       : isOurNativeApp
         ? olderAppsSystem
@@ -176,10 +176,10 @@ const identifyDevice = ({
     seenForm ??
     FORM_OF_APP[app] ??
     null;
-  const inApp = app === 'browser' ? inAppBrowserOf(said) : null;
-  const isBrowsing = (app === 'browser' || app === 'webApp') && inApp === null;
+  const inApp = app === "browser" ? inAppBrowserOf(said) : null;
+  const isBrowsing = (app === "browser" || app === "webApp") && inApp === null;
   const model = hints.model ?? null;
-  const named = DeviceWordsSchema.safeParse((hints.name ?? ourName)?.replace(ON_ANDROID, ''));
+  const named = DeviceWordsSchema.safeParse((hints.name ?? ourName)?.replace(ON_ANDROID, ""));
   const name =
     named.success && !NAMES_EVERY_DEVICE_HAS.has(named.data) && named.data !== model
       ? named.data
@@ -191,7 +191,7 @@ const identifyDevice = ({
     form,
     browser: isBrowsing ? (hints.browser ?? browserOf(said, brands)) : null,
     inApp,
-    maker: television === 'smartTv' ? tvMakerOf(said) : null,
+    maker: television === "smartTv" ? tvMakerOf(said) : null,
     model,
     name,
   };

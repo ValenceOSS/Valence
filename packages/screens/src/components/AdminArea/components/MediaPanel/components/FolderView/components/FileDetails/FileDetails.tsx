@@ -1,22 +1,22 @@
-import { useQueries, useQuery } from '@tanstack/react-query';
-import { Link as LinkIcon } from '@keyline-icons/react/fill';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { ListFact } from '@ValenceLabs/core/components/ListFact/ListFact';
-import { ListNote } from '@ValenceLabs/core/components/ListNote/ListNote';
-import { OriginBadge } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/OriginBadge/OriginBadge';
-import { FILE_STATUS_LOOKS } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FILE_STATUS_LOOKS';
-import { reasonOfEntry } from '@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/reasonOfEntry';
-import { ListHeading } from '@ValenceLabs/core/components/ListHeading/ListHeading';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { BookFacts } from './components/BookFacts/BookFacts';
-import { FileStreams } from './components/FileStreams/FileStreams';
-import { TrackFacts } from './components/TrackFacts/TrackFacts';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { formatBytes } from '@ValenceCore/functions/formatBytes';
-import type { FolderMeasure } from '@ValenceContracts/schemas/LibraryFiles';
-import type { FileDetailsProps } from './FileDetails.types';
-import { t } from '@ValenceI18n/t';
+import { useQueries, useQuery } from "@tanstack/react-query";
+import { Link as LinkIcon } from "@keyline-icons/react/fill";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
+import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
+import { OriginBadge } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/OriginBadge/OriginBadge";
+import { FILE_STATUS_LOOKS } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FILE_STATUS_LOOKS";
+import { reasonOfEntry } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/reasonOfEntry";
+import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { BookFacts } from "./components/BookFacts/BookFacts";
+import { FileStreams } from "./components/FileStreams/FileStreams";
+import { TrackFacts } from "./components/TrackFacts/TrackFacts";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { formatBytes } from "@ValenceCore/functions/formatBytes";
+import type { FolderMeasure } from "@ValenceContracts/schemas/LibraryFiles";
+import type { FileDetailsProps } from "./FileDetails.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How much something takes on the disk, as far as it is known: a folder still being added up says
@@ -27,9 +27,9 @@ import { t } from '@ValenceI18n/t';
  */
 const sizeOf = (measure: FolderMeasure | undefined): string =>
   measure === undefined
-    ? t('screens.adminArea.fileDetails.addingUp')
+    ? t("screens.adminArea.fileDetails.addingUp")
     : measure.isPartial
-      ? t('screens.adminArea.fileDetails.atLeastSize', { size: formatBytes(measure.sizeBytes) })
+      ? t("screens.adminArea.fileDetails.atLeastSize", { size: formatBytes(measure.sizeBytes) })
       : formatBytes(measure.sizeBytes);
 
 /**
@@ -91,64 +91,64 @@ const FileDetails = ({
             title={shownPath(only.path)}
             className="-mt-1 line-clamp-2 text-center text-xs break-words text-muted"
           >
-            {shownPath(only.path).split('/').slice(0, -1).join(' / ')}
+            {shownPath(only.path).split("/").slice(0, -1).join(" / ")}
           </p>
 
           <section className="flex flex-col">
             <ListHeading>
               {only.isFolder
-                ? t('screens.observabilityPage.jobHistory.folder')
-                : t('desktop.main.theApplicationMenu.file')}
+                ? t("screens.observabilityPage.jobHistory.folder")
+                : t("desktop.main.theApplicationMenu.file")}
             </ListHeading>
-            <ListFact label={t('common.size')}>
+            <ListFact label={t("common.size")}>
               {only.isFolder
                 ? sizeOf(measured.data)
                 : only.sizeBytes === null
-                  ? '—'
+                  ? "—"
                   : formatBytes(only.sizeBytes)}
             </ListFact>
             {only.isFolder && measured.data !== undefined ? (
-              <ListFact label={t('common.holds')}>
-                {t('common.count.files', { count: measured.data.files })} ·{' '}
-                {t('screens.adminArea.fileDetails.count.folders', { count: measured.data.folders })}
+              <ListFact label={t("common.holds")}>
+                {t("common.count.files", { count: measured.data.files })} ·{" "}
+                {t("screens.adminArea.fileDetails.count.folders", { count: measured.data.folders })}
               </ListFact>
             ) : null}
-            <ListFact label={t('screens.adminArea.filesPanel.changed')}>
+            <ListFact label={t("screens.adminArea.filesPanel.changed")}>
               {only.modifiedAt === null
-                ? '—'
+                ? "—"
                 : new Date(only.modifiedAt).toLocaleString(undefined, {
-                    dateStyle: 'medium',
-                    timeStyle: 'short',
+                    dateStyle: "medium",
+                    timeStyle: "short",
                   })}
             </ListFact>
             {only.status === null || only.status === undefined ? null : (
-              <ListFact label={t('common.status')}>
+              <ListFact label={t("common.status")}>
                 <Badge size="sm" tone={FILE_STATUS_LOOKS[only.status].tone}>
                   {FILE_STATUS_LOOKS[only.status].label}
                 </Badge>
               </ListFact>
             )}
             {only.origin === null || only.origin === undefined ? null : (
-              <ListFact label={t('screens.adminArea.folderView.from')}>
+              <ListFact label={t("screens.adminArea.folderView.from")}>
                 <OriginBadge origin={{ ...only.origin, link: null }} />
               </ListFact>
             )}
-            {only.origin?.link === 'linked' ? (
-              <ListFact label={t('screens.adminArea.fileDetails.hardLink')}>
-                <Tooltip label={t('screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy')}>
+            {only.origin?.link === "linked" ? (
+              <ListFact label={t("screens.adminArea.fileDetails.hardLink")}>
+                <Tooltip label={t("screens.adminArea.fileDetails.sharesItsSpaceWithAnotherCopy")}>
                   <span
                     tabIndex={0}
                     className="inline-flex rounded-full outline-none focus-visible:focus-ring"
                   >
                     <Badge size="sm" tone="quiet" icon={LinkIcon}>
-                      {t('common.linkState.linked')}
+                      {t("common.linkState.linked")}
                     </Badge>
                   </span>
                 </Tooltip>
               </ListFact>
             ) : null}
             {only.title === null || only.title === undefined ? null : (
-              <ListFact label={t('common.title')}>
+              <ListFact label={t("common.title")}>
                 {only.titleId === null ||
                 only.titleId === undefined ||
                 onOpenTitle === undefined ? (
@@ -159,7 +159,7 @@ const FileDetails = ({
                   <Button
                     variant="link"
                     size="xs"
-                    aria-label={t('common.openTitle', { title: only.title })}
+                    aria-label={t("common.openTitle", { title: only.title })}
                     className="max-w-full min-w-0 justify-end"
                     onClick={() => {
                       if (only.titleId !== null && only.titleId !== undefined) {
@@ -173,26 +173,26 @@ const FileDetails = ({
               </ListFact>
             )}
             {only.belongsTo === null || only.belongsTo === undefined ? null : (
-              <ListFact label={t('screens.adminArea.folderView.belongsWith')}>
+              <ListFact label={t("screens.adminArea.folderView.belongsWith")}>
                 <span className="break-all">{only.belongsTo}</span>
               </ListFact>
             )}
           </section>
 
           {only.bookId === null || only.bookId === undefined ? null : (
-            <BookFacts bookId={only.bookId} fileName={only.isFolder ? '' : only.name} />
+            <BookFacts bookId={only.bookId} fileName={only.isFolder ? "" : only.name} />
           )}
-          {only.isFolder || only.mediaId === null ? null : kind === 'music' ? (
+          {only.isFolder || only.mediaId === null ? null : kind === "music" ? (
             <TrackFacts mediaId={only.mediaId} />
-          ) : kind === 'books' || kind === 'audiobooks' ? null : (
+          ) : kind === "books" || kind === "audiobooks" ? null : (
             <FileStreams mediaId={only.mediaId} />
           )}
 
           {reason === null ? null : (
             <ListNote>
               <span className="font-medium text-text">
-                {t('screens.adminArea.folderView.whyItIsNotInTheLibrary')}
-              </span>{' '}
+                {t("screens.adminArea.folderView.whyItIsNotInTheLibrary")}
+              </span>{" "}
               {reason}
             </ListNote>
           )}
@@ -200,17 +200,17 @@ const FileDetails = ({
       ) : selected.length > 1 ? (
         <>
           <Button variant="link" size="xs" className="self-center text-xs" onClick={onClear}>
-            {t('screens.adminArea.downloadsPanel.untickThem')}
+            {t("screens.adminArea.downloadsPanel.untickThem")}
           </Button>
 
           <div className="flex flex-col">
-            <ListFact label={t('screens.adminArea.fileDetails.together')}>
+            <ListFact label={t("screens.adminArea.fileDetails.together")}>
               {sizeOf(together)}
             </ListFact>
             {together === undefined ? null : (
-              <ListFact label={t('common.holds')}>
-                {t('common.count.files', { count: together.files })} ·{' '}
-                {t('screens.adminArea.fileDetails.count.folders', { count: together.folders })}
+              <ListFact label={t("common.holds")}>
+                {t("common.count.files", { count: together.files })} ·{" "}
+                {t("screens.adminArea.fileDetails.count.folders", { count: together.folders })}
               </ListFact>
             )}
           </div>
@@ -218,16 +218,16 @@ const FileDetails = ({
       ) : where === null ? null : (
         <>
           <p className="-mt-1 text-center text-xs text-muted">
-            {t('common.count.items', { count: where.holds })}
+            {t("common.count.items", { count: where.holds })}
           </p>
 
           {where.path === null ? null : (
             <div className="flex flex-col">
-              <ListFact label={t('common.size')}>{sizeOf(measured.data)}</ListFact>
+              <ListFact label={t("common.size")}>{sizeOf(measured.data)}</ListFact>
               {measured.data === undefined ? null : (
-                <ListFact label={t('common.holds')}>
-                  {t('common.count.files', { count: measured.data.files })} ·{' '}
-                  {t('screens.adminArea.fileDetails.count.folders', {
+                <ListFact label={t("common.holds")}>
+                  {t("common.count.files", { count: measured.data.files })} ·{" "}
+                  {t("screens.adminArea.fileDetails.count.folders", {
                     count: measured.data.folders,
                   })}
                 </ListFact>
@@ -236,7 +236,7 @@ const FileDetails = ({
           )}
 
           <p className="text-xs text-muted">
-            {t('screens.adminArea.fileDetails.chooseSomethingToSeeIt')}
+            {t("screens.adminArea.fileDetails.chooseSomethingToSeeIt")}
           </p>
         </>
       )}
@@ -246,6 +246,6 @@ const FileDetails = ({
   return details;
 };
 
-FileDetails.displayName = 'FileDetails';
+FileDetails.displayName = "FileDetails";
 
 export { FileDetails };

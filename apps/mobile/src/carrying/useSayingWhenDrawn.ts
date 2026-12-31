@@ -1,5 +1,5 @@
-import { useCallback, useContext, useLayoutEffect, useRef } from 'react';
-import { WAITS_FOR_DRAWING } from '@ValenceMobile/carrying/WAITS_FOR_DRAWING';
+import { useCallback, useContext, useLayoutEffect, useRef } from "react";
+import { WAITS_FOR_DRAWING } from "@ValenceMobile/carrying/WAITS_FOR_DRAWING";
 
 /**
  * Lets a picture say when it has been drawn to a carried thing it is part of, so a face or a mark

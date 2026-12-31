@@ -1,11 +1,11 @@
-import { useQueries } from '@tanstack/react-query';
-import { albumsByTheArtist } from '@ValenceClient/requests/albumsByTheArtist';
-import { requestsQueries } from '@ValenceClient/query/requestsQueries';
-import { RequestAlbumsDialog } from '@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog';
-import type { MissingAlbum } from '@ValenceContracts/schemas/MissingAlbums';
-import { closestAlbum } from './closestAlbum';
-import type { MixAlbumsDialogProps } from './MixAlbumsDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useQueries } from "@tanstack/react-query";
+import { albumsByTheArtist } from "@ValenceClient/requests/albumsByTheArtist";
+import { requestsQueries } from "@ValenceClient/query/requestsQueries";
+import { RequestAlbumsDialog } from "@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog";
+import type { MissingAlbum } from "@ValenceContracts/schemas/MissingAlbums";
+import { closestAlbum } from "./closestAlbum";
+import type { MixAlbumsDialogProps } from "./MixAlbumsDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Requests the albums a mix's songs come from, for a mix none of whose songs are in the library yet:
@@ -20,7 +20,7 @@ import { t } from '@ValenceI18n/t';
 const MixAlbumsDialog = ({ albums, songs, isOpen, onClose }: MixAlbumsDialogProps) => {
   const searches = useQueries({
     queries: albums.map((album) =>
-      requestsQueries.askableSearch(`${album.artist} ${album.album}`, 'album', isOpen),
+      requestsQueries.askableSearch(`${album.artist} ${album.album}`, "album", isOpen),
     ),
   });
   const found: MissingAlbum[] = albums.map((album, at) => {
@@ -42,8 +42,8 @@ const MixAlbumsDialog = ({ albums, songs, isOpen, onClose }: MixAlbumsDialogProp
 
   return (
     <RequestAlbumsDialog
-      title={t('common.requestMissingSongs')}
-      detail={t('screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary')}
+      title={t("common.requestMissingSongs")}
+      detail={t("screens.mixAlbumsDialog.noneOfThisMixIsInYourLibrary")}
       albums={found}
       {...(songs === undefined ? {} : { songs })}
       isMatching={found.some((album) => !album.isMatched)}
@@ -54,6 +54,6 @@ const MixAlbumsDialog = ({ albums, songs, isOpen, onClose }: MixAlbumsDialogProp
   );
 };
 
-MixAlbumsDialog.displayName = 'MixAlbumsDialog';
+MixAlbumsDialog.displayName = "MixAlbumsDialog";
 
 export { MixAlbumsDialog };

@@ -1,6 +1,6 @@
-import { searchFormsOf } from '@ValenceCore/functions/searchFormsOf';
-import type { SearchForms } from '@ValenceCore/functions/searchFormsOf';
-import { typoDistance } from '@ValenceCore/functions/typoDistance';
+import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
+import type { SearchForms } from "@ValenceCore/functions/searchFormsOf";
+import { typoDistance } from "@ValenceCore/functions/typoDistance";
 
 const ENOUGH_FOR_A_START = 6;
 
@@ -45,10 +45,10 @@ const slipsInARun = (words: readonly string[], typed: string, mostWords: number)
   let fewest = allowed + 1;
 
   for (let from = 0; from < words.length; from += 1) {
-    let run = '';
+    let run = "";
 
     for (let to = from; to < Math.min(words.length, from + mostWords); to += 1) {
-      run += words[to] ?? '';
+      run += words[to] ?? "";
 
       if (run.length >= typed.length - allowed) {
         fewest = Math.min(
@@ -79,12 +79,12 @@ const slipsInARun = (words: readonly string[], typed: string, mostWords: number)
  * @returns The slips, or null where they are too many for the name to be what was meant.
  */
 const slipsFrom = (name: string, wanted: SearchForms): number | null => {
-  if (wanted.joined === '') {
+  if (wanted.joined === "") {
     return null;
   }
 
-  const words = searchFormsOf(name).parted.split(' ');
-  const together = wanted.parted.replaceAll(' ', '');
+  const words = searchFormsOf(name).parted.split(" ");
+  const together = wanted.parted.replaceAll(" ", "");
   const whole = slipsInARun(words, together, words.length);
 
   if (whole <= slipsAllowed(together)) {
@@ -94,7 +94,7 @@ const slipsFrom = (name: string, wanted: SearchForms): number | null => {
   const left = [...words];
   let slips = 0;
 
-  for (const word of wanted.parted.split(' ').sort((one, other) => other.length - one.length)) {
+  for (const word of wanted.parted.split(" ").sort((one, other) => other.length - one.length)) {
     const each = left.map((one) => slipsInARun([one], word, 1));
     const fewest = Math.min(...each);
 

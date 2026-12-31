@@ -1,4 +1,4 @@
-import { parseReleaseName } from '@ValenceCore/releases/parseReleaseName';
+import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
 
 /**
  * The release a filed film or episode came from, as subtitle sites name theirs: the name of the

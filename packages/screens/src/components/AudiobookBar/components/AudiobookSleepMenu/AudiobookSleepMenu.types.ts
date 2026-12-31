@@ -1,7 +1,7 @@
 import type {
   AudiobookPlayer,
   AudiobookPlayerState,
-} from '@ValenceClient/books/createAudiobookPlayer';
+} from "@ValenceClient/books/createAudiobookPlayer";
 
 type AudiobookSleepMenuProps = {
   state: AudiobookPlayerState;

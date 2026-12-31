@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { useReducedMotionConfig } from 'motion/react';
-import { cn } from '@ValenceUI/cn';
-import { AURORA } from '@ValenceUI/tokens/AURORA';
-import { startGradientAscii } from './startGradientAscii';
-import type { GradientAsciiLook, GradientAsciiProps } from './GradientAscii.types';
+import { useEffect, useRef } from "react";
+import { useReducedMotionConfig } from "motion/react";
+import { cn } from "@ValenceUI/cn";
+import { AURORA } from "@ValenceUI/tokens/AURORA";
+import { startGradientAscii } from "./startGradientAscii";
+import type { GradientAsciiLook, GradientAsciiProps } from "./GradientAscii.types";
 
-const MONOSPACE = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+const MONOSPACE = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
 /**
  * A gradient written out in characters, glowing over the colour itself, after React Bits'
@@ -34,8 +34,8 @@ const MONOSPACE = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
  */
 const GradientAscii = ({
   colours = AURORA.ascii,
-  shape = 'horizon',
-  characters = ' =+xX0S8#@',
+  shape = "horizon",
+  characters = " =+xX0S8#@",
   cellSize = 18,
   density = 0.8,
   glyphOpacity = 0.85,
@@ -82,7 +82,7 @@ const GradientAscii = ({
     const container = holder.current;
     const canvas = surface.current;
     const first = look.current;
-    const isDrawnInSoftware = document.documentElement.dataset.graphics === 'software';
+    const isDrawnInSoftware = document.documentElement.dataset.graphics === "software";
 
     if (container === null || canvas === null || first === null || isDrawnInSoftware) {
       return undefined;
@@ -102,13 +102,13 @@ const GradientAscii = ({
     <div
       ref={holder}
       aria-hidden
-      className={cn('relative h-full w-full overflow-hidden', className)}
+      className={cn("relative h-full w-full overflow-hidden", className)}
     >
       <canvas ref={surface} className="absolute inset-0 block h-full w-full" />
     </div>
   );
 };
 
-GradientAscii.displayName = 'GradientAscii';
+GradientAscii.displayName = "GradientAscii";
 
 export { GradientAscii };

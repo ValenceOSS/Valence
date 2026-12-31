@@ -1,9 +1,9 @@
-import type { ImageStyle, StyleProp } from 'react-native';
+import type { ImageStyle, StyleProp } from "react-native";
 
 type ARemotePictureProps = {
   uri: string;
   style: StyleProp<ImageStyle>;
-  fit?: 'cover' | 'contain';
+  fit?: "cover" | "contain";
   isTopKept?: boolean;
   blur?: number;
   label?: string;

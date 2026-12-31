@@ -1,4 +1,4 @@
-import type { LiveSource } from '@ValenceContracts/schemas/LiveTv';
+import type { LiveSource } from "@ValenceContracts/schemas/LiveTv";
 
 type XtreamAccountLineProps = {
   source: LiveSource;

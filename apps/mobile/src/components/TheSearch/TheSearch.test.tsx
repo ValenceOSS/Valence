@@ -1,12 +1,12 @@
-import { render, userEvent } from '@testing-library/react-native';
-import { installPlatform } from '@ValenceClient/platform/installPlatform';
-import { aFakePlatform } from '@ValenceClient/testing/aFakePlatform';
-import { CacheScope } from '@ValenceClient/testing/CacheScope';
-import { fetchLibraries } from '@ValenceClient/library/fetchLibrary';
-import { TheSearch } from './TheSearch';
+import { render, userEvent } from "@testing-library/react-native";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { CacheScope } from "@ValenceClient/testing/CacheScope";
+import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
+import { TheSearch } from "./TheSearch";
 
-jest.mock('@ValenceClient/library/fetchLibrary', () => ({
-  ...jest.requireActual<object>('@ValenceClient/library/fetchLibrary'),
+jest.mock("@ValenceClient/library/fetchLibrary", () => ({
+  ...jest.requireActual<object>("@ValenceClient/library/fetchLibrary"),
   fetchLibraries: jest.fn(),
 }));
 
@@ -24,15 +24,15 @@ const aSearch = (onSide = jest.fn()) => (
   />
 );
 
-describe('TheSearch', () => {
-  it('looks through every library, offering books where there is a library of them', async () => {
+describe("TheSearch", () => {
+  it("looks through every library, offering books where there is a library of them", async () => {
     installPlatform(aFakePlatform());
     jest.mocked(fetchLibraries).mockResolvedValue([
       {
-        id: '3fa85f64-5717-4562-b3fc-2c963f66afb1',
-        name: 'Books',
-        kind: 'books',
-        path: '/media/books',
+        id: "3fa85f64-5717-4562-b3fc-2c963f66afb1",
+        name: "Books",
+        kind: "books",
+        path: "/media/books",
         itemCount: 1,
         lastScannedAt: null,
         defaultAudioLanguage: null,
@@ -41,16 +41,16 @@ describe('TheSearch', () => {
         requestProfileId: null,
         requestPath: null,
         keepsShowsTogether: true,
-        higherProfileAsks: 'ask',
-        coverShape: 'square',
+        higherProfileAsks: "ask",
+        coverShape: "square",
       },
     ]);
     const drawn = await render(aSearch(), { wrapper: CacheScope });
 
-    expect(await drawn.findByPlaceholderText('Films, programmes, people, books')).toBeTruthy();
+    expect(await drawn.findByPlaceholderText("Films, programmes, people, books")).toBeTruthy();
 
-    await userEvent.type(drawn.getByLabelText('Search'), 'dune');
+    await userEvent.type(drawn.getByLabelText("Search"), "dune");
 
-    expect(await drawn.findByText('Books')).toBeTruthy();
+    expect(await drawn.findByText("Books")).toBeTruthy();
   });
 });

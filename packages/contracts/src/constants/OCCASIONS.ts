@@ -1,10 +1,10 @@
 const OCCASIONS = [
-  'valentinesDay',
-  'easter',
-  'halloween',
-  'thanksgiving',
-  'christmas',
-  'newYearsEve',
+  "valentinesDay",
+  "easter",
+  "halloween",
+  "thanksgiving",
+  "christmas",
+  "newYearsEve",
 ] as const;
 
 type Occasion = (typeof OCCASIONS)[number];

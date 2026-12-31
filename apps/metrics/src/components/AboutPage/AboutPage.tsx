@@ -1,33 +1,33 @@
-'use client';
+"use client";
 
-import { Link } from '@ValenceUI/Link';
-import { MetricsHero } from '@ValenceMetrics/components/MetricsHero/MetricsHero';
-import { SOURCE_URL } from '@ValenceMetrics/constants/SOURCE_URL';
-import { TELEMETRY_DOCS_URL } from '@ValenceMetrics/constants/TELEMETRY_DOCS_URL';
+import { Link } from "@ValenceUI/Link";
+import { MetricsHero } from "@ValenceMetrics/components/MetricsHero/MetricsHero";
+import { SOURCE_URL } from "@ValenceMetrics/constants/SOURCE_URL";
+import { TELEMETRY_DOCS_URL } from "@ValenceMetrics/constants/TELEMETRY_DOCS_URL";
 
 const SENT = [
-  'A random id the server made for itself, which says nothing about who runs it',
-  'The Valence version, how it was installed and which database it uses',
-  'The operating system, its release and the processor architecture',
-  'The processor’s model name and how many cores it has',
-  'Roughly how much memory there is, as a range such as 16 to 32 GB',
-  'The graphics hardware and which hardware video backends work on it',
-  'Roughly how big each library is, as a range such as 100 to 999 films',
-  'Which kinds of app have watched in the last 30 days, again only as a range',
+  "A random id the server made for itself, which says nothing about who runs it",
+  "The Valence version, how it was installed and which database it uses",
+  "The operating system, its release and the processor architecture",
+  "The processor’s model name and how many cores it has",
+  "Roughly how much memory there is, as a range such as 16 to 32 GB",
+  "The graphics hardware and which hardware video backends work on it",
+  "Roughly how big each library is, as a range such as 100 to 999 films",
+  "Which kinds of app have watched in the last 30 days, again only as a range",
 ];
 
 const NEVER = [
-  'The address the report came from. The site never writes it down',
-  'The browser or program that sent it',
-  'Any name, title, file, path, account, person or place',
-  'Anything about what anybody watched, or when',
+  "The address the report came from. The site never writes it down",
+  "The browser or program that sent it",
+  "Any name, title, file, path, account, person or place",
+  "Anything about what anybody watched, or when",
 ];
 
-const PART = 'flex flex-col gap-3 border-t border-border/50 pt-8 first:border-t-0 first:pt-0';
+const PART = "flex flex-col gap-3 border-t border-border/50 pt-8 first:border-t-0 first:pt-0";
 
-const HEADING = 'text-2xl font-semibold leading-[1.1] tracking-[-0.03em] text-text';
+const HEADING = "text-2xl font-semibold leading-[1.1] tracking-[-0.03em] text-text";
 
-const LIST = 'flex list-disc flex-col gap-1.5 pl-5 marker:text-text-muted';
+const LIST = "flex list-disc flex-col gap-1.5 pl-5 marker:text-text-muted";
 
 /**
  * Says what the statistics are made from, what is never sent or kept, how small groups are hidden
@@ -94,7 +94,7 @@ const AboutPage = () => (
             </li>
             <li>In the access step of the setup wizard, where it starts off.</li>
             <li>
-              By starting the server with <code className="font-mono">VALENCE_TELEMETRY=off</code>{' '}
+              By starting the server with <code className="font-mono">VALENCE_TELEMETRY=off</code>{" "}
               or <code className="font-mono">DO_NOT_TRACK=1</code>, which keeps it off whatever the
               setting says.
             </li>
@@ -113,6 +113,6 @@ const AboutPage = () => (
   </>
 );
 
-AboutPage.displayName = 'AboutPage';
+AboutPage.displayName = "AboutPage";
 
 export { AboutPage };

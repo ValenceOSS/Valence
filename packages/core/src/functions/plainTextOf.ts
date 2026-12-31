@@ -1,17 +1,17 @@
 const NAMED: Readonly<Record<string, string>> = {
-  amp: '&',
-  lt: '<',
-  gt: '>',
+  amp: "&",
+  lt: "<",
+  gt: ">",
   quot: '"',
   apos: "'",
-  nbsp: ' ',
-  rsquo: '’',
-  lsquo: '‘',
-  rdquo: '”',
-  ldquo: '“',
-  mdash: '—',
-  ndash: '–',
-  hellip: '…',
+  nbsp: " ",
+  rsquo: "’",
+  lsquo: "‘",
+  rdquo: "”",
+  ldquo: "“",
+  mdash: "—",
+  ndash: "–",
+  hellip: "…",
 };
 
 const MOST_UNWRAPPINGS = 4;
@@ -24,13 +24,13 @@ const MOST_UNWRAPPINGS = 4;
  */
 const spellOut = (text: string): string =>
   text.replace(/&(#x[0-9a-f]+|#[0-9]+|[a-z]+);/gi, (whole, name: string) => {
-    const isHex = name.startsWith('#x') || name.startsWith('#X');
+    const isHex = name.startsWith("#x") || name.startsWith("#X");
 
-    if (isHex || name.startsWith('#')) {
+    if (isHex || name.startsWith("#")) {
       const code = Number.parseInt(name.slice(isHex ? 2 : 1), isHex ? 16 : 10);
 
       if (code === 0) {
-        return '\uFFFD';
+        return "\uFFFD";
       }
 
       return code > 0x10ffff || (code >= 0xd800 && code <= 0xdfff)
@@ -64,13 +64,13 @@ const plainTextOf = (text: string): string => {
 
   return spellOut(
     unwrapped
-      .replace(/<br\s*\/?>/gi, '\n')
-      .replace(/<\/(p|div|li|h[1-6])>/gi, '\n')
-      .replace(/<[^>]*>/g, ''),
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(p|div|li|h[1-6])>/gi, "\n")
+      .replace(/<[^>]*>/g, ""),
   )
-    .replace(/[^\S\n]+/g, ' ')
-    .replace(/ *\n */g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
 };
 

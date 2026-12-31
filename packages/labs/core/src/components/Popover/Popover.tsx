@@ -1,13 +1,13 @@
-import { Popover as BasePopover } from '@base-ui/react/popover';
-import { ListRowAnswerContext } from '@ValenceLabs/core/components/ListRow/ListRowAnswerContext';
-import { useLayoutEffect, useRef, useState } from 'react';
-import { closeMorph } from '@ValenceLabs/core/animations/closeMorph';
-import { openMorph } from '@ValenceLabs/core/animations/openMorph';
-import { useSteadyAnchor } from '@ValenceLabs/core/components/Dropdown/useSteadyAnchor';
-import type { PopoverProps } from './Popover.types';
-import '@ValenceLabs/core/components/Dropdown/dropdown.css';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import { usePortalContainer } from '@ValenceLabs/core/functions/usePortalContainer';
+import { Popover as BasePopover } from "@base-ui/react/popover";
+import { ListRowAnswerContext } from "@ValenceLabs/core/components/ListRow/ListRowAnswerContext";
+import { useLayoutEffect, useRef, useState } from "react";
+import { closeMorph } from "@ValenceLabs/core/animations/closeMorph";
+import { openMorph } from "@ValenceLabs/core/animations/openMorph";
+import { useSteadyAnchor } from "@ValenceLabs/core/components/Dropdown/useSteadyAnchor";
+import type { PopoverProps } from "./Popover.types";
+import "@ValenceLabs/core/components/Dropdown/dropdown.css";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";
 
 /** A panel hung off the control that opened it, for something richer than a menu such as a form or a list with its own controls, which grows out of its trigger like a menu does and stays on screen wherever that trigger is. Without padding, what it holds runs to its edges. */
 const Popover = ({
@@ -18,11 +18,11 @@ const Popover = ({
   children,
   open,
   onOpenChange,
-  side = 'bottom',
-  align = 'end',
+  side = "bottom",
+  align = "end",
   offset = 8,
   className,
-  padding = 'md',
+  padding = "md",
 }: PopoverProps) => {
   const home = usePortalContainer();
   const [inner, setInner] = useState(false);
@@ -38,10 +38,10 @@ const Popover = ({
     if (shown) {
       if (opened.current) return;
       opened.current = true;
-      tr.setAttribute('data-anchor', '');
-      el.style.setProperty('opacity', '0');
+      tr.setAttribute("data-anchor", "");
+      el.style.setProperty("opacity", "0");
       requestAnimationFrame(() => {
-        el.style.removeProperty('opacity');
+        el.style.removeProperty("opacity");
         if (opened.current) openMorph(el, tr);
       });
       return;
@@ -49,11 +49,11 @@ const Popover = ({
     if (!opened.current) return;
     opened.current = false;
     closeMorph(el, tr).finished.then(
-      () => tr.removeAttribute('data-anchor'),
+      () => tr.removeAttribute("data-anchor"),
       () => undefined,
     );
   }, [shown, el]);
-  useLayoutEffect(() => () => anchor.current?.removeAttribute('data-anchor'), []);
+  useLayoutEffect(() => () => anchor.current?.removeAttribute("data-anchor"), []);
   return (
     <BasePopover.Root
       open={shown}
@@ -76,7 +76,7 @@ const Popover = ({
           align={align}
           sideOffset={offset}
           collisionPadding={12}
-          collisionAvoidance={{ side: 'flip', align: 'shift', fallbackAxisSide: 'none' }}
+          collisionAvoidance={{ side: "flip", align: "shift", fallbackAxisSide: "none" }}
         >
           <BasePopover.Popup
             ref={(node: HTMLDivElement | null) => {
@@ -86,9 +86,9 @@ const Popover = ({
             initialFocus={popup}
             aria-label={title === undefined ? label : undefined}
             className={cn(
-              'flex max-h-[min(70vh,var(--available-height))] max-w-[min(24rem,calc(100vw-24px))] min-w-60 flex-col overflow-hidden',
-              'rounded-[calc(var(--item-r)+6px)] border border-border bg-raised font-sans text-[14px] leading-[1.4] text-text outline-0 will-change-[transform,clip-path] [--item-r:calc(34px*var(--round))]',
-              '*:animate-[rise_0.25s_ease-out_both] [&>*+*]:[animation-delay:30ms] motion-reduce:*:[animation-name:fade]',
+              "flex max-h-[min(70vh,var(--available-height))] max-w-[min(24rem,calc(100vw-24px))] min-w-60 flex-col overflow-hidden",
+              "rounded-[calc(var(--item-r)+6px)] border border-border bg-raised font-sans text-[14px] leading-[1.4] text-text outline-0 will-change-[transform,clip-path] [--item-r:calc(34px*var(--round))]",
+              "*:animate-[rise_0.25s_ease-out_both] [&>*+*]:[animation-delay:30ms] motion-reduce:*:[animation-name:fade]",
               className,
             )}
           >
@@ -102,9 +102,9 @@ const Popover = ({
             )}
             <div
               className={cn(
-                'v-popover-body min-h-0 overflow-y-auto overscroll-contain',
-                padding === 'none' ? '' : 'px-3.5 pt-3 pb-3.5',
-                padding !== 'none' && title !== undefined && 'pt-2',
+                "v-popover-body min-h-0 overflow-y-auto overscroll-contain",
+                padding === "none" ? "" : "px-3.5 pt-3 pb-3.5",
+                padding !== "none" && title !== undefined && "pt-2",
               )}
             >
               <ListRowAnswerContext value={false}>{children}</ListRowAnswerContext>
@@ -115,6 +115,6 @@ const Popover = ({
     </BasePopover.Root>
   );
 };
-Popover.displayName = 'Popover';
+Popover.displayName = "Popover";
 
 export { Popover };

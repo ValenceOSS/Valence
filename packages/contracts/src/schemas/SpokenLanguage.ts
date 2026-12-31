@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { LANGUAGES } from '@ValenceI18n/LANGUAGES';
+import { z } from "zod";
+import { LANGUAGES } from "@ValenceI18n/LANGUAGES";
 
 const SpokenLanguageSchema = z.enum(LANGUAGES);
 

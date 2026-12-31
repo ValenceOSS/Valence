@@ -1,5 +1,5 @@
-import { REQUESTS_VIEWS } from '@ValenceScreens/requests/REQUESTS_VIEWS';
-import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
+import { REQUESTS_VIEWS } from "@ValenceScreens/requests/REQUESTS_VIEWS";
+import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 
 /**
  * The Requests views there is something to ask for in: Movies where a library takes films, Shows
@@ -12,14 +12,14 @@ import type { MediaRequestKind } from '@ValenceContracts/schemas/MediaRequest';
 const requestsViewsFor = (kinds: ReadonlySet<MediaRequestKind>) =>
   REQUESTS_VIEWS.filter((view) => {
     switch (view.id) {
-      case 'film:popular':
-        return kinds.has('film');
-      case 'series:popular':
-        return kinds.has('series');
-      case 'books':
-        return kinds.has('book');
-      case 'discover':
-      case 'mine':
+      case "film:popular":
+        return kinds.has("film");
+      case "series:popular":
+        return kinds.has("series");
+      case "books":
+        return kinds.has("book");
+      case "discover":
+      case "mine":
         return true;
     }
   });

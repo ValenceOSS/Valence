@@ -1,25 +1,25 @@
-import { MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
-import { ActionMenu } from '@ValenceUI/ActionMenu';
-import { Button } from '@ValenceUI/Button';
-import { Icon } from '@ValenceUI/Icon';
-import { cn } from '@ValenceUI/cn';
-import { foldedActionsOf } from '@ValenceUI/foldedActionsOf';
-import type { ActionBarAction, ActionBarProps } from './ActionBar.types';
+import { MoreHorizontal as MoreHorizontalIcon } from "@keyline-icons/react";
+import { ActionMenu } from "@ValenceUI/ActionMenu";
+import { Button } from "@ValenceUI/Button";
+import { Icon } from "@ValenceUI/Icon";
+import { cn } from "@ValenceUI/cn";
+import { foldedActionsOf } from "@ValenceUI/foldedActionsOf";
+import type { ActionBarAction, ActionBarProps } from "./ActionBar.types";
 
 const MOST_SHOWN_WHOLE = 4;
 
 const WIDE_ENOUGH_FOR: Readonly<Record<number, string>> = {
-  1: '@2xl:flex',
-  2: '@4xl:flex',
-  3: '@5xl:flex',
-  4: '@6xl:flex',
+  1: "@2xl:flex",
+  2: "@4xl:flex",
+  3: "@5xl:flex",
+  4: "@6xl:flex",
 };
 
 const HIDDEN_WHERE_ALL_FIT: Readonly<Record<number, string>> = {
-  1: '@2xl:hidden',
-  2: '@4xl:hidden',
-  3: '@5xl:hidden',
-  4: '@6xl:hidden',
+  1: "@2xl:hidden",
+  2: "@4xl:hidden",
+  3: "@5xl:hidden",
+  4: "@6xl:hidden",
 };
 
 /**
@@ -50,7 +50,7 @@ const ActionBar = ({ label, primary, actions, className }: ActionBarProps) => {
   const pinned = actions.filter((action) => action.isPinned === true);
   const folded = actions.filter((action) => action.isPinned !== true);
   const everyOneFits = folded.length > 0 && actions.length <= MOST_SHOWN_WHOLE;
-  const roomForAll = WIDE_ENOUGH_FOR[actions.length] ?? '';
+  const roomForAll = WIDE_ENOUGH_FOR[actions.length] ?? "";
 
   const buttonFor = (action: ActionBarAction) =>
     action.choices === undefined ? (
@@ -84,7 +84,7 @@ const ActionBar = ({ label, primary, actions, className }: ActionBarProps) => {
     );
 
   return (
-    <div className={cn('@container flex w-full items-center justify-between gap-3', className)}>
+    <div className={cn("@container flex w-full items-center justify-between gap-3", className)}>
       {primary}
 
       {actions.length === 0 ? null : (
@@ -92,7 +92,7 @@ const ActionBar = ({ label, primary, actions, className }: ActionBarProps) => {
           {everyOneFits ? (
             <span
               data-slot="action-bar-whole"
-              className={cn('hidden items-center gap-3', roomForAll)}
+              className={cn("hidden items-center gap-3", roomForAll)}
             >
               {actions.map(buttonFor)}
             </span>
@@ -101,8 +101,8 @@ const ActionBar = ({ label, primary, actions, className }: ActionBarProps) => {
           <span
             data-slot="action-bar-pinned"
             className={cn(
-              'hidden items-center gap-3 sm:flex',
-              everyOneFits ? HIDDEN_WHERE_ALL_FIT[actions.length] : '',
+              "hidden items-center gap-3 sm:flex",
+              everyOneFits ? HIDDEN_WHERE_ALL_FIT[actions.length] : "",
             )}
           >
             {pinned.map(buttonFor)}
@@ -133,6 +133,6 @@ const ActionBar = ({ label, primary, actions, className }: ActionBarProps) => {
   );
 };
 
-ActionBar.displayName = 'ActionBar';
+ActionBar.displayName = "ActionBar";
 
 export { ActionBar };

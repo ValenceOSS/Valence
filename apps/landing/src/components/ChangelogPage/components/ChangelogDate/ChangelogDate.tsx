@@ -1,5 +1,5 @@
-import { describeReleaseDate } from '@ValenceLanding/content/changelog/describeReleaseDate';
-import type { ChangelogDateProps } from './ChangelogDate.types';
+import { describeReleaseDate } from "@ValenceLanding/content/changelog/describeReleaseDate";
+import type { ChangelogDateProps } from "./ChangelogDate.types";
 
 /**
  * When a release shipped and which version it was, set small and quiet without a frame, stacked beside its title on wide screens.
@@ -16,6 +16,6 @@ const ChangelogDate = ({ date, version }: ChangelogDateProps) => (
   </span>
 );
 
-ChangelogDate.displayName = 'ChangelogDate';
+ChangelogDate.displayName = "ChangelogDate";
 
 export { ChangelogDate };

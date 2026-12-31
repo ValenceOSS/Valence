@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
-import { decideAutoQuality } from '@ValenceClient/playback/decideAutoQuality';
-import type { AutoRung } from '@ValenceClient/playback/decideAutoQuality';
-import type { QualityStepId } from '@ValenceContracts/schemas/QualityStep';
-import type { RefObject } from 'react';
+import { useEffect, useRef } from "react";
+import { decideAutoQuality } from "@ValenceClient/playback/decideAutoQuality";
+import type { AutoRung } from "@ValenceClient/playback/decideAutoQuality";
+import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";
+import type { RefObject } from "react";
 
 const STALL_WINDOW_MILLISECONDS = 60_000;
 
@@ -101,14 +101,14 @@ const useAutoQuality = ({
       }
     };
 
-    element.addEventListener('seeking', onSeeking);
-    element.addEventListener('waiting', onWaiting);
+    element.addEventListener("seeking", onSeeking);
+    element.addEventListener("waiting", onWaiting);
 
     const timer = setInterval(check, CHECK_EVERY_MILLISECONDS);
 
     return () => {
-      element.removeEventListener('seeking', onSeeking);
-      element.removeEventListener('waiting', onWaiting);
+      element.removeEventListener("seeking", onSeeking);
+      element.removeEventListener("waiting", onWaiting);
       clearInterval(timer);
     };
   }, [isOn, videoRef, current]);

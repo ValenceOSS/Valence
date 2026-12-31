@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { AudiobookFieldSchema } from '@ValenceContracts/schemas/AudiobookMatch';
-import type { AudiobookField } from '@ValenceContracts/schemas/AudiobookMatch';
-import type { JsonValue } from '@ValenceContracts/schemas/JsonValue';
+import { z } from "zod";
+import { AudiobookFieldSchema } from "@ValenceContracts/schemas/AudiobookMatch";
+import type { AudiobookField } from "@ValenceContracts/schemas/AudiobookMatch";
+import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const FieldsSchema = z.array(AudiobookFieldSchema.nullable().catch(null)).catch([]);
 

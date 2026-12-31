@@ -1,7 +1,7 @@
-import type { Presence } from '@ValenceDesktop/main/tellDiscord';
+import type { Presence } from "@ValenceDesktop/main/tellDiscord";
 
 type ClosingWindow = {
-  on: (event: 'closed', listener: () => void) => void;
+  on: (event: "closed", listener: () => void) => void;
 };
 
 /**
@@ -17,9 +17,9 @@ type ClosingWindow = {
  */
 const takeTheStatusDownWithTheWindow = (
   window: ClosingWindow,
-  discord: Pick<Presence, 'about'>,
+  discord: Pick<Presence, "about">,
 ): void => {
-  window.on('closed', () => {
+  window.on("closed", () => {
     discord.about(null);
   });
 };

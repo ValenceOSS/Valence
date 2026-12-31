@@ -1,4 +1,4 @@
-import type { ListeningRow } from '@ValenceScreens/library/LISTENING_ROWS';
+import type { ListeningRow } from "@ValenceScreens/library/LISTENING_ROWS";
 
 type ListeningRowProps = { row: ListeningRow };
 

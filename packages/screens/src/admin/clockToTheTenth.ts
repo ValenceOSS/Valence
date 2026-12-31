@@ -1,4 +1,4 @@
-import { formatDuration } from '@ValenceCore/functions/formatDuration';
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
 
 /**
  * Writes a moment as a clock reads it, to the tenth of a second where it falls between seconds, so

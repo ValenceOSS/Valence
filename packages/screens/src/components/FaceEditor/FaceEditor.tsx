@@ -1,6 +1,6 @@
-import { drawingToShow } from '@ValenceClient/profiles/drawingToShow';
-import { useSettledValue } from '@ValenceClient/profiles/useSettledValue';
-import { useEffect, useRef, useState } from 'react';
+import { drawingToShow } from "@ValenceClient/profiles/drawingToShow";
+import { useSettledValue } from "@ValenceClient/profiles/useSettledValue";
+import { useEffect, useRef, useState } from "react";
 import {
   Dice5 as SurpriseIcon,
   Gif as GifIcon,
@@ -8,50 +8,50 @@ import {
   ImagePlus as UploadIcon,
   FaceLaugh as DrawnIcon,
   Type as LetterIcon,
-} from '@keyline-icons/react';
-import { useQuery } from '@tanstack/react-query';
-import { ChoiceTile } from '@ValenceLabs/core/components/ChoiceTile/ChoiceTile';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { FileInput } from '@ValenceLabs/core/components/FileInput/FileInput';
-import { gifQueries } from '@ValenceClient/query/gifQueries';
-import { pictureOfGif } from '@ValenceClient/gifs/pictureOfGif';
-import { GifSearch } from '@ValenceScreens/components/FaceEditor/components/GifSearch/GifSearch';
-import { PHOTO_TYPES } from '@ValenceScreens/components/FaceEditor/components/PhotoStudio/PHOTO_TYPES';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { randomId } from '@ValenceClient/platform/randomId';
-import { PROFILE_GRADIENTS } from '@ValenceClient/profiles/PROFILE_GRADIENTS';
+} from "@keyline-icons/react";
+import { useQuery } from "@tanstack/react-query";
+import { ChoiceTile } from "@ValenceLabs/core/components/ChoiceTile/ChoiceTile";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
+import { gifQueries } from "@ValenceClient/query/gifQueries";
+import { pictureOfGif } from "@ValenceClient/gifs/pictureOfGif";
+import { GifSearch } from "@ValenceScreens/components/FaceEditor/components/GifSearch/GifSearch";
+import { PHOTO_TYPES } from "@ValenceScreens/components/FaceEditor/components/PhotoStudio/PHOTO_TYPES";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { randomId } from "@ValenceClient/platform/randomId";
+import { PROFILE_GRADIENTS } from "@ValenceClient/profiles/PROFILE_GRADIENTS";
 import {
   AVATAR_STYLES,
   PROFILE_COLOURS,
   profileAvatarUrl,
-} from '@ValenceContracts/schemas/ViewerProfile';
-import { DrawnStudio } from '@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio';
-import { FaceStage } from '@ValenceScreens/components/FaceEditor/components/FaceStage/FaceStage';
-import { FaceSizes } from '@ValenceScreens/components/FaceEditor/components/FaceSizes/FaceSizes';
-import { useFileAddress } from '@ValenceScreens/pictures/useFileAddress';
-import { readPickedPicture } from '@ValenceScreens/pictures/readPickedPicture';
-import { PICTURE_LIMITS } from '@ValenceContracts/constants/PICTURE_LIMITS';
-import { failed } from '@ValenceLabs/core/components/Toast/failed';
-import { LetterStudio } from '@ValenceScreens/components/FaceEditor/components/LetterStudio/LetterStudio';
-import { PhotoStudio } from '@ValenceScreens/components/FaceEditor/components/PhotoStudio/PhotoStudio';
+} from "@ValenceContracts/schemas/ViewerProfile";
+import { DrawnStudio } from "@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio";
+import { FaceStage } from "@ValenceScreens/components/FaceEditor/components/FaceStage/FaceStage";
+import { FaceSizes } from "@ValenceScreens/components/FaceEditor/components/FaceSizes/FaceSizes";
+import { useFileAddress } from "@ValenceScreens/pictures/useFileAddress";
+import { readPickedPicture } from "@ValenceScreens/pictures/readPickedPicture";
+import { PICTURE_LIMITS } from "@ValenceContracts/constants/PICTURE_LIMITS";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { LetterStudio } from "@ValenceScreens/components/FaceEditor/components/LetterStudio/LetterStudio";
+import { PhotoStudio } from "@ValenceScreens/components/FaceEditor/components/PhotoStudio/PhotoStudio";
 import type {
   Avatar,
   PhotoFilter,
   PhotoFrame,
   ProfileColour,
-} from '@ValenceContracts/schemas/ViewerProfile';
-import { toneOfFilter } from '@ValenceContracts/functions/toneOfFilter';
-import type { LetterFont } from '@ValenceContracts/schemas/LetterFont';
-import { LETTER_FONTS, PLUS_JAKARTA_SANS_AS_STORED } from '@ValenceContracts/schemas/LetterFont';
-import type { DrawnStyle } from '@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio.types';
-import type { FaceEditorProps } from './FaceEditor.types';
-import { t } from '@ValenceI18n/t';
+} from "@ValenceContracts/schemas/ViewerProfile";
+import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
+import type { LetterFont } from "@ValenceContracts/schemas/LetterFont";
+import { LETTER_FONTS, PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import type { DrawnStyle } from "@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio.types";
+import type { FaceEditorProps } from "./FaceEditor.types";
+import { t } from "@ValenceI18n/t";
 
-type View = 'source' | 'gif' | 'photo' | 'drawn' | 'letter';
+type View = "source" | "gif" | "photo" | "drawn" | "letter";
 
 const DEPTH: Record<View, number> = { source: 0, gif: 1, photo: 2, drawn: 2, letter: 2 };
 
@@ -84,31 +84,31 @@ const anyOf = <Item,>(list: readonly Item[]): Item | undefined =>
  * @param onUse - Told the face to use.
  */
 const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps) => {
-  const [view, setView] = useState<View>('source');
+  const [view, setView] = useState<View>("source");
   const [photo, setPhoto] = useState<File | null>(
-    start.avatar.kind === 'photo' ? start.photo : null,
+    start.avatar.kind === "photo" ? start.photo : null,
   );
   const [preview, setPreview] = useState<File | null>(photo);
   const [filter, setFilter] = useState<PhotoFilter>(
-    start.avatar.kind === 'photo' ? (start.avatar.filter ?? 'original') : 'original',
+    start.avatar.kind === "photo" ? (start.avatar.filter ?? "original") : "original",
   );
   const [frame, setFrame] = useState<PhotoFrame>(
-    start.avatar.kind === 'photo' ? (start.avatar.frame ?? UNFRAMED) : UNFRAMED,
+    start.avatar.kind === "photo" ? (start.avatar.frame ?? UNFRAMED) : UNFRAMED,
   );
   const [isOnColour, setIsOnColour] = useState(
-    start.avatar.kind === 'drawn' && start.avatar.isOnColour === true,
+    start.avatar.kind === "drawn" && start.avatar.isOnColour === true,
   );
   const [drawn, setDrawn] = useState<{ style: DrawnStyle; seed: string }>(
-    start.avatar.kind === 'drawn'
+    start.avatar.kind === "drawn"
       ? { style: start.avatar.style, seed: start.avatar.seed }
-      : { style: 'adventurer', seed: profile.id },
+      : { style: "adventurer", seed: profile.id },
   );
   const [colour, setColour] = useState<ProfileColour>(start.colour);
   const [colourTo, setColourTo] = useState<ProfileColour | null>(
-    start.avatar.kind === 'initial' ? (start.avatar.colourTo ?? null) : null,
+    start.avatar.kind === "initial" ? (start.avatar.colourTo ?? null) : null,
   );
   const [font, setFont] = useState<LetterFont>(
-    start.avatar.kind === 'initial' ? start.avatar.font : PLUS_JAKARTA_SANS_AS_STORED,
+    start.avatar.kind === "initial" ? start.avatar.font : PLUS_JAKARTA_SANS_AS_STORED,
   );
   const [isFetching, setIsFetching] = useState(false);
   const gifs = useQuery({ ...gifQueries.categories(), enabled: isOpen });
@@ -119,46 +119,46 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
   useEffect(() => {
     if (isOpen && !wasOpen.current) {
       picks.current += 1;
-      setView('source');
+      setView("source");
       setIsFetching(false);
-      setPhoto(start.avatar.kind === 'photo' ? start.photo : null);
-      setPreview(start.avatar.kind === 'photo' ? start.photo : null);
-      setFilter(start.avatar.kind === 'photo' ? (start.avatar.filter ?? 'original') : 'original');
-      setFrame(start.avatar.kind === 'photo' ? (start.avatar.frame ?? UNFRAMED) : UNFRAMED);
+      setPhoto(start.avatar.kind === "photo" ? start.photo : null);
+      setPreview(start.avatar.kind === "photo" ? start.photo : null);
+      setFilter(start.avatar.kind === "photo" ? (start.avatar.filter ?? "original") : "original");
+      setFrame(start.avatar.kind === "photo" ? (start.avatar.frame ?? UNFRAMED) : UNFRAMED);
       setDrawn(
-        start.avatar.kind === 'drawn'
+        start.avatar.kind === "drawn"
           ? { style: start.avatar.style, seed: start.avatar.seed }
-          : { style: 'adventurer', seed: profile.id },
+          : { style: "adventurer", seed: profile.id },
       );
-      setFont(start.avatar.kind === 'initial' ? start.avatar.font : PLUS_JAKARTA_SANS_AS_STORED);
+      setFont(start.avatar.kind === "initial" ? start.avatar.font : PLUS_JAKARTA_SANS_AS_STORED);
       setColour(start.colour);
-      setColourTo(start.avatar.kind === 'initial' ? (start.avatar.colourTo ?? null) : null);
-      setIsOnColour(start.avatar.kind === 'drawn' && start.avatar.isOnColour === true);
+      setColourTo(start.avatar.kind === "initial" ? (start.avatar.colourTo ?? null) : null);
+      setIsOnColour(start.avatar.kind === "drawn" && start.avatar.isOnColour === true);
     }
 
     wasOpen.current = isOpen;
   }, [isOpen, start, profile.id]);
 
-  const hadPhoto = profile.avatar.kind === 'photo';
+  const hadPhoto = profile.avatar.kind === "photo";
   const settledColour = useSettledValue(colour, SETTLES_AFTER);
-  const chosen = useFileAddress(view === 'photo' ? preview : null);
+  const chosen = useFileAddress(view === "photo" ? preview : null);
   const source =
-    view === 'drawn'
+    view === "drawn"
       ? drawingToShow(drawn.style, drawn.seed, isOnColour ? settledColour : null)
       : profileAvatarUrl(profile);
-  const photoIsVideo = photo === null && profile.avatar.kind === 'photo' && profile.avatar.isVideo;
+  const photoIsVideo = photo === null && profile.avatar.kind === "photo" && profile.avatar.isVideo;
   const placing =
-    view !== 'photo' || photoIsVideo
+    view !== "photo" || photoIsVideo
       ? null
       : (chosen ?? (hadPhoto && photo === null ? source : null));
-  const canReframe = profile.avatar.kind === 'photo' && !profile.avatar.isVideo;
+  const canReframe = profile.avatar.kind === "photo" && !profile.avatar.isVideo;
 
   const avatar: Avatar =
-    view === 'drawn'
-      ? { kind: 'drawn', ...drawn, ...(isOnColour ? { isOnColour: true } : {}) }
-      : view === 'letter'
-        ? { kind: 'initial', font, ...(colourTo === null ? {} : { colourTo }) }
-        : { kind: 'photo', isVideo: photoIsVideo, frame, hasFramedPicture: false, filter };
+    view === "drawn"
+      ? { kind: "drawn", ...drawn, ...(isOnColour ? { isOnColour: true } : {}) }
+      : view === "letter"
+        ? { kind: "initial", font, ...(colourTo === null ? {} : { colourTo }) }
+        : { kind: "photo", isVideo: photoIsVideo, frame, hasFramedPicture: false, filter };
 
   const take = (file: File) => {
     picks.current += 1;
@@ -172,7 +172,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
 
       setIsFetching(false);
 
-      if ('refusal' in read) {
+      if ("refusal" in read) {
         failed(read.refusal);
 
         return;
@@ -181,15 +181,15 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
       setPhoto(read.picture);
       setPreview(read.preview);
       setFrame(UNFRAMED);
-      setFilter('original');
-      setView('photo');
+      setFilter("original");
+      setView("photo");
     });
   };
 
   const surprise = () => {
     const tint = anyOf(PROFILE_COLOURS) ?? colour;
 
-    if (view === 'drawn') {
+    if (view === "drawn") {
       setDrawn({ style: anyOf(AVATAR_STYLES) ?? drawn.style, seed: randomId().slice(0, 12) });
       setColour(tint);
       setColourTo(null);
@@ -206,15 +206,15 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
   };
 
   const titles: Record<View, string> = {
-    source: t('screens.faceEditor.selectAnImage'),
-    gif: t('screens.faceEditor.chooseGif'),
-    photo: t('screens.faceEditor.editImage'),
-    drawn: t('screens.faceEditor.drawAnAvatar'),
-    letter: t('screens.faceEditor.useALetter'),
+    source: t("screens.faceEditor.selectAnImage"),
+    gif: t("screens.faceEditor.chooseGif"),
+    photo: t("screens.faceEditor.editImage"),
+    drawn: t("screens.faceEditor.drawAnAvatar"),
+    letter: t("screens.faceEditor.useALetter"),
   };
 
   const editing =
-    view === 'photo' ? (
+    view === "photo" ? (
       <PhotoStudio
         picture={placing}
         filter={filter}
@@ -222,7 +222,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
         onFrame={setFrame}
         onFilter={setFilter}
       />
-    ) : view === 'drawn' ? (
+    ) : view === "drawn" ? (
       <>
         <DrawnStudio
           step="picture"
@@ -294,23 +294,23 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
         }
       }}
       label={titles[view]}
-      closeLabel={t('common.close')}
-      {...(view === 'source' || view === 'gif' ? { className: 'w-[min(30rem,92vw)]' } : {})}
+      closeLabel={t("common.close")}
+      {...(view === "source" || view === "gif" ? { className: "w-[min(30rem,92vw)]" } : {})}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
+      <DialogHeader compact close closeLabel={t("common.close")}>
         <DialogTitle>{titles[view]}</DialogTitle>
       </DialogHeader>
 
       <DialogContent step={DEPTH[view]}>
-        {view === 'source' ? (
+        {view === "source" ? (
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-2 gap-3">
               <FileInput
                 look="tile"
-                aria-label={t('screens.faceEditor.uploadImage')}
+                aria-label={t("screens.faceEditor.uploadImage")}
                 accept={PHOTO_TYPES}
                 icon={UploadIcon}
-                {...(gifs.data?.isOn === true ? {} : { className: 'col-span-2 aspect-[2/1]' })}
+                {...(gifs.data?.isOn === true ? {} : { className: "col-span-2 aspect-[2/1]" })}
                 onFilesChange={(files) => {
                   const [file] = files;
 
@@ -319,16 +319,16 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                   }
                 }}
               >
-                {t('screens.faceEditor.uploadImage')}
+                {t("screens.faceEditor.uploadImage")}
               </FileInput>
 
               {gifs.data?.isOn === true ? (
                 <ChoiceTile
-                  label={t('screens.faceEditor.chooseGif')}
+                  label={t("screens.faceEditor.chooseGif")}
                   showsLabel
                   icon={GifIcon}
                   onClick={() => {
-                    setView('gif');
+                    setView("gif");
                   }}
                 />
               ) : null}
@@ -343,10 +343,10 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                   onClick={() => {
                     setPhoto(null);
                     setPreview(null);
-                    setView('photo');
+                    setView("photo");
                   }}
                 >
-                  {t('screens.faceEditor.editCurrentPicture')}
+                  {t("screens.faceEditor.editCurrentPicture")}
                 </Button>
               ) : null}
 
@@ -355,10 +355,10 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                 icon={DrawnIcon}
                 className="w-full justify-start"
                 onClick={() => {
-                  setView('drawn');
+                  setView("drawn");
                 }}
               >
-                {t('screens.faceEditor.drawAnAvatar')}
+                {t("screens.faceEditor.drawAnAvatar")}
               </Button>
 
               <Button
@@ -366,14 +366,14 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                 icon={LetterIcon}
                 className="w-full justify-start"
                 onClick={() => {
-                  setView('letter');
+                  setView("letter");
                 }}
               >
-                {t('screens.faceEditor.useALetter')}
+                {t("screens.faceEditor.useALetter")}
               </Button>
             </div>
           </div>
-        ) : view === 'gif' ? (
+        ) : view === "gif" ? (
           <GifSearch
             onPick={(gif) => {
               setIsFetching(true);
@@ -381,7 +381,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
               void pictureOfGif(gif).then((file) => {
                 if (file === null) {
                   setIsFetching(false);
-                  failed(t('screens.faceEditor.gifs.couldNotGetIt'));
+                  failed(t("screens.faceEditor.gifs.couldNotGetIt"));
 
                   return;
                 }
@@ -393,7 +393,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
         ) : (
           <div className="grid gap-6 sm:grid-cols-[15rem_minmax(0,1fr)]">
             <aside
-              aria-label={t('screens.adminArea.mediaTitlePage.showInTheApp')}
+              aria-label={t("screens.adminArea.mediaTitlePage.showInTheApp")}
               className="flex flex-col gap-4 sm:sticky sm:top-0 sm:self-start"
             >
               <FaceStage
@@ -401,7 +401,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                 colour={colour}
                 avatar={avatar}
                 source={source}
-                pending={view === 'photo' ? preview : null}
+                pending={view === "photo" ? preview : null}
                 framing={
                   placing === null
                     ? null
@@ -414,7 +414,7 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
                 colour={colour}
                 avatar={avatar}
                 source={source}
-                pending={view === 'photo' ? preview : null}
+                pending={view === "photo" ? preview : null}
               />
             </aside>
 
@@ -423,36 +423,36 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
         )}
       </DialogContent>
 
-      {view === 'source' ? null : (
+      {view === "source" ? null : (
         <DialogFooter
           lead={
             <div className="flex items-center gap-2">
               <Button
                 variant="ghost"
                 onClick={() => {
-                  setView('source');
+                  setView("source");
                 }}
               >
-                {t('common.back')}
+                {t("common.back")}
               </Button>
 
-              {view === 'drawn' || view === 'letter' ? (
+              {view === "drawn" || view === "letter" ? (
                 <Button variant="ghost" icon={SurpriseIcon} onClick={surprise}>
-                  {t('labsScreens.surpriseMe')}
+                  {t("labsScreens.surpriseMe")}
                 </Button>
               ) : null}
             </div>
           }
-          dismiss={{ label: t('common.cancel'), onChoose: onClose }}
-          {...(view === 'gif'
+          dismiss={{ label: t("common.cancel"), onChoose: onClose }}
+          {...(view === "gif"
             ? {}
             : {
                 confirm: {
-                  label: t('screens.faceEditor.useThisFace'),
+                  label: t("screens.faceEditor.useThisFace"),
                   loading: isFetching,
-                  disabled: view === 'photo' && photo === null && !canReframe,
+                  disabled: view === "photo" && photo === null && !canReframe,
                   onChoose: () => {
-                    onUse({ avatar, photo: view === 'photo' ? photo : null, colour });
+                    onUse({ avatar, photo: view === "photo" ? photo : null, colour });
                   },
                 },
               })}
@@ -462,6 +462,6 @@ const FaceEditor = ({ isOpen, onClose, profile, start, onUse }: FaceEditorProps)
   );
 };
 
-FaceEditor.displayName = 'FaceEditor';
+FaceEditor.displayName = "FaceEditor";
 
 export { FaceEditor };

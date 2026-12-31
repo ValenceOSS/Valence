@@ -1,12 +1,12 @@
-import { addedAtMs } from '@ValenceCore/functions/addedAtMs';
-import { HOME_ROW_SIZE } from '@ValenceContracts/constants/HOME_ROW_SIZE';
-import { inBroadcastOrder } from '@ValenceCore/functions/inBroadcastOrder';
-import { isOnContinueWatching } from '@ValenceContracts/schemas/WatchProgress';
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import type { WatchProgress } from '@ValenceContracts/schemas/WatchProgress';
-import { t } from '@ValenceI18n/t';
+import { addedAtMs } from "@ValenceCore/functions/addedAtMs";
+import { HOME_ROW_SIZE } from "@ValenceContracts/constants/HOME_ROW_SIZE";
+import { inBroadcastOrder } from "@ValenceCore/functions/inBroadcastOrder";
+import { isOnContinueWatching } from "@ValenceContracts/schemas/WatchProgress";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
+import { t } from "@ValenceI18n/t";
 
-type RailOpens = { section: 'films' | 'search'; filters: string };
+type RailOpens = { section: "films" | "search"; filters: string };
 
 type Rail = {
   id: string;
@@ -19,7 +19,7 @@ type Rail = {
   isRound?: boolean;
 };
 
-const RESUMING = 'resume';
+const RESUMING = "resume";
 
 const RAIL_LIMIT: number = HOME_ROW_SIZE.most;
 
@@ -56,15 +56,15 @@ const groupIntoRails = (
       return found !== undefined && isOnContinueWatching(found);
     })
     .sort((left, right) => {
-      const leftAt = Date.parse(progress.get(left.id)?.updatedAt ?? '');
-      const rightAt = Date.parse(progress.get(right.id)?.updatedAt ?? '');
+      const leftAt = Date.parse(progress.get(left.id)?.updatedAt ?? "");
+      const rightAt = Date.parse(progress.get(right.id)?.updatedAt ?? "");
 
       return (Number.isNaN(rightAt) ? 0 : rightAt) - (Number.isNaN(leftAt) ? 0 : leftAt);
     })
     .slice(0, RAIL_LIMIT);
 
   if (resuming.length > 0) {
-    rails.push({ id: RESUMING, title: t('common.continueWatching'), items: resuming });
+    rails.push({ id: RESUMING, title: t("common.continueWatching"), items: resuming });
   }
   const recentThreshold = now - RECENT_DAYS * 24 * 60 * 60 * 1000;
 
@@ -74,9 +74,9 @@ const groupIntoRails = (
     .filter((media) => addedAtMs(media.addedAt) >= recentThreshold)
     .sort((left, right) => addedAtMs(right.addedAt) - addedAtMs(left.addedAt))
     .filter((media) => {
-      const series = media.seriesTitle ?? '';
+      const series = media.seriesTitle ?? "";
 
-      if (series === '') {
+      if (series === "") {
         return true;
       }
 
@@ -93,14 +93,14 @@ const groupIntoRails = (
     .slice(0, RAIL_LIMIT);
 
   if (recent.length > 0) {
-    rails.push({ id: 'recent', title: t('common.recentlyAdded'), items: recent });
+    rails.push({ id: "recent", title: t("common.recentlyAdded"), items: recent });
   }
 
   const series = new Map<string, MediaSummary[]>();
   const films: MediaSummary[] = [];
 
   for (const media of items) {
-    if (media.seriesTitle === null || media.seriesTitle === undefined || media.seriesTitle === '') {
+    if (media.seriesTitle === null || media.seriesTitle === undefined || media.seriesTitle === "") {
       films.push(media);
 
       continue;
@@ -135,8 +135,8 @@ const groupIntoRails = (
 
   if (films.length > 0) {
     rails.push({
-      id: 'everything',
-      title: rails.length === 0 ? t('common.everything') : t('common.films'),
+      id: "everything",
+      title: rails.length === 0 ? t("common.everything") : t("common.films"),
       items: [...films].sort((left, right) => left.title.localeCompare(right.title)),
     });
   }

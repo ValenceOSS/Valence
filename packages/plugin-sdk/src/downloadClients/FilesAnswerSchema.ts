@@ -1,6 +1,6 @@
-import { z } from 'zod';
-import { RefusedSchema } from '@ValenceSDK/remoteFiles/RefusedSchema';
-import { RemoteFileSchema } from '@ValenceSDK/remoteFiles/RemoteFileSchema';
+import { z } from "zod";
+import { RefusedSchema } from "@ValenceSDK/remoteFiles/RefusedSchema";
+import { RemoteFileSchema } from "@ValenceSDK/remoteFiles/RemoteFileSchema";
 
 const FilesAnswerSchema = z.union([
   z.object({
@@ -9,7 +9,7 @@ const FilesAnswerSchema = z.union([
       .max(1000)
       .refine(
         (files) => new Set(files.map((file) => file.name)).size === files.length,
-        'Each file is named once',
+        "Each file is named once",
       ),
   }),
   z.object({
@@ -19,10 +19,10 @@ const FilesAnswerSchema = z.union([
       .max(500)
       .refine(
         (folder) =>
-          !folder.startsWith('/') &&
-          !folder.includes('\\') &&
-          folder.split('/').every((part) => part !== '' && part !== '.' && part !== '..'),
-        'A folder is a path inside the shared folder, with no leading slash and no . or .. parts',
+          !folder.startsWith("/") &&
+          !folder.includes("\\") &&
+          folder.split("/").every((part) => part !== "" && part !== "." && part !== ".."),
+        "A folder is a path inside the shared folder, with no leading slash and no . or .. parts",
       ),
   }),
   RefusedSchema,

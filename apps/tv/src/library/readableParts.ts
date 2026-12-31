@@ -13,7 +13,7 @@ const readableParts = (writing: string): string[] =>
   writing
     .split(/\n+/u)
     .map((paragraph) => paragraph.trim())
-    .filter((paragraph) => paragraph !== '')
+    .filter((paragraph) => paragraph !== "")
     .flatMap((paragraph) => {
       if (paragraph.length <= LONGEST) {
         return [paragraph];
@@ -32,7 +32,7 @@ const readableParts = (writing: string): string[] =>
         }
       }
 
-      return parts.map((part) => part.trim()).filter((part) => part !== '');
+      return parts.map((part) => part.trim()).filter((part) => part !== "");
     });
 
 export { readableParts };

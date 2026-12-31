@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { HowFarProps } from './HowFar.types';
+import { StyleSheet, View } from "react-native";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { HowFarProps } from "./HowFar.types";
 
 const styles = StyleSheet.create({
-  bar: { borderRadius: 2, flexDirection: 'row', overflow: 'hidden', width: '100%' },
+  bar: { borderRadius: 2, flexDirection: "row", overflow: "hidden", width: "100%" },
 });
 
 /**
@@ -31,6 +31,6 @@ const HowFar = ({ fraction, label, thickness = 3 }: HowFarProps) => {
   );
 };
 
-HowFar.displayName = 'HowFar';
+HowFar.displayName = "HowFar";
 
 export { HowFar };

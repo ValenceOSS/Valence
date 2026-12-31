@@ -223,8 +223,8 @@ binaries. Same principle, same enforcement.
 in an import specifier.
 
 ```ts
-import Button from '@ValenceUI/Button'; // correct
-import Button from '../../ui/Button/Button'; // banned
+import Button from "@ValenceUI/Button"; // correct
+import Button from "../../ui/Button/Button"; // banned
 ```
 
 Same-directory relative imports (`./Button.types`) are permitted, because a
@@ -308,7 +308,7 @@ export { Button }
 Consumption — **import what is used, and nothing else**:
 
 ```tsx
-import { Button } from '@ValenceUI/Button';
+import { Button } from "@ValenceUI/Button";
 
 const MediaCard = (props: MediaCardProps) => {
   return <Button variant="primary">Play</Button>;
@@ -490,6 +490,12 @@ is promoted to a top-level component under rule 2.
 
 Types shared across components live in `packages/contracts`.
 
+### Quotes
+
+Strings take double quotes everywhere: code, tests, styles and YAML. A string that holds a double quote
+keeps single quotes rather than escaping it. `oxfmt` writes them, `pnpm format:check` fails on anything
+else, and a script that reads our source accepts either.
+
 ---
 
 ## 8. Types
@@ -657,9 +663,9 @@ An icon that is not the colour of the text around it is given a `tone` (`strong`
 it sits. oxlint fails the build on a text colour in an icon's `className`.
 
 ```tsx
-import { Icon } from '@ValenceUI/Icon';
-import { Home as HomeIcon } from '@keyline-icons/react';
-import { Home as HomeFilledIcon } from '@keyline-icons/react/fill';
+import { Icon } from "@ValenceUI/Icon";
+import { Home as HomeIcon } from "@keyline-icons/react";
+import { Home as HomeFilledIcon } from "@keyline-icons/react/fill";
 
 <Icon of={HomeIcon} whenActive={HomeFilledIcon} isActive={isCurrent} size={18} />;
 ```
@@ -736,7 +742,39 @@ them. This is not optional; it is an accessibility requirement.
 
 ## 12. Testing
 
-**Every function and every component is tested. Vitest, co-located.**
+**Every behaviour has a test. Not every file does.**
+
+A test earns its place by failing when Valence stops doing something a person, a client or an
+operator relies on. A test that would fail only because the code was rearranged is not written, and
+is deleted where it is found.
+
+**What deserves a test:**
+
+- **What a person can do, and what they then see**: a flow through a screen, tested once, at the
+  component that owns it.
+- **A decision**: different output for different state, such as empty, loading, offline, refused, a
+  child profile, or an older server.
+- **Errors, permissions and privacy**: what is refused, to whom, and what is said about it.
+- **Contracts**: what a client sends and a server answers, old shapes and new.
+- **Calculation**: parsing, formatting, ordering, matching, negotiation.
+- **Accessibility somebody relies on**: a name that is worked out, where focus goes, what is
+  announced, reduced motion.
+- **A bug that was fixed**: a test that fails without the fix.
+
+**What does not:**
+
+- That a prop, a class, a style or a child reaches the page, or that fixed words are on it.
+- That a component renders, or renders without throwing.
+- What a type, a lint rule, a constant or a library already guarantees. `displayName` is checked by
+  oxlint's `valence/display-name`.
+- What another test already proves. A child's behaviour is not tested again through its parent, and
+  cases that differ in nothing that matters are one test.
+- An in-memory twin or a test helper. Test the real service.
+
+Of two tests for the same behaviour, keep the one closest to what a person does. A component or
+function whose behaviour is proved by its parent's test needs no file of its own.
+
+Tests are Vitest, co-located with what they are about:
 
 ```
 components/MediaCard/MediaCard.test.tsx
@@ -746,8 +784,18 @@ functions/formatDuration.test.ts
 - Components use Vitest + React Testing Library. Query by role and accessible
   name, not by test id or class. If a component is hard to query by role, that is
   usually an accessibility defect in the component, not a testing problem.
-- Coverage thresholds are enforced in CI and are not lowered to make a build
-  pass. Raising them is a PR of its own.
+- Match a name or text in full, as a string: `getByRole("link", { name: "Get a free key (opens in a new
+tab)" })`. A pattern that starts with `^` checks only how the name begins and hides the rest of what a
+  screen reader says, so oxlint's `valence/no-anchored-names` rejects one in a query, in an assertion on
+  a name, text or sentence, and when it is handed to a helper in the same file. Two cases take a pattern
+  without the `^`: words that change from run to run, such as a date or a time, and a check that
+  something is absent, where a pattern still fails if the name's other words change. A pattern for a
+  value nobody reads, such as an id or a URL, may start with `^`.
+- Coverage thresholds are a floor that catches tests being lost, not a target to write tests for.
+  They sit at or just below what a suite covers, and changing one is a PR of its own that says why,
+  never a way to make a build pass. CI checks them for every package that has them except
+  the server and screens, whose tests are split across jobs that each see only part of the coverage;
+  run those with `pnpm --filter <package> exec vitest run --coverage`. The phone and TV apps have none.
 - `apps/mobile`, `apps/tv` and `packages/native` are tested with `jest-expo` rather than Vitest,
   co-located the same way (`packages/native` runs under the TV app's jest). Vitest cannot read the
   Flow syntax React Native ships and a Babel transform in front of it does not take; `jest-expo`

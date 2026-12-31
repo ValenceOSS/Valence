@@ -1,7 +1,7 @@
-import { directionOfKey } from '@ValenceTv/focus/directionOfKey';
-import { moveFocus } from '@ValenceTv/focus/moveFocus';
-import { rememberWhereFocusWent } from '@ValenceTv/focus/rememberWhereFocusWent';
-import type { startFocusEngine as onTheTelevision } from '@ValenceTv/focus/startFocusEngine';
+import { directionOfKey } from "@ValenceTv/focus/directionOfKey";
+import { moveFocus } from "@ValenceTv/focus/moveFocus";
+import { rememberWhereFocusWent } from "@ValenceTv/focus/rememberWhereFocusWent";
+import type { startFocusEngine as onTheTelevision } from "@ValenceTv/focus/startFocusEngine";
 
 let isStarted = false;
 
@@ -28,21 +28,21 @@ const startFocusEngine: typeof onTheTelevision = (page: Document = document): vo
 
   isStarted = true;
 
-  const ownFocus = page.createElement('style');
+  const ownFocus = page.createElement("style");
 
-  ownFocus.textContent = '*:focus { outline: none; }';
+  ownFocus.textContent = "*:focus { outline: none; }";
   page.head.append(ownFocus);
-  page.addEventListener('focusin', (event) => {
+  page.addEventListener("focusin", (event) => {
     rememberWhereFocusWent(event.target);
   });
-  page.addEventListener('keydown', (event) => {
+  page.addEventListener("keydown", (event) => {
     const direction = directionOfKey(event.key);
 
     if (direction === null || event.defaultPrevented) {
       return;
     }
 
-    if (isTyping(page.activeElement) && (direction === 'left' || direction === 'right')) {
+    if (isTyping(page.activeElement) && (direction === "left" || direction === "right")) {
       return;
     }
 

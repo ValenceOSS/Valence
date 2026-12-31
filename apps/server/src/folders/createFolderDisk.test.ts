@@ -1,17 +1,17 @@
-import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
-import { homedir, tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createFolderDisk } from './createFolderDisk';
+import { chmod, mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { homedir, tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { createFolderDisk } from "./createFolderDisk";
 
-let root = '';
+let root = "";
 
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'valence-folders-'));
+  root = await mkdtemp(join(tmpdir(), "valence-folders-"));
 
-  await mkdir(join(root, 'films'));
-  await writeFile(join(root, 'notes.txt'), 'not a folder');
-  await symlink(join(root, 'films'), join(root, 'linked'));
+  await mkdir(join(root, "films"));
+  await writeFile(join(root, "notes.txt"), "not a folder");
+  await symlink(join(root, "films"), join(root, "linked"));
 });
 
 afterEach(async () => {
@@ -19,67 +19,67 @@ afterEach(async () => {
   await rm(root, { recursive: true, force: true });
 });
 
-describe('createFolderDisk', () => {
-  it('reads the names in a folder, saying which are folders and which are links', async () => {
-    const read = await createFolderDisk('darwin').readDirectory(root);
+describe("createFolderDisk", () => {
+  it("reads the names in a folder, saying which are folders and which are links", async () => {
+    const read = await createFolderDisk("darwin").readDirectory(root);
 
     expect(
-      read.kind === 'read' ? [...read.entries].sort((a, b) => a.name.localeCompare(b.name)) : [],
+      read.kind === "read" ? [...read.entries].sort((a, b) => a.name.localeCompare(b.name)) : [],
     ).toEqual([
-      { name: 'films', isDirectory: true, isSymbolicLink: false },
-      { name: 'linked', isDirectory: false, isSymbolicLink: true },
-      { name: 'notes.txt', isDirectory: false, isSymbolicLink: false },
+      { name: "films", isDirectory: true, isSymbolicLink: false },
+      { name: "linked", isDirectory: false, isSymbolicLink: true },
+      { name: "notes.txt", isDirectory: false, isSymbolicLink: false },
     ]);
   });
 
-  it('calls a folder that is not there missing', async () => {
-    await expect(createFolderDisk('darwin').readDirectory(join(root, 'nowhere'))).resolves.toEqual({
-      kind: 'missing',
+  it("calls a folder that is not there missing", async () => {
+    await expect(createFolderDisk("darwin").readDirectory(join(root, "nowhere"))).resolves.toEqual({
+      kind: "missing",
     });
   });
 
-  it('calls a file missing, since there is no folder there to look inside', async () => {
+  it("calls a file missing, since there is no folder there to look inside", async () => {
     await expect(
-      createFolderDisk('darwin').readDirectory(join(root, 'notes.txt')),
+      createFolderDisk("darwin").readDirectory(join(root, "notes.txt")),
     ).resolves.toEqual({
-      kind: 'missing',
+      kind: "missing",
     });
   });
 
   it.skipIf(process.getuid?.() === 0)(
-    'calls a folder it is not allowed into unreadable, which a typing mistake is not',
+    "calls a folder it is not allowed into unreadable, which a typing mistake is not",
     async () => {
-      const locked = join(root, 'locked');
+      const locked = join(root, "locked");
 
       await mkdir(locked);
       await chmod(locked, 0o000);
 
-      await expect(createFolderDisk('darwin').readDirectory(locked)).resolves.toEqual({
-        kind: 'unreadable',
+      await expect(createFolderDisk("darwin").readDirectory(locked)).resolves.toEqual({
+        kind: "unreadable",
       });
 
       await chmod(locked, 0o755);
     },
   );
 
-  it('says whether something is a folder, following a link to where it leads', async () => {
-    const disk = createFolderDisk('darwin');
+  it("says whether something is a folder, following a link to where it leads", async () => {
+    const disk = createFolderDisk("darwin");
 
-    await expect(disk.isDirectory(join(root, 'linked'))).resolves.toBe(true);
-    await expect(disk.isDirectory(join(root, 'notes.txt'))).resolves.toBe(false);
-    await expect(disk.isDirectory(join(root, 'nowhere'))).resolves.toBe(false);
+    await expect(disk.isDirectory(join(root, "linked"))).resolves.toBe(true);
+    await expect(disk.isDirectory(join(root, "notes.txt"))).resolves.toBe(false);
+    await expect(disk.isDirectory(join(root, "nowhere"))).resolves.toBe(false);
   });
 
-  it('starts from the top of the disk and the home folder anywhere but Windows', async () => {
-    const roots = await createFolderDisk('linux').roots();
+  it("starts from the top of the disk and the home folder anywhere but Windows", async () => {
+    const roots = await createFolderDisk("linux").roots();
 
-    expect(roots[0]).toBe('/');
+    expect(roots[0]).toBe("/");
     expect(roots).toContain(homedir());
     expect(new Set(roots).size).toBe(roots.length);
   });
 
-  it('offers only drive letters on Windows', async () => {
-    const roots = await createFolderDisk('win32').roots();
+  it("offers only drive letters on Windows", async () => {
+    const roots = await createFolderDisk("win32").roots();
 
     for (const one of roots) {
       expect(one).toMatch(/^[A-Z]:\\$/);
@@ -87,42 +87,42 @@ describe('createFolderDisk', () => {
   });
 });
 
-describe('making a folder', () => {
-  it('makes it, one level inside a folder that is there', async () => {
-    const disk = createFolderDisk('darwin');
+describe("making a folder", () => {
+  it("makes it, one level inside a folder that is there", async () => {
+    const disk = createFolderDisk("darwin");
 
-    await expect(disk.makeDirectory(join(root, 'anime'))).resolves.toBe('made');
-    await expect(disk.isDirectory(join(root, 'anime'))).resolves.toBe(true);
+    await expect(disk.makeDirectory(join(root, "anime"))).resolves.toBe("made");
+    await expect(disk.isDirectory(join(root, "anime"))).resolves.toBe(true);
   });
 
-  it('says something is already there, whether folder or file', async () => {
-    const disk = createFolderDisk('darwin');
+  it("says something is already there, whether folder or file", async () => {
+    const disk = createFolderDisk("darwin");
 
-    await expect(disk.makeDirectory(join(root, 'films'))).resolves.toBe('exists');
-    await expect(disk.makeDirectory(join(root, 'notes.txt'))).resolves.toBe('exists');
+    await expect(disk.makeDirectory(join(root, "films"))).resolves.toBe("exists");
+    await expect(disk.makeDirectory(join(root, "notes.txt"))).resolves.toBe("exists");
   });
 
-  it('will not build a parent that is not there', async () => {
-    const disk = createFolderDisk('darwin');
+  it("will not build a parent that is not there", async () => {
+    const disk = createFolderDisk("darwin");
 
-    await expect(disk.makeDirectory(join(root, 'nowhere', 'anime'))).resolves.toBe('missing');
-    await expect(disk.isDirectory(join(root, 'nowhere'))).resolves.toBe(false);
+    await expect(disk.makeDirectory(join(root, "nowhere", "anime"))).resolves.toBe("missing");
+    await expect(disk.isDirectory(join(root, "nowhere"))).resolves.toBe(false);
   });
 
-  it('will not make one inside a file', async () => {
+  it("will not make one inside a file", async () => {
     await expect(
-      createFolderDisk('darwin').makeDirectory(join(root, 'notes.txt', 'anime')),
-    ).resolves.toBe('missing');
+      createFolderDisk("darwin").makeDirectory(join(root, "notes.txt", "anime")),
+    ).resolves.toBe("missing");
   });
 
-  it.skipIf(process.getuid?.() === 0)('says so where it is not allowed to write', async () => {
-    const locked = join(root, 'locked');
+  it.skipIf(process.getuid?.() === 0)("says so where it is not allowed to write", async () => {
+    const locked = join(root, "locked");
 
     await mkdir(locked);
     await chmod(locked, 0o555);
 
-    await expect(createFolderDisk('darwin').makeDirectory(join(locked, 'anime'))).resolves.toBe(
-      'denied',
+    await expect(createFolderDisk("darwin").makeDirectory(join(locked, "anime"))).resolves.toBe(
+      "denied",
     );
 
     await chmod(locked, 0o755);

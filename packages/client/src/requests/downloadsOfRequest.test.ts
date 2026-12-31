@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-import { aMediaRequest } from '@ValenceClient/testing/aMediaRequest';
-import { aRequestItem } from '@ValenceClient/testing/aRequestItem';
-import { downloadsOfRequest } from './downloadsOfRequest';
-import type { QueuedDownload } from '@ValenceContracts/schemas/DownloadQueue';
+import { describe, expect, it } from "vitest";
+import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
+import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
+import { downloadsOfRequest } from "./downloadsOfRequest";
+import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 
-const PACK = '6ba7b810-9dad-11d1-80b4-000000000101';
-const SINGLE = '6ba7b810-9dad-11d1-80b4-000000000102';
+const PACK = "6ba7b810-9dad-11d1-80b4-000000000101";
+const SINGLE = "6ba7b810-9dad-11d1-80b4-000000000102";
 
 /**
  * A download a client has, sent at the time given.
@@ -16,13 +16,13 @@ const SINGLE = '6ba7b810-9dad-11d1-80b4-000000000102';
  */
 const aQueued = (id: string, sentAt: string): QueuedDownload => ({
   id,
-  clientId: '6ba7b810-9dad-11d1-80b4-000000000200',
-  clientName: 'qBittorrent',
-  protocol: 'torrent',
-  libraryKind: 'shows',
+  clientId: "6ba7b810-9dad-11d1-80b4-000000000200",
+  clientName: "qBittorrent",
+  protocol: "torrent",
+  libraryKind: "shows",
   title: id,
-  indexerName: 'Indexer',
-  state: 'downloading',
+  indexerName: "Indexer",
+  state: "downloading",
   phase: null,
   sharerQueue: null,
   canPause: true,
@@ -47,31 +47,31 @@ const aQueued = (id: string, sentAt: string): QueuedDownload => ({
   wasPaused: false,
 });
 
-describe('downloadsOfRequest', () => {
-  it('gives each download its own row with what it holds, oldest first', () => {
+describe("downloadsOfRequest", () => {
+  it("gives each download its own row with what it holds, oldest first", () => {
     const request = aMediaRequest({
       items: [
-        aRequestItem({ id: 'e1', state: 'downloading', downloadId: PACK, releaseTitle: 'Pack' }),
-        aRequestItem({ id: 'e2', state: 'downloading', downloadId: PACK, releaseTitle: 'Pack' }),
-        aRequestItem({ id: 'e3', state: 'chosen', downloadId: SINGLE, releaseTitle: 'One' }),
-        aRequestItem({ id: 'e4', state: 'available', downloadId: SINGLE }),
+        aRequestItem({ id: "e1", state: "downloading", downloadId: PACK, releaseTitle: "Pack" }),
+        aRequestItem({ id: "e2", state: "downloading", downloadId: PACK, releaseTitle: "Pack" }),
+        aRequestItem({ id: "e3", state: "chosen", downloadId: SINGLE, releaseTitle: "One" }),
+        aRequestItem({ id: "e4", state: "available", downloadId: SINGLE }),
       ],
     });
     const rows = downloadsOfRequest(request, [
-      aQueued(SINGLE, '2026-01-01T00:00:00.000Z'),
-      aQueued(PACK, '2026-01-02T00:00:00.000Z'),
+      aQueued(SINGLE, "2026-01-01T00:00:00.000Z"),
+      aQueued(PACK, "2026-01-02T00:00:00.000Z"),
     ]);
 
     expect(rows.map((row) => [row.releaseTitle, row.items.length])).toEqual([
-      ['One', 1],
-      ['Pack', 2],
+      ["One", 1],
+      ["Pack", 2],
     ]);
-    expect(rows[1]?.queued?.sentAt).toBe('2026-01-02T00:00:00.000Z');
+    expect(rows[1]?.queued?.sentAt).toBe("2026-01-02T00:00:00.000Z");
   });
 
-  it('keeps a download the client no longer lists, without its progress', () => {
+  it("keeps a download the client no longer lists, without its progress", () => {
     const [row] = downloadsOfRequest(
-      aMediaRequest({ items: [aRequestItem({ state: 'downloading', downloadId: PACK })] }),
+      aMediaRequest({ items: [aRequestItem({ state: "downloading", downloadId: PACK })] }),
       [],
     );
 

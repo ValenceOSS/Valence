@@ -1,5 +1,5 @@
-import { roomPlayerOfExpo } from './roomPlayerOfExpo';
-import type { ExpoPlayer } from './roomPlayerOfExpo';
+import { roomPlayerOfExpo } from "./roomPlayerOfExpo";
+import type { ExpoPlayer } from "./roomPlayerOfExpo";
 
 /**
  * An Expo player standing at a moment.
@@ -11,7 +11,7 @@ const anExpoPlayer = (change: Partial<ExpoPlayer> = {}): ExpoPlayer => ({
   currentTime: 60,
   playing: false,
   playbackRate: 1,
-  status: 'readyToPlay',
+  status: "readyToPlay",
   bufferedPosition: 75,
   duration: 7200,
   play: jest.fn(),
@@ -19,12 +19,12 @@ const anExpoPlayer = (change: Partial<ExpoPlayer> = {}): ExpoPlayer => ({
   ...change,
 });
 
-describe('roomPlayerOfExpo', () => {
-  it('has reached the end where it has stopped at its duration', () => {
+describe("roomPlayerOfExpo", () => {
+  it("has reached the end where it has stopped at its duration", () => {
     expect(roomPlayerOfExpo(anExpoPlayer({ currentTime: 7199.9 })).isEnded()).toBe(true);
   });
 
-  it('has not reached the end while it plays, or stopped short of it, or knows no duration', () => {
+  it("has not reached the end while it plays, or stopped short of it, or knows no duration", () => {
     expect(roomPlayerOfExpo(anExpoPlayer({ currentTime: 7199.9, playing: true })).isEnded()).toBe(
       false,
     );
@@ -32,7 +32,7 @@ describe('roomPlayerOfExpo', () => {
     expect(roomPlayerOfExpo(anExpoPlayer({ currentTime: 0, duration: 0 })).isEnded()).toBe(false);
   });
 
-  it('reads where it is, how much is buffered ahead and whether it is paused', () => {
+  it("reads where it is, how much is buffered ahead and whether it is paused", () => {
     const room = roomPlayerOfExpo(anExpoPlayer());
 
     expect(room.currentSeconds()).toBe(60);
@@ -41,13 +41,13 @@ describe('roomPlayerOfExpo', () => {
     expect(room.isSeeking()).toBe(false);
   });
 
-  it('stands its status in for a browser’s ready state', () => {
+  it("stands its status in for a browser’s ready state", () => {
     expect(roomPlayerOfExpo(anExpoPlayer()).readyState()).toBe(4);
-    expect(roomPlayerOfExpo(anExpoPlayer({ status: 'loading' })).readyState()).toBe(1);
-    expect(roomPlayerOfExpo(anExpoPlayer({ status: 'idle' })).readyState()).toBe(0);
+    expect(roomPlayerOfExpo(anExpoPlayer({ status: "loading" })).readyState()).toBe(1);
+    expect(roomPlayerOfExpo(anExpoPlayer({ status: "idle" })).readyState()).toBe(0);
   });
 
-  it('moves, plays, pauses and changes speed as the party asks', async () => {
+  it("moves, plays, pauses and changes speed as the party asks", async () => {
     const player = anExpoPlayer();
     const room = roomPlayerOfExpo(player, 0.5);
 
@@ -63,7 +63,7 @@ describe('roomPlayerOfExpo', () => {
     expect(room.frameSkewSeconds()).toBe(0.5);
   });
 
-  it('never reports less than nothing buffered', () => {
+  it("never reports less than nothing buffered", () => {
     expect(roomPlayerOfExpo(anExpoPlayer({ bufferedPosition: 10 })).bufferedAheadSeconds()).toBe(0);
   });
 });

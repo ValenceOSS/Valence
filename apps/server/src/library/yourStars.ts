@@ -1,6 +1,6 @@
-import { sql } from 'drizzle-orm';
-import { qualified } from '@ValenceDatabase/qualified';
-import { mediaItem, rating } from '#dialect/Schema';
+import { sql } from "drizzle-orm";
+import { qualified } from "@ValenceDatabase/qualified";
+import { mediaItem, rating } from "#dialect/Schema";
 
 /**
  * What one profile gave an item, as a subquery, or nothing where it gave nothing.

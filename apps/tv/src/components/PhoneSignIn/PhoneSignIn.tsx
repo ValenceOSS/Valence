@@ -1,21 +1,21 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { RotateCcw } from '@keyline-icons/react-native';
-import { Button } from '@ValenceTv/components/Button/Button';
-import { askWhetherTheDeviceMayIn, startDeviceGrant } from '@ValenceClient/session/auth';
-import { anAddressAPhoneCanReach } from '@ValenceClient/session/anAddressAPhoneCanReach';
-import { whereToTypeTheCode } from '@ValenceClient/session/whereToTypeTheCode';
-import { QrCode } from '@ValenceTv/components/QrCode/QrCode';
-import { theServersOrigin } from '@ValenceTv/platform/theServersOrigin';
-import { holdTheSession } from '@ValenceTv/session/holdTheSession';
-import { OVER_THE_LIGHTS } from '@ValenceTv/theme/OVER_THE_LIGHTS';
-import { lineFor } from '@ValenceTv/theme/lineFor';
-import { tokens } from '@ValenceTv/theme/tokens';
-import type { DeviceGrant } from '@ValenceClient/session/auth';
-import type { PhoneSignInProps } from './PhoneSignIn.types';
-import { t } from '@ValenceI18n/t';
-import { tParts } from '@ValenceI18n/tParts';
-import { FONT_FAMILIES } from '@ValenceNative/theme/FONT_FAMILIES';
+import { Fragment, useEffect, useRef, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { RotateCcw } from "@keyline-icons/react-native";
+import { Button } from "@ValenceTv/components/Button/Button";
+import { askWhetherTheDeviceMayIn, startDeviceGrant } from "@ValenceClient/session/auth";
+import { anAddressAPhoneCanReach } from "@ValenceClient/session/anAddressAPhoneCanReach";
+import { whereToTypeTheCode } from "@ValenceClient/session/whereToTypeTheCode";
+import { QrCode } from "@ValenceTv/components/QrCode/QrCode";
+import { theServersOrigin } from "@ValenceTv/platform/theServersOrigin";
+import { holdTheSession } from "@ValenceTv/session/holdTheSession";
+import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { lineFor } from "@ValenceTv/theme/lineFor";
+import { tokens } from "@ValenceTv/theme/tokens";
+import type { DeviceGrant } from "@ValenceClient/session/auth";
+import type { PhoneSignInProps } from "./PhoneSignIn.types";
+import { t } from "@ValenceI18n/t";
+import { tParts } from "@ValenceI18n/tParts";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SLOWS_BY_SECONDS = 5;
 
@@ -56,19 +56,19 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
         return;
       }
 
-      if (outcome.kind === 'signedIn') {
+      if (outcome.kind === "signedIn") {
         await holdTheSession(outcome.token);
         toldIn.current();
 
         return;
       }
 
-      if (outcome.kind === 'refused' || outcome.kind === 'expired' || outcome.kind === 'failed') {
+      if (outcome.kind === "refused" || outcome.kind === "expired" || outcome.kind === "failed") {
         setProblem(
-          outcome.kind === 'refused'
-            ? t('tv.phoneSignIn.thatPhoneSaidNo')
-            : outcome.kind === 'expired'
-              ? t('tv.phoneSignIn.thatCodeRanOutHereIs')
+          outcome.kind === "refused"
+            ? t("tv.phoneSignIn.thatPhoneSaidNo")
+            : outcome.kind === "expired"
+              ? t("tv.phoneSignIn.thatCodeRanOutHereIs")
               : outcome.reason,
         );
         setAttempt((was) => was + 1);
@@ -76,7 +76,7 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
         return;
       }
 
-      const next = outcome.kind === 'slowDown' ? everySeconds + SLOWS_BY_SECONDS : everySeconds;
+      const next = outcome.kind === "slowDown" ? everySeconds + SLOWS_BY_SECONDS : everySeconds;
 
       timer = setTimeout(() => {
         void ask(started, next);
@@ -90,7 +90,7 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
 
       if (started === null) {
         setGrant(null);
-        setProblem(t('tv.phoneSignIn.thisValenceWouldNotStartA'));
+        setProblem(t("tv.phoneSignIn.thisValenceWouldNotStartA"));
 
         return;
       }
@@ -110,7 +110,7 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
     };
   }, [attempt]);
 
-  const origin = theServersOrigin() ?? '';
+  const origin = theServersOrigin() ?? "";
 
   if (grant === null) {
     return (
@@ -121,7 +121,7 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
           <>
             <Text style={styles.problem}>{problem}</Text>
             <Button
-              label={t('common.tryAgain')}
+              label={t("common.tryAgain")}
               icon={RotateCcw}
               isIconAfter
               variant="secondary"
@@ -142,11 +142,11 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
       <QrCode
         value={anAddressAPhoneCanReach(grant.verificationUri, origin)}
         size={isStacked ? 300 : 360}
-        label={t('common.aCodeToScanWithYour')}
+        label={t("common.aCodeToScanWithYour")}
       />
 
       <View style={[styles.steps, isStacked && styles.stackedSteps]}>
-        {tParts('tv.phoneSignIn.scanTheCodeOrGoToAndEnter', {
+        {tParts("tv.phoneSignIn.scanTheCodeOrGoToAndEnter", {
           address: (
             <Text style={styles.address}>
               {whereToTypeTheCode(anAddressAPhoneCanReach(grant.verificationUri, origin))}
@@ -156,7 +156,7 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
             <Text style={[styles.code, isStacked && styles.stackedCode]}>{grant.userCode}</Text>
           ),
         }).map((part, at) =>
-          typeof part === 'string' ? (
+          typeof part === "string" ? (
             <Text key={at.toString()} style={styles.step}>
               {part.trim()}
             </Text>
@@ -170,19 +170,19 @@ const PhoneSignIn = ({ onSignedIn, isStacked = false }: PhoneSignInProps) => {
   );
 };
 
-PhoneSignIn.displayName = 'PhoneSignIn';
+PhoneSignIn.displayName = "PhoneSignIn";
 
 const styles = StyleSheet.create({
   waiting: {
     minHeight: 300,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     gap: tokens.space.md,
   },
-  handoff: { flexDirection: 'row', alignItems: 'center', gap: tokens.space.xl },
-  stacked: { flexDirection: 'column', gap: tokens.space.lg },
+  handoff: { flexDirection: "row", alignItems: "center", gap: tokens.space.xl },
+  stacked: { flexDirection: "column", gap: tokens.space.lg },
   steps: { gap: tokens.space.sm, maxWidth: 720 },
-  stackedSteps: { alignItems: 'center' },
+  stackedSteps: { alignItems: "center" },
   step: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
@@ -194,15 +194,15 @@ const styles = StyleSheet.create({
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
     lineHeight: lineFor(tokens.type.heading),
-    fontWeight: '600',
+    fontWeight: "600",
   },
   code: {
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
     lineHeight: lineFor(tokens.type.hero),
-    fontWeight: '700',
+    fontWeight: "700",
     letterSpacing: 12,
-    fontFamily: 'Menlo',
+    fontFamily: "Menlo",
   },
   stackedCode: { fontSize: tokens.type.title, lineHeight: lineFor(tokens.type.title) },
   problem: {

@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-type AvatarBorderKind = 'ring' | 'gradient' | 'glow' | 'dashed' | 'double';
+type AvatarBorderKind = "ring" | "gradient" | "glow" | "dashed" | "double";
 
 type AvatarBorderProps = {
   kind: AvatarBorderKind | null;

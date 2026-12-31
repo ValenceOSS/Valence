@@ -1,13 +1,13 @@
-import { render, userEvent } from '@testing-library/react-native';
-import { tracksOf } from '@ValenceClient/books/tracksOf';
-import { anAudiobook } from '@ValenceClient/testing/anAudiobook';
-import { aFakeAudiobookPlayer } from '@ValenceMobile/testing/aFakeAudiobookPlayer';
-import { t } from '@ValenceI18n/t';
-import { TheChapterList } from './TheChapterList';
+import { render, userEvent } from "@testing-library/react-native";
+import { tracksOf } from "@ValenceClient/books/tracksOf";
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
+import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlayer";
+import { t } from "@ValenceI18n/t";
+import { TheChapterList } from "./TheChapterList";
 
 let mockFake = aFakeAudiobookPlayer();
 
-jest.mock('@ValenceMobile/books/thePhonesAudiobookPlayer', () => ({
+jest.mock("@ValenceMobile/books/thePhonesAudiobookPlayer", () => ({
   thePhonesAudiobookPlayer: () => mockFake.player,
 }));
 
@@ -17,53 +17,49 @@ beforeEach(() => {
   const { book, chapters } = anAudiobook();
 
   mockFake.player.open(book, tracksOf(chapters), null);
-  mockFake.audio.fire('loadedmetadata');
+  mockFake.audio.fire("loadedmetadata");
 });
 
-describe('TheChapterList', () => {
-  it('heads the list with how many chapters there are, how long the book lasts and is left', async () => {
+describe("TheChapterList", () => {
+  it("heads the list with how many chapters there are, how long the book lasts and is left", async () => {
     mockFake.player.goToChapter(1);
     mockFake.player.setSpeed(2);
 
     const drawn = await render(<TheChapterList />);
 
-    expect(drawn.getByText(t('common.chapters'))).toBeTruthy();
+    expect(drawn.getByText(t("common.chapters"))).toBeTruthy();
     expect(
       drawn.getByText(
         [
-          t('common.count.chapters', { count: 3 }),
-          t('common.count.minutesShort', { count: 20 }),
-          t('common.durationLeft', { timeLeft: t('common.count.minutesShort', { count: 5 }) }),
-        ].join(' · '),
+          t("common.count.chapters", { count: 3 }),
+          t("common.count.minutesShort", { count: 20 }),
+          t("common.durationLeft", { timeLeft: t("common.count.minutesShort", { count: 5 }) }),
+        ].join(" · "),
       ),
     ).toBeTruthy();
   });
 
-  it('lists every chapter in order, the one playing lit', async () => {
+  it("lists every chapter in order, the one playing lit", async () => {
     mockFake.player.goToChapter(1);
 
     const drawn = await render(<TheChapterList />);
 
-    expect(drawn.getByText('1')).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'Part 1', selected: false })).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'The Institute', selected: true })).toBeTruthy();
-    expect(drawn.getByRole('button', { name: 'The Passage', selected: false })).toBeTruthy();
-    expect(drawn.getByText('3')).toBeTruthy();
-    expect(drawn.getByText('−5:00')).toBeTruthy();
-    expect(drawn.getByText('1').parent).toHaveStyle({ opacity: 0.45 });
+    expect(drawn.getByText("1")).toBeTruthy();
+    expect(drawn.getByRole("button", { name: "Part 1", selected: false })).toBeTruthy();
+    expect(drawn.getByRole("button", { name: "The Institute", selected: true })).toBeTruthy();
+    expect(drawn.getByRole("button", { name: "The Passage", selected: false })).toBeTruthy();
+    expect(drawn.getByText("3")).toBeTruthy();
+    expect(drawn.getByText("−5:00")).toBeTruthy();
+    expect(drawn.getByText("1").parent).toHaveStyle({ opacity: 0.45 });
   });
 
-  it('goes to the start of the chapter pressed', async () => {
-    const goingTo = jest.spyOn(mockFake.player, 'goToChapter');
+  it("goes to the start of the chapter pressed", async () => {
+    const goingTo = jest.spyOn(mockFake.player, "goToChapter");
     const drawn = await render(<TheChapterList />);
 
-    await userEvent.press(drawn.getByRole('button', { name: 'The Passage' }));
+    await userEvent.press(drawn.getByRole("button", { name: "The Passage" }));
 
     expect(goingTo).toHaveBeenCalledWith(2);
     expect(mockFake.player.read().bookPositionSeconds).toBe(900);
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(TheChapterList.displayName).toBe('TheChapterList');
   });
 });

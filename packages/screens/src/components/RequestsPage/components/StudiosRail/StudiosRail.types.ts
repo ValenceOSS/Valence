@@ -1,4 +1,4 @@
-import type { CatalogueStudio } from '@ValenceContracts/schemas/CatalogueTitle';
+import type { CatalogueStudio } from "@ValenceContracts/schemas/CatalogueTitle";
 
 type StudiosRailProps = {
   studios: CatalogueStudio[];

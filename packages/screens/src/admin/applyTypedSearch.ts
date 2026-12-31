@@ -1,5 +1,5 @@
-import { parseLogSearch } from '@ValenceClient/admin/parseLogSearch';
-import type { LogView } from '@ValenceClient/admin/logView.types';
+import { parseLogSearch } from "@ValenceClient/admin/parseLogSearch";
+import type { LogView } from "@ValenceClient/admin/logView.types";
 
 /**
  * Turns the fields in what was typed into filters once a word is finished.
@@ -29,7 +29,7 @@ const applyTypedSearch = (typed: string, view: LogView): { typed: string; view: 
   }
 
   return {
-    typed: parsed.text === '' ? '' : `${parsed.text} `,
+    typed: parsed.text === "" ? "" : `${parsed.text} `,
     view: {
       ...view,
       levels: parsed.levels.length === 0 ? view.levels : parsed.levels,

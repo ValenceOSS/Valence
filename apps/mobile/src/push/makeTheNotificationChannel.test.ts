@@ -1,8 +1,8 @@
-import { Platform } from 'react-native';
-import { setNotificationChannelAsync } from 'expo-notifications';
-import { makeTheNotificationChannel } from './makeTheNotificationChannel';
+import { Platform } from "react-native";
+import { setNotificationChannelAsync } from "expo-notifications";
+import { makeTheNotificationChannel } from "./makeTheNotificationChannel";
 
-describe('makeTheNotificationChannel', () => {
+describe("makeTheNotificationChannel", () => {
   const was = Platform.OS;
 
   afterEach(() => {
@@ -10,19 +10,19 @@ describe('makeTheNotificationChannel', () => {
     jest.mocked(setNotificationChannelAsync).mockClear();
   });
 
-  it('makes Valence’s channel on Android, named for whoever reads it', async () => {
-    Platform.OS = 'android';
+  it("makes Valence’s channel on Android, named for whoever reads it", async () => {
+    Platform.OS = "android";
 
     await makeTheNotificationChannel();
 
-    expect(setNotificationChannelAsync).toHaveBeenCalledWith('valence', {
-      name: 'From your server',
+    expect(setNotificationChannelAsync).toHaveBeenCalledWith("valence", {
+      name: "From your server",
       importance: 4,
     });
   });
 
-  it('makes nothing on an iPhone', async () => {
-    Platform.OS = 'ios';
+  it("makes nothing on an iPhone", async () => {
+    Platform.OS = "ios";
 
     await makeTheNotificationChannel();
 

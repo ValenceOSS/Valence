@@ -1,4 +1,4 @@
-import type { SetupState } from '@ValenceContracts/schemas/SetupLink';
+import type { SetupState } from "@ValenceContracts/schemas/SetupLink";
 
 /**
  * Where an account stands with one of its setup links, which was not revoked.
@@ -9,10 +9,10 @@ import type { SetupState } from '@ValenceContracts/schemas/SetupLink';
  */
 const setupStateOf = (link: { expiresAt: Date; usedAt: Date | null }, at: Date): SetupState => {
   if (link.usedAt !== null) {
-    return 'used';
+    return "used";
   }
 
-  return link.expiresAt.getTime() > at.getTime() ? 'waiting' : 'expired';
+  return link.expiresAt.getTime() > at.getTime() ? "waiting" : "expired";
 };
 
 export { setupStateOf };

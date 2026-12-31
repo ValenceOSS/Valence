@@ -1,17 +1,17 @@
-import { useState } from 'react';
-import { worked } from '@ValenceLabs/core/components/Toast/worked';
-import { moveMedia } from '@ValenceClient/library/fetchLibrary';
-import { Dialog } from '@ValenceLabs/core/components/Dialog/Dialog';
-import { DialogContent } from '@ValenceLabs/core/components/DialogContent/DialogContent';
-import { DialogFooter } from '@ValenceLabs/core/components/DialogFooter/DialogFooter';
-import { DialogHeader } from '@ValenceLabs/core/components/DialogHeader/DialogHeader';
-import { DialogSubtitle } from '@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle';
-import { DialogTitle } from '@ValenceLabs/core/components/DialogTitle/DialogTitle';
-import { Field } from '@ValenceLabs/core/components/Field/Field';
-import { Select } from '@ValenceLabs/core/components/Select/Select';
-import { SelectItem } from '@ValenceLabs/core/components/SelectItem/SelectItem';
-import type { MoveToLibraryDialogProps } from './MoveToLibraryDialog.types';
-import { t } from '@ValenceI18n/t';
+import { useState } from "react";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { moveMedia } from "@ValenceClient/library/fetchLibrary";
+import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
+import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
+import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
+import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
+import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
+import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Select } from "@ValenceLabs/core/components/Select/Select";
+import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
+import type { MoveToLibraryDialogProps } from "./MoveToLibraryDialog.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * Moves a film, a programme or one file into another library of films or shows, for something a
@@ -31,19 +31,19 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
   const offered = libraries
     .filter(
       (library) =>
-        library.id !== target?.libraryId && (library.kind === 'movies' || library.kind === 'shows'),
+        library.id !== target?.libraryId && (library.kind === "movies" || library.kind === "shows"),
     )
     .sort((one, other) => Number(other.kind === kind) - Number(one.kind === kind));
   const [chosen, setChosen] = useState<string | null>(null);
   const [isMoving, setIsMoving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const libraryId = offered.some((library) => library.id === chosen)
-    ? (chosen ?? '')
-    : (offered[0]?.id ?? '');
+    ? (chosen ?? "")
+    : (offered[0]?.id ?? "");
   const title =
     target === null
-      ? t('screens.adminArea.moveToLibraryDialog.moveToAnotherLibrary')
-      : t('screens.adminArea.moveToLibraryDialog.moveNameToAnotherLibrary', {
+      ? t("screens.adminArea.moveToLibraryDialog.moveToAnotherLibrary")
+      : t("screens.adminArea.moveToLibraryDialog.moveNameToAnotherLibrary", {
           name: target.name,
         });
 
@@ -58,25 +58,25 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
         }
       }}
     >
-      <DialogHeader compact close closeLabel={t('common.close')}>
+      <DialogHeader compact close closeLabel={t("common.close")}>
         <DialogTitle>{title}</DialogTitle>
         <DialogSubtitle>
-          {target === null ? '' : t('common.count.files', { count: target.items.length })}
+          {target === null ? "" : t("common.count.files", { count: target.items.length })}
         </DialogSubtitle>
       </DialogHeader>
 
       <DialogContent>
         <div className="flex flex-col gap-4">
           <p className="text-sm leading-relaxed text-muted">
-            {t('screens.adminArea.moveToLibraryDialog.theFilesMoveIntoThatLibrary')}
+            {t("screens.adminArea.moveToLibraryDialog.theFilesMoveIntoThatLibrary")}
           </p>
 
           {offered.length === 0 ? (
             <p className="text-sm text-muted">
-              {t('screens.adminArea.moveToLibraryDialog.thereIsNoOtherLibrary')}
+              {t("screens.adminArea.moveToLibraryDialog.thereIsNoOtherLibrary")}
             </p>
           ) : (
-            <Field label={t('common.whichLibrary')}>
+            <Field label={t("common.whichLibrary")}>
               <Select
                 value={libraryId}
                 onValueChange={(id) => {
@@ -100,13 +100,13 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
 
       <DialogFooter
         note={problem ?? undefined}
-        dismiss={{ label: t('common.cancel'), onChoose: onClose }}
+        dismiss={{ label: t("common.cancel"), onChoose: onClose }}
         confirm={{
-          label: t('common.move'),
-          disabled: target === null || libraryId === '',
+          label: t("common.move"),
+          disabled: target === null || libraryId === "",
           loading: isMoving,
           onChoose: () => {
-            if (target === null || libraryId === '') {
+            if (target === null || libraryId === "") {
               return;
             }
 
@@ -118,16 +118,16 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
               libraryId,
             )
               .then((moved) => {
-                if ('problem' in moved) {
+                if ("problem" in moved) {
                   setProblem(moved.problem);
 
                   return;
                 }
 
                 worked(
-                  t('screens.adminArea.moveToLibraryDialog.nameMovedToLibrary', {
+                  t("screens.adminArea.moveToLibraryDialog.nameMovedToLibrary", {
                     name: target.name,
-                    library: offered.find((library) => library.id === libraryId)?.name ?? '',
+                    library: offered.find((library) => library.id === libraryId)?.name ?? "",
                   }),
                 );
                 onMoved(libraryId, moved.jobId);
@@ -142,6 +142,6 @@ const MoveToLibraryDialog = ({ target, libraries, onClose, onMoved }: MoveToLibr
   );
 };
 
-MoveToLibraryDialog.displayName = 'MoveToLibraryDialog';
+MoveToLibraryDialog.displayName = "MoveToLibraryDialog";
 
 export { MoveToLibraryDialog };

@@ -1,7 +1,7 @@
-import { VALENCE_REPOSITORY_URL } from '@ValenceCore/project/VALENCE_REPOSITORY_URL';
-import { Menu, shell } from 'electron';
-import type { MenuItemConstructorOptions } from 'electron';
-import { t } from '@ValenceI18n/t';
+import { VALENCE_REPOSITORY_URL } from "@ValenceCore/project/VALENCE_REPOSITORY_URL";
+import { Menu, shell } from "electron";
+import type { MenuItemConstructorOptions } from "electron";
+import { t } from "@ValenceI18n/t";
 
 type ApplicationMenuNeeds = {
   changeServer: () => void;
@@ -45,67 +45,67 @@ const theApplicationMenu = ({
   checkForUpdates,
   platform = process.platform,
 }: ApplicationMenuNeeds): Menu => {
-  const isMac = platform === 'darwin';
+  const isMac = platform === "darwin";
   const valence: MenuItemConstructorOptions = {
-    label: t('common.valence'),
+    label: t("common.valence"),
     submenu: [
-      { role: 'about' },
+      { role: "about" },
       ...(checkForUpdates === undefined
         ? []
-        : [{ label: t('common.checkForUpdates'), click: checkForUpdates }]),
-      { type: 'separator' },
+        : [{ label: t("common.checkForUpdates"), click: checkForUpdates }]),
+      { type: "separator" },
       {
-        label: t('common.changeServer'),
-        accelerator: t('desktop.main.theApplicationMenu.cmdOrCtrlShiftS'),
+        label: t("common.changeServer"),
+        accelerator: t("desktop.main.theApplicationMenu.cmdOrCtrlShiftS"),
         click: changeServer,
       },
-      { type: 'separator' },
-      { role: 'services' },
-      { type: 'separator' },
-      { role: 'hide' },
-      { role: 'hideOthers' },
-      { role: 'unhide' },
-      { type: 'separator' },
-      { role: 'quit' },
+      { type: "separator" },
+      { role: "services" },
+      { type: "separator" },
+      { role: "hide" },
+      { role: "hideOthers" },
+      { role: "unhide" },
+      { type: "separator" },
+      { role: "quit" },
     ],
   };
 
   const file: MenuItemConstructorOptions = {
-    label: t('desktop.main.theApplicationMenu.file'),
+    label: t("desktop.main.theApplicationMenu.file"),
     submenu: [
       {
-        label: t('common.changeServer'),
-        accelerator: t('desktop.main.theApplicationMenu.cmdOrCtrlShiftS'),
+        label: t("common.changeServer"),
+        accelerator: t("desktop.main.theApplicationMenu.cmdOrCtrlShiftS"),
         click: changeServer,
       },
-      ...(isMac ? [] : [{ type: 'separator' } as const, { role: 'quit' } as const]),
+      ...(isMac ? [] : [{ type: "separator" } as const, { role: "quit" } as const]),
     ],
   };
 
   const menu = Menu.buildFromTemplate([
     ...(isMac ? [valence] : []),
     file,
-    { role: 'editMenu' },
+    { role: "editMenu" },
     {
-      label: t('common.view'),
+      label: t("common.view"),
       submenu: [
-        { role: 'reload' },
-        { role: 'forceReload' },
-        ...(hasDevTools ? [{ role: 'toggleDevTools' } as const] : []),
-        { type: 'separator' },
-        { role: 'resetZoom' },
-        { role: 'zoomIn' },
-        { role: 'zoomOut' },
-        { type: 'separator' },
-        { role: 'togglefullscreen' },
+        { role: "reload" },
+        { role: "forceReload" },
+        ...(hasDevTools ? [{ role: "toggleDevTools" } as const] : []),
+        { type: "separator" },
+        { role: "resetZoom" },
+        { role: "zoomIn" },
+        { role: "zoomOut" },
+        { type: "separator" },
+        { role: "togglefullscreen" },
       ],
     },
-    { role: 'windowMenu' },
+    { role: "windowMenu" },
     {
-      role: 'help',
+      role: "help",
       submenu: [
         {
-          label: t('desktop.main.theApplicationMenu.valenceOnTheWeb'),
+          label: t("desktop.main.theApplicationMenu.valenceOnTheWeb"),
           click: () => {
             void shell.openExternal(VALENCE_REPOSITORY_URL);
           },

@@ -1,4 +1,4 @@
-import type { READING_THEME_IDS } from '@ValenceCore/tokens/READING_THEME_IDS';
+import type { READING_THEME_IDS } from "@ValenceCore/tokens/READING_THEME_IDS";
 
 type AReadingLookProps = {
   theme: (typeof READING_THEME_IDS)[number];

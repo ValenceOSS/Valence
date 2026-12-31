@@ -1,11 +1,11 @@
-import type { MediaSummary } from '@ValenceContracts/schemas/Library';
-import { t } from '@ValenceI18n/t';
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
+import { t } from "@ValenceI18n/t";
 
 const FRESH_FOR_MS = 14 * 24 * 60 * 60 * 1000;
 
 const MOST_FLAGGED = 6;
 
-type Flagged = Pick<MediaSummary, 'id' | 'addedAt' | 'seriesId' | 'seriesTitle'>;
+type Flagged = Pick<MediaSummary, "id" | "addedAt" | "seriesId" | "seriesTitle">;
 
 /**
  * What stands for a title across the library: a programme by its series, however many of its
@@ -60,8 +60,8 @@ const freshFlags = (
       .map(([key]) => [
         key,
         now - (oldest.get(key) ?? 0) > FRESH_FOR_MS
-          ? t('client.library.freshFlags.newEpisode')
-          : t('screens.profileEditor.readProfileForm.new'),
+          ? t("client.library.freshFlags.newEpisode")
+          : t("screens.profileEditor.readProfileForm.new"),
       ]),
   );
 

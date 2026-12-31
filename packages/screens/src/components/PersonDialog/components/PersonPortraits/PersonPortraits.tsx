@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'motion/react';
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import {
   ChevronLeft as ChevronLeftIcon,
   ChevronRight as ChevronRightIcon,
-} from '@keyline-icons/react';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Pagination } from '@ValenceLabs/core/components/Pagination/Pagination';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { PersonPortraitsProps } from './PersonPortraits.types';
-import { t } from '@ValenceI18n/t';
+} from "@keyline-icons/react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { PersonPortraitsProps } from "./PersonPortraits.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The pictures of somebody the catalogue has, one at a time, turned through with the arrows or the
@@ -29,7 +29,7 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
   }, [first]);
 
   return (
-    <div className={cn('relative size-full', className)}>
+    <div className={cn("relative size-full", className)}>
       <AnimatePresence initial={false}>
         <motion.img
           key={portraits[shownAt]}
@@ -38,7 +38,7 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: isStill ? 0 : 0.2, ease: 'easeOut' }}
+          transition={{ duration: isStill ? 0 : 0.2, ease: "easeOut" }}
           className="absolute inset-0 size-full object-cover"
         />
       </AnimatePresence>
@@ -50,7 +50,7 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
               variant="glass"
               size="sm"
               icon={ChevronLeftIcon}
-              label={t('common.previous')}
+              label={t("common.previous")}
               onClick={() => {
                 setAt((shownAt - 1 + count) % count);
               }}
@@ -62,7 +62,7 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
               variant="glass"
               size="sm"
               icon={ChevronRightIcon}
-              label={t('common.next')}
+              label={t("common.next")}
               onClick={() => {
                 setAt((shownAt + 1) % count);
               }}
@@ -76,7 +76,7 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
               count={count}
               page={shownAt}
               onPageChange={setAt}
-              label={t('screens.personDialog.pictures')}
+              label={t("screens.personDialog.pictures")}
             />
           </div>
         </>
@@ -85,6 +85,6 @@ const PersonPortraits = ({ portraits, className }: PersonPortraitsProps) => {
   );
 };
 
-PersonPortraits.displayName = 'PersonPortraits';
+PersonPortraits.displayName = "PersonPortraits";
 
 export { PersonPortraits };

@@ -1,4 +1,4 @@
-import type { Release, ReleaseSearch } from '@ValenceContracts/schemas/Indexer';
+import type { Release, ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
 
 type ReleaseSearcher = {
   id: string;

@@ -1,4 +1,4 @@
-import { settleTheOrientation } from '@ValenceMobile/platform/settleTheOrientation';
+import { settleTheOrientation } from "@ValenceMobile/platform/settleTheOrientation";
 
 /**
  * Keeps this phone the way up somebody is holding it while they look around, unless a film on

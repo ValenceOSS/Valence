@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { fetchImportRun } from '@ValenceClient/imports/fetchImportRun';
-import type { MediaImportRun } from '@ValenceContracts/schemas/MediaImport';
+import { useEffect, useState } from "react";
+import { fetchImportRun } from "@ValenceClient/imports/fetchImportRun";
+import type { MediaImportRun } from "@ValenceContracts/schemas/MediaImport";
 
 const EVERY_MILLISECONDS = 1000;
 
@@ -13,7 +13,7 @@ const EVERY_MILLISECONDS = 1000;
 const useImportRun = (started: MediaImportRun | null): MediaImportRun | null => {
   const [run, setRun] = useState(started);
   const id = run?.id ?? null;
-  const isMoving = run?.state === 'planning' || run?.state === 'importing';
+  const isMoving = run?.state === "planning" || run?.state === "importing";
 
   useEffect(() => {
     setRun(started);
@@ -27,7 +27,7 @@ const useImportRun = (started: MediaImportRun | null): MediaImportRun | null => 
     let isLive = true;
     const timer = setInterval(() => {
       void fetchImportRun(id).then((answer) => {
-        if (isLive && answer.kind === 'answered') {
+        if (isLive && answer.kind === "answered") {
           setRun(answer.value);
         }
       });

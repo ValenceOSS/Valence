@@ -1,9 +1,9 @@
-import { Inbox } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { Popover } from '@ValenceLabs/core/components/Popover/Popover';
-import { NotificationList } from '@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList';
-import type { NotificationBellProps } from './NotificationBell.types';
-import { t } from '@ValenceI18n/t';
+import { Inbox } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
+import { NotificationList } from "@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList";
+import type { NotificationBellProps } from "./NotificationBell.types";
+import { t } from "@ValenceI18n/t";
 
 const COUNTED_UP_TO = 9;
 
@@ -36,7 +36,7 @@ const NotificationBell = ({
   isInTheWindowBar = false,
 }: NotificationBellProps) => (
   <Popover
-    label={t('common.notifications')}
+    label={t("common.notifications")}
     side="bottom"
     align="center"
     padding="none"
@@ -49,12 +49,12 @@ const NotificationBell = ({
     trigger={
       <Button
         variant="ghost"
-        size={isInTheWindowBar ? 'xs' : 'md'}
+        size={isInTheWindowBar ? "xs" : "md"}
         icon={Inbox}
-        label={t('common.notifications')}
+        label={t("common.notifications")}
         count={unread}
         countMax={COUNTED_UP_TO}
-        countLabel={t('desktop.main.showTheUnreadCount.countUnread', { count: unread })}
+        countLabel={t("desktop.main.showTheUnreadCount.countUnread", { count: unread })}
       />
     }
   >
@@ -70,6 +70,6 @@ const NotificationBell = ({
   </Popover>
 );
 
-NotificationBell.displayName = 'NotificationBell';
+NotificationBell.displayName = "NotificationBell";
 
 export { NotificationBell };

@@ -1,8 +1,8 @@
-import { translateMessageIfAny } from '@ValenceI18n/translateMessageIfAny';
-import { t } from '@ValenceI18n/t';
-import { docsFor } from '@ValenceCore/functions/docsFor';
-import type { RequestsOverview } from '@ValenceContracts/schemas/Requests';
-import type { RequestsHealth } from './RequestsHealth.types';
+import { translateMessageIfAny } from "@ValenceI18n/translateMessageIfAny";
+import { t } from "@ValenceI18n/t";
+import { docsFor } from "@ValenceCore/functions/docsFor";
+import type { RequestsOverview } from "@ValenceContracts/schemas/Requests";
+import type { RequestsHealth } from "./RequestsHealth.types";
 
 /**
  * Says how the VPN the requests service downloads through is, as a badge and the line beneath it.
@@ -15,41 +15,41 @@ const describeRequestsVpn = (overview: RequestsOverview): RequestsHealth => {
 
   if (vpn === null) {
     return {
-      label: t('common.notChecked'),
-      tone: 'quiet',
-      detail: t('screens.requestsPanel.describeRequestsVpn.nothingCanBeSaidAboutThe'),
+      label: t("common.notChecked"),
+      tone: "quiet",
+      detail: t("screens.requestsPanel.describeRequestsVpn.nothingCanBeSaidAboutThe"),
     };
   }
 
   if (!vpn.isConfigured) {
     return {
-      label: t('screens.requestsPanel.describeRequestsVpn.notSetUp'),
-      tone: 'quiet',
-      detail: t('screens.requestsPanel.describeRequestsVpn.downloadsLeaveFromThisServersOwn'),
+      label: t("screens.requestsPanel.describeRequestsVpn.notSetUp"),
+      tone: "quiet",
+      detail: t("screens.requestsPanel.describeRequestsVpn.downloadsLeaveFromThisServersOwn"),
     };
   }
 
   if (vpn.isUp !== true) {
     return {
-      label: t('screens.requestsPanel.describeRequestsVpn.down'),
-      tone: 'error',
+      label: t("screens.requestsPanel.describeRequestsVpn.down"),
+      tone: "error",
       detail:
         translateMessageIfAny(vpn.problem) ??
-        t('screens.requestsPanel.describeRequestsVpn.theTunnelIsDown'),
-      help: docsFor(vpn.problemCode ?? 'VpnDown'),
+        t("screens.requestsPanel.describeRequestsVpn.theTunnelIsDown"),
+      help: docsFor(vpn.problemCode ?? "VpnDown"),
     };
   }
 
   const where = [vpn.publicAddress, vpn.country].filter((part) => part !== null);
 
   return {
-    label: t('screens.requestsPanel.describeRequestsVpn.up'),
-    tone: 'success',
+    label: t("screens.requestsPanel.describeRequestsVpn.up"),
+    tone: "success",
     detail:
       where.length === 0
-        ? t('screens.requestsPanel.describeRequestsVpn.theTunnelIsUp')
-        : t('screens.requestsPanel.describeRequestsVpn.theTunnelIsUpAndTraffic', {
-            value: where.join(', '),
+        ? t("screens.requestsPanel.describeRequestsVpn.theTunnelIsUp")
+        : t("screens.requestsPanel.describeRequestsVpn.theTunnelIsUpAndTraffic", {
+            value: where.join(", "),
           }),
   };
 };

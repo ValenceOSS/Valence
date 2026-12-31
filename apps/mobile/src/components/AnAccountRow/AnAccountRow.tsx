@@ -1,11 +1,11 @@
-import { ChevronRight } from '@keyline-icons/react-native';
-import { StyleSheet, View } from 'react-native';
-import { ASpinner } from '@ValenceMobile/components/ASpinner/ASpinner';
-import { Button } from '@ValenceMobile/components/Button/Button';
-import { Icon } from '@ValenceMobile/components/Icon/Icon';
-import { Words } from '@ValenceMobile/components/Words/Words';
-import { useTheColours } from '@ValenceMobile/theme/useTheColours';
-import type { AnAccountRowProps } from './AnAccountRow.types';
+import { ChevronRight } from "@keyline-icons/react-native";
+import { StyleSheet, View } from "react-native";
+import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
+import { Button } from "@ValenceMobile/components/Button/Button";
+import { Icon } from "@ValenceMobile/components/Icon/Icon";
+import { Words } from "@ValenceMobile/components/Words/Words";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
+import type { AnAccountRowProps } from "./AnAccountRow.types";
 
 const ICON = 20;
 
@@ -13,17 +13,17 @@ const CHEVRON = 18;
 
 const styles = StyleSheet.create({
   count: {
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 999,
-    justifyContent: 'center',
+    justifyContent: "center",
     minWidth: 22,
     paddingHorizontal: 7,
     paddingVertical: 2,
   },
-  icon: { alignItems: 'center', width: ICON },
+  icon: { alignItems: "center", width: ICON },
   row: {
-    alignItems: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+    flexDirection: "row",
     gap: 14,
     minHeight: 52,
     paddingHorizontal: 16,
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   },
   heldOff: { opacity: 0.4 },
   said: { flex: 1, gap: 2 },
-  value: { flexShrink: 1, maxWidth: '50%' },
+  value: { flexShrink: 1, maxWidth: "50%" },
 });
 
 /**
@@ -77,7 +77,7 @@ const AnAccountRow = ({
         </View>
 
         <View style={styles.said}>
-          <Words size="lead" lines={1} {...(isDestructive ? { tone: 'danger' } : {})}>
+          <Words size="lead" lines={1} {...(isDestructive ? { tone: "danger" } : {})}>
             {says}
           </Words>
           {detail === undefined ? null : (
@@ -113,6 +113,6 @@ const AnAccountRow = ({
   );
 };
 
-AnAccountRow.displayName = 'AnAccountRow';
+AnAccountRow.displayName = "AnAccountRow";
 
 export { AnAccountRow };

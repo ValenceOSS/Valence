@@ -7,7 +7,7 @@ const SECONDS_PER_HOUR = 3600;
  * @param value - The number.
  * @returns It, to two digits.
  */
-const pad = (value: number): string => value.toString().padStart(2, '0');
+const pad = (value: number): string => value.toString().padStart(2, "0");
 
 /**
  * Formats a length of time as a clock reads it — `h:mm:ss`, dropping the hours entirely when there

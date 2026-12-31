@@ -12,7 +12,7 @@ import {
   sentDownload,
   serviceEvent,
   setting,
-} from '@ValenceRequests/db/postgres/Schema';
+} from "@ValenceRequests/db/postgres/Schema";
 
 const REQUESTS_SCHEMA = {
   annasBook,

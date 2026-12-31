@@ -1,5 +1,5 @@
-import { Checkbox } from '@ValenceLabs/core/components/Checkbox/Checkbox';
-import type { AskerPickerProps } from './AskerPicker.types';
+import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
+import type { AskerPickerProps } from "./AskerPicker.types";
 
 /**
  * Who a quality profile is for, as roles or as accounts, each ticked or not, with one box above
@@ -63,6 +63,6 @@ const AskerPicker = ({
   </fieldset>
 );
 
-AskerPicker.displayName = 'AskerPicker';
+AskerPicker.displayName = "AskerPicker";
 
 export { AskerPicker };

@@ -1,11 +1,11 @@
-import { BrandGlyph } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph';
-import { TruncatedText } from '@ValenceLabs/core/components/TruncatedText/TruncatedText';
-import { Tooltip } from '@ValenceLabs/core/components/Tooltip/Tooltip';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { WORDMARKS, marksOfDevice } from '@ValenceScreens/devices/marksOfDevice';
-import { Sentence } from '@ValenceScreens/components/Sentence/Sentence';
-import { cn } from '@ValenceLabs/core/functions/cn';
-import type { DeviceLabelProps } from './DeviceLabel.types';
+import { BrandGlyph } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph";
+import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { WORDMARKS, marksOfDevice } from "@ValenceScreens/devices/marksOfDevice";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import type { DeviceLabelProps } from "./DeviceLabel.types";
 
 /**
  * A device on one line, each half with its mark: the device by its system's mark or its shape, then
@@ -24,7 +24,7 @@ const DeviceLabel = ({
   device,
   client = null,
   identity = null,
-  clientKind = 'browser',
+  clientKind = "browser",
   userAgent = null,
 }: DeviceLabelProps) => {
   const named = (text: string) =>
@@ -38,8 +38,8 @@ const DeviceLabel = ({
   const deviceNamed = (
     <span
       className={cn(
-        'flex min-w-0 items-center gap-1.5',
-        client === null ? '' : 'max-w-[60%] shrink-0',
+        "flex min-w-0 items-center gap-1.5",
+        client === null ? "" : "max-w-[60%] shrink-0",
       )}
     >
       {system === null ? (
@@ -85,6 +85,6 @@ const DeviceLabel = ({
   );
 };
 
-DeviceLabel.displayName = 'DeviceLabel';
+DeviceLabel.displayName = "DeviceLabel";
 
 export { DeviceLabel };

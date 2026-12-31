@@ -1,18 +1,18 @@
-import { useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   clearNotifications,
   markNotificationsRead,
-} from '@ValenceClient/notifications/fetchNotifications';
+} from "@ValenceClient/notifications/fetchNotifications";
 import {
   canReceivePush,
   isThisBrowserSubscribed,
   subscribeToPush,
   unsubscribeFromPush,
-} from '@ValenceScreens/notifications/subscribeToPush';
-import { notificationQueries } from '@ValenceClient/query/notificationQueries';
-import type { Inbox } from '@ValenceClient/notifications/fetchNotifications';
-import type { NotificationBellProps } from '@ValenceScreens/components/NotificationBell/NotificationBell.types';
+} from "@ValenceScreens/notifications/subscribeToPush";
+import { notificationQueries } from "@ValenceClient/query/notificationQueries";
+import type { Inbox } from "@ValenceClient/notifications/fetchNotifications";
+import type { NotificationBellProps } from "@ValenceScreens/components/NotificationBell/NotificationBell.types";
 
 const NOTHING_WAITING: Inbox = { notifications: [], unread: 0 };
 
@@ -30,9 +30,9 @@ const useTheInbox = (isOn = true): NotificationBellProps & { isKnown: boolean } 
   const held = useQuery({ ...notificationQueries.inbox(), enabled: isOn });
   const inbox = held.data ?? NOTHING_WAITING;
   const howToPush = useQuery({ ...notificationQueries.settings(), enabled: isOn });
-  const pushKey = howToPush.data?.pushPublicKey ?? '';
+  const pushKey = howToPush.data?.pushPublicKey ?? "";
   const isSubscribed = useQuery({
-    queryKey: [...notificationQueries.key, 'thisBrowser'],
+    queryKey: [...notificationQueries.key, "thisBrowser"],
     queryFn: isThisBrowserSubscribed,
     enabled: isOn && canReceivePush(),
   });
@@ -42,7 +42,7 @@ const useTheInbox = (isOn = true): NotificationBellProps & { isKnown: boolean } 
     isKnown: held.data !== undefined,
     notifications: inbox.notifications,
     unread: inbox.unread,
-    ...(pushKey === '' || !canReceivePush()
+    ...(pushKey === "" || !canReceivePush()
       ? {}
       : {
           push: {

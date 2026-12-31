@@ -1,18 +1,18 @@
 /* oxlint-disable valence/no-hard-coded-strings -- AniList's own format names and the cour orders a request stores, matched rather than shown */
-import type { AniListEntry } from '@ValenceServer/requests/anilist/AniListEntry';
-import type { EpisodeGroup } from '@ValenceServer/requests/anime/EpisodeGroup';
+import type { AniListEntry } from "@ValenceServer/requests/anilist/AniListEntry";
+import type { EpisodeGroup } from "@ValenceServer/requests/anime/EpisodeGroup";
 import type {
   AnimeCour,
   AnimeEpisode,
   AnimeFacts,
   CourOrder,
   CourSource,
-} from '@ValenceContracts/schemas/Anime';
-import type { CatalogueEpisode } from '@ValenceContracts/schemas/MediaRequest';
+} from "@ValenceContracts/schemas/Anime";
+import type { CatalogueEpisode } from "@ValenceContracts/schemas/MediaRequest";
 
 type Range = { start: number; count: number; name: string | null };
 
-const SERIES_FORMATS = new Set(['TV', 'TV_SHORT', 'ONA']);
+const SERIES_FORMATS = new Set(["TV", "TV_SHORT", "ONA"]);
 
 const DAYS_APART = 2;
 
@@ -119,7 +119,7 @@ const groupRanges = (group: EpisodeGroup, regular: readonly CatalogueEpisode[]):
     regular.findIndex((one) => one.season === season && one.episode === episode);
   const parts = group.groups
     .map((part) => ({
-      name: part.name.trim() === '' ? null : part.name.trim(),
+      name: part.name.trim() === "" ? null : part.name.trim(),
       at: part.episodes
         .filter((one) => one.season > 0)
         .map((one) => indexOf(one.season, one.episode)),
@@ -178,7 +178,7 @@ const namesOf = (entry: AniListEntry | undefined): string[] =>
     : [
         ...new Set(
           [entry.english, entry.romaji, entry.native, ...entry.synonyms].filter(
-            (name): name is string => name !== null && name.trim() !== '',
+            (name): name is string => name !== null && name.trim() !== "",
           ),
         ),
       ].slice(0, MOST_NAMES);
@@ -244,13 +244,13 @@ const animeFactsOf = (
   episodes: readonly CatalogueEpisode[],
   entries: readonly AniListEntry[],
   groups: readonly EpisodeGroup[],
-  order: CourOrder = 'auto',
+  order: CourOrder = "auto",
 ): AnimeFacts => {
   const regular = episodes
     .filter((episode) => episode.season > 0)
     .toSorted((left, right) => left.season - right.season || left.episode - right.episode);
   const anchors = anchorsOf(
-    entries.filter((entry) => SERIES_FORMATS.has(entry.format ?? '')),
+    entries.filter((entry) => SERIES_FORMATS.has(entry.format ?? "")),
     regular,
   );
   const bySeason = seasonRanges(regular);
@@ -259,23 +259,23 @@ const animeFactsOf = (
 
     return ranges === null ? [] : [{ group, ranges }];
   });
-  const chosenGroup = order.startsWith('group:')
+  const chosenGroup = order.startsWith("group:")
     ? trusted.find(({ group }) => `group:${group.id}` === order)
     : undefined;
   const linedUpGroup = trusted.find(({ ranges }) => linesUp(ranges, anchors));
   const picked: { source: CourSource; ranges: Range[]; groupId: string | null } =
     chosenGroup !== undefined
-      ? { source: 'group', ranges: chosenGroup.ranges, groupId: chosenGroup.group.id }
-      : order === 'seasons' || anchors.length === 0
-        ? { source: 'seasons', ranges: bySeason, groupId: null }
-        : order === 'anilist'
-          ? { source: 'anilist', ranges: aniListRanges(anchors, regular.length), groupId: null }
+      ? { source: "group", ranges: chosenGroup.ranges, groupId: chosenGroup.group.id }
+      : order === "seasons" || anchors.length === 0
+        ? { source: "seasons", ranges: bySeason, groupId: null }
+        : order === "anilist"
+          ? { source: "anilist", ranges: aniListRanges(anchors, regular.length), groupId: null }
           : linesUp(bySeason, anchors)
-            ? { source: 'seasons', ranges: bySeason, groupId: null }
+            ? { source: "seasons", ranges: bySeason, groupId: null }
             : linedUpGroup !== undefined
-              ? { source: 'group', ranges: linedUpGroup.ranges, groupId: linedUpGroup.group.id }
+              ? { source: "group", ranges: linedUpGroup.ranges, groupId: linedUpGroup.group.id }
               : {
-                  source: 'anilist',
+                  source: "anilist",
                   ranges: aniListRanges(anchors, regular.length),
                   groupId: null,
                 };
@@ -338,14 +338,14 @@ const animeFactsOf = (
       groupCount: group.groups.length,
     })),
     films: entries
-      .filter((entry) => entry.format === 'MOVIE')
+      .filter((entry) => entry.format === "MOVIE")
       .map((entry) => ({
         anilistId: entry.id,
-        title: entry.english ?? entry.romaji ?? entry.native ?? '',
+        title: entry.english ?? entry.romaji ?? entry.native ?? "",
         year: entry.startDate === null ? null : Number(entry.startDate.slice(0, 4)),
         tmdbId: null,
       }))
-      .filter((film) => film.title !== ''),
+      .filter((film) => film.title !== ""),
   };
 };
 

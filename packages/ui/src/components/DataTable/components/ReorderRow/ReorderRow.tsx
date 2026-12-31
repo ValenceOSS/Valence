@@ -1,11 +1,11 @@
-import { Reorder, useDragControls } from 'motion/react';
-import type { ReorderRowProps } from './ReorderRow.types';
+import { Reorder, useDragControls } from "motion/react";
+import type { ReorderRowProps } from "./ReorderRow.types";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- a CSS selector, not words anyone reads
 const CONTROLS = 'button, a, input, select, textarea, [role="combobox"], [role="switch"]';
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- a CSS selector, not words anyone reads
-const GRIP = '[data-reorder-grip]';
+const GRIP = "[data-reorder-grip]";
 
 /**
  * A top-level row of a table that may be dragged into a new order: picked up from its handle or
@@ -41,7 +41,7 @@ const ReorderRow = ({
     return (
       <tr
         {...(measureRef === undefined ? {} : { ref: measureRef })}
-        {...(index === undefined ? {} : { 'data-index': index })}
+        {...(index === undefined ? {} : { "data-index": index })}
         data-highlight={id}
         data-depth={depth}
         {...(onClick === undefined ? {} : { onClick })}
@@ -80,6 +80,6 @@ const ReorderRow = ({
   );
 };
 
-ReorderRow.displayName = 'ReorderRow';
+ReorderRow.displayName = "ReorderRow";
 
 export { ReorderRow };

@@ -1,4 +1,4 @@
-import type { HardwareTestReport } from '@ValenceContracts/schemas/HardwareTestReport';
+import type { HardwareTestReport } from "@ValenceContracts/schemas/HardwareTestReport";
 
 type HardwareTestResultProps = {
   report: HardwareTestReport | null;

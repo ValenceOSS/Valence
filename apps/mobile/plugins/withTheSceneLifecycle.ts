@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { withAppDelegate, withInfoPlist } from 'expo/config-plugins';
-import type { ConfigPlugin } from 'expo/config-plugins';
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { withAppDelegate, withInfoPlist } from "expo/config-plugins";
+import type { ConfigPlugin } from "expo/config-plugins";
 
-const THE_DELEGATE = join(import.meta.dirname, '..', 'modules', 'scene', 'SceneDelegate.swift');
+const THE_DELEGATE = join(import.meta.dirname, "..", "modules", "scene", "SceneDelegate.swift");
 
 const THE_OLD_WAY = `#if os(iOS) || os(tvOS)
     window = UIWindow(frame: UIScreen.main.bounds)
@@ -43,13 +43,13 @@ const ALSO_HOLDS_THE_LAUNCH = `  var reactNativeFactory: RCTReactNativeFactory?
  */
 const withTheSceneLifecycle: ConfigPlugin = (config) => {
   const withManifest = withInfoPlist(config, (asked) => {
-    asked.modResults['UIApplicationSceneManifest'] = {
+    asked.modResults["UIApplicationSceneManifest"] = {
       UIApplicationSupportsMultipleScenes: false,
       UISceneConfigurations: {
         UIWindowSceneSessionRoleApplication: [
           {
-            UISceneConfigurationName: 'Default Configuration',
-            UISceneDelegateClassName: '$(PRODUCT_MODULE_NAME).SceneDelegate',
+            UISceneConfigurationName: "Default Configuration",
+            UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).SceneDelegate",
           },
         ],
       },
@@ -61,19 +61,19 @@ const withTheSceneLifecycle: ConfigPlugin = (config) => {
   return withAppDelegate(withManifest, (asked) => {
     const { contents } = asked.modResults;
 
-    if (!contents.includes('UIWindow(')) {
+    if (!contents.includes("UIWindow(")) {
       return asked;
     }
 
     if (!contents.includes(THE_OLD_WAY)) {
       throw new Error(
-        'Expo no longer writes the application delegate this expected, so the scene lifecycle was not adopted and this build would not start on iOS 27.',
+        "Expo no longer writes the application delegate this expected, so the scene lifecycle was not adopted and this build would not start on iOS 27.",
       );
     }
 
     asked.modResults.contents = `${contents
       .replace(THE_OLD_WAY, THE_NEW_WAY)
-      .replace(HOLDS_THE_LAUNCH, ALSO_HOLDS_THE_LAUNCH)}\n${readFileSync(THE_DELEGATE, 'utf8')}`;
+      .replace(HOLDS_THE_LAUNCH, ALSO_HOLDS_THE_LAUNCH)}\n${readFileSync(THE_DELEGATE, "utf8")}`;
 
     return asked;
   });

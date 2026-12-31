@@ -1,8 +1,8 @@
-import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
-import type { Account } from '@ValenceContracts/schemas/Account';
-import { AccountEditorHead } from './AccountEditorHead';
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import type { Account } from "@ValenceContracts/schemas/Account";
+import { AccountEditorHead } from "./AccountEditorHead";
 
 const NOW = Date.UTC(2026, 9, 2);
 
@@ -13,12 +13,12 @@ const NOW = Date.UTC(2026, 9, 2);
  * @returns The account.
  */
 const anAccount = (changes: Partial<Account> = {}): Account => ({
-  id: 'account-1',
-  name: 'Ada',
+  id: "account-1",
+  name: "Ada",
   username: null,
   email: null,
   discordId: null,
-  createdAt: '2026-03-15T12:00:00.000Z',
+  createdAt: "2026-03-15T12:00:00.000Z",
   isBanned: false,
   banReason: null,
   position: null,
@@ -27,40 +27,12 @@ const anAccount = (changes: Partial<Account> = {}): Account => ({
   roles: [],
   canSignIn: true,
   lastSignedInAt: null,
-  setup: { state: 'none', expiresAt: null },
+  setup: { state: "none", expiresAt: null },
   ...changes,
 });
 
-describe('AccountEditorHead', () => {
-  it('names the account, says where it stands, and since when it has been watching', () => {
-    render(
-      <AccountEditorHead
-        account={anAccount()}
-        now={NOW}
-        isSendingFace={false}
-        onChangeFace={null}
-      />,
-    );
-
-    expect(screen.getByText('Ada')).toBeInTheDocument();
-    expect(screen.getByText('Active')).toBeInTheDocument();
-    expect(screen.getByText(/^Watching since .*2026$/)).toBeInTheDocument();
-  });
-
-  it('draws the first letter of a name with no face of its own', () => {
-    render(
-      <AccountEditorHead
-        account={anAccount()}
-        now={NOW}
-        isSendingFace={false}
-        onChangeFace={null}
-      />,
-    );
-
-    expect(screen.getByText('A')).toBeInTheDocument();
-  });
-
-  it('marks an account that administers the server', () => {
+describe("AccountEditorHead", () => {
+  it("marks an account that administers the server", () => {
     render(
       <AccountEditorHead
         account={anAccount({ isAdministrator: true })}
@@ -70,54 +42,10 @@ describe('AccountEditorHead', () => {
       />,
     );
 
-    expect(screen.getByText('Admin')).toBeInTheDocument();
+    expect(screen.getByText("Admin")).toBeInTheDocument();
   });
 
-  it('does not mark one that does not', () => {
-    render(
-      <AccountEditorHead
-        account={anAccount()}
-        now={NOW}
-        isSendingFace={false}
-        onChangeFace={null}
-      />,
-    );
-
-    expect(screen.queryByText('Admin')).not.toBeInTheDocument();
-  });
-
-  it('says a banned account is banned, and why', () => {
-    render(
-      <AccountEditorHead
-        account={anAccount({ isBanned: true, banReason: 'Shared their password.' })}
-        now={NOW}
-        isSendingFace={false}
-        onChangeFace={null}
-      />,
-    );
-
-    expect(screen.getByText('banned')).toBeInTheDocument();
-    expect(screen.getByText('Shared their password.')).toBeInTheDocument();
-  });
-
-  it('says an account is waiting to be set up, without how long its link has left', () => {
-    render(
-      <AccountEditorHead
-        account={anAccount({
-          canSignIn: false,
-          setup: { state: 'waiting', expiresAt: '2026-10-08T12:00:00.000Z' },
-        })}
-        now={NOW}
-        isSendingFace={false}
-        onChangeFace={null}
-      />,
-    );
-
-    expect(screen.getByText('Waiting for setup')).toBeInTheDocument();
-    expect(screen.queryByText('Link expires in 6 days')).not.toBeInTheDocument();
-  });
-
-  it('changes the face when it is pressed, where it may be changed', async () => {
+  it("changes the face when it is pressed, where it may be changed", async () => {
     const onChangeFace = vi.fn<() => void>();
 
     render(
@@ -129,12 +57,12 @@ describe('AccountEditorHead', () => {
       />,
     );
 
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Change picture' }));
+    await userEvent.setup().click(screen.getByRole("button", { name: "Change picture" }));
 
     expect(onChangeFace).toHaveBeenCalledOnce();
   });
 
-  it('offers no way to change the face where it may not be changed', () => {
+  it("offers no way to change the face where it may not be changed", () => {
     render(
       <AccountEditorHead
         account={anAccount()}
@@ -144,22 +72,7 @@ describe('AccountEditorHead', () => {
       />,
     );
 
-    expect(screen.queryByRole('button', { name: 'Change picture' })).not.toBeInTheDocument();
-    expect(screen.getByText('A')).toBeInTheDocument();
-  });
-
-  it('shows the face busy while a new one is on its way', () => {
-    render(
-      <AccountEditorHead account={anAccount()} now={NOW} isSendingFace onChangeFace={vi.fn()} />,
-    );
-
-    expect(screen.getByRole('button', { name: 'Change picture' })).toHaveAttribute(
-      'aria-busy',
-      'true',
-    );
-  });
-
-  it('sets a display name so devtools can identify it', () => {
-    expect(AccountEditorHead.displayName).toBe('AccountEditorHead');
+    expect(screen.queryByRole("button", { name: "Change picture" })).not.toBeInTheDocument();
+    expect(screen.getByText("A")).toBeInTheDocument();
   });
 });

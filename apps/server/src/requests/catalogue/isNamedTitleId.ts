@@ -1,5 +1,5 @@
-import { APPLE_ID_PREFIX } from '@ValenceServer/requests/apple/APPLE_ID_PREFIX';
-import { DEEZER_ID_PREFIX } from '@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX';
+import { APPLE_ID_PREFIX } from "@ValenceServer/requests/apple/APPLE_ID_PREFIX";
+import { DEEZER_ID_PREFIX } from "@ValenceServer/requests/catalogue/DEEZER_ID_PREFIX";
 
 /**
  * Whether a music title is known only from a chart, by its name, rather than by its MusicBrainz id.

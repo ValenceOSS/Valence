@@ -1,4 +1,4 @@
-import { channelsOf } from '@ValenceCore/functions/channelsOf';
+import { channelsOf } from "@ValenceCore/functions/channelsOf";
 
 const DEPTHS = [0.06, 0.37, 0.8, 1] as const;
 

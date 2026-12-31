@@ -1,34 +1,34 @@
-import { useMemo } from 'react';
+import { useMemo } from "react";
 import {
   LogOut as LogOutFilledIcon,
   MessageSquare as MessageSquareIcon,
   Pause as PauseFilledIcon,
   Play as PlayFilledIcon,
   Stop as StopIcon,
-} from '@keyline-icons/react/fill';
-import { useQuery } from '@tanstack/react-query';
-import { platformInUse } from '@ValenceClient/platform/installPlatform';
-import { GroupedMenu } from '@ValenceScreens/components/GroupedMenu/GroupedMenu';
-import { Badge } from '@ValenceLabs/core/components/Badge/Badge';
-import { Cast as CastIcon, MoreHorizontal as MoreHorizontalIcon } from '@keyline-icons/react';
-import { DataTable } from '@ValenceLabs/core/components/DataTable/DataTable';
-import { Icon } from '@ValenceLabs/core/components/Icon/Icon';
-import { adminQueries } from '@ValenceClient/query/adminQueries';
-import { DeviceLabel } from '@ValenceScreens/components/DeviceLabel/DeviceLabel';
-import { namesOfSession } from '@ValenceScreens/devices/namesOfSession';
-import { AccountFace } from '@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace';
-import { describeSessionDelivery } from '@ValenceScreens/admin/describeSessionDelivery';
-import { describeSessionHardware } from '@ValenceScreens/admin/describeSessionHardware';
-import { episodeOfSession } from '@ValenceScreens/admin/episodeOfSession';
-import { nameOfSession } from '@ValenceScreens/admin/nameOfSession';
-import { titleOfSession } from '@ValenceScreens/admin/titleOfSession';
-import { SessionProgress } from '@ValenceScreens/components/AdminArea/components/SessionTable/components/SessionProgress/SessionProgress';
-import { groupSessionsByViewer } from '@ValenceScreens/components/AdminArea/groupSessionsByViewer';
-import { t } from '@ValenceI18n/t';
-import type { DataTableColumn } from '@ValenceLabs/core/components/DataTable/DataTable.types';
-import type { ActiveSession } from '@ValenceClient/admin/fetchAdmin';
-import type { SessionRow, SessionTableProps } from './SessionTable.types';
-import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedMenu.types';
+} from "@keyline-icons/react/fill";
+import { useQuery } from "@tanstack/react-query";
+import { platformInUse } from "@ValenceClient/platform/installPlatform";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Cast as CastIcon, MoreHorizontal as MoreHorizontalIcon } from "@keyline-icons/react";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
+import { DeviceLabel } from "@ValenceScreens/components/DeviceLabel/DeviceLabel";
+import { namesOfSession } from "@ValenceScreens/devices/namesOfSession";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
+import { describeSessionDelivery } from "@ValenceScreens/admin/describeSessionDelivery";
+import { describeSessionHardware } from "@ValenceScreens/admin/describeSessionHardware";
+import { episodeOfSession } from "@ValenceScreens/admin/episodeOfSession";
+import { nameOfSession } from "@ValenceScreens/admin/nameOfSession";
+import { titleOfSession } from "@ValenceScreens/admin/titleOfSession";
+import { SessionProgress } from "@ValenceScreens/components/AdminArea/components/SessionTable/components/SessionProgress/SessionProgress";
+import { groupSessionsByViewer } from "@ValenceScreens/components/AdminArea/groupSessionsByViewer";
+import { t } from "@ValenceI18n/t";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
+import type { SessionRow, SessionTableProps } from "./SessionTable.types";
+import type { MenuChoice } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
 
 /**
  * Why a session can't be sent a message, where it can't: the TV app shows none, and the others
@@ -38,10 +38,10 @@ import type { MenuChoice } from '@ValenceScreens/components/GroupedMenu/GroupedM
  * @returns Why not, or nothing where a message can be sent.
  */
 const whyNoMessage = (session: ActiveSession): string | null =>
-  session.clientKind === 'tv'
-    ? t('screens.adminArea.sessionCard.theTvAppCannotShowMessages')
+  session.clientKind === "tv"
+    ? t("screens.adminArea.sessionCard.theTvAppCannotShowMessages")
     : session.playback === null
-      ? t('screens.adminArea.sessionCard.messagesShowOnlyWhileWatching')
+      ? t("screens.adminArea.sessionCard.messagesShowOnlyWhileWatching")
       : null;
 
 /**
@@ -110,8 +110,8 @@ const SessionTable = ({
         : [
             isPlaying
               ? {
-                  id: 'pause',
-                  label: t('common.pause'),
+                  id: "pause",
+                  label: t("common.pause"),
                   icon: PauseFilledIcon,
                   isDisabled: isBusy,
                   onChoose: () => {
@@ -119,8 +119,8 @@ const SessionTable = ({
                   },
                 }
               : {
-                  id: 'play',
-                  label: t('common.play'),
+                  id: "play",
+                  label: t("common.play"),
                   icon: PlayFilledIcon,
                   isDisabled: isBusy,
                   onChoose: () => {
@@ -132,11 +132,11 @@ const SessionTable = ({
         ? []
         : [
             {
-              id: 'message',
-              label: t('screens.adminArea.sessionCard.message'),
+              id: "message",
+              label: t("screens.adminArea.sessionCard.message"),
               icon: MessageSquareIcon,
               isDisabled: isBusy || whyNoMessage(session) !== null,
-              ...(whyNoMessage(session) === null ? {} : { detail: whyNoMessage(session) ?? '' }),
+              ...(whyNoMessage(session) === null ? {} : { detail: whyNoMessage(session) ?? "" }),
               onChoose: () => {
                 onMessage(session);
               },
@@ -146,8 +146,8 @@ const SessionTable = ({
         ? []
         : [
             {
-              id: 'stop',
-              label: t('common.stop'),
+              id: "stop",
+              label: t("common.stop"),
               icon: StopIcon,
               isDestructive: true,
               isDisabled: isBusy,
@@ -162,8 +162,8 @@ const SessionTable = ({
         ? []
         : [
             {
-              id: 'signOut',
-              label: t('common.signThisOut'),
+              id: "signOut",
+              label: t("common.signThisOut"),
               icon: LogOutFilledIcon,
               isDestructive: true,
               isDisabled: isBusy,
@@ -182,7 +182,7 @@ const SessionTable = ({
       session,
       group: null,
       parts: [],
-      account: accounts.get(session.accountId ?? ''),
+      account: accounts.get(session.accountId ?? ""),
       actions: actionsOf(session),
     }));
     const [first] = group.sessions;
@@ -194,7 +194,7 @@ const SessionTable = ({
             session: first,
             group: { label: group.label, count: parts.length },
             parts,
-            account: accounts.get(first.accountId ?? ''),
+            account: accounts.get(first.accountId ?? ""),
             actions: [],
           },
         ]
@@ -203,8 +203,8 @@ const SessionTable = ({
   const columns = useMemo(
     (): DataTableColumn<SessionRow>[] => [
       {
-        id: 'viewer',
-        header: t('screens.adminArea.sessionTable.viewer'),
+        id: "viewer",
+        header: t("screens.adminArea.sessionTable.viewer"),
         accessorFn: (shown) => shown.group?.label ?? nameOfSession(shown.session),
         cell: ({ row }) => {
           if (row.depth > 0) {
@@ -222,7 +222,7 @@ const SessionTable = ({
                 <span className="font-medium text-text">{name}</span>
                 {group === null ? null : (
                   <span className="text-xs text-muted">
-                    {t('common.count.sessions', { count: group.count })}
+                    {t("common.count.sessions", { count: group.count })}
                   </span>
                 )}
               </span>
@@ -231,8 +231,8 @@ const SessionTable = ({
         },
       },
       {
-        id: 'watching',
-        header: t('common.watching'),
+        id: "watching",
+        header: t("common.watching"),
         accessorFn: (shown) => titleOfSession(shown.session),
         cell: ({ row }) => {
           if (row.original.group !== null) {
@@ -246,15 +246,15 @@ const SessionTable = ({
               <span
                 className={
                   isDoingSomething(row.original.session) || row.original.session.remoteFor !== null
-                    ? 'truncate text-text'
-                    : 'truncate text-muted'
+                    ? "truncate text-text"
+                    : "truncate text-muted"
                 }
               >
                 {isDoingSomething(row.original.session)
                   ? titleOfSession(row.original.session)
                   : row.original.session.remoteFor === null
-                    ? t('screens.adminArea.sessionCard.nothingPlaying')
-                    : t('screens.videoRemote.remoteForLabel', {
+                    ? t("screens.adminArea.sessionCard.nothingPlaying")
+                    : t("screens.videoRemote.remoteForLabel", {
                         label: row.original.session.remoteFor.label,
                       })}
               </span>
@@ -265,7 +265,7 @@ const SessionTable = ({
                 <span className="flex min-w-0 items-center gap-1 text-xs text-muted">
                   <Icon of={CastIcon} size={12} className="shrink-0" />
                   <span className="truncate">
-                    {t('screens.adminArea.sessionCard.controlledFromLabel', {
+                    {t("screens.adminArea.sessionCard.controlledFromLabel", {
                       label: row.original.session.controlledFrom.label,
                     })}
                   </span>
@@ -276,9 +276,9 @@ const SessionTable = ({
         },
       },
       {
-        id: 'device',
+        id: "device",
         meta: { hidesOnPhones: true },
-        header: t('common.device'),
+        header: t("common.device"),
         accessorFn: (shown) => namesOfSession(shown.session).device,
         cell: ({ row }) =>
           row.original.group !== null ? null : (
@@ -291,15 +291,15 @@ const SessionTable = ({
               />
               {row.original.session.clientId === platformInUse().thisClientId() ? (
                 <Badge size="sm" tone="accent">
-                  {t('common.thisDevice')}
+                  {t("common.thisDevice")}
                 </Badge>
               ) : null}
             </span>
           ),
       },
       {
-        id: 'state',
-        header: t('common.state'),
+        id: "state",
+        header: t("common.state"),
         enableSorting: false,
         cell: ({ row }) => {
           if (row.original.group !== null) {
@@ -315,27 +315,27 @@ const SessionTable = ({
             <span className="whitespace-nowrap text-muted">
               {isActive
                 ? isPlaying
-                  ? t('common.playing')
-                  : t('common.paused')
+                  ? t("common.playing")
+                  : t("common.paused")
                 : reading !== null
-                  ? t('common.reading')
-                  : '—'}
+                  ? t("common.reading")
+                  : "—"}
             </span>
           );
         },
       },
       {
-        id: 'progress',
+        id: "progress",
         meta: { hidesOnPhones: true },
-        header: t('common.progress'),
+        header: t("common.progress"),
         enableSorting: false,
         cell: ({ row }) =>
           row.original.group !== null ? null : <SessionProgress session={row.original.session} />,
       },
       {
-        id: 'delivery',
+        id: "delivery",
         meta: { hidesOnPhones: true },
-        header: t('tv.player.streamStats.delivery'),
+        header: t("tv.player.streamStats.delivery"),
         enableSorting: false,
         cell: ({ row }) => {
           if (row.original.group !== null) {
@@ -354,7 +354,7 @@ const SessionTable = ({
             </span>
           ) : listening !== null ? (
             <Badge size="sm">
-              {listening.delivery === 'encoded' ? t('common.encoding') : t('common.direct')}
+              {listening.delivery === "encoded" ? t("common.encoding") : t("common.direct")}
             </Badge>
           ) : (
             <span className="text-muted">—</span>
@@ -362,8 +362,8 @@ const SessionTable = ({
         },
       },
       {
-        id: 'act',
-        header: '',
+        id: "act",
+        header: "",
         enableSorting: false,
         cell: ({ row }) => {
           if (row.original.group !== null) {
@@ -379,7 +379,7 @@ const SessionTable = ({
             <span className="flex justify-end">
               <GroupedMenu
                 icon={MoreHorizontalIcon}
-                label={t('common.actionsForName', { name: nameOfSession(session) })}
+                label={t("common.actionsForName", { name: nameOfSession(session) })}
                 groups={[{ items }]}
               />
             </span>
@@ -392,21 +392,21 @@ const SessionTable = ({
 
   return (
     <DataTable
-      label={t('common.sessions')}
+      label={t("common.sessions")}
       columns={
         sessions.some(isDoingSomething)
           ? columns
-          : columns.filter((column) => !['state', 'progress', 'delivery'].includes(column.id ?? ''))
+          : columns.filter((column) => !["state", "progress", "delivery"].includes(column.id ?? ""))
       }
       rows={rows}
       getRowId={(shown) => shown.id}
       getSubRows={(shown) => (shown.parts.length === 0 ? undefined : shown.parts)}
       openAtFirst
-      empty={t('screens.adminArea.activityPanel.nobodyHasTheAppOpenRight')}
+      empty={t("screens.adminArea.activityPanel.nobodyHasTheAppOpenRight")}
     />
   );
 };
 
-SessionTable.displayName = 'SessionTable';
+SessionTable.displayName = "SessionTable";
 
 export { SessionTable };

@@ -1,17 +1,17 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { arrangeSubtitleLines } from '@ValenceClient/playback/arrangeSubtitleLines';
-import { withOpacity } from '@ValenceClient/playback/captionStyle';
-import { cornerOf } from '@ValenceClient/playback/cornerOf';
-import { haloFor } from '@ValenceClient/playback/haloFor';
-import { useSubtitleMoment } from '@ValenceClient/playback/useSubtitleMoment';
-import { captionTextStyle } from '@ValenceNative/playback/captionTextStyle';
-import { howItLinesUp } from '@ValenceClient/playback/howItLinesUp';
-import { theCueAt } from '@ValenceMobile/components/Watching/theCueAt';
-import { whereASignGoes } from '@ValenceMobile/components/Watching/whereASignGoes';
-import type { SubtitleCue } from '@ValenceClient/playback/fetchSubtitleCues';
-import type { CaptionTextStyle } from '@ValenceNative/playback/captionTextStyle';
-import type { TheSubtitlesProps } from './TheSubtitles.types';
+import { StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { arrangeSubtitleLines } from "@ValenceClient/playback/arrangeSubtitleLines";
+import { withOpacity } from "@ValenceClient/playback/captionStyle";
+import { cornerOf } from "@ValenceClient/playback/cornerOf";
+import { haloFor } from "@ValenceClient/playback/haloFor";
+import { useSubtitleMoment } from "@ValenceClient/playback/useSubtitleMoment";
+import { captionTextStyle } from "@ValenceNative/playback/captionTextStyle";
+import { howItLinesUp } from "@ValenceClient/playback/howItLinesUp";
+import { theCueAt } from "@ValenceMobile/components/Watching/theCueAt";
+import { whereASignGoes } from "@ValenceMobile/components/Watching/whereASignGoes";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
+import type { CaptionTextStyle } from "@ValenceNative/playback/captionTextStyle";
+import type { TheSubtitlesProps } from "./TheSubtitles.types";
 
 const READS_AT = 19;
 
@@ -30,16 +30,16 @@ const OPAQUE = 1;
 const HALO_OPACITY = 0.9;
 
 const styles = StyleSheet.create({
-  bold: { fontWeight: '700' },
+  bold: { fontWeight: "700" },
   halo: { textShadowOffset: { width: 0, height: 0 }, textShadowRadius: 3 },
-  italic: { fontStyle: 'italic' },
-  line: { borderRadius: 6, overflow: 'hidden', paddingHorizontal: 8, paddingVertical: 3 },
-  middle: { bottom: 0, justifyContent: 'center', top: 0 },
-  placed: { position: 'absolute' },
-  raised: { bottom: '22%' },
-  row: { alignItems: 'center', gap: 3, left: 0, position: 'absolute', right: 0 },
-  sign: { backgroundColor: 'transparent' },
-  whole: { bottom: 0, left: 0, position: 'absolute', right: 0, top: 0 },
+  italic: { fontStyle: "italic" },
+  line: { borderRadius: 6, overflow: "hidden", paddingHorizontal: 8, paddingVertical: 3 },
+  middle: { bottom: 0, justifyContent: "center", top: 0 },
+  placed: { position: "absolute" },
+  raised: { bottom: "22%" },
+  row: { alignItems: "center", gap: 3, left: 0, position: "absolute", right: 0 },
+  sign: { backgroundColor: "transparent" },
+  whole: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
 });
 
 /**
@@ -214,6 +214,6 @@ const TheSubtitles = ({
   );
 };
 
-TheSubtitles.displayName = 'TheSubtitles';
+TheSubtitles.displayName = "TheSubtitles";
 
 export { TheSubtitles };

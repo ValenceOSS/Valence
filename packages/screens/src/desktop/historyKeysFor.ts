@@ -1,4 +1,4 @@
-import { t } from '@ValenceI18n/t';
+import { t } from "@ValenceI18n/t";
 
 /**
  * The keys that go back and forward through a desktop window's history, as each platform's own
@@ -10,11 +10,11 @@ import { t } from '@ValenceI18n/t';
 const historyKeysFor = (
   platform: string | undefined,
 ): { back: readonly string[]; forward: readonly string[] } =>
-  platform === 'darwin'
-    ? { back: ['⌘', '['], forward: ['⌘', ']'] }
+  platform === "darwin"
+    ? { back: ["⌘", "["], forward: ["⌘", "]"] }
     : {
-        back: [t('screens.historyKeysFor.alt'), '←'],
-        forward: [t('screens.historyKeysFor.alt'), '→'],
+        back: [t("screens.historyKeysFor.alt"), "←"],
+        forward: [t("screens.historyKeysFor.alt"), "→"],
       };
 
 export { historyKeysFor };

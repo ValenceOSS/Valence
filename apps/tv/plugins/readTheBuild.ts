@@ -1,5 +1,5 @@
-import { commitBuiltFrom } from '@valence/core/src/functions/commitBuiltFrom.ts';
-import { releaseVersion } from '@valence/core/src/functions/releaseVersion.ts';
+import { commitBuiltFrom } from "@valence/core/src/functions/commitBuiltFrom.ts";
+import { releaseVersion } from "@valence/core/src/functions/releaseVersion.ts";
 
 /**
  * Which release of Valence this is and the commit it is built from, read once from the checkout

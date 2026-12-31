@@ -1,5 +1,5 @@
-import { SetupStatusSchema } from '@ValenceContracts/schemas/Setup';
-import type { SetupStatus } from '@ValenceContracts/schemas/Setup';
+import { SetupStatusSchema } from "@ValenceContracts/schemas/Setup";
+import type { SetupStatus } from "@ValenceContracts/schemas/Setup";
 
 /**
  * Asks whether this server has been set up yet, which decides whether the application shows the
@@ -11,8 +11,8 @@ import type { SetupStatus } from '@ValenceContracts/schemas/Setup';
  * @returns What the server said.
  */
 const fetchSetupStatus = async (): Promise<SetupStatus> => {
-  const response = await fetch('/api/setup/status', {
-    headers: { accept: 'application/json' },
+  const response = await fetch("/api/setup/status", {
+    headers: { accept: "application/json" },
   });
 
   if (!response.ok) {

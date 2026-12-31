@@ -1,4 +1,4 @@
-import type { Stretch } from '@ValenceContracts/schemas/OnScreen';
+import type { Stretch } from "@ValenceContracts/schemas/OnScreen";
 
 /**
  * Joins stretches of a film that touch, or are close enough together to be one.

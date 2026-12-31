@@ -1,5 +1,5 @@
-import { PlaylistSummarySchema } from '@ValenceContracts/schemas/Playlist';
-import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
+import { PlaylistSummarySchema } from "@ValenceContracts/schemas/Playlist";
+import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 /**
  * A playlist to draw a screen against.
@@ -9,8 +9,8 @@ import type { PlaylistSummary } from '@ValenceContracts/schemas/Playlist';
  */
 const aPlaylist = (overrides: Partial<PlaylistSummary> = {}): PlaylistSummary =>
   PlaylistSummarySchema.parse({
-    id: '00000000-0000-4000-8000-0000000000aa',
-    name: 'Road trip',
+    id: "00000000-0000-4000-8000-0000000000aa",
+    name: "Road trip",
     description: null,
     isShared: false,
     isOrdered: false,
@@ -24,7 +24,7 @@ const aPlaylist = (overrides: Partial<PlaylistSummary> = {}): PlaylistSummary =>
     hasOwnArtwork: false,
     isSmart: false,
     rules: null,
-    updatedAt: '2026-09-01T00:00:00.000Z',
+    updatedAt: "2026-09-01T00:00:00.000Z",
     ...overrides,
   });
 

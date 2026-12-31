@@ -1,4 +1,4 @@
-import type { Hiding } from '@ValenceClient/library/useHidden';
+import type { Hiding } from "@ValenceClient/library/useHidden";
 
 type ConfirmHidingProps = {
   hiding: Hiding;

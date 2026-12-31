@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createBrowserKeeper } from './createBrowserKeeper';
+import { describe, expect, it, vi } from "vitest";
+import { createBrowserKeeper } from "./createBrowserKeeper";
 
 /**
  * A browser that can be told it has gone.
@@ -22,8 +22,8 @@ const aBrowser = () => {
   };
 };
 
-describe('createBrowserKeeper', () => {
-  it('launches once and shares the one browser', async () => {
+describe("createBrowserKeeper", () => {
+  it("launches once and shares the one browser", async () => {
     const { browser } = aBrowser();
     const launch = vi.fn(() => Promise.resolve(browser));
     const keeper = createBrowserKeeper({ launch });
@@ -35,7 +35,7 @@ describe('createBrowserKeeper', () => {
     expect(launch).toHaveBeenCalledTimes(1);
   });
 
-  it('launches again once the browser has gone', async () => {
+  it("launches again once the browser has gone", async () => {
     const one = aBrowser();
     const two = aBrowser();
     const launch = vi
@@ -50,7 +50,7 @@ describe('createBrowserKeeper', () => {
     expect(await keeper.get()).toBe(two.browser);
   });
 
-  it('launches once more, not twice, when two ask together after the browser has gone', async () => {
+  it("launches once more, not twice, when two ask together after the browser has gone", async () => {
     const one = aBrowser();
     const two = aBrowser();
     const launch = vi
@@ -69,19 +69,19 @@ describe('createBrowserKeeper', () => {
     expect(launch).toHaveBeenCalledTimes(2);
   });
 
-  it('tries again after a launch that failed', async () => {
+  it("tries again after a launch that failed", async () => {
     const { browser } = aBrowser();
     const launch = vi
       .fn<() => Promise<typeof browser>>()
-      .mockRejectedValueOnce(new Error('no display'))
+      .mockRejectedValueOnce(new Error("no display"))
       .mockResolvedValueOnce(browser);
     const keeper = createBrowserKeeper({ launch });
 
-    await expect(keeper.get()).rejects.toThrow('no display');
+    await expect(keeper.get()).rejects.toThrow("no display");
     expect(await keeper.get()).toBe(browser);
   });
 
-  it('says how long the browser has been up, and closes it when retired', async () => {
+  it("says how long the browser has been up, and closes it when retired", async () => {
     let clock = 1000;
     const { browser } = aBrowser();
     const keeper = createBrowserKeeper({
@@ -100,15 +100,15 @@ describe('createBrowserKeeper', () => {
     expect(keeper.upFor()).toBe(0);
   });
 
-  it('retires quietly when there is nothing to retire, or it will not close', async () => {
-    const keeper = createBrowserKeeper({ launch: () => Promise.reject(new Error('no')) });
+  it("retires quietly when there is nothing to retire, or it will not close", async () => {
+    const keeper = createBrowserKeeper({ launch: () => Promise.reject(new Error("no")) });
 
     await keeper.retire();
     await keeper.get().catch(() => null);
     await expect(keeper.retire()).resolves.toBeUndefined();
   });
 
-  it('says it is running only once a browser is up, and not after it has gone or retired', async () => {
+  it("says it is running only once a browser is up, and not after it has gone or retired", async () => {
     const { browser, disconnect } = aBrowser();
     const keeper = createBrowserKeeper({ launch: () => Promise.resolve(browser) });
 
@@ -123,7 +123,7 @@ describe('createBrowserKeeper', () => {
     expect(keeper.isRunning()).toBe(false);
   });
 
-  it('says it is not running once retired', async () => {
+  it("says it is not running once retired", async () => {
     const { browser } = aBrowser();
     const keeper = createBrowserKeeper({ launch: () => Promise.resolve(browser) });
 
@@ -133,12 +133,12 @@ describe('createBrowserKeeper', () => {
     expect(keeper.isRunning()).toBe(false);
   });
 
-  it('says it is not running when the browser would not start', async () => {
+  it("says it is not running when the browser would not start", async () => {
     const keeper = createBrowserKeeper({
-      launch: () => Promise.reject(new Error('No browser installed')),
+      launch: () => Promise.reject(new Error("No browser installed")),
     });
 
-    await expect(keeper.get()).rejects.toThrow('No browser installed');
+    await expect(keeper.get()).rejects.toThrow("No browser installed");
 
     expect(keeper.isRunning()).toBe(false);
   });

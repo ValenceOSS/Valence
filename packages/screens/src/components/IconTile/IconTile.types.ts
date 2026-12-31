@@ -1,5 +1,5 @@
-import type { BrandMarkName } from '@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
+import type { BrandMarkName } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 
 type IconTileProps = {
   of: Glyph | BrandMarkName;

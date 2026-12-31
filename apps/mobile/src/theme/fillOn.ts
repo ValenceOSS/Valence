@@ -1,8 +1,8 @@
-import { isDarkGround } from '@ValenceCore/functions/isDarkGround';
+import { isDarkGround } from "@ValenceCore/functions/isDarkGround";
 
-const LIGHTER = 'rgba(255, 255, 255, 0.14)';
+const LIGHTER = "rgba(255, 255, 255, 0.14)";
 
-const DARKER = 'rgba(0, 0, 0, 0.32)';
+const DARKER = "rgba(0, 0, 0, 0.32)";
 
 /**
  * The fill for something laid on a ground, so it answers what is beneath it as the web's badges

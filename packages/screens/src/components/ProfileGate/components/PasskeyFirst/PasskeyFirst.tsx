@@ -1,10 +1,10 @@
-import { OnColour } from '@ValenceLabs/core/components/OnColour/OnColour';
-import { useEffect, useRef } from 'react';
-import { Key as KeyIcon } from '@keyline-icons/react/fill';
-import { Button } from '@ValenceLabs/core/components/Button/Button';
-import { WayInBackground } from '@ValenceScreens/components/WayInBackground/WayInBackground';
-import type { PasskeyFirstProps } from '@ValenceScreens/components/ProfileGate/components/PasskeyFirst/PasskeyFirst.types';
-import { t } from '@ValenceI18n/t';
+import { OnColour } from "@ValenceLabs/core/components/OnColour/OnColour";
+import { useEffect, useRef } from "react";
+import { Key as KeyIcon } from "@keyline-icons/react/fill";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
+import type { PasskeyFirstProps } from "@ValenceScreens/components/ProfileGate/components/PasskeyFirst/PasskeyFirst.types";
+import { t } from "@ValenceI18n/t";
 
 /**
  * The way in an app's sign-in page opens on: a passkey, asked for the moment the page opens, with a
@@ -44,11 +44,11 @@ const PasskeyFirst = ({
       <OnColour className="contents">
         <div className="flex w-full max-w-xl flex-col items-start gap-6">
           <h1 className="text-4xl font-semibold text-text sm:text-5xl">
-            {t('screens.phoneSignIn.signInTheApp')}
+            {t("screens.phoneSignIn.signInTheApp")}
           </h1>
 
           <p className="max-w-md text-base text-muted">
-            {t('screens.profileGate.passkeyFirst.useThePasskeyYouSignIn', { name })}
+            {t("screens.profileGate.passkeyFirst.useThePasskeyYouSignIn", { name })}
           </p>
 
           {problem === null ? null : (
@@ -67,11 +67,11 @@ const PasskeyFirst = ({
                 onPasskey(false);
               }}
             >
-              {t('screens.profileGate.passkeyFirst.useAPasskey')}
+              {t("screens.profileGate.passkeyFirst.useAPasskey")}
             </Button>
 
             <Button variant="ghost" morph={false} onClick={onOtherWays}>
-              {t('screens.profileGate.passkeyFirst.otherWaysToSignIn')}
+              {t("screens.profileGate.passkeyFirst.otherWaysToSignIn")}
             </Button>
           </div>
         </div>
@@ -80,6 +80,6 @@ const PasskeyFirst = ({
   );
 };
 
-PasskeyFirst.displayName = 'PasskeyFirst';
+PasskeyFirst.displayName = "PasskeyFirst";
 
 export { PasskeyFirst };

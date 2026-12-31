@@ -1,32 +1,32 @@
-import { spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
-import { describeOutOfOrderMigrations } from './describeOutOfOrderMigrations';
-import { describeSnapshotDrift } from './describeSnapshotDrift';
-import { findOutOfOrderMigrations } from './findOutOfOrderMigrations';
-import { z } from 'zod';
+import { spawnSync } from "node:child_process";
+import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { describeOutOfOrderMigrations } from "./describeOutOfOrderMigrations";
+import { describeSnapshotDrift } from "./describeSnapshotDrift";
+import { findOutOfOrderMigrations } from "./findOutOfOrderMigrations";
+import { z } from "zod";
 
-const ROOT = join(import.meta.dirname, '..', '..', '..', '..');
+const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 
 const APPS = [
-  { app: 'server', dialect: 'postgres' },
-  { app: 'server', dialect: 'mysql' },
-  { app: 'requests', dialect: 'postgres' },
-  { app: 'requests', dialect: 'mysql' },
-  { app: 'metrics', dialect: 'postgres' },
+  { app: "server", dialect: "postgres" },
+  { app: "server", dialect: "mysql" },
+  { app: "requests", dialect: "postgres" },
+  { app: "requests", dialect: "mysql" },
+  { app: "metrics", dialect: "postgres" },
 ] as const;
 
 const NOWHERE: Readonly<Record<string, string>> = {
-  postgres: 'postgres://nobody:nobody@127.0.0.1:1/nothing',
-  mysql: 'mysql://nobody:nobody@127.0.0.1:1/nothing',
+  postgres: "postgres://nobody:nobody@127.0.0.1:1/nothing",
+  mysql: "mysql://nobody:nobody@127.0.0.1:1/nothing",
 };
 
 const ALREADY_OUT_OF_ORDER: Readonly<Record<string, readonly string[]>> = {
-  'server/postgres': ['0071_grant_requests', '0072_albums_known_by_their_release_group'],
-  'server/mysql': [],
-  'requests/postgres': [],
-  'requests/mysql': [],
-  'metrics/postgres': [],
+  "server/postgres": ["0071_grant_requests", "0072_albums_known_by_their_release_group"],
+  "server/mysql": [],
+  "requests/postgres": [],
+  "requests/mysql": [],
+  "metrics/postgres": [],
 };
 
 const JournalSchema = z.object({
@@ -63,17 +63,17 @@ const whatIsThere = (migrations: string): string[] =>
  */
 const generate = (app: string, dialect: string): void => {
   const outcome = spawnSync(
-    'npx',
-    ['drizzle-kit', 'generate', '--config', `drizzle.${dialect}.config.ts`],
+    "npx",
+    ["drizzle-kit", "generate", "--config", `drizzle.${dialect}.config.ts`],
     {
       cwd: app,
-      stdio: 'pipe',
+      stdio: "pipe",
       env: { ...process.env, DATABASE_URL: NOWHERE[dialect] },
     },
   );
 
   if (outcome.error !== undefined) {
-    throw new Error('drizzle-kit could not be run, so the snapshot could not be checked.');
+    throw new Error("drizzle-kit could not be run, so the snapshot could not be checked.");
   }
 
   if (outcome.status !== 0) {
@@ -100,11 +100,11 @@ const generate = (app: string, dialect: string): void => {
  * @param dialect - The database whose migrations to check, by its directory under `drizzle`.
  */
 const checkDrizzleSnapshot = (name: string, dialect: string): void => {
-  const app = join(ROOT, 'apps', name);
-  const migrations = join(app, 'drizzle', dialect);
-  const journalPath = join(migrations, 'meta', '_journal.json');
+  const app = join(ROOT, "apps", name);
+  const migrations = join(app, "drizzle", dialect);
+  const journalPath = join(migrations, "meta", "_journal.json");
   const before = whatIsThere(migrations);
-  const journal = readFileSync(journalPath, 'utf8');
+  const journal = readFileSync(journalPath, "utf8");
 
   generate(app, dialect);
 

@@ -1,4 +1,4 @@
-import type { PictureLight } from '@ValenceTv/native/PictureLight';
+import type { PictureLight } from "@ValenceTv/native/PictureLight";
 
 type WashLayerProps = {
   lights: readonly PictureLight[];

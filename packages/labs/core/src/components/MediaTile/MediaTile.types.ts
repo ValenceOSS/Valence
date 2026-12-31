@@ -1,9 +1,9 @@
-import type { ReactNode } from 'react';
-import type { BadgeTone } from '@ValenceLabs/core/components/Badge/Badge.types';
-import type { Glyph } from '@ValenceLabs/core/components/Glyph/Glyph';
-import type { ProgressTone } from '@ValenceLabs/core/components/Progress/Progress.types';
+import type { ReactNode } from "react";
+import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
+import type { ProgressTone } from "@ValenceLabs/core/components/Progress/Progress.types";
 
-type MediaTileShape = 'poster' | 'wide' | 'square';
+type MediaTileShape = "poster" | "wide" | "square";
 
 type MediaTileBadge = {
   label: string;

@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
-import * as RadixHoverCard from '@radix-ui/react-hover-card';
-import { cn } from '@ValenceUI/cn';
-import { POPUP_MOTION } from '@ValenceUI/animations/motion';
-import { usePortalContainer } from '@ValenceUI/usePortalContainer';
-import type { HoverCardProps } from './HoverCard.types';
+import { useRef, useState } from "react";
+import * as RadixHoverCard from "@radix-ui/react-hover-card";
+import { cn } from "@ValenceUI/cn";
+import { POPUP_MOTION } from "@ValenceUI/animations/motion";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
+import type { HoverCardProps } from "./HoverCard.types";
 
 /**
  * Shows more about whatever the pointer has stopped on, without anything being pressed — a
@@ -27,8 +27,8 @@ import type { HoverCardProps } from './HoverCard.types';
 const HoverCard = ({
   children,
   detail,
-  side = 'top',
-  align = 'end',
+  side = "top",
+  align = "end",
   isList = false,
   openDelayMs = 700,
   isBlock = false,
@@ -57,7 +57,7 @@ const HoverCard = ({
         <span
           onPointerMove={mean}
           onFocus={mean}
-          className={cn('cursor-default', isBlock ? 'block' : 'inline-flex items-center gap-2')}
+          className={cn("cursor-default", isBlock ? "block" : "inline-flex items-center gap-2")}
         >
           {children}
         </span>
@@ -72,10 +72,10 @@ const HoverCard = ({
           sideOffset={8}
           data-slot="hover-card-content"
           className={cn(
-            'z-50 valence-menu rounded-lg text-[0.8125rem] text-text outline-none [overflow-wrap:anywhere]',
+            "z-50 valence-menu rounded-lg text-[0.8125rem] text-text outline-none [overflow-wrap:anywhere]",
             isList
-              ? 'flex w-auto min-w-64 max-w-sm flex-col p-1'
-              : 'w-72 px-3.5 py-3 leading-relaxed',
+              ? "flex w-auto min-w-64 max-w-sm flex-col p-1"
+              : "w-72 px-3.5 py-3 leading-relaxed",
             POPUP_MOTION,
             className,
           )}
@@ -87,6 +87,6 @@ const HoverCard = ({
   );
 };
 
-HoverCard.displayName = 'HoverCard';
+HoverCard.displayName = "HoverCard";
 
 export { HoverCard };

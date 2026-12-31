@@ -20,19 +20,19 @@ const describeSnapshotDrift = (produced: readonly string[]): string | null => {
   const listed = [...produced].sort().map((one) => `  ${one}`);
 
   return [
-    'Generating a migration on a clean tree produced files, which means the newest snapshot in',
-    'drizzle/<dialect>/meta does not describe the current schema. Whatever generate writes next',
-    'will recreate everything added since the last snapshot it can see.',
-    '',
+    "Generating a migration on a clean tree produced files, which means the newest snapshot in",
+    "drizzle/<dialect>/meta does not describe the current schema. Whatever generate writes next",
+    "will recreate everything added since the last snapshot it can see.",
+    "",
     ...listed,
-    '',
-    'A migration written by hand needs a snapshot written beside it. Run',
-    '',
-    '  pnpm --filter @valence/server db:generate',
-    '',
-    'and commit the snapshot it leaves in drizzle/<dialect>/meta, keeping your own SQL rather than',
-    'the SQL it generates. See VAL-193.',
-  ].join('\n');
+    "",
+    "A migration written by hand needs a snapshot written beside it. Run",
+    "",
+    "  pnpm --filter @valence/server db:generate",
+    "",
+    "and commit the snapshot it leaves in drizzle/<dialect>/meta, keeping your own SQL rather than",
+    "the SQL it generates. See VAL-193.",
+  ].join("\n");
 };
 
 export { describeSnapshotDrift };

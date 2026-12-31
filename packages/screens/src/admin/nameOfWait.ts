@@ -1,7 +1,7 @@
-import type { WaitOption } from '@ValenceScreens/admin/WaitOption';
-import { MINUTES_IN } from '@ValenceScreens/admin/MINUTES_IN';
-import { unitOfWait } from '@ValenceScreens/admin/unitOfWait';
-import { t } from '@ValenceI18n/t';
+import type { WaitOption } from "@ValenceScreens/admin/WaitOption";
+import { MINUTES_IN } from "@ValenceScreens/admin/MINUTES_IN";
+import { unitOfWait } from "@ValenceScreens/admin/unitOfWait";
+import { t } from "@ValenceI18n/t";
 
 /**
  * How long Valence waits before giving up on a download, in words: the name of the choice it is
@@ -14,7 +14,7 @@ import { t } from '@ValenceI18n/t';
  */
 const nameOfWait = (minutes: number | null, choices: readonly WaitOption[]): string => {
   if (minutes === null) {
-    return t('common.never');
+    return t("common.never");
   }
 
   const named = choices.find((choice) => choice.id === String(minutes))?.label;
@@ -26,11 +26,11 @@ const nameOfWait = (minutes: number | null, choices: readonly WaitOption[]): str
   const unit = unitOfWait(minutes);
   const count = minutes / MINUTES_IN[unit];
 
-  return unit === 'minutes'
-    ? t('common.count.minutes', { count })
-    : unit === 'hours'
-      ? t('common.count.hours', { count })
-      : t('common.count.days', { count });
+  return unit === "minutes"
+    ? t("common.count.minutes", { count })
+    : unit === "hours"
+      ? t("common.count.hours", { count })
+      : t("common.count.days", { count });
 };
 
 export { nameOfWait };

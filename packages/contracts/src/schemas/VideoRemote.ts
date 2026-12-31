@@ -1,7 +1,7 @@
-import { z } from 'zod';
-import { ClientKindSchema } from './ClientKind';
+import { z } from "zod";
+import { ClientKindSchema } from "./ClientKind";
 
-const VideoSettingSchema = z.enum(['subtitles', 'audio', 'quality', 'speed']);
+const VideoSettingSchema = z.enum(["subtitles", "audio", "quality", "speed"]);
 
 const VideoSettingChoicesSchema = z.object({
   setting: VideoSettingSchema,
@@ -28,7 +28,7 @@ const VideoNowWatchingSchema = z.object({
   durationSeconds: z.number().nonnegative(),
   isPlaying: z.boolean(),
   hasNext: z.boolean().default(false),
-  stepsBy: z.enum(['episode', 'chapter']).nullable().default(null),
+  stepsBy: z.enum(["episode", "chapter"]).nullable().default(null),
   canStepOn: z.boolean().default(false),
   canStepBack: z.boolean().default(false),
   settings: z.array(VideoSettingChoicesSchema).max(8).default([]),
@@ -49,27 +49,27 @@ const VideoDeviceSchema = z.object({
 
 const VideoDeviceListSchema = z.object({ devices: z.array(VideoDeviceSchema) });
 
-const VideoCommandSchema = z.discriminatedUnion('kind', [
+const VideoCommandSchema = z.discriminatedUnion("kind", [
   z.object({
-    kind: z.literal('play'),
+    kind: z.literal("play"),
     mediaId: z.string().uuid(),
     startSeconds: z.number().nonnegative(),
     subtitleLanguage: z.string().min(1).max(40).nullable().default(null),
     audioLanguage: z.string().min(1).max(40).nullable().default(null),
   }),
-  z.object({ kind: z.literal('pause') }),
-  z.object({ kind: z.literal('resume') }),
-  z.object({ kind: z.literal('seek'), positionSeconds: z.number().nonnegative() }),
-  z.object({ kind: z.literal('skip'), seconds: z.number().int().min(-3600).max(3600) }),
-  z.object({ kind: z.literal('next') }),
-  z.object({ kind: z.literal('step'), toward: z.enum(['back', 'on']) }),
+  z.object({ kind: z.literal("pause") }),
+  z.object({ kind: z.literal("resume") }),
+  z.object({ kind: z.literal("seek"), positionSeconds: z.number().nonnegative() }),
+  z.object({ kind: z.literal("skip"), seconds: z.number().int().min(-3600).max(3600) }),
+  z.object({ kind: z.literal("next") }),
+  z.object({ kind: z.literal("step"), toward: z.enum(["back", "on"]) }),
   z.object({
-    kind: z.literal('choose'),
+    kind: z.literal("choose"),
     setting: VideoSettingSchema,
     choiceId: z.string().min(1).max(200),
   }),
-  z.object({ kind: z.literal('stop') }),
-  z.object({ kind: z.literal('volume'), level: z.number().min(0).max(1) }),
+  z.object({ kind: z.literal("stop") }),
+  z.object({ kind: z.literal("volume"), level: z.number().min(0).max(1) }),
 ]);
 
 const ReportNowWatchingSchema = z.object({
