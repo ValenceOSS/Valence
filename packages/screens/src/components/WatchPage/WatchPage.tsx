@@ -34,9 +34,9 @@ const PROGRESS_EVERY_SECONDS = 5;
  * The player, filling the screen, and the watch party that may be watching along with it. Moving
  * on to another title once something has played keeps the player in place, on the title before
  * until the next is known, so a player in fullscreen stays in fullscreen rather than being swapped
- * for the loading screen. The first title still waits for where to begin. A pre-roll clip plays
- * first where the server has one, before the title it was opened on, from the beginning and
- * outside a watch party.
+ * for the loading screen. The first title still waits for where to begin. Outside a watch party,
+ * the server's pre-roll clips play before a title that starts from the beginning, between one
+ * episode and the next, and after the credits.
  *
  * Where the profile asks whether anybody is still watching after so many episodes have followed on
  * their own, the player's paused screen asks it over the last frame, in place of starting the
@@ -77,6 +77,9 @@ const WatchPage = () => {
   const [openedOn] = useState(place.playing);
   const [lastShown, setLastShown] = useState<MediaSummary | null>(null);
   const [hasPlayed, setHasPlayed] = useState(false);
+  const [endedId, setEndedId] = useState<string | null>(null);
+  const followedRef = useRef<string | null>(null);
+  const followUpRef = useRef<() => void>(() => {});
   const showEpisodes = useShowEpisodes(playing, [...known.values()]);
 
   useEffect(() => {
@@ -188,16 +191,55 @@ const WatchPage = () => {
     }
   }, [isWaiting]);
 
+  const isAlone = filmParty === null && place.party === null;
+  const isFollowedOnTo = playing !== null && playing.id !== openedOn;
+  const isFromTheTop =
+    playing !== null && beginning.kind !== "wait" && beginning.atSeconds === 0 && isAlone;
   const preRoll = usePreRoll(
     playing?.id ?? null,
-    playing !== null &&
-      !isCarryingOn &&
-      playing.id === openedOn &&
-      beginning.kind !== "wait" &&
-      beginning.atSeconds === 0 &&
-      filmParty === null &&
-      place.party === null,
+    isFromTheTop ? (isFollowedOnTo ? "between" : "start") : null,
   );
+  const afterwards = usePreRoll(playing?.id ?? null, isAlone ? "after" : null);
+
+  usePreRoll(following?.id ?? null, isAlone ? "between" : null);
+
+  const isAfterTheCredits = endedId !== null && endedId === playing?.id;
+
+  useEffect(() => {
+    if (endedId !== null && endedId !== place.playing) {
+      setEndedId(null);
+      followedRef.current = null;
+    }
+  }, [endedId, place.playing]);
+
+  useEffect(() => {
+    followUpRef.current = () => {
+      if (shown === null) {
+        return;
+      }
+
+      if (decided.kind === "nothing") {
+        go({ playing: null, inspecting: shown.id });
+
+        return;
+      }
+
+      if (decided.kind === "ask") {
+        setAskingAbout(decided.episode);
+
+        return;
+      }
+
+      carryOnTo(decided.episode);
+    };
+  });
+
+  useEffect(() => {
+    if (isAfterTheCredits && afterwards.kind === "none" && followedRef.current !== endedId) {
+      followedRef.current = endedId;
+      followUpRef.current();
+    }
+  }, [isAfterTheCredits, afterwards.kind, endedId]);
 
   if (shown === null) {
     return <SplashScreenWithBrand hasMark={true} marksPlace="valence-mark" />;
@@ -217,20 +259,28 @@ const WatchPage = () => {
     );
   }
 
-  if (preRoll.kind === "asking") {
+  if (preRoll.kind === "asking" && !isFollowedOnTo) {
     return <SplashScreenWithBrand hasMark={true} marksPlace="valence-mark" />;
   }
 
-  if (preRoll.kind === "clip") {
+  const clip = isAfterTheCredits ? afterwards : preRoll;
+
+  if (clip.kind === "clip") {
     return (
       <main className="valence-below-the-bar z-40 flex flex-col bg-shade">
         <PreRoll
-          address={preRoll.address}
+          key={clip.address}
+          address={clip.address}
           label={t("common.loadingTitle", { title: shown.title })}
-          onDone={preRoll.onDone}
+          isSkippable={clip.isSkippable}
+          onDone={clip.onDone}
         />
       </main>
     );
+  }
+
+  if (isAfterTheCredits) {
+    return <SplashScreenWithBrand hasMark={true} marksPlace="valence-mark" />;
   }
 
   return (
@@ -365,19 +415,13 @@ const WatchPage = () => {
             return;
           }
 
-          if (decided.kind === "nothing") {
-            go({ playing: null, inspecting: shown.id });
+          if (afterwards.kind === "clip" && decided.kind !== "ask") {
+            setEndedId(shown.id);
 
             return;
           }
 
-          if (decided.kind === "ask") {
-            setAskingAbout(decided.episode);
-
-            return;
-          }
-
-          carryOnTo(decided.episode);
+          followUpRef.current();
         }}
         onClose={() => {
           stopWatching(shown.id);
