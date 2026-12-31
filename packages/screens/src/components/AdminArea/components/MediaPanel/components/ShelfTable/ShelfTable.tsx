@@ -1,4 +1,5 @@
 import {
+  EyeOff as EyeOffFilledIcon,
   Pen as PenFilledIcon,
   RefreshCw as RefreshCwFilledIcon,
   Search as SearchFilledIcon,
@@ -23,7 +24,8 @@ import { t } from "@ValenceI18n/t";
  * a line about it, where it is on the disk, its size where it has one, when it arrived, and a way to correct what it was
  * matched to. An album opens to show its tracks as a series opens to its episodes, numbered and
  * without their covers. Files a scan could not read are kept together by folder, a folder opening
- * to show each file and why, and any of them can be read again.
+ * to show each file and why, and any of them can be read again. An album, a book or an unread file
+ * can be left out of the library.
  *
  * @param label - What the table lists, read out to anybody who cannot see it.
  * @param items - What is on the shelf.
@@ -32,6 +34,7 @@ import { t } from "@ValenceI18n/t";
  * @param onOpenFolder - Called with a folder to open in Files, where the file manager is offered.
  * @param onReadAgain - Called with the files to read again, from a row that could not be read.
  * @param onOpen - Told when a row is opened, for what it holds to be fetched.
+ * @param onLeaveOut - Asked to leave a row out of the library.
  */
 const ShelfTable = ({
   label,
@@ -41,15 +44,17 @@ const ShelfTable = ({
   onOpenFolder,
   onReadAgain,
   onOpen,
+  onLeaveOut,
 }: ShelfTableProps) => {
-  const latest = useRef({ onOpenFolder, onReadAgain, onOpen });
+  const latest = useRef({ onOpenFolder, onReadAgain, onOpen, onLeaveOut });
 
   useLayoutEffect(() => {
-    latest.current = { onOpenFolder, onReadAgain, onOpen };
+    latest.current = { onOpenFolder, onReadAgain, onOpen, onLeaveOut };
   });
 
   const canOpenFolder = onOpenFolder !== undefined;
   const canReadAgain = onReadAgain !== undefined;
+  const canLeaveOut = onLeaveOut !== undefined;
   const columns = useMemo<DataTableColumn<ShelfItem>[]>(
     () => [
       {
@@ -258,6 +263,18 @@ const ShelfTable = ({
                     },
                   },
                 ]),
+            ...(row.original.leaveOut === undefined || !canLeaveOut
+              ? []
+              : [
+                  {
+                    id: "leave-out",
+                    label: t("common.leaveOutOfTheLibrary"),
+                    icon: EyeOffFilledIcon,
+                    onChoose: () => {
+                      latest.current.onLeaveOut?.(row.original);
+                    },
+                  },
+                ]),
           ];
 
           return items.length === 0 ? null : (
@@ -271,7 +288,7 @@ const ShelfTable = ({
         },
       },
     ],
-    [canOpenFolder, canReadAgain],
+    [canOpenFolder, canReadAgain, canLeaveOut],
   );
 
   return (

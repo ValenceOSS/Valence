@@ -4902,6 +4902,8 @@
   "screens.adminArea.mediaPanel.count.edited.other": "A quick filter above the admin's media list that shows the titles an administrator has edited the metadata of, with how many there are. {count} is the number.",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.one": "In the menu beside the search in the admin's media: open the titles whose files have gone but whose edits are kept. {count} is how many titles.",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.other": "In the menu beside the search in the admin's media: open the titles whose files have gone but whose edits are kept. {count} is how many titles.",
+  "screens.adminArea.mediaPanel.count.excluded.one": "A quick filter above the admin’s media list that shows the files and folders excluded from the library, with how many there are. {count} is the number.",
+  "screens.adminArea.mediaPanel.count.excluded.other": "A quick filter above the admin’s media list that shows the files and folders excluded from the library, with how many there are. {count} is the number.",
   "screens.adminArea.mediaPanel.count.matched.one": "A quick filter above the admin's list of books that shows the audiobooks matched to a recording a catalogue sells, with how many there are. {count} is the number.",
   "screens.adminArea.mediaPanel.count.matched.other": "A quick filter above the admin's list of books that shows the audiobooks matched to a recording a catalogue sells, with how many there are. {count} is the number.",
   "screens.adminArea.mediaPanel.count.nameToFix.one": "A library in the menu on the media page in the admin area, with how many of its titles have something wrong. {name} is the library’s name.",

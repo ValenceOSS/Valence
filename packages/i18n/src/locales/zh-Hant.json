@@ -4902,6 +4902,8 @@
   "screens.adminArea.mediaPanel.count.edited.other": "已編輯 {count}",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.one": "{count} 個沒有作品的編輯",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.other": "{count} 個沒有作品的編輯",
+  "screens.adminArea.mediaPanel.count.excluded.one": "Excluded {count}",
+  "screens.adminArea.mediaPanel.count.excluded.other": "Excluded {count}",
   "screens.adminArea.mediaPanel.count.matched.one": "Matched {count}",
   "screens.adminArea.mediaPanel.count.matched.other": "Matched {count}",
   "screens.adminArea.mediaPanel.count.nameToFix.one": "{name}（{count} 個需要修正）",

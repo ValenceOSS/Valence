@@ -5166,6 +5166,8 @@
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.few": "{count} правки без названия",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.many": "{count} правок без названия",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.other": "{count} правок без названия",
+  "screens.adminArea.mediaPanel.count.excluded.one": "Excluded {count}",
+  "screens.adminArea.mediaPanel.count.excluded.other": "Excluded {count}",
   "screens.adminArea.mediaPanel.count.matched.one": "Matched {count}",
   "screens.adminArea.mediaPanel.count.matched.other": "Matched {count}",
   "screens.adminArea.mediaPanel.count.nameToFix.one": "{name} ({count} для исправления)",

@@ -4902,6 +4902,8 @@
   "screens.adminArea.mediaPanel.count.edited.other": "{count}개 편집됨",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.one": "제목 없는 편집 {count}개",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.other": "제목 없는 편집 {count}개",
+  "screens.adminArea.mediaPanel.count.excluded.one": "Excluded {count}",
+  "screens.adminArea.mediaPanel.count.excluded.other": "Excluded {count}",
   "screens.adminArea.mediaPanel.count.matched.one": "Matched {count}",
   "screens.adminArea.mediaPanel.count.matched.other": "Matched {count}",
   "screens.adminArea.mediaPanel.count.nameToFix.one": "{name} (수정할 항목 {count}개)",

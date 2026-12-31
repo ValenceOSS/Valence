@@ -5034,6 +5034,8 @@
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.one": "{count} editare fără titlu",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.few": "{count} editări fără titlu",
   "screens.adminArea.mediaPanel.count.editsWithoutATitle.other": "{count} de editări fără titlu",
+  "screens.adminArea.mediaPanel.count.excluded.one": "Excluded {count}",
+  "screens.adminArea.mediaPanel.count.excluded.other": "Excluded {count}",
   "screens.adminArea.mediaPanel.count.matched.one": "Matched {count}",
   "screens.adminArea.mediaPanel.count.matched.other": "Matched {count}",
   "screens.adminArea.mediaPanel.count.nameToFix.one": "{name} ({count} de reparat)",

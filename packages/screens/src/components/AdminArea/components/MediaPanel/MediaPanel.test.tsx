@@ -33,6 +33,8 @@ const server = vi.hoisted(() => ({
   choices: vi.fn(),
   files: vi.fn(),
   health: vi.fn(),
+  leftOut: vi.fn(),
+  bringBack: vi.fn(),
 }));
 
 vi.mock("@ValenceClient/admin/fetchTitlePage", () => ({ fetchTitlePage: server.page }));
@@ -43,6 +45,8 @@ vi.mock("@ValenceClient/admin/fetchLibraryProblems", () => ({
 vi.mock("@ValenceClient/admin/fetchTitleChoices", () => ({ fetchTitleChoices: server.choices }));
 vi.mock("@ValenceClient/admin/fetchTitleFiles", () => ({ fetchTitleFiles: server.files }));
 vi.mock("@ValenceClient/admin/fetchLibraryHealth", () => ({ fetchLibraryHealth: server.health }));
+vi.mock("@ValenceClient/library/fetchLeftOut", () => ({ fetchLeftOut: server.leftOut }));
+vi.mock("@ValenceClient/library/bringBack", () => ({ bringBack: server.bringBack }));
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -50,6 +54,8 @@ afterEach(() => {
 
 beforeEach(() => {
   served([]);
+  server.leftOut.mockReset().mockResolvedValue([]);
+  server.bringBack.mockReset();
 });
 
 type Served = {
@@ -1164,6 +1170,92 @@ describe("MediaPanel", () => {
     expect(onOpenFolder).toHaveBeenCalledWith("/media/books");
     expect(screen.getByText("Dune.epub")).toBeInTheDocument();
     expect(screen.getByText(formatBytes(5_000_000))).toBeInTheDocument();
+  });
+
+  it("lists what is excluded from the library, and includes one again", async () => {
+    const user = userEvent.setup({ delay: null });
+    const excluded = {
+      id: "left-1",
+      libraryId: "library-1",
+      path: "/media/films/Broken (2019)/Broken.mkv",
+      isFolder: false,
+      note: null,
+      createdAt: "2026-10-03T12:00:00.000Z",
+      createdBy: null,
+    };
+
+    served([item()]);
+    server.leftOut.mockResolvedValueOnce([excluded]).mockResolvedValue([]);
+    server.bringBack.mockResolvedValue({ leftOut: excluded, jobId: null });
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+    await chooseTitles(user, "Excluded 1");
+
+    expect(screen.queryByText("Parasite")).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: "Include Broken (2019)/Broken.mkv again" }),
+    );
+
+    expect(server.bringBack).toHaveBeenCalledWith("library-1", "left-1");
+    expect(
+      await screen.findByText("Nothing is excluded. Exclude a title, file or folder from Media."),
+    ).toBeInTheDocument();
+  });
+
+  it("excludes a video a scan could not read", async () => {
+    const user = userEvent.setup({ delay: null });
+
+    served([], { unreadable: [BROKEN_FILE] });
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+    await user.click(await screen.findByRole("button", { name: "Actions for Broken (2026)" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Exclude from library" }));
+
+    expect(await screen.findByText("Exclude Broken (2026)?")).toBeInTheDocument();
+    expect(screen.getByText("Broken (2026)/Broken (2026).mkv")).toBeInTheDocument();
+  });
+
+  it("excludes a book by its own file, not the folder it shares", async () => {
+    const user = userEvent.setup({ delay: null });
+
+    render(
+      <MediaPanel
+        {...props}
+        libraries={[library(), BOOKS]}
+        books={[
+          {
+            id: "0f8fad5b-d9cb-469f-a165-70867728950e",
+            libraryId: BOOKS.id,
+            title: "Dune",
+            layout: "reflow",
+            direction: "leftToRight",
+            year: 1965,
+            overview: null,
+            genres: null,
+            authors: null,
+            rating: null,
+            hasCover: true,
+            chapterCount: 48,
+            addedAt: "2026-09-21T00:00:00.000Z",
+            updatedAt: "2026-09-21T00:00:00.000Z",
+          },
+        ]}
+        paths={{ "0f8fad5b-d9cb-469f-a165-70867728950e": "/media/books/Herbert/Dune.epub" }}
+      />,
+    );
+
+    await loaded();
+    await chooseLibrary(user, "Books");
+    await user.click(await screen.findByRole("button", { name: "Actions for Dune" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Exclude from library" }));
+
+    expect(await screen.findByText("Herbert/Dune.epub")).toBeInTheDocument();
+    expect(screen.getByText(/Scans will skip this file/)).toBeInTheDocument();
   });
 
   it("sorts a book library’s audiobooks by whether they are matched to a recording, and offers to match the rest", async () => {
