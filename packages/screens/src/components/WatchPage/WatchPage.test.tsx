@@ -1,5 +1,6 @@
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 import { screen, act, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import { aShell } from "@ValenceClient/testing/aShell";
@@ -9,12 +10,29 @@ import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWit
 import { WatchPage } from "./WatchPage";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import type { VideoPlayerProps } from "@ValenceScreens/components/VideoPlayer/VideoPlayer.types";
+import type { fetchPreRoll } from "@ValenceClient/playback/fetchPreRoll";
+import type * as PreRollHook from "@ValenceClient/playback/usePreRoll";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const drawn = vi.hoisted((): { player: VideoPlayerProps | null } => ({ player: null }));
 
-const held = vi.hoisted(() => ({ isKids: false }));
+const held = vi.hoisted(() => ({ isKids: false, asksForClips: false }));
+
+const clips = vi.hoisted(() => ({
+  fetchPreRoll: vi.fn<typeof fetchPreRoll>(),
+}));
+
+vi.mock("@ValenceClient/playback/fetchPreRoll", () => clips);
+
+vi.mock("@ValenceClient/playback/usePreRoll", async (importOriginal) => {
+  const real = await importOriginal<typeof PreRollHook>();
+
+  return {
+    usePreRoll: (...asked: Parameters<typeof real.usePreRoll>) =>
+      held.asksForClips ? real.usePreRoll(...asked) : { kind: "none" },
+  };
+});
 
 vi.mock("@ValenceClient/profiles/useIsWatchingKids", () => ({
   useIsWatchingKids: () => held.isKids,
@@ -54,6 +72,8 @@ const known = new Map([[ARRIVAL.id, ARRIVAL]]);
 beforeEach(() => {
   drawn.player = null;
   held.isKids = false;
+  held.asksForClips = false;
+  clips.fetchPreRoll.mockReset().mockResolvedValue([]);
   vi.useFakeTimers({ shouldAdvanceTime: true });
   window.history.replaceState(null, "", `/watch/${ARRIVAL.id}`);
 });
@@ -63,6 +83,35 @@ afterEach(() => {
 });
 
 describe("WatchPage", () => {
+  it("plays the clips for a title one after another before starting it", async () => {
+    held.asksForClips = true;
+    clips.fetchPreRoll.mockImplementation((_, moment) =>
+      Promise.resolve(
+        moment === "start"
+          ? [
+              { id: "0123456789abcdef", address: "/api/pre-roll/one", isSkippable: true },
+              { id: "fedcba9876543210", address: "/api/pre-roll/two", isSkippable: false },
+            ]
+          : [],
+      ),
+    );
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+
+    renderInAShell(<WatchPage />, { known });
+
+    await user.click(await screen.findByRole("button", { name: "Skip" }));
+
+    expect(screen.queryByRole("button", { name: "Skip" })).not.toBeInTheDocument();
+    expect(screen.queryByText("playing Arrival from 0")).not.toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(6000);
+    });
+
+    expect(await screen.findByText("playing Arrival from 0")).toBeInTheDocument();
+  });
+
   it("holds the wordmark up until it knows what it is playing", () => {
     renderInAShell(<WatchPage />, { title: "Living Room" });
 
@@ -472,6 +521,38 @@ describe("WatchPage", () => {
 
     await vi.waitFor(() => {
       expect(drawn.player?.media.id).toBe(opener.id);
+    });
+  });
+
+  it("plays the clip for after the credits before leaving a finished film", async () => {
+    held.asksForClips = true;
+    clips.fetchPreRoll.mockImplementation((_, moment) =>
+      Promise.resolve(
+        moment === "after"
+          ? [{ id: "0123456789abcdef", address: "/api/pre-roll/one", isSkippable: true }]
+          : [],
+      ),
+    );
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+
+    renderInAShell(<WatchPage />, { known });
+    await screen.findByText("playing Arrival from 0");
+    await waitFor(() => {
+      expect(clips.fetchPreRoll).toHaveBeenCalledWith(ARRIVAL.id, "after");
+    });
+    await act(() => vi.advanceTimersByTimeAsync(10));
+
+    act(() => {
+      drawn.player?.onEnded?.();
+    });
+
+    expect(window.location.pathname).toBe(`/watch/${ARRIVAL.id}`);
+
+    await user.click(await screen.findByRole("button", { name: "Skip" }));
+
+    await waitFor(() => {
+      expect(window.location.pathname).not.toBe(`/watch/${ARRIVAL.id}`);
     });
   });
 

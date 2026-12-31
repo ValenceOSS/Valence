@@ -25,14 +25,15 @@ const styles = StyleSheet.create({
  * only ever delay a title, never stop it.
  *
  * @param address - Where the clip is on the server.
+ * @param isSkippable - Whether this viewer may skip it.
  * @param onDone - Told once the title should start.
  */
-const PreRollClip = ({ address, onDone }: PreRollClipProps) => {
+const PreRollClip = ({ address, isSkippable = true, onDone }: PreRollClipProps) => {
   const player = useVideoPlayer({ uri: onTheServer(address), headers: signedHeaders() }, (made) => {
     made.play();
   });
 
-  useMenuButton(onDone, true);
+  useMenuButton(isSkippable ? onDone : null, true);
 
   useEffect(() => {
     const givesUp = setTimeout(onDone, GIVES_UP_AFTER_MILLISECONDS);
@@ -66,15 +67,17 @@ const PreRollClip = ({ address, onDone }: PreRollClipProps) => {
         contentFit="contain"
       />
 
-      <View style={styles.skip}>
-        <Button
-          label={t("common.skip")}
-          variant="overlay"
-          size="md"
-          hasPreferredFocus
-          onPress={onDone}
-        />
-      </View>
+      {isSkippable ? (
+        <View style={styles.skip}>
+          <Button
+            label={t("common.skip")}
+            variant="overlay"
+            size="md"
+            hasPreferredFocus
+            onPress={onDone}
+          />
+        </View>
+      ) : null}
     </View>
   );
 };
