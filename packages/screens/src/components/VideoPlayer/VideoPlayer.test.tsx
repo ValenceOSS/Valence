@@ -2302,7 +2302,9 @@ describe("VideoPlayer", () => {
 
     await settled();
 
-    screen.getByRole("slider", { name: "Volume" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Volume" }).focus();
+    });
     await actor.keyboard("{ArrowLeft}");
 
     expect(screen.getByLabelText("Arrival")).toHaveProperty("volume", gainFor(0.95));
@@ -3533,7 +3535,9 @@ describe("VideoPlayer", () => {
     });
     fireEvent.timeUpdate(element);
 
-    screen.getByRole("slider", { name: "Volume" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Volume" }).focus();
+    });
     await actor.keyboard("{ArrowLeft}");
 
     expect(element).toHaveProperty("currentTime", 60);

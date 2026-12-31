@@ -9,6 +9,7 @@ import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { WhoIsWatching } from "@ValenceScreens/components/WhoIsWatching/WhoIsWatching";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 vi.mock("@ValenceClient/profiles/chooseProfile", () => ({ chooseProfile: vi.fn() }));
 vi.mock("@ValenceClient/profiles/checkThePassword", () => ({ checkThePassword: vi.fn() }));
@@ -198,10 +199,11 @@ describe("WhoIsWatching", () => {
     });
   });
 
-  it("lights the ring of the face being pointed at and nobody else", () => {
+  it("lights the ring of the face being pointed at and nobody else", async () => {
     draw();
 
     fireEvent.pointerEnter(screen.getByRole("button", { name: /Sam/ }));
+    await letItSettle();
 
     expect(
       screen.getByRole("button", { name: /Sam/ }).querySelector('[data-slot="face-tile-ring"]'),
