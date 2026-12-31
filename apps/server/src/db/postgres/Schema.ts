@@ -468,6 +468,23 @@ const favourite = pgTable(
   ],
 );
 
+const recentSearch = pgTable(
+  "recent_search",
+  {
+    id: text("id").primaryKey(),
+    profileId: text("profileId")
+      .notNull()
+      .references(() => viewerProfile.id, { onDelete: "cascade" }),
+    words: text("words").notNull(),
+    wordsKey: text("wordsKey").notNull(),
+    searchedAt: timestamp("searchedAt").notNull(),
+  },
+  (table) => [
+    uniqueIndex("recent_search_profile_words_idx").on(table.profileId, table.wordsKey),
+    index("recent_search_profile_recent_idx").on(table.profileId, table.searchedAt),
+  ],
+);
+
 const rating = pgTable(
   "rating",
   {
@@ -2925,6 +2942,7 @@ export {
   watchProgress,
   continueWatchingDismissal,
   favourite,
+  recentSearch,
   liveChannel,
   liveFavourite,
   liveProgramme,

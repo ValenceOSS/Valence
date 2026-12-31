@@ -39,6 +39,9 @@ const styles = StyleSheet.create({
  *   magnifier before it, in place of the row of parts it stands in for.
  * @param isShown - Whether it is showing, its glass and its words easing in and out when that
  *   changes, as the glass cannot be faded from outside.
+ * @param chosen - Words picked from elsewhere to be put in the field, taken up each time another is
+ *   handed over.
+ * @param onSubmit - Told what was typed once the search key is pressed.
  * @param onSettle - Told what to look for, trimmed, once the typing has stopped for a moment.
  */
 const TheSearchBox = ({
@@ -46,6 +49,8 @@ const TheSearchBox = ({
   onSettle,
   isCapsule = false,
   isShown = true,
+  chosen = null,
+  onSubmit,
 }: TheSearchBoxProps) => {
   const colours = useTheColours();
   const [seen] = useState(() => new Animated.Value(isShown ? 1 : 0));
@@ -59,6 +64,16 @@ const TheSearchBox = ({
     }).start();
   }, [isShown, seen]);
   const [typed, setTyped] = useState("");
+  const [taken, setTaken] = useState(chosen);
+
+  if (chosen !== taken) {
+    setTaken(chosen);
+
+    if (chosen !== null) {
+      setTyped(chosen.words);
+    }
+  }
+
   const searchingFor = useSettled(typed.trim(), HOLD_STILL_FOR);
 
   useEffect(() => {
@@ -74,6 +89,13 @@ const TheSearchBox = ({
       keyboard="search"
       isBare={isCapsule}
       isLabelHidden
+      {...(onSubmit === undefined
+        ? {}
+        : {
+            onSubmit: () => {
+              onSubmit(typed.trim());
+            },
+          })}
     />
   );
 

@@ -1,0 +1,3 @@
+const RECENT_SEARCHES_KEPT = 20;
+
+export { RECENT_SEARCHES_KEPT };

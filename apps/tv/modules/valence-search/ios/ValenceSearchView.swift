@@ -116,6 +116,16 @@ final class ValenceSearchView: ExpoView, UISearchResultsUpdating {
     childComponentView.removeFromSuperview()
   }
 
+  /// Puts words picked from outside the keyboard into the search box, which tells JavaScript as typing does.
+  func choose(_ words: String?) {
+    guard let words else {
+      return
+    }
+
+    search.searchBar.text = words
+    updateSearchResults(for: search)
+  }
+
   func updateSearchResults(for searchController: UISearchController) {
     let text = searchController.searchBar.text ?? ""
 

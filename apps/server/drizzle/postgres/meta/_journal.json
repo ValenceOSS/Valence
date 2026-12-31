@@ -1450,6 +1450,13 @@
       "when": 1798723481819,
       "tag": "0206_cheerful_phalanx",
       "breakpoints": true
+    },
+    {
+      "idx": 207,
+      "version": "7",
+      "when": 1798727239729,
+      "tag": "0207_futuristic_callisto",
+      "breakpoints": true
     }
   ]
 }

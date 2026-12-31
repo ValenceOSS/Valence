@@ -382,6 +382,13 @@ const WHAT_DELETION_REMOVES: readonly OwnedThing[] = [
     rule: "isPersonal",
   },
   {
+    table: "recent_search",
+    column: "profileId",
+    owner: "profile",
+    fate: "goesWithIt",
+    rule: "isPersonal",
+  },
+  {
     table: "favourite",
     column: "profileId",
     owner: "profile",
