@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { StyledNameEffect } from "./StyledName.types";
+import type { StyledNameEffect } from "@ValenceLabs/core/components/StyledName/StyledName.types";
 
 type NamePaint = {
   family?: string | undefined;

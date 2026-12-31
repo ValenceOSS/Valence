@@ -9,7 +9,7 @@ import {
   findBooks,
   forgetReading,
   saveReadingProgress,
-} from "./fetchBooks";
+} from "@ValenceClient/books/fetchBooks";
 
 const fetchMock = vi.fn<(input: string, options?: RequestInit) => Promise<Response>>();
 

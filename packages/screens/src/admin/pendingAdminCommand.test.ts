@@ -3,7 +3,7 @@ import {
   listenForAdminCommands,
   requestAdminCommand,
   takeAdminCommand,
-} from "./pendingAdminCommand";
+} from "@ValenceScreens/admin/pendingAdminCommand";
 
 describe("pendingAdminCommand", () => {
   it("holds an action asked for until the page that carries it out takes it, once", () => {

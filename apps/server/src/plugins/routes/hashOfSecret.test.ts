@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashOfSecret } from "./hashOfSecret";
+import { hashOfSecret } from "@ValenceServer/plugins/routes/hashOfSecret";
 
 describe("hashOfSecret", () => {
   it("hashes a secret the same way every time, and two secrets differently", () => {

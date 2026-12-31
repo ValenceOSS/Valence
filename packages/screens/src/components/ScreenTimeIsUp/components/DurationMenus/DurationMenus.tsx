@@ -1,7 +1,7 @@
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { durationWheels } from "@ValenceClient/screenTime/durationWheels";
-import type { DurationMenusProps } from "./DurationMenus.types";
+import type { DurationMenusProps } from "@ValenceScreens/components/ScreenTimeIsUp/components/DurationMenus/DurationMenus.types";
 import { t } from "@ValenceI18n/t";
 
 /**

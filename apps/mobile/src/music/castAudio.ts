@@ -5,7 +5,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { whichTrackIsAt } from "@ValenceMobile/music/whichTrackIsAt";
 import type { MediaInfo, MediaStatus } from "react-native-google-cast";
 import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
-import type { CastAudioOptions, CastClient } from "./castAudio.types";
+import type { CastAudioOptions, CastClient } from "@ValenceMobile/music/castAudio.types";
 
 /**
  * A Chromecast, dressed as the audio element the music player was written against, so the queue,

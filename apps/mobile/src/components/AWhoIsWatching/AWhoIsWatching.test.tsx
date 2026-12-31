@@ -12,7 +12,7 @@ import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
 import { faceTag } from "@ValenceMobile/carrying/faceTag";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
-import { AWhoIsWatching } from "./AWhoIsWatching";
+import { AWhoIsWatching } from "@ValenceMobile/components/AWhoIsWatching/AWhoIsWatching";
 
 jest.mock("@ValenceClient/profiles/chooseProfile", () => ({ chooseProfile: jest.fn() }));
 

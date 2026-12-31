@@ -1,6 +1,6 @@
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import type { Film } from "@ValenceLabs/screens/media/Film.types";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 const TitleGenres = ({ film }: { film: Film }) => (
   <div className="mx-genres">

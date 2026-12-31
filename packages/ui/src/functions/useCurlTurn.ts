@@ -6,7 +6,7 @@ import { curlArcAt } from "@ValenceCore/functions/curlArcAt";
 import { curlAwayOf } from "@ValenceCore/functions/curlAwayOf";
 import { curlCornerOf } from "@ValenceCore/functions/curlCornerOf";
 import type { CurlHold, CurlLeaf } from "@ValenceCore/functions/pageCurl.types";
-import type { CurlTurn } from "./useCurlTurn.types";
+import type { CurlTurn } from "@ValenceUI/useCurlTurn.types";
 
 const TURN_SECONDS = PAGE_TURN.curls.ms / 1000;
 

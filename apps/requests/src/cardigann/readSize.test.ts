@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readSize } from "./readSize";
+import { readSize } from "@ValenceRequests/cardigann/readSize";
 
 describe("readSize", () => {
   it.each([

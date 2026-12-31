@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeFfmpeg } from "./describeFfmpeg";
+import { describeFfmpeg } from "@ValenceScreens/components/AdminArea/describeFfmpeg";
 
 describe("describeFfmpeg", () => {
   it("names the version and says it is the build Valence ships", () => {

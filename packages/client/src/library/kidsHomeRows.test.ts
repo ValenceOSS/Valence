@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { kidsHomeRows } from "./kidsHomeRows";
-import type { KidsHomeRowsInput } from "./kidsHomeRows";
+import { kidsHomeRows } from "@ValenceClient/library/kidsHomeRows";
+import type { KidsHomeRowsInput } from "@ValenceClient/library/kidsHomeRows";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import { t } from "@ValenceI18n/t";
 

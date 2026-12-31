@@ -1,12 +1,12 @@
 import { RadioGroup as BaseRadioGroup } from "@base-ui/react/radio-group";
 import { useId, useState } from "react";
-import { RadioGroupContext } from "./RadioGroupContext";
-import type { RadioGroupProps } from "./RadioGroup.types";
+import { RadioGroupContext } from "@ValenceLabs/core/components/RadioGroup/RadioGroupContext";
+import type { RadioGroupProps } from "@ValenceLabs/core/components/RadioGroup/RadioGroup.types";
 import { fieldLabelStyles } from "@ValenceLabs/core/components/Field/fieldLabelStyles";
 import { fieldNoteStyles } from "@ValenceLabs/core/components/Field/fieldNoteStyles";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { radioGroupStyles } from "./radioGroupStyles";
-import { radioItemsStyles } from "./radioItemsStyles";
+import { radioGroupStyles } from "@ValenceLabs/core/components/RadioGroup/radioGroupStyles";
+import { radioItemsStyles } from "@ValenceLabs/core/components/RadioGroup/radioItemsStyles";
 
 /** One choice of a few, drawn as radio dots, whole rows, tiles side by side or colour swatches, spread across the room it has when asked to fill it. */
 const RadioGroup = ({

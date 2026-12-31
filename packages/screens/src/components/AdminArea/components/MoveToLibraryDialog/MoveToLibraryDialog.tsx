@@ -10,7 +10,7 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
-import type { MoveToLibraryDialogProps } from "./MoveToLibraryDialog.types";
+import type { MoveToLibraryDialogProps } from "@ValenceScreens/components/AdminArea/components/MoveToLibraryDialog/MoveToLibraryDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

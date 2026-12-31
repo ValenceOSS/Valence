@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { DeviceNotes, HeldSession } from "@ValenceServer/devices/DeviceNotes";
-import { readDevicesOf } from "./readDevicesOf";
+import { readDevicesOf } from "@ValenceServer/devices/readDevicesOf";
 
 const NOW = new Date(Date.UTC(2026, 10, 1, 12));
 

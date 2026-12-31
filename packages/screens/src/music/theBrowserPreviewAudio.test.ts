@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { theBrowserPreviewAudio } from "./theBrowserPreviewAudio";
-import { theBrowserAudio } from "./theBrowserAudio";
+import { theBrowserPreviewAudio } from "@ValenceScreens/music/theBrowserPreviewAudio";
+import { theBrowserAudio } from "@ValenceScreens/music/theBrowserAudio";
 
 describe("theBrowserPreviewAudio", () => {
   it("is one audio element of its own, apart from the music’s", () => {

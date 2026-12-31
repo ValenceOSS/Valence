@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createProgressThrottle } from "./createProgressThrottle";
+import { createProgressThrottle } from "@ValenceServer/jobs/createProgressThrottle";
 
 const aThrottle = () => {
   let clock = 0;

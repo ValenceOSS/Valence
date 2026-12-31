@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { releaseFromMagnet } from "./releaseFromMagnet";
+import { releaseFromMagnet } from "@ValenceClient/requests/releaseFromMagnet";
 
 const HASH = "D058BE67D8EAAE6880A434600D2131684CDDF85B";
 

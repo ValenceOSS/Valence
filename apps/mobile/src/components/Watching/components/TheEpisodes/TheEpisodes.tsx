@@ -13,7 +13,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { nameSeason } from "@ValenceClient/library/nameSeason";
 import { numberedEpisodeTitle } from "@ValenceCore/functions/numberedEpisodeTitle";
 import { FONTS } from "@ValenceNative/theme/FONTS";
-import type { TheEpisodesProps } from "./TheEpisodes.types";
+import type { TheEpisodesProps } from "@ValenceMobile/components/Watching/components/TheEpisodes/TheEpisodes.types";
 import { t } from "@ValenceI18n/t";
 
 const STILL_WIDE = 260;

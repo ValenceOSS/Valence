@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUnderAny } from "./isUnderAny";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
 
 describe("isUnderAny", () => {
   it("covers a file inside a folder that could not be read", () => {

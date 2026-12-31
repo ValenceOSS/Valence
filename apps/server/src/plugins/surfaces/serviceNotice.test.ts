@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
-import { serviceNotice } from "./serviceNotice";
+import { serviceNotice } from "@ValenceServer/plugins/surfaces/serviceNotice";
 
 describe("serviceNotice", () => {
   it("is a surface every client can draw", () => {

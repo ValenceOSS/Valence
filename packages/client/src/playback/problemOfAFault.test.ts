@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemOfAFault } from "./problemOfAFault";
+import { problemOfAFault } from "@ValenceClient/playback/problemOfAFault";
 
 describe("problemOfAFault", () => {
   it("reconnects from a stream that stopped arriving", () => {

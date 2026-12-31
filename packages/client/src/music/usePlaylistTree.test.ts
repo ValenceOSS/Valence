@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { usePlaylistTree } from "./usePlaylistTree";
+import { usePlaylistTree } from "@ValenceClient/music/usePlaylistTree";
 
 const PLAYLIST = {
   id: "00000000-0000-4000-8000-0000000000a1",

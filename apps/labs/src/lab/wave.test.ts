@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { wave } from "./wave";
+import { wave } from "@ValenceLabsSite/lab/wave";
 
 describe("wave", () => {
   it("makes the same readings for the same seed, never below nothing", () => {

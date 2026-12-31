@@ -1,6 +1,6 @@
 import { ChevronDown } from "@keyline-icons/react";
 import { Fragment, useRef, useState, type ReactNode } from "react";
-import { groupsOf } from "./groupsOf";
+import { groupsOf } from "@ValenceLabs/core/components/TabNav/groupsOf";
 import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";

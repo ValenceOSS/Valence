@@ -1,7 +1,7 @@
 import { PhotoFrameSchema } from "@ValenceContracts/schemas/ViewerProfile";
 import { CROPS } from "@ValenceServer/pictures/CROPS";
 import type { PictureCrop } from "@ValenceServer/pictures/PictureCrop";
-import { UPLOAD_ADDRESS } from "./UPLOAD_ADDRESS";
+import { UPLOAD_ADDRESS } from "@ValenceServer/library/UPLOAD_ADDRESS";
 
 /**
  * Reads an address an uploaded picture was chosen under: which upload it is, and the shape and part

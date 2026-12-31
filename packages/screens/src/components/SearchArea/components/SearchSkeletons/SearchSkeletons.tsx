@@ -1,7 +1,10 @@
 import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
-import { SkeletonTile } from "./components/SkeletonTile/SkeletonTile";
+import { SkeletonTile } from "@ValenceScreens/components/SearchArea/components/SearchSkeletons/components/SkeletonTile/SkeletonTile";
 import { t } from "@ValenceI18n/t";
-import type { SearchSkeletonsProps, SkeletonKind } from "./SearchSkeletons.types";
+import type {
+  SearchSkeletonsProps,
+  SkeletonKind,
+} from "@ValenceScreens/components/SearchArea/components/SearchSkeletons/SearchSkeletons.types";
 
 const TILES = Array.from({ length: 12 }, (_, index) => index);
 

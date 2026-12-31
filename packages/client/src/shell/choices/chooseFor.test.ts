@@ -5,10 +5,10 @@ import {
   installPlatform,
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
-import { chooseFor } from "./chooseFor";
-import { chosenOf } from "./chosenOf";
-import { whenChosen } from "./whenChosen";
-import { TEXT_SIZE } from "./TEXT_SIZE";
+import { chooseFor } from "@ValenceClient/shell/choices/chooseFor";
+import { chosenOf } from "@ValenceClient/shell/choices/chosenOf";
+import { whenChosen } from "@ValenceClient/shell/choices/whenChosen";
+import { TEXT_SIZE } from "@ValenceClient/shell/choices/TEXT_SIZE";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

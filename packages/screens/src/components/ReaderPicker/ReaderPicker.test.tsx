@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ReaderPicker } from "./ReaderPicker";
+import { ReaderPicker } from "@ValenceScreens/components/ReaderPicker/ReaderPicker";
 
 /**
  * Draws a chapter picker with the given overrides.

@@ -1,6 +1,6 @@
-import { bounce } from "./bounce";
-import { contentOf } from "./contentOf";
-import { reduced } from "./reduced";
+import { bounce } from "@ValenceLabs/core/animations/bounce";
+import { contentOf } from "@ValenceLabs/core/animations/contentOf";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 /** Closes a popup back along the frames it opened by, its content fading just before it lands, or as a quick fade when motion is reduced. */
 const closeWith = (el: HTMLElement, framesOf: () => Keyframe[]) => {

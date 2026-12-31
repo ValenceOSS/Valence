@@ -1,4 +1,4 @@
-import type { DiskUse } from "./DiskUse";
+import type { DiskUse } from "@ValenceServer/maintenance/DiskUse";
 
 const LOW_DISK_FRACTION = 0.05;
 

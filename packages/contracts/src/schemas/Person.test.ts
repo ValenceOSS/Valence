@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { canOpenPerson, hasAnythingToShow } from "./Person";
-import type { Person, PersonCredits } from "./Person";
-import type { MediaSummary } from "./Library";
+import { canOpenPerson, hasAnythingToShow } from "@ValenceContracts/schemas/Person";
+import type { Person, PersonCredits } from "@ValenceContracts/schemas/Person";
+import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const NOBODY: PersonCredits = { films: [], shows: [], episodes: [] };
 

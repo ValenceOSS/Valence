@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { blankRule } from "./blankRule";
-import { draftOfTitleRules } from "./draftOfTitleRules";
-import { titleRulesOf } from "./titleRulesOf";
+import { blankRule } from "@ValenceClient/smart/blankRule";
+import { draftOfTitleRules } from "@ValenceClient/smart/draftOfTitleRules";
+import { titleRulesOf } from "@ValenceClient/smart/titleRulesOf";
 
 describe("titleRulesOf", () => {
   it("reads what it holds, every rule, the order and the most it holds", () => {

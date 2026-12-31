@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { BookAboutSections } from "./BookAboutSections";
+import { BookAboutSections } from "@ValenceScreens/components/BookAboutSections/BookAboutSections";
 import type { BookAbout } from "@ValenceContracts/schemas/BookAbout";
 
 const KNOWN: BookAbout = {

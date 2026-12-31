@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rulesOfBrowsing } from "./rulesOfBrowsing";
+import { rulesOfBrowsing } from "@ValenceClient/smart/rulesOfBrowsing";
 
 describe("rulesOfBrowsing", () => {
   it("turns a page’s genres, decades, ratings, stars, library and order into rules", () => {

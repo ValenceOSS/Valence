@@ -10,8 +10,12 @@ import {
 import { useState } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
-import type { TraceProps, TraceStatus, TraceStep } from "./Trace.types";
-import "./trace.css";
+import type {
+  TraceProps,
+  TraceStatus,
+  TraceStep,
+} from "@ValenceLabs/core/components/Trace/Trace.types";
+import "@ValenceLabs/core/components/Trace/trace.css";
 
 const SAID: Record<TraceStatus, string> = {
   done: "Done",

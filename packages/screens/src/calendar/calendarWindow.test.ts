@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LONGEST_CALENDAR_DAYS } from "@ValenceContracts/schemas/ReleaseCalendar";
-import { calendarWindow } from "./calendarWindow";
+import { calendarWindow } from "@ValenceScreens/calendar/calendarWindow";
 
 describe("calendarWindow", () => {
   it("spans four weeks back and on as far as the calendar reads, across a year’s end", () => {

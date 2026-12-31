@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { ConfirmHiding } from "./ConfirmHiding";
+import { ConfirmHiding } from "@ValenceScreens/components/ConfirmHiding/ConfirmHiding";
 import type { Hiding } from "@ValenceClient/library/useHidden";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";

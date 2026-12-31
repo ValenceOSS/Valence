@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { TimeBars } from "./TimeBars";
-import type { TimeBarsProps } from "./TimeBars.types";
+import { TimeBars } from "@ValenceUI/TimeBars";
+import type { TimeBarsProps } from "@ValenceUI/TimeBars.types";
 
 const SERIES = [
   { key: "info", label: "Info", colour: "blue" },

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { MouseEvent } from "react";
-import { isPlainClick } from "./isPlainClick";
+import { isPlainClick } from "@ValenceLabs/core/components/Link/isPlainClick";
 
 const clicks = (init: MouseEventInit, prevent = false) => {
   const seen: boolean[] = [];

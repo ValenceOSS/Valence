@@ -5,7 +5,7 @@ import { rememberServerAddress } from "@ValenceClient/session/serverAddress";
 import { rememberServerName } from "@ValenceClient/session/rememberServerName";
 import { recentServerNames } from "@ValenceClient/session/recentServerNames";
 import { useNearbyValences } from "@ValenceMobile/hooks/useNearbyValences";
-import { WhereIsYourValence } from "./WhereIsYourValence";
+import { WhereIsYourValence } from "@ValenceMobile/components/WhereIsYourValence/WhereIsYourValence";
 
 jest.mock("@ValenceMobile/platform/whicheverAnswers");
 

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { keyOfUpload, rememberUnfinishedUpload } from "@ValenceClient/library/unfinishedUploads";
-import { UploadMediaDialog } from "./UploadMediaDialog";
+import { UploadMediaDialog } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/UploadMediaDialog";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { uploadMedia } from "@ValenceClient/library/uploadMedia";
 

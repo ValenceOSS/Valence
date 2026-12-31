@@ -5,7 +5,7 @@ import {
   ReencodeCodecSchema,
   ReencodeContainerSchema,
   ReencodeSchema,
-} from "./Reencode";
+} from "@ValenceContracts/schemas/Reencode";
 
 const PRE_TRANSCODE_QUALITIES = ["2160p", "1440p", "1080p", "720p", "480p", "360p"] as const;
 

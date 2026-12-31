@@ -6,8 +6,8 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { describeTitleValue } from "./describeTitleValue";
-import type { SourcedFieldProps } from "./SourcedField.types";
+import { describeTitleValue } from "@ValenceScreens/components/AdminArea/components/SourcedField/describeTitleValue";
+import type { SourcedFieldProps } from "@ValenceScreens/components/AdminArea/components/SourcedField/SourcedField.types";
 import { t } from "@ValenceI18n/t";
 
 /**

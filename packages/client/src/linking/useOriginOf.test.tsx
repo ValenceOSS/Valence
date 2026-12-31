@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useOriginOf } from "./useOriginOf";
+import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 
 const FILMS = aLinkedServerFace({ name: "films" });
 

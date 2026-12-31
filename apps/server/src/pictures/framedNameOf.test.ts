@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { framedNameOf } from "./framedNameOf";
+import { framedNameOf } from "@ValenceServer/pictures/framedNameOf";
 
 describe("framedNameOf", () => {
   it("names the framed picture after the original, marked as framed, as WebP", () => {

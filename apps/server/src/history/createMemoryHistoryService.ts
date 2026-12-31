@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { decideViewing } from "./decideViewing";
-import { createSittingTally } from "./createSittingTally";
-import type { HistoryService, Viewing } from "./HistoryService";
-import { summariseViewings } from "./summariseViewings";
-import { tallyViewings } from "./tallyViewings";
-import type { ViewingTally } from "./ViewingTally";
+import { decideViewing } from "@ValenceServer/history/decideViewing";
+import { createSittingTally } from "@ValenceServer/history/createSittingTally";
+import type { HistoryService, Viewing } from "@ValenceServer/history/HistoryService";
+import { summariseViewings } from "@ValenceServer/history/summariseViewings";
+import { tallyViewings } from "@ValenceServer/history/tallyViewings";
+import type { ViewingTally } from "@ValenceServer/history/ViewingTally";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 type MemoryViewing = Viewing & { profileId: string; deviceLabel?: string | null };

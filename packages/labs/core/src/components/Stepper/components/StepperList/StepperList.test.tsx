@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StepperList } from "./StepperList";
+import { StepperList } from "@ValenceLabs/core/components/Stepper/components/StepperList/StepperList";
 
 const steps = [
   { value: "kind", label: "Kind" },

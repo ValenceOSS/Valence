@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { facesWorthLookingFor } from "./facesWorthLookingFor";
+import { facesWorthLookingFor } from "@ValenceServer/onScreen/facesWorthLookingFor";
 
 const member = (
   personId: number | null,

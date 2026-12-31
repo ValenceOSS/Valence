@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useSiteTheme } from "./useSiteTheme";
+import { useSiteTheme } from "@ValenceLabs/core/functions/useSiteTheme";
 
 const listeners = new Set<() => void>();
 

@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { guideRules } from "@ValenceTv/focus/guideRules";
 import { useDrawnElement } from "@ValenceTv/web/useDrawnElement";
 import type { Direction } from "@ValenceTv/focus/Direction";
-import type { FocusGuideProps } from "./FocusGuide.types";
+import type { FocusGuideProps } from "@ValenceTv/components/FocusGuide/FocusGuide.types";
 
 /**
  * A part of the screen that shapes where the remote goes inside it, for a television's browser:

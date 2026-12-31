@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rankBySearchScore } from "./rankBySearchScore";
+import { rankBySearchScore } from "@ValenceCore/functions/rankBySearchScore";
 
 const byTitle = (title: string) => [{ text: title, weight: 1 }];
 

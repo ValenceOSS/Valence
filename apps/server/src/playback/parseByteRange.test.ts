@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseByteRange } from "./parseByteRange";
+import { parseByteRange } from "@ValenceServer/playback/parseByteRange";
 
 describe("parseByteRange", () => {
   it("reads an open range to the end of the file", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTheBuild } from "./describeTheBuild";
+import { describeTheBuild } from "@ValenceClient/about/describeTheBuild";
 
 const BUILD = {
   version: "1.2.0",

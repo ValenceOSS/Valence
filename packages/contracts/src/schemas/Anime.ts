@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ReleaseSchema } from "./Indexer";
+import { ReleaseSchema } from "@ValenceContracts/schemas/Indexer";
 
 const COUR_SOURCES = ["seasons", "group", "anilist"] as const;
 

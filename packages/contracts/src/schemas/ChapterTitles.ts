@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { VideoChapterListSchema } from "./VideoChapter";
+import { VideoChapterListSchema } from "@ValenceContracts/schemas/VideoChapter";
 
 const CHAPTER_USES = ["automatic", "files", "found"] as const;
 

@@ -14,7 +14,7 @@ import { WORD_FIELDS } from "@ValenceScreens/components/AdminArea/components/Med
 import { SourcedField } from "@ValenceScreens/components/AdminArea/components/SourcedField/SourcedField";
 import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
 import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
-import type { MetadataFieldProps } from "./MetadataField.types";
+import type { MetadataFieldProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/MetadataField/MetadataField.types";
 import { regionName } from "@ValenceScreens/live/regionName";
 import { valueOfTyped } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/valueOfTyped";
 import { t } from "@ValenceI18n/t";

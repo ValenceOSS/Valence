@@ -1,5 +1,5 @@
-import { readAv1Colour } from "./readAv1Colour";
-import type { Av1Colour } from "./readAv1Colour";
+import { readAv1Colour } from "@ValenceScreens/playback/engine/av1/readAv1Colour";
+import type { Av1Colour } from "@ValenceScreens/playback/engine/av1/readAv1Colour";
 
 const SEQUENCE_HEADER = 1;
 

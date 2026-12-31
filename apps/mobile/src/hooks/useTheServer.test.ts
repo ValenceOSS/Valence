@@ -8,7 +8,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { whicheverAnswers } from "@ValenceMobile/platform/whicheverAnswers";
-import { useTheServer } from "./useTheServer";
+import { useTheServer } from "@ValenceMobile/hooks/useTheServer";
 import type { ReactNode } from "react";
 
 jest.mock("@ValenceMobile/platform/whicheverAnswers");

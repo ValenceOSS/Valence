@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gatherSettingRows } from "./gatherSettingRows";
+import { gatherSettingRows } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/gatherSettingRows";
 import type { IndexerDefinitionSetting } from "@ValenceContracts/schemas/IndexerDefinition";
 
 const setting = (

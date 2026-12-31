@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { DRAWN_LARGER } from "./DRAWN_LARGER";
+import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 
 describe("DRAWN_LARGER", () => {
   it("draws a phone at the sizes it was declared at", () => {

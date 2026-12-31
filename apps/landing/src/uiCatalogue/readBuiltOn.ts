@@ -1,6 +1,6 @@
 import ts from "typescript6";
-import { ANIMATION_LIBRARIES } from "./ANIMATION_LIBRARIES";
-import { upstreamOf } from "./upstreamOf";
+import { ANIMATION_LIBRARIES } from "@ValenceLanding/uiCatalogue/ANIMATION_LIBRARIES";
+import { upstreamOf } from "@ValenceLanding/uiCatalogue/upstreamOf";
 
 /**
  * Reads which third-party UI libraries a component is built on, from the imports in its files, so

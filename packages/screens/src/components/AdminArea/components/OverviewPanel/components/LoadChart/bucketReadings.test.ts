@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bucketReadings } from "./bucketReadings";
-import type { LoadReading } from "./LoadChart.types";
+import { bucketReadings } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/bucketReadings";
+import type { LoadReading } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/LoadChart.types";
 
 const reading = (at: number, cpu: number, memory = 1): LoadReading => ({
   atMs: at,

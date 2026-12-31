@@ -3,7 +3,7 @@ import { cn } from "@ValenceUI/cn";
 import { DesktopShot } from "@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot";
 import { FeatureStill } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/FeatureStill/FeatureStill";
 import { HOME_FEATURES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES";
-import type { FeatureStageProps } from "./FeatureStage.types";
+import type { FeatureStageProps } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/FeatureStage.types";
 
 const FADES =
   "absolute inset-0 size-full transition-opacity duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none";

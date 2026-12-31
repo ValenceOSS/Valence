@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNewCodeProblem } from "./isNewCodeProblem";
+import { isNewCodeProblem } from "@ValenceScreens/components/PageProblem/isNewCodeProblem";
 
 describe("isNewCodeProblem", () => {
   it("knows the code a page asked for has gone, as each browser says it", () => {

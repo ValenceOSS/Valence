@@ -2,14 +2,14 @@ import { Input as BaseInput } from "@base-ui/react/input";
 import { useRowSize } from "@ValenceLabs/core/components/ListRow/useRowSize";
 import { useId, useState } from "react";
 import { useInputGroup } from "@ValenceLabs/core/components/InputGroup/useInputGroup";
-import { useRestrict } from "./useRestrict";
-import type { InputProps } from "./Input.types";
+import { useRestrict } from "@ValenceLabs/core/components/Input/useRestrict";
+import type { InputProps } from "@ValenceLabs/core/components/Input/Input.types";
 import { assignRef } from "@ValenceLabs/core/functions/assignRef";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { inputControlStyles } from "./inputControlStyles";
-import { inputIconStyles } from "./inputIconStyles";
-import { inputStyles } from "./inputStyles";
-import "./input.css";
+import { inputControlStyles } from "@ValenceLabs/core/components/Input/inputControlStyles";
+import { inputIconStyles } from "@ValenceLabs/core/components/Input/inputIconStyles";
+import { inputStyles } from "@ValenceLabs/core/components/Input/inputStyles";
+import "@ValenceLabs/core/components/Input/input.css";
 
 /** A single line of text at Button's heights and corners: a box, a bare underline, or nothing at all inside a box drawn by something else. */
 const Input = ({

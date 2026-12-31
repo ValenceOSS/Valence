@@ -1,10 +1,10 @@
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import { clipText } from "./clipText";
-import { describeSeasons } from "./describeSeasons";
-import { describeSpan } from "./describeSpan";
-import { isListenedTo } from "./isListenedTo";
-import { nameOfItem } from "./nameOfItem";
-import { nameOfViewer } from "./nameOfViewer";
+import { clipText } from "@ValenceServer/webhooks/clipText";
+import { describeSeasons } from "@ValenceServer/webhooks/describeSeasons";
+import { describeSpan } from "@ValenceServer/webhooks/describeSpan";
+import { isListenedTo } from "@ValenceServer/webhooks/isListenedTo";
+import { nameOfItem } from "@ValenceServer/webhooks/nameOfItem";
+import { nameOfViewer } from "@ValenceServer/webhooks/nameOfViewer";
 import { REQUEST_STATE_NAMES } from "@ValenceContracts/constants/REQUEST_STATE_NAMES";
 import { MEDIA_KIND_LABELS } from "@ValenceContracts/schemas/MediaKind";
 import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";

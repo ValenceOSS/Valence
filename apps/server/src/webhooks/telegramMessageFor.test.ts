@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { telegramMessageFor } from "./telegramMessageFor";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { telegramMessageFor } from "@ValenceServer/webhooks/telegramMessageFor";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const aNotice: WebhookNotice = {
   title: "Tom & Jerry (1992)",

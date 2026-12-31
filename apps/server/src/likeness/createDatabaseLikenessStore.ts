@@ -3,8 +3,8 @@ import { upsert } from "@ValenceDatabase/upsert";
 import { mediaItem, titleLikeness } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";
-import type { Likeness, TitleKind } from "./Likeness";
-import { titleKey } from "./titleKey";
+import type { Likeness, TitleKind } from "@ValenceServer/likeness/Likeness";
+import { titleKey } from "@ValenceServer/likeness/titleKey";
 
 type CatalogueTitle = { kind: TitleKind; catalogueId: string };
 

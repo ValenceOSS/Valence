@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasRealWords } from "./hasRealWords";
+import { hasRealWords } from "@ValenceServer/music/hasRealWords";
 
 describe("hasRealWords", () => {
   it("takes a song’s words as words", () => {

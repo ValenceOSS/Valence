@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { postForLogs } from "./postForLogs";
+import { postForLogs } from "@ValenceClient/admin/postForLogs";
 
 const fetchMock = vi.fn();
 

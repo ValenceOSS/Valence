@@ -2,8 +2,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { LeaveOutDialog } from "./LeaveOutDialog";
-import type { LeaveOutTarget } from "./LeaveOutDialog.types";
+import { LeaveOutDialog } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog";
+import type { LeaveOutTarget } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types";
 
 const leaveOutMock = vi.hoisted(() => vi.fn());
 

@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useMyPlaylists } from "./useMyPlaylists";
+import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 
 const fetchPlaylists = vi.fn<() => Promise<PlaylistSummary[]>>();

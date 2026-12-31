@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { describeXtreamAccount } from "@ValenceClient/live/describeXtreamAccount";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
-import type { XtreamAccountLineProps } from "./XtreamAccountLine.types";
+import type { XtreamAccountLineProps } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamAccountLine/XtreamAccountLine.types";
 
 /**
  * An Xtream source's account as its provider describes it now — whether it is active, when it runs

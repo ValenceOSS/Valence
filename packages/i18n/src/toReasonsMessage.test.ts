@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { toReasonsMessage } from "./toReasonsMessage";
-import { verbatimMessage } from "./verbatimMessage";
+import { toReasonsMessage } from "@ValenceI18n/toReasonsMessage";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 describe("toReasonsMessage", () => {
   it("gives one reason as it is", () => {

@@ -1,7 +1,7 @@
-import { namesHearingImpaired } from "./namesHearingImpaired";
-import { scoreSubtitle } from "./scoreSubtitle";
+import { namesHearingImpaired } from "@ValenceServer/subtitles/finding/namesHearingImpaired";
+import { scoreSubtitle } from "@ValenceServer/subtitles/finding/scoreSubtitle";
 import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
-import type { SubtitleVideo } from "./SubtitleVideo";
+import type { SubtitleVideo } from "@ValenceServer/subtitles/finding/SubtitleVideo";
 
 /**
  * Scores each subtitle found against the file it is for and puts them in order, as Bazarr lists a

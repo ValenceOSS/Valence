@@ -1,6 +1,9 @@
 import type { RefusalBody } from "@ValenceI18n/RefusalBody";
-import { FACE_LIMITS } from "./whatIsWrongWithThePicture";
-import type { PictureFault, PictureLimits } from "./whatIsWrongWithThePicture";
+import { FACE_LIMITS } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
+import type {
+  PictureFault,
+  PictureLimits,
+} from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 import { refuse } from "@ValenceI18n/refuse";
 
 const STATUS: Record<PictureFault, 400 | 404 | 413> = {

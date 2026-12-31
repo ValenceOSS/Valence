@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageOfRating } from "./ageOfRating";
+import { ageOfRating } from "@ValenceServer/imports/ageOfRating";
 
 describe("ageOfRating", () => {
   it("reads a rating in the first region that knows it", () => {

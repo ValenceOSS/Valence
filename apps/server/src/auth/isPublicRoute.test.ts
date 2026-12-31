@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isPublicRoute } from "./isPublicRoute";
+import { isPublicRoute } from "@ValenceServer/auth/isPublicRoute";
 
 describe("isPublicRoute", () => {
   it("lets an orchestrator poll health", () => {

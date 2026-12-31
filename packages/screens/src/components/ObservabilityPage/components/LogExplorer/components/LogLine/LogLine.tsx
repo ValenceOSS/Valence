@@ -7,7 +7,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { describeLogTime } from "@ValenceClient/admin/describeLogTime";
 import { logFilterId } from "@ValenceClient/admin/logViewSelection";
 import { describeLogLevel } from "@ValenceScreens/admin/describeLogLevel";
-import type { LogLineProps } from "./LogLine.types";
+import type { LogLineProps } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogLine/LogLine.types";
 import { t } from "@ValenceI18n/t";
 
 const CONTEXT_FIELDS = [

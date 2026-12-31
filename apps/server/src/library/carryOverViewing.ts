@@ -8,7 +8,7 @@ import {
   watchProgress,
 } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { Succession } from "./successorsOf";
+import type { Succession } from "@ValenceServer/library/successorsOf";
 
 /**
  * Moves what each viewer has of an item onto the item that succeeds it — how far they got, what

@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ATabFace } from "./ATabFace";
+import { ATabFace } from "@ValenceMobile/components/TheTabs/components/ATabFace/ATabFace";
 
 describe("ATabFace", () => {
   it("draws the initial where there is no picture", async () => {

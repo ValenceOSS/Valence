@@ -23,7 +23,7 @@ import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { useHandOff } from "@ValenceTv/navigation/useHandOff";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { HeroProps } from "./Hero.types";
+import type { HeroProps } from "@ValenceTv/components/Hero/Hero.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { Shade } from "@ValenceTv/components/Shade/Shade";

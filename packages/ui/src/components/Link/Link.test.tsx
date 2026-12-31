@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import { Link } from "./Link";
+import { Link } from "@ValenceUI/Link";
 
 describe("Link", () => {
   it("opens another site in a new tab, without handing it this page", () => {

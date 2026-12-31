@@ -16,7 +16,7 @@ import { addToCollection } from "@ValenceClient/collections/fetchCollections";
 import { collectionQueries } from "@ValenceClient/query/collectionQueries";
 import { CollectionEditDialog } from "@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog";
 import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
-import type { AddToCollectionDialogProps } from "./AddToCollectionDialog.types";
+import type { AddToCollectionDialogProps } from "@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

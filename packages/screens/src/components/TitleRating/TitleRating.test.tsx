@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TitleRating } from "./TitleRating";
+import { TitleRating } from "@ValenceScreens/components/TitleRating/TitleRating";
 
 describe("TitleRating", () => {
   it("shows a certificate as its board's own mark, said with the board's name", () => {

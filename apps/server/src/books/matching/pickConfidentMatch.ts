@@ -1,6 +1,6 @@
-import { scoreAudiobookMatch } from "./scoreAudiobookMatch";
+import { scoreAudiobookMatch } from "@ValenceServer/books/matching/scoreAudiobookMatch";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
-import type { MatchSubject } from "./scoreAudiobookMatch";
+import type { MatchSubject } from "@ValenceServer/books/matching/scoreAudiobookMatch";
 
 const SURE = 85;
 

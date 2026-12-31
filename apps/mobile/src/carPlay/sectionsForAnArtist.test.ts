@@ -3,7 +3,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { anArtist } from "@ValenceMobile/testing/anArtist";
-import { sectionsForAnArtist } from "./sectionsForAnArtist";
+import { sectionsForAnArtist } from "@ValenceMobile/carPlay/sectionsForAnArtist";
 
 beforeEach(() => {
   installPlatform(aFakePlatform({ serverAddress: () => "http://valence.test" }));

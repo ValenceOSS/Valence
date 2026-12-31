@@ -1,4 +1,4 @@
-import type { IconName } from "./IconNameSchema";
+import type { IconName } from "@ValenceSDK/surface/IconNameSchema";
 
 const ICON_GLYPHS = {
   alert: "CircleAlert",

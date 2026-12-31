@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { RoundArtCard } from "./RoundArtCard";
+import { RoundArtCard } from "@ValenceLabs/core/components/RoundArtCard/RoundArtCard";
 
 describe("RoundArtCard", () => {
   it("draws its logo, and writes its name in place of a logo that is missing", () => {

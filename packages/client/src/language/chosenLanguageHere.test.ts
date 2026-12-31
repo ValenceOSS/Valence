@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { chooseLanguageHere } from "./chooseLanguageHere";
-import { chosenLanguageHere } from "./chosenLanguageHere";
+import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
+import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

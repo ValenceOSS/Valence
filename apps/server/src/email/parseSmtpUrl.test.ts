@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseSmtpUrl } from "./parseSmtpUrl";
+import { parseSmtpUrl } from "@ValenceServer/email/parseSmtpUrl";
 
 describe("parseSmtpUrl", () => {
   it("reads smtps as TLS from the start, with the credentials decoded", () => {

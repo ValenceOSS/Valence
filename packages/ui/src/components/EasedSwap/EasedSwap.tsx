@@ -2,8 +2,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { revealTransition } from "@ValenceUI/animations/reveal";
 import { cn } from "@ValenceUI/cn";
-import { EasedSwapFace } from "./components/EasedSwapFace/EasedSwapFace";
-import type { EasedSwapProps } from "./EasedSwap.types";
+import { EasedSwapFace } from "@ValenceUI/EasedSwapFace";
+import type { EasedSwapProps } from "@ValenceUI/EasedSwap.types";
 
 /**
  * One thing giving way to another in the same place, such as a button opening into the form it

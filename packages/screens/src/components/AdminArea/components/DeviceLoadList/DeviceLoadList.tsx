@@ -1,8 +1,8 @@
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { shortDeviceName } from "@ValenceScreens/admin/shortDeviceName";
 import { t } from "@ValenceI18n/t";
-import { loadOfDevice } from "./loadOfDevice";
-import type { DeviceLoadListProps } from "./DeviceLoadList.types";
+import { loadOfDevice } from "@ValenceScreens/components/AdminArea/components/DeviceLoadList/loadOfDevice";
+import type { DeviceLoadListProps } from "@ValenceScreens/components/AdminArea/components/DeviceLoadList/DeviceLoadList.types";
 
 /**
  * Every graphics device streams are spread across: how many streams each is encoding, out of how

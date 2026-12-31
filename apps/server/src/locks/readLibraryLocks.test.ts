@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readLibraryLocks } from "./readLibraryLocks";
+import { readLibraryLocks } from "@ValenceServer/locks/readLibraryLocks";
 import type { ServerSettings } from "@ValenceServer/settings/ServerSettings";
 
 const keeping = (libraryLocks: ServerSettings["libraryLocks"]) => ({

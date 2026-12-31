@@ -8,7 +8,7 @@ vi.mock("electron", () => ({
   nativeImage: { createFromDataURL },
 }));
 
-const { showTheUnreadCount } = await import("./showTheUnreadCount");
+const { showTheUnreadCount } = await import("@ValenceDesktop/main/showTheUnreadCount");
 
 const PICTURE = "data:image/png;base64,AAAA";
 

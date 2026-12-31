@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { runSpring } from "./runSpring";
+import { runSpring } from "@ValenceLabs/core/components/Resizable/runSpring";
 
 let frames: FrameRequestCallback[] = [];
 let clock = 0;

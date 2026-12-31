@@ -18,11 +18,11 @@ import { t } from "@ValenceI18n/t";
 import { LifetimeChoice } from "@ValenceScreens/components/LifetimeChoice/LifetimeChoice";
 import { SetupLinkHandover } from "@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover";
 import { UsernameField } from "@ValenceScreens/components/UsernameField/UsernameField";
-import type { AddAccountDialogProps } from "./AddAccountDialog.types";
+import type { AddAccountDialogProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AddAccountDialog/AddAccountDialog.types";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceUI/Form";
 import type { z } from "zod";
-import { AddAccountFormSchema } from "./AddAccountFormSchema";
+import { AddAccountFormSchema } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AddAccountDialog/AddAccountFormSchema";
 
 const INITIAL: z.input<typeof AddAccountFormSchema> = {
   name: "",

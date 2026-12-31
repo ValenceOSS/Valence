@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readAudibleMatches } from "./readAudibleMatches";
+import { readAudibleMatches } from "@ValenceServer/books/matching/readAudibleMatches";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

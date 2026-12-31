@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { touchesServerFolder } from "./touchesServerFolder";
+import { touchesServerFolder } from "@ValenceServer/library/touchesServerFolder";
 
 let root = "";
 

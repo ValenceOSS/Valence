@@ -1,5 +1,5 @@
 import { LogFacetsSchema } from "@ValenceContracts/schemas/Log";
-import { postForLogs } from "./postForLogs";
+import { postForLogs } from "@ValenceClient/admin/postForLogs";
 import type { LogFacets, LogFacetsQuery } from "@ValenceContracts/schemas/Log";
 
 const NOTHING: LogFacets = { sources: [], jobKinds: [] };

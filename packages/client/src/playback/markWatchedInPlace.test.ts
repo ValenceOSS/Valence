@@ -2,7 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import { markWatchedInPlace } from "./markWatchedInPlace";
+import { markWatchedInPlace } from "@ValenceClient/playback/markWatchedInPlace";
 
 const markWatched = vi.hoisted(() =>
   vi.fn<(items: readonly { id: string }[], isWatched: boolean) => Promise<void>>(),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinUserOf } from "./jellyfinUserOf";
-import { aJellyfinCaller } from "./testing/aJellyfinCaller";
+import { jellyfinUserOf } from "@ValenceServer/jellyfin/jellyfinUserOf";
+import { aJellyfinCaller } from "@ValenceServer/jellyfin/testing/aJellyfinCaller";
 
 describe("jellyfinUserOf", () => {
   it("describes the profile signed in as a user that plays and never administers", () => {

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { Text } from "react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ACardArrival } from "./ACardArrival";
+import { ACardArrival } from "@ValenceMobile/components/ACardArrival/ACardArrival";
 
 describe("ACardArrival", () => {
   it("starts out of sight, and says it has started arriving", async () => {

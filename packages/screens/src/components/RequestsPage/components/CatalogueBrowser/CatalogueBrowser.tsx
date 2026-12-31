@@ -2,7 +2,7 @@ import { AppliedFilters } from "@ValenceLabs/core/components/AppliedFilters/Appl
 import { FilterMenu } from "@ValenceLabs/core/components/FilterMenu/FilterMenu";
 import { useCatalogueFilters } from "@ValenceScreens/requests/useCatalogueFilters";
 import { CatalogueGrid } from "@ValenceScreens/components/RequestsPage/components/CatalogueGrid/CatalogueGrid";
-import type { CatalogueBrowserProps } from "./CatalogueBrowser.types";
+import type { CatalogueBrowserProps } from "@ValenceScreens/components/RequestsPage/components/CatalogueBrowser/CatalogueBrowser.types";
 import { t } from "@ValenceI18n/t";
 
 /**

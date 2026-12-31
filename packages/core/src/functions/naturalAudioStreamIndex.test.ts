@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
-import { naturalAudioStreamIndex } from "./naturalAudioStreamIndex";
+import { naturalAudioStreamIndex } from "@ValenceCore/functions/naturalAudioStreamIndex";
 
 const stream = (index: number, isDefault: boolean): AudioStream => ({
   index,

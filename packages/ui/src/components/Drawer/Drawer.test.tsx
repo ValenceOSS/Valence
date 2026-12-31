@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Drawer } from "./Drawer";
+import { Drawer } from "@ValenceUI/Drawer";
 
 describe("Drawer", () => {
   it("closes on escape, which is what everyone tries first", async () => {

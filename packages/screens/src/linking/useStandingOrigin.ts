@@ -3,7 +3,7 @@ import { inkFor } from "@ValenceClient/library/inkFor";
 import { linkingQueries } from "@ValenceClient/query/linkingQueries";
 import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
 import type { CatalogueStanding } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { StandingOrigin } from "./useStandingOrigin.types";
+import type { StandingOrigin } from "@ValenceScreens/linking/useStandingOrigin.types";
 import { t } from "@ValenceI18n/t";
 
 /**

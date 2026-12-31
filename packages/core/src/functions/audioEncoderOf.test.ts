@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { audioEncoderOf } from "./audioEncoderOf";
+import { audioEncoderOf } from "@ValenceCore/functions/audioEncoderOf";
 
 describe("audioEncoderOf", () => {
   it("encodes Dolby Digital Plus with its own encoder", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { curveThrough } from "./curveThrough";
+import { curveThrough } from "@ValenceLabs/graphs/components/Chart/curveThrough";
 
 describe("curveThrough", () => {
   it("draws nothing for no points", () => {

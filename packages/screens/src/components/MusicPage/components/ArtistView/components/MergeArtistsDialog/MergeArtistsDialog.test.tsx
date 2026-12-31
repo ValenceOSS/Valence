@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
-import { MergeArtistsDialog } from "./MergeArtistsDialog";
+import { MergeArtistsDialog } from "@ValenceScreens/components/MusicPage/components/ArtistView/components/MergeArtistsDialog/MergeArtistsDialog";
 
 const { merging, separating, watching } = vi.hoisted(() => ({
   merging: vi.fn((_artistId: string, _otherIds: readonly string[]) => Promise.resolve(null)),

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
 import { riseVariants } from "@ValenceLabs/core/animations/riseVariants";
-import { revealVariants } from "./revealVariants";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
 
 describe("revealVariants", () => {
   it("rises where movement is welcome", () => {

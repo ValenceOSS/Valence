@@ -5,8 +5,8 @@ import { describe, expect, it, vi } from "vitest";
 import { PLAIN_LOOK } from "@ValenceContracts/schemas/ProfileLook";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { ProfileStudio } from "./ProfileStudio";
-import type { ProfileDraft } from "./ProfileStudio.types";
+import { ProfileStudio } from "@ValenceScreens/components/ProfileStudio/ProfileStudio";
+import type { ProfileDraft } from "@ValenceScreens/components/ProfileStudio/ProfileStudio.types";
 
 const PROFILE = aViewerProfile({ name: "Marques", colour: "#e86a85" });
 

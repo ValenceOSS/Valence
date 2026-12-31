@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titleCore } from "./titleCore";
+import { titleCore } from "@ValenceServer/playlists/import/titleCore";
 
 describe("titleCore", () => {
   it("keeps a song’s title before any dash or bracket", () => {

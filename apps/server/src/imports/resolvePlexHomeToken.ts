@@ -1,8 +1,8 @@
 import { toMessage } from "@ValenceI18n/toMessage";
-import { SourceFailure } from "./SourceFailure";
-import { findXmlElements } from "./findXmlElements";
-import { readXmlElements } from "./readXmlElements";
-import type { SourceCaller } from "./createSourceCaller";
+import { SourceFailure } from "@ValenceServer/imports/SourceFailure";
+import { findXmlElements } from "@ValenceServer/imports/findXmlElements";
+import { readXmlElements } from "@ValenceServer/imports/readXmlElements";
+import type { SourceCaller } from "@ValenceServer/imports/createSourceCaller";
 
 /**
  * Gets a member of the owner's Plex Home a token for this server, by switching to them on plex.tv

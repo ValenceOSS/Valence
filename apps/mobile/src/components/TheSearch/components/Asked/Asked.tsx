@@ -3,7 +3,7 @@ import { ARequest } from "@ValenceMobile/components/TheSearch/components/AReques
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 import { useAsked } from "@ValenceMobile/hooks/useAsked";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AskedProps } from "./Asked.types";
+import type { AskedProps } from "@ValenceMobile/components/TheSearch/components/Asked/Asked.types";
 import { t } from "@ValenceI18n/t";
 
 /**

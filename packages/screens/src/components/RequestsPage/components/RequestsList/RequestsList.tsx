@@ -37,7 +37,7 @@ import { filterRequests } from "@ValenceScreens/requests/filterRequests";
 import { costOfRequest } from "@ValenceScreens/requests/costOfRequest";
 import { describeDownloadCost } from "@ValenceScreens/requests/describeDownloadCost";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
-import type { RequestsListProps } from "./RequestsList.types";
+import type { RequestsListProps } from "@ValenceScreens/components/RequestsPage/components/RequestsList/RequestsList.types";
 import { catalogueTitleOfRequest } from "@ValenceClient/requests/catalogueTitleOfRequest";
 
 const ONE_ACROSS = 100_000;

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
-import { NotInYourLibrary } from "./NotInYourLibrary";
+import { NotInYourLibrary } from "@ValenceScreens/components/MusicPage/components/MusicSearchView/components/NotInYourLibrary/NotInYourLibrary";
 
 vi.mock("@ValenceClient/requests/useRequestableKinds", () => ({ useRequestableKinds: vi.fn() }));
 

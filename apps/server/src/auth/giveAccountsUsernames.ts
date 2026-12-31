@@ -1,4 +1,4 @@
-import { deriveUsername } from "./deriveUsername";
+import { deriveUsername } from "@ValenceServer/auth/deriveUsername";
 
 type UnnamedAccount = {
   id: string;

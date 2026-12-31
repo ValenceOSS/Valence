@@ -1,7 +1,7 @@
 import { QrCode } from "@ValenceLabs/core/components/QrCode/QrCode";
 import { whereToTypeTheCode } from "@ValenceClient/session/whereToTypeTheCode";
 import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
-import type { FinishOnAnotherDeviceProps } from "./FinishOnAnotherDevice.types";
+import type { FinishOnAnotherDeviceProps } from "@ValenceScreens/components/FinishOnAnotherDevice/FinishOnAnotherDevice.types";
 import { t } from "@ValenceI18n/t";
 
 /**

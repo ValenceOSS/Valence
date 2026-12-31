@@ -1,5 +1,5 @@
 import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
-import type { LinkedAsker } from "./createLinkedAsker";
+import type { LinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";
 
 /**
  * Reads a picture or a file a linked server shares, whole, from its linked address.

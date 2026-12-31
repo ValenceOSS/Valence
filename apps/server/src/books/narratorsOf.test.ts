@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { narratorsOf } from "./narratorsOf";
+import { narratorsOf } from "@ValenceServer/books/narratorsOf";
 
 describe("narratorsOf", () => {
   it("reads who an audiobook’s tags say reads it, or else who its folder names in braces", () => {

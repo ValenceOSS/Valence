@@ -3,7 +3,7 @@ import { z } from "zod";
 import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
 import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
 import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
-import { readOptional } from "./readOptional";
+import { readOptional } from "@ValenceRequests/arrImport/readOptional";
 
 const LIST = z.array(z.number());
 

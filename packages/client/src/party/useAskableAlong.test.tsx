@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useAskableAlong } from "./useAskableAlong";
+import { useAskableAlong } from "@ValenceClient/party/useAskableAlong";
 
 const fetchEveryone = vi.fn(() => Promise.resolve([{ id: "dan", name: "Dan", colour: "#e8503a" }]));
 const fetchAskableElsewhere = vi.fn(() =>

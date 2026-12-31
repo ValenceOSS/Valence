@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isADevBuild } from "./isADevBuild";
+import { isADevBuild } from "@ValenceDesktop/main/isADevBuild";
 
 describe("isADevBuild", () => {
   it("counts Valence run from source", () => {

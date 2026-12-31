@@ -22,7 +22,7 @@ import { NumberedRow } from "@ValenceTv/components/NumberedRow/NumberedRow";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { BookPageProps } from "./BookPage.types";
+import type { BookPageProps } from "@ValenceTv/screens/BookPage/BookPage.types";
 import { t } from "@ValenceI18n/t";
 import { PluginPanels } from "@ValenceTv/components/PluginPanels/PluginPanels";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

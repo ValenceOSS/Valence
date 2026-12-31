@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
 import type { InstalledRecord } from "@ValenceServer/plugins/store/PluginStore";
-import { routesTakingAppPasswords } from "./routesTakingAppPasswords";
+import { routesTakingAppPasswords } from "@ValenceServer/plugins/routes/routesTakingAppPasswords";
 
 const recordWith = (permissions: object[], routes: object[]): InstalledRecord => ({
   id: "music",

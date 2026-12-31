@@ -3,9 +3,9 @@ import { t } from "@ValenceI18n/t";
 import { switchLanguage } from "@ValenceI18n/switchLanguage";
 import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { changeLanguage } from "./changeLanguage";
-import { chosenLanguageHere } from "./chosenLanguageHere";
-import { NEW_WORDS } from "./NEW_WORDS";
+import { changeLanguage } from "@ValenceClient/language/changeLanguage";
+import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
+import { NEW_WORDS } from "@ValenceClient/language/NEW_WORDS";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

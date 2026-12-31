@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cornerOf } from "./cornerOf";
+import { cornerOf } from "@ValenceClient/playback/cornerOf";
 
 describe("the corner a keypad alignment names", () => {
   it("reads the bottom row as the keys along the bottom", () => {

@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { fadeVariants, stillTransition } from "@ValenceUI/animations/reveal";
 import { cn } from "@ValenceUI/cn";
 import { FreshnessNote } from "@ValenceUI/FreshnessNote";
-import type { PanelCardProps } from "./PanelCard.types";
+import type { PanelCardProps } from "@ValenceUI/PanelCard.types";
 
 /**
  * One block of a panel — in the admin and account dialogs alike: a tinted shell carrying what the block is and what can be done to

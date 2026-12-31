@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { findXmlElements } from "./findXmlElements";
-import { readXmlElements } from "./readXmlElements";
+import { findXmlElements } from "@ValenceServer/imports/findXmlElements";
+import { readXmlElements } from "@ValenceServer/imports/readXmlElements";
 
 describe("findXmlElements", () => {
   it("finds every element of a name at any depth, ignoring case", () => {

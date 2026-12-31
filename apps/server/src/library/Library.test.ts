@@ -4,7 +4,7 @@ import { createApp } from "@ValenceServer/App";
 import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
 import { signedInApp } from "@ValenceServer/auth/signUpForTest";
 import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
-import { createMemoryLibraryService } from "./createMemoryLibraryService";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
 import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";

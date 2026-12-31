@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
-import { tellOutcome } from "./tellOutcome";
+import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 
 vi.mock("@ValenceLabs/core/components/Toast/failed", () => ({ failed: vi.fn() }));
 vi.mock("@ValenceLabs/core/components/Toast/worked", () => ({ worked: vi.fn() }));

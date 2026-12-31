@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinIdOf } from "./jellyfinIdOf";
-import { uuidOfJellyfinId } from "./uuidOfJellyfinId";
+import { jellyfinIdOf } from "@ValenceServer/jellyfin/jellyfinIdOf";
+import { uuidOfJellyfinId } from "@ValenceServer/jellyfin/uuidOfJellyfinId";
 
 describe("jellyfinIdOf", () => {
   it("writes a UUID as thirty-two digits with no dashes", () => {

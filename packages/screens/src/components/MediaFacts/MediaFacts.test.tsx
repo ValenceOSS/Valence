@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MediaFacts } from "./MediaFacts";
+import { MediaFacts } from "@ValenceScreens/components/MediaFacts/MediaFacts";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const media: MediaSummary = {

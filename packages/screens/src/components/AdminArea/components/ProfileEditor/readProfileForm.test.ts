@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { A_NEW_PROFILE, formFor } from "./readProfileForm";
+import {
+  A_NEW_PROFILE,
+  formFor,
+} from "@ValenceScreens/components/AdminArea/components/ProfileEditor/readProfileForm";
 import { aQualityProfile } from "@ValenceScreens/testing/aQualityProfile";
 import { DEFAULT_VIDEO_QUALITIES } from "@ValenceContracts/schemas/QualityProfile";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { becomeTheUser } from "./becomeTheUser";
+import { becomeTheUser } from "@ValenceRequests/env/becomeTheUser";
 
 /**
  * A process started as the user given, recording what it is told to become.

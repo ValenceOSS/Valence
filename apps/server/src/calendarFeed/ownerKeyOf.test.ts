@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ownerKeyOf } from "./ownerKeyOf";
+import { ownerKeyOf } from "@ValenceServer/calendarFeed/ownerKeyOf";
 
 describe("ownerKeyOf", () => {
   it("tells an account’s own link from each of its faces’", () => {

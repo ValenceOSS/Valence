@@ -1,6 +1,6 @@
-import type { EngineSupport } from "./EngineSupport";
-import type { EnginesBrowser } from "./EnginesBrowser";
-import type { ToneMappingCheck } from "./ToneMappingCheck";
+import type { EngineSupport } from "@ValenceClient/playback/EngineSupport";
+import type { EnginesBrowser } from "@ValenceClient/playback/EnginesBrowser";
+import type { ToneMappingCheck } from "@ValenceClient/playback/ToneMappingCheck";
 
 const VIDEO_PROBES = [
   { codec: "h264", config: "avc1.640033" },

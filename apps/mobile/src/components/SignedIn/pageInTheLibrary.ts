@@ -1,5 +1,5 @@
 import type { CatalogueBrowseKind } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { APage } from "./SignedIn.types";
+import type { APage } from "@ValenceMobile/components/SignedIn/SignedIn.types";
 
 /**
  * The page for something already in the library, found from what was asked about: a film's own page,

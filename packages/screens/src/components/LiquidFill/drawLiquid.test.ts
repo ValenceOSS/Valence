@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import type { LiquidState } from "./LiquidFill.types";
-import { drawLiquid } from "./drawLiquid";
+import type { LiquidState } from "@ValenceScreens/components/LiquidFill/LiquidFill.types";
+import { drawLiquid } from "@ValenceScreens/components/LiquidFill/drawLiquid";
 
 const state = (level: number): LiquidState => ({
   level,

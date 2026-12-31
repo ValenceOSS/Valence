@@ -2,7 +2,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
 import { HowToFix } from "@ValenceScreens/components/HowToFix/HowToFix";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
-import type { StateWithReasonProps } from "./StateWithReason.types";
+import type { StateWithReasonProps } from "@ValenceScreens/components/AdminArea/components/StateWithReason/StateWithReason.types";
 
 /**
  * How something in an admin table stands, as a badge, with why a press away rather than across the

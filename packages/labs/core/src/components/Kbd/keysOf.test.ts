@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keysOf } from "./keysOf";
+import { keysOf } from "@ValenceLabs/core/components/Kbd/keysOf";
 
 describe("keysOf", () => {
   it("splits modifiers from the key", () => {

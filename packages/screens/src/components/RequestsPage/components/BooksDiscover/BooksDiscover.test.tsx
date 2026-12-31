@@ -3,7 +3,7 @@ import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { BooksDiscover } from "./BooksDiscover";
+import { BooksDiscover } from "@ValenceScreens/components/RequestsPage/components/BooksDiscover/BooksDiscover";
 import type { CatalogueDiscovery, CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const discovery = vi.hoisted((): { current: CatalogueDiscovery } => ({

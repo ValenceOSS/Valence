@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { readDeviceRequest } from "@ValenceClient/session/auth";
-import { ATelevisionToSignIn } from "./ATelevisionToSignIn";
+import { ATelevisionToSignIn } from "@ValenceMobile/components/ATelevisionToSignIn/ATelevisionToSignIn";
 
 jest.mock("@ValenceClient/session/auth", () => ({
   ...jest.requireActual<object>("@ValenceClient/session/auth"),

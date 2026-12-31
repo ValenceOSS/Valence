@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { RequestRow } from "./RequestRow";
+import { RequestRow } from "@ValenceScreens/components/AccountArea/components/RequestsPanel/components/RequestRow/RequestRow";
 
 describe("RequestRow", () => {
   it("opens it, and cancels it with a red bin while it may be", async () => {

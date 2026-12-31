@@ -1,5 +1,5 @@
 import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
-import type { LibraryPhoto } from "./LibraryPhoto.types";
+import type { LibraryPhoto } from "@ValenceLabsSite/pages/photos/LibraryPhoto.types";
 
 const LARGE = 1600;
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
-import { startingFields } from "./startingFields";
+import { startingFields } from "@ValenceClient/plugins/startingFields";
 
 describe("startingFields", () => {
   it("gathers every field’s starting value, from every section", () => {

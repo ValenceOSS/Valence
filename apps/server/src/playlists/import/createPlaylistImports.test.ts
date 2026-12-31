@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPlaylistImports } from "./createPlaylistImports";
+import { createPlaylistImports } from "@ValenceServer/playlists/import/createPlaylistImports";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 import type { PlaylistImportSource } from "@ValenceContracts/schemas/PlaylistImportSource";
 import type { PlaylistService } from "@ValenceServer/playlists/PlaylistService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { ImportedList } from "./ImportedSong";
-import type { PlaylistImportStore } from "./PlaylistImportStore";
+import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
+import type { PlaylistImportStore } from "@ValenceServer/playlists/import/PlaylistImportStore";
 
 const VIEWER: Viewer = { kind: "account", accountId: "a", profileId: "p", isAdministrator: false };
 

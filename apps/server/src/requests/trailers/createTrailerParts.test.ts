@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createTrailerParts } from "./createTrailerParts";
+import { createTrailerParts } from "@ValenceServer/requests/trailers/createTrailerParts";
 
 describe("createTrailerParts", () => {
   it("serves each of YouTube’s addresses under the token it was given for", () => {

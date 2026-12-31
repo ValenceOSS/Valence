@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { narrowAsAsked } from "./narrowAsAsked";
+import { narrowAsAsked } from "@ValenceServer/images/narrowAsAsked";
 
 /**
  * A plain picture so many pixels wide.

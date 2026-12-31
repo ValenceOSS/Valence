@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whatToConvertNext } from "./whatToConvertNext";
+import { whatToConvertNext } from "@ValenceClient/playback/whatToConvertNext";
 
 const copying = { video: { kind: "passthrough" }, audio: { kind: "passthrough" } } as const;
 

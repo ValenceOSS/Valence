@@ -1,6 +1,9 @@
-import { VIDEO_EXTENSIONS } from "./VIDEO_EXTENSIONS";
-import { parseEpisodePath } from "./parseEpisodePath";
-import type { EpisodePath, EpisodePathOptions } from "./EpisodePath.types";
+import { VIDEO_EXTENSIONS } from "@ValenceServer/library/naming/VIDEO_EXTENSIONS";
+import { parseEpisodePath } from "@ValenceServer/library/naming/parseEpisodePath";
+import type {
+  EpisodePath,
+  EpisodePathOptions,
+} from "@ValenceServer/library/naming/EpisodePath.types";
 
 /**
  * Reads the episode a video file is, where it is a video file and names one.

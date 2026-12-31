@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { measureBookPages } from "./measureBookPages";
+import { measureBookPages } from "@ValenceServer/books/measureBookPages";
 
 describe("measureBookPages", () => {
   it("says there is nothing rather than failing where no page was ever kept", async () => {

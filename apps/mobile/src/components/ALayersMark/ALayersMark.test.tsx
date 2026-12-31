@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ALayersMark } from "./ALayersMark";
+import { ALayersMark } from "@ValenceMobile/components/ALayersMark/ALayersMark";
 
 describe("ALayersMark", () => {
   it("is a picture named for anybody who cannot see it, where it is given a name", async () => {

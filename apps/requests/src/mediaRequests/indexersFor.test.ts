@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { indexersFor } from "./indexersFor";
+import { indexersFor } from "@ValenceRequests/mediaRequests/indexersFor";
 
 const ANIME_SITE = { id: "00000000-0000-4000-8000-000000000001", libraryIds: ["anime"] };
 

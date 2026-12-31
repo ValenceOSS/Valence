@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { NameDialog } from "./NameDialog";
+import { NameDialog } from "@ValenceScreens/components/NameDialog/NameDialog";
 
 const draw = (onSave = vi.fn(() => Promise.resolve(true)), onClose = vi.fn()) => {
   render(

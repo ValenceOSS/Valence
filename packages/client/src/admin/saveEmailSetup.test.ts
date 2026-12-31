@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveEmailSetup } from "./saveEmailSetup";
+import { saveEmailSetup } from "@ValenceClient/admin/saveEmailSetup";
 
 const CHANGE = {
   isEnabled: true,

@@ -1,7 +1,7 @@
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AFramer } from "./AFramer";
+import { AFramer } from "@ValenceMobile/components/AFramer/AFramer";
 
 const thePicture = () => {
   const [picture] = theDrawnRoot().queryAll((node) => node.type === "Image");

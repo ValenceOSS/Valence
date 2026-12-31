@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { subjectOfMedia } from "./subjectOfMedia";
+import { subjectOfMedia } from "@ValenceClient/collections/subjectOfMedia";
 
 describe("subjectOfMedia", () => {
   it("takes a film as itself", () => {

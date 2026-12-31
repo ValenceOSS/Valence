@@ -1,5 +1,5 @@
-import { NO_TLS } from "./NO_TLS";
-import type { DatabaseConnection } from "./DatabaseConnection";
+import { NO_TLS } from "@ValenceDatabase/NO_TLS";
+import type { DatabaseConnection } from "@ValenceDatabase/DatabaseConnection";
 
 const DEFAULT_CONNECTION: DatabaseConnection = { poolMax: 25, tls: NO_TLS };
 

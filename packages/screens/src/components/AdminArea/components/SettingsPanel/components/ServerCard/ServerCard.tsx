@@ -34,7 +34,7 @@ import { SettingMenu } from "@ValenceScreens/components/AdminArea/components/Set
 import { certificationRegions } from "@ValenceScreens/components/AdminArea/certificationRegions";
 import { t } from "@ValenceI18n/t";
 import type { Brand, BrandSettings } from "@ValenceContracts/schemas/Brand";
-import type { ServerCardProps } from "./ServerCard.types";
+import type { ServerCardProps } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServerCard/ServerCard.types";
 
 const LOGO_TYPES = "image/png,image/jpeg,image/webp,image/avif";
 

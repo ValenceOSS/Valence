@@ -1,4 +1,4 @@
-import { clipText } from "./clipText";
+import { clipText } from "@ValenceServer/webhooks/clipText";
 
 /**
  * Cuts text short enough that, once escaped, it still fits — escaping can lengthen it, so the cut is

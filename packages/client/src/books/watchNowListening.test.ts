@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
-import { watchNowListening } from "./watchNowListening";
-import type { AudiobookPlayer, AudiobookPlayerState } from "./createAudiobookPlayer";
+import { watchNowListening } from "@ValenceClient/books/watchNowListening";
+import type {
+  AudiobookPlayer,
+  AudiobookPlayerState,
+} from "@ValenceClient/books/createAudiobookPlayer";
 import type { NowListening } from "@ValenceContracts/schemas/BookRemote";
 
 const { book } = anAudiobook();

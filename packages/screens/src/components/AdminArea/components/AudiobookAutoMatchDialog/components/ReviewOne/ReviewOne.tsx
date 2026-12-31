@@ -5,7 +5,7 @@ import { describeLength } from "@ValenceClient/books/describeLength";
 import { whereFilesAre } from "@ValenceClient/books/whereFilesAre";
 import { RecordingList } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingList/RecordingList";
 import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
-import type { ReviewOneProps } from "./ReviewOne.types";
+import type { ReviewOneProps } from "@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/components/ReviewOne/ReviewOne.types";
 import { t } from "@ValenceI18n/t";
 
 /**

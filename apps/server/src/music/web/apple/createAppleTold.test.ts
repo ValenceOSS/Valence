@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { createAppleTold } from "./createAppleTold";
+import { createAppleTold } from "@ValenceServer/music/web/apple/createAppleTold";
 
 describe("createAppleTold", () => {
   it("recalls an artist’s Apple id by their name, however it is written", () => {

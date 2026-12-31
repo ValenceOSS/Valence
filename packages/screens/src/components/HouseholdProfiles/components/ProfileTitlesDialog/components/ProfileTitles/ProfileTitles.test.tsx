@@ -11,8 +11,8 @@ import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { t } from "@ValenceI18n/t";
 import type * as FetchLibrary from "@ValenceClient/library/fetchLibrary";
-import { ProfileTitles } from "./ProfileTitles";
-import type { ProfileTitlesProps } from "./ProfileTitles.types";
+import { ProfileTitles } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/components/ProfileTitles/ProfileTitles";
+import type { ProfileTitlesProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/components/ProfileTitles/ProfileTitles.types";
 
 vi.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: vi.fn() }));
 

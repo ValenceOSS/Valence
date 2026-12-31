@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { askForSong } from "./askForSong";
+import { askForSong } from "@ValenceClient/requests/askForSong";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type { MediaRequest, MediaRequestAsk } from "@ValenceContracts/schemas/MediaRequest";
 

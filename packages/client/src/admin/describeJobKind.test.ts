@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeJobKind } from "./describeJobKind";
+import { describeJobKind } from "@ValenceClient/admin/describeJobKind";
 
 const LABELS = new Map([
   ["library.scan", "Scan for changes"],

@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { cleanPicture } from "./cleanPicture";
+import { cleanPicture } from "@ValenceServer/pictures/cleanPicture";
 
 const TWO_FRAMES = Buffer.from(
   "R0lGODlhAgACAPAAAP8AAAAA/yH/C05FVFNDQVBFMi4wAwEAAAAh+QQAAAAAACwAAAAAAgACAAACAoRRACH5BAAAAAAALAAAAAACAAIAgAAA/wAAAAIChFEAOw==",

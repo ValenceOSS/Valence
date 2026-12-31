@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMessageLines } from "./readMessageLines";
+import { readMessageLines } from "@ValenceCore/functions/readMessageLines";
 
 describe("readMessageLines", () => {
   it("reads quoted lines, list items and plain lines, each with its formatting", () => {

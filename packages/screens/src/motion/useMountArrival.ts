@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useReducedMotionConfig } from "motion/react";
 import type { MotionProps } from "motion/react";
 import { revealItemVariants } from "@ValenceUI/animations/reveal";
-import { takeArrivalPlace } from "./takeArrivalPlace";
-import type { ArrivalBatch } from "./ArrivalBatch";
+import { takeArrivalPlace } from "@ValenceScreens/motion/takeArrivalPlace";
+import type { ArrivalBatch } from "@ValenceScreens/motion/ArrivalBatch";
 
 const LINE: ArrivalBatch = { size: 0, lastAt: -Infinity };
 

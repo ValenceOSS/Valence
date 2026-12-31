@@ -3,17 +3,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { aStreamOffer } from "@ValenceClient/testing/aStreamOffer";
 import type { StreamOffers } from "@ValenceContracts/schemas/StreamOffer";
-import type { StreamPlayAnswer } from "./playStream";
-import type { Screen } from "./pickStreamOffer";
-import { usePlayFromSource } from "./usePlayFromSource";
+import type { StreamPlayAnswer } from "@ValenceClient/streams/playStream";
+import type { Screen } from "@ValenceClient/streams/pickStreamOffer";
+import { usePlayFromSource } from "@ValenceClient/streams/usePlayFromSource";
 
 const { fetchStreamOffers, playStream } = vi.hoisted(() => ({
   fetchStreamOffers: vi.fn<(tmdbId: number, isFresh?: boolean) => Promise<StreamOffers>>(),
   playStream: vi.fn<(streamId: string) => Promise<StreamPlayAnswer>>(),
 }));
 
-vi.mock("./fetchStreamOffers", () => ({ fetchStreamOffers }));
-vi.mock("./playStream", () => ({ playStream }));
+vi.mock("@ValenceClient/streams/fetchStreamOffers", () => ({ fetchStreamOffers }));
+vi.mock("@ValenceClient/streams/playStream", () => ({ playStream }));
 
 const SCREEN: Screen = {
   maxHeight: 2160,

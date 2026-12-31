@@ -12,7 +12,7 @@ import {
   series,
 } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { ProfileLimits } from "./ProfileLimits";
+import type { ProfileLimits } from "@ValenceServer/profiles/limits/ProfileLimits";
 
 /**
  * What an account's owner has narrowed each profile to, kept in the database: the libraries a

@@ -1,9 +1,9 @@
 import "@testing-library/jest-dom/vitest";
 import { configure } from "@testing-library/react";
 import { afterEach, beforeEach } from "vitest";
-import { installPlatform } from "./src/platform/installPlatform";
-import { aFakePlatform } from "./src/testing/aFakePlatform";
-import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import { installPlatform } from "@ValenceClient/platform/installPlatform";
+import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
+import { tidyAfterATest } from "@ValenceClient/testing/tidyAfterATest";
 
 /**
  * Tells the application it is running on a client, before anything asks it where its server is.

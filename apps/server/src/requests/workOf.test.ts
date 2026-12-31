@@ -2,7 +2,7 @@ import { toMessage } from "@ValenceI18n/toMessage";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { aShownRequestItem } from "@ValenceServer/testing/aShownRequestItem";
-import { workOf } from "./workOf";
+import { workOf } from "@ValenceServer/requests/workOf";
 import type { DownloadClientState, QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 import type { MediaRequest, MediaRequestState } from "@ValenceContracts/schemas/MediaRequest";
 

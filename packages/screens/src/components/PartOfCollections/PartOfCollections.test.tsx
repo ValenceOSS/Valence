@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PartOfCollections } from "./PartOfCollections";
+import { PartOfCollections } from "@ValenceScreens/components/PartOfCollections/PartOfCollections";
 
 const collections = vi.hoisted(() => ({
   fetchCollections: vi.fn(),

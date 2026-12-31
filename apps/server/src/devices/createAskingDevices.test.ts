@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
 import type { AskingDevice } from "@ValenceServer/devices/createAskingDevices";
-import { createAskingDevices } from "./createAskingDevices";
+import { createAskingDevices } from "@ValenceServer/devices/createAskingDevices";
 
 const A_TELEVISION: AskingDevice = {
   deviceId: "living-room-tv",

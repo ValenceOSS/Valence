@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countText } from "./countText";
+import { countText } from "@ValenceLabs/core/components/Sidebar/countText";
 
 describe("countText", () => {
   it("writes a count as it is up to 99", () => {

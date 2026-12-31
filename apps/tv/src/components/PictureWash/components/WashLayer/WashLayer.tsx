@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Animated, StyleSheet, View } from "react-native";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
-import type { WashLayerProps } from "./WashLayer.types";
+import type { WashLayerProps } from "@ValenceTv/components/PictureWash/components/WashLayer/WashLayer.types";
 
 const STRENGTH_BY_ROW = [0.75, 0.6, 0.5] as const;
 

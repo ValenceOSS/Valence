@@ -32,9 +32,9 @@ import {
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { ARR_APP_NAMES } from "@ValenceScreens/components/AdminArea/ARR_APP_NAMES";
 import { ArrAppDialog } from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/ArrAppDialog";
-import { describeArrAppState } from "./describeArrAppState";
-import { ArrImportDialog } from "./components/ArrImportDialog/ArrImportDialog";
-import { ConnectedAppsControl } from "./components/ConnectedAppsControl/ConnectedAppsControl";
+import { describeArrAppState } from "@ValenceScreens/components/AdminArea/components/ArrAppsPanel/describeArrAppState";
+import { ArrImportDialog } from "@ValenceScreens/components/AdminArea/components/ArrAppsPanel/components/ArrImportDialog/ArrImportDialog";
+import { ConnectedAppsControl } from "@ValenceScreens/components/AdminArea/components/ArrAppsPanel/components/ConnectedAppsControl/ConnectedAppsControl";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
 import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";

@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { drawUnreadBadge } from "./drawUnreadBadge";
-import type { UnreadBadgeCanvas } from "./drawUnreadBadge";
+import { drawUnreadBadge } from "@ValenceDesktop/preload/drawUnreadBadge";
+import type { UnreadBadgeCanvas } from "@ValenceDesktop/preload/drawUnreadBadge";
 
 /**
  * A canvas pen that remembers what it was asked to write.

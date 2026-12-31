@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ApiKeysPicture } from "./ApiKeysPicture";
+import { ApiKeysPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ApiKeysVignette/components/ApiKeysPicture/ApiKeysPicture";
 
 describe("ApiKeysPicture", () => {
   it("shows the keys somebody has made, and when each was last used", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { possessiveOf } from "./possessiveOf";
+import { possessiveOf } from "@ValenceCore/functions/possessiveOf";
 
 describe("possessiveOf", () => {
   it("adds an apostrophe and an s to an ordinary name", () => {

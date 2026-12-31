@@ -10,7 +10,7 @@ import { PluginRow } from "@ValenceTv/components/PluginSurface/components/Plugin
 import * as Keyline from "@keyline-icons/react-native/fill";
 import { glyphFor } from "@ValenceSDK/surface/glyphFor";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PluginBlockProps } from "./PluginBlock.types";
+import type { PluginBlockProps } from "@ValenceTv/components/PluginSurface/components/PluginBlock/PluginBlock.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

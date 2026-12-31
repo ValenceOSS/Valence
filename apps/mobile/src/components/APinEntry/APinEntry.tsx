@@ -4,9 +4,9 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { AccessibilityInfo, AppState, StyleSheet, View } from "react-native";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
-import { APinBoxes } from "./components/APinBoxes/APinBoxes";
-import { APinPad } from "./components/APinPad/APinPad";
-import type { APinEntryProps } from "./APinEntry.types";
+import { APinBoxes } from "@ValenceMobile/components/APinEntry/components/APinBoxes/APinBoxes";
+import { APinPad } from "@ValenceMobile/components/APinEntry/components/APinPad/APinPad";
+import type { APinEntryProps } from "@ValenceMobile/components/APinEntry/APinEntry.types";
 import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
 
 const FULL_AFTER = 180;

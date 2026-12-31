@@ -6,7 +6,7 @@ import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { setMusicImmersive } from "@ValenceScreens/music/musicImmersive";
-import { ImmersiveMusic } from "./ImmersiveMusic";
+import { ImmersiveMusic } from "@ValenceScreens/components/ImmersiveMusic/ImmersiveMusic";
 
 const TRACK = aTrack(1, { hasLyrics: true });
 

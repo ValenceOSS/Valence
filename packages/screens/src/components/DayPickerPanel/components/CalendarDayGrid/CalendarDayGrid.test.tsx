@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { MotionConfig } from "motion/react";
 import { describe, expect, it, vi } from "vitest";
 import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
-import { CalendarDayGrid } from "./CalendarDayGrid";
+import { CalendarDayGrid } from "@ValenceScreens/components/DayPickerPanel/components/CalendarDayGrid/CalendarDayGrid";
 
 const TODAY = "2026-10-05";
 

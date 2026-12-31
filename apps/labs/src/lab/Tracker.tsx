@@ -1,5 +1,5 @@
 import { Link } from "@ValenceLabs/core/components/Link/Link";
-import { STATUS_LABEL } from "./STATUS_LABEL";
+import { STATUS_LABEL } from "@ValenceLabsSite/lab/STATUS_LABEL";
 
 type Item = { group: string; name: string; slug: string; replaces: string; status: string };
 

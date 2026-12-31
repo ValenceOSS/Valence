@@ -17,10 +17,10 @@ import { CopyableAddress } from "@ValenceScreens/components/CopyableAddress/Copy
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
-import { seerrServerOf } from "./seerrServerOf";
+import { seerrServerOf } from "@ValenceScreens/components/AdminArea/components/SeerrCard/seerrServerOf";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type { SeerrLink, SeerrLinkChange } from "@ValenceContracts/schemas/SeerrLink";
-import type { SeerrCardProps } from "./SeerrCard.types";
+import type { SeerrCardProps } from "@ValenceScreens/components/AdminArea/components/SeerrCard/SeerrCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

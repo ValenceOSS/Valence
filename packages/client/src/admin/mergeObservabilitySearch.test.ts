@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ObservabilitySearchSchema } from "./ObservabilitySearchSchema";
-import { mergeObservabilitySearch } from "./mergeObservabilitySearch";
+import { ObservabilitySearchSchema } from "@ValenceClient/admin/ObservabilitySearchSchema";
+import { mergeObservabilitySearch } from "@ValenceClient/admin/mergeObservabilitySearch";
 
 describe("mergeObservabilitySearch", () => {
   it("lays a change over what is there", () => {

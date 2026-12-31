@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { createMusicArtwork } from "./createMusicArtwork";
+import { createMusicArtwork } from "@ValenceServer/music/createMusicArtwork";
 
 const aPicture = async (width: number, height: number): Promise<Uint8Array> =>
   new Uint8Array(

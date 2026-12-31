@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { coverPage, forgetPageCovers, isPageCovered, watchPageCover } from "./pageCover";
+import { coverPage, forgetPageCovers, isPageCovered, watchPageCover } from "@ValenceUI/pageCover";
 
 afterEach(() => {
   forgetPageCovers();

@@ -51,8 +51,8 @@ import {
   REBUILD_MIXES_JOB,
   FETCH_MUSIC_ARTWORK_JOB,
   scheduleTriggerKind,
-} from "./JobQueue";
-import type { ScheduleTrigger } from "./scheduleTrigger";
+} from "@ValenceServer/jobs/JobQueue";
+import type { ScheduleTrigger } from "@ValenceServer/jobs/scheduleTrigger";
 
 const RESET_LIBRARY_JOB = "library.reset";
 

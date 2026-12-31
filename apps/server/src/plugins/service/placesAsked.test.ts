@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placesAsked } from "./placesAsked";
+import { placesAsked } from "@ValenceServer/plugins/service/placesAsked";
 
 describe("placesAsked", () => {
   it("sends an app built before it named places only the places every app draws", () => {

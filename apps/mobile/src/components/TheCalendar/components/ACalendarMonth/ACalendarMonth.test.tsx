@@ -2,7 +2,7 @@ import { render, renderHook, within } from "@testing-library/react-native";
 import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import { ACalendarMonth } from "./ACalendarMonth";
+import { ACalendarMonth } from "@ValenceMobile/components/TheCalendar/components/ACalendarMonth/ACalendarMonth";
 
 const TODAY = "2026-10-02";
 

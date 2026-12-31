@@ -1,6 +1,6 @@
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
-import { NameEntryFormSchema } from "./NameEntryFormSchema";
+import { NameEntryFormSchema } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/NameEntryDialog/NameEntryFormSchema";
 import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
 import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
@@ -8,7 +8,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import type { NameEntryDialogProps } from "./NameEntryDialog.types";
+import type { NameEntryDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/NameEntryDialog/NameEntryDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

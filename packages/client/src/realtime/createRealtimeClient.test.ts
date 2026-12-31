@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { createRealtimeClient } from "./createRealtimeClient";
+import { createRealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 import { FromClientSchema } from "@ValenceContracts/schemas/Realtime";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
-import type { Connect, Handlers } from "./createRealtimeClient";
+import type { Connect, Handlers } from "@ValenceClient/realtime/createRealtimeClient";
 import type { FromClient, FromServer, RealtimeEvent } from "@ValenceContracts/schemas/Realtime";
 
 const createWorld = () => {

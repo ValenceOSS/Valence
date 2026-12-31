@@ -23,7 +23,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { TabNav } from "@ValenceLabs/core/components/TabNav/TabNav";
 import { TooltipGroup } from "@ValenceLabs/core/components/TooltipGroup/TooltipGroup";
 import type { Profile } from "@ValenceLabs/screens/media/Profile.types";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 type AppHeaderProps = {
   place: string;

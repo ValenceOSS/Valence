@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guideOffsetOf } from "./guideOffsetOf";
+import { guideOffsetOf } from "@ValenceServer/live/guideOffsetOf";
 
 const CHANNEL = { id: "nick", sourceId: "iptv", guideId: "nick.us" };
 

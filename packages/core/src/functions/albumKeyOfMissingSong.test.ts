@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { albumKeyOfMissingSong } from "./albumKeyOfMissingSong";
+import { albumKeyOfMissingSong } from "@ValenceCore/functions/albumKeyOfMissingSong";
 
 describe("albumKeyOfMissingSong", () => {
   it("keys a song by the release it was named on, where the service said", () => {

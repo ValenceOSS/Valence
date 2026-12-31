@@ -2,7 +2,7 @@ import { View } from "react-native";
 import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
 import { AChapterLine } from "@ValenceMobile/components/AChapterLine/AChapterLine";
 import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
-import type { TheChapterLinesProps } from "./TheChapterLines.types";
+import type { TheChapterLinesProps } from "@ValenceMobile/components/TheListeningPlayer/components/TheChapterLines/TheChapterLines.types";
 
 /**
  * Every chapter of the book playing, one line each, the one playing lit with how far into it the

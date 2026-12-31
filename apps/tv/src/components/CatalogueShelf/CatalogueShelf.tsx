@@ -3,7 +3,7 @@ import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
 import { CatalogueCard } from "@ValenceTv/components/CatalogueCard/CatalogueCard";
 import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CatalogueShelfProps } from "./CatalogueShelf.types";
+import type { CatalogueShelfProps } from "@ValenceTv/components/CatalogueShelf/CatalogueShelf.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

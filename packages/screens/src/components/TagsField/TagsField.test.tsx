@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { TagsField } from "./TagsField";
+import { TagsField } from "@ValenceScreens/components/TagsField/TagsField";
 
 describe("TagsField", () => {
   it("adds what is typed, spelled as the library already spells it", async () => {

@@ -1,4 +1,4 @@
-import { resolvesSafely } from "./resolvesSafely";
+import { resolvesSafely } from "@ValenceServer/webhooks/resolvesSafely";
 
 const POSTER_LIMIT_BYTES = 5_242_880;
 

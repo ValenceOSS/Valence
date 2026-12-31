@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { setAddingAProfile, useAddingAProfile } from "./addingAProfile";
+import { setAddingAProfile, useAddingAProfile } from "@ValenceClient/profiles/addingAProfile";
 
 afterEach(() => {
   setAddingAProfile(false);

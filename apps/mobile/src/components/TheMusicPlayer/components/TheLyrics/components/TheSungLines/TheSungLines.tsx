@@ -5,7 +5,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { ALyricLine } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/ALyricLine/ALyricLine";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import type { ComponentRef } from "react";
-import type { TheSungLinesProps } from "./TheSungLines.types";
+import type { TheSungLinesProps } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/TheSungLines/TheSungLines.types";
 import { t } from "@ValenceI18n/t";
 
 const LEAVES_A_READER_ALONE_FOR = 4000;

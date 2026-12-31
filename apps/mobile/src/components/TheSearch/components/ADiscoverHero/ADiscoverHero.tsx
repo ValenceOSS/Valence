@@ -16,7 +16,7 @@ import { ATitleLogo } from "@ValenceMobile/components/ATitleLogo/ATitleLogo";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import { WIDEST_BUTTON } from "@ValenceMobile/theme/WIDEST_BUTTON";
 import type { CatalogueBrowseKind } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { ADiscoverHeroProps } from "./ADiscoverHero.types";
+import type { ADiscoverHeroProps } from "@ValenceMobile/components/TheSearch/components/ADiscoverHero/ADiscoverHero.types";
 import { t } from "@ValenceI18n/t";
 
 const GAP = 12;

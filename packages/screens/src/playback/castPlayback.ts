@@ -1,4 +1,4 @@
-import type { CastState } from "./castPlayback.types";
+import type { CastState } from "@ValenceScreens/playback/castPlayback.types";
 
 const OWN_NAMES = ["localhost", "127.0.0.1", "::1", "0.0.0.0"];
 

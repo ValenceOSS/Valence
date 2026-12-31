@@ -12,7 +12,7 @@ import * as Haptics from "expo-haptics";
 import { Bin } from "@keyline-icons/react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ASwipeToRemoveProps } from "./ASwipeToRemove.types";
+import type { ASwipeToRemoveProps } from "@ValenceMobile/components/ASwipeToRemove/ASwipeToRemove.types";
 
 const STARTS_AFTER = 12;
 

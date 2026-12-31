@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CardStatus } from "./CardStatus";
+import { CardStatus } from "@ValenceUI/CardStatus";
 
 describe("CardStatus", () => {
   it("is only its mark where asked, its words read out in its place", () => {

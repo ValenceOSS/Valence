@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PasswordResetRequestSchema } from "./PasswordResetRequest";
+import { PasswordResetRequestSchema } from "@ValenceContracts/schemas/PasswordResetRequest";
 
 const BACK = "https://valence.example/reset-password";
 

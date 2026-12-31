@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MusicMixListSchema } from "./MusicMix";
+import { MusicMixListSchema } from "@ValenceContracts/schemas/MusicMix";
 
 const SUMMARY = {
   id: "decade-2020",

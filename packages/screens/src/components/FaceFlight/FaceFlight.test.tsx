@@ -3,7 +3,7 @@ import { render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type * as Motion from "motion/react";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { FaceFlight } from "./FaceFlight";
+import { FaceFlight } from "@ValenceScreens/components/FaceFlight/FaceFlight";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

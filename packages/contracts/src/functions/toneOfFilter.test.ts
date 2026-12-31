@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PHOTO_FILTER_LOOKS } from "@ValenceContracts/constants/PHOTO_FILTER_LOOKS";
-import { toneOfFilter } from "./toneOfFilter";
+import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
 
 describe("toneOfFilter", () => {
   it("leaves a picture with no filter as it is", () => {

@@ -2,7 +2,7 @@ import { DialogContent } from "@ValenceUI/DialogContent";
 import type { DownloadOffer } from "@ValenceClient/downloads/fetchDownloads";
 import { DownloadOptions } from "@ValenceScreens/components/DownloadDialog/components/DownloadOptions/DownloadOptions";
 import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
-import type { OfflinePictureProps } from "./OfflinePicture.types";
+import type { OfflinePictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/OfflineVignette/components/OfflinePicture/OfflinePicture.types";
 
 const OPTIONS: DownloadOffer["options"] = [
   {

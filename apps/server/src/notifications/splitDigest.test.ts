@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { splitDigest } from "./splitDigest";
-import type { AddedItem } from "./summariseNewMedia";
+import { splitDigest } from "@ValenceServer/notifications/splitDigest";
+import type { AddedItem } from "@ValenceServer/notifications/summariseNewMedia";
 
 const item = (id: string, seriesId: string | null = null): AddedItem => ({
   id,

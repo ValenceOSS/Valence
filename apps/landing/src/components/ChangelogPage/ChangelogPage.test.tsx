@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
 import { CHANGELOG } from "@ValenceLanding/content/changelog/CHANGELOG";
-import { ChangelogPage } from "./ChangelogPage";
+import { ChangelogPage } from "@ValenceLanding/components/ChangelogPage/ChangelogPage";
 
 describe("ChangelogPage", () => {
   it("lists every release, each leading to its own page", async () => {

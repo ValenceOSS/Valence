@@ -24,7 +24,7 @@ import type { ProfileScreenTime } from "@ValenceContracts/schemas/ScreenTime";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { t } from "@ValenceI18n/t";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { TheParentalControls } from "./TheParentalControls";
+import { TheParentalControls } from "@ValenceMobile/components/TheAccount/components/TheParentalControls/TheParentalControls";
 
 jest.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: jest.fn() }));
 

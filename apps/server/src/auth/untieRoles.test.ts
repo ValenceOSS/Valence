@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createMemoryPermissionService } from "./createMemoryPermissionService";
-import { untieRoles } from "./untieRoles";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { untieRoles } from "@ValenceServer/auth/untieRoles";
 
 const ROLE = { color: null, permissions: [] };
 

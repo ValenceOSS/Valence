@@ -1,21 +1,21 @@
-import { dialogsSideBySide } from "./dialogsSideBySide";
-import { aNewPlayerAndANewLook } from "./aNewPlayerAndANewLook";
-import { podcastsKodiAndSkippedIntros } from "./podcastsKodiAndSkippedIntros";
-import { facesAndArtCards } from "./facesAndArtCards";
-import { linkedServersAndCalendars } from "./linkedServersAndCalendars";
-import { liveTvAndTheBrowser } from "./liveTvAndTheBrowser";
-import { musicBooksAndTheMetadataEditor } from "./musicBooksAndTheMetadataEditor";
-import { musicRequestsAndHouseholds } from "./musicRequestsAndHouseholds";
-import { patchedImages } from "./patchedImages";
-import { phonesAndAudiobooks } from "./phonesAndAudiobooks";
-import { profilesCreditsAndTheRedesign } from "./profilesCreditsAndTheRedesign";
-import { steadierTests } from "./steadierTests";
-import { subtitlesAndTheSite } from "./subtitlesAndTheSite";
-import { televisionEverywhere } from "./televisionEverywhere";
-import { theAppStoreAndHdr } from "./theAppStoreAndHdr";
-import { theFirstRelease } from "./theFirstRelease";
-import { thePhoneRebuilt } from "./thePhoneRebuilt";
-import type { ChangelogEntry } from "./ChangelogEntry";
+import { dialogsSideBySide } from "@ValenceLanding/content/changelog/dialogsSideBySide";
+import { aNewPlayerAndANewLook } from "@ValenceLanding/content/changelog/aNewPlayerAndANewLook";
+import { podcastsKodiAndSkippedIntros } from "@ValenceLanding/content/changelog/podcastsKodiAndSkippedIntros";
+import { facesAndArtCards } from "@ValenceLanding/content/changelog/facesAndArtCards";
+import { linkedServersAndCalendars } from "@ValenceLanding/content/changelog/linkedServersAndCalendars";
+import { liveTvAndTheBrowser } from "@ValenceLanding/content/changelog/liveTvAndTheBrowser";
+import { musicBooksAndTheMetadataEditor } from "@ValenceLanding/content/changelog/musicBooksAndTheMetadataEditor";
+import { musicRequestsAndHouseholds } from "@ValenceLanding/content/changelog/musicRequestsAndHouseholds";
+import { patchedImages } from "@ValenceLanding/content/changelog/patchedImages";
+import { phonesAndAudiobooks } from "@ValenceLanding/content/changelog/phonesAndAudiobooks";
+import { profilesCreditsAndTheRedesign } from "@ValenceLanding/content/changelog/profilesCreditsAndTheRedesign";
+import { steadierTests } from "@ValenceLanding/content/changelog/steadierTests";
+import { subtitlesAndTheSite } from "@ValenceLanding/content/changelog/subtitlesAndTheSite";
+import { televisionEverywhere } from "@ValenceLanding/content/changelog/televisionEverywhere";
+import { theAppStoreAndHdr } from "@ValenceLanding/content/changelog/theAppStoreAndHdr";
+import { theFirstRelease } from "@ValenceLanding/content/changelog/theFirstRelease";
+import { thePhoneRebuilt } from "@ValenceLanding/content/changelog/thePhoneRebuilt";
+import type { ChangelogEntry } from "@ValenceLanding/content/changelog/ChangelogEntry";
 
 const CHANGELOG: readonly ChangelogEntry[] = [
   podcastsKodiAndSkippedIntros,

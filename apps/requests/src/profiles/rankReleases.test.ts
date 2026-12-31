@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { aRelease as aSeededRelease } from "@ValenceRequests/testing/aRelease";
-import { rankReleases } from "./rankReleases";
+import { rankReleases } from "@ValenceRequests/profiles/rankReleases";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 import type { Judgement } from "@ValenceContracts/schemas/QualityProfile";
 

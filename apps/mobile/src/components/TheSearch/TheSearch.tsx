@@ -16,7 +16,7 @@ import { TheResults } from "@ValenceMobile/components/TheSearch/components/TheRe
 import { TheSearchBox } from "@ValenceMobile/components/TheSearch/components/TheSearchBox/TheSearchBox";
 import { TheBookResults } from "@ValenceMobile/components/TheSearch/components/TheBookResults/TheBookResults";
 import { TheMusicResults } from "@ValenceMobile/components/TheSearch/components/TheMusicResults/TheMusicResults";
-import type { TheSearchProps } from "./TheSearch.types";
+import type { TheSearchProps } from "@ValenceMobile/components/TheSearch/TheSearch.types";
 import { t } from "@ValenceI18n/t";
 
 const KINDS = [

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { spacedName } from "@ValenceCore/releases/spacedName";
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
-import { albumsInRelease } from "./albumsInRelease";
+import { albumsInRelease } from "@ValenceRequests/mediaRequests/albumsInRelease";
 
 const NO_ALIASES: string[] = [];
 

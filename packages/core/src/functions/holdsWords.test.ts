@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { holdsWords } from "./holdsWords";
+import { holdsWords } from "@ValenceCore/functions/holdsWords";
 
 describe("holdsWords", () => {
   it("finds a word, and not the same letters inside another", () => {

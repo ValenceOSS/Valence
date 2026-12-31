@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isExactVersion } from "./isExactVersion";
+import { isExactVersion } from "@ValenceLint/pins/isExactVersion";
 
 const DependenciesSchema = z.record(z.string(), z.string()).optional();
 

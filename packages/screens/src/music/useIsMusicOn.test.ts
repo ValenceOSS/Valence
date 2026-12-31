@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { useIsMusicOn } from "./useIsMusicOn";
+import { useIsMusicOn } from "@ValenceScreens/music/useIsMusicOn";
 
 describe("useIsMusicOn", () => {
   it("is off while nothing plays", () => {

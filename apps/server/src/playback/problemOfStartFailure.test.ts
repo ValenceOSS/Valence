@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
 import { refusalOf } from "@ValenceServer/streamSources/refusalOf";
-import { problemOfStartFailure } from "./problemOfStartFailure";
+import { problemOfStartFailure } from "@ValenceServer/playback/problemOfStartFailure";
 
 /**
  * A failure carrying a system code, as Node's network errors do.

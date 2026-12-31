@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { findReleaseCoversByBarcode } from "./findReleaseCoversByBarcode";
+import { findReleaseCoversByBarcode } from "@ValenceServer/music/web/findReleaseCoversByBarcode";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const ISLES = "32d2437b-3975-4445-a5b3-b4e6ceb35fd9";

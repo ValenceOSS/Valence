@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { readAnnasIndexFileOnThread } from "./readAnnasIndexFileOnThread";
-import { torrentKeyOf } from "./torrentKeyOf";
-import type { AnnasBookRecord } from "./AnnasBookRecord";
+import { readAnnasIndexFileOnThread } from "@ValenceRequests/annas/readAnnasIndexFileOnThread";
+import { torrentKeyOf } from "@ValenceRequests/annas/torrentKeyOf";
+import type { AnnasBookRecord } from "@ValenceRequests/annas/AnnasBookRecord";
 
 const MD5 = "b".repeat(32);
 

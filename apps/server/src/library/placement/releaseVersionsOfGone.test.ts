@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { NOT_AN_EPISODE } from "./NOT_AN_EPISODE";
-import { NO_IDS } from "./NO_IDS";
-import { releaseVersionsOfGone } from "./releaseVersionsOfGone";
-import type { Placement } from "./Placement.types";
+import { NOT_AN_EPISODE } from "@ValenceServer/library/placement/NOT_AN_EPISODE";
+import { NO_IDS } from "@ValenceServer/library/placement/NO_IDS";
+import { releaseVersionsOfGone } from "@ValenceServer/library/placement/releaseVersionsOfGone";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 const FOLDER = "/anime/Love and Lies (2017)/Season 01";
 

@@ -16,7 +16,7 @@ import {
   sortFns,
   tableFeatures,
 } from "@tanstack/react-table";
-import type { DataTableColumnMeta } from "./DataTable.types";
+import type { DataTableColumnMeta } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 
 const columnMeta: DataTableColumnMeta = {};
 

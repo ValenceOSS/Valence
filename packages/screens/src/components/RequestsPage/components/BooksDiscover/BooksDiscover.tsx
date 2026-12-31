@@ -9,7 +9,7 @@ import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { isBookRequest } from "@ValenceContracts/functions/isBookRequest";
 import { AskableBookTile } from "@ValenceScreens/components/RequestsPage/components/AskableBookTile/AskableBookTile";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { BooksDiscoverProps } from "./BooksDiscover.types";
+import type { BooksDiscoverProps } from "@ValenceScreens/components/RequestsPage/components/BooksDiscover/BooksDiscover.types";
 import { t } from "@ValenceI18n/t";
 
 /**

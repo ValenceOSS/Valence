@@ -1,4 +1,4 @@
-import type { TitleListAsk } from "./TitleListAsk.types";
+import type { TitleListAsk } from "@ValenceClient/admin/TitleListAsk.types";
 
 /**
  * Writes what a listing of titles asks for as the query of an address.

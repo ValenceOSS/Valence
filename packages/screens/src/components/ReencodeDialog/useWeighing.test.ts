@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
-import { useWeighing } from "./useWeighing";
+import { useWeighing } from "@ValenceScreens/components/ReencodeDialog/useWeighing";
 
 const settings: ReencodeSettings = {
   mode: "replace",

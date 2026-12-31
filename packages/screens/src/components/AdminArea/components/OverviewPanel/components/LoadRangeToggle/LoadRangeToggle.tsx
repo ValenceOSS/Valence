@@ -1,7 +1,10 @@
 import { PanelCardChoice } from "@ValenceScreens/components/PanelCardChoice/PanelCardChoice";
 import { RESOURCE_SAMPLE_RANGES } from "@ValenceContracts/schemas/ResourceSample";
 import type { PanelCardChoiceOption } from "@ValenceScreens/components/PanelCardChoice/PanelCardChoice.types";
-import type { LoadRange, LoadRangeToggleProps } from "./LoadRangeToggle.types";
+import type {
+  LoadRange,
+  LoadRangeToggleProps,
+} from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadRangeToggle/LoadRangeToggle.types";
 import { t } from "@ValenceI18n/t";
 
 const VALID_RANGES: readonly LoadRange[] = ["minute", ...RESOURCE_SAMPLE_RANGES];

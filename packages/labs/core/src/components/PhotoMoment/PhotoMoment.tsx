@@ -1,9 +1,9 @@
 import { useId } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { PhotoTile } from "@ValenceLabs/core/components/PhotoTile/PhotoTile";
-import type { PhotoMomentProps } from "./PhotoMoment.types";
-import { photoMomentMoreStyles } from "./photoMomentMoreStyles";
-import { shownOf } from "./shownOf";
+import type { PhotoMomentProps } from "@ValenceLabs/core/components/PhotoMoment/PhotoMoment.types";
+import { photoMomentMoreStyles } from "@ValenceLabs/core/components/PhotoMoment/photoMomentMoreStyles";
+import { shownOf } from "@ValenceLabs/core/components/PhotoMoment/shownOf";
 
 const EMPTY: ReadonlySet<string> = new Set();
 

@@ -1,6 +1,6 @@
 import { averageStars } from "@ValenceContracts/schemas/Rating";
 import type { Rating } from "@ValenceContracts/schemas/Rating";
-import type { RatingService, RatingSubject } from "./RatingService";
+import type { RatingService, RatingSubject } from "@ValenceServer/ratings/RatingService";
 
 type MemoryState = Record<string, Rating[]>;
 

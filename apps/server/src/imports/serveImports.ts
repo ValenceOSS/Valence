@@ -2,7 +2,7 @@ import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { AppContext } from "@ValenceServer/api/AppContext";
 import type { CreateAppOptions } from "@ValenceServer/api/CreateAppOptions";
 import { linkOriginOf } from "@ValenceServer/accounts/setupLinks/linkOriginOf";
-import { registerImportRoutes } from "./registerImportRoutes";
+import { registerImportRoutes } from "@ValenceServer/imports/registerImportRoutes";
 
 /**
  * Registers the endpoints that bring everything across from Jellyfin, Emby or Plex, which refuse

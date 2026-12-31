@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { useRef } from "react";
 import { describe, expect, it } from "vitest";
-import { useRoomBelow } from "./useRoomBelow";
+import { useRoomBelow } from "@ValenceUI/useRoomBelow";
 
 /**
  * A box sized by the room below it, saying what it was given.

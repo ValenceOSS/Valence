@@ -1,4 +1,4 @@
-import { formatType } from "./formatType";
+import { formatType } from "@ValenceLabsSite/lab/formatType";
 import { useEffect, useState } from "react";
 import { API, type Attr, type Prop } from "virtual:lab-api";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";

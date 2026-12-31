@@ -11,7 +11,7 @@ import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenu } from "@ValenceMobile/testing/theMenu";
 import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
 import { t } from "@ValenceI18n/t";
-import { ScreenTimeIsUp } from "./ScreenTimeIsUp";
+import { ScreenTimeIsUp } from "@ValenceMobile/components/ScreenTimeIsUp/ScreenTimeIsUp";
 
 jest.mock("@ValenceClient/screenTime/askForMoreTime", () => ({ askForMoreTime: jest.fn() }));
 

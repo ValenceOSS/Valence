@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fixturesDirectory } from "./fixturesDirectory";
+import { fixturesDirectory } from "@ValenceTranscoder/fixtures/fixturesDirectory";
 
 describe("fixturesDirectory", () => {
   it("keeps the corpus out of the working tree by default", () => {

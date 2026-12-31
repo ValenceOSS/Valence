@@ -10,7 +10,7 @@ import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
 import type { Avatar, ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
-import type { ASetUpTheHouseholdProps } from "./ASetUpTheHousehold.types";
+import type { ASetUpTheHouseholdProps } from "@ValenceMobile/components/ASetUpTheHousehold/ASetUpTheHousehold.types";
 import { t } from "@ValenceI18n/t";
 
 const HOUSEHOLD = "household";

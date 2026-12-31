@@ -2,7 +2,7 @@ import { useState } from "react";
 import * as RadixSlider from "@radix-ui/react-slider";
 import { Tooltip } from "@ValenceUI/Tooltip";
 import { cn } from "@ValenceUI/cn";
-import type { RangeSliderProps } from "./RangeSlider.types";
+import type { RangeSliderProps } from "@ValenceUI/RangeSlider.types";
 
 const HANDLE = cn(
   "block size-3.5 w-5 rounded-full bg-text shadow outline-none select-none",

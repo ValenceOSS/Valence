@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { TruncatedTextProps } from "./TruncatedText.types";
+import type { TruncatedTextProps } from "@ValenceLabs/core/components/TruncatedText/TruncatedText.types";
 
 /**
  * A line of text that ends in an ellipsis where it runs out of room, and then, and only then, says

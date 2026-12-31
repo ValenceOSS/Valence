@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { render, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useBrowsingPresence } from "./useBrowsingPresence";
+import { useBrowsingPresence } from "@ValenceScreens/playback/useBrowsingPresence";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";

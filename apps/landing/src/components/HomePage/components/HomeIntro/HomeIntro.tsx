@@ -13,7 +13,7 @@ import { ON_BLUE } from "@ValenceLanding/tokens/ON_BLUE";
 import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
 import { DocsGlyph } from "@ValenceUI/DocsGlyph";
 import { DownloadGlyph } from "@ValenceUI/DownloadGlyph";
-import type { HomeIntroProps } from "./HomeIntro.types";
+import type { HomeIntroProps } from "@ValenceLanding/components/HomePage/components/HomeIntro/HomeIntro.types";
 
 const PLATFORMS = [
   { id: "mac", name: "macOS", mark: "apple" },

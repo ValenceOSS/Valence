@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchHidden, setHidden } from "./fetchHidden";
+import { fetchHidden, setHidden } from "@ValenceClient/library/fetchHidden";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";

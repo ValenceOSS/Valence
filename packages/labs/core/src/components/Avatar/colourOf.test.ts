@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { colourOf } from "./colourOf";
+import { colourOf } from "@ValenceLabs/core/components/Avatar/colourOf";
 
 describe("colourOf", () => {
   it("gives the same name the same colour every time", () => {

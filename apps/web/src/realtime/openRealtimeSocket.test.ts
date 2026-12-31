@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { openRealtimeSocket } from "./openRealtimeSocket";
+import { openRealtimeSocket } from "@ValenceWeb/realtime/openRealtimeSocket";
 import type { Handlers } from "@ValenceClient/realtime/createRealtimeClient";
 
 class FakeSocket {

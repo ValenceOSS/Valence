@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { workOf } from "./workOf";
+import { workOf } from "@ValenceScreens/components/AdminArea/workOf";
 import type { ScanEntry } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 
 const entry = (libraryId: string, kind: string): ScanEntry => ({

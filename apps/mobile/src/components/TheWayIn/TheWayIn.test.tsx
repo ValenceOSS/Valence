@@ -9,7 +9,7 @@ import { aTrack } from "@ValenceClient/testing/aTrack";
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { keptAlready } from "@ValenceMobile/testing/keptAlready";
-import { TheWayIn } from "./TheWayIn";
+import { TheWayIn } from "@ValenceMobile/components/TheWayIn/TheWayIn";
 import type { ReactNode } from "react";
 import type { WayIn } from "@ValenceClient/profiles/fetchWayIn";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";

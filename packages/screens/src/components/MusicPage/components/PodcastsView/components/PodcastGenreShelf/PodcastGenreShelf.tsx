@@ -2,7 +2,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { podcastQueries } from "@ValenceClient/query/podcastQueries";
 import { PodcastShowShelf } from "@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf";
 import { SeeAllButton } from "@ValenceScreens/components/SeeAllButton/SeeAllButton";
-import type { PodcastGenreShelfProps } from "./PodcastGenreShelf.types";
+import type { PodcastGenreShelfProps } from "@ValenceScreens/components/MusicPage/components/PodcastsView/components/PodcastGenreShelf/PodcastGenreShelf.types";
 
 /**
  * A row of the podcasts listened to most of one category in this server's country, with a way to

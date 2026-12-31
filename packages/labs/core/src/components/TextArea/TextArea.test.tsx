@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { TextArea } from "./TextArea";
+import { TextArea } from "@ValenceLabs/core/components/TextArea/TextArea";
 
 describe("TextArea", () => {
   it("takes several lines", async () => {

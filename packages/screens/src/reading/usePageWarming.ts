@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { pagesToWarm } from "./pagesToWarm";
+import { pagesToWarm } from "@ValenceScreens/reading/pagesToWarm";
 
 const AT_ONCE = 6;
 

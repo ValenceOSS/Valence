@@ -1,5 +1,5 @@
 import { RNHostView, Section } from "@expo/ui/swift-ui";
-import type { ATextLookProps } from "./ATextLook.types";
+import type { ATextLookProps } from "@ValenceMobile/components/AReader/components/ATextReader/components/ATextLook/ATextLook.types";
 
 /**
  * The text reader's look — the page's theme and the size of the type — as the first section of the

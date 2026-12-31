@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { narrationOfRelease } from "./narrationOfRelease";
+import { narrationOfRelease } from "@ValenceRequests/mediaRequests/narrationOfRelease";
 
 const NARRATIONS = [
   { asin: "A", narrators: ["Ann Reader"], runtimeMinutes: 600, series: null },

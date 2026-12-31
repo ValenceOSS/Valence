@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import * as RadixSwitch from "@radix-ui/react-switch";
 import { useAnimate, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
-import type { SwitchProps } from "./Switch.types";
+import type { SwitchProps } from "@ValenceUI/Switch.types";
 
 const STRETCH = 1.3;
 

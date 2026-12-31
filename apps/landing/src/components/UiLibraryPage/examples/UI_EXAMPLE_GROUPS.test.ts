@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import catalogue from "virtual:ui-catalogue";
-import { UI_EXAMPLE_GROUPS } from "./UI_EXAMPLE_GROUPS";
+import { UI_EXAMPLE_GROUPS } from "@ValenceLanding/components/UiLibraryPage/examples/UI_EXAMPLE_GROUPS";
 
 const EXAMPLED = new Set(UI_EXAMPLE_GROUPS.flatMap((group) => Object.keys(group.examples)));
 

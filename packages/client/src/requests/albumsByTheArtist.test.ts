@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { albumsByTheArtist } from "./albumsByTheArtist";
+import { albumsByTheArtist } from "@ValenceClient/requests/albumsByTheArtist";
 
 /**
  * An album found in the catalogue, credited as given.

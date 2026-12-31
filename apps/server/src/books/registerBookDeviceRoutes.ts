@@ -5,7 +5,7 @@ import {
 } from "@ValenceServer/routes/BookDeviceRoute";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { BookDevices } from "./createBookDevices";
+import type { BookDevices } from "@ValenceServer/books/createBookDevices";
 import { refuse } from "@ValenceI18n/refuse";
 
 type BookDeviceRouteOptions = {

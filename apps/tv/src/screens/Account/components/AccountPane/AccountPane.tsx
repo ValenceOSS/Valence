@@ -10,7 +10,7 @@ import { ShowsThePane } from "@ValenceTv/screens/Account/ShowsThePane";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { AccountPaneProps } from "./AccountPane.types";
+import type { AccountPaneProps } from "@ValenceTv/screens/Account/components/AccountPane/AccountPane.types";
 
 /**
  * Where one page of somebody's account is drawn, to the right of the list of pages: its name, and

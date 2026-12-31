@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artworkNameOf } from "./artworkNameOf";
+import { artworkNameOf } from "@ValenceServer/images/artworkNameOf";
 
 describe("artworkNameOf", () => {
   it("names a picture by thirty-two hexadecimal characters, the same each time", () => {

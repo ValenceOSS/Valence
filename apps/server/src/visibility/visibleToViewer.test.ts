@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { narrowedForTest } from "@ValenceServer/visibility/narrowedForTest";
-import { visibleToViewer } from "./visibleToViewer";
+import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 const WATCHER: Viewer = {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createBookDevices } from "./createBookDevices";
+import { createBookDevices } from "@ValenceServer/books/createBookDevices";
 import type { NowListening, NowReading } from "@ValenceContracts/schemas/BookRemote";
 import type { PresenceEntry } from "@ValenceServer/presence/PresenceService";
 

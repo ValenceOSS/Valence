@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ListRow } from "./ListRow";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 
 describe("ListRow", () => {
   it("sets what says more about it beside its title, outside the name its controls take", () => {

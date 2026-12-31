@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readTypedStreamLimit } from "./readTypedStreamLimit";
+import { readTypedStreamLimit } from "@ValenceScreens/admin/readTypedStreamLimit";
 
 describe("readTypedStreamLimit", () => {
   it("reads the bitrate from megabits and the streams as they are", () => {

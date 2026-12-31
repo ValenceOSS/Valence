@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
-import { surroundCodecFor } from "./surroundCodecFor";
+import { surroundCodecFor } from "@ValenceCore/functions/surroundCodecFor";
 
 const profile = DeviceProfileSchema.parse({
   schemaVersion: 1,

@@ -11,7 +11,7 @@ import {
   savePlaylistArtwork,
   unlinkPlaylistEntry,
   updatePlaylist,
-} from "./fetchPlaylists";
+} from "@ValenceClient/music/fetchPlaylists";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

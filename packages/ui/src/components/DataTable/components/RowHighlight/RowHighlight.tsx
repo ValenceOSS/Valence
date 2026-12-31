@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { HoverHighlight } from "@ValenceUI/HoverHighlight";
 import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
-import type { RowHighlightProps } from "./RowHighlight.types";
+import type { RowHighlightProps } from "@ValenceUI/RowHighlight.types";
 
 /**
  * The background that follows the pointer down a table's rows, listening to the table's scrolling

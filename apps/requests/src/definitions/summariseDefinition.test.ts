@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
-import { aDefinitionYaml } from "./aDefinitionYaml";
-import { summariseDefinition } from "./summariseDefinition";
+import { aDefinitionYaml } from "@ValenceRequests/definitions/aDefinitionYaml";
+import { summariseDefinition } from "@ValenceRequests/definitions/summariseDefinition";
 
 describe("summariseDefinition", () => {
   it("says what a definition is in a few words", () => {

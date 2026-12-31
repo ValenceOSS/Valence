@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { filterMenuGroupOf } from "./filterMenuGroupOf";
+import { filterMenuGroupOf } from "@ValenceUI/filterMenuGroupOf";
 
 describe("filterMenuGroupOf", () => {
   it("lets a kind that allows one answer choose any, keeping the other kinds’ choices", () => {

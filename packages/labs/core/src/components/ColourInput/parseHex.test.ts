@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseHex } from "./parseHex";
+import { parseHex } from "@ValenceLabs/core/components/ColourInput/parseHex";
 
 describe("parseHex", () => {
   it("reads short, long and hashless colours", () => {

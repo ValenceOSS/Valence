@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { nameKey } from "@ValenceServer/music/nameKey";
-import { webAlbumTitleKey } from "./webAlbumTitleKey";
-import { appleEditionRank } from "./appleEditionRank";
+import { webAlbumTitleKey } from "@ValenceServer/music/web/webAlbumTitleKey";
+import { appleEditionRank } from "@ValenceServer/music/web/appleEditionRank";
 import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
-import type { AppleAlbum } from "./findAppleAlbum";
-import type { MusicWeb } from "./createMusicWeb";
+import type { AppleAlbum } from "@ValenceServer/music/web/findAppleAlbum";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const MOST_BARCODES = 10;
 

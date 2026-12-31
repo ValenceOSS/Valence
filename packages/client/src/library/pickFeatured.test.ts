@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickFeatured } from "./pickFeatured";
+import { pickFeatured } from "@ValenceClient/library/pickFeatured";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 let counter = 0;

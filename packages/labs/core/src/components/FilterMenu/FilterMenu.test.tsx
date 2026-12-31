@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FilterMenu } from "./FilterMenu";
+import { FilterMenu } from "@ValenceLabs/core/components/FilterMenu/FilterMenu";
 
 const GROUPS = [
   {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RemoteFileSchema } from "./RemoteFileSchema";
+import { RemoteFileSchema } from "@ValenceSDK/remoteFiles/RemoteFileSchema";
 
 const aFile = (name: string, url = "https://eu1.files.example.com/f/abc") => ({
   name,

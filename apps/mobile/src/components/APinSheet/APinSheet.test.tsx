@@ -1,7 +1,7 @@
 import { act, render, userEvent, waitFor } from "@testing-library/react-native";
 import { t } from "@ValenceI18n/t";
 import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
-import { APinSheet } from "./APinSheet";
+import { APinSheet } from "@ValenceMobile/components/APinSheet/APinSheet";
 
 const TITLE = t("screens.householdProfiles.pinForName", { name: "Dan" });
 

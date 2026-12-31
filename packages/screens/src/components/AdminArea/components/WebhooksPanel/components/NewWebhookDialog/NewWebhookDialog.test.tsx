@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { NewWebhookDialog } from "./NewWebhookDialog";
+import { NewWebhookDialog } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/NewWebhookDialog/NewWebhookDialog";
 import type { Refusal } from "@ValenceClient/admin/fetchWebhooks";
 
 const drawn = (refusal: Refusal = null) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { heldSongOf } from "./heldSongOf";
+import { heldSongOf } from "@ValenceServer/requests/arrivals/heldSongOf";
 
 const SONG = {
   recordingId: "1c3b8e0f-5a5d-4c1e-9d6a-2b7f0e3a4c51",

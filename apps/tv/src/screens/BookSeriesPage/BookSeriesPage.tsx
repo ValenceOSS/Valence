@@ -11,7 +11,7 @@ import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { BookSeriesPageProps } from "./BookSeriesPage.types";
+import type { BookSeriesPageProps } from "@ValenceTv/screens/BookSeriesPage/BookSeriesPage.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

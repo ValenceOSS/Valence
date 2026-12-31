@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Home, Tv } from "@keyline-icons/react/fill";
 import { describe, expect, it, vi } from "vitest";
-import { ShellBar } from "./ShellBar";
+import { ShellBar } from "@ValenceScreens/components/AppShell/components/ShellBar/ShellBar";
 
 const PLACES = [
   { value: "home", label: "Home", href: "#home", icon: Home },

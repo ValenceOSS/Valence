@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { cn } from "@ValenceUI/cn";
-import type { VirtualStripProps } from "./VirtualStrip.types";
+import type { VirtualStripProps } from "@ValenceUI/VirtualStrip.types";
 
 const OVERSCAN = 4;
 

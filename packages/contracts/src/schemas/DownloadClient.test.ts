@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { DownloadClientChangeSchema, DownloadClientDraftSchema } from "./DownloadClient";
+import {
+  DownloadClientChangeSchema,
+  DownloadClientDraftSchema,
+} from "@ValenceContracts/schemas/DownloadClient";
 
 describe("DownloadClientDraftSchema", () => {
   it("fills in what somebody adding a client need not decide", () => {

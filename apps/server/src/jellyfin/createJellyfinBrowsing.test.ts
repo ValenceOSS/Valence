@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createJellyfinBrowsing } from "./createJellyfinBrowsing";
-import { createJellyfinIds } from "./createJellyfinIds";
-import { ItemsQuerySchema } from "./JellyfinRequests";
-import { aJellyfinBackend } from "./testing/aJellyfinBackend";
-import { aJellyfinCaller } from "./testing/aJellyfinCaller";
+import { createJellyfinBrowsing } from "@ValenceServer/jellyfin/createJellyfinBrowsing";
+import { createJellyfinIds } from "@ValenceServer/jellyfin/createJellyfinIds";
+import { ItemsQuerySchema } from "@ValenceServer/jellyfin/JellyfinRequests";
+import { aJellyfinBackend } from "@ValenceServer/jellyfin/testing/aJellyfinBackend";
+import { aJellyfinCaller } from "@ValenceServer/jellyfin/testing/aJellyfinCaller";
 
 /**
  * Browsing over the stand-in for Valence.

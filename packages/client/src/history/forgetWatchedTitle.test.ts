@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { forgetWatchedTitle } from "./forgetWatchedTitle";
+import { forgetWatchedTitle } from "@ValenceClient/history/forgetWatchedTitle";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

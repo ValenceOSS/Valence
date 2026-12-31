@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { A_MOMENT_SECONDS, watchForIntros } from "./watchForIntros";
-import type { IntroWatch } from "./watchForIntros";
+import { A_MOMENT_SECONDS, watchForIntros } from "@ValenceClient/playback/watchForIntros";
+import type { IntroWatch } from "@ValenceClient/playback/watchForIntros";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 const INTRO: MediaSegment = {

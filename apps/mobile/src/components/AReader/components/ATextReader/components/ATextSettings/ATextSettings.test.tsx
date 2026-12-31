@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { ATextSettings } from "./ATextSettings";
-import type { ATextSettingsProps } from "./ATextSettings.types";
+import { ATextSettings } from "@ValenceMobile/components/AReader/components/ATextReader/components/ATextSettings/ATextSettings";
+import type { ATextSettingsProps } from "@ValenceMobile/components/AReader/components/ATextReader/components/ATextSettings/ATextSettings.types";
 
 const SPACINGS = [
   { id: "tight", label: "Tight" },

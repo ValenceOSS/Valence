@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useArtworkLights } from "./useArtworkLights";
+import { useArtworkLights } from "@ValenceScreens/music/useArtworkLights";
 
 const reading = vi.hoisted(() => ({ readLights: vi.fn(() => [{ color: "rgb(1 2 3)" }]) }));
 

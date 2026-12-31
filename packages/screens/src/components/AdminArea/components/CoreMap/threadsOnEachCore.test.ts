@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { threadsOnEachCore } from "./threadsOnEachCore";
+import { threadsOnEachCore } from "@ValenceScreens/components/AdminArea/components/CoreMap/threadsOnEachCore";
 
 describe("threadsOnEachCore", () => {
   it("gives every core the same threads on a chip whose cores are alike", () => {

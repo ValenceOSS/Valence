@@ -6,7 +6,7 @@ import { aFakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { rememberWatchedOffline } from "@ValenceClient/offline/watchedOffline";
-import { PlayingAKeptFile } from "./PlayingAKeptFile";
+import { PlayingAKeptFile } from "@ValenceScreens/components/PlayingAKeptFile/PlayingAKeptFile";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 import type { VideoPlayerProps } from "@ValenceScreens/components/VideoPlayer/VideoPlayer.types";
 

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PageProblem } from "./PageProblem";
+import { PageProblem } from "@ValenceLanding/components/PageProblem/PageProblem";
 
 describe("PageProblem", () => {
   it("reloads the page when asked to try again", async () => {

@@ -4,7 +4,7 @@ import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { ActionPreviewProps } from "./ActionPreview.types";
+import type { ActionPreviewProps } from "@ValenceTv/screens/Account/components/ActionPreview/ActionPreview.types";
 
 const PICTURE = 240;
 const ICON = 112;

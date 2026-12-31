@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createRadioRelay } from "./createRadioRelay";
+import { createRadioRelay } from "@ValenceServer/radio/createRadioRelay";
 
 const SIGNAL = new AbortController().signal;
 

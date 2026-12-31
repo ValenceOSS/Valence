@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { aStoredZip } from "@ValenceCore/testing/aStoredZip";
 import { readZipDirectory } from "@ValenceCore/zip/readZipDirectory";
-import { unpackZipEntry } from "./unpackZipEntry";
+import { unpackZipEntry } from "@ValenceCore/zip/unpackZipEntry";
 
 describe("unpackZipEntry", () => {
   it("writes an entry to a file of its own, making the folders it needs", async () => {

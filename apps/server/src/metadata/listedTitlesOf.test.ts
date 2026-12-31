@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aListedFile } from "@ValenceServer/testing/aListedFile";
-import { listedTitlesOf } from "./listedTitlesOf";
+import { listedTitlesOf } from "@ValenceServer/metadata/listedTitlesOf";
 
 const NOTHING = { duplicates: new Map(), duplicatePaths: new Map(), editedKeys: new Set<string>() };
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theCardOf } from "./theCardOf";
+import { theCardOf } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/theCardOf";
 import type { DiscordActivity } from "@ValenceClient/discord/aDiscordActivity";
 
 const NOW = 1_755_000_000_000;

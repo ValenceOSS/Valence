@@ -2,7 +2,7 @@ import { render, userEvent } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
-import { AChannelRow } from "./AChannelRow";
+import { AChannelRow } from "@ValenceMobile/components/TheLiveTv/components/AChannelRow/AChannelRow";
 
 jest.mock("@ValenceMobile/platform/showActionSheet", () => ({ showActionSheet: jest.fn() }));
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import { factsOfADownload } from "./factsOfADownload";
+import { factsOfADownload } from "@ValenceClient/downloads/factsOfADownload";
 
 describe("factsOfADownload", () => {
   it("says the quality, the size and how long it runs, from the file on this device", () => {

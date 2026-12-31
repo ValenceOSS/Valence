@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { handOverResetLink } from "./handOverResetLink";
-import type { EmailOutcome } from "./EmailService";
+import { handOverResetLink } from "@ValenceServer/email/handOverResetLink";
+import type { EmailOutcome } from "@ValenceServer/email/EmailService";
 
 const LINK = "https://valence.local/api/auth/reset-password/Zm9vYmFyYmF6cXV4MTIz?callbackURL=/";
 

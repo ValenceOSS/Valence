@@ -1,7 +1,7 @@
 import { basename, dirname, extname } from "node:path";
 import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
-import { releasePartsOf } from "./releasePartsOf";
-import type { SubtitleVideo } from "./SubtitleVideo";
+import { releasePartsOf } from "@ValenceServer/subtitles/finding/releasePartsOf";
+import type { SubtitleVideo } from "@ValenceServer/subtitles/finding/SubtitleVideo";
 
 const VIDEO_CODECS: Readonly<Record<string, string>> = {
   h264: "h264",

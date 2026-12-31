@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import type { ACardPartProps } from "./ACardPart.types";
+import type { ACardPartProps } from "@ValenceMobile/components/ACardPart/ACardPart.types";
 
 const styles = StyleSheet.create({
   part: { marginTop: 12 },

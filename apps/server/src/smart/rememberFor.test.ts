@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { rememberFor } from "./rememberFor";
+import { rememberFor } from "@ValenceServer/smart/rememberFor";
 
 describe("rememberFor", () => {
   it("works an answer out once while it lasts, and again once it has gone", async () => {

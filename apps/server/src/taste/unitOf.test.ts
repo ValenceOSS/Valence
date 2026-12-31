@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { unitOf } from "./unitOf";
+import { unitOf } from "@ValenceServer/taste/unitOf";
 
 describe("unitOf", () => {
   it("scales a vector to length one", () => {

@@ -18,7 +18,7 @@ import { APinEntry } from "@ValenceMobile/components/APinEntry/APinEntry";
 import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import type { AWhoIsWatchingProps } from "./AWhoIsWatching.types";
+import type { AWhoIsWatchingProps } from "@ValenceMobile/components/AWhoIsWatching/AWhoIsWatching.types";
 import { t } from "@ValenceI18n/t";
 import { arrangeAroundTheOwner } from "@ValenceMobile/components/AWhoIsWatching/arrangeAroundTheOwner";
 import { sayWhoseProfiles } from "@ValenceClient/profiles/sayWhoseProfiles";

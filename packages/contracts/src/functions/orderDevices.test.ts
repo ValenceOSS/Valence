@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
-import { orderDevices } from "./orderDevices";
+import { orderDevices } from "@ValenceContracts/functions/orderDevices";
 
 const device = (id: string): TranscodeDevice => ({
   id,

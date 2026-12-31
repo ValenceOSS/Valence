@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { uuidOfJellyfinId } from "./uuidOfJellyfinId";
+import { uuidOfJellyfinId } from "@ValenceServer/jellyfin/uuidOfJellyfinId";
 
 describe("uuidOfJellyfinId", () => {
   it("takes a UUID sent back with its dashes, in either case", () => {

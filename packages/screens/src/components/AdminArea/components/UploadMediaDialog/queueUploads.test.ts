@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queueUploads } from "./queueUploads";
+import { queueUploads } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/queueUploads";
 
 const fileAt = (name: string, relativePath = ""): File => {
   const file = new File(["x"], name);

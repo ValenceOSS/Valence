@@ -13,10 +13,13 @@ import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
 import { ColourArea } from "@ValenceLabs/core/components/ColourInput/components/ColourArea/ColourArea";
 import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
 import { hsvOf } from "@ValenceCore/functions/hsvOf";
-import { parseHex } from "./parseHex";
-import type { Hsv, ColourInputProps } from "./ColourInput.types";
-import { BLACK } from "./BLACK";
-import { STARTING_COLOUR } from "./STARTING_COLOUR";
+import { parseHex } from "@ValenceLabs/core/components/ColourInput/parseHex";
+import type {
+  Hsv,
+  ColourInputProps,
+} from "@ValenceLabs/core/components/ColourInput/ColourInput.types";
+import { BLACK } from "@ValenceLabs/core/components/ColourInput/BLACK";
+import { STARTING_COLOUR } from "@ValenceLabs/core/components/ColourInput/STARTING_COLOUR";
 import "@ValenceLabs/core/components/Input/input.css";
 import "@ValenceLabs/core/components/Dropdown/dropdown.css";
 import { cn } from "@ValenceLabs/core/functions/cn";

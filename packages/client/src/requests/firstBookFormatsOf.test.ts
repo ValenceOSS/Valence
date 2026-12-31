@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { firstBookFormatsOf } from "./firstBookFormatsOf";
+import { firstBookFormatsOf } from "@ValenceClient/requests/firstBookFormatsOf";
 
 describe("firstBookFormatsOf", () => {
   it("starts on the ebook where it can be fetched", () => {

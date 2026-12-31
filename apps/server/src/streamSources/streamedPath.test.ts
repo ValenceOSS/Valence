@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readStreamedPath } from "./readStreamedPath";
-import { streamedPathOf } from "./streamedPathOf";
+import { readStreamedPath } from "@ValenceServer/streamSources/readStreamedPath";
+import { streamedPathOf } from "@ValenceServer/streamSources/streamedPathOf";
 
 describe("the path a streamed film is kept under", () => {
   it("names the film, and reads back as it", () => {

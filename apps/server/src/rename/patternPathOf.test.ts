@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { patternPathOf } from "./patternPathOf";
+import { patternPathOf } from "@ValenceServer/rename/patternPathOf";
 
 const FILM = {
   libraryPath: "/films",

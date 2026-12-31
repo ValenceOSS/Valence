@@ -14,17 +14,17 @@ import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { upsert } from "@ValenceDatabase/upsert";
 import { likeLiterally } from "@ValenceDatabase/likeLiterally";
-import { isMisreadOf, REPLACEMENT } from "./isMisreadOf";
-import { nameKey } from "./nameKey";
+import { isMisreadOf, REPLACEMENT } from "@ValenceServer/music/isMisreadOf";
+import { nameKey } from "@ValenceServer/music/nameKey";
 import { partsOfCredit } from "@ValenceCore/functions/partsOfCredit";
-import { sortNameFor } from "./sortNameFor";
+import { sortNameFor } from "@ValenceServer/music/sortNameFor";
 import { isStillThere } from "@ValenceServer/music/isStillThere";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { MusicStore } from "./scanMusicLibrary";
-import type { EnrichingStore } from "./web/EnrichingStore";
-import type { AlbumCorrectingStore } from "./web/AlbumCorrectingStore";
-import type { ArtistMergingStore } from "./ArtistMergingStore";
-import { mergeArtists } from "./mergeArtists";
+import type { MusicStore } from "@ValenceServer/music/scanMusicLibrary";
+import type { EnrichingStore } from "@ValenceServer/music/web/EnrichingStore";
+import type { AlbumCorrectingStore } from "@ValenceServer/music/web/AlbumCorrectingStore";
+import type { ArtistMergingStore } from "@ValenceServer/music/ArtistMergingStore";
+import { mergeArtists } from "@ValenceServer/music/mergeArtists";
 
 /**
  * Deletes the albums a scan left with no tracks and the artists left with neither an album nor a

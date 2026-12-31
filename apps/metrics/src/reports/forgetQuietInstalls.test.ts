@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
 import { aMigratedDatabase } from "@ValenceMetrics/testing/aMigratedDatabase";
 import { aReport } from "@ValenceMetrics/testing/aReport";
-import { recordReport } from "./recordReport";
-import { A_YEAR, forgetQuietInstalls } from "./forgetQuietInstalls";
+import { recordReport } from "@ValenceMetrics/reports/recordReport";
+import { A_YEAR, forgetQuietInstalls } from "@ValenceMetrics/reports/forgetQuietInstalls";
 
 const NOW = new Date("2026-10-29T12:00:00Z");
 

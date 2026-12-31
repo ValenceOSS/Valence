@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { guestAtTheDoor } from "./guestAtTheDoor";
-import type { ResolvedShare } from "./ShareService";
+import { guestAtTheDoor } from "@ValenceServer/sharing/guestAtTheDoor";
+import type { ResolvedShare } from "@ValenceServer/sharing/ShareService";
 
 const A_SHARE: ResolvedShare = {
   id: "share-1",

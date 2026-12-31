@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cancelMediaImport } from "./cancelMediaImport";
+import { cancelMediaImport } from "@ValenceClient/imports/cancelMediaImport";
 
 afterEach(() => {
   vi.unstubAllGlobals();

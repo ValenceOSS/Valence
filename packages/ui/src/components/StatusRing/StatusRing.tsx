@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { animate, useMotionValue, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
-import type { StatusRingProps } from "./StatusRing.types";
+import type { StatusRingProps } from "@ValenceUI/StatusRing.types";
 
 const SETTLE = { type: "spring", duration: 0.3, bounce: 0 } as const;
 

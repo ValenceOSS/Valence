@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { easeOutCubic } from "./easeOutCubic";
+import { easeOutCubic } from "@ValenceCore/functions/easeOutCubic";
 
 describe("easeOutCubic", () => {
   it("starts and ends where it should", () => {

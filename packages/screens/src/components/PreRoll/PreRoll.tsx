@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { VideoSurface } from "@ValenceLabs/core/components/VideoSurface/VideoSurface";
-import type { PreRollProps } from "./PreRoll.types";
+import type { PreRollProps } from "@ValenceScreens/components/PreRoll/PreRoll.types";
 import { t } from "@ValenceI18n/t";
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;

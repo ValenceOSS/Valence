@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { aDiscordFrame, FRAME, HANDSHAKE, readDiscordFrames } from "./aDiscordFrame";
+import {
+  aDiscordFrame,
+  FRAME,
+  HANDSHAKE,
+  readDiscordFrames,
+} from "@ValenceDesktop/main/aDiscordFrame";
 
 describe("aDiscordFrame", () => {
   it("says what kind of message it is and how long it is, which is all that separates two", () => {

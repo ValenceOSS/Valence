@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
-import { forgetWhatWasRead } from "./forgetWhatWasRead";
+import { forgetWhatWasRead } from "@ValenceClient/session/forgetWhatWasRead";
 
 describe("forgetWhatWasRead", () => {
   it("throws away everything read for the person leaving", async () => {

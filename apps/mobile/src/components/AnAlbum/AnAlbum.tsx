@@ -19,7 +19,7 @@ import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
-import type { AnAlbumProps } from "./AnAlbum.types";
+import type { AnAlbumProps } from "@ValenceMobile/components/AnAlbum/AnAlbum.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

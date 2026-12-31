@@ -3,10 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { torrentKeyOf } from "./torrentKeyOf";
-import { importAnnasBooks } from "./importAnnasBooks";
-import { readAnnasIndexFile } from "./readAnnasIndexFile";
-import type { AnnasBookRecord } from "./AnnasBookRecord";
+import { torrentKeyOf } from "@ValenceRequests/annas/torrentKeyOf";
+import { importAnnasBooks } from "@ValenceRequests/annas/importAnnasBooks";
+import { readAnnasIndexFile } from "@ValenceRequests/annas/readAnnasIndexFile";
+import type { AnnasBookRecord } from "@ValenceRequests/annas/AnnasBookRecord";
 
 const aRecord = (md5: string, title: string, extension: string, language: string, path: string) =>
   JSON.stringify({

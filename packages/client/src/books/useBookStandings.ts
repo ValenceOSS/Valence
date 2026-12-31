@@ -4,7 +4,7 @@ import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { saveListeningProgress } from "@ValenceClient/books/fetchListening";
 import { saveReadingProgress } from "@ValenceClient/books/fetchBooks";
 import type { BookStanding, BookStandingStatus } from "@ValenceContracts/schemas/BookStanding";
-import { saveBookStanding } from "./saveBookStanding";
+import { saveBookStanding } from "@ValenceClient/books/saveBookStanding";
 
 type Leaving = { status: BookStandingStatus; note?: string | null };
 

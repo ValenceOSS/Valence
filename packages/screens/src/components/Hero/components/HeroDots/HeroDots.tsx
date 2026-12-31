@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMotionValue, useMotionValueEvent } from "motion/react";
 import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
-import type { HeroDotsProps } from "./HeroDots.types";
+import type { HeroDotsProps } from "@ValenceScreens/components/Hero/components/HeroDots/HeroDots.types";
 
 /**
  * The hero's dots, one per featured title, the current one filling as the hero waits to turn, so only the dots

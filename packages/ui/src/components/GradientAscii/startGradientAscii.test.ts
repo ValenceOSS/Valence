@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { startGradientAscii } from "./startGradientAscii";
-import type { GradientAsciiLook } from "./GradientAscii.types";
+import { startGradientAscii } from "@ValenceUI/startGradientAscii";
+import type { GradientAsciiLook } from "@ValenceUI/GradientAscii.types";
 
 const LOOK: GradientAsciiLook = {
   colours: ["#0a3f9e", "#0066ff"],

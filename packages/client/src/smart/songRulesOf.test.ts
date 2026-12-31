@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { blankRule } from "./blankRule";
-import { draftOfSongRules } from "./draftOfSongRules";
-import { songRulesOf } from "./songRulesOf";
+import { blankRule } from "@ValenceClient/smart/blankRule";
+import { draftOfSongRules } from "@ValenceClient/smart/draftOfSongRules";
+import { songRulesOf } from "@ValenceClient/smart/songRulesOf";
 
 describe("songRulesOf", () => {
   it("reads every rule, the order and the most it holds", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfAsker } from "./nameOfAsker";
+import { nameOfAsker } from "@ValenceContracts/functions/nameOfAsker";
 
 describe("nameOfAsker", () => {
   it("names a profile from its household", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUnnamedChapter } from "./isUnnamedChapter";
+import { isUnnamedChapter } from "@ValenceServer/chapters/isUnnamedChapter";
 
 describe("isUnnamedChapter", () => {
   it.each([

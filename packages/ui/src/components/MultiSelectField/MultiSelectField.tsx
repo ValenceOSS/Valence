@@ -4,7 +4,7 @@ import { useId } from "react";
 import { Icon } from "@ValenceUI/Icon";
 import { OptionMenu } from "@ValenceUI/OptionMenu";
 import { cn } from "@ValenceUI/cn";
-import type { MultiSelectFieldProps } from "./MultiSelectField.types";
+import type { MultiSelectFieldProps } from "@ValenceUI/MultiSelectField.types";
 
 /**
  * A field where any number of choices can be made, drawn and opened exactly as a select field is:

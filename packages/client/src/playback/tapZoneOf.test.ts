@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tapZoneOf } from "./tapZoneOf";
+import { tapZoneOf } from "@ValenceClient/playback/tapZoneOf";
 
 describe("tapZoneOf", () => {
   it("goes back from the left edge", () => {

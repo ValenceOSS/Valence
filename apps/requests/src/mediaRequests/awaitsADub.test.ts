@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { awaitsADub } from "./awaitsADub";
+import { awaitsADub } from "@ValenceRequests/mediaRequests/awaitsADub";
 
 describe("awaitsADub", () => {
   it("waits on a dub only where subtitles do until one comes", () => {

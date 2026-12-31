@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { aFakeSocket } from "@ValenceClient/testing/aFakeSocket";
-import { usePluginWithdrawn } from "./usePluginWithdrawn";
+import { usePluginWithdrawn } from "@ValenceClient/plugins/usePluginWithdrawn";
 import type { PluginChange } from "@ValenceContracts/schemas/Plugin";
 
 vi.mock("@ValenceClient/realtime/getRealtimeClient", () => ({ getRealtimeClient: () => null }));

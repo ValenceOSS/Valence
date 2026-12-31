@@ -6,7 +6,7 @@ import { Link } from "@ValenceUI/Link";
 import { SegmentedRow } from "@ValenceUI/SegmentedRow";
 import { cn } from "@ValenceUI/cn";
 import { WALLPAPER_SIZES } from "@ValenceLanding/components/BrandPage/components/Wallpapers/WALLPAPER_SET";
-import type { WallpaperCardProps } from "./WallpaperCard.types";
+import type { WallpaperCardProps } from "@ValenceLanding/components/BrandPage/components/Wallpapers/components/WallpaperCard/WallpaperCard.types";
 
 const LOGOS = [
   { id: "mark", label: "Mark" },

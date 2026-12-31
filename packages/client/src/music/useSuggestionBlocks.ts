@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
-import { useMusicPreferences } from "./useMusicPreferences";
+import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
 
 /**
  * The artists and genres this profile never wants suggested, and ways to add to them and take from

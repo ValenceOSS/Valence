@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveHomePreferences } from "./saveHomePreferences";
+import { saveHomePreferences } from "@ValenceClient/home/saveHomePreferences";
 
 const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: ["Animation"], leftOutSections: [] };
 

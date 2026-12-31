@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { DownloadClientFailure } from "./DownloadClientFailure";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 
 describe("DownloadClientFailure", () => {
   it("carries what kind of problem it is, where it is one there is help for", () => {

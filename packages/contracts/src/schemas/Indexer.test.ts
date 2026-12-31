@@ -4,7 +4,7 @@ import {
   IndexerDraftSchema,
   IndexerSchema,
   ReleaseSearchSchema,
-} from "./Indexer";
+} from "@ValenceContracts/schemas/Indexer";
 
 describe("IndexerDraftSchema", () => {
   it("fills in what somebody adding an indexer need not decide", () => {

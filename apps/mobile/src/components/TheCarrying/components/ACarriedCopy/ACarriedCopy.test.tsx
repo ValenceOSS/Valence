@@ -3,7 +3,7 @@ import { Text } from "react-native";
 import { useAnimatedRef } from "react-native-reanimated";
 import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
 import type { AFlight } from "@ValenceMobile/carrying/makeTheCarried.types";
-import { ACarriedCopy } from "./ACarriedCopy";
+import { ACarriedCopy } from "@ValenceMobile/components/TheCarrying/components/ACarriedCopy/ACarriedCopy";
 
 /**
  * Draws Valence's mark.

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { TitleLogo } from "./TitleLogo";
+import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
 
 describe("TitleLogo", () => {
   it("fades in once it has loaded, drawn as the catalogue gives it", () => {

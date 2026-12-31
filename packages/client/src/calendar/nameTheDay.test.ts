@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameTheDay } from "./nameTheDay";
+import { nameTheDay } from "@ValenceClient/calendar/nameTheDay";
 
 describe("nameTheDay", () => {
   it("calls today and tomorrow by name", () => {

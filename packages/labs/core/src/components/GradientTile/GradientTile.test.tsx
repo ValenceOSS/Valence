@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { GradientTile } from "./GradientTile";
+import { GradientTile } from "@ValenceLabs/core/components/GradientTile/GradientTile";
 
 describe("GradientTile", () => {
   it("offers each end of the gradient as a swatch of its colour", () => {

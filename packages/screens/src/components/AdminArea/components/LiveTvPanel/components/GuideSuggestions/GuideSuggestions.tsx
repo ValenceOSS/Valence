@@ -1,7 +1,7 @@
 import { Plus as PlusIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { t } from "@ValenceI18n/t";
-import type { GuideSuggestionsProps } from "./GuideSuggestions.types";
+import type { GuideSuggestionsProps } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/GuideSuggestions/GuideSuggestions.types";
 
 const SUGGESTED = [
   {

@@ -2,7 +2,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { MediaDetailDialog } from "./MediaDetailDialog";
+import { MediaDetailDialog } from "@ValenceScreens/components/MediaDetailDialog/MediaDetailDialog";
 import type { ReactNode } from "react";
 import type { MediaDetail, MediaSummary } from "@ValenceContracts/schemas/Library";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";

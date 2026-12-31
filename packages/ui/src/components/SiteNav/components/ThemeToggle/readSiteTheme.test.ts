@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readSiteTheme } from "./readSiteTheme";
+import { readSiteTheme } from "@ValenceUI/readSiteTheme";
 
 const prefers = (isLight: boolean) => {
   vi.stubGlobal("matchMedia", () => ({

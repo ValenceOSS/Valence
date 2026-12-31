@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sortNameFor } from "./sortNameFor";
+import { sortNameFor } from "@ValenceServer/music/sortNameFor";
 
 describe("sortNameFor", () => {
   it("files a band under its name rather than its article", () => {

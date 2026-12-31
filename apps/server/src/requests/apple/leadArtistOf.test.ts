@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leadArtistOf } from "./leadArtistOf";
+import { leadArtistOf } from "@ValenceServer/requests/apple/leadArtistOf";
 
 describe("leadArtistOf", () => {
   it("keeps the lead artist of a credit that names others with them", () => {

@@ -1,8 +1,8 @@
 import { z } from "zod";
 import type { EditorsShelf } from "@ValenceContracts/schemas/MusicEditors";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import { appleImageAt } from "./appleImageAt";
-import { appleShelvesIn } from "./appleShelvesIn";
+import { appleImageAt } from "@ValenceServer/music/web/apple/appleImageAt";
+import { appleShelvesIn } from "@ValenceServer/music/web/apple/appleShelvesIn";
 import { chartOf } from "@ValenceServer/music/editors/chartOf";
 
 const FEWEST = 4;

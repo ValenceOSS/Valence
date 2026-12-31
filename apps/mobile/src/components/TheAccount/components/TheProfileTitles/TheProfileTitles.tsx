@@ -20,7 +20,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { ATitlePoster } from "@ValenceMobile/components/TheAccount/components/TheProfileTitles/components/ATitlePoster/ATitlePoster";
 import { useOwnersPinFirst } from "@ValenceMobile/components/TheAccount/useOwnersPinFirst";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheProfileTitlesProps } from "./TheProfileTitles.types";
+import type { TheProfileTitlesProps } from "@ValenceMobile/components/TheAccount/components/TheProfileTitles/TheProfileTitles.types";
 import { t } from "@ValenceI18n/t";
 
 const SEARCH_SETTLES_MS = 250;

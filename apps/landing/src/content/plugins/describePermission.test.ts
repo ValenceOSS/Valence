@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describePermission } from "./describePermission";
+import { describePermission } from "@ValenceLanding/content/plugins/describePermission";
 
 describe("describePermission", () => {
   it("says each permission in plain words", () => {

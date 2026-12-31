@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarDateOf } from "./calendarDateOf";
+import { calendarDateOf } from "@ValenceServer/requests/musicBrainz/calendarDateOf";
 
 describe("calendarDateOf", () => {
   it("reads a whole date, a month or a year as a day", () => {

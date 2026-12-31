@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { makeMutable } from "react-native-reanimated";
 import { Lock } from "@keyline-icons/react-native/fill";
 import { CARRIED_SCALE } from "@ValenceMobile/carrying/CARRIED_SCALE";
-import { AFaceMark } from "./AFaceMark";
+import { AFaceMark } from "@ValenceMobile/components/AFaceMarks/components/AFaceMark/AFaceMark";
 
 const STILL = { transform: [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }] };
 

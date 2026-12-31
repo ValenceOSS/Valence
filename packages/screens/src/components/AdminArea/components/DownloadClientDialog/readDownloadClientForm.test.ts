@@ -5,8 +5,8 @@ import {
   choosingPluginClient,
   formFor,
   keyOfPluginClient,
-} from "./readDownloadClientForm";
-import type { OfferedClient } from "./readDownloadClientForm";
+} from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/readDownloadClientForm";
+import type { OfferedClient } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/readDownloadClientForm";
 import type { DownloadClient } from "@ValenceContracts/schemas/DownloadClient";
 
 const KEPT: DownloadClient = {

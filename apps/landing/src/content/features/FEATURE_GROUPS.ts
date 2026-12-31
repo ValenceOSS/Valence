@@ -1,4 +1,4 @@
-import type { FeatureGroup } from "./FeatureGroup";
+import type { FeatureGroup } from "@ValenceLanding/content/features/FeatureGroup";
 
 const FEATURE_GROUPS: readonly FeatureGroup[] = [
   {

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { inviteAccount } from "@ValenceClient/admin/fetchAccounts";
 import { emailSetupLink } from "@ValenceClient/admin/emailSetupLink";
 import { AccountSchema } from "@ValenceContracts/schemas/Account";
-import { AddAccountDialog } from "./AddAccountDialog";
+import { AddAccountDialog } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AddAccountDialog/AddAccountDialog";
 
 vi.mock("@ValenceClient/admin/fetchAccounts", () => ({ inviteAccount: vi.fn() }));
 vi.mock("@ValenceClient/admin/emailSetupLink", () => ({ emailSetupLink: vi.fn() }));

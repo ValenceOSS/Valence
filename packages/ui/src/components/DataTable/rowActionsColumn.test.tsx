@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { DataTable } from "./DataTable";
-import { rowActionsColumn } from "./rowActionsColumn";
+import { DataTable } from "@ValenceUI/DataTable";
+import { rowActionsColumn } from "@ValenceUI/DataTable/rowActionsColumn";
 
 type Row = { id: string; name: string; isLocked: boolean };
 

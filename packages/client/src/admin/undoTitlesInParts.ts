@@ -1,5 +1,5 @@
 import { BULK_TITLES_AT_ONCE } from "@ValenceContracts/schemas/BulkTitleEdit";
-import { undoTitlesTogether } from "./undoTitlesTogether";
+import { undoTitlesTogether } from "@ValenceClient/admin/undoTitlesTogether";
 import type { BulkTarget } from "@ValenceContracts/schemas/BulkTitleEdit";
 
 /**

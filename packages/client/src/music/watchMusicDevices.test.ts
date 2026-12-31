@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { watchMusicDevices } from "./watchMusicDevices";
+import { watchMusicDevices } from "@ValenceClient/music/watchMusicDevices";
 import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 import type { RealtimeEvent, RealtimeTopic } from "@ValenceContracts/schemas/Realtime";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";

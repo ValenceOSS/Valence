@@ -24,11 +24,11 @@ import {
   TRICKPLAY_TILE_WIDTH,
   TRICKPLAY_COLUMNS,
   TRICKPLAY_ROWS,
-} from "./PlaybackService";
+} from "@ValenceServer/playback/PlaybackService";
 import { VideoRangeSchema } from "@ValenceContracts/schemas/MediaItem";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
-import type { PlaybackService } from "./PlaybackService";
+import type { PlaybackService } from "@ValenceServer/playback/PlaybackService";
 import type {
   Placement,
   Transcoder,

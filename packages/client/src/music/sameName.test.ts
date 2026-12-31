@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sameName } from "./sameName";
+import { sameName } from "@ValenceClient/music/sameName";
 
 describe("sameName", () => {
   it("matches a name however it was typed", () => {

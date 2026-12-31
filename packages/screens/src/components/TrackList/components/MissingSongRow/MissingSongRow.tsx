@@ -16,7 +16,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { trackRowColumns } from "@ValenceScreens/components/TrackList/trackRowColumns";
 import { SONG_SEPARATOR } from "@ValenceScreens/components/TrackList/SONG_SEPARATOR";
-import type { MissingSongRowProps } from "./MissingSongRow.types";
+import type { MissingSongRowProps } from "@ValenceScreens/components/TrackList/components/MissingSongRow/MissingSongRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,8 +1,8 @@
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { aManifest } from "@ValenceSDK/testing/aManifest";
-import { PACKAGE_LIMITS } from "./PACKAGE_LIMITS";
-import { readPluginPackage } from "./readPluginPackage";
+import { PACKAGE_LIMITS } from "@ValenceSDK/package/PACKAGE_LIMITS";
+import { readPluginPackage } from "@ValenceSDK/package/readPluginPackage";
 
 describe("readPluginPackage", () => {
   it("refuses a file larger than a plugin may be", () => {

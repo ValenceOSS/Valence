@@ -2,12 +2,12 @@ import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { nameKey } from "@ValenceServer/music/nameKey";
-import { findAppleAlbumCoverUrl } from "./findAppleAlbumCoverUrl";
-import { findReleaseCoversByBarcode } from "./findReleaseCoversByBarcode";
+import { findAppleAlbumCoverUrl } from "@ValenceServer/music/web/findAppleAlbumCoverUrl";
+import { findReleaseCoversByBarcode } from "@ValenceServer/music/web/findReleaseCoversByBarcode";
 import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
-import { findAppleArtistPictureUrl } from "./findAppleArtistPictureUrl";
-import { findDeezerArtistPictureUrl } from "./findDeezerArtistPictureUrl";
-import type { MusicWeb } from "./createMusicWeb";
+import { findAppleArtistPictureUrl } from "@ValenceServer/music/web/findAppleArtistPictureUrl";
+import { findDeezerArtistPictureUrl } from "@ValenceServer/music/web/findDeezerArtistPictureUrl";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 const LISTS_WAITED_FOR_MS = 5000;

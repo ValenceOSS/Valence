@@ -11,8 +11,8 @@ import {
 } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
-import { createDatabaseMusicStore } from "./createDatabaseMusicStore";
-import { mergeArtists } from "./mergeArtists";
+import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
+import { mergeArtists } from "@ValenceServer/music/mergeArtists";
 
 const STARTING_POSTGRES_MS = 60_000;
 

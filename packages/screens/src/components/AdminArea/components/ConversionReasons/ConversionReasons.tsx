@@ -3,7 +3,7 @@ import { BarList } from "@ValenceScreens/components/BarList/BarList";
 import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
 import { REASON_NAMES } from "@ValenceScreens/admin/REASON_NAMES";
 import { t } from "@ValenceI18n/t";
-import type { ConversionReasonsProps } from "./ConversionReasons.types";
+import type { ConversionReasonsProps } from "@ValenceScreens/components/AdminArea/components/ConversionReasons/ConversionReasons.types";
 
 /**
  * Why the server had to convert plays rather than send the file as it lies, most common first. The

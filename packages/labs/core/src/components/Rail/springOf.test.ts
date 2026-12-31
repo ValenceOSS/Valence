@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { springOf } from "./springOf";
+import { springOf } from "@ValenceLabs/core/components/Rail/springOf";
 
 describe("springOf", () => {
   it("writes a curve that starts at rest and ends at its place", () => {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PlaylistImportSourceSchema } from "./PlaylistImportSource";
+import { PlaylistImportSourceSchema } from "@ValenceContracts/schemas/PlaylistImportSource";
 
 const ImportPlaylistSchema = z.object({
   name: z.string().trim().min(1).max(100).optional(),

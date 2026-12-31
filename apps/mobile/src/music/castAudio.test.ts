@@ -4,9 +4,9 @@ import { castTrackAddressOf } from "@ValenceClient/music/castTrackAddressOf";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aFakeCastClient } from "@ValenceMobile/testing/aFakeCastClient";
-import { castAudio } from "./castAudio";
+import { castAudio } from "@ValenceMobile/music/castAudio";
 import type { AudioLike } from "@ValenceClient/music/createMusicPlayer";
-import type { CastAudioOptions, CastClient } from "./castAudio.types";
+import type { CastAudioOptions, CastClient } from "@ValenceMobile/music/castAudio.types";
 
 jest.mock("@ValenceClient/music/castTrackAddressOf", () => ({
   castTrackAddressOf: jest.fn((trackId: string) => Promise.resolve(`/api/music/cast/${trackId}`)),

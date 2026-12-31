@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ICON_NAMES } from "./ICON_NAMES";
+import { ICON_NAMES } from "@ValenceSDK/surface/ICON_NAMES";
 
 const IconNameSchema = z.enum(ICON_NAMES);
 

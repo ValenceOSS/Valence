@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAudio } from "./describeAudio";
+import { describeAudio } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeAudio";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 
 describe("describeAudio", () => {

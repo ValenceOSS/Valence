@@ -2,7 +2,7 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { About } from "@ValenceContracts/schemas/About";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { useCanResetPassword } from "./useCanResetPassword";
+import { useCanResetPassword } from "@ValenceClient/about/useCanResetPassword";
 
 const fetchServerBuildInfo = vi.fn<() => Promise<About>>();
 

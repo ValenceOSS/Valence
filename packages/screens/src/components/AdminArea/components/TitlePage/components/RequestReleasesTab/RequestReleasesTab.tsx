@@ -13,8 +13,8 @@ import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { pickMediaRelease } from "@ValenceClient/requests/fetchMediaRequests";
 import { ReleasePickTable } from "@ValenceScreens/components/AdminArea/components/ReleasePickTable/ReleasePickTable";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
-import type { RequestReleasesTabProps } from "./RequestReleasesTab.types";
-import { leaveOutTheUnnamed } from "./leaveOutTheUnnamed";
+import type { RequestReleasesTabProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/RequestReleasesTab.types";
+import { leaveOutTheUnnamed } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/leaveOutTheUnnamed";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
-import { thePhonesProfile } from "./thePhonesProfile";
+import { thePhonesProfile } from "@ValenceMobile/playback/thePhonesProfile";
 
 describe("thePhonesProfile", () => {
   it("is a profile the server will accept", () => {

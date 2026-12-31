@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { devCommitOf } from "./devCommitOf";
+import { devCommitOf } from "@ValenceServer/updates/devCommitOf";
 
 describe("devCommitOf", () => {
   it("reads the commit a development build was made from", () => {

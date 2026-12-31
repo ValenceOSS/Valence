@@ -1,5 +1,5 @@
 import type { MySqlColumn, MySqlInsertValue, MySqlTable } from "drizzle-orm/mysql-core";
-import type { AnyDatabase } from "./AnyDatabase";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 /**
  * Writes one row whose `auto_increment` id the database numbers itself, and hands back the number

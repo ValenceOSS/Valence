@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { placeAt } from "@ValenceLabs/core/testing/placeAt";
-import { pointFrames } from "./pointFrames";
+import { pointFrames } from "@ValenceLabs/core/animations/pointFrames";
 
 describe("pointFrames", () => {
   it("grows from the point to the whole popup", () => {

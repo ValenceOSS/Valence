@@ -13,7 +13,7 @@ import { describeStreamOffer } from "@ValenceClient/streams/describeStreamOffer"
 import { groupStreamOffers } from "@ValenceClient/streams/groupStreamOffers";
 import type { StreamGroupId } from "@ValenceClient/streams/groupStreamOffers";
 import { t } from "@ValenceI18n/t";
-import type { ChooseSourceDialogProps } from "./ChooseSourceDialog.types";
+import type { ChooseSourceDialogProps } from "@ValenceScreens/components/ChooseSourceDialog/ChooseSourceDialog.types";
 
 const MOST_PER_GROUP = 8;
 

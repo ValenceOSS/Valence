@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { theDesktopsStore } from "./theDesktopsStore";
+import { theDesktopsStore } from "@ValenceDesktop/platform/theDesktopsStore";
 
 const onDisk = new Map<string, string>();
 

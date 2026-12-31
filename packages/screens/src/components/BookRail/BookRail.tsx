@@ -7,7 +7,7 @@ import { bookQueries } from "@ValenceClient/query/bookQueries";
 import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
 import { SeriesDialog } from "@ValenceScreens/components/SeriesDialog/SeriesDialog";
 import type { BookSeries } from "@ValenceClient/books/gatherSeries";
-import type { BookRailProps } from "./BookRail.types";
+import type { BookRailProps } from "@ValenceScreens/components/BookRail/BookRail.types";
 import { t } from "@ValenceI18n/t";
 
 const WAITING = 6;

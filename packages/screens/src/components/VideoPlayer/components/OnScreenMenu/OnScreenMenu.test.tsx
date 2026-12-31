@@ -4,7 +4,7 @@ import { aPersonOnScreen } from "@ValenceClient/testing/aPersonOnScreen";
 import { describe, expect, it, vi } from "vitest";
 import { aSongOnScreen } from "@ValenceClient/testing/aSongOnScreen";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { OnScreenMenu } from "./OnScreenMenu";
+import { OnScreenMenu } from "@ValenceScreens/components/VideoPlayer/components/OnScreenMenu/OnScreenMenu";
 
 vi.mock("@ValenceClient/music/useMyPlaylists", () => ({
   useMyPlaylists: () => ({ mine: [], changed: vi.fn() }),

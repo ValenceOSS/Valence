@@ -1,6 +1,6 @@
-import { draftOfRule } from "./draftOfRule";
+import { draftOfRule } from "@ValenceClient/smart/draftOfRule";
 import type { SongRules } from "@ValenceContracts/schemas/SmartRules";
-import type { SmartDraft } from "./SmartDraft";
+import type { SmartDraft } from "@ValenceClient/smart/SmartDraft";
 
 /**
  * A smart playlist's rules as the rule editor holds them, or a new playlist's to start from: fifty

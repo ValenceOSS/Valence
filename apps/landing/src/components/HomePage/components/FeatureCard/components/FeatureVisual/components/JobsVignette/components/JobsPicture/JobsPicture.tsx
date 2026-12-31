@@ -6,7 +6,7 @@ import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/Fe
 import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
 import { t } from "@ValenceI18n/t";
 import { toMessage } from "@ValenceI18n/toMessage";
-import type { JobsPictureProps } from "./JobsPicture.types";
+import type { JobsPictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/JobsVignette/components/JobsPicture/JobsPicture.types";
 
 const MINUTE = 60_000;
 

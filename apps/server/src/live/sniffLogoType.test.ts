@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sniffLogoType } from "./sniffLogoType";
+import { sniffLogoType } from "@ValenceServer/live/sniffLogoType";
 
 const text = (value: string) => new TextEncoder().encode(value);
 

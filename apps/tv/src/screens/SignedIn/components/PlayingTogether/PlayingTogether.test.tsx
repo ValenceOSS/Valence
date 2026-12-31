@@ -7,7 +7,7 @@ import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
 import { WAIT_FOR_THE_ROOM_MS } from "@ValenceClient/party/whereToBegin";
 import { Player } from "@ValenceTv/screens/Player/Player";
-import { PlayingTogether } from "./PlayingTogether";
+import { PlayingTogether } from "@ValenceTv/screens/SignedIn/components/PlayingTogether/PlayingTogether";
 
 jest.mock("@ValenceTv/screens/Player/Player", () => ({ Player: jest.fn(() => null) }));
 

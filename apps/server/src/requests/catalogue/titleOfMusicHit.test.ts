@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titleOfMusicHit } from "./titleOfMusicHit";
+import { titleOfMusicHit } from "@ValenceServer/requests/catalogue/titleOfMusicHit";
 
 describe("titleOfMusicHit", () => {
   it("shows an album under its artist, and an artist under what tells them apart", () => {

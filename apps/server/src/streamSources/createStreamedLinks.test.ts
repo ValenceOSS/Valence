@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { ResolveAnswer } from "@ValenceSDK/sources/ResolveAnswerSchema";
-import { StreamRefusal } from "./StreamRefusal";
-import { createStreamedLinks } from "./createStreamedLinks";
+import { StreamRefusal } from "@ValenceServer/streamSources/StreamRefusal";
+import { createStreamedLinks } from "@ValenceServer/streamSources/createStreamedLinks";
 
 const TITLE = {
   kind: "film",

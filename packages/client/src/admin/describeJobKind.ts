@@ -1,4 +1,4 @@
-import { describeWords } from "./describeWords";
+import { describeWords } from "@ValenceClient/admin/describeWords";
 import { t } from "@ValenceI18n/t";
 
 const SCHEDULED = ".scheduled";

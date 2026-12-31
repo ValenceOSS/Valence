@@ -5,7 +5,7 @@ import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { MusicBackdrop } from "@ValenceScreens/components/MusicBackdrop/MusicBackdrop";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
-import type { MusicHeaderProps } from "./MusicHeader.types";
+import type { MusicHeaderProps } from "@ValenceScreens/components/MusicHeader/MusicHeader.types";
 
 const SQUARES_ON_ARTWORK = [
   "[&_:is(button,label):not([data-music-play],[data-music-play]_*)]:flex [&_:is(button,label):not([data-music-play],[data-music-play]_*)]:size-[3.25rem]",

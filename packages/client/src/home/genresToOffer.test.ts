@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { genresToOffer } from "./genresToOffer";
+import { genresToOffer } from "@ValenceClient/home/genresToOffer";
 
 describe("genresToOffer", () => {
   it("offers every genre held, and one kept off that is held no longer, each once and in order", () => {

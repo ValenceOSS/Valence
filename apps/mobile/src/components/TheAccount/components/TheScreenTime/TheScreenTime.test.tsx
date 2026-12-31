@@ -10,7 +10,7 @@ import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenuChoices } from "@ValenceMobile/testing/theMenuChoices";
 import { t } from "@ValenceI18n/t";
-import { TheScreenTime } from "./TheScreenTime";
+import { TheScreenTime } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/TheScreenTime";
 
 jest.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: jest.fn() }));
 

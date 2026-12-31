@@ -1,6 +1,6 @@
 import { renderHook, act } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useRoomBeside } from "./useRoomBeside";
+import { useRoomBeside } from "@ValenceUI/useRoomBeside";
 
 type Listener = () => void;
 

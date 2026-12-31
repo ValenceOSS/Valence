@@ -1,8 +1,8 @@
 import { Separator as BaseSeparator } from "@base-ui/react/separator";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { SeparatorProps } from "./Separator.types";
-import { separatorLineStyles } from "./separatorLineStyles";
-import { separatorStyles } from "./separatorStyles";
+import type { SeparatorProps } from "@ValenceLabs/core/components/Separator/Separator.types";
+import { separatorLineStyles } from "@ValenceLabs/core/components/Separator/separatorLineStyles";
+import { separatorStyles } from "@ValenceLabs/core/components/Separator/separatorStyles";
 
 /** A hairline between things that belong apart: across a menu, a list or a page, or upright between tools in a bar, with a word such as "or" set into its middle when it is given one. */
 const Separator = ({

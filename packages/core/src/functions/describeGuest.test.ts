@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeGuest } from "./describeGuest";
+import { describeGuest } from "@ValenceCore/functions/describeGuest";
 
 describe("describeGuest", () => {
   it("names a guest after whoever let them in", () => {

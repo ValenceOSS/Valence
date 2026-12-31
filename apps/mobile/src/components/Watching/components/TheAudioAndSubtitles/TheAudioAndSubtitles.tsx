@@ -7,7 +7,7 @@ import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APla
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { SUBTITLE_STEP_SECONDS } from "@ValenceClient/playback/SUBTITLE_STEP_SECONDS";
 import { describeSubtitleOffset } from "@ValenceClient/playback/describeSubtitleOffset";
-import type { TheAudioAndSubtitlesProps } from "./TheAudioAndSubtitles.types";
+import type { TheAudioAndSubtitlesProps } from "@ValenceMobile/components/Watching/components/TheAudioAndSubtitles/TheAudioAndSubtitles.types";
 import { t } from "@ValenceI18n/t";
 
 const FURTHEST = 1.5;

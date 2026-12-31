@@ -5,7 +5,7 @@ import { RowFoldButton } from "@ValenceScreens/components/AdminArea/components/R
 import { CODEC_NAMES } from "@ValenceCore/functions/renditionLabel";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { FileGroupProps } from "./FileGroup.types";
+import type { FileGroupProps } from "@ValenceScreens/components/ReencodeDialog/components/FileGroup/FileGroup.types";
 import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
 import { t } from "@ValenceI18n/t";
 

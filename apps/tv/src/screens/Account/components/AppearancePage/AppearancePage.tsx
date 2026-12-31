@@ -13,7 +13,7 @@ import { lineFor } from "@ValenceTv/theme/lineFor";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { AppearancePageProps } from "./AppearancePage.types";
+import type { AppearancePageProps } from "@ValenceTv/screens/Account/components/AppearancePage/AppearancePage.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

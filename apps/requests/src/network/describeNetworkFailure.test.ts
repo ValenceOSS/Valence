@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeNetworkFailure } from "./describeNetworkFailure";
+import { describeNetworkFailure } from "@ValenceRequests/network/describeNetworkFailure";
 
 describe("describeNetworkFailure", () => {
   it("says what was thrown, by its name and words", () => {

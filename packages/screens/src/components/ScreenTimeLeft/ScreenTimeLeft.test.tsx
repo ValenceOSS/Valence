@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
-import { ScreenTimeLeft } from "./ScreenTimeLeft";
+import { ScreenTimeLeft } from "@ValenceScreens/components/ScreenTimeLeft/ScreenTimeLeft";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

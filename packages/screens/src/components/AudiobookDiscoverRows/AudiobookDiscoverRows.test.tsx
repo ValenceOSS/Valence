@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { fetchAudiobookDiscovery } from "@ValenceClient/books/fetchAudiobookDiscovery";
-import { AudiobookDiscoverRows } from "./AudiobookDiscoverRows";
+import { AudiobookDiscoverRows } from "@ValenceScreens/components/AudiobookDiscoverRows/AudiobookDiscoverRows";
 import type { AudiobookShelf } from "@ValenceContracts/schemas/AudiobookDiscovery";
 
 vi.mock("@ValenceClient/books/fetchAudiobookDiscovery", () => ({

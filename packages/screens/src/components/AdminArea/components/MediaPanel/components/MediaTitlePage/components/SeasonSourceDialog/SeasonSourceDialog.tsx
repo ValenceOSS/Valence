@@ -27,7 +27,7 @@ import { nameOfCatalogueShow } from "@ValenceScreens/admin/nameOfCatalogueShow";
 import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
 import type { ChooseSeasonSource } from "@ValenceContracts/schemas/SeasonSource";
 import type { TitleCandidates } from "@ValenceContracts/schemas/TitleList";
-import type { SeasonSourceDialogProps } from "./SeasonSourceDialog.types";
+import type { SeasonSourceDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SeasonSourceDialog/SeasonSourceDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

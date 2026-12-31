@@ -1,6 +1,6 @@
 import { render, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TickMeter } from "./TickMeter";
+import { TickMeter } from "@ValenceUI/TickMeter";
 
 /**
  * Counts the lit ticks in a drawn meter.

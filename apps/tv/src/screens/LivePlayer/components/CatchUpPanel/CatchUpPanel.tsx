@@ -9,7 +9,7 @@ import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
 import { t } from "@ValenceI18n/t";
-import type { CatchUpPanelProps } from "./CatchUpPanel.types";
+import type { CatchUpPanelProps } from "@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel.types";
 
 /**
  * The channel's earlier programmes that can still be caught up on, down the right of the picture:

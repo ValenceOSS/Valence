@@ -13,7 +13,7 @@ import { createMemoryWatchProgressService } from "@ValenceServer/progress/create
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import { LibrarySchema, MediaDetailSchema } from "@ValenceContracts/schemas/Library";
-import { uuidOfJellyfinId } from "./uuidOfJellyfinId";
+import { uuidOfJellyfinId } from "@ValenceServer/jellyfin/uuidOfJellyfinId";
 
 const BASE = "http://localhost:8420";
 

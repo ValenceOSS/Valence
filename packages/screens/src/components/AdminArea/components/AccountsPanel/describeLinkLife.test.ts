@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeLinkLife } from "./describeLinkLife";
+import { describeLinkLife } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/describeLinkLife";
 
 const NOW = Date.UTC(2026, 9, 2);
 

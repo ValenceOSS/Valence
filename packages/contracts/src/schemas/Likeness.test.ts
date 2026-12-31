@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LikeThisSchema } from "./Likeness";
+import { LikeThisSchema } from "@ValenceContracts/schemas/Likeness";
 
 const MATRIX = {
   id: "6f1c2a1e-6c7b-4f0e-9a51-0d5f8e3a9b10",

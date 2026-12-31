@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readAudibleSimilar } from "./readAudibleSimilar";
+import { readAudibleSimilar } from "@ValenceServer/books/discover/readAudibleSimilar";
 
 const US = { host: "api.audible.com", language: "english" };
 

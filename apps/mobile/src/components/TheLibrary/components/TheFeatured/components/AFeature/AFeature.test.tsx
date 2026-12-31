@@ -7,7 +7,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { MediaDetailSchema } from "@ValenceContracts/schemas/Library";
 import { aTitle } from "@ValenceMobile/testing/aTitle";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AFeature } from "./AFeature";
+import { AFeature } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature";
 
 jest.mock("@ValenceClient/library/fetchLibrary");
 

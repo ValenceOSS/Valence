@@ -1,5 +1,5 @@
-import { PLURAL_FORM } from "./PLURAL_FORM";
-import type { Words } from "./Words";
+import { PLURAL_FORM } from "@ValenceI18n/PLURAL_FORM";
+import type { Words } from "@ValenceI18n/Words";
 
 /**
  * Brings a translation into step with the English: the English keys in the English order, each

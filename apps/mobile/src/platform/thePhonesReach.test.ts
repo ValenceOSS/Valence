@@ -1,4 +1,4 @@
-import { thePhonesReach } from "./thePhonesReach";
+import { thePhonesReach } from "@ValenceMobile/platform/thePhonesReach";
 
 describe("thePhonesReach", () => {
   it("lets go of the listener it took", () => {

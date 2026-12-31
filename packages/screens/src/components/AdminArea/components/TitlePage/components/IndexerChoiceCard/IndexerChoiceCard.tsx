@@ -1,6 +1,6 @@
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { AskerPicker } from "@ValenceScreens/components/AdminArea/components/AskerPicker/AskerPicker";
-import type { IndexerChoiceCardProps } from "./IndexerChoiceCard.types";
+import type { IndexerChoiceCardProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/IndexerChoiceCard/IndexerChoiceCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { claimSound, forgetSoundClaims } from "./soundOwner";
+import { claimSound, forgetSoundClaims } from "@ValenceScreens/playback/soundOwner";
 
 afterEach(() => {
   forgetSoundClaims();

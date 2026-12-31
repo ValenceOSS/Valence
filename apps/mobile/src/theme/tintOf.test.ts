@@ -1,4 +1,4 @@
-import { tintOf } from "./tintOf";
+import { tintOf } from "@ValenceMobile/theme/tintOf";
 
 describe("tintOf", () => {
   it("takes the most vivid light and darkens it to sit words on", () => {

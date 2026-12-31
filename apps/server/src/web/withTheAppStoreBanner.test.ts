@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withTheAppStoreBanner } from "./withTheAppStoreBanner";
+import { withTheAppStoreBanner } from "@ValenceServer/web/withTheAppStoreBanner";
 
 const PAGE = "<html><head><title>Valence</title></head><body></body></html>";
 

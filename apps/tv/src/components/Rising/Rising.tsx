@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Animated } from "react-native";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
-import type { RisingProps } from "./Rising.types";
+import type { RisingProps } from "@ValenceTv/components/Rising/Rising.types";
 
 const RISES_BY = 18;
 

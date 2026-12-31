@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planTranscoderDev } from "./planTranscoderDev";
+import { planTranscoderDev } from "@ValenceTranscoder/dev/planTranscoderDev";
 
 describe("planTranscoderDev", () => {
   it("starts the media service on the socket the server dials", () => {

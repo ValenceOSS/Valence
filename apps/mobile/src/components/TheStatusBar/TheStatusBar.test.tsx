@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
 import { useTheme } from "@ValenceClient/shell/useTheme";
-import { TheStatusBar } from "./TheStatusBar";
+import { TheStatusBar } from "@ValenceMobile/components/TheStatusBar/TheStatusBar";
 
 const drawnStyles: string[] = [];
 

@@ -1,6 +1,6 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import webPush from "web-push";
-import type { PushEndpoint } from "./NotificationStore";
+import type { PushEndpoint } from "@ValenceServer/notifications/NotificationStore";
 
 const { sendNotification, setVapidDetails } = webPush;
 

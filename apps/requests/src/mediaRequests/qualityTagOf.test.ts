@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
-import { qualityTagOf } from "./qualityTagOf";
+import { qualityTagOf } from "@ValenceRequests/mediaRequests/qualityTagOf";
 
 describe("qualityTagOf", () => {
   it("says the resolution, the source, the codec and the audio", () => {

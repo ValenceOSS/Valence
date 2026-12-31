@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
 import { pickFromAMenu } from "@ValenceMobile/testing/pickFromAMenu";
-import { AWhoAskedMenu } from "./AWhoAskedMenu";
+import { AWhoAskedMenu } from "@ValenceMobile/components/TheRequests/components/AWhoAskedMenu/AWhoAskedMenu";
 
 const PEOPLE = [
   ["ash", { name: "Ash", face: "/api/profiles/ash/photo" }],

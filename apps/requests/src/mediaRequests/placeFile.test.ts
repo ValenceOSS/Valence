@@ -12,8 +12,8 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { placeFile } from "./placeFile";
-import { placing } from "./placing";
+import { placeFile } from "@ValenceRequests/mediaRequests/placeFile";
+import { placing } from "@ValenceRequests/mediaRequests/placing";
 import type { FilingProgress } from "@ValenceContracts/schemas/DownloadQueue";
 
 /**

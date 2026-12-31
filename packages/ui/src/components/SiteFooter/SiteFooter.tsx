@@ -11,7 +11,7 @@ import { StackingMark } from "@ValenceUI/StackingMark";
 import { thePageScroller } from "@ValenceUI/thePageScroller";
 import { FOOTER_GROUPS } from "@ValenceUI/SiteFooter/FOOTER_GROUPS";
 import { NavLink } from "@ValenceUI/SiteNav/NavLink";
-import type { FooterLink, SiteFooterProps } from "./SiteFooter.types";
+import type { FooterLink, SiteFooterProps } from "@ValenceUI/SiteFooter.types";
 
 const LINK =
   "text-[0.9375rem] font-normal text-text/60 no-underline transition-colors duration-[var(--duration-fast)] hover:text-text focus-visible:focus-ring";

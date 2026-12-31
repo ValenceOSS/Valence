@@ -7,7 +7,7 @@ import { turnOfPageSwipe } from "@ValenceCore/functions/turnOfPageSwipe";
 import { isCurlPull } from "@ValenceCore/functions/isCurlPull";
 import { usePageDrag } from "@ValenceScreens/components/SpreadStage/usePageDrag";
 import type { CurlHold, CurlLeaf } from "@ValenceCore/functions/pageCurl.types";
-import type { SpreadStageProps } from "./SpreadStage.types";
+import type { SpreadStageProps } from "@ValenceScreens/components/SpreadStage/SpreadStage.types";
 
 const TURN_SECONDS = PAGE_TURN.curls.ms / 1000;
 

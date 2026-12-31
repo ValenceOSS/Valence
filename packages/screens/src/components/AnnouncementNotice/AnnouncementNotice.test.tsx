@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AnnouncementNotice } from "./AnnouncementNotice";
+import { AnnouncementNotice } from "@ValenceScreens/components/AnnouncementNotice/AnnouncementNotice";
 
 describe("AnnouncementNotice", () => {
   it("offers to put it away only where it can be", async () => {

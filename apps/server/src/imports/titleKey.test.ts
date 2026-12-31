@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titleKey } from "./titleKey";
+import { titleKey } from "@ValenceServer/imports/titleKey";
 
 describe("titleKey", () => {
   it("compares titles without case, accents, punctuation or a leading article", () => {

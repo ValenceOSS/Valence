@@ -1,5 +1,5 @@
 import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
-import type { AccelerationNoteProps } from "./AccelerationNote.types";
+import type { AccelerationNoteProps } from "@ValenceScreens/components/AdminPage/components/AccelerationNote/AccelerationNote.types";
 
 /**
  * How the server converts video, in a word, with the longer explanation and the FFmpeg it runs on

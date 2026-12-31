@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { summaryOf } from "./summaryOf";
+import { summaryOf } from "@ValenceServer/plugins/service/summaryOf";
 
 const MANIFEST = PluginManifestSchema.parse({
   manifestVersion: 2,

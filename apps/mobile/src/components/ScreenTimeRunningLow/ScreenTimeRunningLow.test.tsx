@@ -1,6 +1,6 @@
 import { AccessibilityInfo } from "react-native";
 import { act, render } from "@testing-library/react-native";
-import { ScreenTimeRunningLow } from "./ScreenTimeRunningLow";
+import { ScreenTimeRunningLow } from "@ValenceMobile/components/ScreenTimeRunningLow/ScreenTimeRunningLow";
 
 afterEach(() => {
   jest.useRealTimers();

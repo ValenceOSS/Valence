@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import { ringAround } from "./ringAround";
+import { ringAround } from "@ValenceNative/pictures/ringAround";
 
 describe("ringAround", () => {
   it("never draws the band thinner than two points on a small face", () => {

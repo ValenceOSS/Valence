@@ -22,7 +22,7 @@ import { DiscoverResults } from "@ValenceTv/screens/Search/components/DiscoverRe
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MusicItem } from "@ValenceTv/music/MusicItem";
-import type { SearchProps } from "./Search.types";
+import type { SearchProps } from "@ValenceTv/screens/Search/Search.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

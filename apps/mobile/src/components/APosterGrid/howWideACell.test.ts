@@ -1,4 +1,4 @@
-import { howWideACell } from "./howWideACell";
+import { howWideACell } from "@ValenceMobile/components/APosterGrid/howWideACell";
 
 const GAP = 18;
 

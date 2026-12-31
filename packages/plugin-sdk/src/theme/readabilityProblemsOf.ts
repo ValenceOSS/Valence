@@ -1,5 +1,5 @@
-import { contrastRatio } from "./contrastRatio";
-import type { ThemeTokens } from "./ThemeTokensSchema";
+import { contrastRatio } from "@ValenceSDK/theme/contrastRatio";
+import type { ThemeTokens } from "@ValenceSDK/theme/ThemeTokensSchema";
 
 const PAIRS = [
   ["text", "surface", 4.5],

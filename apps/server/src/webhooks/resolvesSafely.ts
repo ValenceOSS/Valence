@@ -1,5 +1,5 @@
 import { lookup } from "node:dns/promises";
-import { isSafeWebhookUrl } from "./isSafeWebhookUrl";
+import { isSafeWebhookUrl } from "@ValenceServer/webhooks/isSafeWebhookUrl";
 
 type Resolve = (hostname: string) => Promise<readonly { address: string }[]>;
 

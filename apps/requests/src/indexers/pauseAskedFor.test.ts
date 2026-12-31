@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pauseAskedFor } from "./pauseAskedFor";
+import { pauseAskedFor } from "@ValenceRequests/indexers/pauseAskedFor";
 
 const NOW = Date.parse("2026-12-24T12:00:00.000Z");
 

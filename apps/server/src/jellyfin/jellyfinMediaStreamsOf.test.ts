@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinMediaStreamsOf } from "./jellyfinMediaStreamsOf";
-import { aJellyfinDetail } from "./testing/aJellyfinDetail";
-import { aJellyfinFilm } from "./testing/aJellyfinFilm";
+import { jellyfinMediaStreamsOf } from "@ValenceServer/jellyfin/jellyfinMediaStreamsOf";
+import { aJellyfinDetail } from "@ValenceServer/jellyfin/testing/aJellyfinDetail";
+import { aJellyfinFilm } from "@ValenceServer/jellyfin/testing/aJellyfinFilm";
 
 describe("jellyfinMediaStreamsOf", () => {
   it("numbers the picture nought and every other stream one past Valence’s", () => {

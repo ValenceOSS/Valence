@@ -9,7 +9,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
 import { CARD_ORIGINS } from "@ValenceMobile/components/ACardOrigins/CARD_ORIGINS";
-import { ACard } from "./ACard";
+import { ACard } from "@ValenceMobile/components/ACard/ACard";
 
 const mockAskedFor = jest.fn<undefined, [string]>();
 

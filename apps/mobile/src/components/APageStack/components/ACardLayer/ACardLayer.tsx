@@ -7,7 +7,7 @@ import { CARD_GOES_BACK } from "@ValenceMobile/components/APageStack/CARD_GOES_B
 import { CARD_SCROLL } from "@ValenceMobile/components/APageStack/CARD_SCROLL";
 import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
 import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
-import type { ACardLayerProps } from "./ACardLayer.types";
+import type { ACardLayerProps } from "@ValenceMobile/components/APageStack/components/ACardLayer/ACardLayer.types";
 
 const SWAPPED_SHIFT = 0.3;
 

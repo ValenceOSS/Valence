@@ -5,9 +5,9 @@ import {
   installPlatform,
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
-import { APP_ICON_KEY } from "./APP_ICON_KEY";
-import { chooseAppIcon } from "./chooseAppIcon";
-import { chosenAppIcon } from "./chosenAppIcon";
+import { APP_ICON_KEY } from "@ValenceClient/shell/APP_ICON_KEY";
+import { chooseAppIcon } from "@ValenceClient/shell/chooseAppIcon";
+import { chosenAppIcon } from "@ValenceClient/shell/chosenAppIcon";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

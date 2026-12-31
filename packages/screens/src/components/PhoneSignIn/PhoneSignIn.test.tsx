@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { signedInOnThisPage } from "@ValenceScreens/phone/signedInOnThisPage";
-import { PhoneSignIn } from "./PhoneSignIn";
+import { PhoneSignIn } from "@ValenceScreens/components/PhoneSignIn/PhoneSignIn";
 
 const handBackToThePhone = vi.hoisted(() => vi.fn());
 const fetchSession = vi.hoisted(() => vi.fn());

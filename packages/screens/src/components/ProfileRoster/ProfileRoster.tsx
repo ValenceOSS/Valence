@@ -16,7 +16,7 @@ import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGrou
 import { MOST_PROFILES } from "@ValenceContracts/constants/MOST_PROFILES";
 import { colourOfTheNextProfile } from "@ValenceContracts/functions/colourOfTheNextProfile";
 import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
-import type { ProfileRosterProps } from "./ProfileRoster.types";
+import type { ProfileRosterProps } from "@ValenceScreens/components/ProfileRoster/ProfileRoster.types";
 import { marksOf } from "@ValenceClient/profiles/marksOf";
 import { t } from "@ValenceI18n/t";
 

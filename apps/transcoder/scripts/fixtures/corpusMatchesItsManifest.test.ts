@@ -2,9 +2,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { fixtureFacts } from "./fixtureFacts";
-import { fixtureFileName, FIXTURES } from "./fixtureMatrix";
-import { fixturesDirectoryHere } from "./fixturesDirectory";
+import { fixtureFacts } from "@ValenceTranscoder/fixtures/fixtureFacts";
+import { fixtureFileName, FIXTURES } from "@ValenceTranscoder/fixtures/fixtureMatrix";
+import { fixturesDirectoryHere } from "@ValenceTranscoder/fixtures/fixturesDirectory";
 
 const EXPECTED_CODEC_NAMES: Record<string, string> = {
   h264: "h264",

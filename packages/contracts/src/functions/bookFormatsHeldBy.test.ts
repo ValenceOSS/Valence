@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookFormatsHeldBy } from "./bookFormatsHeldBy";
+import { bookFormatsHeldBy } from "@ValenceContracts/functions/bookFormatsHeldBy";
 
 describe("bookFormatsHeldBy", () => {
   it("holds both formats among the books", () => {

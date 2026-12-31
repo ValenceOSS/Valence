@@ -86,7 +86,7 @@ import { useAskableAlong } from "@ValenceClient/party/useAskableAlong";
 import type { HWEvent } from "react-native";
 import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
 import type { SoundtrackAsked } from "@ValenceClient/playback/soundtrackAsked";
-import type { PlayerProps, StoppedBy } from "./Player.types";
+import type { PlayerProps, StoppedBy } from "@ValenceTv/screens/Player/Player.types";
 import { PlaybackProblem } from "@ValenceTv/screens/Player/components/PlaybackProblem/PlaybackProblem";
 import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybackProblem";
 import { reportWhatStopped } from "@ValenceClient/playback/reportWhatStopped";

@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { TwoFactorChallenge } from "./TwoFactorChallenge";
+import { TwoFactorChallenge } from "@ValenceScreens/components/TwoFactorChallenge/TwoFactorChallenge";
 
 const verifyTotp = vi.hoisted(() => vi.fn());
 const verifyBackupCode = vi.hoisted(() => vi.fn());

@@ -6,7 +6,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { APlaylistDetailsProps } from "./APlaylistDetails.types";
+import type { APlaylistDetailsProps } from "@ValenceMobile/components/APlaylistDetails/APlaylistDetails.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

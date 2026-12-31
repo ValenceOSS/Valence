@@ -14,7 +14,7 @@ import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
 import { useProgress } from "@ValenceTv/library/useProgress";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { PersonPageProps } from "./PersonPage.types";
+import type { PersonPageProps } from "@ValenceTv/screens/PersonPage/PersonPage.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

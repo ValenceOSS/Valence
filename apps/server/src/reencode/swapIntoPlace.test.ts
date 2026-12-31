@@ -3,7 +3,7 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { swapIntoPlace } from "./swapIntoPlace";
+import { swapIntoPlace } from "@ValenceServer/reencode/swapIntoPlace";
 
 const made: string[] = [];
 

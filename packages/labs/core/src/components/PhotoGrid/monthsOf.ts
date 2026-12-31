@@ -1,5 +1,5 @@
 import type { TickRailSection } from "@ValenceLabs/core/components/TickRail/TickRail.types";
-import type { PhotoGroup } from "./PhotoGrid.types";
+import type { PhotoGroup } from "@ValenceLabs/core/components/PhotoGrid/PhotoGrid.types";
 
 /** One section per month for the rail beside the grid, each saying how many photos it holds. */
 const monthsOf = (groups: readonly PhotoGroup[]): TickRailSection[] => {

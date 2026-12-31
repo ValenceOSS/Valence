@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withFrameQuery } from "./withFrameQuery";
+import { withFrameQuery } from "@ValenceContracts/functions/withFrameQuery";
 
 describe("withFrameQuery", () => {
   it("carries where the picture sits", () => {

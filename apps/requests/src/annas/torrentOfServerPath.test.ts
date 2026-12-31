@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { torrentOfServerPath } from "./torrentOfServerPath";
+import { torrentOfServerPath } from "@ValenceRequests/annas/torrentOfServerPath";
 
 describe("torrentOfServerPath", () => {
   it("finds a Library Genesis book in the torrent named for its thousand", () => {

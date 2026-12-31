@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { ArrAppFailure } from "./ArrAppFailure";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
 
 describe("ArrAppFailure", () => {
   it("carries the reason as its message, and the kind of problem where there is one", () => {

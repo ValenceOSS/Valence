@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { markTheDocument } from "./markTheDocument";
+import { markTheDocument } from "@ValenceDesktop/preload/markTheDocument";
 
 const HTML = "http://www.w3.org/1999/xhtml";
 

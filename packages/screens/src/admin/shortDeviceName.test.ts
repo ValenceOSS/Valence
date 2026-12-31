@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shortDeviceName } from "./shortDeviceName";
+import { shortDeviceName } from "@ValenceScreens/admin/shortDeviceName";
 
 describe("shortDeviceName", () => {
   it("leaves out the maker a card is named after", () => {

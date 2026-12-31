@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { channelInitials } from "./channelInitials";
+import { channelInitials } from "@ValenceClient/live/channelInitials";
 
 describe("channelInitials", () => {
   it("takes the first two letters or digits, skipping spaces and punctuation", () => {

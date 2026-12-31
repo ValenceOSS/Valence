@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import { canThisPhonePlay } from "./canThisPhonePlay";
+import { canThisPhonePlay } from "@ValenceMobile/music/canThisPhonePlay";
 
 describe("canThisPhonePlay", () => {
   it("plays everything but Ogg on an iPhone", () => {

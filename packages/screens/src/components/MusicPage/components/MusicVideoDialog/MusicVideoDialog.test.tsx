@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { setMusicVideo } from "@ValenceScreens/music/musicVideo";
-import { MusicVideoDialog } from "./MusicVideoDialog";
+import { MusicVideoDialog } from "@ValenceScreens/components/MusicPage/components/MusicVideoDialog/MusicVideoDialog";
 
 afterEach(() => {
   setMusicVideo(null);

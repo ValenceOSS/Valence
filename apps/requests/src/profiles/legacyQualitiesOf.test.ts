@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { legacyQualitiesOf } from "./legacyQualitiesOf";
+import { legacyQualitiesOf } from "@ValenceRequests/profiles/legacyQualitiesOf";
 
 describe("legacyQualitiesOf", () => {
   it("ranks every source within every resolution, as the old scores did", () => {

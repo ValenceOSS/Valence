@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fadeAfterTheStart } from "./fadeAfterTheStart";
+import { fadeAfterTheStart } from "@ValenceClient/playback/fadeAfterTheStart";
 
 describe("fadeAfterTheStart", () => {
   it("starts from nothing", () => {

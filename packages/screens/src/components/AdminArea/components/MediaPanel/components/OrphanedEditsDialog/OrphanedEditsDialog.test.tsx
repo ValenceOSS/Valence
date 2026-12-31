@@ -2,7 +2,7 @@ import { render as renderBare, screen, waitFor, within } from "@testing-library/
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { OrphanedEditsDialog } from "./OrphanedEditsDialog";
+import { OrphanedEditsDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/OrphanedEditsDialog/OrphanedEditsDialog";
 import type { ReactElement } from "react";
 
 const server = vi.hoisted(() => ({

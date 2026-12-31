@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { episodeEntryId } from "./episodeEntryId";
+import { episodeEntryId } from "@ValenceServer/calendar/episodeEntryId";
 
 describe("episodeEntryId", () => {
   it("names an episode by its series in the catalogue, its season and its number", () => {

@@ -11,7 +11,7 @@ import { countStillWanted } from "@ValenceClient/requests/countStillWanted";
 import type { CatalogueEntry } from "@ValenceContracts/schemas/AdminCatalogue";
 import type { CountedKey } from "@ValenceI18n/CountedKey";
 import type { StringKey } from "@ValenceI18n/StringKey";
-import type { FollowAllDialogProps } from "./FollowAllDialog.types";
+import type { FollowAllDialogProps } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/FollowAllDialog/FollowAllDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const COUNTED: Readonly<Record<CatalogueEntry["kind"], CountedKey | null>> = {

@@ -17,7 +17,7 @@ import type {
   TelemetryHeldOffReason,
   TelemetryPreview,
 } from "@ValenceContracts/schemas/TelemetryPreview";
-import type { TelemetryPreviewDialogProps } from "./TelemetryPreviewDialog.types";
+import type { TelemetryPreviewDialogProps } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/OnlineServicesCard/components/TelemetryPreviewDialog/TelemetryPreviewDialog.types";
 
 const HELD_OFF_BECAUSE: Readonly<Record<TelemetryHeldOffReason, string>> = {
   setting: t("screens.adminArea.telemetryPreviewDialog.sharingIsTurnedOffSoNothingIsSent"),

@@ -1,7 +1,7 @@
 import { createMemoryHistory } from "@tanstack/react-router";
 import { act, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ShellHistory } from "./ShellHistory";
+import { ShellHistory } from "@ValenceScreens/components/AppShell/components/ShellHistory/ShellHistory";
 
 describe("ShellHistory", () => {
   it("goes back and forward through the history, dimming a way with nowhere to go", () => {

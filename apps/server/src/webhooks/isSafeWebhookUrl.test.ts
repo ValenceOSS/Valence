@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSafeWebhookUrl } from "./isSafeWebhookUrl";
+import { isSafeWebhookUrl } from "@ValenceServer/webhooks/isSafeWebhookUrl";
 
 describe("isSafeWebhookUrl", () => {
   it("allows an ordinary receiver on the internet", () => {

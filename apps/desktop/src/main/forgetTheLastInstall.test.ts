@@ -1,6 +1,6 @@
 import { EventEmitter } from "node:events";
 import { describe, expect, it, vi } from "vitest";
-import { forgetTheLastInstall } from "./forgetTheLastInstall";
+import { forgetTheLastInstall } from "@ValenceDesktop/main/forgetTheLastInstall";
 
 describe("forgetTheLastInstall", () => {
   it("drops what each install attempt added, and keeps what was listening before the first", () => {

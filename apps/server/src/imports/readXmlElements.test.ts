@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readXmlElements } from "./readXmlElements";
+import { readXmlElements } from "@ValenceServer/imports/readXmlElements";
 
 describe("readXmlElements", () => {
   it("reads elements, their attributes and their children, decoding what was escaped", () => {

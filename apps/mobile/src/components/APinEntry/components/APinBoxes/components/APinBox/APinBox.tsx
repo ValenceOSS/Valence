@@ -13,7 +13,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { FONTS } from "@ValenceNative/theme/FONTS";
-import type { APinBoxProps } from "./APinBox.types";
+import type { APinBoxProps } from "@ValenceMobile/components/APinEntry/components/APinBoxes/components/APinBox/APinBox.types";
 
 const EASES = Easing.bezier(0.23, 1, 0.32, 1);
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { findCandidates } from "./findCandidates";
-import type { CandidateSources } from "./findCandidates";
+import { findCandidates } from "@ValenceServer/metadata/findCandidates";
+import type { CandidateSources } from "@ValenceServer/metadata/findCandidates";
 import type { CatalogueMatch } from "@ValenceServer/library/MetadataProvider";
 
 const A_MATCH: CatalogueMatch = {

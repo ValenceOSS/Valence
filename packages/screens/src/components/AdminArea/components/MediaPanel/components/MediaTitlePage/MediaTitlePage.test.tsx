@@ -6,7 +6,7 @@ import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
 import { gatherTitles } from "@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles";
-import { MediaTitlePage } from "./MediaTitlePage";
+import { MediaTitlePage } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/MediaTitlePage";
 import type { ReactElement } from "react";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StatStrip } from "./StatStrip";
+import { StatStrip } from "@ValenceUI/StatStrip";
 
 const ITEMS = [
   { id: "events", label: "Events", value: "1,204" },

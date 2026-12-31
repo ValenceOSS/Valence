@@ -19,7 +19,7 @@ import { DeviceLabel } from "@ValenceScreens/components/DeviceLabel/DeviceLabel"
 import { SessionStatsDialog } from "@ValenceScreens/components/AdminArea/components/SessionStatsDialog/SessionStatsDialog";
 import { SessionArtwork } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionArtwork/SessionArtwork";
 import { SessionTime } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionTime/SessionTime";
-import type { SessionCardProps } from "./SessionCard.types";
+import type { SessionCardProps } from "@ValenceScreens/components/AdminArea/components/SessionCard/SessionCard.types";
 import { t } from "@ValenceI18n/t";
 
 const ACTION = "size-8 text-muted hover:text-text";

@@ -2,7 +2,7 @@ import { MoreHorizontal as MoreHorizontalIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { GroupedMenuItems } from "@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems";
-import type { GroupedMenuProps } from "./GroupedMenu.types";
+import type { GroupedMenuProps } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
 
 /**
  * A button that opens a menu of choices in named groups, which cannot be pressed while it has none.

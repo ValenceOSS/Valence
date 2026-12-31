@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accountPageAddress } from "./accountPageAddress";
+import { accountPageAddress } from "@ValenceServer/plugins/service/accountPageAddress";
 
 describe("accountPageAddress", () => {
   it("opens the account area on the plugin’s page", () => {

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ColourRail } from "./ColourRail";
+import { ColourRail } from "@ValenceScreens/components/ColourRail/ColourRail";
 
 describe("ColourRail", () => {
   it("marks the chosen colour however its letters are cased", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { gotifyMessageFor } from "./gotifyMessageFor";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { gotifyMessageFor } from "@ValenceServer/webhooks/gotifyMessageFor";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const aNotice: WebhookNotice = {
   title: "The Long Night (2021)",

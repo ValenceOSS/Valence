@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeProblem } from "./describeProblem";
+import { describeProblem } from "@ValenceScreens/components/PageProblem/describeProblem";
 
 describe("describeProblem", () => {
   it("says a page fetched after an update is from an older version", () => {

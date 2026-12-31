@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { setMusicLights } from "./musicLights";
-import { useArtworkLights } from "./useArtworkLights";
+import { setMusicLights } from "@ValenceScreens/music/musicLights";
+import { useArtworkLights } from "@ValenceScreens/music/useArtworkLights";
 
 /**
  * Lights the music section with a picture's colours once it has been read, so an album's page is

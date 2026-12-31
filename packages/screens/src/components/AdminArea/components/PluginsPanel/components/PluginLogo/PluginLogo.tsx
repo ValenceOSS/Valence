@@ -1,6 +1,6 @@
 import { Puzzle as PuzzleIcon } from "@keyline-icons/react/fill";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { PluginLogoProps } from "./PluginLogo.types";
+import type { PluginLogoProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginLogo/PluginLogo.types";
 
 /**
  * A plugin's own icon, or a puzzle piece where it has none or names one from outside this server.

@@ -1,6 +1,6 @@
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { RemoteRefusalReason } from "@ValenceSDK/remoteFiles/RemoteRefusalSchema";
-import { StreamRefusal } from "./StreamRefusal";
+import { StreamRefusal } from "@ValenceServer/streamSources/StreamRefusal";
 
 /**
  * Puts why a source would not play a film into Valence's words and the problem a player shows,

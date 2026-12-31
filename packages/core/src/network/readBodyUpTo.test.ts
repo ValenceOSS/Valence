@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readBodyUpTo } from "./readBodyUpTo";
+import { readBodyUpTo } from "@ValenceCore/network/readBodyUpTo";
 
 /**
  * A body of the given chunk that never ends unless it is cancelled.

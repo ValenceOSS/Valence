@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isDeezerPreview } from "./isDeezerPreview";
+import { isDeezerPreview } from "@ValenceServer/music/web/deezer/isDeezerPreview";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const TrackSchema = z.object({ preview: z.string().catch("") });

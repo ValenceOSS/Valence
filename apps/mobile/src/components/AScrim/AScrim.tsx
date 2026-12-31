@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import { requireNativeView } from "expo";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
-import type { AScrimProps, NativeScrimProps } from "./AScrim.types";
+import type { AScrimProps, NativeScrimProps } from "@ValenceMobile/components/AScrim/AScrim.types";
 
 const TheScrim = requireNativeView<NativeScrimProps>("ValenceScrim");
 

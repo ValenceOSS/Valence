@@ -3,7 +3,7 @@ import {
   PLAYBACK_PROBLEM_NAMES,
   PLAYBACK_PROBLEMS,
   PlaybackProblemReportSchema,
-} from "./PlaybackProblem";
+} from "@ValenceContracts/schemas/PlaybackProblem";
 
 describe("PLAYBACK_PROBLEMS", () => {
   it("gives every problem a code of its own", () => {

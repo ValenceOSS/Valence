@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { githubHeaders } from "./githubHeaders";
+import { githubHeaders } from "@ValenceMetrics/github/githubHeaders";
 
 describe("githubHeaders", () => {
   afterEach(() => {

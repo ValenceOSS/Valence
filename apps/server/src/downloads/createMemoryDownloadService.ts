@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for a download in tests */
 import { randomUUID } from "node:crypto";
-import { theEpisodesAskedFor } from "./theEpisodesAskedFor";
+import { theEpisodesAskedFor } from "@ValenceServer/downloads/theEpisodesAskedFor";
 import type { Download, DownloadQuality, Holding } from "@ValenceContracts/schemas/Download";
-import type { DownloadOffer, DownloadService } from "./DownloadService";
+import type { DownloadOffer, DownloadService } from "@ValenceServer/downloads/DownloadService";
 
 type MemoryState = {
   downloads: Record<string, Download[]>;

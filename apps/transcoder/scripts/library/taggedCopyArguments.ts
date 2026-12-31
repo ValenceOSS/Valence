@@ -1,4 +1,4 @@
-import { AUDIO_RECIPES } from "./audioClipArguments";
+import { AUDIO_RECIPES } from "@ValenceTranscoder/library/audioClipArguments";
 
 type TaggedCopy = {
   clip: string;

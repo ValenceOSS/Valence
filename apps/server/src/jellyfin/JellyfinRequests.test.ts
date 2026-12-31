@@ -4,7 +4,7 @@ import {
   ItemsQuerySchema,
   PlaybackInfoBodySchema,
   PlaybackReportSchema,
-} from "./JellyfinRequests";
+} from "@ValenceServer/jellyfin/JellyfinRequests";
 
 describe("JellyfinRequests", () => {
   it("reads an items query’s lists, numbers and switches", () => {

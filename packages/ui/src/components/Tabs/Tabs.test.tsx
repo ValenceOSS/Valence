@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Tabs } from "./Tabs";
+import { Tabs } from "@ValenceUI/Tabs";
 import { TabRow } from "@ValenceUI/TabRow";
 import { TabPanel } from "@ValenceUI/TabPanel";
 

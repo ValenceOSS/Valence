@@ -3,7 +3,7 @@ import type {
   ScreenTimeRules,
   ScreenTimeStanding,
 } from "@ValenceContracts/schemas/ScreenTime";
-import { bedtimeAt } from "./bedtimeAt";
+import { bedtimeAt } from "@ValenceServer/screenTime/bedtimeAt";
 
 type StandingInput = {
   rules: ScreenTimeRules | null;

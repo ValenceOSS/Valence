@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it, vi } from "vitest";
-import { watchADownload } from "./watchADownload";
+import { watchADownload } from "@ValenceServer/downloads/watchADownload";
 import type { Download } from "@ValenceContracts/schemas/Download";
 
 const PREPARING: Download = {

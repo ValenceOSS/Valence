@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { highestSeasonOf } from "./highestSeasonOf";
+import { highestSeasonOf } from "@ValenceRequests/mediaRequests/highestSeasonOf";
 
 describe("highestSeasonOf", () => {
   it("finds the last regular season, leaving out specials", () => {

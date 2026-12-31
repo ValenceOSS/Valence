@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inOriginalTitle } from "./inOriginalTitle";
+import { inOriginalTitle } from "@ValenceServer/library/inOriginalTitle";
 
 describe("inOriginalTitle", () => {
   it("names a film by its original title", () => {

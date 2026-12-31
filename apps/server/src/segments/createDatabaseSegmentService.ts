@@ -7,10 +7,10 @@ import { KeptFoundSchema } from "@ValenceServer/chapters/KeptFoundSchema";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { mediaItem, mediaSegment } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { effectiveSegmentsOf } from "./effectiveSegmentsOf";
-import { HeldSegmentSchema } from "./HeldSegment";
-import type { HeldSegment } from "./HeldSegment";
-import type { SegmentService } from "./SegmentService";
+import { effectiveSegmentsOf } from "@ValenceServer/segments/effectiveSegmentsOf";
+import { HeldSegmentSchema } from "@ValenceServer/segments/HeldSegment";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
+import type { SegmentService } from "@ValenceServer/segments/SegmentService";
 
 /**
  * Keeps every stretch of each item in the database, each by where it came from, so detection runs

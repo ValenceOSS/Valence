@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
-import { createProfileService } from "./createProfileService";
+import { createProfileService } from "@ValenceRequests/profiles/createProfileService";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 
 const AT = new Date("2026-09-19T00:00:00.000Z");

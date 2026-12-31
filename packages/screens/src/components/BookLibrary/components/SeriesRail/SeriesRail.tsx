@@ -5,7 +5,7 @@ import { RailCardRest } from "@ValenceScreens/components/RailCard/components/Rai
 import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
 import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
 import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
-import type { SeriesRailProps } from "./SeriesRail.types";
+import type { SeriesRailProps } from "@ValenceScreens/components/BookLibrary/components/SeriesRail/SeriesRail.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -2,7 +2,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginRow } from "./PluginRow";
+import { PluginRow } from "@ValenceScreens/components/PluginSurface/components/PluginRow/PluginRow";
 
 describe("PluginRow", () => {
   it("is pressable, with its picture, where it has an action", async () => {

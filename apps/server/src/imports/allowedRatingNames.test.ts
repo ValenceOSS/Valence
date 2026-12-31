@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allowedRatingNames } from "./allowedRatingNames";
+import { allowedRatingNames } from "@ValenceServer/imports/allowedRatingNames";
 
 const TABLE = [
   { name: "G", score: 0, subScore: null },

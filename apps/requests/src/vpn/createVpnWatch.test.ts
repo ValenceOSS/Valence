@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { RequestsVpn } from "@ValenceContracts/schemas/Requests";
-import { createVpnWatch } from "./createVpnWatch";
+import { createVpnWatch } from "@ValenceRequests/vpn/createVpnWatch";
 
 /**
  * A VPN that is up or down, as asked.

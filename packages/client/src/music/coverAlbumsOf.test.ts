@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { coverAlbumsOf } from "./coverAlbumsOf";
+import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
 
 const albumOf = (n: number, hasArtwork = true) => ({
   album: {

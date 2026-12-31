@@ -1,5 +1,5 @@
 import { useLetterNudge } from "@ValenceScreens/library/useLetterNudge";
-import type { FaceLetterProps } from "./FaceLetter.types";
+import type { FaceLetterProps } from "@ValenceScreens/components/FaceLetter/FaceLetter.types";
 
 /**
  * The letter on a face, moved from where the browser sets it to where it looks centred in its

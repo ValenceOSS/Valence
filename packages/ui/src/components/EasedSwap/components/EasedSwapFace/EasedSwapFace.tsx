@@ -1,6 +1,6 @@
 import { motion, useIsPresent, useReducedMotionConfig } from "motion/react";
 import { revealTransition } from "@ValenceUI/animations/reveal";
-import type { EasedSwapFaceProps } from "./EasedSwapFace.types";
+import type { EasedSwapFaceProps } from "@ValenceUI/EasedSwapFace.types";
 
 /**
  * One of the things an eased swap shows, fading in as it arrives and out as it goes; once it is on

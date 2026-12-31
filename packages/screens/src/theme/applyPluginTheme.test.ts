@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { applyPluginTheme } from "./applyPluginTheme";
+import { applyPluginTheme } from "@ValenceScreens/theme/applyPluginTheme";
 
 const root = document.documentElement;
 

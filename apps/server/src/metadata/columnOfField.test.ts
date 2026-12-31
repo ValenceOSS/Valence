@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { columnOfField } from "./columnOfField";
+import { columnOfField } from "@ValenceServer/metadata/columnOfField";
 
 describe("columnOfField", () => {
   it("keeps a programme’s title on the column its episodes carry for it", () => {

@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { CreatePlaylistSchema, PlaylistSummaryReadSchema } from "./Playlist";
+import {
+  CreatePlaylistSchema,
+  PlaylistSummaryReadSchema,
+} from "@ValenceContracts/schemas/Playlist";
 
 describe("Playlist", () => {
   it("makes a playlist from a name alone", () => {

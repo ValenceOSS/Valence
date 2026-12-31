@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react";
 import { useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useScrollEdges } from "./useScrollEdges";
+import { useScrollEdges } from "@ValenceUI/useScrollEdges";
 
 /**
  * A box that scrolls, saying which of its ends have more beyond them.

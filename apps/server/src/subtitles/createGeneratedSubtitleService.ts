@@ -1,7 +1,7 @@
 import { t } from "@ValenceI18n/t";
-import { describeSubtitleLabel } from "./describeSubtitleLabel";
-import { trackId } from "./SubtitleService";
-import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import { describeSubtitleLabel } from "@ValenceServer/subtitles/describeSubtitleLabel";
+import { trackId } from "@ValenceServer/subtitles/SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "@ValenceServer/subtitles/SubtitleService";
 import type { SubtitleSettings } from "@ValenceContracts/schemas/SubtitleSettings";
 
 type GeneratedWords =

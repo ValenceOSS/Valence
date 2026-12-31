@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { dismissAnnouncement, readDismissedAnnouncement } from "./dismissedAnnouncement";
+import {
+  dismissAnnouncement,
+  readDismissedAnnouncement,
+} from "@ValenceClient/announcements/dismissedAnnouncement";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { holdBackFrom } from "./holdBackFrom";
+import { holdBackFrom } from "@ValenceServer/notifications/holdBackFrom";
 import type { AddedItem } from "@ValenceServer/notifications/summariseNewMedia";
 
 const ITEMS: AddedItem[] = [];

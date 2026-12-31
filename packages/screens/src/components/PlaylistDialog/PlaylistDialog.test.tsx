@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PlaylistDialog } from "./PlaylistDialog";
+import { PlaylistDialog } from "@ValenceScreens/components/PlaylistDialog/PlaylistDialog";
 
 const playlists = vi.hoisted(() => ({
   createPlaylist: vi.fn(),

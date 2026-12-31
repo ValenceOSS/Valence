@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { TheBadges } from "./TheBadges";
+import { TheBadges } from "@ValenceMobile/components/TheBadges/TheBadges";
 
 describe("TheBadges", () => {
   it("shortens the long names where it is asked to be short", async () => {

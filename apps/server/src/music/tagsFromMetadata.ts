@@ -1,9 +1,9 @@
 import { basename, extname } from "node:path";
 import type { IAudioMetadata, ILyricsTag, IPicture } from "music-metadata";
-import { isExplicitIn } from "./isExplicitIn";
-import { loudnessFromMetadata } from "./loudnessFromMetadata";
-import { splitArtists } from "./splitArtists";
-import type { TrackPicture, TrackTags } from "./TrackTags";
+import { isExplicitIn } from "@ValenceServer/music/isExplicitIn";
+import { loudnessFromMetadata } from "@ValenceServer/music/loudnessFromMetadata";
+import { splitArtists } from "@ValenceServer/music/splitArtists";
+import type { TrackPicture, TrackTags } from "@ValenceServer/music/TrackTags";
 
 /**
  * Names a track from its file where its tags do not, the way a folder of rips is usually named:

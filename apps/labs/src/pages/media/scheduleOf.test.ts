@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { CHANNELS } from "./CHANNELS";
-import { scheduleOf } from "./scheduleOf";
+import { CHANNELS } from "@ValenceLabsSite/pages/media/CHANNELS";
+import { scheduleOf } from "@ValenceLabsSite/pages/media/scheduleOf";
 
 const HOUR_MS = 60 * 60 * 1000;
 

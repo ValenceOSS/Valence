@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { choosePluginTheme } from "@ValenceClient/plugins/pluginThemeChoice";
 import { chooseTheme } from "@ValenceClient/shell/theme";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
-import { useAppliedPluginTheme } from "./useAppliedPluginTheme";
+import { useAppliedPluginTheme } from "@ValenceScreens/theme/useAppliedPluginTheme";
 import type { ReactNode } from "react";
 
 const fetchPluginContributions = vi.hoisted(() => vi.fn());

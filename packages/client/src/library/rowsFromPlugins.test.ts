@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import { t } from "@ValenceI18n/t";
-import { rowsFromPlugins } from "./rowsFromPlugins";
+import { rowsFromPlugins } from "@ValenceClient/library/rowsFromPlugins";
 
 const LIBRARY = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
 

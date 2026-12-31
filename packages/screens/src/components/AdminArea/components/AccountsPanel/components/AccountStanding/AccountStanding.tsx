@@ -4,7 +4,7 @@ import { t } from "@ValenceI18n/t";
 import { describeLinkLife } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/describeLinkLife";
 import { accountStandingOf } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf";
 import type { AccountStandingKind } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/accountStandingOf";
-import type { AccountStandingProps } from "./AccountStanding.types";
+import type { AccountStandingProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStanding/AccountStanding.types";
 
 const TONES: Record<AccountStandingKind, BadgeTone> = {
   banned: "solid",

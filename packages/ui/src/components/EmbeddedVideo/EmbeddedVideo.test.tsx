@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { EmbeddedVideo } from "./EmbeddedVideo";
+import { EmbeddedVideo } from "@ValenceUI/EmbeddedVideo";
 
 describe("EmbeddedVideo", () => {
   it("gives the page it frames no way to reach back into this one", () => {

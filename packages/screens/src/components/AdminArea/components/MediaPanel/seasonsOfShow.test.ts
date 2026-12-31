@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { seasonsOfShow } from "./seasonsOfShow";
+import { seasonsOfShow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/seasonsOfShow";
 import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 
 const FIRST = aMediaSummary({

@@ -4,7 +4,7 @@ import { useThisAppIsTurnedOff } from "@ValenceClient/about/useThisAppIsTurnedOf
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { IfThisAppIsOnProps } from "./IfThisAppIsOn.types";
+import type { IfThisAppIsOnProps } from "@ValenceMobile/components/IfThisAppIsOn/IfThisAppIsOn.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

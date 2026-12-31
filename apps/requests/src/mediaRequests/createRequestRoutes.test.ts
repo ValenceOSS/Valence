@@ -7,9 +7,9 @@ import {
 } from "@ValenceContracts/schemas/MediaRequest";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
 import { aRelease } from "@ValenceRequests/testing/aRelease";
-import { createRequestRoutes } from "./createRequestRoutes";
-import { createRequestService } from "./createRequestService";
-import { createMemoryRequestLogStore } from "./createMemoryRequestLogStore";
+import { createRequestRoutes } from "@ValenceRequests/mediaRequests/createRequestRoutes";
+import { createRequestService } from "@ValenceRequests/mediaRequests/createRequestService";
+import { createMemoryRequestLogStore } from "@ValenceRequests/mediaRequests/createMemoryRequestLogStore";
 import type { MediaRequest, SearchScope } from "@ValenceContracts/schemas/MediaRequest";
 import type { RequestNow } from "@ValenceContracts/schemas/RequestNow";
 import type { HandedTo } from "@ValenceContracts/schemas/ArrApp";

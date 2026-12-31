@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { eventsFrom } from "./eventsFrom";
+import { eventsFrom } from "@ValenceServer/plugins/service/eventsFrom";
 import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
 
 const AT = "2026-03-01T20:00:00.000Z";

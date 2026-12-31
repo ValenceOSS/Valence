@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { HomePreferencesChangeSchema, HomePreferencesSchema } from "./HomePreferences";
+import {
+  HomePreferencesChangeSchema,
+  HomePreferencesSchema,
+} from "@ValenceContracts/schemas/HomePreferences";
 
 describe("HomePreferences", () => {
   it("reads an answer that leaves nothing out as leaving nothing out", () => {

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
-import { useKeepsTheScreenOn } from "./useKeepsTheScreenOn";
+import { useKeepsTheScreenOn } from "@ValenceScreens/playback/useKeepsTheScreenOn";
 
 const aLock = () => {
   const release = vi.fn(() => Promise.resolve());

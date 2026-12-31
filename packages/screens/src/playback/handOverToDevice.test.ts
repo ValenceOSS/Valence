@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { handOverToDevice } from "./handOverToDevice";
+import { handOverToDevice } from "@ValenceScreens/playback/handOverToDevice";
 
 const REACHABLE = "http://valence.local:5173";
 

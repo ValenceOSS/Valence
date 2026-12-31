@@ -1,6 +1,6 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { TILE_CORNERS } from "@ValenceScreens/components/FaceCircle/TILE_CORNERS";
-import type { FaceTileRingProps } from "./FaceTileRing.types";
+import type { FaceTileRingProps } from "@ValenceScreens/components/FaceTileRing/FaceTileRing.types";
 
 /**
  * Holds a face in a faint band, as the account menu's tiles do, the band turning solid and the face

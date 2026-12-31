@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rankRecommendations } from "./rankRecommendations";
+import { rankRecommendations } from "@ValenceServer/music/mixes/rankRecommendations";
 
 const SEEDS = [
   {

@@ -1,5 +1,5 @@
 import { SHEETS_LEAVING } from "@ValenceMobile/components/ABottomSheet/SHEETS_LEAVING";
-import { whenNoSheetIsLeaving } from "./whenNoSheetIsLeaving";
+import { whenNoSheetIsLeaving } from "@ValenceMobile/components/ABottomSheet/whenNoSheetIsLeaving";
 
 describe("whenNoSheetIsLeaving", () => {
   beforeEach(() => {

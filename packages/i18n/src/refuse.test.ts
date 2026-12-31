@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { refuse } from "./refuse";
+import { refuse } from "@ValenceI18n/refuse";
 
 describe("refuse", () => {
   it("answers with the English under error, and the code and values beside it", () => {

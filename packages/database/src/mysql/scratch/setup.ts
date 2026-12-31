@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { createConnection } from "mysql2/promise";
-import { dropScratchDatabases } from "./dropScratchDatabases";
+import { dropScratchDatabases } from "@ValenceDatabase/mysql/scratch/dropScratchDatabases";
 
 /**
  * Gives this engine test run a prefix of its own for the scratch databases its tests make, and

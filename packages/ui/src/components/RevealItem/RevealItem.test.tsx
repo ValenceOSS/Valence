@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { RevealItem } from "./RevealItem";
+import { RevealItem } from "@ValenceUI/RevealItem";
 import { snapRowContext } from "@ValenceUI/snapRowContext";
 import type * as MotionModule from "motion/react";
 

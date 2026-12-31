@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { usePortalContainer } from "./usePortalContainer";
+import { usePortalContainer } from "@ValenceUI/usePortalContainer";
 
 /**
  * Puts an element into fullscreen the way a browser reports it.

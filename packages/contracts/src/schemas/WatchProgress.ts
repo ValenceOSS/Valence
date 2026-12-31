@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { MediaSegment } from "./MediaSegment";
+import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 const WatchProgressSchema = z.object({
   mediaId: z.string().uuid(),

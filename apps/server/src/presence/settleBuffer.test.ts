@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { settleBuffer } from "./settleBuffer";
+import { settleBuffer } from "@ValenceServer/presence/settleBuffer";
 
 const at = (positionSeconds: number, bufferedAheadSeconds: number) => ({
   positionSeconds,

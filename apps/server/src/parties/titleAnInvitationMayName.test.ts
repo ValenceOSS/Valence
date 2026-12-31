@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import { titleAnInvitationMayName } from "./titleAnInvitationMayName";
+import { titleAnInvitationMayName } from "@ValenceServer/parties/titleAnInvitationMayName";
 
 const viewer = (accountId: string): Viewer => ({
   kind: "account",

@@ -1,11 +1,11 @@
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { jsonTextElements } from "./jsonTextElements";
-import { readRows } from "./readRows";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/mysql/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { jsonTextElements } from "@ValenceDatabase/mysql/jsonTextElements";
+import { readRows } from "@ValenceDatabase/mysql/readRows";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 let db: AnyDatabase;
 

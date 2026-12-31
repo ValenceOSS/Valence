@@ -3,7 +3,7 @@ import { ChevronRight as ChevronRightIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { t } from "@ValenceI18n/t";
-import type { TitlesRowProps } from "./TitlesRow.types";
+import type { TitlesRowProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/components/TitlesRow/TitlesRow.types";
 
 /**
  * A row of the parental controls that opens a page of their own: the blocked titles or the allowed

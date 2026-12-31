@@ -9,9 +9,9 @@ import {
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { badgeStyles } from "./badgeStyles";
-import type { BadgeProps, BadgeTone } from "./Badge.types";
-import "./badge.css";
+import { badgeStyles } from "@ValenceLabs/core/components/Badge/badgeStyles";
+import type { BadgeProps, BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
+import "@ValenceLabs/core/components/Badge/badge.css";
 
 const MARKS: Partial<Record<BadgeTone, Glyph>> = {
   success: CircleCheck,

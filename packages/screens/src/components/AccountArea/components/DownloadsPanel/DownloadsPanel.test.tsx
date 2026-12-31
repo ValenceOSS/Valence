@@ -8,7 +8,7 @@ import {
 } from "@ValenceClient/downloads/theKeptListening";
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
-import { DownloadsPanel } from "./DownloadsPanel";
+import { DownloadsPanel } from "@ValenceScreens/components/AccountArea/components/DownloadsPanel/DownloadsPanel";
 
 const fetchMock = vi.fn();
 

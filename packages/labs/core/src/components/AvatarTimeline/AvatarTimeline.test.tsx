@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AvatarTimeline } from "./AvatarTimeline";
+import { AvatarTimeline } from "@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline";
 
 const crowd = (count: number, atSeconds = 600) =>
   Array.from({ length: count }, (_, index) => ({

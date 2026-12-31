@@ -1,5 +1,5 @@
 import { fireEvent, render } from "@testing-library/react-native";
-import { TheTracks } from "./TheTracks";
+import { TheTracks } from "@ValenceMobile/components/AnAskable/components/TheTracks/TheTracks";
 
 const TRACKS = [
   { disc: 1, number: 1, title: "Taste", seconds: 157 },

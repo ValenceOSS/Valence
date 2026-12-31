@@ -1,7 +1,7 @@
 import { releaseVersion } from "@ValenceCore/functions/releaseVersion";
-import { appStoreConnectToken } from "./appStoreConnectToken";
-import { fetchHeldVersions } from "./fetchHeldVersions";
-import { versionToBuild } from "./versionToBuild";
+import { appStoreConnectToken } from "@ValenceCore/apple/appStoreConnectToken";
+import { fetchHeldVersions } from "@ValenceCore/apple/fetchHeldVersions";
+import { versionToBuild } from "@ValenceCore/apple/versionToBuild";
 
 const platform = process.env["APPLE_PLATFORM"] === "TV_OS" ? "TV_OS" : "IOS";
 const id = process.env["ASC_KEY_ID"] ?? "";

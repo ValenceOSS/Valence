@@ -6,7 +6,7 @@ import { stillListening } from "@ValenceClient/books/stillListening";
 import { useEveryBook } from "@ValenceClient/books/useEveryBook";
 import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
 import { t } from "@ValenceI18n/t";
-import type { AudiobooksForYouProps } from "./AudiobooksForYou.types";
+import type { AudiobooksForYouProps } from "@ValenceScreens/components/AudiobooksForYou/AudiobooksForYou.types";
 
 const ROW_LENGTH = 20;
 

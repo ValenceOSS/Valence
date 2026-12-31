@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lightsOfAColour } from "./lightsOfAColour";
+import { lightsOfAColour } from "@ValenceScreens/library/lightsOfAColour";
 
 describe("lightsOfAColour", () => {
   it("spreads one colour across the page, with lighter and deeper shades of it", () => {

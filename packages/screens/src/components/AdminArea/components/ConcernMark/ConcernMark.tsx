@@ -2,7 +2,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
 import type { ConcernTone } from "@ValenceScreens/components/AdminArea/collectConcerns";
-import type { ConcernMarkProps } from "./ConcernMark.types";
+import type { ConcernMarkProps } from "@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark.types";
 
 const TONE_CLASSES: Record<ConcernTone, string> = {
   broken: "text-error",

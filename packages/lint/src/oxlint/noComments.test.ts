@@ -1,5 +1,5 @@
-import { aRuleTester } from "./aRuleTester";
-import { noComments } from "./noComments";
+import { aRuleTester } from "@ValenceLint/oxlint/aRuleTester";
+import { noComments } from "@ValenceLint/oxlint/noComments";
 
 const ruleTester = aRuleTester();
 

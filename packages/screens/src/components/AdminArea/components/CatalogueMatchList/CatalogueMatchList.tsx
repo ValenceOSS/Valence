@@ -1,6 +1,6 @@
 import { PosterMatchList } from "@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList";
 import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
-import type { CatalogueMatchListProps } from "./CatalogueMatchList.types";
+import type { CatalogueMatchListProps } from "@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

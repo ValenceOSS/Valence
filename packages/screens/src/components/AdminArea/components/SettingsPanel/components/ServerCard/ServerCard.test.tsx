@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { anAdminOverview } from "@ValenceScreens/testing/anAdminOverview";
 import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
-import { ServerCard } from "./ServerCard";
+import { ServerCard } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServerCard/ServerCard";
 
 const saved = vi.hoisted(() => ({
   saveBrand: vi.fn((brand: object) => Promise.resolve({ ...brand, logo: null })),

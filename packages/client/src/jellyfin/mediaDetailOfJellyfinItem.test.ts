@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { mediaDetailOfJellyfinItem } from "./mediaDetailOfJellyfinItem";
-import { aFakeStore } from "./testing/aFakeStore";
-import { aJellyfinEpisode } from "./testing/aJellyfinEpisode";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { mediaDetailOfJellyfinItem } from "@ValenceClient/jellyfin/mediaDetailOfJellyfinItem";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
+import { aJellyfinEpisode } from "@ValenceClient/jellyfin/testing/aJellyfinEpisode";
 
 describe("mediaDetailOfJellyfinItem", () => {
   it("describes the file’s streams, numbered as Jellyfin numbers them, and its story", () => {

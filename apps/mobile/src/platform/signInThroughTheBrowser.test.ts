@@ -1,7 +1,7 @@
 import { swapTheHandBack } from "@ValenceClient/phone/swapTheHandBack";
 import { aSecretAndItsChallenge } from "@ValenceMobile/platform/aSecretAndItsChallenge";
 import { signInOnTheWeb } from "@ValenceMobile/platform/signInOnTheWeb";
-import { signInThroughTheBrowser } from "./signInThroughTheBrowser";
+import { signInThroughTheBrowser } from "@ValenceMobile/platform/signInThroughTheBrowser";
 
 jest.mock("@ValenceClient/phone/swapTheHandBack", () => ({ swapTheHandBack: jest.fn() }));
 

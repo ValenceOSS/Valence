@@ -11,12 +11,12 @@ import { titleKey } from "@ValenceServer/likeness/titleKey";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import { rankForYou } from "./rankForYou";
-import type { TitleHistory } from "./TitleHistory";
-import type { TitleTraits } from "./TitleTraits";
-import { vectorsOfTitles } from "./vectorsOfTitles";
-import type { Viewing } from "./Viewing";
-import { weightOfHistory } from "./weightOfHistory";
+import { rankForYou } from "@ValenceServer/taste/rankForYou";
+import type { TitleHistory } from "@ValenceServer/taste/TitleHistory";
+import type { TitleTraits } from "@ValenceServer/taste/TitleTraits";
+import { vectorsOfTitles } from "@ValenceServer/taste/vectorsOfTitles";
+import type { Viewing } from "@ValenceServer/taste/Viewing";
+import { weightOfHistory } from "@ValenceServer/taste/weightOfHistory";
 import { isKeptOnHome } from "@ValenceServer/home/isKeptOnHome";
 import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 

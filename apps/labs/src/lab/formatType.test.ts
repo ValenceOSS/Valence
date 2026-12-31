@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatType } from "./formatType";
+import { formatType } from "@ValenceLabsSite/lab/formatType";
 
 describe("formatType", () => {
   it("leaves a short type on one line", () => {

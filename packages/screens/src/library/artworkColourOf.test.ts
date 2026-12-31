@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artworkColourOf } from "./artworkColourOf";
+import { artworkColourOf } from "@ValenceScreens/library/artworkColourOf";
 
 describe("artworkColourOf", () => {
   it("picks one of the six artwork colours", () => {

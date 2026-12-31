@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverArguments } from "./coverArguments";
+import { coverArguments } from "@ValenceTranscoder/library/coverArguments";
 
 const sourceOf = (args: string[]): string => args[args.indexOf("-i") + 1] ?? "";
 

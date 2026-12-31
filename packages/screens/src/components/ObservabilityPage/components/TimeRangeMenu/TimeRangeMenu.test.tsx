@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { TimeRangeMenu } from "./TimeRangeMenu";
+import { TimeRangeMenu } from "@ValenceScreens/components/ObservabilityPage/components/TimeRangeMenu/TimeRangeMenu";
 import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 const draw = (search: ObservabilitySearch = {}) => {

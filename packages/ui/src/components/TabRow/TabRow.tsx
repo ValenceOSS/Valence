@@ -4,7 +4,7 @@ import { cn } from "@ValenceUI/cn";
 import { SlidingMark } from "@ValenceUI/SlidingMark";
 import { SEGMENTED } from "@ValenceUI/tokens/segmented";
 import { UNDERLINED } from "@ValenceUI/tokens/underlined";
-import type { TabRowProps } from "./TabRow.types";
+import type { TabRowProps } from "@ValenceUI/TabRow.types";
 
 /**
  * A row of places, for a set of destinations rather than a set of panels — the distinction being

@@ -1,6 +1,6 @@
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { MediaPart } from "@ValenceServer/transcoder/TranscoderClient";
-import { createPartsOfMany } from "./createPartsOfMany";
+import { createPartsOfMany } from "@ValenceServer/library/createPartsOfMany";
 
 /**
  * How the parts of a film kept as several files are found from the path of its first part, which

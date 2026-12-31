@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { QueryKey } from "@tanstack/react-query";
-import { buildQueryClient } from "./queryClient";
-import { RequestFailed } from "./RequestFailed";
+import { buildQueryClient } from "@ValenceClient/query/queryClient";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 
 /**
  * Asks the cache's own rule whether it would try again.

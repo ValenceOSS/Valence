@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { Heart as HeartIcon } from "@keyline-icons/react";
 import { Heart as HeartFilledIcon } from "@keyline-icons/react/fill";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { KeepHeartProps } from "./KeepHeart.types";
+import type { KeepHeartProps } from "@ValenceScreens/components/KeepHeart/KeepHeart.types";
 
 /**
  * The heart on a keep button. Keeping something makes it jump and throw off a ring, so the press

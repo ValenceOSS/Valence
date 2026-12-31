@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
-import { createServerPictures } from "./createServerPictures";
+import { createServerPictures } from "@ValenceServer/linking/createServerPictures";
 
 const aPhoto = async (format: "png" | "jpeg" = "png") =>
   new Uint8Array(

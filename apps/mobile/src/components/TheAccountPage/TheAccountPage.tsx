@@ -6,7 +6,7 @@ import { AnAccountPanel } from "@ValenceMobile/components/TheAccount/components/
 import { parentPanelOf } from "@ValenceMobile/components/TheAccount/parentPanelOf";
 import { useScrollMemory } from "@ValenceMobile/components/TheAccount/useScrollMemory";
 import { useAccountPanelHead } from "@ValenceMobile/components/TheAccount/useAccountPanelHead";
-import type { TheAccountPageProps } from "./TheAccountPage.types";
+import type { TheAccountPageProps } from "@ValenceMobile/components/TheAccountPage/TheAccountPage.types";
 
 /**
  * One part of the account on a page of its own, with a way back and its name at its head, since a

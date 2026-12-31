@@ -1,6 +1,6 @@
 import { toMessage } from "@ValenceI18n/toMessage";
 import { describe, expect, it } from "vitest";
-import { describeSeasonBadge } from "./describeSeasonBadge";
+import { describeSeasonBadge } from "@ValenceClient/requests/describeSeasonBadge";
 import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 const episode = (state: RequestItem["state"], airDate = "2026-01-01"): RequestItem => ({

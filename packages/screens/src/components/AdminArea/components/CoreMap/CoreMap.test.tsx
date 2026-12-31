@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CoreMap } from "./CoreMap";
+import { CoreMap } from "@ValenceScreens/components/AdminArea/components/CoreMap/CoreMap";
 
 describe("CoreMap", () => {
   it("draws a tile for each core, saying how busy it is", () => {

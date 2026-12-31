@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { chooseTheme } from "@ValenceClient/shell/theme";
-import { keepDeviceChoices } from "./keepDeviceChoices";
-import { readDeviceChoices } from "./readDeviceChoices";
+import { keepDeviceChoices } from "@ValenceScreens/profiles/keepDeviceChoices";
+import { readDeviceChoices } from "@ValenceScreens/profiles/readDeviceChoices";
 
 afterEach(() => {
   window.localStorage.clear();

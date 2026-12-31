@@ -21,7 +21,7 @@ import { readingFractionOf } from "@ValenceClient/books/readingFractionOf";
 import { nameTheNextEpisode } from "@ValenceClient/playback/nameTheNextEpisode";
 import type { BookReading } from "@ValenceContracts/schemas/Book";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
-import type { HistoryPanelProps } from "./HistoryPanel.types";
+import type { HistoryPanelProps } from "@ValenceScreens/components/HistoryPanel/HistoryPanel.types";
 import { t } from "@ValenceI18n/t";
 import { useShell } from "@ValenceClient/shell/useShell";
 import { useNavigate } from "@tanstack/react-router";

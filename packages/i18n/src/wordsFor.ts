@@ -1,4 +1,4 @@
-import type { MessageValues } from "./MessageSchema";
+import type { MessageValues } from "@ValenceI18n/MessageSchema";
 
 /**
  * Turns a message's values into the words that fill its gaps, writing each message inside it by

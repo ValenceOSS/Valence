@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PlaylistCover } from "./PlaylistCover";
+import { PlaylistCover } from "@ValenceScreens/components/PlaylistCover/PlaylistCover";
 
 const cover = (container: HTMLElement) => container.querySelectorAll("img");
 

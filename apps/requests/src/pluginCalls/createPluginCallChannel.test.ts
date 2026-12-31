@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 import type { PluginCall } from "@ValenceContracts/schemas/PluginCall";
-import { createPluginCallChannel } from "./createPluginCallChannel";
+import { createPluginCallChannel } from "@ValenceRequests/pluginCalls/createPluginCallChannel";
 
 const problemOf = async (promise: Promise<object>): Promise<string> => {
   try {

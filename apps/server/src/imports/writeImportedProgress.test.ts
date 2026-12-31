@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { watchProgress } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { writeImportedProgress } from "./writeImportedProgress";
+import { writeImportedProgress } from "@ValenceServer/imports/writeImportedProgress";
 
 const MARCH = new Date("2026-03-04T21:00:00Z");
 

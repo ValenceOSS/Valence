@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { partsInDownload } from "./partsInDownload";
+import { partsInDownload } from "@ValenceRequests/mediaRequests/partsInDownload";
 
 describe("partsInDownload", () => {
   it("reads the parts of an audiobook download from its files", async () => {

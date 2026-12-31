@@ -7,15 +7,18 @@ import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRec
 import { aDownloadClient } from "@ValenceRequests/testing/aDownloadClient";
 import { aSentDownload } from "@ValenceRequests/testing/aSentDownload";
 import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
-import { createDownloadQueue } from "./createDownloadQueue";
+import { createDownloadQueue } from "@ValenceRequests/downloads/createDownloadQueue";
 import { createMemoryEventStore } from "@ValenceRequests/events/createMemoryEventStore";
-import { DownloadClientFailure } from "./DownloadClientFailure";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
 import type { DownloadStreamFrame } from "@ValenceContracts/schemas/DownloadQueue";
-import type { TorrentFile } from "./TorrentFile";
+import type { TorrentFile } from "@ValenceRequests/downloads/TorrentFile";
 import type { ReleaseFile } from "@ValenceRequests/indexers/ReleaseFile";
-import type { ClientItem, DownloadClientAdapter } from "./DownloadClientAdapter";
-import type { DownloadClientRecord } from "./DownloadClientRecord";
-import type { SentDownloadRecord } from "./SentDownloadRecord";
+import type {
+  ClientItem,
+  DownloadClientAdapter,
+} from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
+import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownloadRecord";
 import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 import type { TorrentLayout } from "@ValenceRequests/downloads/TorrentLayout";
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
-import { aDefinitionYaml } from "./aDefinitionYaml";
-import { describeDefinition } from "./describeDefinition";
+import { aDefinitionYaml } from "@ValenceRequests/definitions/aDefinitionYaml";
+import { describeDefinition } from "@ValenceRequests/definitions/describeDefinition";
 
 const SETTINGS = `settings:
   - name: username

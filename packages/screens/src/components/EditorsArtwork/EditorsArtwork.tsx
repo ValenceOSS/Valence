@@ -2,7 +2,7 @@ import { MixArtwork } from "@ValenceScreens/components/MixArtwork/MixArtwork";
 import { ChartArtwork } from "@ValenceScreens/components/ChartArtwork/ChartArtwork";
 import { catalogueArtistPictureUrl } from "@ValenceClient/music/catalogueArtistPictureUrl";
 import { t } from "@ValenceI18n/t";
-import type { EditorsArtworkProps } from "./EditorsArtwork.types";
+import type { EditorsArtworkProps } from "@ValenceScreens/components/EditorsArtwork/EditorsArtwork.types";
 
 /**
  * The picture Valence draws for one of the editors' playlists, wherever it is shown — on its card,

@@ -1,5 +1,5 @@
 import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
-import { chooseADownloadQuality } from "./chooseADownloadQuality";
+import { chooseADownloadQuality } from "@ValenceMobile/downloads/chooseADownloadQuality";
 
 const ORIGINAL = {
   quality: "original" as const,

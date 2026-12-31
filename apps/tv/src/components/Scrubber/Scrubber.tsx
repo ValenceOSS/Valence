@@ -6,7 +6,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { useRemoteRing } from "@ValenceTv/remote/useRemoteRing";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { HWEvent } from "react-native";
-import type { ScrubberProps } from "./Scrubber.types";
+import type { ScrubberProps } from "@ValenceTv/components/Scrubber/Scrubber.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

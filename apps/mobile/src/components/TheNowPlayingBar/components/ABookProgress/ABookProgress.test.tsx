@@ -3,7 +3,7 @@ import { tracksOf } from "@ValenceClient/books/tracksOf";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlayer";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ABookProgress } from "./ABookProgress";
+import { ABookProgress } from "@ValenceMobile/components/TheNowPlayingBar/components/ABookProgress/ABookProgress";
 
 let mockFake = aFakeAudiobookPlayer();
 

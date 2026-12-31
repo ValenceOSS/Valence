@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { filesOf } from "./filesOf";
-import { gatherTitles } from "./gatherTitles";
+import { filesOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/filesOf";
+import { gatherTitles } from "@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 
 const FILM = aMediaSummary({ id: "film", durationSeconds: 6000 });

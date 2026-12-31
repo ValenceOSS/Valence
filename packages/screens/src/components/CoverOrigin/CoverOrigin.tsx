@@ -1,5 +1,5 @@
 import { keepCoverOrigin } from "@ValenceScreens/music/coverFlight";
-import type { CoverOriginProps } from "./CoverOrigin.types";
+import type { CoverOriginProps } from "@ValenceScreens/components/CoverOrigin/CoverOrigin.types";
 
 /**
  * A cover on a card, kept track of so that opening the card can lift it off and fly it to the page

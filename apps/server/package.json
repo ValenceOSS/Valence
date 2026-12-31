@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "imports": {
+    "#sandbox/*": "./src/plugins/sandbox/*.ts",
     "#dialect/*": {
       "mysql": "./src/db/mysql/*.ts",
       "default": "./src/db/postgres/*.ts"

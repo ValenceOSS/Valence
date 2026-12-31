@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { mixKindsAsked } from "./mixKindsAsked";
-import { FIRST_MIX_KINDS } from "./FIRST_MIX_KINDS";
+import { mixKindsAsked } from "@ValenceServer/music/mixes/mixKindsAsked";
+import { FIRST_MIX_KINDS } from "@ValenceServer/music/mixes/FIRST_MIX_KINDS";
 
 describe("mixKindsAsked", () => {
   it("sends an app built before it named kinds only the kinds every app reads", () => {

@@ -2,11 +2,11 @@ import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "@base-ui/react/radio-group";
 import { Star } from "@keyline-icons/react/fill";
 import { useState } from "react";
-import type { RatingProps } from "./Rating.types";
+import type { RatingProps } from "@ValenceLabs/core/components/Rating/Rating.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./rating.css";
-import { ratingStarStyles } from "./ratingStarStyles";
-import { ratingStyles } from "./ratingStyles";
+import "@ValenceLabs/core/components/Rating/rating.css";
+import { ratingStarStyles } from "@ValenceLabs/core/components/Rating/ratingStarStyles";
+import { ratingStyles } from "@ValenceLabs/core/components/Rating/ratingStyles";
 
 /** A rating out of five as a row of stars: a radio group to give one, or a fractional fill to show one, such as a 4.2 average. */
 const Rating = ({

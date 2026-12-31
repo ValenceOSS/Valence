@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { artworkAddresses } from "./artworkAddresses";
-import { fetchComingUp, fetchShows, fetchShow } from "./fetchShows";
+import { artworkAddresses } from "@ValenceClient/library/artworkAddresses";
+import { fetchComingUp, fetchShows, fetchShow } from "@ValenceClient/library/fetchShows";
 
 const fetchMock = vi.fn();
 

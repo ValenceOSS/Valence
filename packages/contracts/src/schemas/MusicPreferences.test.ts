@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MusicPreferencesSchema } from "./MusicPreferences";
+import { MusicPreferencesSchema } from "@ValenceContracts/schemas/MusicPreferences";
 
 const SAVED = {
   country: "GB",

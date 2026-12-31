@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { standingOf } from "./standingOf";
+import { standingOf } from "@ValenceServer/screenTime/standingOf";
 import type { ScreenTimeDay, ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
 
 const rules: ScreenTimeRules = {

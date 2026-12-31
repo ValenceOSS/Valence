@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FIXTURES } from "./fixtureMatrix";
+import { FIXTURES } from "@ValenceTranscoder/fixtures/fixtureMatrix";
 
 describe("FIXTURES", () => {
   it("covers both codecs that can carry an open GOP", () => {

@@ -11,7 +11,7 @@ import type {
   XtreamLogin,
 } from "@ValenceContracts/schemas/LiveTv";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import type { StoredLiveChannel } from "./LiveTvStore";
+import type { StoredLiveChannel } from "@ValenceServer/live/LiveTvStore";
 
 type LiveTvService = {
   sources: () => Promise<LiveSource[]>;

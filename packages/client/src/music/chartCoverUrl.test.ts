@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chartCoverUrl } from "./chartCoverUrl";
+import { chartCoverUrl } from "@ValenceClient/music/chartCoverUrl";
 
 describe("chartCoverUrl", () => {
   it("reads a country’s cover by its code, and the world’s without one", () => {

@@ -1,6 +1,6 @@
 import { Star } from "@keyline-icons/react/fill";
 import type { Film } from "@ValenceLabs/screens/media/Film.types";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 const TitleMeta = ({ film }: { film: Film }) => (
   <p className="mx-meta">

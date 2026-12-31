@@ -1,6 +1,9 @@
 import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
-import type { HeldAppearances, HeldSongs } from "./HeldOnScreen";
-import type { OnScreenStore, TitleToLookThrough } from "./createOnScreenStore";
+import type { HeldAppearances, HeldSongs } from "@ValenceServer/onScreen/HeldOnScreen";
+import type {
+  OnScreenStore,
+  TitleToLookThrough,
+} from "@ValenceServer/onScreen/createOnScreenStore";
 
 const UNREADABLE = 415;
 

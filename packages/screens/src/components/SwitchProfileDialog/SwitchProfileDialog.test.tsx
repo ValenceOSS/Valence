@@ -6,7 +6,7 @@ import { chooseProfile } from "@ValenceClient/profiles/chooseProfile";
 import { letGoOfTheProfile } from "@ValenceClient/profiles/letGoOfTheProfile";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { SwitchProfileDialog } from "./SwitchProfileDialog";
+import { SwitchProfileDialog } from "@ValenceScreens/components/SwitchProfileDialog/SwitchProfileDialog";
 
 vi.mock("@ValenceClient/profiles/chooseProfile", () => ({ chooseProfile: vi.fn() }));
 vi.mock("@ValenceClient/profiles/checkThePassword", () => ({ checkThePassword: vi.fn() }));

@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import { thePhonesBuild } from "./thePhonesBuild";
+import { thePhonesBuild } from "@ValenceMobile/platform/thePhonesBuild";
 
 describe("thePhonesBuild", () => {
   it("says what it runs on, and falls back to a version where none was stamped", () => {

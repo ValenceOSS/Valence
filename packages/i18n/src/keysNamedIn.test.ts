@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keysNamedIn } from "./keysNamedIn";
+import { keysNamedIn } from "@ValenceI18n/keysNamedIn";
 
 const KEYS = [
   "common.save",

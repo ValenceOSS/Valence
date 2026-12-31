@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { PodcastsView } from "./PodcastsView";
+import { PodcastsView } from "@ValenceScreens/components/MusicPage/components/PodcastsView/PodcastsView";
 
 vi.mock("@ValenceClient/podcasts/usePlayEpisode", () => ({ usePlayEpisode: () => vi.fn() }));
 

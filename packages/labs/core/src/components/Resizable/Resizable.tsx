@@ -6,12 +6,15 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import type { ResizableProps, SpringRun } from "./Resizable.types";
-import { rubberBand } from "./rubberBand";
-import { runSpring } from "./runSpring";
+import type {
+  ResizableProps,
+  SpringRun,
+} from "@ValenceLabs/core/components/Resizable/Resizable.types";
+import { rubberBand } from "@ValenceLabs/core/components/Resizable/rubberBand";
+import { runSpring } from "@ValenceLabs/core/components/Resizable/runSpring";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./resizable.css";
-import { resizableEdgeStyles } from "./resizableEdgeStyles";
+import "@ValenceLabs/core/components/Resizable/resizable.css";
+import { resizableEdgeStyles } from "@ValenceLabs/core/components/Resizable/resizableEdgeStyles";
 import { reduced } from "@ValenceLabs/core/animations/reduced";
 
 const STEP = 16;

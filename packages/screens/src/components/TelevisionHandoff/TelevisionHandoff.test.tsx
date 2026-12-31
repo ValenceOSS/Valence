@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { TelevisionHandoff } from "./TelevisionHandoff";
+import { TelevisionHandoff } from "@ValenceScreens/components/TelevisionHandoff/TelevisionHandoff";
 
 const startDeviceGrant = vi.hoisted(() => vi.fn());
 const askWhetherTheDeviceMayIn = vi.hoisted(() => vi.fn());

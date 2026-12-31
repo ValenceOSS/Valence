@@ -5,7 +5,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AGlassCircleProps } from "./AGlassCircle.types";
+import type { AGlassCircleProps } from "@ValenceMobile/components/AGlassCircle/AGlassCircle.types";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 const ROUND = 40;

@@ -6,7 +6,7 @@ import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGr
 import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
 import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 import { t } from "@ValenceI18n/t";
-import type { CalendarFiltersProps } from "./CalendarFilters.types";
+import type { CalendarFiltersProps } from "@ValenceScreens/components/CalendarPage/components/CalendarFilters/CalendarFilters.types";
 
 /**
  * The button that narrows the release calendar: to films or shows, to what is in the library or

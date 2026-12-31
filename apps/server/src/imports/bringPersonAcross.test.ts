@@ -2,10 +2,10 @@ import { eq } from "drizzle-orm";
 import { describe, expect, it, vi } from "vitest";
 import { user } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { aSourceToImport, aSourceUser } from "./aSourceToImport";
-import { bringPersonAcross } from "./bringPersonAcross";
-import { someImportServices } from "./someImportServices";
-import type { ImportServices } from "./ImportServices";
+import { aSourceToImport, aSourceUser } from "@ValenceServer/imports/aSourceToImport";
+import { bringPersonAcross } from "@ValenceServer/imports/bringPersonAcross";
+import { someImportServices } from "@ValenceServer/imports/someImportServices";
+import type { ImportServices } from "@ValenceServer/imports/ImportServices";
 
 const CONTEXT = { isYou: false, by: "account", sourceName: "Den" };
 

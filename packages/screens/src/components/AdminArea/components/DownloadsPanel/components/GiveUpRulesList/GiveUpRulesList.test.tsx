@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { GiveUpRulesList } from "./GiveUpRulesList";
+import { GiveUpRulesList } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/GiveUpRulesList/GiveUpRulesList";
 import type * as Rules from "@ValenceClient/requests/fetchGiveUpRules";
 
 const fetchGiveUpRules = vi.fn<typeof Rules.fetchGiveUpRules>();

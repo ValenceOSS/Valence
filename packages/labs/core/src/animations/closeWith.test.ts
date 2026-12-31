@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
-import { closeWith } from "./closeWith";
+import { closeWith } from "@ValenceLabs/core/animations/closeWith";
 
 afterEach(() => {
   vi.restoreAllMocks();

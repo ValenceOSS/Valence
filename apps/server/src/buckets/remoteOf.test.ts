@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { remoteOf } from "./remoteOf";
+import { remoteOf } from "@ValenceServer/buckets/remoteOf";
 import type { StoredBucket } from "@ValenceContracts/schemas/Bucket";
 
 const BUCKET: StoredBucket = {

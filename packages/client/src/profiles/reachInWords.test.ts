@@ -3,7 +3,7 @@ import { describeCeiling } from "@ValenceContracts/schemas/LibraryAccess";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
 import { t } from "@ValenceI18n/t";
-import { reachInWords } from "./reachInWords";
+import { reachInWords } from "@ValenceClient/profiles/reachInWords";
 
 const shelfOf = (
   change: Partial<LibraryReach> & { kind?: LibraryKind | undefined } = {},

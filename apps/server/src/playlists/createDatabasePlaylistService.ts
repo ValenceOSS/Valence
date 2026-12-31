@@ -42,7 +42,7 @@ import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
 import { smartEntryId } from "@ValenceServer/smart/smartEntryId";
 import { rememberFor } from "@ValenceServer/smart/rememberFor";
 import { songsMatching } from "@ValenceServer/smart/songsMatching";
-import { STEP, positionBetween } from "./positionBetween";
+import { STEP, positionBetween } from "@ValenceServer/playlists/positionBetween";
 import { isTheTrackNamed } from "@ValenceServer/music/isTheTrackNamed";
 import { chooseTrack } from "@ValenceServer/playlists/import/chooseTrack";
 import { leadArtist } from "@ValenceServer/playlists/import/leadArtist";
@@ -62,7 +62,7 @@ import type { SongRules } from "@ValenceContracts/schemas/SmartRules";
 import type { MusicService } from "@ValenceServer/music/MusicService";
 import type { SmartSong } from "@ValenceServer/smart/songsMatching";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { PlaylistService } from "./PlaylistService";
+import type { PlaylistService } from "@ValenceServer/playlists/PlaylistService";
 
 const ARTWORK_TILES = 4;
 

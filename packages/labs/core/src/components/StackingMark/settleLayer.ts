@@ -1,4 +1,4 @@
-import type { LayerAnimation } from "./LayerAnimation";
+import type { LayerAnimation } from "@ValenceLabs/core/components/StackingMark/LayerAnimation";
 
 const STANDS_AT = 0.3;
 

@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { jsonAsText } from "./jsonAsText";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/postgres/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/postgres/aPlayground";
+import { jsonAsText } from "@ValenceDatabase/postgres/jsonAsText";
+import type { AnyDatabase } from "@ValenceDatabase/postgres/AnyDatabase";
 
 let db: AnyDatabase;
 

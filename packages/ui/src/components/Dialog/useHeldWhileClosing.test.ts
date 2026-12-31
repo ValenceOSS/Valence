@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useHeldWhileClosing } from "./useHeldWhileClosing";
+import { useHeldWhileClosing } from "@ValenceUI/Dialog.useHeldWhileClosing";
 
 describe("useHeldWhileClosing", () => {
   it("follows the content while the dialog is open", () => {

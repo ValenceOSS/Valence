@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { showSlug, LONGEST } from "./showSlug";
+import { showSlug, LONGEST } from "@ValenceCore/functions/showSlug";
 
 describe("showSlug", () => {
   it("makes a title safe to put in an address", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { instantOf } from "./instantOf";
+import { instantOf } from "@ValenceClient/admin/instantOf";
 
 describe("instantOf", () => {
   it("finds when a summer clock in London reads a given time", () => {

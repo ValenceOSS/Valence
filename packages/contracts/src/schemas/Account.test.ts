@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { AccountListSchema, AccountSchema } from "./Account";
-import { ViewerProfileSchema } from "./ViewerProfile";
+import { AccountListSchema, AccountSchema } from "@ValenceContracts/schemas/Account";
+import { ViewerProfileSchema } from "@ValenceContracts/schemas/ViewerProfile";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const face = {

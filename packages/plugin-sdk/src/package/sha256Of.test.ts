@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sha256Of } from "./sha256Of";
+import { sha256Of } from "@ValenceSDK/package/sha256Of";
 
 describe("sha256Of", () => {
   it("writes the digest as lower-case hex", () => {

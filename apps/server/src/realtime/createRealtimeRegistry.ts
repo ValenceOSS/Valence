@@ -1,7 +1,7 @@
 import { mayHearTopic, splitByEntitlement } from "@ValenceContracts/schemas/Realtime";
-import { createCoalescer } from "./createCoalescer";
-import type { Coalesced, Schedule } from "./createCoalescer";
-import type { Entitlements } from "./createEntitlements";
+import { createCoalescer } from "@ValenceServer/realtime/createCoalescer";
+import type { Coalesced, Schedule } from "@ValenceServer/realtime/createCoalescer";
+import type { Entitlements } from "@ValenceServer/realtime/createEntitlements";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { FromServer, RealtimeTopic } from "@ValenceContracts/schemas/Realtime";
 import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";

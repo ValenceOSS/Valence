@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { AuthScene } from "./AuthScene";
+import { AuthScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/AuthVignette/components/AuthScene/AuthScene";
 
 /**
  * Draws the scene at one frame of it.

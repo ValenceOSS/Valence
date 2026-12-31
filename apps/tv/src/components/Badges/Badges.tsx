@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { AgeRating } from "@ValenceTv/components/AgeRating/AgeRating";
-import type { BadgesProps } from "./Badges.types";
+import type { BadgesProps } from "@ValenceTv/components/Badges/Badges.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**

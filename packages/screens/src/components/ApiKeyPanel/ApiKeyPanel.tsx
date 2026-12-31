@@ -13,7 +13,7 @@ import {
 } from "@ValenceClient/account/fetchApiKeys";
 import type { ApiKey } from "@ValenceContracts/schemas/ApiKey";
 import { ApiKeyList } from "@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList";
-import type { ApiKeyPanelProps } from "./ApiKeyPanel.types";
+import type { ApiKeyPanelProps } from "@ValenceScreens/components/ApiKeyPanel/ApiKeyPanel.types";
 import { t } from "@ValenceI18n/t";
 
 const NOT_ALLOWED = 403;

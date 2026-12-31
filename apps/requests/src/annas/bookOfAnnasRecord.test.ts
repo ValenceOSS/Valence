@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bookOfAnnasRecord } from "./bookOfAnnasRecord";
-import { torrentKeyOf } from "./torrentKeyOf";
+import { bookOfAnnasRecord } from "@ValenceRequests/annas/bookOfAnnasRecord";
+import { torrentKeyOf } from "@ValenceRequests/annas/torrentKeyOf";
 
 const MD5 = "a".repeat(32);
 

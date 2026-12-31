@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { kindOfChapter } from "./kindOfChapter";
+import { kindOfChapter } from "@ValenceServer/segments/kindOfChapter";
 
 const RUNS = 2640;
 

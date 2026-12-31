@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { NumberField } from "./NumberField";
+import { NumberField } from "@ValenceLabs/core/components/NumberField/NumberField";
 
 describe("NumberField", () => {
   it("steps its number up and down within its bounds", async () => {

@@ -4,7 +4,7 @@ import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { PlayingBars } from "@ValenceTv/components/PlayingBars/PlayingBars";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { NumberedRowProps } from "./NumberedRow.types";
+import type { NumberedRowProps } from "@ValenceTv/components/NumberedRow/NumberedRow.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**

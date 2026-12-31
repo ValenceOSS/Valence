@@ -1,4 +1,4 @@
-import { BrandSchema, NO_BRAND } from "./Brand";
+import { BrandSchema, NO_BRAND } from "@ValenceContracts/schemas/Brand";
 import { z } from "zod";
 import { t } from "@ValenceI18n/t";
 

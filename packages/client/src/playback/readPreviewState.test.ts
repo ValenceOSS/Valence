@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readPreviewState } from "./readPreviewState";
+import { readPreviewState } from "@ValenceClient/playback/readPreviewState";
 
 const respondWith = (status: number) => {
   vi.stubGlobal(

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareReleases } from "./compareReleases";
+import { compareReleases } from "@ValenceServer/updates/compareReleases";
 
 describe("compareReleases", () => {
   it("finds the newer release whichever number differs", () => {

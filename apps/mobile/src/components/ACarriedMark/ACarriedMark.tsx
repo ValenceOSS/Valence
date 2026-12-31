@@ -1,7 +1,7 @@
 import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
 import { TheMark } from "@ValenceMobile/components/TheMark/TheMark";
 import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
-import type { ACarriedMarkProps } from "./ACarriedMark.types";
+import type { ACarriedMarkProps } from "@ValenceMobile/components/ACarriedMark/ACarriedMark.types";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 /**

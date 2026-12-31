@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { AMoodBackground } from "@ValenceMobile/components/AMoodBackground/AMoodBackground";
 import { ADotField } from "@ValenceMobile/components/ADotField/ADotField";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { AWayInLights } from "./AWayInLights";
+import { AWayInLights } from "@ValenceMobile/components/AWayInLights/AWayInLights";
 
 jest.mock("@ValenceMobile/components/AMoodBackground/AMoodBackground", () => ({
   AMoodBackground: jest.fn(() => null),

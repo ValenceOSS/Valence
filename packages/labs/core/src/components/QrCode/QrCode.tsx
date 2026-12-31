@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { toDataURL } from "qrcode";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { QrCodeProps } from "./QrCode.types";
+import type { QrCodeProps } from "@ValenceLabs/core/components/QrCode/QrCode.types";
 
 const DEFAULT_SIZE = 192;
 

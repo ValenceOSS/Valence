@@ -1,6 +1,6 @@
 import { sortKeyOf } from "@ValenceCore/functions/sortKeyOf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { MediaTitle } from "./MediaTitle.types";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -6,8 +6,8 @@ import { chooseTheme } from "@ValenceClient/shell/theme";
 import { choosePluginTheme } from "@ValenceClient/plugins/pluginThemeChoice";
 import { keepPluginTheme } from "@ValenceClient/plugins/keepPluginTheme";
 import { PluginThemeSchema } from "@ValenceSDK/theme/PluginThemeSchema";
-import { theColours } from "./theColours";
-import { useTheColours } from "./useTheColours";
+import { theColours } from "@ValenceMobile/theme/theColours";
+import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 
 jest.mock("react-native/Libraries/Utilities/useColorScheme");
 

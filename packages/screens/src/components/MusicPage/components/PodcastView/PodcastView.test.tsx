@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { PodcastView } from "./PodcastView";
+import { PodcastView } from "@ValenceScreens/components/MusicPage/components/PodcastView/PodcastView";
 
 const play = vi.hoisted(() => vi.fn());
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));

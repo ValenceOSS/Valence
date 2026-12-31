@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { A_NEW_CLIENT } from "./readDownloadClientForm";
-import type { DownloadClientForm } from "./readDownloadClientForm";
-import { downloadClientFormSchema } from "./downloadClientFormSchema";
+import { A_NEW_CLIENT } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/readDownloadClientForm";
+import type { DownloadClientForm } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/readDownloadClientForm";
+import { downloadClientFormSchema } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/downloadClientFormSchema";
 
 const FILLED = { ...A_NEW_CLIENT, name: " qBittorrent ", url: " http://qbittorrent:8080 " };
 

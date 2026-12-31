@@ -1,7 +1,7 @@
 import { useId, useMemo } from "react";
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, YAxis } from "recharts";
 import { cn } from "@ValenceUI/cn";
-import type { TrendChartProps, TrendLine } from "./TrendChart.types";
+import type { TrendChartProps, TrendLine } from "@ValenceUI/TrendChart.types";
 import { t } from "@ValenceI18n/t";
 
 const MORPH_MS = 450;

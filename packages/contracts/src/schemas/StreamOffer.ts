@@ -6,7 +6,7 @@ import {
   ReleaseSourceSchema,
   ResolutionSchema,
   VideoCodecSchema,
-} from "./ParsedRelease";
+} from "@ValenceContracts/schemas/ParsedRelease";
 
 const StreamOfferSchema = z.object({
   id: z.string().min(1).max(200),

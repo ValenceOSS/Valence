@@ -4,7 +4,7 @@ import { aFakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import { useHeldFiles } from "./useHeldFiles";
+import { useHeldFiles } from "@ValenceClient/downloads/useHeldFiles";
 
 const aFilm = (over: Partial<HeldFile> = {}): HeldFile => ({
   downloadId: "2b2b7f7e-2f0e-4a5e-9c2f-2b9b1e1f0a11",

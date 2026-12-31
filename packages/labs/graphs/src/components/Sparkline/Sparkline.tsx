@@ -1,7 +1,7 @@
 import { AreaClosed, LinePath } from "@visx/shape";
 import { scaleLinear } from "@visx/scale";
 import { useId } from "react";
-import type { SparklineProps } from "./Sparkline.types";
+import type { SparklineProps } from "@ValenceLabs/graphs/components/Sparkline/Sparkline.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { chartStyles } from "@ValenceLabs/graphs/components/Chart/chartStyles";
 

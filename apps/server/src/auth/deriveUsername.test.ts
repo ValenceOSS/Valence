@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deriveUsername } from "./deriveUsername";
+import { deriveUsername } from "@ValenceServer/auth/deriveUsername";
 
 const nobody = new Set<string>();
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport";
-import { sendTelemetryReport } from "./sendTelemetryReport";
+import { sendTelemetryReport } from "@ValenceServer/telemetry/sendTelemetryReport";
 
 const REPORT = TelemetryReportSchema.parse({
   schemaVersion: 1,

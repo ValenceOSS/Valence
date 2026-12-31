@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { profileColourOf } from "./profileColourOf";
+import { profileColourOf } from "@ValenceCore/functions/profileColourOf";
 
 describe("profileColourOf", () => {
   it("keeps a colour already between dark and pale as it is", () => {

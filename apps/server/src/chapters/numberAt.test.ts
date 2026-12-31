@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { numberAt } from "./numberAt";
+import { numberAt } from "@ValenceServer/chapters/numberAt";
 
 describe("numberAt", () => {
   it.each([

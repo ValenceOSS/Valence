@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { describeCatalogueTitle } from "./describeCatalogueTitle";
-import type { DescriptionSources } from "./describeCatalogueTitle";
+import { describeCatalogueTitle } from "@ValenceServer/requests/catalogue/describeCatalogueTitle";
+import type { DescriptionSources } from "@ValenceServer/requests/catalogue/describeCatalogueTitle";
 
 const PINK_FLOYD = "83d91898-7763-47d7-b03b-b92132375c47";
 

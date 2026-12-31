@@ -8,7 +8,7 @@ import { fetchProfileTitles } from "@ValenceClient/profiles/fetchProfileTitles";
 import { fetchItemsAcross, fetchLibraries } from "@ValenceClient/library/fetchLibrary";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { t } from "@ValenceI18n/t";
-import { TheProfileTitles } from "./TheProfileTitles";
+import { TheProfileTitles } from "@ValenceMobile/components/TheAccount/components/TheProfileTitles/TheProfileTitles";
 
 jest.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: jest.fn() }));
 

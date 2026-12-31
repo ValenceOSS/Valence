@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CreditFrame } from "@ValenceServer/transcoder/TranscoderClient";
-import { splitAtScenes } from "./splitAtScenes";
+import { splitAtScenes } from "@ValenceServer/chapters/splitAtScenes";
 
 const frame = (seconds: number, bright: number, blackPercent = 0): CreditFrame => ({
   seconds,

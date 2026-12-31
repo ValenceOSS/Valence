@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type * as Motion from "@ValenceClient/shell/useMotion";
-import { PlayingBars } from "./PlayingBars";
+import { PlayingBars } from "@ValenceScreens/components/PlayingBars/PlayingBars";
 
 const motion = vi.hoisted(() => ({ motion: "system" }));
 

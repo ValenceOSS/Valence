@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import Animated, { Extrapolation, interpolate, useAnimatedStyle } from "react-native-reanimated";
-import type { ARowSlotProps } from "./ARowSlot.types";
+import type { ARowSlotProps } from "@ValenceMobile/components/AWhoIsWatching/components/AFaceRow/components/ARowSlot/ARowSlot.types";
 
 const AWAY_SCALE = 0.62;
 

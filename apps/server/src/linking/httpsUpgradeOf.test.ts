@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { httpsUpgradeOf } from "./httpsUpgradeOf";
+import { httpsUpgradeOf } from "@ValenceServer/linking/httpsUpgradeOf";
 
 describe("httpsUpgradeOf", () => {
   it("follows the same name to https, on the default port or the same one", () => {

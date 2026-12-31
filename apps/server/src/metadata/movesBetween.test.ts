@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { movesBetween } from "./movesBetween";
+import { movesBetween } from "@ValenceServer/metadata/movesBetween";
 
 describe("movesBetween", () => {
   it("moves a film’s edits from its file to the entry it is matched to", () => {

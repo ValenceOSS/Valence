@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import type { FolderSizeProps } from "./FolderSize.types";
+import type { FolderSizeProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FolderSize/FolderSize.types";
 import { t } from "@ValenceI18n/t";
 
 /**

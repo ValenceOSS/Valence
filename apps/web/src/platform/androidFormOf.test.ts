@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { androidFormOf } from "./androidFormOf";
+import { androidFormOf } from "@ValenceWeb/platform/androidFormOf";
 
 const CHROME_DESKTOP_SITE =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";

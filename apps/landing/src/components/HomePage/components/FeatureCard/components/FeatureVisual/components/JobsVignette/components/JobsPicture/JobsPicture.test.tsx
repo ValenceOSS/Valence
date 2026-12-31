@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { JobsPicture } from "./JobsPicture";
+import { JobsPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/JobsVignette/components/JobsPicture/JobsPicture";
 
 describe("JobsPicture", () => {
   it("lists the jobs on the app’s own rows, each with its schedule and a button to run it", () => {

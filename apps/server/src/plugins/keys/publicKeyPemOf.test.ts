@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { publicKeyPemOf } from "./publicKeyPemOf";
+import { publicKeyPemOf } from "@ValenceServer/plugins/keys/publicKeyPemOf";
 
 const ed25519 = generateKeyPairSync("ed25519")
   .publicKey.export({ type: "spki", format: "pem" })

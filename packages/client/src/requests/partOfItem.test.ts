@@ -1,6 +1,6 @@
 import { toMessage } from "@ValenceI18n/toMessage";
 import { describe, expect, it } from "vitest";
-import { partOfItem } from "./partOfItem";
+import { partOfItem } from "@ValenceClient/requests/partOfItem";
 
 describe("partOfItem", () => {
   it("says where each state stands", () => {

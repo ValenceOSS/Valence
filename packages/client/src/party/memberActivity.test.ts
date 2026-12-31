@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { memberActivity } from "./memberActivity";
+import { memberActivity } from "@ValenceClient/party/memberActivity";
 
 describe("memberActivity", () => {
   it("says somebody playing along is doing so", () => {

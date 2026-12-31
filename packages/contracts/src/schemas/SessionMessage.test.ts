@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { SESSION_MESSAGE_MAX_LENGTH, SessionMessageSchema } from "./SessionMessage";
+import {
+  SESSION_MESSAGE_MAX_LENGTH,
+  SessionMessageSchema,
+} from "@ValenceContracts/schemas/SessionMessage";
 
 describe("SessionMessageSchema", () => {
   it("refuses a message that is only spaces", () => {

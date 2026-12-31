@@ -7,7 +7,7 @@ import {
   NAME_MAX,
   profileInitial,
   profileAvatarUrl,
-} from "./ViewerProfile";
+} from "@ValenceContracts/schemas/ViewerProfile";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const PROFILE = {

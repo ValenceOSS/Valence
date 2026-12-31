@@ -1,6 +1,6 @@
 import { asc, desc, sql } from "drizzle-orm";
 import { logRecord } from "#dialect/Schema";
-import { logFilterFor } from "./logFilterFor";
+import { logFilterFor } from "@ValenceServer/logging/logFilterFor";
 import type { SQL } from "drizzle-orm";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { LogQuery, LogSort } from "@ValenceContracts/schemas/Log";

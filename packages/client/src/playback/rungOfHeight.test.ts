@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rungOfHeight } from "./rungOfHeight";
+import { rungOfHeight } from "@ValenceClient/playback/rungOfHeight";
 
 describe("rungOfHeight", () => {
   it("names a picture by the rung of its own height", () => {

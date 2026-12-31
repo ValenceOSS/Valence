@@ -4,8 +4,8 @@ import { library, mediaItem, streamedChoice } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import { isUniqueViolation } from "@ValenceDatabase/isUniqueViolation";
 import { t } from "@ValenceI18n/t";
-import { STREAMED_PREFIX } from "./STREAMED_PREFIX";
-import { streamedPathOf } from "./streamedPathOf";
+import { STREAMED_PREFIX } from "@ValenceServer/streamSources/STREAMED_PREFIX";
+import { streamedPathOf } from "@ValenceServer/streamSources/streamedPathOf";
 
 type StreamedChoice = {
   mediaItemId: string;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { announcesCompletion } from "./announcesCompletion";
+import { announcesCompletion } from "@ValenceServer/jobs/announcesCompletion";
 
 describe("announcesCompletion", () => {
   it("leaves a scan to library.scanned, which says what it found and covers the whole run", () => {

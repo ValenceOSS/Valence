@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { ArtistStory } from "./ArtistStory";
+import { ArtistStory } from "@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistStory/ArtistStory";
 
 const ARTIST_ID = "00000000-0000-4000-8000-00000000a7a7";
 

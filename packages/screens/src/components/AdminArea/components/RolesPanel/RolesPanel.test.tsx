@@ -6,7 +6,7 @@ import { somePluginContributions } from "@ValenceClient/testing/somePluginContri
 import type { Account } from "@ValenceClient/admin/fetchAccounts";
 import type { Role } from "@ValenceContracts/schemas/Permission";
 import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
-import { RolesPanel } from "./RolesPanel";
+import { RolesPanel } from "@ValenceScreens/components/AdminArea/components/RolesPanel/RolesPanel";
 
 const mocks = vi.hoisted(() => ({
   fetchPermissionCatalogue: vi.fn(),

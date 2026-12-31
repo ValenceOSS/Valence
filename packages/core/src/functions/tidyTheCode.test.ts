@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tidyTheCode } from "./tidyTheCode";
+import { tidyTheCode } from "@ValenceCore/functions/tidyTheCode";
 
 describe("a code somebody typed off a television", () => {
   it("takes the dash out, whether or not it was on the screen", () => {

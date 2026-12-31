@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderTemplate } from "./renderTemplate";
+import { renderTemplate } from "@ValenceRequests/cardigann/renderTemplate";
 
 const VARIABLES = {
   ".Config.sitelink": "https://tracker.example/",

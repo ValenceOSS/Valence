@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { BrowsePage } from "./BrowsePage";
+import { BrowsePage } from "@ValenceScreens/components/BrowsePage/BrowsePage";
 import type { BrowseAreaProps } from "@ValenceScreens/components/BrowseArea/BrowseArea.types";
 
 const drawn = vi.hoisted((): { props: BrowseAreaProps | null } => ({ props: null }));

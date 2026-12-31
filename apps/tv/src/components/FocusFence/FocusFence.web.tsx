@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { View } from "react-native";
 import { guideRules } from "@ValenceTv/focus/guideRules";
 import { useDrawnElement } from "@ValenceTv/web/useDrawnElement";
-import type { FocusFenceProps } from "./FocusFence.types";
+import type { FocusFenceProps } from "@ValenceTv/components/FocusFence/FocusFence.types";
 
 /**
  * Keeps the remote out of what it holds while shut, for a television's browser: a plain view the

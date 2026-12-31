@@ -14,7 +14,7 @@ import {
   buildInterruptQuery,
   buildStatsQuery,
   createJobHistoryStore,
-} from "./createJobHistoryStore";
+} from "@ValenceServer/jobs/createJobHistoryStore";
 
 /**
  * Builds the read query without running it, so its SQL can be inspected on a machine with no

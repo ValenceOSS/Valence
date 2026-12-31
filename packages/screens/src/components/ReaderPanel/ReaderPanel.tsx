@@ -7,7 +7,7 @@ import {
 } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { ReaderPanelProps } from "./ReaderPanel.types";
+import type { ReaderPanelProps } from "@ValenceScreens/components/ReaderPanel/ReaderPanel.types";
 import { t } from "@ValenceI18n/t";
 
 /**

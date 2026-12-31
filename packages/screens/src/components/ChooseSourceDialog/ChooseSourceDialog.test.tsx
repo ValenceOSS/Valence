@@ -4,8 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { aStreamOffer } from "@ValenceClient/testing/aStreamOffer";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { StreamOffers } from "@ValenceContracts/schemas/StreamOffer";
-import { ChooseSourceDialog } from "./ChooseSourceDialog";
-import type { ChooseSourceDialogProps } from "./ChooseSourceDialog.types";
+import { ChooseSourceDialog } from "@ValenceScreens/components/ChooseSourceDialog/ChooseSourceDialog";
+import type { ChooseSourceDialogProps } from "@ValenceScreens/components/ChooseSourceDialog/ChooseSourceDialog.types";
 
 const OFFERS: StreamOffers = {
   offers: [

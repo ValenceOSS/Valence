@@ -3,8 +3,8 @@ import { describe, expect, it, vi } from "vitest";
 import { createPresenceService } from "@ValenceServer/presence/PresenceService";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 import type { MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
-import { activityOf } from "./activityOf";
-import type { DeviceReaders } from "./activityOf";
+import { activityOf } from "@ValenceServer/screenTime/activityOf";
+import type { DeviceReaders } from "@ValenceServer/screenTime/activityOf";
 
 const reason: Reason = {
   code: "ClientSupportsSource",

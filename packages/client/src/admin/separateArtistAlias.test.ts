@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { separateArtistAlias } from "./separateArtistAlias";
+import { separateArtistAlias } from "@ValenceClient/admin/separateArtistAlias";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

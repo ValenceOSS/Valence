@@ -1,9 +1,9 @@
-import { buildMixes } from "./buildMixes";
-import { buildBlends } from "./buildBlends";
+import { buildMixes } from "@ValenceServer/music/mixes/buildMixes";
+import { buildBlends } from "@ValenceServer/music/mixes/buildBlends";
 import type { CatalogueSong, MusicService } from "@ValenceServer/music/MusicService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { Mix } from "./Mix";
-import type { MusicPlays, PlayCount } from "./MusicPlays";
+import type { Mix } from "@ValenceServer/music/mixes/Mix";
+import type { MusicPlays, PlayCount } from "@ValenceServer/music/mixes/MusicPlays";
 
 const DAY_MS = 86_400_000;
 

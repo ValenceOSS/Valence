@@ -1,4 +1,4 @@
-import { heldStillOf } from "./heldStillOf";
+import { heldStillOf } from "@ValenceMobile/platform/heldStillOf";
 
 jest.mock("expo-file-system/legacy", () => ({ documentDirectory: "file:///phone/" }));
 

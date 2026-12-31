@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { Film, House } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
 import type { TabNavItem } from "@ValenceLabs/core/components/Tabs/Tabs.types";
-import { TabNav } from "./TabNav";
+import { TabNav } from "@ValenceLabs/core/components/TabNav/TabNav";
 
 const items = [
   { value: "home", label: "Home", href: "/", icon: House, activeIcon: Film },

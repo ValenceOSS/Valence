@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react-native";
 import { useAnimatedRef } from "react-native-reanimated";
-import { whereIs } from "./whereIs";
+import { whereIs } from "@ValenceMobile/carrying/whereIs";
 
 /**
  * A reference to a view on screen that has been laid out in the box given.

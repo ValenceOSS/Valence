@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stepSlide } from "./stepSlide";
+import { stepSlide } from "@ValenceLabs/core/animations/stepSlide";
 
 describe("stepSlide", () => {
   it("arrives from the side it was reached from and leaves by the other", () => {

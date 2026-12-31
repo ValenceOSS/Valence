@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { frameRegion } from "./frameRegion";
+import { frameRegion } from "@ValenceServer/pictures/frameRegion";
 
 describe("frameRegion", () => {
   it("shows the largest square in the middle of a picture that is not framed", () => {

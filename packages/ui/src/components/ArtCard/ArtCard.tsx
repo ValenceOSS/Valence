@@ -3,7 +3,7 @@ import { Button } from "@ValenceUI/Button";
 import { Link } from "@ValenceUI/Link";
 import { cn } from "@ValenceUI/cn";
 import { WatchedBar } from "@ValenceUI/WatchedBar";
-import type { ArtCardProps } from "./ArtCard.types";
+import type { ArtCardProps } from "@ValenceUI/ArtCard.types";
 
 /**
  * A title as a picture alone, the way a streaming service's home page lays one out: its backdrop,

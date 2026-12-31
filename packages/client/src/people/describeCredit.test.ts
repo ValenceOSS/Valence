@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { describeCredit } from "./describeCredit";
+import { describeCredit } from "@ValenceClient/people/describeCredit";
 import type { PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**

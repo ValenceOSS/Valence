@@ -1,7 +1,7 @@
 import { describeLogTime } from "@ValenceClient/admin/describeLogTime";
 import { CodeBlock } from "@ValenceLabs/core/components/CodeBlock/CodeBlock";
 import { t } from "@ValenceI18n/t";
-import type { LogConsoleProps } from "./LogConsole.types";
+import type { LogConsoleProps } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogConsole/LogConsole.types";
 
 /**
  * The log as a console prints it, for reading the way the containers write it: numbered lines of

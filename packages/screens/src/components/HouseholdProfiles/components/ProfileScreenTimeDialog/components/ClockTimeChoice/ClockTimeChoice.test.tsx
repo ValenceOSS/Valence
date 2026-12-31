@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
-import { ClockTimeChoice } from "./ClockTimeChoice";
+import { ClockTimeChoice } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/components/ClockTimeChoice/ClockTimeChoice";
 
 describe("ClockTimeChoice", () => {
   it("offers every half hour of the day", async () => {

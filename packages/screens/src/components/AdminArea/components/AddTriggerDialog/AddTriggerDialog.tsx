@@ -10,10 +10,10 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { DAY_NAMES } from "@ValenceClient/admin/describeTrigger";
-import { AddTriggerFormSchema } from "./AddTriggerFormSchema";
-import { INTERVAL_UNITS } from "./INTERVAL_UNITS";
-import { TRIGGER_TYPES } from "./TRIGGER_TYPES";
-import type { AddTriggerDialogProps } from "./AddTriggerDialog.types";
+import { AddTriggerFormSchema } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/AddTriggerFormSchema";
+import { INTERVAL_UNITS } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/INTERVAL_UNITS";
+import { TRIGGER_TYPES } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/TRIGGER_TYPES";
+import type { AddTriggerDialogProps } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/AddTriggerDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const DAYS = DAY_NAMES.map((name, index) => ({ id: index.toString(), label: name }));

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { profileLetGo } from "./profileLetGo";
+import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
 
 describe("profileLetGo", () => {
   it("tells everybody listening that the profile was let go of", () => {

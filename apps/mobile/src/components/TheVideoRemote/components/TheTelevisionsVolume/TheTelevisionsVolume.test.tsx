@@ -1,5 +1,5 @@
 import { act, fireEvent, render } from "@testing-library/react-native";
-import { TheTelevisionsVolume } from "./TheTelevisionsVolume";
+import { TheTelevisionsVolume } from "@ValenceMobile/components/TheVideoRemote/components/TheTelevisionsVolume/TheTelevisionsVolume";
 
 const mockListeners = new Set<(change: object) => void>();
 

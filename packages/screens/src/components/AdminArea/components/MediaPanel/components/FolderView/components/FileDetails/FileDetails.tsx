@@ -9,13 +9,13 @@ import { FILE_STATUS_LOOKS } from "@ValenceScreens/components/AdminArea/componen
 import { reasonOfEntry } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/reasonOfEntry";
 import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
 import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
-import { BookFacts } from "./components/BookFacts/BookFacts";
-import { FileStreams } from "./components/FileStreams/FileStreams";
-import { TrackFacts } from "./components/TrackFacts/TrackFacts";
+import { BookFacts } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/components/BookFacts/BookFacts";
+import { FileStreams } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/components/FileStreams/FileStreams";
+import { TrackFacts } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/components/TrackFacts/TrackFacts";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import type { FolderMeasure } from "@ValenceContracts/schemas/LibraryFiles";
-import type { FileDetailsProps } from "./FileDetails.types";
+import type { FileDetailsProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/FileDetails.types";
 import { t } from "@ValenceI18n/t";
 
 /**

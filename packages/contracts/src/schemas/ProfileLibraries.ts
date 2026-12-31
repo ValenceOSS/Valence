@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LibraryKindSchema } from "./Library";
+import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
 
 const ProfileLibrarySchema = z.object({
   id: z.string(),

@@ -3,8 +3,8 @@ import { configure } from "@testing-library/react";
 import { afterEach, beforeEach } from "vitest";
 import { toast } from "sonner";
 import { MotionGlobalConfig } from "motion/react";
-import { installATestClient } from "./src/testing/installATestClient";
-import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import { installATestClient } from "@ValenceScreens/testing/installATestClient";
+import { tidyAfterATest } from "@ValenceScreens/testing/tidyAfterATest";
 import { quietLateRenderWarnings } from "@valence/ui/src/testing/quietLateRenderWarnings";
 import "@valence/ui/src/testing/stubMediaElements";
 import "@valence/ui/src/testing/stubLayout";
@@ -65,11 +65,11 @@ if (!("ResizeObserver" in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 
-if (!("scrollIntoView" in Element.prototype)) {
+if (typeof Element.prototype.scrollIntoView !== "function") {
   Element.prototype.scrollIntoView = (): void => undefined;
 }
 
-if (!("scrollTo" in Element.prototype)) {
+if (typeof Element.prototype.scrollTo !== "function") {
   Element.prototype.scrollTo = (): void => undefined;
 }
 

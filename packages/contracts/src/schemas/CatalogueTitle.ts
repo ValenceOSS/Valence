@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { QueuedDownloadStateSchema } from "./DownloadQueue";
+import { QueuedDownloadStateSchema } from "@ValenceContracts/schemas/DownloadQueue";
 import {
   CatalogueAlbumSchema,
   MediaRequestKindSchema,
   MediaRequestStateSchema,
   RequesterSchema,
-} from "./MediaRequest";
+} from "@ValenceContracts/schemas/MediaRequest";
 
 const CATALOGUE_STANDINGS = ["library", "linked", "requested", "askable"] as const;
 

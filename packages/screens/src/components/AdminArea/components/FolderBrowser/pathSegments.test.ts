@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pathSegments } from "./pathSegments";
+import { pathSegments } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments";
 
 describe("pathSegments", () => {
   it("steps down from the top of the disk to the folder given", () => {

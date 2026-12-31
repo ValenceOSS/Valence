@@ -1,4 +1,4 @@
-import type { StoredChoice } from "./StoredChoice";
+import type { StoredChoice } from "@ValenceClient/shell/choices/StoredChoice";
 
 const TEXT_SIZE = {
   key: "valence.textSize",

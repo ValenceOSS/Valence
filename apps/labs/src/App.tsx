@@ -1,6 +1,6 @@
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { useEffect, useState, type ComponentType } from "react";
-import Progress, { COMPONENTS } from "./PROGRESS.mdx";
+import Progress, { COMPONENTS } from "@ValenceLabsSite/PROGRESS.mdx";
 import { ArrowLeft, ArrowRight, Monitor, Moon, Sun } from "@keyline-icons/react";
 import { ApiReference } from "@ValenceLabsSite/lab/ApiReference";
 import { Dither } from "@ValenceLabsSite/lab/Dither";

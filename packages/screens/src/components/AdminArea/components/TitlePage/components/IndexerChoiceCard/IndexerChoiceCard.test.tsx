@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { IndexerChoiceCard } from "./IndexerChoiceCard";
+import { IndexerChoiceCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/IndexerChoiceCard/IndexerChoiceCard";
 
 const INDEXERS = [
   { id: "animetracker", name: "AnimeTracker", libraryIds: ["anime"] },

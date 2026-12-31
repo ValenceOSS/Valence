@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import { createSourceCaller } from "./createSourceCaller";
-import type { SourceFetch } from "./createSourceCaller";
-import { SourceFailure } from "./SourceFailure";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import { createSourceCaller } from "@ValenceServer/imports/createSourceCaller";
+import type { SourceFetch } from "@ValenceServer/imports/createSourceCaller";
+import { SourceFailure } from "@ValenceServer/imports/SourceFailure";
 
 const Shape = z.object({ a: z.number() });
 

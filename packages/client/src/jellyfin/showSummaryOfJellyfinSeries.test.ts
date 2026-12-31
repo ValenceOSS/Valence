@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { showSummaryOfJellyfinSeries } from "./showSummaryOfJellyfinSeries";
-import { aFakeStore } from "./testing/aFakeStore";
-import { aJellyfinFilm } from "./testing/aJellyfinFilm";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { showSummaryOfJellyfinSeries } from "@ValenceClient/jellyfin/showSummaryOfJellyfinSeries";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
+import { aJellyfinFilm } from "@ValenceClient/jellyfin/testing/aJellyfinFilm";
 
 describe("showSummaryOfJellyfinSeries", () => {
   it("lets the programme stand for itself, so its pictures are found under its own identifier", () => {

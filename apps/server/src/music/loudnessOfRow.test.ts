@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loudnessOfRow } from "./loudnessOfRow";
+import { loudnessOfRow } from "@ValenceServer/music/loudnessOfRow";
 
 describe("loudnessOfRow", () => {
   it("hands on a measured track’s loudness", () => {

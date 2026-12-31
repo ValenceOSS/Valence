@@ -12,7 +12,7 @@ import { saidWhen } from "@ValenceClient/format/saidWhen";
 import { shareStanding } from "@ValenceClient/sharing/shareStanding";
 import { untilWhen } from "@ValenceClient/sharing/untilWhen";
 import { t } from "@ValenceI18n/t";
-import type { ShareRowProps } from "./ShareRow.types";
+import type { ShareRowProps } from "@ValenceScreens/components/AccountArea/components/SharePanel/components/ShareRow/ShareRow.types";
 
 const POSTER_ASPECT = 2 / 3;
 

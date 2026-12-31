@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ContextMenu } from "./ContextMenu";
+import { ContextMenu } from "@ValenceUI/ContextMenu";
 
 const open = () => {
   fireEvent.contextMenu(screen.getByText("Even In Arcadia"));

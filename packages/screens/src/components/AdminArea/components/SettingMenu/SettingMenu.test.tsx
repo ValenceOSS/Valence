@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { SettingMenu } from "./SettingMenu";
+import { SettingMenu } from "@ValenceScreens/components/AdminArea/components/SettingMenu/SettingMenu";
 
 const OPTIONS = [
   { id: "GB", label: "United Kingdom" },

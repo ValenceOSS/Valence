@@ -21,8 +21,8 @@ import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
 import { Equaliser } from "@ValenceScreens/components/Equaliser/Equaliser";
 import { PLAYER_MENU_OFFSET } from "@ValenceScreens/components/VideoPlayer/PLAYER_MENU_OFFSET";
-import { gatherSeasons } from "./gatherSeasons";
-import type { EpisodeMenuProps } from "./EpisodeMenu.types";
+import { gatherSeasons } from "@ValenceScreens/components/VideoPlayer/components/EpisodeMenu/gatherSeasons";
+import type { EpisodeMenuProps } from "@ValenceScreens/components/VideoPlayer/components/EpisodeMenu/EpisodeMenu.types";
 import { t } from "@ValenceI18n/t";
 
 const NO_SEASON = "none";

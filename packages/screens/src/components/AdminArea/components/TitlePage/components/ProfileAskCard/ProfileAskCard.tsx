@@ -1,6 +1,6 @@
 import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import type { ProfileAskCardProps } from "./ProfileAskCard.types";
+import type { ProfileAskCardProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/ProfileAskCard/ProfileAskCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CollectionEditDialog } from "./CollectionEditDialog";
+import { CollectionEditDialog } from "@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog";
 
 const collections = vi.hoisted(() => ({
   createCollection: vi.fn(),

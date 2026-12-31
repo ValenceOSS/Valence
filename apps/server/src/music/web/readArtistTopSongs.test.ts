@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readArtistTopSongs } from "./readArtistTopSongs";
+import { readArtistTopSongs } from "@ValenceServer/music/web/readArtistTopSongs";
 
 const ARTIST = { "search/artist": { data: [{ id: 7, name: "Bicep" }] } };
 

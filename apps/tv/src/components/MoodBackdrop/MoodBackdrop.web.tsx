@@ -2,7 +2,7 @@ import { memo, useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { readPictureTint } from "@ValenceTv/platform/readPictureTint";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { MoodBackdropProps } from "./MoodBackdrop.types";
+import type { MoodBackdropProps } from "@ValenceTv/components/MoodBackdrop/MoodBackdrop.types";
 
 const SETTLES_AFTER_MS = 350;
 

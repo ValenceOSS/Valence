@@ -2,7 +2,7 @@ import { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RichTextField } from "./RichTextField";
+import { RichTextField } from "@ValenceUI/RichTextField";
 
 const Harness = ({ start = "", limit = 500 }: { start?: string; limit?: number }) => {
   const [value, setValue] = useState(start);

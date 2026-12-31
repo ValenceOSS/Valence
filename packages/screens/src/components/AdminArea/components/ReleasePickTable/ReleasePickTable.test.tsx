@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ReleasePickTable } from "./ReleasePickTable";
+import { ReleasePickTable } from "@ValenceScreens/components/AdminArea/components/ReleasePickTable/ReleasePickTable";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 const RELEASE: Release = {

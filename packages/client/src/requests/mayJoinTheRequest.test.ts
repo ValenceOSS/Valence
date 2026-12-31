@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mayJoinTheRequest } from "./mayJoinTheRequest";
+import { mayJoinTheRequest } from "@ValenceClient/requests/mayJoinTheRequest";
 import type { CatalogueStanding } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const IN_THE_LIBRARY: CatalogueStanding = {

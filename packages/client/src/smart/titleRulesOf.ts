@@ -1,7 +1,7 @@
 import { TitleRulesSchema } from "@ValenceContracts/schemas/SmartRules";
-import { titleRuleOf } from "./titleRuleOf";
+import { titleRuleOf } from "@ValenceClient/smart/titleRuleOf";
 import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
-import type { SmartDraft } from "./SmartDraft";
+import type { SmartDraft } from "@ValenceClient/smart/SmartDraft";
 
 /**
  * The rules a smart collection being edited says, where every one of them is complete.

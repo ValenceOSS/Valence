@@ -3,7 +3,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ReleaseSearchPanel } from "./ReleaseSearchPanel";
+import { ReleaseSearchPanel } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/ReleaseSearchPanel";
 import type { Release, ReleaseSearchOutcome } from "@ValenceContracts/schemas/Indexer";
 import type * as Indexers from "@ValenceClient/requests/fetchIndexers";
 import type * as Queue from "@ValenceClient/requests/fetchDownloadQueue";

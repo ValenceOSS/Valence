@@ -1,7 +1,7 @@
 import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
 import { nameOfAccel } from "@ValenceScreens/admin/nameOfAccel";
 import type { HardwareTestReport } from "@ValenceContracts/schemas/HardwareTestReport";
-import type { HardwareTestResultProps } from "./HardwareTestResult.types";
+import type { HardwareTestResultProps } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/HardwareTestResult/HardwareTestResult.types";
 import { t } from "@ValenceI18n/t";
 
 /**

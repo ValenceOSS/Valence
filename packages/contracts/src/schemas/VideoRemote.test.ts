@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { ReportNowWatchingSchema, VideoCommandSchema, VideoNowWatchingSchema } from "./VideoRemote";
+import {
+  ReportNowWatchingSchema,
+  VideoCommandSchema,
+  VideoNowWatchingSchema,
+} from "@ValenceContracts/schemas/VideoRemote";
 
 const NOW_WATCHING = {
   mediaId: "00000000-0000-4000-8000-000000000001",

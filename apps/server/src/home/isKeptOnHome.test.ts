@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isKeptOnHome } from "./isKeptOnHome";
+import { isKeptOnHome } from "@ValenceServer/home/isKeptOnHome";
 
 const ANIME = "7c1d1a52-3c6e-4f0b-9d55-1b2f4a7e9c01";
 const FILMS = "2a9e4b61-0d3f-4c7a-8e15-6f0b9c2d4e88";

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Badge } from "./Badge";
+import { Badge } from "@ValenceUI/Badge";
 
 /**
  * The badge saying something, found from its words, which it may wrap in a shimmer or trim to the

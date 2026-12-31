@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseAdvancedSubStation } from "./parseAdvancedSubStation";
+import { parseAdvancedSubStation } from "@ValenceCore/functions/parseAdvancedSubStation";
 
 const SCRIPT = [
   "[Script Info]",

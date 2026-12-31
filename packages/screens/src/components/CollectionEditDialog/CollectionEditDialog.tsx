@@ -18,7 +18,7 @@ import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import { draftOfTitleRules } from "@ValenceClient/smart/draftOfTitleRules";
 import { titleRulesOf } from "@ValenceClient/smart/titleRulesOf";
 import { SmartRulesEditor } from "@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor";
-import type { CollectionEditDialogProps } from "./CollectionEditDialog.types";
+import type { CollectionEditDialogProps } from "@ValenceScreens/components/CollectionEditDialog/CollectionEditDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

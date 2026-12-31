@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { createInertJobQueue } from "./createInertJobQueue";
-import { createJobScheduleService } from "./createJobScheduleService";
-import { createMemoryJobTriggerStore } from "./createMemoryJobTriggerStore";
-import { RESET_LIBRARY_JOB } from "./jobDefinitions";
-import type { JobQueue } from "./JobQueue";
+import { createInertJobQueue } from "@ValenceServer/jobs/createInertJobQueue";
+import { createJobScheduleService } from "@ValenceServer/jobs/createJobScheduleService";
+import { createMemoryJobTriggerStore } from "@ValenceServer/jobs/createMemoryJobTriggerStore";
+import { RESET_LIBRARY_JOB } from "@ValenceServer/jobs/jobDefinitions";
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
 
 const ZONE = "Europe/London";
 

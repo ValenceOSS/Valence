@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { judgeAnime } from "./judgeAnime";
+import { judgeAnime } from "@ValenceRequests/profiles/judgeAnime";
 
 const release = (
   spokenAudio: "dual" | "dubbed" | "subbed" | null,

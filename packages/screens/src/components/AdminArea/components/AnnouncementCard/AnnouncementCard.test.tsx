@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { fetchAnnouncement } from "@ValenceClient/announcements/fetchAnnouncement";
 import { postAnnouncement } from "@ValenceClient/announcements/postAnnouncement";
-import { AnnouncementCard } from "./AnnouncementCard";
+import { AnnouncementCard } from "@ValenceScreens/components/AdminArea/components/AnnouncementCard/AnnouncementCard";
 
 vi.mock("@ValenceClient/announcements/fetchAnnouncement", () => ({ fetchAnnouncement: vi.fn() }));
 vi.mock("@ValenceClient/announcements/postAnnouncement", () => ({ postAnnouncement: vi.fn() }));

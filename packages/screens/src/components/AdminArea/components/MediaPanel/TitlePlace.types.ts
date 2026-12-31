@@ -1,4 +1,4 @@
-import type { TITLE_TABS } from "./TITLE_TABS";
+import type { TITLE_TABS } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TITLE_TABS";
 
 type TitleTab = (typeof TITLE_TABS)[number];
 

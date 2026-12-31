@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { intoSeasons } from "./intoSeasons";
+import { intoSeasons } from "@ValenceClient/library/intoSeasons";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episode = (over: Partial<MediaSummary>): MediaSummary => ({

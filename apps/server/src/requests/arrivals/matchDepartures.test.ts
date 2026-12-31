@@ -3,7 +3,7 @@ import { aShownRequest } from "@ValenceServer/testing/aShownRequest";
 import { aShownRequestItem } from "@ValenceServer/testing/aShownRequestItem";
 import type { HeldKind } from "@ValenceServer/requests/arrivals/HeldKind";
 import { songKeyOf } from "@ValenceServer/requests/catalogue/songKeyOf";
-import { matchDepartures } from "./matchDepartures";
+import { matchDepartures } from "@ValenceServer/requests/arrivals/matchDepartures";
 
 const ALBUM = "b1392450-e666-3926-a536-22c65f834433";
 

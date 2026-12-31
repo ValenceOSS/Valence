@@ -2,7 +2,7 @@ import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { ChartTipRow } from "@ValenceLabs/graphs/components/ChartTipRow/ChartTipRow";
 import { TrendChart } from "@ValenceLabs/graphs/components/TrendChart/TrendChart";
 import { roundUpToNice } from "@ValenceCore/functions/roundUpToNice";
-import type { StreamTrendsProps } from "./StreamTrends.types";
+import type { StreamTrendsProps } from "@ValenceScreens/components/VideoPlayer/components/StreamStats/components/StreamTrends/StreamTrends.types";
 import { t } from "@ValenceI18n/t";
 
 const BITRATE_COLOUR = "var(--color-highlight)";

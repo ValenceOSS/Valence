@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { optionsOf } from "./optionsOf";
+import { optionsOf } from "@ValenceLabs/core/components/Select/optionsOf";
 
 const Option = (props: { value: string; children: string }) => <span>{props.children}</span>;
 Option.displayName = "Option";

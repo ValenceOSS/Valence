@@ -20,7 +20,7 @@ import { TimeBar } from "@ValenceTv/screens/LiveGuide/components/TimeBar/TimeBar
 import type { HWEvent } from "react-native";
 import type { GuideCell } from "@ValenceClient/live/guideCellsOf";
 import type { LiveChannel, LiveProgramme } from "@ValenceContracts/schemas/LiveTv";
-import type { LiveGuideProps } from "./LiveGuide.types";
+import type { LiveGuideProps } from "@ValenceTv/screens/LiveGuide/LiveGuide.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

@@ -8,7 +8,7 @@ import type { PluginManifest } from "@ValenceSDK/manifest/PluginManifestSchema";
 import type { ImageRef } from "@ValenceSDK/surface/ImageRefSchema";
 import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
 import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
-import { serviceNotice } from "./serviceNotice";
+import { serviceNotice } from "@ValenceServer/plugins/surfaces/serviceNotice";
 
 const NOT_SHOWN = serviceNotice(
   t("server.surfaces.cleanSurface.thisCouldNotBeShown"),

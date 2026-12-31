@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NotificationSchema } from "./Notification";
+import { NotificationSchema } from "@ValenceContracts/schemas/Notification";
 
 const NOTICE = {
   id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",

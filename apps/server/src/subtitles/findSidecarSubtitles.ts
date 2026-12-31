@@ -1,4 +1,4 @@
-import { describeSubtitleLabel } from "./describeSubtitleLabel";
+import { describeSubtitleLabel } from "@ValenceServer/subtitles/describeSubtitleLabel";
 import { TEXT_SUBTITLE_EXTENSIONS } from "@ValenceContracts/constants/TEXT_SUBTITLE_EXTENSIONS";
 import { readLanguage } from "@ValenceCore/functions/describeTrack";
 

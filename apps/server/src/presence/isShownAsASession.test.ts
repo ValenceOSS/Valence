@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isShownAsASession } from "./isShownAsASession";
+import { isShownAsASession } from "@ValenceServer/presence/isShownAsASession";
 const playing = { mediaId: "film-1" };
 
 describe("isShownAsASession", () => {

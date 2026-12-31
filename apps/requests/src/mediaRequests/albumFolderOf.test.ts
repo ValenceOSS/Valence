@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { albumFolderOf } from "./albumFolderOf";
+import { albumFolderOf } from "@ValenceRequests/mediaRequests/albumFolderOf";
 
 describe("albumFolderOf", () => {
   it("files an album in its artist’s folder, with its year", () => {

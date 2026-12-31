@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shiftWebVtt, readTimestamp, writeTimestamp } from "./shiftWebVtt";
+import { shiftWebVtt, readTimestamp, writeTimestamp } from "@ValenceCore/functions/shiftWebVtt";
 
 const FILE = [
   "WEBVTT",

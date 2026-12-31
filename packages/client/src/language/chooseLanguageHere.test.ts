@@ -5,8 +5,8 @@ import {
   installPlatform,
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
-import { chooseLanguageHere } from "./chooseLanguageHere";
-import { LANGUAGE_CHOICE_KEY } from "./LANGUAGE_CHOICE_KEY";
+import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
+import { LANGUAGE_CHOICE_KEY } from "@ValenceClient/language/LANGUAGE_CHOICE_KEY";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

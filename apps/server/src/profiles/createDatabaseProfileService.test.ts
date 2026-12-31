@@ -10,8 +10,8 @@ import { eq } from "drizzle-orm";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { MOST_PROFILES } from "@ValenceContracts/constants/MOST_PROFILES";
-import { createDatabaseProfileService } from "./createDatabaseProfileService";
-import { MOST_BYTES, MOST_PIXELS_AN_EDGE } from "./whatIsWrongWithThePicture";
+import { createDatabaseProfileService } from "@ValenceServer/profiles/createDatabaseProfileService";
+import { MOST_BYTES, MOST_PIXELS_AN_EDGE } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const STARTING_POSTGRES_MS = 60_000;

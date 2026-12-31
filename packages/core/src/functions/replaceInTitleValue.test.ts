@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { replaceInTitleValue } from "./replaceInTitleValue";
+import { replaceInTitleValue } from "@ValenceCore/functions/replaceInTitleValue";
 
 const replacing = (
   field: "title" | "overview" | "genres",

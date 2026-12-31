@@ -4,7 +4,7 @@ import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import type { PluginMediaProps } from "./PluginMedia.types";
+import type { PluginMediaProps } from "@ValenceScreens/components/PluginSurface/components/PluginMedia/PluginMedia.types";
 
 /**
  * A title from this library that a plugin pointed at, drawn as a labs Card with its poster, name

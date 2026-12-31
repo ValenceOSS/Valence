@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_WEBHOOK_FILTERS } from "@ValenceContracts/schemas/Webhook";
-import { subscriptionWants } from "./subscriptionWants";
-import type { SubscriptionInterest } from "./subscriptionWants";
+import { subscriptionWants } from "@ValenceServer/webhooks/subscriptionWants";
+import type { SubscriptionInterest } from "@ValenceServer/webhooks/subscriptionWants";
 import type { WebhookFilters } from "@ValenceContracts/schemas/Webhook";
 import type { WebhookOccurrence } from "@ValenceServer/events/EventBus";
 

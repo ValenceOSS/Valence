@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MediaCard } from "./MediaCard";
+import { MediaCard } from "@ValenceUI/MediaCard";
 import type * as MotionReact from "motion/react";
 
 const motion = vi.hoisted(() => ({ isReduced: false }));

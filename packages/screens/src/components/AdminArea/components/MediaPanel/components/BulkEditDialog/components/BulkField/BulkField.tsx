@@ -17,7 +17,7 @@ import { describeRatingAge } from "@ValenceScreens/components/AdminArea/componen
 import { regionName } from "@ValenceScreens/live/regionName";
 import { z } from "zod";
 import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
-import type { BulkFieldProps } from "./BulkField.types";
+import type { BulkFieldProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/components/BulkField/BulkField.types";
 import { t } from "@ValenceI18n/t";
 
 const WORDS: readonly TitleField[] = ["genres", "tags", "studios", "networks"];

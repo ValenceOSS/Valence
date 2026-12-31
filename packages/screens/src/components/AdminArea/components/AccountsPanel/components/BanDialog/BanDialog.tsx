@@ -1,14 +1,14 @@
 import { useEffect } from "react";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceUI/Form";
-import { BanFormSchema } from "./BanFormSchema";
+import { BanFormSchema } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/BanDialog/BanFormSchema";
 import { DialogCompanion } from "@ValenceUI/DialogCompanion";
 import { DialogContent } from "@ValenceUI/DialogContent";
 import { DialogFooter } from "@ValenceUI/DialogFooter";
 import { DialogTitle } from "@ValenceUI/DialogTitle";
 import { TextField } from "@ValenceUI/TextField";
 import { t } from "@ValenceI18n/t";
-import type { BanDialogProps } from "./BanDialog.types";
+import type { BanDialogProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/BanDialog/BanDialog.types";
 
 /**
  * Asks before banning somebody, and why: the reason is what they are told when they next try to

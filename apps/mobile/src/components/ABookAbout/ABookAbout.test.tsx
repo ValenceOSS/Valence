@@ -5,7 +5,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { t } from "@ValenceI18n/t";
-import { ABookAbout } from "./ABookAbout";
+import { ABookAbout } from "@ValenceMobile/components/ABookAbout/ABookAbout";
 
 jest.mock("@ValenceClient/books/fetchBookDetails", () => ({ fetchBookDetails: jest.fn() }));
 

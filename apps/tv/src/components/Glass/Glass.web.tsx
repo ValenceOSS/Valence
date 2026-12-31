@@ -1,5 +1,5 @@
 import { FlatGlass } from "@ValenceTv/components/Glass/components/FlatGlass/FlatGlass";
-import type { GlassProps } from "./Glass.types";
+import type { GlassProps } from "@ValenceTv/components/Glass/Glass.types";
 
 /**
  * Glass for a television's browser, which draws it flat, as Android does.

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
-import { Rail } from "./Rail";
+import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
 
 class SeenAtOnce {
   constructor(private readonly seen: (entries: { isIntersecting: boolean }[]) => void) {}

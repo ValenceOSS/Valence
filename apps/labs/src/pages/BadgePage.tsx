@@ -19,7 +19,7 @@ import { TitleBadges } from "@ValenceLabs/screens/media/TitleBadges";
 import { TitleGenres } from "@ValenceLabs/screens/media/TitleGenres";
 import { TitleMeta } from "@ValenceLabs/screens/media/TitleMeta";
 import "@ValenceLabs/screens/media/media.css";
-import "./media-lab.css";
+import "@ValenceLabsSite/pages/media-lab.css";
 
 const TONES: { tone: BadgeTone; words: string }[] = [
   { tone: "quiet", words: "4K" },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fakeXtreamLineup } from "./fakeXtreamLineup";
+import { fakeXtreamLineup } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
 
 const ORIGIN = "http://127.0.0.1:8440";
 

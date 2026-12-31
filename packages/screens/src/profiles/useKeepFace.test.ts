@@ -4,7 +4,7 @@ import { uploadProfilePhoto } from "@ValenceClient/profiles/fetchProfiles";
 import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
 import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
 import type { FaceChoice } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
-import { useKeepFace } from "./useKeepFace";
+import { useKeepFace } from "@ValenceScreens/profiles/useKeepFace";
 
 vi.mock("@ValenceClient/profiles/fetchProfiles", () => ({ uploadProfilePhoto: vi.fn() }));
 vi.mock("@ValenceClient/profiles/useProfileChange", () => ({ useProfileChange: vi.fn() }));

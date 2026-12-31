@@ -1,5 +1,5 @@
 import { waitFor } from "@testing-library/react-native";
-import { theCastableMusic } from "./theCastableMusic";
+import { theCastableMusic } from "@ValenceMobile/music/theCastableMusic";
 
 const mockShowCastDialog = jest.fn(() => Promise.resolve(true));
 const mockEnd = jest.fn(() => Promise.resolve());

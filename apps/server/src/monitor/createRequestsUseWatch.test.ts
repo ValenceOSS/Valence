@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createRequestsUseWatch } from "./createRequestsUseWatch";
+import { createRequestsUseWatch } from "@ValenceServer/monitor/createRequestsUseWatch";
 
 const settled = () => new Promise((resolve) => setTimeout(resolve, 0));
 

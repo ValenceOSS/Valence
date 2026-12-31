@@ -8,7 +8,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { aFakeHeldFiles } from "@ValenceClient/testing/aFakeHeldFiles";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import { DownloadList } from "./DownloadList";
+import { DownloadList } from "@ValenceScreens/components/DownloadList/DownloadList";
 
 const READY = {
   id: "00000000-0000-4000-8000-000000000001",

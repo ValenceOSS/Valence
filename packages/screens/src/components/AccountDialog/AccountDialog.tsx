@@ -28,7 +28,7 @@ import { notificationQueries } from "@ValenceClient/query/notificationQueries";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { requestsOfMine } from "@ValenceClient/requests/requestsOfMine";
 import { useMe } from "@ValenceClient/requests/useMe";
-import type { AccountDialogProps } from "./AccountDialog.types";
+import type { AccountDialogProps } from "@ValenceScreens/components/AccountDialog/AccountDialog.types";
 import { t } from "@ValenceI18n/t";
 import { tvBrowserOf } from "@ValenceCore/functions/tvBrowserOf";
 import { chooseTheLayout } from "@ValenceClient/platform/chooseTheLayout";

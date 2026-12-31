@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNewerThanTheServer } from "./isNewerThanTheServer";
+import { isNewerThanTheServer } from "@ValenceClient/playback/isNewerThanTheServer";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 const NOTED: WatchProgress = {

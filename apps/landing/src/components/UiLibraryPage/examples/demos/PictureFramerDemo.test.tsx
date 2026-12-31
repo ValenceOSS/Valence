@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PictureFramerDemo } from "./PictureFramerDemo";
+import { PictureFramerDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/PictureFramerDemo";
 
 Object.defineProperty(HTMLElement.prototype, "clientWidth", { configurable: true, get: () => 100 });
 Object.defineProperty(HTMLElement.prototype, "clientHeight", {

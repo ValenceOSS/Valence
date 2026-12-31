@@ -3,7 +3,7 @@ import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingC
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { pluginQueries } from "@ValenceClient/query/pluginQueries";
 import { t } from "@ValenceI18n/t";
-import type { PluginThemeRowProps } from "./PluginThemeRow.types";
+import type { PluginThemeRowProps } from "@ValenceScreens/components/DeviceLookRows/components/PluginThemeRow/PluginThemeRow.types";
 
 const OWN = "valence";
 

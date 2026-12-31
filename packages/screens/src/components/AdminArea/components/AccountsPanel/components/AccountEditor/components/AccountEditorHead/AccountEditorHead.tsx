@@ -3,7 +3,7 @@ import { Button } from "@ValenceUI/Button";
 import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
 import { AccountStanding } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountStanding/AccountStanding";
 import { t } from "@ValenceI18n/t";
-import type { AccountEditorHeadProps } from "./AccountEditorHead.types";
+import type { AccountEditorHeadProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountEditorHead/AccountEditorHead.types";
 
 /**
  * Whose account an administrator has open, at the top of its list as somebody's own account heads

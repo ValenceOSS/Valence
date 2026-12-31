@@ -3,7 +3,7 @@ import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { BULK_TITLES_AT_ONCE, REPLACEABLE_FIELDS } from "@ValenceContracts/schemas/BulkTitleEdit";
 import type { BulkReplace } from "@ValenceContracts/schemas/BulkTitleEdit";
-import { FindReplace } from "./components/FindReplace/FindReplace";
+import { FindReplace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/components/FindReplace/FindReplace";
 import { TITLE_VALUE_FIELDS } from "@ValenceContracts/schemas/TitleList";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { readTitlesTogether } from "@ValenceClient/admin/readTitlesTogether";
@@ -19,11 +19,11 @@ import { List } from "@ValenceLabs/core/components/List/List";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
 import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
-import { BulkField } from "./components/BulkField/BulkField";
-import { changeOfTouches } from "./changeOfTouches";
+import { BulkField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/components/BulkField/BulkField";
+import { changeOfTouches } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/changeOfTouches";
 import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
-import type { BulkEditDialogProps } from "./BulkEditDialog.types";
-import type { BulkTouch } from "./BulkTouch.types";
+import type { BulkEditDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/BulkEditDialog.types";
+import type { BulkTouch } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/BulkTouch.types";
 import { t } from "@ValenceI18n/t";
 
 const SECTIONS: readonly { title: string; fields: readonly TitleField[] }[] = [

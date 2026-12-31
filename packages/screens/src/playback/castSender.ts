@@ -1,4 +1,9 @@
-import type { CastCarrier, CastConnectionState, CastContext, ScriptHost } from "./castSender.types";
+import type {
+  CastCarrier,
+  CastConnectionState,
+  CastContext,
+  ScriptHost,
+} from "@ValenceScreens/playback/castSender.types";
 
 const SENDER_URL = "https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1";
 

@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
 import { describe, expect, it, vi } from "vitest";
-import { MissingRow } from "./MissingRow";
+import { MissingRow } from "@ValenceScreens/components/ShowDialog/components/MissingRow/MissingRow";
 
 describe("MissingRow", () => {
   it("calls the episode what the catalogue calls it, when it said", () => {

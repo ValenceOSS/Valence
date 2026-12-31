@@ -18,7 +18,7 @@ import { webhookAddressProblem } from "@ValenceScreens/components/AdminArea/comp
 import { webhookNameProblem } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookNameProblem";
 import { t } from "@ValenceI18n/t";
 import type { WebhookPreset } from "@ValenceContracts/schemas/Webhook";
-import type { NewWebhookDialogProps } from "./NewWebhookDialog.types";
+import type { NewWebhookDialogProps } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/NewWebhookDialog/NewWebhookDialog.types";
 
 /**
  * Starts a webhook with only what it can't exist without, the service and the address, and leaves

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plexHeadersOf } from "./plexHeadersOf";
+import { plexHeadersOf } from "@ValenceServer/imports/plexHeadersOf";
 
 describe("plexHeadersOf", () => {
   it("carries the token and says who is asking", () => {

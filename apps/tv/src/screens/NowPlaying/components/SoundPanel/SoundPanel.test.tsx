@@ -2,7 +2,7 @@ import { render, userEvent } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
-import { SoundPanel } from "./SoundPanel";
+import { SoundPanel } from "@ValenceTv/screens/NowPlaying/components/SoundPanel/SoundPanel";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

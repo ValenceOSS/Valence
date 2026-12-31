@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { APick } from "./APick";
+import { APick } from "@ValenceMobile/components/AShow/components/AChoiceOfEpisodes/components/APick/APick";
 
 describe("APick", () => {
   it("draws a tick where everything is picked, and a dash where some is", async () => {

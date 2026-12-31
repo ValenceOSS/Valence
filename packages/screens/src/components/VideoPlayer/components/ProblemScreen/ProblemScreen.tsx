@@ -10,7 +10,7 @@ import {
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import type { PlaybackProblemGroup } from "@ValenceContracts/schemas/PlaybackProblem";
-import type { ProblemScreenProps } from "./ProblemScreen.types";
+import type { ProblemScreenProps } from "@ValenceScreens/components/VideoPlayer/components/ProblemScreen/ProblemScreen.types";
 import { t } from "@ValenceI18n/t";
 
 const ICONS: Readonly<Record<PlaybackProblemGroup, typeof FileAlertIcon>> = {

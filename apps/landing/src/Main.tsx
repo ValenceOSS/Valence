@@ -6,7 +6,7 @@ import { hasHardwareGraphics } from "@ValenceUI/hasHardwareGraphics";
 import { reloadWhenCodeIsGone } from "@ValenceLabs/core/functions/reloadWhenCodeIsGone";
 import { preloadPage } from "@ValenceLanding/components/LandingShell/preloadPage";
 import { buildRouter } from "@ValenceLanding/routes/buildRouter";
-import "./styles/main.css";
+import "@ValenceLanding/styles/main.css";
 
 const container = document.querySelector("#root");
 

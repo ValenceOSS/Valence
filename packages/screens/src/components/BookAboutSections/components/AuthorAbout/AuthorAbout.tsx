@@ -2,7 +2,7 @@ import { User as UserIcon } from "@keyline-icons/react/duotone";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { ReadMore } from "@ValenceLabs/core/components/ReadMore/ReadMore";
 import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
-import type { AuthorAboutProps } from "./AuthorAbout.types";
+import type { AuthorAboutProps } from "@ValenceScreens/components/BookAboutSections/components/AuthorAbout/AuthorAbout.types";
 import { t } from "@ValenceI18n/t";
 
 /**

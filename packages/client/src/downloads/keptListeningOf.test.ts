@@ -10,7 +10,7 @@ import type {
   PlaylistEntry,
   PlaylistSummary,
 } from "@ValenceContracts/schemas/Playlist";
-import { keptListeningOf } from "./keptListeningOf";
+import { keptListeningOf } from "@ValenceClient/downloads/keptListeningOf";
 
 const SERVER = "https://valence.example";
 

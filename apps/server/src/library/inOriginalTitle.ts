@@ -1,4 +1,4 @@
-import type { Metadata } from "./MetadataProvider";
+import type { Metadata } from "@ValenceServer/library/MetadataProvider";
 
 /**
  * Names a title by its original title rather than the catalogue's translated one, for a library

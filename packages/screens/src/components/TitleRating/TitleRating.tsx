@@ -1,7 +1,7 @@
 import { AgeRating } from "@ValenceLabs/core/components/AgeRating/AgeRating";
 import type { AgeRatingSystem } from "@ValenceLabs/core/components/AgeRating/AgeRating.types";
 import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
-import type { TitleRatingProps } from "./TitleRating.types";
+import type { TitleRatingProps } from "@ValenceScreens/components/TitleRating/TitleRating.types";
 
 const SYSTEMS: Readonly<Record<string, AgeRatingSystem>> = {
   bbfc: "bbfc",

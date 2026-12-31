@@ -1,8 +1,8 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseIndexerStore } from "./createDatabaseIndexerStore";
-import type { IndexerRecord } from "./IndexerRecord";
+import { createDatabaseIndexerStore } from "@ValenceRequests/indexers/createDatabaseIndexerStore";
+import type { IndexerRecord } from "@ValenceRequests/indexers/IndexerRecord";
 
 const AN_INDEXER: IndexerRecord = {
   id: "0f8fad5b-d9cb-469f-a165-70867728950e",

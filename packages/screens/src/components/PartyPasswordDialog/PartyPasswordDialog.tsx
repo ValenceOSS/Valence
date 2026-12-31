@@ -7,7 +7,7 @@ import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/Dial
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import type { PartyPasswordDialogProps } from "./PartyPasswordDialog.types";
+import type { PartyPasswordDialogProps } from "@ValenceScreens/components/PartyPasswordDialog/PartyPasswordDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

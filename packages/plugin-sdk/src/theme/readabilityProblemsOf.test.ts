@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aTheme } from "@ValenceSDK/testing/aTheme";
-import { readabilityProblemsOf } from "./readabilityProblemsOf";
+import { readabilityProblemsOf } from "@ValenceSDK/theme/readabilityProblemsOf";
 
 describe("readabilityProblemsOf", () => {
   it("finds nothing wrong with colours that read well", () => {

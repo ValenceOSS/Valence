@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useLoadsMoreNearTheEnd } from "./useLoadsMoreNearTheEnd";
+import { useLoadsMoreNearTheEnd } from "@ValenceScreens/scrolling/useLoadsMoreNearTheEnd";
 
 type Seen = (entries: { isIntersecting: boolean }[]) => void;
 

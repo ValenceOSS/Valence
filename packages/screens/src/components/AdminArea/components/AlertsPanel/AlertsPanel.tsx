@@ -19,8 +19,8 @@ import { ALERT_TONES } from "@ValenceScreens/components/AdminArea/ALERT_TONES";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { ConcernMark } from "@ValenceScreens/components/AdminArea/components/ConcernMark/ConcernMark";
 import { t } from "@ValenceI18n/t";
-import { ALERT_GROUPS } from "./ALERT_GROUPS";
-import type { AlertChoice } from "./ALERT_GROUPS";
+import { ALERT_GROUPS } from "@ValenceScreens/components/AdminArea/components/AlertsPanel/ALERT_GROUPS";
+import type { AlertChoice } from "@ValenceScreens/components/AdminArea/components/AlertsPanel/ALERT_GROUPS";
 
 const REQUESTS_ALERTS: readonly AdminAlert[] = [
   "requests",

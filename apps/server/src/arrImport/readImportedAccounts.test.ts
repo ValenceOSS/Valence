@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { importLink, importSource } from "#dialect/Schema";
-import { readImportedAccounts } from "./readImportedAccounts";
+import { readImportedAccounts } from "@ValenceServer/arrImport/readImportedAccounts";
 
 const STARTING_POSTGRES_MS = 60_000;
 

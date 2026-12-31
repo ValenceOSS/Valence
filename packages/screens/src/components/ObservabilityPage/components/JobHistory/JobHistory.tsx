@@ -32,8 +32,8 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { keepPreviousData, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { RunningWorkDialog } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog";
-import { describeRunIssues } from "./describeRunIssues";
-import { describeRunSubject } from "./describeRunSubject";
+import { describeRunIssues } from "@ValenceScreens/components/ObservabilityPage/components/JobHistory/describeRunIssues";
+import { describeRunSubject } from "@ValenceScreens/components/ObservabilityPage/components/JobHistory/describeRunSubject";
 import { pinFirst } from "@ValenceScreens/admin/pinFirst";
 import { usePinnedJobRuns } from "@ValenceScreens/admin/usePinnedJobRuns";
 import { useAnchoredNow } from "@ValenceScreens/admin/useAnchoredNow";
@@ -55,7 +55,7 @@ import type {
   JobRunFilter,
   JobRunSort,
 } from "@ValenceContracts/schemas/JobRun";
-import type { JobHistoryProps } from "./JobHistory.types";
+import type { JobHistoryProps } from "@ValenceScreens/components/ObservabilityPage/components/JobHistory/JobHistory.types";
 import { RUN_FILTER_LOOKS } from "@ValenceScreens/status/RUN_FILTER_LOOKS";
 import { queryOfRunFilter } from "@ValenceScreens/status/queryOfRunFilter";
 import { describeRunStatus } from "@ValenceScreens/status/describeRunStatus";

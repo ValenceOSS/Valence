@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { innerAddressOf } from "./innerAddressOf";
+import { innerAddressOf } from "@ValenceServer/linking/innerAddressOf";
 
 const ORIGIN = "https://valence.example";
 

@@ -1,9 +1,9 @@
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
-import { createDatabaseRequestItemStore } from "./createDatabaseRequestItemStore";
+import { createDatabaseRequestItemStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestItemStore";
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseMediaRequestStore } from "./createDatabaseMediaRequestStore";
+import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore";
 
 describe("createDatabaseMediaRequestStore", () => {
   it("keeps, finds, changes and removes requests", async () => {

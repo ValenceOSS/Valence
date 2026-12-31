@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
-import { IconNameSchema } from "./IconNameSchema";
-import { ImageRefSchema } from "./ImageRefSchema";
-import { PlainTextSchema } from "./PlainTextSchema";
-import { SURFACE_LIMITS } from "./SURFACE_LIMITS";
-import { SurfaceActionSchema } from "./SurfaceActionSchema";
+import { IconNameSchema } from "@ValenceSDK/surface/IconNameSchema";
+import { ImageRefSchema } from "@ValenceSDK/surface/ImageRefSchema";
+import { PlainTextSchema } from "@ValenceSDK/surface/PlainTextSchema";
+import { SURFACE_LIMITS } from "@ValenceSDK/surface/SURFACE_LIMITS";
+import { SurfaceActionSchema } from "@ValenceSDK/surface/SurfaceActionSchema";
 
 const Label = PlainTextSchema(SURFACE_LIMITS.labelLength);
 

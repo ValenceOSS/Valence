@@ -15,7 +15,7 @@ import { Section } from "@ValenceLabs/core/components/Section/Section";
 import { PluginPermissionList } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/PluginPermissionList/PluginPermissionList";
 import { TrustBadge } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustBadge/TrustBadge";
 import { t } from "@ValenceI18n/t";
-import type { InstallReviewProps } from "./InstallReview.types";
+import type { InstallReviewProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview.types";
 
 /**
  * The last look before a plugin is installed: who made it, who vouches for it, what it may do, and

@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import { EMAIL_DEFAULTS } from "@ValenceContracts/schemas/EmailSettings";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
 import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
-import { createEmailService } from "./createEmailService";
-import { createMemoryEmailSendStore } from "./createMemoryEmailSendStore";
+import { createEmailService } from "@ValenceServer/email/createEmailService";
+import { createMemoryEmailSendStore } from "@ValenceServer/email/createMemoryEmailSendStore";
 import type { EmailSettings } from "@ValenceContracts/schemas/EmailSettings";
-import type { EmailEnvironment, SmtpServer } from "./EmailConnection";
-import type { MailMessage } from "./MailTransport";
+import type { EmailEnvironment, SmtpServer } from "@ValenceServer/email/EmailConnection";
+import type { MailMessage } from "@ValenceServer/email/MailTransport";
 
 const ON: EmailSettings = {
   ...EMAIL_DEFAULTS,

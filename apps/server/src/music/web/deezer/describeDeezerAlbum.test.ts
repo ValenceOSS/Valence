@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { describeDeezerAlbum } from "./describeDeezerAlbum";
+import { describeDeezerAlbum } from "@ValenceServer/music/web/deezer/describeDeezerAlbum";
 
 const TRACKS = {
   "album/8085134/tracks": {

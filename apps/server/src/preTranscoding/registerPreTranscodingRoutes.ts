@@ -8,7 +8,7 @@ import {
 import { refuse } from "@ValenceI18n/refuse";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
-import type { PreTranscodingService } from "./PreTranscodingService";
+import type { PreTranscodingService } from "@ValenceServer/preTranscoding/PreTranscodingService";
 
 const MAY_NOT = refuse("common.thatIsForAdministrators");
 

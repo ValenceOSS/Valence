@@ -1,12 +1,12 @@
 import { ToggleGroup as BaseToggleGroup } from "@base-ui/react/toggle-group";
 import { useRowSize } from "@ValenceLabs/core/components/ListRow/useRowSize";
 import { useMemo, useRef, useState } from "react";
-import { ToggleGroupContext } from "./ToggleGroupContext";
-import type { ToggleGroupProps } from "./ToggleGroup.types";
-import { useSlidingMark } from "./useSlidingMark";
+import { ToggleGroupContext } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroupContext";
+import type { ToggleGroupProps } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup.types";
+import { useSlidingMark } from "@ValenceLabs/core/components/ToggleGroup/useSlidingMark";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { segmentMarkStyles } from "./segmentMarkStyles";
-import { toggleGroupStyles } from "./toggleGroupStyles";
+import { segmentMarkStyles } from "@ValenceLabs/core/components/ToggleGroup/segmentMarkStyles";
+import { toggleGroupStyles } from "@ValenceLabs/core/components/ToggleGroup/toggleGroupStyles";
 
 const listOf = (v: string | readonly string[] | undefined): string[] =>
   v === undefined ? [] : typeof v === "string" ? [v] : [...v];

@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { AppPasswordsPanel } from "./AppPasswordsPanel";
+import { AppPasswordsPanel } from "@ValenceScreens/components/AppPasswordsPanel/AppPasswordsPanel";
 import type { AppPasswords } from "@ValenceContracts/schemas/Plugin";
 
 const fetchAppPasswords = vi.fn<(pluginId: string) => Promise<AppPasswords>>();

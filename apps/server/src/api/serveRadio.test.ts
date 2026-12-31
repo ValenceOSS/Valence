@@ -1,6 +1,6 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it, vi } from "vitest";
-import { serveRadio } from "./serveRadio";
+import { serveRadio } from "@ValenceServer/api/serveRadio";
 import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
 import type { RadioIcon } from "@ValenceServer/radio/RadioStore";
 import type { RadioOptions } from "@ValenceServer/radio/RadioOptions";

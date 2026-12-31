@@ -4,7 +4,7 @@ import { useFitWidth } from "@ValenceLabs/core/functions/useFitWidth";
 import { letterArrival } from "@ValenceScreens/motion/letterArrival";
 import { openSpring } from "@ValenceScreens/motion/openSpring";
 import { popSpring } from "@ValenceScreens/motion/popSpring";
-import type { AccountFaceProps } from "./AccountFace.types";
+import type { AccountFaceProps } from "@ValenceScreens/components/AppShell/components/AccountFace/AccountFace.types";
 
 const OPENS_AFTER = 0.3;
 

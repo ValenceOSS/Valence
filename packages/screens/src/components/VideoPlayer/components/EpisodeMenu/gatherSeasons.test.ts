@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gatherSeasons } from "./gatherSeasons";
+import { gatherSeasons } from "@ValenceScreens/components/VideoPlayer/components/EpisodeMenu/gatherSeasons";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episodeOf = (

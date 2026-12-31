@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { sendToLinking } from "./sendToLinking";
-import type { Refusal } from "./readRefusal";
+import { sendToLinking } from "@ValenceClient/admin/sendToLinking";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
 
 /**
  * Withdraws an open invite.

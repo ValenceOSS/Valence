@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aViewing } from "@ValenceClient/testing/aViewing";
-import { titleKeyOfViewing } from "./titleKeyOfViewing";
+import { titleKeyOfViewing } from "@ValenceClient/history/titleKeyOfViewing";
 
 describe("titleKeyOfViewing", () => {
   it("names a film by itself", () => {

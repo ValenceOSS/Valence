@@ -19,10 +19,10 @@ import { songRuleOf } from "@ValenceClient/smart/songRuleOf";
 import { titleRuleOf } from "@ValenceClient/smart/titleRuleOf";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
-import { SmartRuleRow } from "./components/SmartRuleRow/SmartRuleRow";
+import { SmartRuleRow } from "@ValenceScreens/components/SmartRulesEditor/components/SmartRuleRow/SmartRuleRow";
 import type { SongOrder, TitleOrder } from "@ValenceContracts/schemas/SmartRules";
 import type { SmartRuleKind } from "@ValenceClient/smart/SmartDraft";
-import type { SmartRulesEditorProps } from "./SmartRulesEditor.types";
+import type { SmartRulesEditorProps } from "@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor.types";
 import { t } from "@ValenceI18n/t";
 
 const SONG_RULE_KINDS = [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { partsOfCollaboration } from "./partsOfCollaboration";
+import { partsOfCollaboration } from "@ValenceCore/functions/partsOfCollaboration";
 
 describe("partsOfCollaboration", () => {
   it("names each artist a collaboration credits, the one asked about first", () => {

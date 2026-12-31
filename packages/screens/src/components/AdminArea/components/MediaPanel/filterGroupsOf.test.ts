@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterGroupsOf } from "./filterGroupsOf";
+import { filterGroupsOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/filterGroupsOf";
 
 describe("filterGroupsOf", () => {
   it("names each option by the filter the server reads, with the library’s own values", () => {

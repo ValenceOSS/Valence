@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { ABadge } from "@ValenceMobile/components/ABadge/ABadge";
-import type { ABadgeRowProps } from "./ABadgeRow.types";
+import type { ABadgeRowProps } from "@ValenceMobile/components/ABadgeRow/ABadgeRow.types";
 
 const styles = StyleSheet.create({
   row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },

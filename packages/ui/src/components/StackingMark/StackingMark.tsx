@@ -1,7 +1,7 @@
 import { motion, useReducedMotionConfig } from "motion/react";
 import { Logo } from "@ValenceUI/Logo";
 import { cn } from "@ValenceUI/cn";
-import type { StackingMarkProps } from "./StackingMark.types";
+import type { StackingMarkProps } from "@ValenceUI/StackingMark.types";
 
 const BANDS = [
   { src: "/valence-layers-base.svg", after: 0, takes: 0.56 },

@@ -1,4 +1,4 @@
-import type { FavouriteService } from "./FavouriteService";
+import type { FavouriteService } from "@ValenceServer/favourites/FavouriteService";
 import type { Favourite, FavouriteBook } from "@ValenceContracts/schemas/Favourite";
 
 type MemoryState = Record<string, Favourite[]>;

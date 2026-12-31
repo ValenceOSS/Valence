@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readFreeSpace } from "./readFreeSpace";
+import { readFreeSpace } from "@ValenceScreens/downloads/readFreeSpace";
 
 /**
  * A browser that answers about storage however the caller says.

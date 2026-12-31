@@ -3,8 +3,8 @@ import type { ComponentRef } from "react";
 import { FlatList, View } from "react-native";
 import { groupHolding, spreadsFor } from "@ValenceClient/books/spreadsFor";
 import { usePaperOf } from "@ValenceMobile/hooks/usePaperOf";
-import { ASpread } from "./components/ASpread/ASpread";
-import type { APageTurnerProps } from "./APageTurner.types";
+import { ASpread } from "@ValenceMobile/components/APageTurner/components/ASpread/ASpread";
+import type { APageTurnerProps } from "@ValenceMobile/components/APageTurner/APageTurner.types";
 
 const NONE_WIDE = new Set<number>();
 

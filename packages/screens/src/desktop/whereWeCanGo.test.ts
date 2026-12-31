@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereWeCanGo } from "./whereWeCanGo";
+import { whereWeCanGo } from "@ValenceScreens/desktop/whereWeCanGo";
 
 describe("whereWeCanGo", () => {
   it("puts a place ahead of us when we go back", () => {

@@ -3,7 +3,7 @@ import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
 import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenu } from "@ValenceMobile/testing/theMenu";
 import { t } from "@ValenceI18n/t";
-import { AnAllowanceChoice } from "./AnAllowanceChoice";
+import { AnAllowanceChoice } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AnAllowanceChoice/AnAllowanceChoice";
 
 const WEEKDAYS = t("screens.householdProfiles.weekdays");
 

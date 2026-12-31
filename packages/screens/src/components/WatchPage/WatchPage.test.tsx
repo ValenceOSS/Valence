@@ -6,7 +6,7 @@ import { aShell } from "@ValenceClient/testing/aShell";
 import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aPartyMember } from "@ValenceClient/testing/aPartyMember";
 import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
-import { WatchPage } from "./WatchPage";
+import { WatchPage } from "@ValenceScreens/components/WatchPage/WatchPage";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import type { VideoPlayerProps } from "@ValenceScreens/components/VideoPlayer/VideoPlayer.types";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";

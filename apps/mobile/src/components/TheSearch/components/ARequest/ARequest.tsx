@@ -23,7 +23,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { whatAPhoneAsksFor } from "@ValenceMobile/components/TheSearch/whatAPhoneAsksFor";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
-import type { ARequestProps } from "./ARequest.types";
+import type { ARequestProps } from "@ValenceMobile/components/TheSearch/components/ARequest/ARequest.types";
 import { t } from "@ValenceI18n/t";
 
 const POSTER_WIDE = 88;

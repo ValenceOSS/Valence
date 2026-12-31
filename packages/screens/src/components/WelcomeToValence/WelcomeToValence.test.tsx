@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { WelcomeToValence } from "./WelcomeToValence";
+import { WelcomeToValence } from "@ValenceScreens/components/WelcomeToValence/WelcomeToValence";
 
 describe("WelcomeToValence", () => {
   it("waits to be dismissed rather than timing out on somebody still reading", () => {

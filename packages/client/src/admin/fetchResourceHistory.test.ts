@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchResourceHistory } from "./fetchResourceHistory";
+import { fetchResourceHistory } from "@ValenceClient/admin/fetchResourceHistory";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

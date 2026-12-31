@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { EQUALISER_BARS } from "@ValenceCore/tokens/EQUALISER_BARS";
-import type { EqualiserProps } from "./Equaliser.types";
+import type { EqualiserProps } from "@ValenceScreens/components/Equaliser/Equaliser.types";
 
 const BARS = EQUALISER_BARS;
 

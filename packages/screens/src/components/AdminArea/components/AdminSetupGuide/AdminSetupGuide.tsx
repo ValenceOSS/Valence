@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import type { ReactNode } from "react";
-import type { AdminSetupGuideProps } from "./AdminSetupGuide.types";
+import type { AdminSetupGuideProps } from "@ValenceScreens/components/AdminArea/components/AdminSetupGuide/AdminSetupGuide.types";
 import { t } from "@ValenceI18n/t";
 
 const CATALOGUE_KEY_PAGE = "https://www.themoviedb.org/settings/api";

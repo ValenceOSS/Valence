@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MotionConfig } from "motion/react";
 import { describe, expect, it } from "vitest";
-import { StackingMark } from "./StackingMark";
+import { StackingMark } from "@ValenceUI/StackingMark";
 
 describe("StackingMark", () => {
   it("is a picture with a name where it is given one", () => {

@@ -2,7 +2,7 @@ import { SearchList as SearchListIcon } from "@keyline-icons/react";
 import { Search as SearchFilledIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { nameSearchScope } from "@ValenceClient/requests/nameSearchScope";
-import type { SearchButtonsProps } from "./SearchButtons.types";
+import type { SearchButtonsProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/SearchButtons/SearchButtons.types";
 import { t } from "@ValenceI18n/t";
 
 /**

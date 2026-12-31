@@ -1,5 +1,5 @@
-import { parseAssAlpha, parseAssColour } from "./parseAssColour";
-import { readAssAlignment } from "./readAssAlignment";
+import { parseAssAlpha, parseAssColour } from "@ValenceCore/functions/parseAssColour";
+import { readAssAlignment } from "@ValenceCore/functions/readAssAlignment";
 
 type AssTextStyle = {
   fontFamily: string | null;

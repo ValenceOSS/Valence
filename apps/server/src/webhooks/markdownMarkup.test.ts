@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { markdownMarkup } from "./markdownMarkup";
+import { markdownMarkup } from "@ValenceServer/webhooks/markdownMarkup";
 
 describe("markdownMarkup", () => {
   it("escapes what Markdown would read as formatting", () => {

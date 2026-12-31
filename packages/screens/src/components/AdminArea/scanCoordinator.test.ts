@@ -13,7 +13,7 @@ import {
   resumeRunning,
   resetForTests,
   stopJobs,
-} from "./scanCoordinator";
+} from "@ValenceScreens/components/AdminArea/scanCoordinator";
 import type { Library } from "@ValenceContracts/schemas/Library";
 
 const scanLibraryMock = vi.hoisted(() => vi.fn());

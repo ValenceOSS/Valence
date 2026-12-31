@@ -6,7 +6,7 @@ import {
   setCeiling,
   setException,
   setLibraryAccess,
-} from "./fetchLibraryAccess";
+} from "@ValenceClient/admin/fetchLibraryAccess";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

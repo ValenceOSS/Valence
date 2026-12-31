@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { channelsOf } from "./channelsOf";
+import { channelsOf } from "@ValenceCore/functions/channelsOf";
 
 describe("channelsOf", () => {
   it("reads a hex code, long or short", () => {

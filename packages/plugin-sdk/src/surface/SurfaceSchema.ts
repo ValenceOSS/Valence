@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { measureSurface } from "./measureSurface";
-import { PlainTextSchema } from "./PlainTextSchema";
-import { SURFACE_LIMITS } from "./SURFACE_LIMITS";
-import { SurfaceBlockSchema } from "./SurfaceBlockSchema";
+import { measureSurface } from "@ValenceSDK/surface/measureSurface";
+import { PlainTextSchema } from "@ValenceSDK/surface/PlainTextSchema";
+import { SURFACE_LIMITS } from "@ValenceSDK/surface/SURFACE_LIMITS";
+import { SurfaceBlockSchema } from "@ValenceSDK/surface/SurfaceBlockSchema";
 
 const SurfaceSchema = z
   .object({

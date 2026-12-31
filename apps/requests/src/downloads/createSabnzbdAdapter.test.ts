@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { aFakeClient } from "@ValenceRequests/testing/aFakeClient";
-import { createSabnzbdAdapter } from "./createSabnzbdAdapter";
+import { createSabnzbdAdapter } from "@ValenceRequests/downloads/createSabnzbdAdapter";
 import type { FakeRequest } from "@ValenceRequests/testing/aFakeClient";
-import type { ClientSettings } from "./DownloadClientAdapter";
+import type { ClientSettings } from "@ValenceRequests/downloads/DownloadClientAdapter";
 
 const SETTINGS: ClientSettings = {
   name: "SABnzbd",

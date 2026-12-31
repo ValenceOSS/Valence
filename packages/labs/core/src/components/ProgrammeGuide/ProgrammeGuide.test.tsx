@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ProgrammeGuide } from "./ProgrammeGuide";
-import { GUIDE_SIZES } from "./GUIDE_SIZES";
+import { ProgrammeGuide } from "@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide";
+import { GUIDE_SIZES } from "@ValenceLabs/core/components/ProgrammeGuide/GUIDE_SIZES";
 
 const MINUTE_MS = 60_000;
 

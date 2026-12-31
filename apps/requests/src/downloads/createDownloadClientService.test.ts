@@ -2,10 +2,10 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { DEFAULT_DOWNLOAD_CATEGORIES } from "@ValenceContracts/schemas/DownloadClient";
 import { describe, expect, it, vi } from "vitest";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
-import { createDownloadClientService } from "./createDownloadClientService";
-import { DownloadClientFailure } from "./DownloadClientFailure";
-import type { DownloadClientAdapter } from "./DownloadClientAdapter";
-import type { DownloadClientRecord } from "./DownloadClientRecord";
+import { createDownloadClientService } from "@ValenceRequests/downloads/createDownloadClientService";
+import { DownloadClientFailure } from "@ValenceRequests/downloads/DownloadClientFailure";
+import type { DownloadClientAdapter } from "@ValenceRequests/downloads/DownloadClientAdapter";
+import type { DownloadClientRecord } from "@ValenceRequests/downloads/DownloadClientRecord";
 
 const AT = new Date("2026-09-19T00:00:00.000Z");
 

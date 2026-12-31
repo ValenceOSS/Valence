@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CalendarFilters } from "./CalendarFilters";
+import { CalendarFilters } from "@ValenceScreens/components/CalendarPage/components/CalendarFilters/CalendarFilters";
 
 const EVERYTHING = { kinds: "all", from: "all", who: "mine" } as const;
 

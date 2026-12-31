@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ConcernList } from "./ConcernList";
+import { ConcernList } from "@ValenceScreens/components/AdminArea/components/ConcernList/ConcernList";
 import type { Concern } from "@ValenceScreens/components/AdminArea/collectConcerns";
 import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 

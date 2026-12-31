@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { chooseDeviceNotices } from "@ValenceClient/notifications/deviceNotices";
-import { useDeviceNotifications } from "./useDeviceNotifications";
+import { useDeviceNotifications } from "@ValenceScreens/notifications/useDeviceNotifications";
 import type { LocalNotice } from "@ValenceClient/platform/Platform.types";
 import type { Notification } from "@ValenceClient/notifications/fetchNotifications";
 

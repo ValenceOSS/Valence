@@ -15,8 +15,8 @@ import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRec
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
 import type { ArrAppRecord } from "@ValenceRequests/arrApps/ArrAppRecord";
-import type { HandOffHandler, ItemSighting } from "./HandOffHandler";
-import { createHandOffWorker } from "./createHandOffWorker";
+import type { HandOffHandler, ItemSighting } from "@ValenceRequests/arrApps/handOff/HandOffHandler";
+import { createHandOffWorker } from "@ValenceRequests/arrApps/handOff/createHandOffWorker";
 
 const RADARR = anArrApp({ remotePath: "/movies", localPath: "/media/Films" });
 

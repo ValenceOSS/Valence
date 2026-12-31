@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
-import { calendarTimelineRows } from "./calendarTimelineRows";
+import { calendarTimelineRows } from "@ValenceScreens/calendar/calendarTimelineRows";
 
 const FIFTH = aCalendarEntry({ id: "e5", date: "2026-10-01", state: "available" });
 

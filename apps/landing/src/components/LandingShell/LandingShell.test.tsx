@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
-import { LandingShell } from "./LandingShell";
+import { LandingShell } from "@ValenceLanding/components/LandingShell/LandingShell";
 
 describe("LandingShell", () => {
   it("draws whichever page the address names", { timeout: 20_000 }, async () => {

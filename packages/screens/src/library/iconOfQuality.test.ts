@@ -5,7 +5,7 @@ import {
   Smartphone as SmartphoneIcon,
 } from "@keyline-icons/react";
 import { describe, expect, it } from "vitest";
-import { iconOfQuality } from "./iconOfQuality";
+import { iconOfQuality } from "@ValenceScreens/library/iconOfQuality";
 
 describe("iconOfQuality", () => {
   it("reads the mark from the quality’s name", () => {

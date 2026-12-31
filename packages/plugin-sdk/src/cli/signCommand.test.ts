@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { verifySignature } from "@ValenceSDK/package/verifySignature";
-import { signCommand } from "./signCommand";
+import { signCommand } from "@ValenceSDK/cli/signCommand";
 
 describe("signCommand", () => {
   it("writes a signature beside the file that verifies against it", () => {

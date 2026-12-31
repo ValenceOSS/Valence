@@ -1,11 +1,11 @@
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import { useId } from "react";
 import { CheckboxTick } from "@ValenceLabs/core/components/Checkbox/components/CheckboxTick/CheckboxTick";
-import type { CheckboxProps } from "./Checkbox.types";
+import type { CheckboxProps } from "@ValenceLabs/core/components/Checkbox/Checkbox.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./checkbox.css";
-import { checkBoxStyles } from "./checkBoxStyles";
-import { checkStyles } from "./checkStyles";
+import "@ValenceLabs/core/components/Checkbox/checkbox.css";
+import { checkBoxStyles } from "@ValenceLabs/core/components/Checkbox/checkBoxStyles";
+import { checkStyles } from "@ValenceLabs/core/components/Checkbox/checkStyles";
 
 /** A labelled box to tick, for a choice that's part of a form, drawing its tick on as it's ticked and a dash when it stands for a mix. */
 const Checkbox = ({

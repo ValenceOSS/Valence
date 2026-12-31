@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tParts } from "./tParts";
+import { tParts } from "@ValenceI18n/tParts";
 
 describe("tParts", () => {
   it("puts each filling where its gap falls, between the words", () => {

@@ -4,7 +4,7 @@ import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { describeTimeLeft } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeTimeLeft";
 import { speedsOf } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/speedsOf";
 import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
-import type { DownloadRowProps } from "./DownloadRow.types";
+import type { DownloadRowProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/DownloadRow/DownloadRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

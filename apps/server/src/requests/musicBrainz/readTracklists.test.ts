@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { readTracklists } from "./readTracklists";
-import type { Tracklist } from "./readTracklists";
+import { readTracklists } from "@ValenceServer/requests/musicBrainz/readTracklists";
+import type { Tracklist } from "@ValenceServer/requests/musicBrainz/readTracklists";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

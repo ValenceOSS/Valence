@@ -1,4 +1,4 @@
-import { partsOfCredit } from "./partsOfCredit";
+import { partsOfCredit } from "@ValenceCore/functions/partsOfCredit";
 
 /**
  * The artists an album's credit names where it is a collaboration of the artist given among others,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCeiling, wouldLeaveNothing } from "./LibraryAccess";
+import { describeCeiling, wouldLeaveNothing } from "@ValenceContracts/schemas/LibraryAccess";
 
 const FILMS = "2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f";
 const SHOWS = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";

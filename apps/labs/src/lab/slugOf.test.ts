@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { slugOf } from "./slugOf";
+import { slugOf } from "@ValenceLabsSite/lab/slugOf";
 
 describe("slugOf", () => {
   it("lower-cases words and joins them with hyphens", () => {

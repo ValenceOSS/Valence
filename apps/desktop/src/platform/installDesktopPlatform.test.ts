@@ -3,7 +3,7 @@ import { forgetPlatform, platformInUse } from "@ValenceClient/platform/installPl
 import { filesOfKeptListening } from "@ValenceClient/downloads/filesOfKeptListening";
 import { forgetTheKeptListening } from "@ValenceClient/downloads/theKeptListening";
 import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
-import { installDesktopPlatform } from "./installDesktopPlatform";
+import { installDesktopPlatform } from "@ValenceDesktop/platform/installDesktopPlatform";
 
 const onDisk = new Map<string, string>();
 

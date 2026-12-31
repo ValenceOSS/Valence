@@ -4,7 +4,7 @@ import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
 import { AppearanceSchema } from "@ValenceContracts/schemas/Roundness";
 import { useKeyboardIsUp } from "@ValenceMobile/hooks/useKeyboardIsUp";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AMarkAtTheTop } from "./AMarkAtTheTop";
+import { AMarkAtTheTop } from "@ValenceMobile/components/AMarkAtTheTop/AMarkAtTheTop";
 
 jest.mock("@ValenceMobile/hooks/useKeyboardIsUp", () => ({
   useKeyboardIsUp: jest.fn(() => false),

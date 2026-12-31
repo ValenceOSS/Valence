@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detailsOfSnapshot } from "./detailsOfSnapshot";
+import { detailsOfSnapshot } from "@ValenceServer/backups/detailsOfSnapshot";
 
 describe("detailsOfSnapshot", () => {
   it("reads one taken before an upgrade", () => {

@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ReadMore } from "./ReadMore";
+import { ReadMore } from "@ValenceUI/ReadMore";
 
 /**
  * Has every paragraph run taller than the lines it is cut to, as a long passage does.

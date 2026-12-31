@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lowerKeysOf } from "./lowerKeysOf";
+import { lowerKeysOf } from "@ValenceServer/jellyfin/lowerKeysOf";
 
 describe("lowerKeysOf", () => {
   it("lowers every name and joins a name sent twice", () => {

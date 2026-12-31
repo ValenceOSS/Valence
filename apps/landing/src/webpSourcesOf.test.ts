@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { webpSourcesOf } from "./webpSourcesOf";
+import { webpSourcesOf } from "@ValenceLanding/webpSourcesOf";
 
 const PUBLIC = join(import.meta.dirname, "..", "public");
 

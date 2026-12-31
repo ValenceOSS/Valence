@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ToolbarChoice } from "./ToolbarChoice";
+import { ToolbarChoice } from "@ValenceScreens/components/ToolbarChoice/ToolbarChoice";
 
 const OPTIONS = [
   { id: "all", label: "Every library" },

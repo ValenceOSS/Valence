@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { flattenMarks } from "./flattenMarks";
+import { flattenMarks } from "@ValenceCore/functions/flattenMarks";
 
 describe("flattenMarks", () => {
   it("lays nested formatting flat, each run carrying every style around it", () => {

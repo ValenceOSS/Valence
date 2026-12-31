@@ -3,23 +3,26 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { fixtureArguments } from "./fixtureArguments";
-import { fixtureFileName, fixturesUpTo } from "./fixtureMatrix";
-import type { Fixture, FixtureTier } from "./fixtureMatrix";
-import { fixturesDirectoryHere } from "./fixturesDirectory";
-import { fetchedUpTo } from "./fetchedFixtures";
-import type { FetchedFixture } from "./fetchedFixtures";
-import { derivedArguments, derivedUpTo } from "./derivedFixtures";
-import type { DerivedFixture } from "./derivedFixtures";
+import { fixtureArguments } from "@ValenceTranscoder/fixtures/fixtureArguments";
+import { fixtureFileName, fixturesUpTo } from "@ValenceTranscoder/fixtures/fixtureMatrix";
+import type { Fixture, FixtureTier } from "@ValenceTranscoder/fixtures/fixtureMatrix";
+import { fixturesDirectoryHere } from "@ValenceTranscoder/fixtures/fixturesDirectory";
+import { fetchedUpTo } from "@ValenceTranscoder/fixtures/fetchedFixtures";
+import type { FetchedFixture } from "@ValenceTranscoder/fixtures/fetchedFixtures";
+import { derivedArguments, derivedUpTo } from "@ValenceTranscoder/fixtures/derivedFixtures";
+import type { DerivedFixture } from "@ValenceTranscoder/fixtures/derivedFixtures";
 import {
   baseStreamArguments,
   muxArguments,
   synthesisedUpTo,
   toolUrl,
   TOOLS,
-} from "./synthesisedFixtures";
-import type { SynthesisedFixture } from "./synthesisedFixtures";
-import { dolbyVisionConfig, hdr10PlusMetadata } from "./synthesisedMetadata";
+} from "@ValenceTranscoder/fixtures/synthesisedFixtures";
+import type { SynthesisedFixture } from "@ValenceTranscoder/fixtures/synthesisedFixtures";
+import {
+  dolbyVisionConfig,
+  hdr10PlusMetadata,
+} from "@ValenceTranscoder/fixtures/synthesisedMetadata";
 
 const ManifestEntrySchema = z.object({
   name: z.string().min(1),

@@ -3,7 +3,7 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { SeasonChooser } from "./SeasonChooser";
+import { SeasonChooser } from "@ValenceScreens/components/SeasonChooser/SeasonChooser";
 import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";
 
 const fetchSeriesSeasons = vi.fn<typeof Requests.fetchSeriesSeasons>();

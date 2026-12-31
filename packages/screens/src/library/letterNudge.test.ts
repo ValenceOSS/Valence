@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { letterNudge } from "./letterNudge";
+import { letterNudge } from "@ValenceScreens/library/letterNudge";
 
 const CAPITAL = {
   width: 0.6,

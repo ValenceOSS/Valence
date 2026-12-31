@@ -4,7 +4,7 @@ import { lineFor } from "@ValenceTv/theme/lineFor";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { SettingGroupProps } from "./SettingGroup.types";
+import type { SettingGroupProps } from "@ValenceTv/components/SettingGroup/SettingGroup.types";
 
 const HAIRLINE = 2;
 const CORNER = 32;

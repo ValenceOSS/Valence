@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ScrolledTitle } from "./ScrolledTitle";
+import { ScrolledTitle } from "@ValenceScreens/components/ScrolledTitle/ScrolledTitle";
 
 /**
  * The bar itself: the part that is drawn, rather than the sticky box it hangs from.

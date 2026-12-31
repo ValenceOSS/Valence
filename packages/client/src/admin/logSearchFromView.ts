@@ -1,8 +1,8 @@
 import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
-import { defaultLogView } from "./defaultLogView";
-import { logViewSelection } from "./logViewSelection";
-import type { LogView } from "./logView.types";
-import type { ObservabilitySearch } from "./ObservabilitySearchSchema";
+import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
+import { logViewSelection } from "@ValenceClient/admin/logViewSelection";
+import type { LogView } from "@ValenceClient/admin/logView.types";
+import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 /**
  * Writes what the log is showing into the address, in the fewest words: a filter, a range or an

@@ -7,7 +7,7 @@ import { TranscodeReuseSchema } from "@ValenceContracts/schemas/TranscodeReuse";
 import { KeptCopySchema } from "@ValenceContracts/schemas/KeptCopy";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
-import type { QualityPreference } from "./qualityPreference";
+import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
 import type { Converted } from "@ValenceContracts/schemas/Converted";
 import { PlaybackProblemSchema } from "@ValenceContracts/schemas/PlaybackProblem";
 import type { PlaybackProblem } from "@ValenceContracts/schemas/PlaybackProblem";

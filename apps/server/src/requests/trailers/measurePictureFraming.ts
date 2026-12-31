@@ -1,6 +1,6 @@
 /* oxlint-disable valence/no-hard-coded-strings -- ffmpeg's arguments and what it writes, read by the server rather than shown */
 import { execFile } from "node:child_process";
-import type { PictureFraming } from "./PictureFraming";
+import type { PictureFraming } from "@ValenceServer/requests/trailers/PictureFraming";
 
 const GIVES_UP_AFTER = 60_000;
 

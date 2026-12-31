@@ -4,7 +4,7 @@ import { favourite, favouriteArtist, hidden, mediaItem, musicPlay } from "#diale
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
-import { songsMatching } from "./songsMatching";
+import { songsMatching } from "@ValenceServer/smart/songsMatching";
 import type { SongRule, SongRules } from "@ValenceContracts/schemas/SmartRules";
 
 const STARTING_POSTGRES_MS = 60_000;

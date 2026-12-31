@@ -1,4 +1,4 @@
-import { LINKED_SCHEME } from "./LINKED_SCHEME";
+import { LINKED_SCHEME } from "@ValenceServer/linking/catalogue/LINKED_SCHEME";
 
 const SHAPE = /^linked:\/\/([0-9a-fA-F-]{36})(\/api\/[^\s]*)$/u;
 

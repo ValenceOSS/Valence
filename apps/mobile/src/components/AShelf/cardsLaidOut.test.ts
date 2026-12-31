@@ -1,6 +1,6 @@
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
 import { CARD_GAP } from "@ValenceMobile/components/AShelf/CARD_GAP";
-import { cardsLaidOut } from "./cardsLaidOut";
+import { cardsLaidOut } from "@ValenceMobile/components/AShelf/cardsLaidOut";
 
 describe("cardsLaidOut", () => {
   it("starts the first card in line with the page", () => {

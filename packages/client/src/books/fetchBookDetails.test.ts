@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchBookDetails } from "./fetchBookDetails";
+import { fetchBookDetails } from "@ValenceClient/books/fetchBookDetails";
 
 const DETAILS = {
   source: "audible",

@@ -1,6 +1,6 @@
 import { AccessibilityInfo, Animated } from "react-native";
 import { act, fireEvent, render } from "@testing-library/react-native";
-import { Marquee } from "./Marquee";
+import { Marquee } from "@ValenceTv/screens/NowPlaying/components/Marquee/Marquee";
 
 const STYLE = { fontSize: 40 };
 

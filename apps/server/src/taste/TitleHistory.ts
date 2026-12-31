@@ -1,4 +1,4 @@
-import type { Viewing } from "./Viewing";
+import type { Viewing } from "@ValenceServer/taste/Viewing";
 
 type TitleHistory = {
   isSeries: boolean;

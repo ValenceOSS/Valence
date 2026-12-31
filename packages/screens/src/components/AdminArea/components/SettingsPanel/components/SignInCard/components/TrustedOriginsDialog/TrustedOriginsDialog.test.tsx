@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { TrustedOriginsDialog } from "./TrustedOriginsDialog";
+import { TrustedOriginsDialog } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/SignInCard/components/TrustedOriginsDialog/TrustedOriginsDialog";
 
 const saved = vi.hoisted(() => ({
   saveTrustedOrigins: vi.fn(() => Promise.resolve(true)),

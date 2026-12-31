@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SeasonPicker } from "./SeasonPicker";
+import { SeasonPicker } from "@ValenceScreens/components/ShowDialog/components/SeasonPicker/SeasonPicker";
 
 const seasonsUpTo = (last: number) =>
   Array.from({ length: last }, (_, at) => ({ seasonNumber: at + 1, isHeld: true }));

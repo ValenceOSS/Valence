@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { baseTitleOf } from "./baseTitleOf";
+import { baseTitleOf } from "@ValenceServer/requests/musicBrainz/baseTitleOf";
 
 describe("baseTitleOf", () => {
   it("takes off what an edition adds", () => {

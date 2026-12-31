@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DrawnWhenNear } from "./DrawnWhenNear";
+import { DrawnWhenNear } from "@ValenceLabs/core/components/DrawnWhenNear/DrawnWhenNear";
 
 type Seen = (
   entries: { isIntersecting: boolean; boundingClientRect: { height: number } }[],

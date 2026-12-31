@@ -2,7 +2,7 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { describe, expect, it, vi } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { createPluginRuntime } from "./createPluginRuntime";
+import { createPluginRuntime } from "@ValenceServer/plugins/runtime/createPluginRuntime";
 import type {
   CreatePluginSandboxOptions,
   PluginSandbox,

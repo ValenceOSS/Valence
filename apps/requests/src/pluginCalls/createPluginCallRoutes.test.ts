@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createPluginCallChannel } from "./createPluginCallChannel";
-import { createPluginCallRoutes } from "./createPluginCallRoutes";
+import { createPluginCallChannel } from "@ValenceRequests/pluginCalls/createPluginCallChannel";
+import { createPluginCallRoutes } from "@ValenceRequests/pluginCalls/createPluginCallRoutes";
 
 describe("the routes plugin calls travel by", () => {
   it("streams each call to the server, and takes the answer it posts back", async () => {

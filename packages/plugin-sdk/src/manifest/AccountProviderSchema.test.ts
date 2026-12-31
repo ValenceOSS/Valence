@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AccountProviderSchema } from "./AccountProviderSchema";
+import { AccountProviderSchema } from "@ValenceSDK/manifest/AccountProviderSchema";
 
 const provider = {
   id: "spotify",

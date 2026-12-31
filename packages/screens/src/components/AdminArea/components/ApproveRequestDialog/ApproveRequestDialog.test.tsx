@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ApproveRequestDialog } from "./ApproveRequestDialog";
+import { ApproveRequestDialog } from "@ValenceScreens/components/AdminArea/components/ApproveRequestDialog/ApproveRequestDialog";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";
 import type * as Profiles from "@ValenceClient/requests/fetchProfiles";

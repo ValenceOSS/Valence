@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SettingChoice } from "./SettingChoice";
+import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
 
 const OPTIONS = [
   { id: "one", label: "One at a time" },

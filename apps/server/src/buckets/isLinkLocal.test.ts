@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLinkLocal } from "./isLinkLocal";
+import { isLinkLocal } from "@ValenceServer/buckets/isLinkLocal";
 
 describe("isLinkLocal", () => {
   it("knows the addresses a cloud keeps its metadata service on", () => {

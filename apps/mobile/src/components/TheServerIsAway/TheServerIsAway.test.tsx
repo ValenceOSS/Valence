@@ -1,6 +1,6 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { useTheServer } from "@ValenceMobile/hooks/useTheServer";
-import { TheServerIsAway } from "./TheServerIsAway";
+import { TheServerIsAway } from "@ValenceMobile/components/TheServerIsAway/TheServerIsAway";
 
 jest.mock("@ValenceMobile/hooks/useTheServer");
 

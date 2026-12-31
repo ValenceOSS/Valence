@@ -5,7 +5,7 @@ import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
 import { describeReadingPlace } from "@ValenceClient/books/describeReadingPlace";
 import { readingFractionOf } from "@ValenceClient/books/readingFractionOf";
 import { t } from "@ValenceI18n/t";
-import type { ReadingHeroProps } from "./ReadingHero.types";
+import type { ReadingHeroProps } from "@ValenceScreens/components/ContinueReading/components/ReadingHero/ReadingHero.types";
 
 /**
  * The book somebody read last, set out large at the head of the Books page: its cover standing

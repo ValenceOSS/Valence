@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aStoredZip } from "@ValenceCore/testing/aStoredZip";
-import { readZipDirectory } from "./readZipDirectory";
+import { readZipDirectory } from "@ValenceCore/zip/readZipDirectory";
 
 const END = 0x06_05_4b_50;
 

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { KEPT_UNDER, carryOldKeysOver } from "./carryOldKeysOver";
+import { KEPT_UNDER, carryOldKeysOver } from "@ValenceClient/platform/carryOldKeysOver";
 import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 let held: Map<string, string>;

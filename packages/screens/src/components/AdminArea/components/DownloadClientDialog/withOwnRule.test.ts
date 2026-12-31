@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withOwnRule } from "./withOwnRule";
+import { withOwnRule } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/withOwnRule";
 
 describe("withOwnRule", () => {
   it("sets one rule, keeping the rest the client said", () => {

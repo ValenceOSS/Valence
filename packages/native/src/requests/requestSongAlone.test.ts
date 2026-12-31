@@ -1,7 +1,7 @@
 import { Alert } from "react-native";
 import { askForSong } from "@ValenceClient/requests/askForSong";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { requestSongAlone } from "./requestSongAlone";
+import { requestSongAlone } from "@ValenceNative/requests/requestSongAlone";
 
 jest.mock("@ValenceClient/requests/askForSong");
 

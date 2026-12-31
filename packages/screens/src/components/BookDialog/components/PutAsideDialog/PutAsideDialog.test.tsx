@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PutAsideDialog } from "./PutAsideDialog";
+import { PutAsideDialog } from "@ValenceScreens/components/BookDialog/components/PutAsideDialog/PutAsideDialog";
 
 describe("PutAsideDialog", () => {
   it("puts the book aside with the note written", async () => {

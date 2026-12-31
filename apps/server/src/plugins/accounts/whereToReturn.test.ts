@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BACK_IN_THE_APP } from "@ValenceContracts/constants/BACK_IN_THE_APP";
-import { whereToReturn } from "./whereToReturn";
+import { whereToReturn } from "@ValenceServer/plugins/accounts/whereToReturn";
 
 describe("whereToReturn", () => {
   it("keeps a path on this server", () => {

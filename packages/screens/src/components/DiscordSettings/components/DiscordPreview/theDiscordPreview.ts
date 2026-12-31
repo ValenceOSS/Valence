@@ -8,7 +8,7 @@ import { theTracksArtworkUrl } from "@ValenceScreens/music/theTracksArtworkUrl";
 import type { DiscordActivity } from "@ValenceClient/discord/aDiscordActivity";
 import type { BuildInfo } from "@ValenceClient/platform/Platform.types";
 import type { DiscordPresence } from "@ValenceContracts/schemas/DiscordPresence";
-import type { DiscordSamples } from "./useDiscordSamples";
+import type { DiscordSamples } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/useDiscordSamples";
 import { t } from "@ValenceI18n/t";
 
 type PreviewState = "film" | "episode" | "music" | "paused" | "party" | "browsing";

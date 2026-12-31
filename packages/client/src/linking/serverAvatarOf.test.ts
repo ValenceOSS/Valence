@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
-import { serverAvatarOf } from "./serverAvatarOf";
+import { serverAvatarOf } from "@ValenceClient/linking/serverAvatarOf";
 
 describe("serverAvatarOf", () => {
   it("draws the picture its admin gave it, still and unframed", () => {

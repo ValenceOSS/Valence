@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bucketIdFor } from "./bucketIdFor";
+import { bucketIdFor } from "@ValenceServer/buckets/bucketIdFor";
 
 describe("bucketIdFor", () => {
   it("makes a folder name out of what the bucket is called", () => {

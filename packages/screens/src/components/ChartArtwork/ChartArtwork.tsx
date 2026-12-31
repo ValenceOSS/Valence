@@ -5,7 +5,7 @@ import { cityCoverUrl } from "@ValenceClient/music/cityCoverUrl";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 import { t } from "@ValenceI18n/t";
 import { regionName } from "@ValenceScreens/live/regionName";
-import type { ChartArtworkProps } from "./ChartArtwork.types";
+import type { ChartArtworkProps } from "@ValenceScreens/components/ChartArtwork/ChartArtwork.types";
 
 /**
  * The picture Valence makes for a chart, laid out as every card is: the Valence mark top left, how

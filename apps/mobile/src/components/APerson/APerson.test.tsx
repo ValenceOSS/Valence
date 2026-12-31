@@ -8,9 +8,9 @@ import { fetchRequestsAvailability } from "@ValenceClient/requests/fetchRequests
 import { fetchMyPermissions } from "@ValenceClient/session/fetchMyPermissions";
 import { aTitle } from "@ValenceMobile/testing/aTitle";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
-import { APerson } from "./APerson";
+import { APerson } from "@ValenceMobile/components/APerson/APerson";
 import type { Person } from "@ValenceContracts/schemas/Person";
-import type { APersonProps } from "./APerson.types";
+import type { APersonProps } from "@ValenceMobile/components/APerson/APerson.types";
 
 jest.mock("@ValenceClient/library/fetchPerson");
 jest.mock("@ValenceClient/requests/fetchAskable");

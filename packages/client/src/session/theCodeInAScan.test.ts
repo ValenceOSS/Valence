@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theCodeInAScan } from "./theCodeInAScan";
+import { theCodeInAScan } from "@ValenceClient/session/theCodeInAScan";
 
 describe("the code in a scanned QR code", () => {
   it("takes the code a television carries in the address it shows", () => {

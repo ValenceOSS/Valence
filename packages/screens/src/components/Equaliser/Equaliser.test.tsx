@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { Equaliser } from "./Equaliser";
+import { Equaliser } from "@ValenceScreens/components/Equaliser/Equaliser";
 
 describe("Equaliser", () => {
   it("hands its bars to the browser to move, so redrawing cannot restart them", () => {

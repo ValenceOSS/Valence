@@ -2,7 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { describe, expect, it } from "vitest";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
-import { askableWhileReading } from "./askableWhileReading";
+import { askableWhileReading } from "@ValenceClient/requests/askableWhileReading";
 
 const ARTIST_ID = "461b2c68-02ff-4fd4-b5d3-cbdf6211708b";
 

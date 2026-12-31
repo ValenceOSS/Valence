@@ -6,7 +6,7 @@ import { BrandLogo } from "@ValenceScreens/components/BrandLogo/BrandLogo";
 import { StackingMark } from "@ValenceLabs/core/components/StackingMark/StackingMark";
 import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
 import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
-import type { BrandMarkProps } from "./BrandMark.types";
+import type { BrandMarkProps } from "@ValenceScreens/components/BrandMark/BrandMark.types";
 import { useQuery } from "@tanstack/react-query";
 import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
 import { t } from "@ValenceI18n/t";

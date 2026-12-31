@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeMissingEpisode } from "./describeMissingEpisode";
+import { describeMissingEpisode } from "@ValenceClient/library/describeMissingEpisode";
 
 describe("describeMissingEpisode", () => {
   it("says an episode nobody asked for is not in any library", () => {

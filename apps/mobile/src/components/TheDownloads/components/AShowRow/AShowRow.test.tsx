@@ -1,7 +1,7 @@
 import { createElement as mockCreateElement } from "react";
 import { Text as mockText } from "react-native";
 import { render, userEvent } from "@testing-library/react-native";
-import { AShowRow } from "./AShowRow";
+import { AShowRow } from "@ValenceMobile/components/TheDownloads/components/AShowRow/AShowRow";
 
 jest.mock("@ValenceMobile/components/ARemotePicture/ARemotePicture", () => ({
   ARemotePicture: ({ uri }: { uri: string }) => mockCreateElement(mockText, null, uri),

@@ -7,7 +7,7 @@ import { TheSungLines } from "@ValenceMobile/components/TheMusicPlayer/component
 import { useWhereTheSongIs } from "@ValenceMobile/components/TheMusicPlayer/useWhereTheSongIs";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheLyricsProps } from "./TheLyrics.types";
+import type { TheLyricsProps } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/TheLyrics.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

@@ -4,7 +4,7 @@ import { ASoftFocus } from "@ValenceMobile/components/ASoftFocus/ASoftFocus";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
-import type { ALyricLineProps } from "./ALyricLine.types";
+import type { ALyricLineProps } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/ALyricLine/ALyricLine.types";
 
 const SETTLES = { ...SPRINGS.liquid, overshootClamping: true, useNativeDriver: true } as const;
 

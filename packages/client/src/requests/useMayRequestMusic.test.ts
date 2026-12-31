@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useMayRequestMusic } from "./useMayRequestMusic";
+import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
 import type { MyPermissions } from "@ValenceContracts/schemas/Permission";
 import type { RequestsAvailability } from "@ValenceContracts/schemas/Requests";
 

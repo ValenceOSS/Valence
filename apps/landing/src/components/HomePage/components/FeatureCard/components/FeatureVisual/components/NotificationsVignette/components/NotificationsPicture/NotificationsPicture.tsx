@@ -3,7 +3,7 @@ import type { Notification } from "@ValenceContracts/schemas/Notification";
 import { NotificationList } from "@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
-import type { NotificationsPictureProps } from "./NotificationsPicture.types";
+import type { NotificationsPictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/NotificationsVignette/components/NotificationsPicture/NotificationsPicture.types";
 
 const MINUTE = 60_000;
 

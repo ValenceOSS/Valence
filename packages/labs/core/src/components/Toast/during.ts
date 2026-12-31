@@ -1,7 +1,7 @@
-import type { Notice } from "./Toast.types";
-import { failed } from "./failed";
-import { worked } from "./worked";
-import { working } from "./working";
+import type { Notice } from "@ValenceLabs/core/components/Toast/Toast.types";
+import { failed } from "@ValenceLabs/core/components/Toast/failed";
+import { worked } from "@ValenceLabs/core/components/Toast/worked";
+import { working } from "@ValenceLabs/core/components/Toast/working";
 
 /** Says something is under way while it runs, then turns the same toast into how it went. */
 const during = async <Value>(

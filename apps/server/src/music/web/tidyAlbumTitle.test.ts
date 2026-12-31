@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tidyAlbumTitle } from "./tidyAlbumTitle";
+import { tidyAlbumTitle } from "@ValenceServer/music/web/tidyAlbumTitle";
 
 describe("tidyAlbumTitle", () => {
   it("takes a year off the end", () => {

@@ -22,7 +22,7 @@ import { VideoSurfaceDemo } from "@ValenceLanding/components/UiLibraryPage/examp
 import { EmbeddedVideo } from "@ValenceUI/EmbeddedVideo";
 import { ReaderVignette } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ReaderVignette/ReaderVignette";
 import { StackingMark } from "@ValenceUI/StackingMark";
-import type { UiExample } from "./UiExample.types";
+import type { UiExample } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const ART = "/valence.jpg";
 

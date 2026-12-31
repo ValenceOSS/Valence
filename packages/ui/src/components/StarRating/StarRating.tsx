@@ -5,7 +5,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { Button } from "@ValenceUI/Button";
-import type { StarRatingProps, StarRatingSize } from "./StarRating.types";
+import type { StarRatingProps, StarRatingSize } from "@ValenceUI/StarRating.types";
 
 const STEPS = [1, 2, 3, 4, 5] as const;
 

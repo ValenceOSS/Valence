@@ -9,7 +9,7 @@ import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
 import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
 import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import type { MusicArtist } from "@ValenceContracts/schemas/Music";
-import type { ArtistShelfProps } from "./ArtistShelf.types";
+import type { ArtistShelfProps } from "@ValenceScreens/components/ArtistShelf/ArtistShelf.types";
 import { t } from "@ValenceI18n/t";
 
 /**

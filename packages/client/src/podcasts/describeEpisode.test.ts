@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeEpisode } from "./describeEpisode";
+import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
 import type { PodcastEpisode } from "@ValenceContracts/schemas/Podcast";
 
 const anEpisode = (overrides: Partial<PodcastEpisode> = {}): PodcastEpisode => ({

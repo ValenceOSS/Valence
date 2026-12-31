@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { shareEndingFor } from "./shareEndingFor";
+import { shareEndingFor } from "@ValenceClient/sharing/shareEndingFor";
 
 const openShare = vi.hoisted(() => vi.fn());
 

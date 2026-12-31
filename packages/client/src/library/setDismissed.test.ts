@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { setDismissed } from "./setDismissed";
+import { setDismissed } from "@ValenceClient/library/setDismissed";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<{ ok: boolean }>>();
 

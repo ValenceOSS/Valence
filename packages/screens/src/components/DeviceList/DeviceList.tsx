@@ -9,7 +9,7 @@ import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
 import { LogOut as LogOutFilledIcon } from "@keyline-icons/react/fill";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
-import { DeviceRow } from "./components/DeviceRow/DeviceRow";
+import { DeviceRow } from "@ValenceScreens/components/DeviceList/components/DeviceRow/DeviceRow";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 import {
@@ -23,12 +23,12 @@ import {
   endAccountSessions,
   fetchAccountSessions,
 } from "@ValenceClient/admin/fetchAccountSessions";
-import type { DeviceListProps } from "./DeviceList.types";
+import type { DeviceListProps } from "@ValenceScreens/components/DeviceList/DeviceList.types";
 import { nameTheDevice } from "@ValenceCore/functions/nameTheDevice";
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { namesOfSignedInDevice } from "@ValenceClient/account/namesOfSignedInDevice";
-import { RenameDeviceDialog } from "./components/RenameDeviceDialog/RenameDeviceDialog";
+import { RenameDeviceDialog } from "@ValenceScreens/components/DeviceList/components/RenameDeviceDialog/RenameDeviceDialog";
 import type { Device } from "@ValenceClient/account/fetchDevices";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 

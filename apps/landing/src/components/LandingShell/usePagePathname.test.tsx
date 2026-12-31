@@ -1,8 +1,8 @@
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
-import { PagePathnameContext } from "./PagePathnameContext";
-import { usePagePathname } from "./usePagePathname";
+import { PagePathnameContext } from "@ValenceLanding/components/LandingShell/PagePathnameContext";
+import { usePagePathname } from "@ValenceLanding/components/LandingShell/usePagePathname";
 
 /** Shows the pathname the hook hands back. */
 const Shown = () => <output>{usePagePathname()}</output>;

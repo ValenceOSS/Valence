@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coverTagOf } from "./coverTagOf";
+import { coverTagOf } from "@ValenceServer/books/coverTagOf";
 
 describe("coverTagOf", () => {
   it("tags a cover chosen anew differently, so it is seen at once", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { askedBookIdOf } from "./askedBookIdOf";
+import { askedBookIdOf } from "@ValenceClient/requests/askedBookIdOf";
 
 describe("askedBookIdOf", () => {
   it("asks for a book listed from Audible by its Audible id", () => {

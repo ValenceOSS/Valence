@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAnAlbumLookup } from "./isAnAlbumLookup";
+import { isAnAlbumLookup } from "@ValenceServer/music/web/isAnAlbumLookup";
 
 describe("isAnAlbumLookup", () => {
   it("knows MusicBrainz describing a release group or listing its releases", () => {

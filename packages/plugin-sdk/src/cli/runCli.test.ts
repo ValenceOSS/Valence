@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { aPluginFolder } from "@ValenceSDK/testing/aPluginFolder";
-import { runCli } from "./runCli";
-import { USAGE } from "./USAGE";
+import { runCli } from "@ValenceSDK/cli/runCli";
+import { USAGE } from "@ValenceSDK/cli/USAGE";
 
 const listen = () => {
   const said: string[] = [];

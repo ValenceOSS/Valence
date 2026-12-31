@@ -6,7 +6,7 @@ import { usePluginSurface } from "@ValenceClient/plugins/usePluginSurface";
 import { PHONE_SURFACE_HOST } from "@ValenceMobile/plugins/PHONE_SURFACE_HOST";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { APluginPanelProps } from "./APluginPanel.types";
+import type { APluginPanelProps } from "@ValenceMobile/components/APluginPanels/components/APluginPanel/APluginPanel.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

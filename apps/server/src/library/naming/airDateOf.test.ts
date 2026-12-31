@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { airDateOf } from "./airDateOf";
-import { parseEpisodePath } from "./parseEpisodePath";
+import { airDateOf } from "@ValenceServer/library/naming/airDateOf";
+import { parseEpisodePath } from "@ValenceServer/library/naming/parseEpisodePath";
 
 describe("airDateOf", () => {
   it("writes the day an episode named by its air date aired as the catalogue does", () => {

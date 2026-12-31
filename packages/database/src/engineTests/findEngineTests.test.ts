@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { findEngineTests } from "./findEngineTests";
+import { findEngineTests } from "@ValenceDatabase/engineTests/findEngineTests";
 
 /**
  * Lays out a package with some test files in it.

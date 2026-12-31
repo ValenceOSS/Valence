@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stepsThatSaveNothing } from "./stepsThatSaveNothing";
+import { stepsThatSaveNothing } from "@ValenceClient/playback/stepsThatSaveNothing";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 

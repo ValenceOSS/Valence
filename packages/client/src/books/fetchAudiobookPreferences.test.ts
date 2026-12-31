@@ -4,7 +4,7 @@ import {
   fetchAudiobookPreferences,
   followAudiobooks,
   hideAudiobooks,
-} from "./fetchAudiobookPreferences";
+} from "@ValenceClient/books/fetchAudiobookPreferences";
 
 afterEach(() => {
   vi.unstubAllGlobals();

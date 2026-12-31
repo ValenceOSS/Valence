@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { foldedActionsOf } from "./foldedActionsOf";
+import { foldedActionsOf } from "@ValenceUI/foldedActionsOf";
 
 describe("foldedActionsOf", () => {
   it("runs plain actions together and gives an action with choices a group of its own", () => {

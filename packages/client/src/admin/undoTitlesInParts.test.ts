@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { undoTitlesInParts } from "./undoTitlesInParts";
+import { undoTitlesInParts } from "@ValenceClient/admin/undoTitlesInParts";
 import type {
   BulkTitleUndoRequest,
   BulkTitleUndoOutcome,
@@ -9,7 +9,7 @@ const { sending } = vi.hoisted(() => ({
   sending: vi.fn<(request: BulkTitleUndoRequest) => Promise<BulkTitleUndoOutcome>>(),
 }));
 
-vi.mock("./undoTitlesTogether", () => ({ undoTitlesTogether: sending }));
+vi.mock("@ValenceClient/admin/undoTitlesTogether", () => ({ undoTitlesTogether: sending }));
 
 describe("undoTitlesInParts", () => {
   it("undoes a large change a part at a time, the undoing kept under one change set", async () => {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { REPOSITORY_API_URL, readStarCountNow } from "./readStarCountNow";
+import { REPOSITORY_API_URL, readStarCountNow } from "@ValenceMetrics/github/readStarCountNow";
 
 describe("readStarCountNow", () => {
   afterEach(() => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { minutesLeft } from "./minutesLeft";
+import { minutesLeft } from "@ValenceLabs/core/components/ProgrammeGuide/minutesLeft";
 
 describe("minutesLeft", () => {
   it("counts what is left in whole minutes, rounding a part minute up", () => {

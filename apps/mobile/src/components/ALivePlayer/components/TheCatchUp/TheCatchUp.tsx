@@ -14,7 +14,7 @@ import { liveClockTime } from "@ValenceClient/live/liveClockTime";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { t } from "@ValenceI18n/t";
-import type { TheCatchUpProps } from "./TheCatchUp.types";
+import type { TheCatchUpProps } from "@ValenceMobile/components/ALivePlayer/components/TheCatchUp/TheCatchUp.types";
 
 const CARD_WIDE = 240;
 

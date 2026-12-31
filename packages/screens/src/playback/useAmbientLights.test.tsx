@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AMBIENT_GRID } from "@ValenceScreens/playback/AMBIENT_GRID";
-import { useAmbientLights } from "./useAmbientLights";
+import { useAmbientLights } from "@ValenceScreens/playback/useAmbientLights";
 
 const draw = vi.fn();
 

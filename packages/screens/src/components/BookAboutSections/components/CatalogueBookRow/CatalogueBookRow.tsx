@@ -3,7 +3,7 @@ import { RailCardRest } from "@ValenceScreens/components/RailCard/components/Rai
 import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
 import { describeCatalogueCard } from "@ValenceScreens/components/AskableDialog/describeCatalogueCard";
 import { askingOf } from "@ValenceScreens/requests/askingOf";
-import type { CatalogueBookRowProps } from "./CatalogueBookRow.types";
+import type { CatalogueBookRowProps } from "@ValenceScreens/components/BookAboutSections/components/CatalogueBookRow/CatalogueBookRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

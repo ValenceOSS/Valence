@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { tellOfNewWords } from "./tellOfNewWords";
-import { useNewWords } from "./useNewWords";
+import { tellOfNewWords } from "@ValenceClient/language/tellOfNewWords";
+import { useNewWords } from "@ValenceClient/language/useNewWords";
 
 describe("useNewWords", () => {
   it("counts up each time the app starts speaking new words", () => {

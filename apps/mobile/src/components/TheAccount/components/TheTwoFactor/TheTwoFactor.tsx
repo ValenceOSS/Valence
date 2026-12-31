@@ -20,7 +20,7 @@ import { AStepCard } from "@ValenceMobile/components/AStepCard/AStepCard";
 import { APinEntry } from "@ValenceMobile/components/APinEntry/APinEntry";
 import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import { ABackupCodes } from "./components/ABackupCodes/ABackupCodes";
+import { ABackupCodes } from "@ValenceMobile/components/TheAccount/components/TheTwoFactor/components/ABackupCodes/ABackupCodes";
 import { t } from "@ValenceI18n/t";
 
 const A_SECRET = /[?&]secret=([^&]+)/u;

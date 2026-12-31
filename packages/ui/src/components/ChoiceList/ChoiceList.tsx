@@ -6,7 +6,7 @@ import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
 import { revealTransition } from "@ValenceUI/animations/reveal";
-import type { ChoiceListProps } from "./ChoiceList.types";
+import type { ChoiceListProps } from "@ValenceUI/ChoiceList.types";
 
 /**
  * One of a few options to pick, each a row of its own with what it is, a line about it, and

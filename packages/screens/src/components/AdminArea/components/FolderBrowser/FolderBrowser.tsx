@@ -21,7 +21,7 @@ import { createFolder } from "@ValenceClient/admin/createFolder";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import { pathSegments } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/pathSegments";
-import type { FolderBrowserProps } from "./FolderBrowser.types";
+import type { FolderBrowserProps } from "@ValenceScreens/components/AdminArea/components/FolderBrowser/FolderBrowser.types";
 import { t } from "@ValenceI18n/t";
 
 /**

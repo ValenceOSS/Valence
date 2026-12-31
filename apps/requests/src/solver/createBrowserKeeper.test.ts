@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createBrowserKeeper } from "./createBrowserKeeper";
+import { createBrowserKeeper } from "@ValenceRequests/solver/createBrowserKeeper";
 
 /**
  * A browser that can be told it has gone.

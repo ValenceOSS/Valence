@@ -5,7 +5,7 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
-import type { AllowanceChoiceProps } from "./AllowanceChoice.types";
+import type { AllowanceChoiceProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/components/AllowanceChoice/AllowanceChoice.types";
 import { t } from "@ValenceI18n/t";
 
 const USUAL: readonly number[] = [30, 60, 90, 120, 180, 240];

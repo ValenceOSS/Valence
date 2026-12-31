@@ -4,9 +4,9 @@ import { upsert } from "@ValenceDatabase/upsert";
 import { incoming } from "@ValenceDatabase/incoming";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { ScreenTimeKind } from "@ValenceContracts/schemas/ScreenTime";
-import { emptyDay } from "./emptyDay";
-import { SECONDS_COLUMN_OF } from "./SECONDS_COLUMN_OF";
-import type { HeldRules, ScreenTimeStore } from "./ScreenTimeStore";
+import { emptyDay } from "@ValenceServer/screenTime/emptyDay";
+import { SECONDS_COLUMN_OF } from "@ValenceServer/screenTime/SECONDS_COLUMN_OF";
+import type { HeldRules, ScreenTimeStore } from "@ValenceServer/screenTime/ScreenTimeStore";
 
 type RulesRow = typeof profileScreenTime.$inferSelect;
 

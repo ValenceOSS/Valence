@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readXtreamLineup } from "./readXtreamLineup";
+import { readXtreamLineup } from "@ValenceServer/live/readXtreamLineup";
 
 const addressOf = (input: string | URL | Request): string =>
   input instanceof Request ? input.url : input.toString();

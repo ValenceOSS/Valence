@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { library } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { hasMusicLibrary } from "./hasMusicLibrary";
+import { hasMusicLibrary } from "@ValenceServer/music/hasMusicLibrary";
 
 const STARTING_POSTGRES_MS = 60_000;
 

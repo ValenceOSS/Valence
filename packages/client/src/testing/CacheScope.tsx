@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { CacheScopeProps } from "./CacheScope.types";
+import type { CacheScopeProps } from "@ValenceClient/testing/CacheScope.types";
 
 /**
  * Holds a cache for whatever is rendered inside it, made fresh each time.

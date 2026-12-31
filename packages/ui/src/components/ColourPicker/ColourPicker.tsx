@@ -5,7 +5,7 @@ import { TextField } from "@ValenceUI/TextField";
 import { cn } from "@ValenceUI/cn";
 import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
 import { hsvOf } from "@ValenceCore/functions/hsvOf";
-import type { ColourPickerProps } from "./ColourPicker.types";
+import type { ColourPickerProps } from "@ValenceUI/ColourPicker.types";
 import { t } from "@ValenceI18n/t";
 
 const HEX = /^#[0-9a-f]{6}$/iu;

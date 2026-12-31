@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { describe, expect, it, vi } from "vitest";
-import { MediaGrid } from "./MediaGrid";
+import { MediaGrid } from "@ValenceScreens/components/MediaGrid/MediaGrid";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const item = (id: string, title: string): MediaSummary => ({

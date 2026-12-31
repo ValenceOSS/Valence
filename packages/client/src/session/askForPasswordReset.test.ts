@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { askForPasswordReset } from "./askForPasswordReset";
+import { askForPasswordReset } from "@ValenceClient/session/askForPasswordReset";
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { planPatternRenames } from "./planPatternRenames";
+import { planPatternRenames } from "@ValenceClient/admin/planPatternRenames";
 
 const FILE = {
   mediaId: "m1",

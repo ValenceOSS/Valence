@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { isShowMissingEpisodes } from "./isShowMissingEpisodes";
+import { isShowMissingEpisodes } from "@ValenceClient/library/isShowMissingEpisodes";
 
 const TODAY = "2026-10-09";
 

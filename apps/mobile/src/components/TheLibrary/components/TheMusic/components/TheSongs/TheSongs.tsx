@@ -13,7 +13,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { SongsWanted } from "@ValenceClient/music/SongsWanted";
 import type { MusicSongSort } from "@ValenceContracts/schemas/MusicSongs";
-import type { TheSongsProps } from "./TheSongs.types";
+import type { TheSongsProps } from "@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheSongs/TheSongs.types";
 import { t } from "@ValenceI18n/t";
 
 const NEAR_THE_END = 20;

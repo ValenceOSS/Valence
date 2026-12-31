@@ -1,6 +1,6 @@
 import { readFromServer } from "@ValenceClient/query/readFromServer";
-import { readRefusal } from "./readRefusal";
-import type { Refusal } from "./readRefusal";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
 import { z } from "zod";
 import {
   GrantedPermissionsReadSchema,

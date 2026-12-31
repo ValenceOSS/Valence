@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shelfItemOfUnreadable } from "./shelfItemOfUnreadable";
+import { shelfItemOfUnreadable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/shelfItemOfUnreadable";
 
 const FILE = {
   path: "/books/Author/Locked Book/01.m4b",

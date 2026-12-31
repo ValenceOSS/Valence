@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { FileStreams } from "./FileStreams";
+import { FileStreams } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/components/FileStreams/FileStreams";
 import type { MediaDetail } from "@ValenceContracts/schemas/Library";
 import type * as FetchLibrary from "@ValenceClient/library/fetchLibrary";
 

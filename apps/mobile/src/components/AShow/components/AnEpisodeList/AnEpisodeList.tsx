@@ -7,7 +7,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { BRINGS_INTO_VIEW } from "@ValenceMobile/components/Screen/BRINGS_INTO_VIEW";
 import { episodeOnTheWayOf } from "@ValenceClient/requests/episodeOnTheWayOf";
-import type { AnEpisodeListProps } from "./AnEpisodeList.types";
+import type { AnEpisodeListProps } from "@ValenceMobile/components/AShow/components/AnEpisodeList/AnEpisodeList.types";
 
 const AT_FIRST = 20;
 

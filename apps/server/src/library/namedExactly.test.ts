@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, series } from "#dialect/Schema";
-import { namedExactly } from "./namedExactly";
+import { namedExactly } from "@ValenceServer/library/namedExactly";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 let db: AnyValenceDatabase;

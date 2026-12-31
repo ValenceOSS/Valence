@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPacedFetch } from "./createPacedFetch";
+import { createPacedFetch } from "@ValenceServer/books/discover/createPacedFetch";
 
 /**
  * A clock that moves only when something waits on it.

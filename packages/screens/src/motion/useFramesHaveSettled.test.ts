@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useFramesHaveSettled } from "./useFramesHaveSettled";
+import { useFramesHaveSettled } from "@ValenceScreens/motion/useFramesHaveSettled";
 
 let next: FrameRequestCallback | null = null;
 

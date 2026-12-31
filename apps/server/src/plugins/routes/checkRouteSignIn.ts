@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { RouteSignIn } from "@ValenceSDK/manifest/RouteSignInSchema";
 import type { CredentialRecord } from "@ValenceServer/plugins/store/PluginStore";
-import { hashOfSecret } from "./hashOfSecret";
+import { hashOfSecret } from "@ValenceServer/plugins/routes/hashOfSecret";
 
 type SignInAsked = {
   authorization: string | null;

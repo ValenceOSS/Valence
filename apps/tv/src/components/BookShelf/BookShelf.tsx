@@ -3,7 +3,7 @@ import { seriesAuthors } from "@ValenceClient/books/seriesAuthors";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { BookTile } from "@ValenceTv/components/BookTile/BookTile";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { BookShelfProps } from "./BookShelf.types";
+import type { BookShelfProps } from "@ValenceTv/components/BookShelf/BookShelf.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";

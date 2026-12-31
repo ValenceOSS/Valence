@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { t } from "@ValenceI18n/t";
-import type { BucketMounts } from "./BucketMounts";
+import type { BucketMounts } from "@ValenceServer/buckets/BucketMounts";
 
 /**
  * Mounts nothing, for a server started without the means to — a test, or a machine where buckets

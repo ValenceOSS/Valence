@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchParametersFor } from "./searchParametersFor";
+import { searchParametersFor } from "@ValenceRequests/indexers/searchParametersFor";
 import type { IndexerCapabilities } from "@ValenceContracts/schemas/Indexer";
 
 const CAPABLE: IndexerCapabilities = {

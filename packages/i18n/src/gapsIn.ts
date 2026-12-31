@@ -1,4 +1,4 @@
-import { GAP } from "./GAP";
+import { GAP } from "@ValenceI18n/GAP";
 
 /**
  * The names of the gaps a piece of text leaves for the app to fill, each once, in order.

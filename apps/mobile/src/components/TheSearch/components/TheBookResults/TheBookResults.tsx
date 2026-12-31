@@ -10,7 +10,7 @@ import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheBookResultsProps } from "./TheBookResults.types";
+import type { TheBookResultsProps } from "@ValenceMobile/components/TheSearch/components/TheBookResults/TheBookResults.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

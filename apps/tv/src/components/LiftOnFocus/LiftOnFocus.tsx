@@ -1,5 +1,5 @@
 import { requireNativeView } from "expo";
-import type { LiftOnFocusProps } from "./LiftOnFocus.types";
+import type { LiftOnFocusProps } from "@ValenceTv/components/LiftOnFocus/LiftOnFocus.types";
 
 const NativeLift = requireNativeView<LiftOnFocusProps>("ValenceFocusLift");
 

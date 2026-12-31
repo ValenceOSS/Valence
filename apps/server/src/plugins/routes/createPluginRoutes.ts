@@ -10,14 +10,14 @@ import type {
   PluginStore,
 } from "@ValenceServer/plugins/store/PluginStore";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import { checkRouteSignIn } from "./checkRouteSignIn";
-import { hashOfSecret } from "./hashOfSecret";
-import { routesTakingAppPasswords } from "./routesTakingAppPasswords";
-import { callerKeyOf } from "./callerKeyOf";
-import { gatherParameters } from "./gatherParameters";
-import { fitsInWindow } from "./fitsInWindow";
-import { loginFrom } from "./loginFrom";
-import { sweepWindows } from "./sweepWindows";
+import { checkRouteSignIn } from "@ValenceServer/plugins/routes/checkRouteSignIn";
+import { hashOfSecret } from "@ValenceServer/plugins/routes/hashOfSecret";
+import { routesTakingAppPasswords } from "@ValenceServer/plugins/routes/routesTakingAppPasswords";
+import { callerKeyOf } from "@ValenceServer/plugins/routes/callerKeyOf";
+import { gatherParameters } from "@ValenceServer/plugins/routes/gatherParameters";
+import { fitsInWindow } from "@ValenceServer/plugins/routes/fitsInWindow";
+import { loginFrom } from "@ValenceServer/plugins/routes/loginFrom";
+import { sweepWindows } from "@ValenceServer/plugins/routes/sweepWindows";
 
 type Runnable = { record: InstalledRecord; code: string };
 

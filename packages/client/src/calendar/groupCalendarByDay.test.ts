@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
-import { groupCalendarByDay } from "./groupCalendarByDay";
+import { groupCalendarByDay } from "@ValenceClient/calendar/groupCalendarByDay";
 
 describe("groupCalendarByDay", () => {
   it("gathers entries under their days, the days in order", () => {

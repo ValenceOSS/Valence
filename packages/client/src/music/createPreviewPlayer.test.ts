@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPreviewPlayer } from "./createPreviewPlayer";
-import type { PreviewAudio } from "./PreviewAudio";
+import { createPreviewPlayer } from "@ValenceClient/music/createPreviewPlayer";
+import type { PreviewAudio } from "@ValenceClient/music/PreviewAudio";
 
 const anAudio = () => {
   const heard = new Map<string, () => void>();

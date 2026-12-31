@@ -1,5 +1,5 @@
 /* oxlint-disable valence/no-hard-coded-strings -- the source's own item types, fields, modes and element names, sent and matched rather than shown */
-import { MOST_SOURCE_ITEMS } from "./MOST_SOURCE_ITEMS";
+import { MOST_SOURCE_ITEMS } from "@ValenceServer/imports/MOST_SOURCE_ITEMS";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
 import { toMessage } from "@ValenceI18n/toMessage";
@@ -15,16 +15,20 @@ import {
   MediaBrowserSegmentsSchema,
   MediaBrowserUserQuerySchema,
   MediaBrowserUsersSchema,
-} from "./MediaBrowserSchemas";
-import type { MediaBrowserFolder, MediaBrowserItem, MediaBrowserUser } from "./MediaBrowserSchemas";
-import { SourceFailure } from "./SourceFailure";
-import { ageCeilingOf } from "./ageCeilingOf";
-import { allowedRatingNames } from "./allowedRatingNames";
-import type { RatingStep } from "./allowedRatingNames";
-import { dateOf } from "./dateOf";
-import { isVersionAtLeast } from "./isVersionAtLeast";
-import { providerIdsOf } from "./providerIdsOf";
-import type { SourceCaller } from "./createSourceCaller";
+} from "@ValenceServer/imports/MediaBrowserSchemas";
+import type {
+  MediaBrowserFolder,
+  MediaBrowserItem,
+  MediaBrowserUser,
+} from "@ValenceServer/imports/MediaBrowserSchemas";
+import { SourceFailure } from "@ValenceServer/imports/SourceFailure";
+import { ageCeilingOf } from "@ValenceServer/imports/ageCeilingOf";
+import { allowedRatingNames } from "@ValenceServer/imports/allowedRatingNames";
+import type { RatingStep } from "@ValenceServer/imports/allowedRatingNames";
+import { dateOf } from "@ValenceServer/imports/dateOf";
+import { isVersionAtLeast } from "@ValenceServer/imports/isVersionAtLeast";
+import { providerIdsOf } from "@ValenceServer/imports/providerIdsOf";
+import type { SourceCaller } from "@ValenceServer/imports/createSourceCaller";
 import type {
   SourceIdentity,
   SourceItem,
@@ -35,7 +39,7 @@ import type {
   SourceReader,
   SourceUser,
   SourceUserState,
-} from "./SourceReader";
+} from "@ValenceServer/imports/SourceReader";
 
 type MediaBrowserReaderOptions = {
   kind: "jellyfin" | "emby";

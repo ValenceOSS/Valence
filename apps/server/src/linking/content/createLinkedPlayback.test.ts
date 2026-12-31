@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { aDeviceProfile } from "@ValenceServer/testing/aDeviceProfile";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
-import { createLinkedPlayback } from "./createLinkedPlayback";
+import { createLinkedPlayback } from "@ValenceServer/linking/content/createLinkedPlayback";
 import type { PlaybackService } from "@ValenceServer/playback/PlaybackService";
-import type { Asking } from "./createLinkedAsker";
+import type { Asking } from "@ValenceServer/linking/content/createLinkedAsker";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const FILMS = "00000000-0000-4000-8000-0000000000f1";

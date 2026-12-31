@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { switchLanguage } from "./switchLanguage";
-import { t } from "./t";
+import { switchLanguage } from "@ValenceI18n/switchLanguage";
+import { t } from "@ValenceI18n/t";
 
 afterEach(() => {
   switchLanguage("en");

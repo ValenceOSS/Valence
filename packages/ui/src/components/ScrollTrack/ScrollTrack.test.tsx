@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ScrollTrack } from "./ScrollTrack";
+import { ScrollTrack } from "@ValenceUI/ScrollTrack";
 
 /**
  * A box that scrolls sideways, as wide as its space and what it holds as wide as given.

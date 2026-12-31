@@ -1,5 +1,5 @@
 import type { PushDelivery } from "@ValenceContracts/schemas/Notification";
-import type { NotificationRecipient } from "./NotificationStore";
+import type { NotificationRecipient } from "@ValenceServer/notifications/NotificationStore";
 
 const KEPT_FOR_MS = 60 * 60 * 1000;
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { renewCalendarFeed } from "./renewCalendarFeed";
+import { renewCalendarFeed } from "@ValenceClient/calendar/renewCalendarFeed";
 
 const FEED = { token: "a-token", createdAt: "2026-10-02T10:00:00.000Z", lastReadAt: null };
 

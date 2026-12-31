@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isKeptCopy } from "@ValenceServer/library/isKeptCopy";
 import { isMediaFile } from "@ValenceServer/library/isMediaFile";
-import { keptCopyPathFor } from "./keptCopyPathFor";
+import { keptCopyPathFor } from "@ValenceServer/reencode/keptCopyPathFor";
 import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 const LIBRARY = "/media/Films";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isExactVersion } from "./isExactVersion";
+import { isExactVersion } from "@ValenceLint/pins/isExactVersion";
 
 describe("isExactVersion", () => {
   it("takes one version, prereleases included", () => {

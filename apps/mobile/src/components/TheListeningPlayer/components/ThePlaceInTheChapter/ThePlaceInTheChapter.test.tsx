@@ -2,7 +2,7 @@ import { act, render } from "@testing-library/react-native";
 import { tracksOf } from "@ValenceClient/books/tracksOf";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlayer";
-import { ThePlaceInTheChapter } from "./ThePlaceInTheChapter";
+import { ThePlaceInTheChapter } from "@ValenceMobile/components/TheListeningPlayer/components/ThePlaceInTheChapter/ThePlaceInTheChapter";
 
 let mockFake = aFakeAudiobookPlayer();
 

@@ -9,7 +9,7 @@ import { FONTS } from "@ValenceNative/theme/FONTS";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { ASidePanelProps } from "./ASidePanel.types";
+import type { ASidePanelProps } from "@ValenceMobile/components/ASidePanel/ASidePanel.types";
 
 const WIDE = 300;
 

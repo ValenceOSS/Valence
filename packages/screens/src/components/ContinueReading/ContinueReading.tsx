@@ -5,7 +5,7 @@ import { BookRow } from "@ValenceScreens/components/BookRow/BookRow";
 import { ReadingHero } from "@ValenceScreens/components/ContinueReading/components/ReadingHero/ReadingHero";
 import { describeReadingPlace } from "@ValenceClient/books/describeReadingPlace";
 import { readingFractionOf } from "@ValenceClient/books/readingFractionOf";
-import type { ContinueReadingProps } from "./ContinueReading.types";
+import type { ContinueReadingProps } from "@ValenceScreens/components/ContinueReading/ContinueReading.types";
 import { t } from "@ValenceI18n/t";
 
 /**

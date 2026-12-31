@@ -1,6 +1,6 @@
 import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
-import { nameOfUnreadable } from "./nameOfUnreadable";
-import type { MediaTitle } from "./MediaTitle.types";
+import { nameOfUnreadable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/nameOfUnreadable";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 /**
  * A file a scan could not add, or a folder it could not open, as a row of the media list: named the

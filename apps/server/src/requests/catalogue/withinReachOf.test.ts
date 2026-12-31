@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { standTitles } from "./standTitles";
-import { withinReachOf } from "./withinReachOf";
-import type { CatalogueLookup } from "./CatalogueLookup";
+import { standTitles } from "@ValenceServer/requests/catalogue/standTitles";
+import { withinReachOf } from "@ValenceServer/requests/catalogue/withinReachOf";
+import type { CatalogueLookup } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 const KEPT_FROM_THEM = "film-they-are-refused";
 

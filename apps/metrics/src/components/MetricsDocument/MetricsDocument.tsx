@@ -1,6 +1,6 @@
 import { MetricsShell } from "@ValenceMetrics/components/MetricsShell/MetricsShell";
 import { readStarCountNow } from "@ValenceMetrics/github/readStarCountNow";
-import type { MetricsDocumentProps } from "./MetricsDocument.types";
+import type { MetricsDocumentProps } from "@ValenceMetrics/components/MetricsDocument/MetricsDocument.types";
 import "@ValenceMetrics/styles/metrics.css";
 
 /**

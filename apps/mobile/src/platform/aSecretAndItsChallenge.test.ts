@@ -1,5 +1,5 @@
 import { digestStringAsync, getRandomBytes } from "expo-crypto";
-import { aSecretAndItsChallenge } from "./aSecretAndItsChallenge";
+import { aSecretAndItsChallenge } from "@ValenceMobile/platform/aSecretAndItsChallenge";
 
 jest.mock("expo-crypto", () => ({
   CryptoDigestAlgorithm: { SHA256: "SHA-256" },

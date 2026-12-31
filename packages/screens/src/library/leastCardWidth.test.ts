@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leastCardWidth } from "./leastCardWidth";
+import { leastCardWidth } from "@ValenceScreens/library/leastCardWidth";
 
 describe("leastCardWidth", () => {
   it("draws posters narrower than wide cards, and both wider as they are chosen larger", () => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aSentDownload } from "@ValenceRequests/testing/aSentDownload";
-import { createRequestNow } from "./createRequestNow";
+import { createRequestNow } from "@ValenceRequests/mediaRequests/createRequestNow";
 import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 import type { MediaRequestRecord } from "@ValenceRequests/mediaRequests/MediaRequestRecord";
 import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownloadRecord";
