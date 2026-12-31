@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { HoverHighlightProps } from "./HoverHighlight.types";
+import type { HoverHighlightProps } from "@ValenceLabs/core/components/HoverHighlight/HoverHighlight.types";
 
 /**
  * The soft fill that glides from row to row of a list under the pointer, rather than each row

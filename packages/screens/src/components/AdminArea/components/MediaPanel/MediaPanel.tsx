@@ -4,24 +4,26 @@ import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { say as toast } from "@ValenceLabs/core/components/Toast/say";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { bookQueries } from "@ValenceClient/query/bookQueries";
-import { RenameToPatternDialog } from "./components/RenameToPatternDialog/RenameToPatternDialog";
-import { MergeTitlesDialog } from "./components/MergeTitlesDialog/MergeTitlesDialog";
-import type { MergeFilm } from "./components/MergeTitlesDialog/MergeTitlesDialog.types";
-import { ImportSheetDialog } from "./components/ImportSheetDialog/ImportSheetDialog";
-import { QuickMatchDialog } from "./components/QuickMatchDialog/QuickMatchDialog";
+import { RenameToPatternDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/RenameToPatternDialog/RenameToPatternDialog";
+import { MergeTitlesDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MergeTitlesDialog/MergeTitlesDialog";
+import type { MergeFilm } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MergeTitlesDialog/MergeTitlesDialog.types";
+import { ImportSheetDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/ImportSheetDialog/ImportSheetDialog";
+import { QuickMatchDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/QuickMatchDialog";
 import { AudiobookAutoMatchDialog } from "@ValenceScreens/components/AdminArea/components/AudiobookAutoMatchDialog/AudiobookAutoMatchDialog";
-import type { QuickMatchTitle } from "./components/QuickMatchDialog/QuickMatchDialog.types";
+import type { QuickMatchTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/QuickMatchDialog.types";
 import { searchOfTitleList } from "@ValenceClient/admin/searchOfTitleList";
-import { SaveViewDialog } from "./components/SaveViewDialog/SaveViewDialog";
-import { readSavedViews } from "./readSavedViews";
-import { saveSavedViews } from "./saveSavedViews";
-import type { SavedView } from "./SavedView.types";
-import { WordsManagerDialog } from "./components/WordsManagerDialog/WordsManagerDialog";
+import { SaveViewDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/SaveViewDialog/SaveViewDialog";
+import { readSavedViews } from "@ValenceScreens/components/AdminArea/components/MediaPanel/readSavedViews";
+import { saveSavedViews } from "@ValenceScreens/components/AdminArea/components/MediaPanel/saveSavedViews";
+import type { SavedView } from "@ValenceScreens/components/AdminArea/components/MediaPanel/SavedView.types";
+import { WordsManagerDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/WordsManagerDialog/WordsManagerDialog";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import {
   Bin as BinFilledIcon,
   Bookmark as BookmarkIcon,
+  CircleMinus as CircleMinusFilledIcon,
   Copy as CopyFilledIcon,
+  Eye as EyeFilledIcon,
   EyeOff as EyeOffFilledIcon,
   Film as FilmFilledIcon,
   CursorText as CursorTextFilledIcon,
@@ -58,10 +60,10 @@ import { SelectionBar } from "@ValenceLabs/core/components/DataTable/components/
 import { failureOfRefusal } from "@ValenceScreens/admin/failureOf";
 import { readLibraryFilesAgain } from "@ValenceClient/admin/readLibraryFilesAgain";
 import { watchJob } from "@ValenceScreens/components/AdminArea/scanCoordinator";
-import { BulkEditDialog } from "./components/BulkEditDialog/BulkEditDialog";
-import { OrphanedEditsDialog } from "./components/OrphanedEditsDialog/OrphanedEditsDialog";
-import { RefreshTitleDialog } from "./components/MediaTitlePage/components/RefreshTitleDialog/RefreshTitleDialog";
-import { AddTagsDialog } from "./components/AddTagsDialog/AddTagsDialog";
+import { BulkEditDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/BulkEditDialog";
+import { OrphanedEditsDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/OrphanedEditsDialog/OrphanedEditsDialog";
+import { RefreshTitleDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/RefreshTitleDialog/RefreshTitleDialog";
+import { AddTagsDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/AddTagsDialog/AddTagsDialog";
 import { AddToCollectionDialog } from "@ValenceScreens/components/AddToCollectionDialog/AddToCollectionDialog";
 import { editTitlesInParts } from "@ValenceClient/admin/editTitlesInParts";
 import { undoTitlesInParts } from "@ValenceClient/admin/undoTitlesInParts";
@@ -78,9 +80,9 @@ import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
 import { DropdownCheckboxItem } from "@ValenceLabs/core/components/DropdownCheckboxItem/DropdownCheckboxItem";
 import { Columns3 as Columns3Icon } from "@keyline-icons/react";
-import { filterGroupsOf } from "./filterGroupsOf";
-import { readHiddenColumns } from "./readHiddenColumns";
-import { saveHiddenColumns } from "./saveHiddenColumns";
+import { filterGroupsOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/filterGroupsOf";
+import { readHiddenColumns } from "@ValenceScreens/components/AdminArea/components/MediaPanel/readHiddenColumns";
+import { saveHiddenColumns } from "@ValenceScreens/components/AdminArea/components/MediaPanel/saveHiddenColumns";
 import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 import { describeRange } from "@ValenceClient/library/describeRange";
 import { cn } from "@ValenceLabs/core/functions/cn";
@@ -105,40 +107,48 @@ import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 import { OriginBadge } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/OriginBadge/OriginBadge";
-import { MediaPoster } from "./components/MediaPoster/MediaPoster";
-import { MediaTitlePage } from "./components/MediaTitlePage/MediaTitlePage";
-import { describeAudio } from "./describeAudio";
-import { describeNumber } from "./describeNumber";
-import { describeTitle } from "./describeTitle";
-import { filesOf } from "./filesOf";
-import { lengthOf } from "./lengthOf";
-import { sharedOf } from "./sharedOf";
-import { ShelfTable } from "./components/ShelfTable/ShelfTable";
+import { MediaPoster } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster";
+import { MediaTitlePage } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/MediaTitlePage";
+import { describeAudio } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeAudio";
+import { exclusionOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/exclusionOf";
+import { excludeTitles } from "@ValenceClient/admin/excludeTitles";
+import { includeTitles } from "@ValenceClient/admin/includeTitles";
+import { describeNumber } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeNumber";
+import { describeTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeTitle";
+import { filesOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/filesOf";
+import { lengthOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/lengthOf";
+import { sharedOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/sharedOf";
+import { ShelfTable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/ShelfTable/ShelfTable";
 import { folderOf } from "@ValenceCore/functions/folderOf";
-import { gatherTitles } from "./gatherTitles";
+import { gatherTitles } from "@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles";
 import { pathInLibrary } from "@ValenceScreens/components/AdminArea/pathInLibrary";
-import { titleOfUnreadableFile } from "./titleOfUnreadableFile";
-import { folderOfUnreadable } from "./folderOfUnreadable";
-import { shelfItemsOfUnreadable } from "./shelfItemsOfUnreadable";
+import { titleOfUnreadableFile } from "@ValenceScreens/components/AdminArea/components/MediaPanel/titleOfUnreadableFile";
+import { folderOfUnreadable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/folderOfUnreadable";
+import { shelfItemsOfUnreadable } from "@ValenceScreens/components/AdminArea/components/MediaPanel/shelfItemsOfUnreadable";
 import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
-import { bookFolderOf } from "./bookFolderOf";
+import { bookFolderOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/bookFolderOf";
 import type { MenuChoice } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { Book } from "@ValenceContracts/schemas/Book";
 import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
-import { trackRowsOf } from "./trackRowsOf";
-import type { ListPlace, MediaPanelProps, MediaView, MediaReading } from "./MediaPanel.types";
+import { trackRowsOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/trackRowsOf";
+import type {
+  ListPlace,
+  MediaPanelProps,
+  MediaView,
+  MediaReading,
+} from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel.types";
 import { TITLE_SORTS } from "@ValenceContracts/schemas/TitleList";
 import type { TitleFiles, TitleShow, TitleSort } from "@ValenceContracts/schemas/TitleList";
 import type { UseQueryResult } from "@tanstack/react-query";
-import { titleOfRow } from "./titleOfRow";
+import { titleOfRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/titleOfRow";
 import type { TitlePlace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
-import type { MediaTitle } from "./MediaTitle.types";
-import { describeTitleProblems } from "./describeTitleProblems";
-import type { TitleProblem } from "./describeTitleProblems";
-import type { ShelfItem } from "./ShelfItem.types";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
+import { describeTitleProblems } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeTitleProblems";
+import type { TitleProblem } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeTitleProblems";
+import type { ShelfItem } from "@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
@@ -167,6 +177,10 @@ const SHOWING: readonly { id: TitleShow; label: (count: number) => string }[] = 
     label: (count) => t("screens.adminArea.mediaPanel.count.unreadable", { count }),
   },
   { id: "edited", label: (count) => t("screens.adminArea.mediaPanel.count.edited", { count }) },
+  {
+    id: "excluded",
+    label: (count) => t("screens.adminArea.mediaPanel.count.excluded", { count }),
+  },
 ];
 
 const EVERYWHERE: ListPlace = {
@@ -210,14 +224,22 @@ const SEARCH_SETTLES_MS = 250;
  */
 const fullTitlesOf = (
   results: readonly UseQueryResult<TitleFiles>[],
-): ReadonlyMap<string, { title: MediaTitle; paths: Readonly<Record<string, string>> }> =>
+): ReadonlyMap<
+  string,
+  { title: MediaTitle; paths: Readonly<Record<string, string>>; excludedIds: readonly string[] }
+> =>
   new Map(
     results.flatMap((result) => {
       const title = result.data === undefined ? undefined : gatherTitles(result.data.files)[0];
 
       return title === undefined || result.data === undefined
         ? []
-        : [[title.id, { title, paths: result.data.paths }] as const];
+        : [
+            [
+              title.id,
+              { title, paths: result.data.paths, excludedIds: result.data.excludedIds },
+            ] as const,
+          ];
     }),
   );
 
@@ -539,6 +561,15 @@ const MediaPanel = ({
   );
   const openTitle = useQuery(adminQueries.titleFiles(openedId));
   const openedPaths = openTitle.data?.paths;
+  const openedExcluded = openTitle.data?.excludedIds;
+  const excludedIds = useMemo(
+    (): ReadonlySet<string> =>
+      new Set([
+        ...[...fullOf.values()].flatMap((full) => full.excludedIds),
+        ...(openedExcluded ?? []),
+      ]),
+    [fullOf, openedExcluded],
+  );
   const paths = useMemo(
     () => ({
       ...givenPaths,
@@ -1118,7 +1149,68 @@ const MediaPanel = ({
     ],
   );
 
-  const actionsFor = useCallback(
+  const setExcluded = useCallback(
+    (files: Promise<MediaSummary[]>, isExcluded: boolean) => {
+      void files
+        .then((chosen) =>
+          (isExcluded ? excludeTitles : includeTitles)(chosen.map((file) => file.id)),
+        )
+        .then(({ changed }) => {
+          void cache.invalidateQueries({ queryKey: adminQueries.key });
+          worked(
+            t(
+              isExcluded
+                ? "screens.adminArea.mediaPanel.count.excludedFiles"
+                : "screens.adminArea.mediaPanel.count.includedFiles",
+              { count: changed },
+            ),
+          );
+        })
+        .catch((error: Error) => {
+          failed(error.message);
+        });
+    },
+    [cache],
+  );
+
+  const exclusionActions = useCallback(
+    (title: MediaTitle): MenuChoice[] => {
+      const { excluded, files } = exclusionOf(title, excludedIds);
+      const change = (isExcluded: boolean) => {
+        setExcluded(withFiles(title).then(filesOf), isExcluded);
+      };
+
+      return [
+        ...(excluded === files
+          ? []
+          : [
+              {
+                id: "exclude",
+                label: t("screens.adminArea.mediaPanel.exclude"),
+                icon: CircleMinusFilledIcon,
+                onChoose: () => {
+                  change(true);
+                },
+              },
+            ]),
+        ...(excluded === 0
+          ? []
+          : [
+              {
+                id: "include",
+                label: t("screens.adminArea.mediaPanel.include"),
+                icon: EyeFilledIcon,
+                onChoose: () => {
+                  change(false);
+                },
+              },
+            ]),
+      ];
+    },
+    [excludedIds, setExcluded, withFiles],
+  );
+
+  const kindActions = useCallback(
     (title: MediaTitle): MenuChoice[][] => {
       switch (title.kind) {
         case "series":
@@ -1180,6 +1272,11 @@ const MediaPanel = ({
       renameAction,
       seriesActions,
     ],
+  );
+
+  const actionsFor = useCallback(
+    (title: MediaTitle): MenuChoice[][] => [...kindActions(title), exclusionActions(title)],
+    [exclusionActions, kindActions],
   );
 
   const visible = new Map<string, MediaTitle>();
@@ -1411,6 +1508,17 @@ const MediaPanel = ({
 
                   {title.year === null ? null : (
                     <span className="text-sm tabular-nums text-muted">{title.year}</span>
+                  )}
+
+                  {exclusionOf(title, excludedIds).excluded === 0 ? null : (
+                    <Badge tone="warning">
+                      {exclusionOf(title, excludedIds).excluded ===
+                      exclusionOf(title, excludedIds).files
+                        ? t("screens.adminArea.folderView.excluded")
+                        : t("screens.adminArea.mediaPanel.count.partlyExcluded", {
+                            count: exclusionOf(title, excludedIds).excluded,
+                          })}
+                    </Badge>
                   )}
 
                   {problems.problems.map((problem) => (
@@ -1720,7 +1828,9 @@ const MediaPanel = ({
               ? t("screens.adminArea.mediaPanel.everyFileHereCouldBeRead")
               : showing === "edited"
                 ? t("screens.adminArea.mediaPanel.noTitleHereHasBeenEdited")
-                : t("common.nothingHereMatchesThat");
+                : showing === "excluded"
+                  ? t("screens.adminArea.mediaPanel.nothingHereIsExcluded")
+                  : t("common.nothingHereMatchesThat");
 
   /**
    * Opens the title a row of the list belongs to: a film or programme on its page, a season on its
@@ -1995,6 +2105,22 @@ const MediaPanel = ({
           void filesOfPicked().then((files) => {
             setRenaming(files.map((file) => file.id));
           });
+        },
+      },
+      {
+        id: "exclude",
+        label: t("screens.adminArea.mediaPanel.exclude"),
+        icon: CircleMinusFilledIcon,
+        onChoose: () => {
+          setExcluded(filesOfPicked(), true);
+        },
+      },
+      {
+        id: "include",
+        label: t("screens.adminArea.mediaPanel.include"),
+        icon: EyeFilledIcon,
+        onChoose: () => {
+          setExcluded(filesOfPicked(), false);
         },
       },
       ...(onMoved === undefined
@@ -2497,6 +2623,7 @@ const MediaPanel = ({
     ) : (
       <MediaTitlePage
         title={opened}
+        excludedIds={excludedIds}
         library={tabs.find((one) => one.id === opened.libraryId) ?? null}
         actionsFor={actionsFor}
         place={opened.kind === "film" || opened.kind === "series" ? placeOf(opened) : null}

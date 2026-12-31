@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { TheCast } from "./TheCast";
+import { TheCast } from "@ValenceMobile/components/TheCast/TheCast";
 
 describe("TheCast", () => {
   it("names each person and what they played, and opens someone known", async () => {

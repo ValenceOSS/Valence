@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { openSecret } from "./openSecret";
-import { sealSecret } from "./sealSecret";
-import { sealingKeyFrom } from "./sealingKeyFrom";
+import { openSecret } from "@ValenceServer/plugins/openSecret";
+import { sealSecret } from "@ValenceServer/plugins/sealSecret";
+import { sealingKeyFrom } from "@ValenceServer/plugins/sealingKeyFrom";
 
 const key = sealingKeyFrom("a-server-secret-that-is-long-enough-to-use");
 

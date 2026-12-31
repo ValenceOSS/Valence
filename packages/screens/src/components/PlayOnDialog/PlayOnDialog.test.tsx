@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { controlDevice, readControlledDevice } from "@ValenceClient/video/controlledDevice";
-import { PlayOnDialog } from "./PlayOnDialog";
+import { PlayOnDialog } from "@ValenceScreens/components/PlayOnDialog/PlayOnDialog";
 import { writePlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
 import type { VideoDevice } from "@ValenceContracts/schemas/VideoRemote";
 

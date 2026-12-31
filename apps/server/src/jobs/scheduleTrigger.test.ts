@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ScheduleTriggerSchema, toCron } from "./scheduleTrigger";
+import { ScheduleTriggerSchema, toCron } from "@ValenceServer/jobs/scheduleTrigger";
 describe("scheduleTrigger", () => {
   it("writes a minute step as a cron minute field", () => {
     expect(toCron({ kind: "everyMinutes", minutes: 15 })).toBe("*/15 * * * *");

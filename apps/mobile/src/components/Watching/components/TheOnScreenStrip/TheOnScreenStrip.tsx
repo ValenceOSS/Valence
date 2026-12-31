@@ -6,7 +6,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { FONTS } from "@ValenceNative/theme/FONTS";
-import type { TheOnScreenStripProps } from "./TheOnScreenStrip.types";
+import type { TheOnScreenStripProps } from "@ValenceMobile/components/Watching/components/TheOnScreenStrip/TheOnScreenStrip.types";
 
 const FACE = 36;
 

@@ -3,7 +3,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
 import { describeAnimeReading } from "@ValenceClient/requests/describeAnimeReading";
-import type { AnimeQuestionCardProps } from "./AnimeQuestionCard.types";
+import type { AnimeQuestionCardProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/AnimeQuestionCard/AnimeQuestionCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

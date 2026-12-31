@@ -5,8 +5,8 @@ import {
   SubtitleStreamSchema,
   VideoCodecSchema,
   VideoRangeSchema,
-} from "./MediaItem";
-import { QualityStepIdSchema } from "./QualityStep";
+} from "@ValenceContracts/schemas/MediaItem";
+import { QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
 
 const RENDITION_KINDS = ["pinned"] as const;
 

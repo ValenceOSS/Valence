@@ -3,9 +3,9 @@ import {
   RECOMMENDED_QUALITY_SIZES,
 } from "@ValenceContracts/schemas/QualityProfile";
 import { describe, expect, it } from "vitest";
-import { A_NEW_PROFILE } from "./readProfileForm";
-import type { ProfileForm } from "./readProfileForm";
-import { profileFormSchema } from "./profileFormSchema";
+import { A_NEW_PROFILE } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/readProfileForm";
+import type { ProfileForm } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/readProfileForm";
+import { profileFormSchema } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/profileFormSchema";
 
 const FILLED = { ...A_NEW_PROFILE, name: " HD " };
 

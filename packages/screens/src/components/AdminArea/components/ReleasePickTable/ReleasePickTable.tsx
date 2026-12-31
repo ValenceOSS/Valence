@@ -5,7 +5,7 @@ import { releaseColumns } from "@ValenceScreens/components/AdminArea/releaseColu
 import { IndexerReportList } from "@ValenceScreens/components/AdminArea/components/IndexerReportList/IndexerReportList";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
-import type { ReleasePickTableProps } from "./ReleasePickTable.types";
+import type { ReleasePickTableProps } from "@ValenceScreens/components/AdminArea/components/ReleasePickTable/ReleasePickTable.types";
 import { t } from "@ValenceI18n/t";
 
 /**

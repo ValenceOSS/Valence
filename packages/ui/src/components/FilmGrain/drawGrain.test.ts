@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { drawGrain } from "./drawGrain";
+import { drawGrain } from "@ValenceUI/drawGrain";
 
 describe("drawGrain", () => {
   afterEach(() => {

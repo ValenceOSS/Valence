@@ -4,9 +4,9 @@ import type { Catalogue, CatalogueVersion } from "@ValenceSDK/package/CatalogueS
 import { CatalogueSchema } from "@ValenceSDK/package/CatalogueSchema";
 import { readPluginPackage } from "@ValenceSDK/package/readPluginPackage";
 import { sha256Of } from "@ValenceSDK/package/sha256Of";
-import { compareVersions } from "@ValenceSDK/package/compareVersions";
+import { eq, rcompare } from "semver";
 import { signBytes } from "@ValenceSDK/package/signBytes";
-import { fillTemplate } from "./fillTemplate";
+import { fillTemplate } from "@ValenceSDK/cli/fillTemplate";
 
 const MOST_EARLIER_VERSIONS = 20;
 
@@ -86,17 +86,14 @@ const catalogueCommand = (options: CatalogueOptions): Catalogue => {
 
   const plugins = [...byId.values()].map((versions) => {
     const [newest, ...rest] = versions.toSorted((first, second) =>
-      compareVersions(second.version, first.version),
+      rcompare(first.version, second.version),
     );
 
     if (newest === undefined) {
       throw new Error("A plugin with no versions cannot be listed.");
     }
 
-    const twice = rest.find(
-      (each, at) =>
-        compareVersions(each.version, (at === 0 ? newest : rest[at - 1])?.version ?? "") === 0,
-    );
+    const twice = rest.find((each, at) => eq(each.version, (rest[at - 1] ?? newest).version));
 
     if (twice !== undefined) {
       throw new Error(`${newest.id} ${twice.version} is packed twice.`);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameTheMonth } from "./nameTheMonth";
+import { nameTheMonth } from "@ValenceClient/calendar/nameTheMonth";
 
 describe("nameTheMonth", () => {
   it("names the month and year a day falls in", () => {

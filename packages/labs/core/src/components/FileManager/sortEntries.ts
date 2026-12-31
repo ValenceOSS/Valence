@@ -1,4 +1,8 @@
-import type { FileColumn, FileEntry, FileSort } from "./FileManager.types";
+import type {
+  FileColumn,
+  FileEntry,
+  FileSort,
+} from "@ValenceLabs/core/components/FileManager/FileManager.types";
 
 const NAMES = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 

@@ -1,5 +1,5 @@
 import type { Logger } from "@ValenceServer/logging/Logger";
-import type { EmailOutcome } from "./EmailService";
+import type { EmailOutcome } from "@ValenceServer/email/EmailService";
 
 type ResetLink = { email: string; url: string; send: () => Promise<EmailOutcome> };
 

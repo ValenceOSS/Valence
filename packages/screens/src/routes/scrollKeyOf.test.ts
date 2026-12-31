@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scrollKeyOf } from "./scrollKeyOf";
+import { scrollKeyOf } from "@ValenceScreens/routes/scrollKeyOf";
 
 /**
  * An address, as much of one as this reads.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { freshnessOf } from "./freshnessOf";
+import { freshnessOf } from "@ValenceClient/query/freshnessOf";
 
 const HELD = { data: [1], isRefetchError: false };
 

@@ -3,9 +3,9 @@ import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
-import { sameDay } from "./sameDay";
-import type { CalendarProps } from "./Calendar.types";
-import "./calendar.css";
+import { sameDay } from "@ValenceLabs/core/components/Calendar/sameDay";
+import type { CalendarProps } from "@ValenceLabs/core/components/Calendar/Calendar.types";
+import "@ValenceLabs/core/components/Calendar/calendar.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 const dayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());

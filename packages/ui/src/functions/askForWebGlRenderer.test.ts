@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { askForWebGlRenderer } from "./askForWebGlRenderer";
+import { askForWebGlRenderer } from "@ValenceUI/askForWebGlRenderer";
 
 afterEach(() => {
   vi.restoreAllMocks();

@@ -2,9 +2,9 @@ import { CircleCheck, CircleX, Info, TriangleAlert } from "@keyline-icons/react/
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import type { ButtonVariant } from "@ValenceLabs/core/components/Button/Button.types";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
-import type { AlertProps, AlertTone } from "./Alert.types";
+import type { AlertProps, AlertTone } from "@ValenceLabs/core/components/Alert/Alert.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { alertStyles } from "./alertStyles";
+import { alertStyles } from "@ValenceLabs/core/components/Alert/alertStyles";
 
 const BUTTONS: Record<AlertTone, ButtonVariant> = {
   quiet: "secondary",

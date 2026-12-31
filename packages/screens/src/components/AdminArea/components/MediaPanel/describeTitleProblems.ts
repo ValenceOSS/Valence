@@ -2,7 +2,7 @@ import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { toListMessage } from "@ValenceI18n/toListMessage";
-import type { MediaTitle } from "./MediaTitle.types";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 type TitleProblem = "unmatched" | "noPoster" | "twice" | "unreadable";
 

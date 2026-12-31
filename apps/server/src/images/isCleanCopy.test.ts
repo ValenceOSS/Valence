@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { isCleanCopy } from "./isCleanCopy";
+import { isCleanCopy } from "@ValenceServer/images/isCleanCopy";
 
 const keep = async (folder: string, name: string, body: Buffer, type: string) => {
   await writeFile(join(folder, name), body);

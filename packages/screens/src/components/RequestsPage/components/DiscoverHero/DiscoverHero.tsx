@@ -13,7 +13,7 @@ import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { askingOf } from "@ValenceScreens/requests/askingOf";
 import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
-import type { DiscoverHeroProps } from "./DiscoverHero.types";
+import type { DiscoverHeroProps } from "@ValenceScreens/components/RequestsPage/components/DiscoverHero/DiscoverHero.types";
 import { t } from "@ValenceI18n/t";
 
 const ROTATE_AFTER_MILLISECONDS = 9000;

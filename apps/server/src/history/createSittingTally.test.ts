@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createSittingTally } from "./createSittingTally";
-import { SAME_VIEWING_MILLISECONDS } from "./decideViewing";
+import { createSittingTally } from "@ValenceServer/history/createSittingTally";
+import { SAME_VIEWING_MILLISECONDS } from "@ValenceServer/history/decideViewing";
 
 const AT = new Date("2026-10-23T20:00:00Z");
 

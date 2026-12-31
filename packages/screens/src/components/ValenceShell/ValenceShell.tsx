@@ -53,7 +53,7 @@ import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import type { ShowSummary } from "@ValenceContracts/schemas/Show";
 import { ImmersiveMusic } from "@ValenceScreens/components/ImmersiveMusic/ImmersiveMusic";
 import { NowPlayingBar } from "@ValenceScreens/components/NowPlayingBar/NowPlayingBar";
-import { ShellMood } from "./components/ShellMood/ShellMood";
+import { ShellMood } from "@ValenceScreens/components/ValenceShell/components/ShellMood/ShellMood";
 import { AskableDialog } from "@ValenceScreens/components/AskableDialog/AskableDialog";
 import { placeOfArrival } from "@ValenceScreens/requests/placeOfArrival";
 import { isAskedInMusic } from "@ValenceScreens/music/isAskedInMusic";

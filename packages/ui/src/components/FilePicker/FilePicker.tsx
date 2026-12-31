@@ -2,8 +2,8 @@ import { useId, useRef, useState } from "react";
 import { cn } from "@ValenceUI/cn";
 import { buttonStyles } from "@ValenceUI/Button/buttonStyles";
 import { Spinner } from "@ValenceUI/Spinner";
-import { readDroppedFiles } from "./readDroppedFiles";
-import type { FilePickerProps } from "./FilePicker.types";
+import { readDroppedFiles } from "@ValenceUI/readDroppedFiles";
+import type { FilePickerProps } from "@ValenceUI/FilePicker.types";
 import { t } from "@ValenceI18n/t";
 
 /**

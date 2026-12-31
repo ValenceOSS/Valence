@@ -7,7 +7,7 @@ import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
-import type { PausedScreenProps } from "./PausedScreen.types";
+import type { PausedScreenProps } from "@ValenceScreens/components/VideoPlayer/components/PausedScreen/PausedScreen.types";
 import { t } from "@ValenceI18n/t";
 
 const LOGO_BOX =

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PluginsPicture } from "./PluginsPicture";
+import { PluginsPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PluginsVignette/components/PluginsPicture/PluginsPicture";
 
 describe("PluginsPicture", () => {
   it("holds back installing a plugin nobody vouches for until its risk is understood", () => {

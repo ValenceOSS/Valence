@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { whereToBegin } from "./whereToBegin";
-import type { Arrival } from "./whereToBegin";
+import { whereToBegin } from "@ValenceClient/party/whereToBegin";
+import type { Arrival } from "@ValenceClient/party/whereToBegin";
 
 const arriving = (over?: Partial<Arrival>): Arrival => ({
   invitedTo: "party-1",

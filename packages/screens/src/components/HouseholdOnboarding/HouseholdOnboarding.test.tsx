@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import userEvent from "@testing-library/user-event";
-import { HouseholdOnboarding } from "./HouseholdOnboarding";
+import { HouseholdOnboarding } from "@ValenceScreens/components/HouseholdOnboarding/HouseholdOnboarding";
 import type { ReactElement } from "react";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";

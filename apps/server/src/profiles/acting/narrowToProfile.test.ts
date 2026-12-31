@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
 import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
-import { narrowToProfile } from "./narrowToProfile";
+import { narrowToProfile } from "@ValenceServer/profiles/acting/narrowToProfile";
 
 const HELD = new Set<GrantedPermission>([
   ADMINISTRATOR,

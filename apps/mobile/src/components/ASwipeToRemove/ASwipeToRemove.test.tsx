@@ -3,7 +3,7 @@ import { Text } from "react-native";
 import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import * as Haptics from "expo-haptics";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ASwipeToRemove } from "./ASwipeToRemove";
+import { ASwipeToRemove } from "@ValenceMobile/components/ASwipeToRemove/ASwipeToRemove";
 
 type ASwipe = { translationX: number };
 

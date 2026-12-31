@@ -1,11 +1,11 @@
 import { ArtistSeparatorsSchema } from "@ValenceContracts/schemas/ArtistSeparators";
-import { AdvisorySchema } from "./Advisory";
+import { AdvisorySchema } from "@ValenceContracts/schemas/Advisory";
 import { z } from "zod";
 import { CoverShapeSchema } from "@ValenceContracts/schemas/CoverShape";
-import { ArtworkAddressesSchema } from "./ArtworkAddresses";
-import { MediaItemSchema } from "./MediaItem";
-import { FulfilmentSchema } from "./ArrApp";
-import { HigherProfileAsksSchema } from "./HigherProfileAsks";
+import { ArtworkAddressesSchema } from "@ValenceContracts/schemas/ArtworkAddresses";
+import { MediaItemSchema } from "@ValenceContracts/schemas/MediaItem";
+import { FulfilmentSchema } from "@ValenceContracts/schemas/ArrApp";
+import { HigherProfileAsksSchema } from "@ValenceContracts/schemas/HigherProfileAsks";
 import { t } from "@ValenceI18n/t";
 const LIBRARY_KINDS = ["movies", "shows", "anime", "music", "books", "audiobooks"] as const;
 
@@ -92,7 +92,8 @@ const LibrarySchema = z.object({
 });
 
 const UpdateLibraryRequestSchema = z.object({
-  kind: z.enum(["shows", "anime", "books", "audiobooks"]).optional(),
+  kind: LibraryKindSchema.optional(),
+  flavour: z.string().trim().min(1).max(40).nullable().optional(),
   defaultAudioLanguage: z.string().nullable(),
   filesAtOnce: z.number().int().positive().max(16).nullable().optional(),
   takesRequests: z.boolean().optional(),

@@ -14,7 +14,7 @@ import { sendListenedOffline } from "@ValenceClient/offline/listenedOffline";
 import { App } from "@ValenceScreens/components/App/App";
 import { OfflineApp } from "@ValenceScreens/components/OfflineApp/OfflineApp";
 import { OpenInTheApp } from "@ValenceScreens/components/OpenInTheApp/OpenInTheApp";
-import type { ValenceRootProps } from "./ValenceRoot.types";
+import type { ValenceRootProps } from "@ValenceScreens/components/ValenceRoot/ValenceRoot.types";
 import { useQueryClient } from "@tanstack/react-query";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 

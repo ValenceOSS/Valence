@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeNarration } from "./describeNarration";
+import { describeNarration } from "@ValenceClient/requests/describeNarration";
 
 describe("describeNarration", () => {
   it("says who reads a narration, and for how long where that is known", () => {

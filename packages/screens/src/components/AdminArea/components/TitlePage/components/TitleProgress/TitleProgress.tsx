@@ -5,7 +5,7 @@ import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { TITLE_PART_LOOKS } from "@ValenceScreens/requests/TITLE_PART_LOOKS";
 import { DownloadRow } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/DownloadRow/DownloadRow";
 import type { TitlePart } from "@ValenceClient/requests/TitlePart.types";
-import type { TitleProgressProps } from "./TitleProgress.types";
+import type { TitleProgressProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TitleProgress/TitleProgress.types";
 import { t } from "@ValenceI18n/t";
 
 const PART_ORDER: readonly TitlePart[] = [

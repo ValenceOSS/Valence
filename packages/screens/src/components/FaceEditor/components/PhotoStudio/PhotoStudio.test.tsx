@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PhotoStudio } from "./PhotoStudio";
+import { PhotoStudio } from "@ValenceScreens/components/FaceEditor/components/PhotoStudio/PhotoStudio";
 
 const UNFRAMED = { zoom: 1, x: 0, y: 0 };
 

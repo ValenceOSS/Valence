@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FilePicker } from "./FilePicker";
+import { FilePicker } from "@ValenceUI/FilePicker";
 
 const fileOf = (name: string) => new File(["a picture"], name, { type: "image/webp" });
 

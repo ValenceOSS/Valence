@@ -7,7 +7,7 @@ import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { catalogueTitleOfRequest } from "@ValenceClient/requests/catalogueTitleOfRequest";
 import { askingOf } from "@ValenceScreens/requests/askingOf";
 import { statusOfRequest } from "@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/statusOfRequest";
-import type { OnItsWayCardProps } from "./OnItsWayCard.types";
+import type { OnItsWayCardProps } from "@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/components/OnItsWayCard/OnItsWayCard.types";
 
 const NEAR = "0px 50% 0px 50%";
 

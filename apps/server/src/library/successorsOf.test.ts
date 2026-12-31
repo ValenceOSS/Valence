@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { successorsOf } from "./successorsOf";
-import type { Identified } from "./successorsOf";
+import { successorsOf } from "@ValenceServer/library/successorsOf";
+import type { Identified } from "@ValenceServer/library/successorsOf";
 
 /**
  * An item, as much of one as succession reads.

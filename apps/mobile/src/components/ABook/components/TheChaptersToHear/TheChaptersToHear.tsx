@@ -4,7 +4,7 @@ import { AChapterLine } from "@ValenceMobile/components/AChapterLine/AChapterLin
 import { thePhonesAudiobookPlayer } from "@ValenceMobile/books/thePhonesAudiobookPlayer";
 import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
 import { t } from "@ValenceI18n/t";
-import type { TheChaptersToHearProps } from "./TheChaptersToHear.types";
+import type { TheChaptersToHearProps } from "@ValenceMobile/components/ABook/components/TheChaptersToHear/TheChaptersToHear.types";
 
 /**
  * The chapters of an audiobook on its page, each with its number, name and length. Where the

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { aListedFile } from "@ValenceServer/testing/aListedFile";
-import { listedTitlesOf } from "./listedTitlesOf";
+import { listedTitlesOf } from "@ValenceServer/metadata/listedTitlesOf";
 import type { TitleListQuery } from "@ValenceContracts/schemas/TitleList";
-import { titlesAsked } from "./titlesAsked";
+import { titlesAsked } from "@ValenceServer/metadata/titlesAsked";
 
 const NOW = Date.parse("2026-02-01T00:00:00.000Z");
 
@@ -78,7 +78,14 @@ describe("titlesAsked", () => {
     const asked = titlesAsked(titles, { ...ASKED, show: "look" }, NOW);
 
     expect(asked.shown.map((one) => one.row.name)).toEqual(["Alien"]);
-    expect(asked.counts).toEqual({ all: 2, look: 1, twice: 0, unreadable: 0, edited: 2 });
+    expect(asked.counts).toEqual({
+      all: 2,
+      look: 1,
+      twice: 0,
+      unreadable: 0,
+      edited: 2,
+      excluded: 0,
+    });
   });
 
   it("ignores a chip it cannot read", () => {

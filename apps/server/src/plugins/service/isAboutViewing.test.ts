@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAboutViewing } from "./isAboutViewing";
+import { isAboutViewing } from "@ValenceServer/plugins/service/isAboutViewing";
 
 describe("isAboutViewing", () => {
   it("knows playing and sessions from everything else", () => {

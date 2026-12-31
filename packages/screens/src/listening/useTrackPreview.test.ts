@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useTrackPreview } from "./useTrackPreview";
+import { useTrackPreview } from "@ValenceScreens/listening/useTrackPreview";
 
 const made = vi.hoisted((): { audio: HTMLAudioElement[] } => ({ audio: [] }));
 const pausing = vi.hoisted(() => vi.fn());
@@ -9,7 +9,7 @@ const book = vi.hoisted(() => ({ read: () => ({ isPlaying: false }), pause: vi.f
 
 vi.mock("@ValenceClient/music/theMusicPlayer", () => ({ theMusicPlayer: () => music }));
 vi.mock("@ValenceClient/books/theAudiobookPlayer", () => ({ theAudiobookPlayer: () => book }));
-vi.mock("./theBrowsersListeningAudio", () => ({
+vi.mock("@ValenceScreens/listening/theBrowsersListeningAudio", () => ({
   theBrowsersListeningAudio: () => {
     const audio = document.createElement("audio");
 

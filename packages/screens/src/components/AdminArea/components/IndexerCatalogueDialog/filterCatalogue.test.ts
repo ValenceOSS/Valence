@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterCatalogue } from "./filterCatalogue";
+import { filterCatalogue } from "@ValenceScreens/components/AdminArea/components/IndexerCatalogueDialog/filterCatalogue";
 import type { IndexerDefinitionSummary } from "@ValenceContracts/schemas/IndexerDefinition";
 
 /**

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { t } from "@ValenceI18n/t";
-import type { NotificationClick, PushMessage } from "./pushWorker";
+import type { NotificationClick, PushMessage } from "@ValenceWeb/notifications/pushWorker";
 
 type WorkerEvent = PushMessage | NotificationClick;
 
@@ -72,7 +72,7 @@ const theListener = (kind: string): ((event: WorkerEvent) => void) | undefined =
   listeners.get(kind)?.[0];
 
 const theWorkerIsLoaded = async (): Promise<void> => {
-  await import("./pushWorker");
+  await import("@ValenceWeb/notifications/pushWorker");
 };
 
 beforeEach(() => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { draftOfTitleRules } from "./draftOfTitleRules";
+import { draftOfTitleRules } from "@ValenceClient/smart/draftOfTitleRules";
 
 describe("draftOfTitleRules", () => {
   it("starts a new collection as films, newest first, with no limit", () => {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchTranscodeDevices } from "./fetchTranscodeDevices";
+import { fetchTranscodeDevices } from "@ValenceClient/admin/fetchTranscodeDevices";
 
 const device = {
   id: "pci:0000:01:00.0",

@@ -1,6 +1,6 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { namePaint } from "./namePaint";
-import type { StyledNameProps } from "./StyledName.types";
+import { namePaint } from "@ValenceLabs/core/components/StyledName/namePaint";
+import type { StyledNameProps } from "@ValenceLabs/core/components/StyledName/StyledName.types";
 
 /**
  * A name in the style somebody chose for it: a typeface, one colour or a gradient, and a glow,

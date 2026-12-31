@@ -2,9 +2,9 @@ import { createExpiringCache } from "@ValenceServer/library/createExpiringCache"
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { z } from "zod";
 import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
-import { troubleWatch } from "./troubleWatch";
-import type { Watched } from "./createTroubleWatch";
-import type { TroubleReason } from "./SourceTrouble";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
+import type { Watched } from "@ValenceServer/sources/createTroubleWatch";
+import type { TroubleReason } from "@ValenceServer/sources/SourceTrouble";
 
 type AnswerKeeper<Answer> = {
   keep: (key: string, read: () => Promise<Answer>) => Promise<Answer>;

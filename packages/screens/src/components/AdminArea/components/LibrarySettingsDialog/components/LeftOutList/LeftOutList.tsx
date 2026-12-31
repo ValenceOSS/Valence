@@ -11,7 +11,7 @@ import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
 import { t } from "@ValenceI18n/t";
 import type { LeftOut } from "@ValenceContracts/schemas/LeftOut";
-import type { LeftOutListProps } from "./LeftOutList.types";
+import type { LeftOutListProps } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LeftOutList/LeftOutList.types";
 
 /**
  * The files and folders a library's scans pass over, as one row of its settings saying how many,

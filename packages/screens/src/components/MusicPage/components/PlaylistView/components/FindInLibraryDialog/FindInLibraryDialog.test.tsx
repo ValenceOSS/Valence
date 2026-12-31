@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { FindInLibraryDialog } from "./FindInLibraryDialog";
+import { FindInLibraryDialog } from "@ValenceScreens/components/MusicPage/components/PlaylistView/components/FindInLibraryDialog/FindInLibraryDialog";
 
 afterEach(() => {
   vi.unstubAllGlobals();

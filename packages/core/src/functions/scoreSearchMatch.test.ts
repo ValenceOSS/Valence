@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scoreSearchMatch } from "./scoreSearchMatch";
+import { scoreSearchMatch } from "@ValenceCore/functions/scoreSearchMatch";
 
 const MISTBORN = [
   { text: "Mistborn: The Final Empire", weight: 1 },

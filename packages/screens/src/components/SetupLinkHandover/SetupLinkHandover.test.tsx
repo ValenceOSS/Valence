@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SetupLinkHandover } from "./SetupLinkHandover";
+import { SetupLinkHandover } from "@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover";
 
 const LINK = { url: "https://valence.example/welcome/abc", expiresAt: "2026-10-09T00:00:00.000Z" };
 

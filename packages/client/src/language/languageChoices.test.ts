@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LANGUAGES } from "@ValenceI18n/LANGUAGES";
-import { languageChoices } from "./languageChoices";
+import { languageChoices } from "@ValenceClient/language/languageChoices";
 
 describe("languageChoices", () => {
   it("offers following the device first, then every language named in itself", () => {

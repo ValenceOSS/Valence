@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
-import { newShareFor } from "./newShareFor";
+import { newShareFor } from "@ValenceClient/sharing/newShareFor";
 
 const NOW = Date.parse("2026-09-23T12:00:00.000Z");
 

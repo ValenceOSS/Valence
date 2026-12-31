@@ -1,5 +1,5 @@
 {
-  "id": "8ce444be-a341-4102-8826-c1fc545bc419",
+  "id": "c5978532-e42f-447d-b0f1-942333b43ab6",
   "prevId": "a39d1b36-6aa1-4cf9-b622-7abeb4d51f5a",
   "version": "7",
   "dialect": "postgresql",
@@ -6344,6 +6344,12 @@
           "type": "timestamp",
           "primaryKey": false,
           "notNull": false
+        },
+        "excludedAt": {
+          "name": "excludedAt",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {
@@ -12484,106 +12490,6 @@
           "value": "\"reading_progress\".\"pageNumber\" is not null or \"reading_progress\".\"fraction\" is not null"
         }
       },
-      "isRLSEnabled": false
-    },
-    "public.recent_search": {
-      "name": "recent_search",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "profileId": {
-          "name": "profileId",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "words": {
-          "name": "words",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "wordsKey": {
-          "name": "wordsKey",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "searchedAt": {
-          "name": "searchedAt",
-          "type": "timestamp",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "recent_search_profile_words_idx": {
-          "name": "recent_search_profile_words_idx",
-          "columns": [
-            {
-              "expression": "profileId",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "wordsKey",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "recent_search_profile_recent_idx": {
-          "name": "recent_search_profile_recent_idx",
-          "columns": [
-            {
-              "expression": "profileId",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "searchedAt",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "recent_search_profileId_viewer_profile_id_fk": {
-          "name": "recent_search_profileId_viewer_profile_id_fk",
-          "tableFrom": "recent_search",
-          "tableTo": "viewer_profile",
-          "columnsFrom": [
-            "profileId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
       "isRLSEnabled": false
     },
     "public.reencode_request": {

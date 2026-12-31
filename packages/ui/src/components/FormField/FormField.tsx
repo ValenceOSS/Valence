@@ -1,6 +1,6 @@
 import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
 import { cn } from "@ValenceUI/cn";
-import type { FormFieldProps } from "./FormField.types";
+import type { FormFieldProps } from "@ValenceUI/FormField.types";
 
 /**
  * One thing a form asks for: what it is, what answering it means, and the control that answers it,

@@ -5,11 +5,11 @@ import type { LookupAddress } from "node:dns";
 import { isIP } from "node:net";
 import type { ClientRequest, IncomingMessage } from "node:http";
 import type { RequestOptions } from "node:https";
-import { isHostAllowed } from "./isHostAllowed";
-import { isPrivateNetworkAddress } from "./isPrivateNetworkAddress";
-import { isPublicAddress } from "./isPublicAddress";
-import { PinnedRequestRefusal } from "./PinnedRequestRefusal";
-import type { DevHost } from "./readDevHosts";
+import { isHostAllowed } from "@ValenceCore/network/isHostAllowed";
+import { isPrivateNetworkAddress } from "@ValenceCore/network/isPrivateNetworkAddress";
+import { isPublicAddress } from "@ValenceCore/network/isPublicAddress";
+import { PinnedRequestRefusal } from "@ValenceCore/network/PinnedRequestRefusal";
+import type { DevHost } from "@ValenceCore/network/readDevHosts";
 
 type PinnedRequestInit = {
   method?: "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "DELETE" | undefined;

@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { and, inArray, isNull } from "drizzle-orm";
 import { mediaItem } from "#dialect/Schema";
 import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
-import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { LIST_FIELDS } from "@ValenceContracts/schemas/BulkTitleEdit";
 import { TitleFieldSchema } from "@ValenceContracts/schemas/TitleEdit";
 import { z } from "zod";
@@ -23,7 +23,7 @@ import type {
   TitleMetadata,
   TitleValue,
 } from "@ValenceContracts/schemas/TitleEdit";
-import type { Actor } from "./createTitleEditStore";
+import type { Actor } from "@ValenceServer/metadata/createTitleEditStore";
 
 type MetadataOutcome = { changeSetId: string | null; metadata: TitleMetadata } | string;
 
@@ -212,7 +212,7 @@ const createBulkTitleEditor = ({ db, read, edit, undo }: BulkEditorOptions) => {
           inArray(mediaItem.seriesId, seriesIds),
           isNull(mediaItem.extraKind),
           isNull(mediaItem.parentId),
-          isStillThere(),
+          isFileThere(),
         ),
       );
 

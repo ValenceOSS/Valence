@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ProfileFace } from "./ProfileFace";
+import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";

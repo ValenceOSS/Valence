@@ -1,6 +1,6 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { CollectionCover } from "@ValenceScreens/components/CollectionCover/CollectionCover";
-import type { CollectionTileProps } from "./CollectionTile.types";
+import type { CollectionTileProps } from "@ValenceScreens/components/CollectionTile/CollectionTile.types";
 import { t } from "@ValenceI18n/t";
 
 const LIFTS = [

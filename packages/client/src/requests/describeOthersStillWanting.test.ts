@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeOthersStillWanting } from "./describeOthersStillWanting";
+import { describeOthersStillWanting } from "@ValenceClient/requests/describeOthersStillWanting";
 
 describe("describeOthersStillWanting", () => {
   it("says nothing where you alone asked", () => {

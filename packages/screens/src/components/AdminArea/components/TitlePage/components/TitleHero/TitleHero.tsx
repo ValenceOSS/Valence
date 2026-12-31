@@ -2,7 +2,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { TITLE_STATUS_NAMES } from "@ValenceClient/requests/TITLE_STATUS_NAMES";
 import { TITLE_STATUS_TONES } from "@ValenceScreens/requests/TITLE_STATUS_TONES";
-import type { TitleHeroProps } from "./TitleHero.types";
+import type { TitleHeroProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TitleHero/TitleHero.types";
 
 const ART_SHAPES = {
   poster: "aspect-[2/3] rounded-xl",

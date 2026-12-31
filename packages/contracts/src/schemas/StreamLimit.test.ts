@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { NO_STREAM_LIMIT, StreamLimitSchema, StreamLimitsSchema } from "./StreamLimit";
+import {
+  NO_STREAM_LIMIT,
+  StreamLimitSchema,
+  StreamLimitsSchema,
+} from "@ValenceContracts/schemas/StreamLimit";
 
 describe("StreamLimitSchema", () => {
   it("reads a limit with either side left open", () => {

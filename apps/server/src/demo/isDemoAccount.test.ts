@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDemoAccount } from "./isDemoAccount";
+import { isDemoAccount } from "@ValenceServer/demo/isDemoAccount";
 
 describe("isDemoAccount", () => {
   it("knows a demo account by its username, whatever its case", () => {

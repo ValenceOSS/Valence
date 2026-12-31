@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { Text } from "react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { CARD_ORIGINS } from "@ValenceMobile/components/ACardOrigins/CARD_ORIGINS";
-import { ACardOrigins } from "./ACardOrigins";
+import { ACardOrigins } from "@ValenceMobile/components/ACardOrigins/ACardOrigins";
 import type { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import type { aLibrary } from "@ValenceClient/testing/aLibrary";
 import type { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";

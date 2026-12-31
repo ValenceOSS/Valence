@@ -19,7 +19,7 @@ import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { saveTrustedKeys } from "@ValenceClient/plugins/saveTrustedKeys";
 import type { TrustedKey } from "@ValenceContracts/schemas/Plugin";
-import type { TrustedKeysCardProps } from "./TrustedKeysCard.types";
+import type { TrustedKeysCardProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/TrustedKeysCard/TrustedKeysCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

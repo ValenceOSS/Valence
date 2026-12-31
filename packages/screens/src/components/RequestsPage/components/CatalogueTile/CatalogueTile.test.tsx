@@ -2,7 +2,7 @@ import { render as drawn, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-import { CatalogueTile } from "./CatalogueTile";
+import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 /**

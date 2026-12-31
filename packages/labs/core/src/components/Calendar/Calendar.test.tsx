@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Calendar } from "./Calendar";
+import { Calendar } from "@ValenceLabs/core/components/Calendar/Calendar";
 
 const day = (d: number) => new Date(2026, 2, d);
 

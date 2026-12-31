@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SearchButtons } from "./SearchButtons";
+import { SearchButtons } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/SearchButtons/SearchButtons";
 
 describe("SearchButtons", () => {
   it("searches for a season automatically or by hand", async () => {

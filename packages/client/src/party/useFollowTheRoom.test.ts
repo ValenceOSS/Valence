@@ -1,9 +1,9 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useFollowTheRoom } from "./useFollowTheRoom";
-import type { FollowTheRoom } from "./useFollowTheRoom";
-import type { PartyPlayback } from "./PartyPlayback";
-import type { RoomPlayer } from "./RoomPlayer";
+import { useFollowTheRoom } from "@ValenceClient/party/useFollowTheRoom";
+import type { FollowTheRoom } from "@ValenceClient/party/useFollowTheRoom";
+import type { PartyPlayback } from "@ValenceClient/party/PartyPlayback";
+import type { RoomPlayer } from "@ValenceClient/party/RoomPlayer";
 import { reportPlaybackNote } from "@ValenceClient/playback/reportPlaybackNote";
 
 vi.mock("@ValenceClient/playback/reportPlaybackNote", () => ({

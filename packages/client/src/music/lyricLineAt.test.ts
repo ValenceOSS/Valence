@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lyricLineAt } from "./lyricLineAt";
+import { lyricLineAt } from "@ValenceClient/music/lyricLineAt";
 
 const LINES = [
   { atMs: 1000, text: "One" },

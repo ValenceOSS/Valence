@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sameWord } from "./sameWord";
+import { sameWord } from "@ValenceScreens/components/TagsField/sameWord";
 
 describe("sameWord", () => {
   it("reads two spellings of one word alike", () => {

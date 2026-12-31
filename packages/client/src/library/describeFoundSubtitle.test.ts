@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeFoundSubtitle } from "./describeFoundSubtitle";
+import { describeFoundSubtitle } from "@ValenceClient/library/describeFoundSubtitle";
 import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
 
 const FOUND: FoundSubtitle = {

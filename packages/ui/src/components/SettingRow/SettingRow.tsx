@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { SettingRowProps } from "./SettingRow.types";
+import type { SettingRowProps } from "@ValenceUI/SettingRow.types";
 
 /**
  * One setting, said in two lines and answered on the right: what it is, what it does to you if you

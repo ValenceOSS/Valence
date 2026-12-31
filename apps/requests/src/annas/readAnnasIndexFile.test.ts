@@ -3,9 +3,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { readAnnasIndexFile } from "./readAnnasIndexFile";
-import { torrentKeyOf } from "./torrentKeyOf";
-import type { AnnasBookRecord } from "./AnnasBookRecord";
+import { readAnnasIndexFile } from "@ValenceRequests/annas/readAnnasIndexFile";
+import { torrentKeyOf } from "@ValenceRequests/annas/torrentKeyOf";
+import type { AnnasBookRecord } from "@ValenceRequests/annas/AnnasBookRecord";
 
 const aLine = (md5: string) =>
   JSON.stringify({

@@ -4,7 +4,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { ACalendarEntry } from "./ACalendarEntry";
+import { ACalendarEntry } from "@ValenceMobile/components/TheCalendar/components/ACalendarEntry/ACalendarEntry";
 
 const mockPicture = jest.fn<null, [{ uri: string }]>(() => null);
 

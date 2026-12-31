@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { signOutSession } from "./fetchAccountSessions";
+import { signOutSession } from "@ValenceClient/admin/fetchAccountSessions";
 
 const fetchMock = vi.fn<typeof fetch>();
 

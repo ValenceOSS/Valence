@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { someStats } from "@ValenceMetrics/testing/someStats";
-import { FRESH_FOR, readCachedStats } from "./readCachedStats";
-import { readStats } from "./readStats";
+import { FRESH_FOR, readCachedStats } from "@ValenceMetrics/stats/readCachedStats";
+import { readStats } from "@ValenceMetrics/stats/readStats";
 
 vi.mock("@ValenceMetrics/db/openDatabase", () => ({ openDatabase: vi.fn(() => ({})) }));
 
-vi.mock("./readStats", () => ({ readStats: vi.fn() }));
+vi.mock("@ValenceMetrics/stats/readStats", () => ({ readStats: vi.fn() }));
 
 const A_DAY_LATER = 24 * 60 * 60 * 1000;
 

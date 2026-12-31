@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readWholeNumber } from "./readWholeNumber";
+import { readWholeNumber } from "@ValenceCore/functions/readWholeNumber";
 
 describe("readWholeNumber", () => {
   it("reads a whole number in range, spaces and all", () => {

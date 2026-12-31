@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { WelcomePage } from "./WelcomePage";
+import { WelcomePage } from "@ValenceScreens/components/WelcomePage/WelcomePage";
 
 const navigate = vi.hoisted(() => vi.fn());
 const readSetupLink = vi.hoisted(() => vi.fn());

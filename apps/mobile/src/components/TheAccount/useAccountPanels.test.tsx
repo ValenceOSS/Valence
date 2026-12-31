@@ -4,8 +4,8 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { somePluginContributions } from "@ValenceClient/testing/somePluginContributions";
 import { fetchPluginContributions } from "@ValenceClient/plugins/fetchPluginContributions";
-import { ACCOUNT_PANELS } from "./ACCOUNT_PANELS";
-import { useAccountPanels } from "./useAccountPanels";
+import { ACCOUNT_PANELS } from "@ValenceMobile/components/TheAccount/ACCOUNT_PANELS";
+import { useAccountPanels } from "@ValenceMobile/components/TheAccount/useAccountPanels";
 
 jest.mock("@ValenceClient/plugins/fetchPluginContributions", () => ({
   fetchPluginContributions: jest.fn(),

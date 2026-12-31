@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { byLastWatched } from "./byLastWatched";
+import { byLastWatched } from "@ValenceClient/playback/byLastWatched";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 

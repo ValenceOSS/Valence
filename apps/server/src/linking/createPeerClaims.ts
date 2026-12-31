@@ -1,4 +1,4 @@
-import type { PeerClaimKind } from "./FederationReach";
+import type { PeerClaimKind } from "@ValenceServer/linking/FederationReach";
 
 type ClaimedTitle = { mediaId: string | null; title: string | null };
 

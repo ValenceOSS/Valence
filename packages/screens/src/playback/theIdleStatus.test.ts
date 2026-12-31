@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
-import { theIdleStatus } from "./theIdleStatus";
+import { theIdleStatus } from "@ValenceScreens/playback/theIdleStatus";
 
 beforeEach(() => {
   document.documentElement.dataset["valenceDesktop"] = "true";

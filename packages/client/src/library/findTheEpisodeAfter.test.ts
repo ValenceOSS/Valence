@@ -4,7 +4,7 @@ import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ShowDetail, ShowSummary } from "@ValenceContracts/schemas/Show";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import { findTheEpisodeAfter } from "./findTheEpisodeAfter";
+import { findTheEpisodeAfter } from "@ValenceClient/library/findTheEpisodeAfter";
 
 const { fetchLibraries, fetchShows, fetchShow } = vi.hoisted(() => ({
   fetchLibraries: vi.fn<() => Promise<{ id: string; kind: string }[]>>(),

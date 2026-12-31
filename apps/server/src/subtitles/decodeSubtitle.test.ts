@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHARSET_BY_LANGUAGE, decodeSubtitle } from "./decodeSubtitle";
+import { CHARSET_BY_LANGUAGE, decodeSubtitle } from "@ValenceServer/subtitles/decodeSubtitle";
 
 const encoded = (text: string, charset: string): Uint8Array => {
   if (charset === "utf-8") {

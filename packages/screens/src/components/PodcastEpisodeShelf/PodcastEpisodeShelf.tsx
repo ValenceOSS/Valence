@@ -5,7 +5,7 @@ import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { usePlayEpisode } from "@ValenceClient/podcasts/usePlayEpisode";
 import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
 import { t } from "@ValenceI18n/t";
-import type { PodcastEpisodeShelfProps } from "./PodcastEpisodeShelf.types";
+import type { PodcastEpisodeShelfProps } from "@ValenceScreens/components/PodcastEpisodeShelf/PodcastEpisodeShelf.types";
 
 /**
  * A row of podcast episodes, each its artwork with its name, its show and how long is left, and how

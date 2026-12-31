@@ -13,7 +13,7 @@ import type { TroubleReason } from "@ValenceServer/sources/SourceTrouble";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { Watched } from "@ValenceServer/sources/createTroubleWatch";
 import type { MusicBrainzServer } from "@ValenceContracts/schemas/MusicBrainzServer";
-import { mirroredMusicBrainzAddress } from "./mirroredMusicBrainzAddress";
+import { mirroredMusicBrainzAddress } from "@ValenceServer/music/web/mirroredMusicBrainzAddress";
 
 type WebFetch = (
   url: string,

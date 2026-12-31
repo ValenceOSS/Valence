@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { MediaTile } from "./MediaTile";
+import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
 
 describe("MediaTile", () => {
   it("follows its address where it has one", () => {

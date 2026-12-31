@@ -51,7 +51,7 @@ import { FramePictureDialog } from "@ValenceScreens/components/FramePictureDialo
 import { PICTURE_ASPECTS } from "@ValenceContracts/constants/PICTURE_ASPECTS";
 import { CollectionOrderSchema } from "@ValenceContracts/schemas/Collection";
 import type { CollectionOrder } from "@ValenceContracts/schemas/Collection";
-import type { CollectionDialogProps } from "./CollectionDialog.types";
+import type { CollectionDialogProps } from "@ValenceScreens/components/CollectionDialog/CollectionDialog.types";
 import { t } from "@ValenceI18n/t";
 import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
 

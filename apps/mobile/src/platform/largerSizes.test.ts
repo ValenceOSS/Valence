@@ -1,4 +1,4 @@
-import { largerSizes } from "./largerSizes";
+import { largerSizes } from "@ValenceMobile/platform/largerSizes";
 
 describe("largerSizes", () => {
   it("draws every declared size larger", () => {

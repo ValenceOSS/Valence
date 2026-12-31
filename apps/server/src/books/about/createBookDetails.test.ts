@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createBookDetails } from "./createBookDetails";
-import type { BookAboutFound } from "./BookAboutFound";
+import { createBookDetails } from "@ValenceServer/books/about/createBookDetails";
+import type { BookAboutFound } from "@ValenceServer/books/about/BookAboutFound";
 
 /**
  * What a source knows, saying which it is.

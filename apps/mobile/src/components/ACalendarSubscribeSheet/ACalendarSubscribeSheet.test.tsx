@@ -7,7 +7,7 @@ import { stopCalendarFeed } from "@ValenceClient/calendar/stopCalendarFeed";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { ACalendarSubscribeSheet } from "./ACalendarSubscribeSheet";
+import { ACalendarSubscribeSheet } from "@ValenceMobile/components/ACalendarSubscribeSheet/ACalendarSubscribeSheet";
 import type { CalendarFeed } from "@ValenceContracts/schemas/CalendarFeed";
 import type { AlertButton } from "react-native";
 

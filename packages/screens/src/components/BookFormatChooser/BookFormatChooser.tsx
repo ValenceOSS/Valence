@@ -1,7 +1,7 @@
 import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
 import { CheckboxGroup } from "@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup";
 import { BOOK_FORMATS } from "@ValenceContracts/schemas/MediaRequest";
-import type { BookFormatChooserProps } from "./BookFormatChooser.types";
+import type { BookFormatChooserProps } from "@ValenceScreens/components/BookFormatChooser/BookFormatChooser.types";
 import { t } from "@ValenceI18n/t";
 
 const NAMES = {

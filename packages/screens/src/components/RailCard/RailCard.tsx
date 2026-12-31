@@ -19,8 +19,8 @@ import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
 import { useHrefOf } from "@ValenceScreens/navigation/useHrefOf";
 import { t } from "@ValenceI18n/t";
 import { memo } from "react";
-import type { RailCardExtra } from "./components/RailCardDetails/RailCardDetails.types";
-import type { RailCardProps } from "./RailCard.types";
+import type { RailCardExtra } from "@ValenceScreens/components/RailCard/components/RailCardDetails/RailCardDetails.types";
+import type { RailCardProps } from "@ValenceScreens/components/RailCard/RailCard.types";
 
 /**
  * A title in a row that opens out when a pointer rests on it, playing its preview and showing what

@@ -12,7 +12,7 @@ import { t } from "@ValenceI18n/t";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
 import { Alert } from "react-native";
-import { TheProfiles } from "./TheProfiles";
+import { TheProfiles } from "@ValenceMobile/components/TheAccount/components/TheProfiles/TheProfiles";
 
 jest.mock("@ValenceClient/profiles/fetchProfileList", () => ({ fetchProfileList: jest.fn() }));
 

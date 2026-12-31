@@ -1,5 +1,5 @@
 import { motion, useReducedMotionConfig } from "motion/react";
-import type { DialogArrivalProps } from "./DialogArrival.types";
+import type { DialogArrivalProps } from "@ValenceScreens/components/DialogArrival/DialogArrival.types";
 
 /**
  * Fades a dialog's content in as it opens, under the headline and sections rising in their turn, so

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { snapWidth } from "./snapWidth";
+import { snapWidth } from "@ValenceServer/books/snapWidth";
 
 describe("snapWidth", () => {
   it("rounds a window up to the next width kept", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeProfile } from "./describeProfile";
+import { describeProfile } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/describeProfile";
 import { aQualityProfile } from "@ValenceScreens/testing/aQualityProfile";
 
 const HD = aQualityProfile({ musicQualities: ["flac"] });

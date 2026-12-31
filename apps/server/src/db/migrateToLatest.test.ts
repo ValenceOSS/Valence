@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { migrateToLatest } from "./migrateToLatest";
+import { migrateToLatest } from "@ValenceServer/db/migrateToLatest";
 
 const said = () => {
   const lines: { level: string; line: string }[] = [];

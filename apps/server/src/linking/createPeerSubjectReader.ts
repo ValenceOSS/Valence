@@ -5,8 +5,8 @@ import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { and, eq } from "drizzle-orm";
 import { book, mediaItem, musicAlbum, musicArtist, musicTrack } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { PeerSubject } from "./FederationReach";
-import type { PeerItem } from "./PeerItem";
+import type { PeerSubject } from "@ValenceServer/linking/FederationReach";
+import type { PeerItem } from "@ValenceServer/linking/PeerItem";
 
 /**
  * Reads what a linked server asks about as the federation gate weighs it: the library it is in, the

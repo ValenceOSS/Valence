@@ -1,5 +1,5 @@
-import { lerp } from "./lerp";
-import { cornerOf } from "./cornerOf";
+import { lerp } from "@ValenceLabs/core/animations/lerp";
+import { cornerOf } from "@ValenceLabs/core/animations/cornerOf";
 
 /** The frames a popup grows by out of a single point. */
 const pointFrames = (el: HTMLElement, x: number, y: number): Keyframe[] => {

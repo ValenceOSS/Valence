@@ -8,7 +8,7 @@ import type * as FetchLibraryModule from "@ValenceClient/library/fetchLibrary";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import type { HistorySummary } from "@ValenceContracts/schemas/HistorySummary";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
-import { ProfileNumbers } from "./ProfileNumbers";
+import { ProfileNumbers } from "@ValenceScreens/components/AccountArea/components/ProfileNumbers/ProfileNumbers";
 
 vi.mock("@ValenceClient/history/fetchHistory", () => ({
   fetchHistorySummary: vi.fn(),

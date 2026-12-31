@@ -2,7 +2,7 @@ import { fireEvent, render } from "@testing-library/react-native";
 import { AVideoRemoteBar } from "@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { TheVideoRemoteBeside } from "./TheVideoRemoteBeside";
+import { TheVideoRemoteBeside } from "@ValenceMobile/components/SignedIn/components/TheVideoRemoteBeside/TheVideoRemoteBeside";
 
 jest.mock("@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar", () => ({
   AVideoRemoteBar: jest.fn(() => null),

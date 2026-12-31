@@ -1,11 +1,11 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
-import { cropPicture } from "./cropPicture";
-import { CROPS } from "./CROPS";
-import { framedNameOf } from "./framedNameOf";
-import { processFace } from "./processFace";
-import { processedNameOf } from "./processedNameOf";
+import { PICTURE_FOLDERS } from "@ValenceServer/pictures/PICTURE_FOLDERS";
+import { cropPicture } from "@ValenceServer/pictures/cropPicture";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { framedNameOf } from "@ValenceServer/pictures/framedNameOf";
+import { processFace } from "@ValenceServer/pictures/processFace";
+import { processedNameOf } from "@ValenceServer/pictures/processedNameOf";
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 

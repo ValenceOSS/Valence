@@ -10,10 +10,10 @@ import { createDatabaseFavouriteService } from "@ValenceServer/favourites/create
 import { createDatabaseRatingService } from "@ValenceServer/ratings/createDatabaseRatingService";
 import { createDatabaseSegmentService } from "@ValenceServer/segments/createDatabaseSegmentService";
 import type { JobProgress } from "@ValenceServer/jobs/JobQueue";
-import { aSourceToImport } from "./aSourceToImport";
-import { createDatabaseImportStore } from "./createDatabaseImportStore";
-import type { ImportServices } from "./ImportServices";
-import type { SourceReader } from "./SourceReader";
+import { aSourceToImport } from "@ValenceServer/imports/aSourceToImport";
+import { createDatabaseImportStore } from "@ValenceServer/imports/createDatabaseImportStore";
+import type { ImportServices } from "@ValenceServer/imports/ImportServices";
+import type { SourceReader } from "@ValenceServer/imports/SourceReader";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

@@ -1,4 +1,4 @@
-import type { LibraryHealthReader } from "./LibraryHealthReader";
+import type { LibraryHealthReader } from "@ValenceServer/health/LibraryHealthReader";
 
 const NOTHING = { total: 0, items: [] };
 

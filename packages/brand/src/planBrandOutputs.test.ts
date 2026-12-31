@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planBrandOutputs } from "./planBrandOutputs";
+import { planBrandOutputs } from "@ValenceBrand/planBrandOutputs";
 
 describe("planBrandOutputs", () => {
   const outputs = planBrandOutputs();

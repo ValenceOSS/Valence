@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { musicMenuFor } from "./musicMenuFor";
+import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
 
 const found = vi.hoisted(() => ({ tracksFor: vi.fn() }));
 

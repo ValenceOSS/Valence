@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { readXtreamJson } from "./readXtreamJson";
-import { xtreamApiAddressOf } from "./xtreamApiAddressOf";
-import { XtreamNumberSchema } from "./XtreamNumberSchema";
+import { readXtreamJson } from "@ValenceServer/live/readXtreamJson";
+import { xtreamApiAddressOf } from "@ValenceServer/live/xtreamApiAddressOf";
+import { XtreamNumberSchema } from "@ValenceServer/live/XtreamNumberSchema";
 import type { LiveRecording, XtreamLogin } from "@ValenceContracts/schemas/LiveTv";
 
 const MOST_BYTES = 20 * 1024 * 1024;

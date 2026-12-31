@@ -13,7 +13,7 @@ import {
   resetStationIcon,
   searchRadio,
   uploadStationIcon,
-} from "./fetchRadio";
+} from "@ValenceClient/radio/fetchRadio";
 import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
 
 const STATION: RadioStation = {

@@ -1,5 +1,5 @@
-import { i18n } from "./i18n";
-import type { Language } from "./LANGUAGES";
+import { i18n } from "@ValenceI18n/i18n";
+import type { Language } from "@ValenceI18n/LANGUAGES";
 
 /**
  * Makes every later `t` in this process speak a language, from its words; anything the words do not

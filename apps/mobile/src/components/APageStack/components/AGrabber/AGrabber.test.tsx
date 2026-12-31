@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AGrabber } from "./AGrabber";
+import { AGrabber } from "@ValenceMobile/components/APageStack/components/AGrabber/AGrabber";
 
 describe("AGrabber", () => {
   it("draws a pill that takes no touches, so the card beneath can still be dragged", async () => {

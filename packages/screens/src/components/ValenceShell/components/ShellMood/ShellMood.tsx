@@ -1,6 +1,6 @@
 import { MoodBackground } from "@ValenceLabs/core/components/MoodBackground/MoodBackground";
 import { useHomeLights } from "@ValenceScreens/library/homeLights";
-import type { ShellMoodProps } from "./ShellMood.types";
+import type { ShellMoodProps } from "@ValenceScreens/components/ValenceShell/components/ShellMood/ShellMood.types";
 
 /**
  * The lights behind the shell, in the colours of the film at the front of the home page, and the

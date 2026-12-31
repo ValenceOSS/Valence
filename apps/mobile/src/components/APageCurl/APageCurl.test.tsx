@@ -2,7 +2,7 @@ import { fireEvent, render } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
 import { APageTurner } from "@ValenceMobile/components/APageTurner/APageTurner";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
-import { APageCurl } from "./APageCurl";
+import { APageCurl } from "@ValenceMobile/components/APageCurl/APageCurl";
 
 jest.mock("@ValenceMobile/platform/drawsNatively", () => ({ drawsNatively: jest.fn(() => true) }));
 

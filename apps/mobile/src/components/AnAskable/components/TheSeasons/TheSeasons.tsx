@@ -17,7 +17,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { TheSeasonsProps } from "./TheSeasons.types";
+import type { TheSeasonsProps } from "@ValenceMobile/components/AnAskable/components/TheSeasons/TheSeasons.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

@@ -17,11 +17,11 @@ import {
   whatIsWrongWithThePicture,
 } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 import { PhotoFrameSchema, ProfileColourSchema } from "@ValenceContracts/schemas/ViewerProfile";
-import { HOUSEHOLD_LIMITS, householdPhotoName } from "./HouseholdPicture";
+import { HOUSEHOLD_LIMITS, householdPhotoName } from "@ValenceServer/household/HouseholdPicture";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { HouseholdRequest } from "@ValenceContracts/schemas/Household";
 import type { Avatar, PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
-import type { HouseholdService } from "./HouseholdService";
+import type { HouseholdService } from "@ValenceServer/household/HouseholdService";
 
 type HouseholdRow = {
   displayName: string | null;

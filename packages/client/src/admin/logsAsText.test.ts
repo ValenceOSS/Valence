@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { logsAsText } from "./logsAsText";
+import { logsAsText } from "@ValenceClient/admin/logsAsText";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
 
 const aRecord = (over?: Partial<LogRecord>): LogRecord => ({

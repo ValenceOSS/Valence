@@ -56,6 +56,8 @@ const AUDIT_ACTION_NAMES: Readonly<Record<AuditAction, string>> = {
   "library.scanned": t("contracts.schemas.webhook.libraryScanned"),
   "library.fileLeftOut": t("screens.admin.auditActionNames.libraryFileLeftOut"),
   "library.fileBroughtBack": t("screens.admin.auditActionNames.libraryFileBroughtBack"),
+  "library.itemExcluded": t("screens.admin.auditActionNames.libraryItemExcluded"),
+  "library.itemIncluded": t("screens.admin.auditActionNames.libraryItemIncluded"),
   "request.made": t("contracts.schemas.webhook.requestMade"),
   "request.cancelled": t("screens.admin.auditActionNames.requestCancelled"),
   "request.approved": t("contracts.schemas.webhook.requestApproved"),

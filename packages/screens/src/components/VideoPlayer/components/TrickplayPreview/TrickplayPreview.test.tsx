@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TrickplayPreview } from "./TrickplayPreview";
+import { TrickplayPreview } from "@ValenceScreens/components/VideoPlayer/components/TrickplayPreview/TrickplayPreview";
 import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
 
 const trickplay: Trickplay = {

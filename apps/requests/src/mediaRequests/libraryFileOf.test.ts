@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryFileOf } from "./libraryFileOf";
+import { libraryFileOf } from "@ValenceRequests/mediaRequests/libraryFileOf";
 
 const NOWHERE_YET = { libraryFolder: null, seasonFolders: [] };
 

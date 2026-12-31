@@ -5,7 +5,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { usePreview } from "@ValenceClient/music/usePreview";
 import { t } from "@ValenceI18n/t";
 import type { CSSProperties } from "react";
-import type { PreviewButtonProps } from "./PreviewButton.types";
+import type { PreviewButtonProps } from "@ValenceScreens/components/PreviewButton/PreviewButton.types";
 
 const RING =
   "absolute inset-0 rounded-full [mask:radial-gradient(farthest-side,transparent_calc(100%-1.5px),#000_calc(100%-1.5px))]";

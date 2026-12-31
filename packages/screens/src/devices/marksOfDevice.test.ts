@@ -9,7 +9,7 @@ import {
 } from "@keyline-icons/react/fill";
 import { DeviceIdentitySchema } from "@ValenceContracts/schemas/DeviceIdentity";
 import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
-import { marksOfDevice } from "./marksOfDevice";
+import { marksOfDevice } from "@ValenceScreens/devices/marksOfDevice";
 
 /**
  * A device as the server describes it, with nothing known but what a test says.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { applyMatrix } from "./applyMatrix";
-import { mirrorAcrossSpine } from "./mirrorAcrossSpine";
+import { applyMatrix } from "@ValenceCore/functions/applyMatrix";
+import { mirrorAcrossSpine } from "@ValenceCore/functions/mirrorAcrossSpine";
 
 describe("mirrorAcrossSpine", () => {
   it("carries a point on the page to the facing page", () => {

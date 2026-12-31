@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinStreamIndexOf } from "./jellyfinStreamIndexOf";
-import { valenceStreamIndexOf } from "./valenceStreamIndexOf";
+import { jellyfinStreamIndexOf } from "@ValenceServer/jellyfin/jellyfinStreamIndexOf";
+import { valenceStreamIndexOf } from "@ValenceServer/jellyfin/valenceStreamIndexOf";
 
 describe("jellyfinStreamIndexOf", () => {
   it("numbers a stream one past Valence’s, and turns back", () => {

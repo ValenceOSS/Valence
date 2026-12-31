@@ -8,6 +8,7 @@ type MediaTitlePageProps = {
   title: MediaTitle;
   library: Library | null;
   actionsFor: (title: MediaTitle) => MenuChoice[][];
+  excludedIds?: ReadonlySet<string>;
   place: { shown: string; folder: string } | null;
   paths: Readonly<Record<string, string>>;
   onOpenFolder?: (path: string) => void;

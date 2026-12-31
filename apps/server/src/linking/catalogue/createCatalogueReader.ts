@@ -1,3 +1,4 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { and, asc, eq, gt, inArray } from "drizzle-orm";
 import {
   book,
@@ -10,10 +11,10 @@ import {
   musicTrackArtist,
   series,
 } from "#dialect/Schema";
-import { SHARED_ELSEWHERE } from "./SHARED_ELSEWHERE";
+import { SHARED_ELSEWHERE } from "@ValenceServer/linking/catalogue/SHARED_ELSEWHERE";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { CataloguePageSchema } from "./CataloguePageSchema";
-import type { CataloguePage } from "./CataloguePageSchema";
+import { CataloguePageSchema } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
+import type { CataloguePage } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 import { peerMayReach } from "@ValenceServer/linking/peerMayReach";
 import type { LinkSharing } from "@ValenceContracts/schemas/LinkSharing";
 
@@ -108,6 +109,7 @@ const createCatalogueReader =
         and(
           eq(mediaItem.libraryId, libraryId),
           after === null ? undefined : gt(mediaItem.id, after),
+          isNotExcluded(),
         ),
       )
       .orderBy(asc(mediaItem.id))

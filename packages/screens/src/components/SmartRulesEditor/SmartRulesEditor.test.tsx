@@ -6,7 +6,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { blankRule } from "@ValenceClient/smart/blankRule";
 import { draftOfSongRules } from "@ValenceClient/smart/draftOfSongRules";
 import { draftOfTitleRules } from "@ValenceClient/smart/draftOfTitleRules";
-import { SmartRulesEditor } from "./SmartRulesEditor";
+import { SmartRulesEditor } from "@ValenceScreens/components/SmartRulesEditor/SmartRulesEditor";
 import type { SmartDraft } from "@ValenceClient/smart/SmartDraft";
 
 vi.mock("@ValenceClient/music/fetchMusicGenres", () => ({

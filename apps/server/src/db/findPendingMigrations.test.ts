@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findPendingMigrations } from "./findPendingMigrations";
+import { findPendingMigrations } from "@ValenceServer/db/findPendingMigrations";
 
 const journalOf = (...entries: { tag: string; when: number }[]) =>
   Promise.resolve(JSON.stringify({ version: "7", dialect: "postgresql", entries }));

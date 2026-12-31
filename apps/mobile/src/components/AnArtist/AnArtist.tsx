@@ -35,7 +35,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { useAskAboutAnAlbum } from "@ValenceMobile/music/useAskAboutAnAlbum";
 import { AnArtistStory } from "@ValenceMobile/components/AnArtist/components/AnArtistStory/AnArtistStory";
 import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
-import type { AnArtistProps } from "./AnArtist.types";
+import type { AnArtistProps } from "@ValenceMobile/components/AnArtist/AnArtist.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

@@ -1,8 +1,8 @@
 import { createFilePictureStore } from "@ValenceServer/pictures/createFilePictureStore";
-import { SPLASHSCREEN_LIMITS } from "./SplashscreenStore";
-import { splashscreenAddress } from "./splashscreenAddress";
+import { SPLASHSCREEN_LIMITS } from "@ValenceServer/splashscreen/SplashscreenStore";
+import { splashscreenAddress } from "@ValenceServer/splashscreen/splashscreenAddress";
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
-import type { SplashscreenStore } from "./SplashscreenStore";
+import type { SplashscreenStore } from "@ValenceServer/splashscreen/SplashscreenStore";
 
 /**
  * The picture behind the way in, kept as a file beside the profile pictures and named in the

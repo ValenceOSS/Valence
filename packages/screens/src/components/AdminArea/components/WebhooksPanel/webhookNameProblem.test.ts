@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { webhookNameProblem } from "./webhookNameProblem";
+import { webhookNameProblem } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/webhookNameProblem";
 
 describe("webhookNameProblem", () => {
   it("takes a name of up to 100 characters", () => {

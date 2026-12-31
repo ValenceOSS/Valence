@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
-import { CROPS } from "./CROPS";
-import { upgradePictures } from "./upgradePictures";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { upgradePictures } from "@ValenceServer/pictures/upgradePictures";
 
 const aPhoto = () =>
   sharp({ create: { width: 2000, height: 1000, channels: 3, background: "#3a8ee8" } })

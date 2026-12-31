@@ -299,6 +299,7 @@ const createAppContext = (options: CreateAppOptions) => {
     titleMetadata,
     titleList,
     bulkTitles,
+    titleExclusion,
     orphanedEdits,
     findCandidates,
     findCataloguePeople,
@@ -742,7 +743,10 @@ const createAppContext = (options: CreateAppOptions) => {
     const acting = await readActing(headers);
 
     if (acting === null) {
-      return next();
+      return subject.kind !== "library" &&
+        (await isOutOfReach({ kind: "guest", shareId: "" }, subject))
+        ? context.json(refuse("error.common.noSuchItem"), 404)
+        : next();
     }
 
     const asAnybody: Viewer = {
@@ -2298,6 +2302,7 @@ const createAppContext = (options: CreateAppOptions) => {
     titleMetadata,
     titleList,
     bulkTitles,
+    titleExclusion,
     orphanedEdits,
     findCandidates,
     findCataloguePeople,

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { PersonPortraits } from "./PersonPortraits";
+import { PersonPortraits } from "@ValenceScreens/components/PersonDialog/components/PersonPortraits/PersonPortraits";
 
 const pictureShown = () => document.querySelector("img")?.getAttribute("src");
 

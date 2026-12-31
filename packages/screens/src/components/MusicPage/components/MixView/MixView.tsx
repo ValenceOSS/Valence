@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { Download as DownloadIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { useMixFaces } from "@ValenceScreens/music/useMixFaces";
-import { MixAlbumsDialog } from "./components/MixAlbumsDialog/MixAlbumsDialog";
+import { MixAlbumsDialog } from "@ValenceScreens/components/MusicPage/components/MixView/components/MixAlbumsDialog/MixAlbumsDialog";
 import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
 import { useOpenByName } from "@ValenceScreens/music/useOpenByName";
-import type { MixAlbum } from "./components/MixAlbumsDialog/MixAlbumsDialog.types";
+import type { MixAlbum } from "@ValenceScreens/components/MusicPage/components/MixView/components/MixAlbumsDialog/MixAlbumsDialog.types";
 import { PlayAndShuffle } from "@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle";
 import { useQuery } from "@tanstack/react-query";
 import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
@@ -26,7 +26,7 @@ import { useMayRequestMusic } from "@ValenceClient/requests/useMayRequestMusic";
 import { useSuggestionBlocks } from "@ValenceClient/music/useSuggestionBlocks";
 import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
 import type { TrackListMissingSong } from "@ValenceScreens/components/TrackList/TrackList.types";
-import type { MixViewProps } from "./MixView.types";
+import type { MixViewProps } from "@ValenceScreens/components/MusicPage/components/MixView/MixView.types";
 import { t } from "@ValenceI18n/t";
 
 /**

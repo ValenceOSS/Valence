@@ -1,6 +1,6 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { PreviewWindow } from "./components/PreviewWindow/PreviewWindow";
-import type { ThemePreviewProps } from "./ThemePreview.types";
+import { PreviewWindow } from "@ValenceScreens/components/ThemePreview/components/PreviewWindow/PreviewWindow";
+import type { ThemePreviewProps } from "@ValenceScreens/components/ThemePreview/ThemePreview.types";
 
 /**
  * A small picture of Valence in a theme, so a theme is chosen by how it looks rather than by its

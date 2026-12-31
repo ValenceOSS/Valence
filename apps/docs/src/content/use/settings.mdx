@@ -33,7 +33,7 @@ The Settings panel is five cards: **Server**, **Sign-in screen**, **Online servi
 | Phone notifications     | Settings › Online services › Features         | Off                      | Whether the phone app is woken through Valence's push relay.                                                |
 | Usage statistics        | Settings › Online services › Features         | Off                      | Whether the server sends one anonymous report a day, and what is in it.                                     |
 | Chapter titles          | Settings › Chapter titles                     | From ebooks and online   | How titles are found for chapters that have none. See [Chapter titles](/use/audiobooks#chapter-titles).     |
-| Play a clip first       | Settings › Pre-roll                           | Off                      | A clip from a folder played before a title.                                                                 |
+| Play a clip first       | Settings › Pre-roll                           | Off                      | Clips from a folder played around films and episodes.                                                       |
 | Hardware acceleration   | Encoding › Hardware                           | Automatic                | Which encoder transcodes use.                                                                               |
 | Short segments          | Encoding › Streaming                          | On                       | Video sent in pieces of about two seconds rather than four, so playback starts and seeks sooner.            |
 | Gapless episodes        | Encoding › Streaming                          | On                       | Whether the next episode is got ready before this one ends.                                                 |
@@ -152,7 +152,18 @@ Each key row shows whether a key is set. **Add key** opens a field for one; once
 
 ## Pre-roll
 
-**Play a clip first** plays a random clip from a folder before a title starts, such as your own intro or a cinema ident; viewers can skip it. **Plays before** chooses **Films**, **Episodes** or **Both**, and **Folder** is where the clips are: MP4, M4V or MOV files, sent as they are. The card says when Valence doesn't have permission to read the folder, or when there are no clips in it. The toast reads "Pre-roll settings saved".
+**Play a clip first** plays clips from a folder around films and episodes, such as your own intro, an announcement or a cinema ident. **Folder** is where the clips are: MP4, M4V or MOV files, sent as they are. **Upload** adds one from your device, or put files there yourself. The card says when Valence doesn't have permission to read the folder, or when there are no clips in it.
+
+**Order** picks clips at random (**Shuffle**) or **In order**, and **Most clips at once** is how many play one after another. Each clip has its own switch. A clip with no rules of its own plays before what **Plays before** chooses (**Films**, **Episodes** or **Both**), for everyone. **Edit** gives it rules:
+
+- when it plays: before films, before the first episode of a sitting, between episodes, or after the credits;
+- its place in the order;
+- the libraries, genres, collections, films or shows it plays with (any of them; leave all empty for everything);
+- the months it plays in;
+- the accounts or profiles that see it, and whether it plays on kids' profiles;
+- the accounts or profiles that can't skip it.
+
+Clips never count towards watch history, Continue Watching or statistics. Jellyfin apps don't play them. The toast reads "Pre-roll settings saved".
 
 ## Encoding settings
 

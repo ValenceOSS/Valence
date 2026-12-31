@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isApple } from "./isApple";
+import { isApple } from "@ValenceLabs/core/components/Kbd/isApple";
 
 afterEach(() => {
   vi.unstubAllGlobals();

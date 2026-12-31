@@ -6,7 +6,7 @@ import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayI
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import { handBackToThePhone } from "@ValenceClient/phone/handBackToThePhone";
 import { signedInOnThisPage } from "@ValenceScreens/phone/signedInOnThisPage";
-import type { PhoneSignInProps } from "./PhoneSignIn.types";
+import type { PhoneSignInProps } from "@ValenceScreens/components/PhoneSignIn/PhoneSignIn.types";
 import { t } from "@ValenceI18n/t";
 
 type Standing = "asking" | "handing" | "handed" | "failed";
@@ -63,7 +63,7 @@ const PhoneSignIn = ({ name }: PhoneSignInProps) => {
       <WayInBackground />
 
       <div className="flex w-full max-w-xl flex-col items-start gap-6">
-        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+        <h1 className="text-4xl font-semibold text-text sm:text-5xl">
           {t("screens.phoneSignIn.signInTheApp")}
         </h1>
 
@@ -98,8 +98,6 @@ const PhoneSignIn = ({ name }: PhoneSignInProps) => {
 
             <Button
               variant="primary"
-              size="lg"
-              shape="pill"
               morph={false}
               loading={standing === "handing"}
               onClick={() => {

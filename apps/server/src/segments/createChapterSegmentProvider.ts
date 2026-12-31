@@ -1,6 +1,6 @@
-import type { SegmentCandidate, SegmentProvider } from "./SegmentProvider";
-import type { HeldSegment } from "./HeldSegment";
-import { segmentsFromChapters } from "./segmentsFromChapters";
+import type { SegmentCandidate, SegmentProvider } from "@ValenceServer/segments/SegmentProvider";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
+import { segmentsFromChapters } from "@ValenceServer/segments/segmentsFromChapters";
 
 /**
  * Finds intros, recaps, credits and previews in the chapters each file names for them, file by file

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { OfflineScene } from "./OfflineScene";
+import { OfflineScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/OfflineVignette/components/OfflineScene/OfflineScene";
 
 /**
  * Draws the scene at one frame of it.

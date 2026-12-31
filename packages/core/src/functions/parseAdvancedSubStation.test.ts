@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseAdvancedSubStation } from "./parseAdvancedSubStation";
+import { parseAdvancedSubStation } from "@ValenceCore/functions/parseAdvancedSubStation";
 
 const SCRIPT = [
   "[Script Info]",
@@ -437,5 +438,34 @@ describe("scripts that are not the tidy case", () => {
   it("finds nothing in a file that is not a script, without failing", () => {
     expect(parseAdvancedSubStation("this is not a subtitle file").cues).toEqual([]);
     expect(parseAdvancedSubStation("").cues).toEqual([]);
+  });
+});
+
+describe("real-world awkward scripts", () => {
+  const cuesOf = (name: string) =>
+    parseAdvancedSubStation(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8"))
+      .cues;
+
+  it("reads signs, fades, moves and undefined styles the way libass draws them", () => {
+    expect(
+      cuesOf("awkward.ass").map((cue) => ({
+        from: cue.from,
+        alignment: cue.alignment,
+        position: cue.position,
+        said: cue.spans.map((span) => span.text).join(""),
+      })),
+    ).toEqual([
+      { from: 3, alignment: 2, position: null, said: "Well, that was quick\nwasn't it?" },
+      { from: 1, alignment: 7, position: { x: 0.75, y: 0.2 }, said: "CLOSED" },
+      { from: 6, alignment: 2, position: { x: 0.5, y: 0.5 }, said: "Sliding in" },
+      { from: 9, alignment: 8, position: null, said: "Up top, in a style nobody defined" },
+    ]);
+  });
+
+  it("reads an old script's styles and alignments the older way", () => {
+    expect(cuesOf("awkward.ssa").map((cue) => [cue.alignment, cue.spans[0]?.fontFamily])).toEqual([
+      [8, "Tahoma"],
+      [1, "Tahoma"],
+    ]);
   });
 });

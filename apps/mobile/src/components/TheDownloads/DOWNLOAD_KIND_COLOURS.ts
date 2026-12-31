@@ -1,4 +1,4 @@
-import type { ADownloadKind } from "./TheDownloads.types";
+import type { ADownloadKind } from "@ValenceMobile/components/TheDownloads/TheDownloads.types";
 
 const DOWNLOAD_KIND_COLOURS: Record<"light" | "dark", Record<ADownloadKind, string>> = {
   light: { films: "#315ef1", shows: "#2e8b45", music: "#8d6800", audiobooks: "#14868d" },

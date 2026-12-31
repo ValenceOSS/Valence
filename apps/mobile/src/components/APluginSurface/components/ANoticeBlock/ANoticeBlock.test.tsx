@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { ANoticeBlock } from "./ANoticeBlock";
+import { ANoticeBlock } from "@ValenceMobile/components/APluginSurface/components/ANoticeBlock/ANoticeBlock";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

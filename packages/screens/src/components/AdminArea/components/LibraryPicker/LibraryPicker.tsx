@@ -2,7 +2,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Checkbox } from "@ValenceLabs/core/components/Checkbox/Checkbox";
 import { CheckboxGroup } from "@ValenceLabs/core/components/CheckboxGroup/CheckboxGroup";
 import { t } from "@ValenceI18n/t";
-import type { LibraryPickerProps } from "./LibraryPicker.types";
+import type { LibraryPickerProps } from "@ValenceScreens/components/AdminArea/components/LibraryPicker/LibraryPicker.types";
 
 /**
  * The libraries a piece of work can be pointed at, as tiles that each tick on and off, with how many

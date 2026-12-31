@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { SpreadStage } from "./SpreadStage";
+import { SpreadStage } from "@ValenceScreens/components/SpreadStage/SpreadStage";
 
 const SPREADS = [[0, 1], [2, 3], [4, 5], [6]];
 

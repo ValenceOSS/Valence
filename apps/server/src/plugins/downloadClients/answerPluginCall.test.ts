@@ -3,7 +3,7 @@ import { MessageError } from "@ValenceI18n/MessageError";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { PluginDownloadClient } from "@ValenceServer/plugins/service/createContributionCalls";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { answerPluginCall } from "./answerPluginCall";
+import { answerPluginCall } from "@ValenceServer/plugins/downloadClients/answerPluginCall";
 
 const aClient = (): PluginDownloadClient => ({
   test: vi.fn(() => Promise.resolve({ version: "1.0", note: null })),

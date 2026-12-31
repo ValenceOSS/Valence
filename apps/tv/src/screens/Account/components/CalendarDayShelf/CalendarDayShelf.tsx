@@ -4,7 +4,7 @@ import { CalendarCard } from "@ValenceTv/screens/Account/components/CalendarCard
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CalendarDayShelfProps } from "./CalendarDayShelf.types";
+import type { CalendarDayShelfProps } from "@ValenceTv/screens/Account/components/CalendarDayShelf/CalendarDayShelf.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**

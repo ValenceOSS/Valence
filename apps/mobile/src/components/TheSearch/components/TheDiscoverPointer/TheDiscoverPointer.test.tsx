@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
 import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
-import { TheDiscoverPointer } from "./TheDiscoverPointer";
+import { TheDiscoverPointer } from "@ValenceMobile/components/TheSearch/components/TheDiscoverPointer/TheDiscoverPointer";
 
 jest.mock("@ValenceClient/requests/useDiscoverSearch");
 

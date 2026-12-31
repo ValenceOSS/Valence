@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readLogo } from "./readLogo";
+import { readLogo } from "@ValenceLabs/core/components/ProgrammeGuide/readLogo";
 
 const SIZE = 64;
 

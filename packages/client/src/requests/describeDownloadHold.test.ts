@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeDownloadHold } from "./describeDownloadHold";
+import { describeDownloadHold } from "@ValenceClient/requests/describeDownloadHold";
 
 describe("describeDownloadHold", () => {
   it("says what keeps a download from coming", () => {

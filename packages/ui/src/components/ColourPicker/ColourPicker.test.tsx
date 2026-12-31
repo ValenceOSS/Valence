@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ColourPicker } from "./ColourPicker";
+import { ColourPicker } from "@ValenceUI/ColourPicker";
 
 describe("ColourPicker", () => {
   it("shows the colour its field starts on where it is given none, rather than nothing", () => {

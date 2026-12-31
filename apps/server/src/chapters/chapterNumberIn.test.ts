@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chapterNumberIn } from "./chapterNumberIn";
+import { chapterNumberIn } from "@ValenceServer/chapters/chapterNumberIn";
 
 describe("chapterNumberIn", () => {
   it("reads the number after the word for a chapter, or the one a title starts with", () => {

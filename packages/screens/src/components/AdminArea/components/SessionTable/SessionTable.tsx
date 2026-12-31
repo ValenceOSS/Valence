@@ -27,7 +27,10 @@ import { groupSessionsByViewer } from "@ValenceScreens/components/AdminArea/grou
 import { t } from "@ValenceI18n/t";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
-import type { SessionRow, SessionTableProps } from "./SessionTable.types";
+import type {
+  SessionRow,
+  SessionTableProps,
+} from "@ValenceScreens/components/AdminArea/components/SessionTable/SessionTable.types";
 import type { MenuChoice } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
 
 /**

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MediaRequestSchema } from "@ValenceContracts/schemas/MediaRequest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
-import { showMediaRequest } from "./showMediaRequest";
+import { showMediaRequest } from "@ValenceRequests/mediaRequests/showMediaRequest";
 
 describe("showMediaRequest", () => {
   it("shows a request as the contract says, episodes in order", () => {

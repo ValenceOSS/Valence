@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createDatabase } from "#dialect/createDatabase";
 import { logRecord } from "#dialect/Schema";
-import { buildLogFacetQuery } from "./buildLogFacetQuery";
-import type { LogFilters } from "./logFilterFor";
+import { buildLogFacetQuery } from "@ValenceServer/logging/buildLogFacetQuery";
+import type { LogFilters } from "@ValenceServer/logging/logFilterFor";
 
 const NOWHERE = "postgres://nobody@localhost:1/none";
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 import { aSetup } from "@ValenceRequests/arrImport/testing/aSetup";
-import { plannedIndexersOf } from "./plannedIndexersOf";
+import { plannedIndexersOf } from "@ValenceRequests/arrImport/plannedIndexersOf";
 
 /**
  * An indexer Valence keeps, with nothing a test cares about.

@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { IS_ON_TOP } from "@ValenceMobile/components/APageStack/IS_ON_TOP";
 import { useIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
-import type { ATabPageProps } from "./ATabPage.types";
+import type { ATabPageProps } from "@ValenceMobile/components/SignedIn/components/ATabPage/ATabPage.types";
 
 const styles = StyleSheet.create({
   away: { opacity: 0 },

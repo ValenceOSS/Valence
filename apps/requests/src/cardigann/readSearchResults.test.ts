@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildSearchRequests } from "./buildSearchRequests";
-import { createCategoryMap } from "./createCategoryMap";
-import { queryVariables } from "./queryVariables";
-import { readDefinition } from "./readDefinition";
-import { readSearchResults } from "./readSearchResults";
+import { buildSearchRequests } from "@ValenceRequests/cardigann/buildSearchRequests";
+import { createCategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import { queryVariables } from "@ValenceRequests/cardigann/queryVariables";
+import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
+import { readSearchResults } from "@ValenceRequests/cardigann/readSearchResults";
 import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
 import type { ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
 

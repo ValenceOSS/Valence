@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { aFakeSocket } from "@ValenceClient/testing/aFakeSocket";
-import { useFreshMixes } from "./useFreshMixes";
+import { useFreshMixes } from "@ValenceClient/music/useFreshMixes";
 import type { ReactNode } from "react";
 
 const getRealtimeClient = vi.hoisted(() => vi.fn());

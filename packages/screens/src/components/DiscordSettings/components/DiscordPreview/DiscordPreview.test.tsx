@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { DiscordPreview } from "./DiscordPreview";
+import { DiscordPreview } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/DiscordPreview";
 
 const pickAgain = vi.hoisted(() => vi.fn());
 
@@ -21,9 +21,12 @@ const FILM = MediaSummarySchema.parse({
   addedAt: "2026-01-01T00:00:00.000Z",
 });
 
-vi.mock("./useDiscordSamples", () => ({
-  useDiscordSamples: () => ({ film: FILM, episode: null, track: null, pickAgain }),
-}));
+vi.mock(
+  "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/useDiscordSamples",
+  () => ({
+    useDiscordSamples: () => ({ film: FILM, episode: null, track: null, pickAgain }),
+  }),
+);
 
 beforeEach(() => {
   pickAgain.mockReset();

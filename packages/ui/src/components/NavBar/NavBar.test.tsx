@@ -1,7 +1,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { NavBar } from "./NavBar";
+import { NavBar } from "@ValenceUI/NavBar";
 import { ActionMenu } from "@ValenceUI/ActionMenu";
 import type * as MotionReact from "motion/react";
 

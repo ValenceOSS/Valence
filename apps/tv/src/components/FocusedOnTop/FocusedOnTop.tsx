@@ -2,7 +2,7 @@ import { useContext, useId, useMemo, useSyncExternalStore } from "react";
 import { StyleSheet, View } from "react-native";
 import { grownCards } from "@ValenceTv/focus/grownCards";
 import { HoldersAround } from "@ValenceTv/focus/HoldersAround";
-import type { FocusedOnTopProps } from "./FocusedOnTop.types";
+import type { FocusedOnTopProps } from "@ValenceTv/components/FocusedOnTop/FocusedOnTop.types";
 
 /**
  * Holds a card in a row or a grid, and draws it above its neighbours once the card has grown past the

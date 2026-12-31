@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveMusicPreferences } from "./saveMusicPreferences";
+import { saveMusicPreferences } from "@ValenceClient/music/saveMusicPreferences";
 
 const CHOSEN = {
   country: "SE",

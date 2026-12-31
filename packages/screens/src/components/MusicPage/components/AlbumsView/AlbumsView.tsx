@@ -19,7 +19,7 @@ import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
 import type { AlbumOrder } from "@ValenceClient/music/fetchMusic";
 import { MusicTopBar } from "@ValenceScreens/components/MusicTopBar/MusicTopBar";
 import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
-import type { AlbumsViewProps } from "./AlbumsView.types";
+import type { AlbumsViewProps } from "@ValenceScreens/components/MusicPage/components/AlbumsView/AlbumsView.types";
 
 const ORDERS = [
   { id: "recent", label: t("common.recentlyAdded") },

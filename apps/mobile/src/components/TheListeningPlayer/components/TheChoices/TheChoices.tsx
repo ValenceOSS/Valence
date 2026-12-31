@@ -6,7 +6,7 @@ import { ASheetChoice } from "@ValenceMobile/components/ASheetChoice/ASheetChoic
 import { useTheBook } from "@ValenceMobile/hooks/useTheBook";
 import { TheChapterLines } from "@ValenceMobile/components/TheListeningPlayer/components/TheChapterLines/TheChapterLines";
 import type { ListeningPanel } from "@ValenceClient/books/listeningChoices";
-import type { TheChoicesProps } from "./TheChoices.types";
+import type { TheChoicesProps } from "@ValenceMobile/components/TheListeningPlayer/components/TheChoices/TheChoices.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

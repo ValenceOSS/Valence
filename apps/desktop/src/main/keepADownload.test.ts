@@ -2,8 +2,8 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { keepADownload } from "./keepADownload";
-import type { Progress } from "./keepADownload";
+import { keepADownload } from "@ValenceDesktop/main/keepADownload";
+import type { Progress } from "@ValenceDesktop/main/keepADownload";
 
 let folder = "";
 

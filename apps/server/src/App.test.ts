@@ -1,20 +1,20 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { createApp } from "./App";
-import { createMemoryAuth } from "./auth/createMemoryAuth";
-import { createMemoryLibraryService } from "./library/createMemoryLibraryService";
+import { createApp } from "@ValenceServer/App";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
 import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
 import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
-import { createMemoryPlaybackService } from "./playback/createMemoryPlaybackService";
-import { createMemoryPermissionService } from "./auth/createMemoryPermissionService";
-import { signedInApp, TEST_ORIGIN } from "./auth/signUpForTest";
+import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
+import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
+import { signedInApp, TEST_ORIGIN } from "@ValenceServer/auth/signUpForTest";
 import { z } from "zod";
-import type { RunningJob } from "./jobs/JobQueue";
-import type { JobHistoryStore } from "./jobs/createJobHistoryStore";
-import type { ResourceHistoryStore } from "./logging/createResourceHistoryStore";
+import type { RunningJob } from "@ValenceServer/jobs/JobQueue";
+import type { JobHistoryStore } from "@ValenceServer/jobs/createJobHistoryStore";
+import type { ResourceHistoryStore } from "@ValenceServer/logging/createResourceHistoryStore";
 import type { JobRunQuery } from "@ValenceContracts/schemas/JobRun";
 
 const RolesSchema = z.object({

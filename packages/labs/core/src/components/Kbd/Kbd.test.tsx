@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Kbd } from "./Kbd";
+import { Kbd } from "@ValenceLabs/core/components/Kbd/Kbd";
 
 describe("Kbd", () => {
   it("says keys in words for readers", () => {

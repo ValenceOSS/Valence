@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useOpenByName } from "./useOpenByName";
+import { useOpenByName } from "@ValenceScreens/music/useOpenByName";
 
 const { found, open, go, notice } = vi.hoisted(() => ({
   found: vi.fn(),

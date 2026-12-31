@@ -10,7 +10,7 @@ import {
   removeRendition,
   sampleReencode,
   startReencodes,
-} from "./fetchReencodes";
+} from "@ValenceClient/admin/fetchReencodes";
 import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 
 const MEDIA_ID = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";

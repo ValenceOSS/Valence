@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { initialsOf } from "./initialsOf";
+import { initialsOf } from "@ValenceLabs/core/components/Avatar/initialsOf";
 
 describe("initialsOf", () => {
   it("takes the first letters of the first and last words", () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
 import { anAnimeShow } from "@ValenceRequests/testing/anAnimeShow";
-import { matchAnimeRelease } from "./matchAnimeRelease";
+import { matchAnimeRelease } from "@ValenceRequests/mediaRequests/matchAnimeRelease";
 import type { AnimeNumbering } from "@ValenceContracts/schemas/Anime";
 
 const { anime, items } = anAnimeShow();

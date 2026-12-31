@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { giveUpRulesOf } from "./giveUpRulesOf";
+import { giveUpRulesOf } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/giveUpRulesOf";
 
 describe("giveUpRulesOf", () => {
   it("gives a torrent client every rule", () => {

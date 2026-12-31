@@ -40,7 +40,7 @@ import type {
   WebhookSubscribableEvent,
 } from "@ValenceContracts/schemas/Webhook";
 import type { WebhookChange } from "@ValenceClient/admin/fetchWebhooks";
-import type { WebhookPageProps } from "./WebhookPage.types";
+import type { WebhookPageProps } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/WebhookPage/WebhookPage.types";
 
 const SERVICE_CHOICES = WEBHOOK_PRESETS.map((preset) => ({
   id: preset,

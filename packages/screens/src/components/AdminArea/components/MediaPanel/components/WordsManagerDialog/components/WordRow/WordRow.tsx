@@ -3,7 +3,7 @@ import { X as XIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import type { WordRowProps } from "./WordRow.types";
+import type { WordRowProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/WordsManagerDialog/components/WordRow/WordRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

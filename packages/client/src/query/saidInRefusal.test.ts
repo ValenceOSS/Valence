@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { saidInRefusal } from "./saidInRefusal";
+import { saidInRefusal } from "@ValenceClient/query/saidInRefusal";
 
 describe("saidInRefusal", () => {
   it("says a refusal it knows the words for in its own words", () => {

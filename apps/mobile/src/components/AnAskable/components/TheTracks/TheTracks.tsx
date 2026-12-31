@@ -5,7 +5,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { APreviewButton } from "@ValenceMobile/components/APreviewButton/APreviewButton";
 import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
-import type { TheTracksProps } from "./TheTracks.types";
+import type { TheTracksProps } from "@ValenceMobile/components/AnAskable/components/TheTracks/TheTracks.types";
 import { Download } from "@keyline-icons/react-native";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";

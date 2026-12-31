@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seasonOn } from "./seasonOn";
+import { seasonOn } from "@ValenceClient/library/seasonOn";
 
 describe("seasonOn", () => {
   it.each([

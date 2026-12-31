@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCard } from "./describeCard";
+import { describeCard } from "@ValenceScreens/components/AdminArea/describeCard";
 
 describe("describeCard", () => {
   it("says there is nothing to name where no card could be read", () => {

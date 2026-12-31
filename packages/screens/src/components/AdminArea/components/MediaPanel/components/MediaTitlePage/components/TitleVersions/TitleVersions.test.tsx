@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { TitleVersions } from "./TitleVersions";
+import { TitleVersions } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleVersions/TitleVersions";
 import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
 
 const { choosing } = vi.hoisted(() => ({ choosing: vi.fn(() => Promise.resolve(null)) }));

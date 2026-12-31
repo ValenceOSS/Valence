@@ -17,7 +17,7 @@ import { SessionTable } from "@ValenceScreens/components/AdminArea/components/Se
 import { Grid2x2 as CardsIcon, Table as TableIcon } from "@keyline-icons/react";
 import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
 import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
-import type { ActivityPanelProps } from "./ActivityPanel.types";
+import type { ActivityPanelProps } from "@ValenceScreens/components/AdminArea/components/ActivityPanel/ActivityPanel.types";
 import { t } from "@ValenceI18n/t";
 
 const LAYOUTS = [

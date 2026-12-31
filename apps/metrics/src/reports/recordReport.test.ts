@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
 import { aMigratedDatabase } from "@ValenceMetrics/testing/aMigratedDatabase";
 import { aReport } from "@ValenceMetrics/testing/aReport";
-import { AN_HOUR, recordReport } from "./recordReport";
+import { AN_HOUR, recordReport } from "@ValenceMetrics/reports/recordReport";
 
 const NOW = new Date("2026-10-29T12:00:00Z");
 

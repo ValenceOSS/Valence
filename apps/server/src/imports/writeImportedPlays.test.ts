@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { watchHistory } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { writeImportedPlays } from "./writeImportedPlays";
+import { writeImportedPlays } from "@ValenceServer/imports/writeImportedPlays";
 
 describe("writeImportedPlays", { timeout: 60_000 }, () => {
   it("writes each viewing once with its own date, marked as imported", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { serverProblem } from "./serverProblem";
+import { serverProblem } from "@ValenceDatabase/mysql/serverProblem";
 
 describe("serverProblem", () => {
   it("takes a MySQL or a MariaDB new enough, in the collation each needs", () => {

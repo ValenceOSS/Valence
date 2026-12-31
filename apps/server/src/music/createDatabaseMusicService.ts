@@ -48,13 +48,13 @@ import { trackVisibleTo } from "@ValenceServer/music/trackVisibleTo";
 import { isByAFollowedArtist } from "@ValenceServer/music/isByAFollowedArtist";
 import { isLikedBy } from "@ValenceServer/music/isLikedBy";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
-import { hasRealWords } from "./hasRealWords";
-import { parseLyrics } from "./parseLyrics";
+import { hasRealWords } from "@ValenceServer/music/hasRealWords";
+import { parseLyrics } from "@ValenceServer/music/parseLyrics";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { MusicAlbum, MusicArtist, MusicTrack } from "@ValenceContracts/schemas/Music";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import type { MusicSongsQuery } from "@ValenceContracts/schemas/MusicSongs";
-import type { AlbumOrder, GenreCount, MusicService } from "./MusicService";
+import type { AlbumOrder, GenreCount, MusicService } from "@ValenceServer/music/MusicService";
 import { loudnessOfRow } from "@ValenceServer/music/loudnessOfRow";
 import type { LoudnessColumns } from "@ValenceServer/music/loudnessOfRow";
 
@@ -245,19 +245,19 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
     artistName: musicArtist.name,
     artistPictureUrl: musicArtist.pictureUrl,
     trackCount:
-      sql<number>`(select count(*) from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null)`.mapWith(
+      sql<number>`(select count(*) from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null and ${mediaItem.excludedAt} is null)`.mapWith(
         Number,
       ),
     durationSeconds:
-      sql<number>`(select coalesce(sum(${mediaItem.durationSeconds}), 0) from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null)`.mapWith(
+      sql<number>`(select coalesce(sum(${mediaItem.durationSeconds}), 0) from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null and ${mediaItem.excludedAt} is null)`.mapWith(
         Number,
       ),
     sizeBytes:
-      sql<number>`(select coalesce(sum(${mediaItem.sizeBytes}), 0) from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null)`.mapWith(
+      sql<number>`(select coalesce(sum(${mediaItem.sizeBytes}), 0) from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null and ${mediaItem.excludedAt} is null)`.mapWith(
         Number,
       ),
     isExplicit: truth(
-      sql`exists (select 1 from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${musicTrack.isExplicit} and ${mediaItem.missingSince} is null)`,
+      sql`exists (select 1 from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${musicTrack.isExplicit} and ${mediaItem.missingSince} is null and ${mediaItem.excludedAt} is null)`,
     ),
   };
 
@@ -318,11 +318,11 @@ const createDatabaseMusicService = (db: AnyValenceDatabase): MusicService => {
         name: musicArtist.name,
         hasImage: truth(sql`${musicArtist.imagePath} is not null`),
         albumCount:
-          sql<number>`(select count(*) from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and exists (select 1 from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null))`.mapWith(
+          sql<number>`(select count(*) from ${musicAlbum} where ${musicAlbum.artistId} = ${musicArtist.id} and exists (select 1 from ${musicTrack} join ${mediaItem} on ${mediaItem.id} = ${musicTrack.mediaItemId} where ${musicTrack.albumId} = ${musicAlbum.id} and ${mediaItem.missingSince} is null and ${mediaItem.excludedAt} is null))`.mapWith(
             Number,
           ),
         trackCount:
-          sql<number>`(select count(*) from ${musicTrackArtist} join ${mediaItem} on ${mediaItem.id} = ${musicTrackArtist.mediaItemId} where ${musicTrackArtist.artistId} = ${musicArtist.id} and ${mediaItem.missingSince} is null)`.mapWith(
+          sql<number>`(select count(*) from ${musicTrackArtist} join ${mediaItem} on ${mediaItem.id} = ${musicTrackArtist.mediaItemId} where ${musicTrackArtist.artistId} = ${musicArtist.id} and ${mediaItem.missingSince} is null and ${mediaItem.excludedAt} is null)`.mapWith(
             Number,
           ),
         imageAlbumId: sql<

@@ -1,6 +1,6 @@
-import { draftOfRule } from "./draftOfRule";
+import { draftOfRule } from "@ValenceClient/smart/draftOfRule";
 import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
-import type { SmartDraft } from "./SmartDraft";
+import type { SmartDraft } from "@ValenceClient/smart/SmartDraft";
 
 /**
  * A smart collection's rules as the rule editor holds them, or a new collection's to start from:

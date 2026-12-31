@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressOfId } from "./addressOfId";
+import { addressOfId } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/addressOfId";
 
 describe("addressOfId", () => {
   it("finds a title on each site by its id", () => {

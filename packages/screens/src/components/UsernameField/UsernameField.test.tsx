@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isUsernameAvailable } from "@ValenceClient/admin/isUsernameAvailable";
-import { UsernameField } from "./UsernameField";
+import { UsernameField } from "@ValenceScreens/components/UsernameField/UsernameField";
 
 vi.mock("@ValenceClient/admin/isUsernameAvailable", () => ({ isUsernameAvailable: vi.fn() }));
 

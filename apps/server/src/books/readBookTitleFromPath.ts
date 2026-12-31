@@ -1,5 +1,5 @@
-import { findYear } from "./findYear";
-import { bookFormatOf } from "./openBookFile";
+import { findYear } from "@ValenceServer/books/findYear";
+import { bookFormatOf } from "@ValenceServer/books/openBookFile";
 
 const BRACKETED = /[([{][^)\]}]*[)\]}]/g;
 

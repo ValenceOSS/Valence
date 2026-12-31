@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
-import { loadOfDevice } from "./loadOfDevice";
+import { loadOfDevice } from "@ValenceScreens/components/AdminArea/components/DeviceLoadList/loadOfDevice";
 
 const CARD: PlacedDevice = {
   id: "a",

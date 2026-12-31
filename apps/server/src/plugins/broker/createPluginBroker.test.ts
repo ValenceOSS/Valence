@@ -5,11 +5,11 @@ import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema"
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { createMemoryPluginStore } from "@ValenceServer/plugins/store/createMemoryPluginStore";
-import { createPluginBroker } from "./createPluginBroker";
+import { createPluginBroker } from "@ValenceServer/plugins/broker/createPluginBroker";
 import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
-import { A_PLUGIN_MEDIA_FOR_TEST } from "./A_PLUGIN_MEDIA_FOR_TEST";
-import { aPluginHostForTest } from "./aPluginHostForTest";
-import type { BrokerScope } from "./BrokerScope";
+import { A_PLUGIN_MEDIA_FOR_TEST } from "@ValenceServer/plugins/broker/A_PLUGIN_MEDIA_FOR_TEST";
+import { aPluginHostForTest } from "@ValenceServer/plugins/broker/aPluginHostForTest";
+import type { BrokerScope } from "@ValenceServer/plugins/broker/BrokerScope";
 
 const AS_P1 = {
   kind: "account",

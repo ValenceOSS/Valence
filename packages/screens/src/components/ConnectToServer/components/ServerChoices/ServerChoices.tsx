@@ -1,8 +1,8 @@
 import { motion, useReducedMotionConfig } from "motion/react";
-import { ServerChoice } from "./components/ServerChoice/ServerChoice";
+import { ServerChoice } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/components/ServerChoice/ServerChoice";
 import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
 import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
-import type { ServerChoicesProps } from "./ServerChoices.types";
+import type { ServerChoicesProps } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices.types";
 
 /**
  * A few servers to press instead of an address to type, under a word saying where they came from.
@@ -32,7 +32,7 @@ const ServerChoices = ({ title, choices, onChoose, isDisabled = false }: ServerC
       transition={revealTransition(prefersReducedMotion)}
       className="flex w-full flex-col gap-2"
     >
-      <p className="px-1 text-sm font-medium text-text/50">{title}</p>
+      <p className="px-1 text-sm font-medium text-muted">{title}</p>
 
       <div className="flex flex-col overflow-hidden rounded-[calc(28px*var(--round))] border border-line bg-wash">
         {choices.map((choice) => (

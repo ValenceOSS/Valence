@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AGlow } from "./AGlow";
+import { AGlow } from "@ValenceMobile/components/AGlow/AGlow";
 
 describe("AGlow", () => {
   it("draws its light, taking no touches", async () => {

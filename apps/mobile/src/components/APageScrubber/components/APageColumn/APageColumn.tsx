@@ -5,7 +5,7 @@ import type { ScrollView } from "react-native";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { t } from "@ValenceI18n/t";
-import type { APageColumnProps } from "./APageColumn.types";
+import type { APageColumnProps } from "@ValenceMobile/components/APageScrubber/components/APageColumn/APageColumn.types";
 
 const SWELL = 1.16;
 

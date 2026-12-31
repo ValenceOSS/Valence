@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BucketChangeSchema } from "./Bucket";
+import { BucketChangeSchema } from "@ValenceContracts/schemas/Bucket";
 
 describe("BucketChangeSchema", () => {
   it("reads a change that leaves the secret out, keeping the one saved", () => {

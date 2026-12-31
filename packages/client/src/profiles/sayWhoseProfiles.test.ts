@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sayWhoseProfiles } from "./sayWhoseProfiles";
+import { sayWhoseProfiles } from "@ValenceClient/profiles/sayWhoseProfiles";
 
 describe("sayWhoseProfiles", () => {
   it("titles the profiles by whose account it is", () => {

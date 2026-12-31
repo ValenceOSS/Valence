@@ -1,6 +1,6 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { RiseProps } from "./Rise.types";
-import "./rise.css";
+import type { RiseProps } from "@ValenceLabs/core/components/Rise/Rise.types";
+import "@ValenceLabs/core/components/Rise/rise.css";
 
 const STEP_MS = 70;
 

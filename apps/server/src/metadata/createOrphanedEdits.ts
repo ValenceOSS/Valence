@@ -1,4 +1,4 @@
-import { baseOfSubject } from "./baseOfSubject";
+import { baseOfSubject } from "@ValenceServer/metadata/baseOfSubject";
 import type { TitleSubjectKind } from "@ValenceContracts/schemas/TitleEdit";
 import type { OrphanedEdits } from "@ValenceContracts/schemas/OrphanedEdits";
 

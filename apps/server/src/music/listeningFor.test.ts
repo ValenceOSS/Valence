@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listeningFor } from "./listeningFor";
+import { listeningFor } from "@ValenceServer/music/listeningFor";
 import type { MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
 
 const NOW_PLAYING: MusicNowPlaying = {

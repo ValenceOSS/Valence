@@ -3,7 +3,7 @@ import { streamSSE } from "hono/streaming";
 import { PluginCallAnswerSchema } from "@ValenceContracts/schemas/PluginCall";
 import { refuse } from "@ValenceI18n/refuse";
 import { readBody } from "@ValenceRequests/readBody";
-import type { PluginCallChannel } from "./createPluginCallChannel";
+import type { PluginCallChannel } from "@ValenceRequests/pluginCalls/createPluginCallChannel";
 
 type CreatePluginCallRoutesOptions = {
   channel: Pick<PluginCallChannel, "listen" | "answer">;

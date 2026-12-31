@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMaskFrames } from "./readMaskFrames";
+import { readMaskFrames } from "@ValenceUI/readMaskFrames";
 
 /**
  * Writes frames of bits as the packed mask the reader expects, so that the tests describe pictures

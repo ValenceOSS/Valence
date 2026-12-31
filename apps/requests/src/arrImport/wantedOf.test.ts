@@ -5,7 +5,7 @@ import { readSeerrSetup } from "@ValenceRequests/arrImport/readSeerrSetup";
 import { aSetup } from "@ValenceRequests/arrImport/testing/aSetup";
 import { arrFixture } from "@ValenceRequests/arrImport/testing/arrFixture";
 import type { ArrSetup, SourceRead } from "@ValenceRequests/arrImport/ArrSetup";
-import { wantedOf } from "./wantedOf";
+import { wantedOf } from "@ValenceRequests/arrImport/wantedOf";
 
 const PLACING = {
   libraryOf: (path: string | null) => (path === null ? null : `library:${path}`),

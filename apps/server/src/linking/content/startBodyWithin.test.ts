@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
-import { startBodyWithin } from "./startBodyWithin";
+import { startBodyWithin } from "@ValenceServer/linking/content/startBodyWithin";
 
 const bytes = (text: string) => new TextEncoder().encode(text).buffer;
 

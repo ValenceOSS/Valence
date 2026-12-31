@@ -3,7 +3,7 @@ import { act, renderHook } from "@testing-library/react-native";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { chooseTheme } from "@ValenceClient/shell/theme";
-import { useTheChosenAppearance } from "./useTheChosenAppearance";
+import { useTheChosenAppearance } from "@ValenceMobile/theme/useTheChosenAppearance";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

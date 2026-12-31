@@ -5,7 +5,7 @@ import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { BANNER_CARD } from "@ValenceTv/theme/BANNER_CARD";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
-import type { CornerCardProps } from "./CornerCard.types";
+import type { CornerCardProps } from "@ValenceTv/components/CornerCard/CornerCard.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const FADES_MS = 500;

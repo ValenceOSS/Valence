@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { WindowBar } from "./WindowBar";
+import { WindowBar } from "@ValenceScreens/components/WindowBar/WindowBar";
 
 describe("WindowBar", () => {
   it("draws a surface and nothing on it where there is no update", () => {

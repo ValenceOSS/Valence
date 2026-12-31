@@ -3,7 +3,7 @@ import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ATitlePosterProps } from "./ATitlePoster.types";
+import type { ATitlePosterProps } from "@ValenceMobile/components/TheAccount/components/TheProfileTitles/components/ATitlePoster/ATitlePoster.types";
 
 const WIDE = 40;
 

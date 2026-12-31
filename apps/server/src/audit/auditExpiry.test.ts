@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditExpiry } from "./auditExpiry";
+import { auditExpiry } from "@ValenceServer/audit/auditExpiry";
 
 describe("auditExpiry", () => {
   it("keeps sign-ins for 90 days and everything else for a year", () => {

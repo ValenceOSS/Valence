@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chartedTitles } from "./chartedTitles";
+import { chartedTitles } from "@ValenceServer/requests/catalogue/chartedTitles";
 
 const CHARTS = {
   albums: [

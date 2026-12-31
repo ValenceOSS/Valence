@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cornerOf } from "./cornerOf";
+import { cornerOf } from "@ValenceLabs/core/animations/cornerOf";
 
 describe("cornerOf", () => {
   it("eases the corner down", () => {

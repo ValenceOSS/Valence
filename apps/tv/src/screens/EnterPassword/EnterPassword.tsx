@@ -17,7 +17,7 @@ import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { EnterPasswordProps } from "./EnterPassword.types";
+import type { EnterPasswordProps } from "@ValenceTv/screens/EnterPassword/EnterPassword.types";
 import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

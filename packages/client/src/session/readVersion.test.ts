@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { readVersion, describeVersion, LOCAL } from "./readVersion";
+import { readVersion, describeVersion, LOCAL } from "@ValenceClient/session/readVersion";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const fetchMock = vi.fn();

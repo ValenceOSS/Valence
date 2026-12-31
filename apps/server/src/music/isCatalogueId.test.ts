@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCatalogueId } from "./isCatalogueId";
+import { isCatalogueId } from "@ValenceServer/music/isCatalogueId";
 
 describe("isCatalogueId", () => {
   it("accepts a UUID", () => {

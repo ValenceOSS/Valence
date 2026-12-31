@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
 import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
 import { GifPageSchema } from "@ValenceContracts/schemas/Gif";
-import { serveGifs } from "./serveGifs";
+import { serveGifs } from "@ValenceServer/api/serveGifs";
 
 const SIZE = {
   gif: { url: "https://static.klipy.com/a.gif", width: 640, height: 480 },

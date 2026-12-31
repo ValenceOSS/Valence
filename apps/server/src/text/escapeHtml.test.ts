@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escapeHtml } from "./escapeHtml";
+import { escapeHtml } from "@ValenceServer/text/escapeHtml";
 
 describe("escapeHtml", () => {
   it("escapes everything HTML treats specially and leaves the rest", () => {

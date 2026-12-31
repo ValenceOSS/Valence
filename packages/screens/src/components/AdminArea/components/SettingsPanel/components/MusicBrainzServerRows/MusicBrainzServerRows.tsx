@@ -12,7 +12,7 @@ import type {
   MusicBrainzServer,
   MusicBrainzServerChange,
 } from "@ValenceContracts/schemas/MusicBrainzServer";
-import type { MusicBrainzServerRowsProps } from "./MusicBrainzServerRows.types";
+import type { MusicBrainzServerRowsProps } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/MusicBrainzServerRows/MusicBrainzServerRows.types";
 
 /**
  * Which MusicBrainz server music is looked up on: musicbrainz.org, or a copy of the admin's own,

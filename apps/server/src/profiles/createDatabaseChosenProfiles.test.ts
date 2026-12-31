@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { apikey, session, user, viewerProfile } from "#dialect/Schema";
-import { createDatabaseChosenProfiles } from "./createDatabaseChosenProfiles";
+import { createDatabaseChosenProfiles } from "@ValenceServer/profiles/createDatabaseChosenProfiles";
 
 const STARTING_POSTGRES_MS = 60_000;
 

@@ -1,5 +1,5 @@
 import { fireEvent, render } from "@testing-library/react-native";
-import { Slider } from "./Slider";
+import { Slider } from "@ValenceMobile/components/Slider/Slider";
 
 const COLOURS = { colour: "#0066ff", restColour: "#333333", aheadColour: "#777777" };
 

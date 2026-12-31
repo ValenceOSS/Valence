@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminOverview } from "@ValenceClient/admin/fetchAdmin";
 import { saveDevicePlacement } from "@ValenceClient/admin/saveDevicePlacement";
 import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
-import { DevicePlacement } from "./DevicePlacement";
+import { DevicePlacement } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/DevicePlacement/DevicePlacement";
 
 vi.mock("@ValenceClient/admin/saveDevicePlacement", () => ({ saveDevicePlacement: vi.fn() }));
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { ownOrigins, ownAddresses, portsIn } from "./ownOrigins";
+import { ownOrigins, ownAddresses, portsIn } from "@ValenceServer/env/ownOrigins";
 
 vi.mock("node:os", () => ({
   networkInterfaces: () => ({

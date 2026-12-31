@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchFacets } from "./fetchFacets";
+import { fetchFacets } from "@ValenceClient/library/fetchFacets";
 
 const answering = (body: object, status = 200) =>
   vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));

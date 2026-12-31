@@ -1,7 +1,7 @@
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 import type { HouseholdRequest } from "@ValenceContracts/schemas/Household";
 import type { PictureFault } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import type { StoredHousehold } from "./StoredHousehold";
+import type { StoredHousehold } from "@ValenceServer/household/StoredHousehold";
 
 type HouseholdService = {
   read: (userId: string) => Promise<StoredHousehold>;

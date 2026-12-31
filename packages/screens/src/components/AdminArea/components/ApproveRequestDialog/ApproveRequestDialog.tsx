@@ -25,7 +25,7 @@ import { bookFormatsFor } from "@ValenceContracts/functions/bookFormatsFor";
 import { bookFormatsHeldBy } from "@ValenceContracts/functions/bookFormatsHeldBy";
 import { SeasonChooser } from "@ValenceScreens/components/SeasonChooser/SeasonChooser";
 import type { BookFormat, ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
-import type { ApproveRequestDialogProps } from "./ApproveRequestDialog.types";
+import type { ApproveRequestDialogProps } from "@ValenceScreens/components/AdminArea/components/ApproveRequestDialog/ApproveRequestDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const THE_LIBRARYS = "library";

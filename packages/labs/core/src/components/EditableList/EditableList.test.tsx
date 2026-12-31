@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EditableListRow } from "@ValenceLabs/core/components/EditableListRow/EditableListRow";
-import { EditableList } from "./EditableList";
+import { EditableList } from "@ValenceLabs/core/components/EditableList/EditableList";
 
 const motion = () => {
   vi.stubGlobal(

@@ -13,7 +13,7 @@ const OUT = join(import.meta.dirname, "..", "..", "dist", "valence-oxlint.js");
 const buildValencePlugin = async (outfile = OUT): Promise<string> => {
   await build({
     stdin: {
-      contents: "export { valencePlugin as default } from './valencePlugin';",
+      contents: "export { valencePlugin as default } from '@ValenceLint/oxlint/valencePlugin';",
       resolveDir: import.meta.dirname,
       loader: "ts",
     },

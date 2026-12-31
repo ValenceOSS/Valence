@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listFolders, MAX_FOLDERS } from "./listFolders";
+import { listFolders, MAX_FOLDERS } from "@ValenceServer/folders/listFolders";
 import type { DirectoryRead, FolderDisk, FolderEntry } from "@ValenceServer/folders/FolderDisk";
 
 const folder = (name: string): FolderEntry => ({ name, isDirectory: true, isSymbolicLink: false });

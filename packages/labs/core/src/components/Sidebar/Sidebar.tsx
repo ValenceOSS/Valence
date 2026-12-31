@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { SidebarGroup } from "@ValenceLabs/core/components/Sidebar/components/SidebarGroup/SidebarGroup";
 import { SidebarToggle } from "@ValenceLabs/core/components/Sidebar/components/SidebarToggle/SidebarToggle";
-import { useEdgeFade } from "./useEdgeFade";
-import { useGlide } from "./useGlide";
-import type { SidebarProps } from "./Sidebar.types";
+import { useEdgeFade } from "@ValenceLabs/core/components/Sidebar/useEdgeFade";
+import { useGlide } from "@ValenceLabs/core/components/Sidebar/useGlide";
+import type { SidebarProps } from "@ValenceLabs/core/components/Sidebar/Sidebar.types";
 import { TooltipGroup } from "@ValenceLabs/core/components/TooltipGroup/TooltipGroup";
-import "./sidebar.css";
+import "@ValenceLabs/core/components/Sidebar/sidebar.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { reduced } from "@ValenceLabs/core/animations/reduced";
 

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { SceneCursor } from "./SceneCursor";
+import { SceneCursor } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor";
 
 /**
  * A scene holding nothing but a pointer that glides from one corner to the middle and presses there.

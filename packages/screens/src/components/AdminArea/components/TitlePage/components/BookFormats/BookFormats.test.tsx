@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { BookFormats } from "./BookFormats";
+import { BookFormats } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/BookFormats/BookFormats";
 
 describe("BookFormats", () => {
   it("shows the ebook as one block and the audiobook as a block for each part", () => {

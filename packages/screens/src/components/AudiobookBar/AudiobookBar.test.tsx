@@ -7,7 +7,7 @@ import { aFakeAudiobookPlayer } from "@ValenceClient/testing/aFakeAudiobookPlaye
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { AudiobookBar } from "./AudiobookBar";
+import { AudiobookBar } from "@ValenceScreens/components/AudiobookBar/AudiobookBar";
 
 beforeEach(() => {
   installATestClient();

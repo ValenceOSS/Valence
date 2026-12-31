@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pathsOf } from "./pathsOf";
+import { pathsOf } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/pathsOf";
 
 describe("pathsOf", () => {
   it("lists every path to a single value, with an example", () => {

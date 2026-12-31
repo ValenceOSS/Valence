@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { trickplayToKeep } from "./trickplayToKeep";
+import { trickplayToKeep } from "@ValenceClient/downloads/trickplayToKeep";
 
 const MEDIA_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";
 

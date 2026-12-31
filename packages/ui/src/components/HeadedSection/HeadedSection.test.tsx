@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HeadedSection } from "./HeadedSection";
+import { HeadedSection } from "@ValenceUI/HeadedSection";
 
 describe("HeadedSection", () => {
   it("is a region named by its heading", () => {

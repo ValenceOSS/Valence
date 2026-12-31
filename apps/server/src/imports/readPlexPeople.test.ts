@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import { createPlexTvCaller } from "./createPlexTvCaller";
-import { readFixture } from "./readFixture";
-import { readPlexPeople } from "./readPlexPeople";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import { createPlexTvCaller } from "@ValenceServer/imports/createPlexTvCaller";
+import { readFixture } from "@ValenceServer/imports/readFixture";
+import { readPlexPeople } from "@ValenceServer/imports/readPlexPeople";
 
 describe("readPlexPeople", () => {
   it("reads the owner, Home and friends on this server, with their tokens and shared libraries", async () => {

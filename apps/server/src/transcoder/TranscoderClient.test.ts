@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type * as Undici from "undici";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { readSocketPath, createTranscoderClient } from "./TranscoderClient";
+import { readSocketPath, createTranscoderClient } from "@ValenceServer/transcoder/TranscoderClient";
 
 type FakeSocketEvent = { data?: string };
 

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Animated, StyleSheet } from "react-native";
 import { bloomsOf } from "@ValenceMobile/components/AMoodBackground/components/APaletteLayer/bloomsOf";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
-import type { APaletteLayerProps } from "./APaletteLayer.types";
+import type { APaletteLayerProps } from "@ValenceMobile/components/AMoodBackground/components/APaletteLayer/APaletteLayer.types";
 
 const COMES_IN_OVER = 1200;
 

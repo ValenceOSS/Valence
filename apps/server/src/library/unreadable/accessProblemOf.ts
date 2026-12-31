@@ -2,7 +2,7 @@ import { constants } from "node:fs";
 import { access, stat } from "node:fs/promises";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { notAllowedTo } from "./notAllowedTo";
+import { notAllowedTo } from "@ValenceServer/library/unreadable/notAllowedTo";
 
 /**
  * Finds what stops a file being read before its contents are even looked at: it has gone, this

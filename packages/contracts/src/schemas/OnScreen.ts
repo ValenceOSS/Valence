@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { CastMemberSchema } from "./Library";
-import { MusicTrackSchema } from "./Music";
+import { CastMemberSchema } from "@ValenceContracts/schemas/Library";
+import { MusicTrackSchema } from "@ValenceContracts/schemas/Music";
 
 const StretchSchema = z.object({
   startSeconds: z.number().nonnegative(),

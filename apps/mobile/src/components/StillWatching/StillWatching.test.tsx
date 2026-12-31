@@ -1,6 +1,6 @@
 import { act, render, userEvent } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { StillWatching } from "./StillWatching";
+import { StillWatching } from "@ValenceMobile/components/StillWatching/StillWatching";
 
 afterEach(() => {
   jest.useRealTimers();

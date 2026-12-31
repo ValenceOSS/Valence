@@ -1,4 +1,4 @@
-import type { Point } from "./Chart.types";
+import type { Point } from "@ValenceLabs/graphs/components/Chart/Chart.types";
 
 /** Splits a series into the runs of readings it has, so a gap where nothing was measured breaks the line rather than bridging it. */
 const runsOf = (points: readonly (Point | null)[]): Point[][] => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_LIMIT } from "@ValenceServer/library/LibraryService";
-import { itemsOptionsOf } from "./itemsOptionsOf";
+import { itemsOptionsOf } from "@ValenceServer/api/itemsOptionsOf";
 
 describe("itemsOptionsOf", () => {
   it("reads nothing asked as the first page at the usual size, for nobody in particular", () => {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { reportPlaybackNote } from "./reportPlaybackNote";
+import { reportPlaybackNote } from "@ValenceClient/playback/reportPlaybackNote";
 
 const note = {
   kind: "recovered" as const,

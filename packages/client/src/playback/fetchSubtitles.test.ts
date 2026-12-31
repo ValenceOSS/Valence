@@ -5,8 +5,8 @@ import {
   defaultTrackId,
   trackForLanguage,
   SUBTITLES_OFF,
-} from "./fetchSubtitles";
-import type { SubtitleTrack } from "./fetchSubtitles";
+} from "@ValenceClient/playback/fetchSubtitles";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const track = (overrides: Partial<SubtitleTrack> = {}): SubtitleTrack => ({

@@ -7,7 +7,7 @@ import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
 import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { NowAndNextProps } from "./NowAndNext.types";
+import type { NowAndNextProps } from "@ValenceTv/screens/LivePlayer/components/NowAndNext/NowAndNext.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

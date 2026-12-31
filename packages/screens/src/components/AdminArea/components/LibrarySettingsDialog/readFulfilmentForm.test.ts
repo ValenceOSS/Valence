@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { VALENCE, fulfilmentFormOf, readFulfilmentForm } from "./readFulfilmentForm";
+import {
+  VALENCE,
+  fulfilmentFormOf,
+  readFulfilmentForm,
+} from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/readFulfilmentForm";
 
 const APP = "3f0e8a52-7b1c-4d2e-9f3a-5b6c7d8e9f01";
 

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Calendar } from "@ValenceLabs/core/components/Calendar/Calendar";
 import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
-import type { DatePickerProps } from "./DatePicker.types";
+import type { DatePickerProps } from "@ValenceLabs/core/components/DatePicker/DatePicker.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** A field that shows a chosen date, or asks for one, and opens a Calendar beside it to pick it, closing once a day is chosen. */

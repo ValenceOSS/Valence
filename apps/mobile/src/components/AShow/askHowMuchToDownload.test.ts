@@ -1,5 +1,5 @@
 import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
-import { askHowMuchToDownload } from "./askHowMuchToDownload";
+import { askHowMuchToDownload } from "@ValenceMobile/components/AShow/askHowMuchToDownload";
 
 const WAYS = [
   { kind: "these" as const, label: "The next 3 episodes", mediaIds: ["a", "b", "c"] },

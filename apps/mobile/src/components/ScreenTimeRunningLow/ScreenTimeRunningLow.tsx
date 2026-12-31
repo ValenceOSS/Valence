@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { AccessibilityInfo } from "react-native";
 import { TheNotice } from "@ValenceMobile/components/TheNotice/TheNotice";
-import type { ScreenTimeRunningLowProps } from "./ScreenTimeRunningLow.types";
+import type { ScreenTimeRunningLowProps } from "@ValenceMobile/components/ScreenTimeRunningLow/ScreenTimeRunningLow.types";
 import { t } from "@ValenceI18n/t";
 
 const LINGERS_MS = 10_000;

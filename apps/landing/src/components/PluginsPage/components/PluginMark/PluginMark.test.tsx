@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { aCatalogueEntry } from "@ValenceLanding/testing/aCatalogueEntry";
-import { PluginMark } from "./PluginMark";
+import { PluginMark } from "@ValenceLanding/components/PluginsPage/components/PluginMark/PluginMark";
 
 describe("PluginMark", () => {
   it("draws the plugin’s own icon where the catalogue has one", () => {

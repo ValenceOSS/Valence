@@ -1,6 +1,6 @@
 import { render, waitFor } from "@testing-library/react-native";
 import { DRAWINGS } from "@ValenceClient/profiles/DRAWINGS";
-import { ADrawing } from "./ADrawing";
+import { ADrawing } from "@ValenceMobile/components/APicture/components/ADrawing/ADrawing";
 
 const SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>';

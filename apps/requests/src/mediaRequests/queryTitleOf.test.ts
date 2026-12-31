@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queryTitleOf } from "./queryTitleOf";
+import { queryTitleOf } from "@ValenceRequests/mediaRequests/queryTitleOf";
 
 describe("queryTitleOf", () => {
   it("drops the dashes that would leave words out of a search", () => {

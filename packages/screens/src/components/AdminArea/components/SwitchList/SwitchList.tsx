@@ -1,5 +1,5 @@
 import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
-import type { SwitchListProps } from "./SwitchList.types";
+import type { SwitchListProps } from "@ValenceScreens/components/AdminArea/components/SwitchList/SwitchList.types";
 
 /**
  * A short list of things each switched on or off — libraries, roles, people — every one drawn with

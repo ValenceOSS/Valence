@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkDialect } from "./checkDialect";
+import { checkDialect } from "@ValenceDatabase/checkDialect";
 
 describe("checkDialect", () => {
   it("lets a build start against the kind of database it is for", () => {

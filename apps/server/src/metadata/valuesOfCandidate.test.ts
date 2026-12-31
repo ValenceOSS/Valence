@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { valuesOfCandidate } from "./valuesOfCandidate";
+import { valuesOfCandidate } from "@ValenceServer/metadata/valuesOfCandidate";
 
 const DESCRIBED = {
   title: "A film",

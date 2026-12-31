@@ -4,7 +4,7 @@ import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { SpotlightProps } from "./Spotlight.types";
+import type { SpotlightProps } from "@ValenceTv/components/Spotlight/Spotlight.types";
 
 const HEIGHT_SHARE = 0.48;
 

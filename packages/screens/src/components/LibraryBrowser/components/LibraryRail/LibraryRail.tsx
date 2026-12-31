@@ -14,7 +14,7 @@ import { NOTHING_OPEN } from "@ValenceScreens/navigation/NOTHING_OPEN";
 import { showIdOf } from "@ValenceClient/library/showIdOf";
 import { resumeFor } from "@ValenceClient/playback/resumeFor";
 import { watchedFraction } from "@ValenceContracts/schemas/WatchProgress";
-import type { LibraryRailProps } from "./LibraryRail.types";
+import type { LibraryRailProps } from "@ValenceScreens/components/LibraryBrowser/components/LibraryRail/LibraryRail.types";
 import { RESUMING } from "@ValenceClient/library/groupIntoRails";
 
 const EAGER_CARDS = 8;

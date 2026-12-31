@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { selectForcedSubtitle } from "./selectForcedSubtitle";
+import { selectForcedSubtitle } from "@ValenceCore/functions/selectForcedSubtitle";
 
 const track = (index: number, format: string, language: string | null, isForced: boolean) => ({
   index,

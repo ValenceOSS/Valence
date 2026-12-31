@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import { nameTheNextEpisode } from "@ValenceClient/playback/nameTheNextEpisode";
 import { t } from "@ValenceI18n/t";
-import type { NextEpisodeCardProps } from "./NextEpisodeCard.types";
+import type { NextEpisodeCardProps } from "@ValenceScreens/components/VideoPlayer/components/NextEpisodeCard/NextEpisodeCard.types";
 
 const ARRIVES = { duration: 0.35, ease: [0.23, 1, 0.32, 1] } as const;
 

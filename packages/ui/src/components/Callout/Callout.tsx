@@ -1,7 +1,7 @@
 import { Icon } from "@ValenceUI/Icon";
 import { Info as InfoIcon, TriangleAlert as TriangleAlertIcon } from "@keyline-icons/react/fill";
 import { cn } from "@ValenceUI/cn";
-import type { CalloutProps, CalloutTone } from "./Callout.types";
+import type { CalloutProps, CalloutTone } from "@ValenceUI/Callout.types";
 
 const TONE_CLASSES: Record<CalloutTone, string> = {
   quiet: "border-line bg-subtle text-text",

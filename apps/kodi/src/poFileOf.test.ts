@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { poFileOf } from "./poFileOf";
+import { poFileOf } from "@ValenceKodi/poFileOf";
 
 describe("poFileOf", () => {
   const numbered = new Map([

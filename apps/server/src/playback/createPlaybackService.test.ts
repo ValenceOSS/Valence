@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPlaybackService } from "./createPlaybackService";
+import { createPlaybackService } from "@ValenceServer/playback/createPlaybackService";
 import { previewRequestFor } from "@ValenceServer/library/previewRequestFor";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
@@ -8,7 +8,10 @@ import type {
   SessionSpec,
   Transcoder,
 } from "@ValenceServer/transcoder/TranscoderClient";
-import type { CreatePlaybackServiceOptions, MediaLookup } from "./createPlaybackService";
+import type {
+  CreatePlaybackServiceOptions,
+  MediaLookup,
+} from "@ValenceServer/playback/createPlaybackService";
 import type { TranscodeReuse } from "@ValenceContracts/schemas/TranscodeReuse";
 import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";
 import type { QualityStepId } from "@ValenceContracts/schemas/QualityStep";

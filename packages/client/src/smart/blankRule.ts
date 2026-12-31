@@ -1,4 +1,4 @@
-import type { RuleDraft, SmartRuleKind } from "./SmartDraft";
+import type { RuleDraft, SmartRuleKind } from "@ValenceClient/smart/SmartDraft";
 
 /**
  * A new rule of one kind, filled in with something sensible to change from.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
-import { countTitleStatuses } from "./countTitleStatuses";
+import { countTitleStatuses } from "@ValenceClient/requests/countTitleStatuses";
 
 describe("countTitleStatuses", () => {
   it("counts each status, none where there are none", () => {

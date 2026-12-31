@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceScreens/testing/aRequestItem";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RequestsList } from "./RequestsList";
+import { RequestsList } from "@ValenceScreens/components/RequestsPage/components/RequestsList/RequestsList";
 import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";
 import type * as Askable from "@ValenceClient/requests/fetchAskable";
 

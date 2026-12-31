@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { secondsOf } from "./secondsOf";
+import { secondsOf } from "@ValenceServer/playlists/import/secondsOf";
 
 describe("secondsOf", () => {
   it("reads a length in seconds or milliseconds as whole seconds", () => {

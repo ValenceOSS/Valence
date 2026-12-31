@@ -3,7 +3,7 @@ import { resolvePermissions } from "@ValenceCore/functions/resolvePermissions";
 import { DEFAULT_ROLES } from "@ValenceCore/functions/defaultRoles";
 import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
 import type { PermissionGrant, Role } from "@ValenceContracts/schemas/Permission";
-import type { PermissionService } from "./PermissionService";
+import type { PermissionService } from "@ValenceServer/auth/PermissionService";
 
 type MemoryState = {
   roles: Role[];

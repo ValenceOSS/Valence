@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSendFailure } from "./describeSendFailure";
+import { describeSendFailure } from "@ValenceServer/email/describeSendFailure";
 
 /**
  * An error the way nodemailer throws one, with its code and the server's reply on it.

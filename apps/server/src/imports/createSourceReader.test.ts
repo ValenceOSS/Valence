@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import { createSourceReader } from "./createSourceReader";
-import { readFixture } from "./readFixture";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import { createSourceReader } from "@ValenceServer/imports/createSourceReader";
+import { readFixture } from "@ValenceServer/imports/readFixture";
 
 describe("createSourceReader", () => {
   it("sends each kind of server its key the way it expects", async () => {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
 import { z } from "zod";
-import { APinBox } from "./APinBox";
+import { APinBox } from "@ValenceMobile/components/APinEntry/components/APinBoxes/components/APinBox/APinBox";
 
 const SHOWS = { at: 0, isLit: false, isWrong: false, isAccepted: false, isStill: false };
 

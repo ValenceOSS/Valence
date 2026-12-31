@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { OpenAPIHono } from "@hono/zod-openapi";
-import { countWhatIsStreamed } from "./countWhatIsStreamed";
-import { createStreamMeter } from "./createStreamMeter";
+import { countWhatIsStreamed } from "@ValenceServer/monitor/countWhatIsStreamed";
+import { createStreamMeter } from "@ValenceServer/monitor/createStreamMeter";
 
 const appWith = (meter: ReturnType<typeof createStreamMeter> | undefined) => {
   const app = new OpenAPIHono();

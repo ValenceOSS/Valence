@@ -8,7 +8,7 @@ import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
-import type { TheTopBarProps } from "./TheTopBar.types";
+import type { TheTopBarProps } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar.types";
 
 const BAR = 52;
 

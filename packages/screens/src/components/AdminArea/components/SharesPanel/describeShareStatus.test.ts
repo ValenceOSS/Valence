@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeShareStatus } from "./describeShareStatus";
+import { describeShareStatus } from "@ValenceScreens/components/AdminArea/components/SharesPanel/describeShareStatus";
 import { anAdminShare } from "@ValenceScreens/testing/anAdminShare";
 
 const NOW = Date.parse("2026-11-04T12:00:00.000Z");

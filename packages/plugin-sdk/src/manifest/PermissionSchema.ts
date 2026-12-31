@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { AccountProviderSchema } from "./AccountProviderSchema";
-import { HostnameSchema } from "./HostnameSchema";
-import { LinkHostSchema } from "./LinkHostSchema";
+import { AccountProviderSchema } from "@ValenceSDK/manifest/AccountProviderSchema";
+import { HostnameSchema } from "@ValenceSDK/manifest/HostnameSchema";
+import { LinkHostSchema } from "@ValenceSDK/manifest/LinkHostSchema";
 
 const MAX_STORAGE_BYTES = 50_000_000;
 

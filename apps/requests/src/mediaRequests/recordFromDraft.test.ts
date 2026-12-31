@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MediaRequestDraftSchema } from "@ValenceContracts/schemas/MediaRequest";
-import { recordFromDraft } from "./recordFromDraft";
+import { recordFromDraft } from "@ValenceRequests/mediaRequests/recordFromDraft";
 
 const DRAFT = {
   kind: "series" as const,

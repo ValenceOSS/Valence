@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookPageNumber } from "./bookPageNumber";
+import { bookPageNumber } from "@ValenceClient/books/bookPageNumber";
 
 describe("bookPageNumber", () => {
   it("numbers the first part from one", () => {

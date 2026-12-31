@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { metadataOf } from "./metadataOf";
+import { metadataOf } from "@ValenceKodi/metadataOf";
 
 describe("metadataOf", () => {
   it("writes one element for each language, its text escaped", () => {

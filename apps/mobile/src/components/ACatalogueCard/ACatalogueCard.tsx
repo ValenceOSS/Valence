@@ -6,7 +6,7 @@ import { describeStanding } from "@ValenceClient/requests/describeStanding";
 import { APoster } from "@ValenceMobile/components/APoster/APoster";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { pictureOnThisServer } from "@ValenceMobile/platform/pictureOnThisServer";
-import type { ACatalogueCardProps } from "./ACatalogueCard.types";
+import type { ACatalogueCardProps } from "@ValenceMobile/components/ACatalogueCard/ACatalogueCard.types";
 
 /**
  * Something from the catalogue, as a poster saying whether it is here or asked for already.

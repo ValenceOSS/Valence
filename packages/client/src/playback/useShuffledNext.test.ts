@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useShuffledNext } from "./useShuffledNext";
+import { useShuffledNext } from "@ValenceClient/playback/useShuffledNext";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episodeOf = (id: string, episodeNumber: number): MediaSummary => ({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS, RETIRED_PERMISSION_NAMES } from "@ValenceContracts/schemas/Permission";
-import { PERMISSIONS_EVERY_APP_READS } from "./PERMISSIONS_EVERY_APP_READS";
+import { PERMISSIONS_EVERY_APP_READS } from "@ValenceContracts/constants/PERMISSIONS_EVERY_APP_READS";
 
 describe("PERMISSIONS_EVERY_APP_READS", () => {
   it("names only permissions that exist or were retired", () => {

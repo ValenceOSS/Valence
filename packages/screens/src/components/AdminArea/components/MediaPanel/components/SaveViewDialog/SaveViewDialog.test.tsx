@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SaveViewDialog } from "./SaveViewDialog";
+import { SaveViewDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/SaveViewDialog/SaveViewDialog";
 
 describe("SaveViewDialog", () => {
   it("saves under the name typed, and not with none", async () => {

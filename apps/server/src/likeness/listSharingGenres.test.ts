@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { hidden, library, mediaItem, series } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { listSharingGenres } from "./listSharingGenres";
+import { listSharingGenres } from "@ValenceServer/likeness/listSharingGenres";
 
 const STARTING_POSTGRES_MS = 60_000;
 

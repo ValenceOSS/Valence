@@ -4,14 +4,15 @@ import { library, mediaItem, series, titleEdit } from "#dialect/Schema";
 import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
 import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";
 import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
 import { findDuplicates } from "@ValenceServer/health/findDuplicates";
 import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
-import { listedTitlesOf } from "./listedTitlesOf";
-import { pageOfTitles } from "./pageOfTitles";
-import { titlesAsked } from "./titlesAsked";
+import { listedTitlesOf } from "@ValenceServer/metadata/listedTitlesOf";
+import { pageOfTitles } from "@ValenceServer/metadata/pageOfTitles";
+import { titlesAsked } from "@ValenceServer/metadata/titlesAsked";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type {
@@ -24,7 +25,7 @@ import type {
   TitleValueField,
   TitleValues,
 } from "@ValenceContracts/schemas/TitleList";
-import type { ListedFile, ListedTitle } from "./listedTitlesOf";
+import type { ListedFile, ListedTitle } from "@ValenceServer/metadata/listedTitlesOf";
 
 type TitleListDependencies = {
   certificationRegion?: () => Promise<string>;
@@ -106,6 +107,7 @@ const createTitleListService = (
         tags: mediaItem.tags,
         certifications: mediaItem.certifications,
         subtitleStreams: mediaItem.subtitleStreams,
+        excludedAt: mediaItem.excludedAt,
         catalogueEpisodeId: mediaItem.catalogueEpisodeId,
         seriesKey: series.key,
         episodeTotal: series.episodeTotal,
@@ -117,7 +119,7 @@ const createTitleListService = (
         and(
           isNull(mediaItem.extraKind),
           eq(library.isStreamed, false),
-          isStillThere(),
+          isFileThere(),
           libraryId === undefined
             ? inArray(library.kind, WATCHED_KINDS)
             : eq(mediaItem.libraryId, libraryId),
@@ -135,8 +137,10 @@ const createTitleListService = (
         catalogueEpisodeId,
         seriesKey,
         episodeTotal,
+        excludedAt,
         ...row
       }) => ({
+        isExcluded: excludedAt !== null,
         summary: summaryOfRow(row, artworkAddressOf),
         path,
         sizeBytes: row.sizeBytes,
@@ -349,13 +353,14 @@ const createTitleListService = (
         parentId: mediaItem.parentId,
         versionLabel: mediaItem.versionLabel,
         path: mediaItem.path,
+        excludedAt: mediaItem.excludedAt,
       })
       .from(mediaItem)
       .where(
         and(
           eq(mediaItem.libraryId, file.libraryId),
           isNull(mediaItem.extraKind),
-          isStillThere(),
+          isFileThere(),
           file.seriesTitle === null
             ? or(eq(mediaItem.id, root), eq(mediaItem.parentId, root))
             : seriesOf === null
@@ -373,11 +378,15 @@ const createTitleListService = (
       return null;
     }
 
-    const files: MediaSummary[] = rows.map(({ path: _path, ...row }) =>
+    const files: MediaSummary[] = rows.map(({ path: _path, excludedAt: _excludedAt, ...row }) =>
       summaryOfRow(row, artworkAddressOf),
     );
 
-    return { files, paths: Object.fromEntries(rows.map((row) => [row.id, row.path])) };
+    return {
+      files,
+      paths: Object.fromEntries(rows.map((row) => [row.id, row.path])),
+      excludedIds: rows.flatMap((row) => (row.excludedAt === null ? [] : [row.id])),
+    };
   };
 
   /**
@@ -400,7 +409,7 @@ const createTitleListService = (
       .where(
         and(
           isNull(mediaItem.extraKind),
-          isStillThere(),
+          isFileThere(),
           libraryId === undefined ? undefined : eq(mediaItem.libraryId, libraryId),
         ),
       );

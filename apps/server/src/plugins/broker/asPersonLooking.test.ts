@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asPersonLooking } from "./asPersonLooking";
+import { asPersonLooking } from "@ValenceServer/plugins/broker/asPersonLooking";
 
 const PERSON = { accountId: "a1", profileId: "p1" };
 

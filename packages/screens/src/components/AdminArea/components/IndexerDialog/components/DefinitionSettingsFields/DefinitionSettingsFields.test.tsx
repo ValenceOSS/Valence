@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { DefinitionSettingsFields } from "./DefinitionSettingsFields";
+import { DefinitionSettingsFields } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/DefinitionSettingsFields";
 import type { IndexerDefinitionSetting } from "@ValenceContracts/schemas/IndexerDefinition";
 
 const SETTINGS: IndexerDefinitionSetting[] = [

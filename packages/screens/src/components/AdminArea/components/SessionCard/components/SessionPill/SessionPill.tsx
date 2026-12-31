@@ -1,6 +1,6 @@
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { SessionPillProps } from "./SessionPill.types";
+import type { SessionPillProps } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionPill/SessionPill.types";
 
 /**
  * A word set on a session's artwork in a frosted pill, such as whether it is playing or how it is

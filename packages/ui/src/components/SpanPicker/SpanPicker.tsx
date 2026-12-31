@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
-import { SpanStrip } from "./components/SpanStrip/SpanStrip";
+import { SpanStrip } from "@ValenceUI/SpanStrip";
 import { cn } from "@ValenceUI/cn";
-import type { ChosenSpan, SpanPickerProps } from "./SpanPicker.types";
+import type { ChosenSpan, SpanPickerProps } from "@ValenceUI/SpanPicker.types";
 
 const TICKS = 6;
 

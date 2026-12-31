@@ -1,5 +1,5 @@
 import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
-import type { AskableBookTileProps } from "./AskableBookTile.types";
+import type { AskableBookTileProps } from "@ValenceScreens/components/RequestsPage/components/AskableBookTile/AskableBookTile.types";
 
 /**
  * One book that can be asked for, drawn as a poster card: who wrote it and when, where it stands with

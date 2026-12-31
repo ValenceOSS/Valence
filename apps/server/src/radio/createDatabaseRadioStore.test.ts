@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabaseRadioStore } from "./createDatabaseRadioStore";
+import { createDatabaseRadioStore } from "@ValenceServer/radio/createDatabaseRadioStore";
 import type { RadioStation } from "@ValenceContracts/schemas/RadioStation";
 
 const STARTING_POSTGRES_MS = 60_000;

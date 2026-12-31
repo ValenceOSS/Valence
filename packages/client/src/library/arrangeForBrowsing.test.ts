@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arrangeForBrowsing } from "./arrangeForBrowsing";
+import { arrangeForBrowsing } from "@ValenceClient/library/arrangeForBrowsing";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const aFilm = (over: Partial<MediaSummary>): MediaSummary => ({

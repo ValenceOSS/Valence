@@ -2,9 +2,12 @@ import { createServer, request } from "node:http";
 import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { text } from "node:stream/consumers";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { openPinnedRequest } from "./openPinnedRequest";
-import type { OpenPinnedRequestOptions, PinnedAnswer } from "./openPinnedRequest";
-import { PinnedRequestRefusal } from "./PinnedRequestRefusal";
+import { openPinnedRequest } from "@ValenceCore/network/openPinnedRequest";
+import type {
+  OpenPinnedRequestOptions,
+  PinnedAnswer,
+} from "@ValenceCore/network/openPinnedRequest";
+import { PinnedRequestRefusal } from "@ValenceCore/network/PinnedRequestRefusal";
 
 type Handler = (asked: IncomingMessage, answer: ServerResponse) => void;
 

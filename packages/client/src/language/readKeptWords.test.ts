@@ -5,8 +5,8 @@ import {
   installPlatform,
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
-import { KEPT_WORDS_KEY } from "./KEPT_WORDS_KEY";
-import { readKeptWords } from "./readKeptWords";
+import { KEPT_WORDS_KEY } from "@ValenceClient/language/KEPT_WORDS_KEY";
+import { readKeptWords } from "@ValenceClient/language/readKeptWords";
 
 beforeEach(() => {
   installPlatform(aStillPlatform());

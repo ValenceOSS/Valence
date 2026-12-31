@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withoutEditions } from "./withoutEditions";
+import { withoutEditions } from "@ValenceRequests/mediaRequests/withoutEditions";
 
 describe("withoutEditions", () => {
   it("takes off every edition bracketed on the end", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { slopesOf } from "./slopesOf";
+import { slopesOf } from "@ValenceLabs/graphs/components/Chart/slopesOf";
 
 describe("slopesOf", () => {
   it("runs straight through two points", () => {

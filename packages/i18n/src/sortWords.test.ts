@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sortWords } from "./sortWords";
+import { sortWords } from "@ValenceI18n/sortWords";
 
 describe("sortWords", () => {
   it("puts the words in key order", () => {

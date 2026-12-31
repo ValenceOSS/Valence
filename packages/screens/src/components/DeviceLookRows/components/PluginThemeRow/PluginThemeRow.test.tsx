@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginThemeRow } from "./PluginThemeRow";
+import { PluginThemeRow } from "@ValenceScreens/components/DeviceLookRows/components/PluginThemeRow/PluginThemeRow";
 
 const fetchPluginContributions = vi.hoisted(() => vi.fn());
 

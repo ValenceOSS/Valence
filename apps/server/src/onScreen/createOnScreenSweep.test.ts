@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
-import { createOnScreenSweep } from "./createOnScreenSweep";
+import { createOnScreenSweep } from "@ValenceServer/onScreen/createOnScreenSweep";
 
 const aTitle = (overrides = {}) => ({
   path: "/films/one.mkv",

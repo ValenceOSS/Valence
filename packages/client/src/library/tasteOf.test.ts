@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tasteOf } from "./tasteOf";
+import { tasteOf } from "@ValenceClient/library/tasteOf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const media = (id: string, genres: string[] | null): MediaSummary => ({

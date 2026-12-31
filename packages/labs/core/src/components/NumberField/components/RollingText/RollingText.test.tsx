@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { RollingText } from "./RollingText";
+import { RollingText } from "@ValenceLabs/core/components/NumberField/components/RollingText/RollingText";
 
 describe("RollingText", () => {
   it("rolls up to a larger number and down to a smaller one", () => {

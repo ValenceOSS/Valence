@@ -1,7 +1,7 @@
 import { act } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useJoinTheRequest } from "./useJoinTheRequest";
+import { useJoinTheRequest } from "@ValenceClient/requests/useJoinTheRequest";
 
 const joinMediaRequest = vi.hoisted(() => vi.fn());
 

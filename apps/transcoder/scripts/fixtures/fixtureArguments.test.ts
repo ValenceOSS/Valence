@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { fixtureArguments, keyframeInterval, pixelFormat } from "./fixtureArguments";
-import { FIXTURES } from "./fixtureMatrix";
-import type { Fixture } from "./fixtureMatrix";
+import {
+  fixtureArguments,
+  keyframeInterval,
+  pixelFormat,
+} from "@ValenceTranscoder/fixtures/fixtureArguments";
+import { FIXTURES } from "@ValenceTranscoder/fixtures/fixtureMatrix";
+import type { Fixture } from "@ValenceTranscoder/fixtures/fixtureMatrix";
 
 const named = (name: string): Fixture => {
   const found = FIXTURES.find((fixture) => fixture.name === name);

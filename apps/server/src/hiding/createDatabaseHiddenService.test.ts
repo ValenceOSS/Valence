@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { library, mediaItem, series } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createDatabaseHiddenService } from "./createDatabaseHiddenService";
+import { createDatabaseHiddenService } from "@ValenceServer/hiding/createDatabaseHiddenService";
 
 const STARTING_POSTGRES_MS = 60_000;
 

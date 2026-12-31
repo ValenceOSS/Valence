@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldsIn } from "./fieldsIn";
+import { fieldsIn } from "@ValenceServer/books/matching/fieldsIn";
 
 describe("fieldsIn", () => {
   it("reads the fields kept, leaving out any it does not know", () => {

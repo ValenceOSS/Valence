@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react-native";
-import { useTapsOnThePicture } from "./useTapsOnThePicture";
+import { useTapsOnThePicture } from "@ValenceMobile/components/Watching/useTapsOnThePicture";
 
 beforeEach(() => {
   jest.useFakeTimers();

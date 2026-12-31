@@ -5,7 +5,7 @@ import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { describeAudioCodec } from "@ValenceClient/library/describeAudioCodec";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { bitrateOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/bitrateOf";
-import type { TrackFactsProps } from "./TrackFacts.types";
+import type { TrackFactsProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/components/TrackFacts/TrackFacts.types";
 import { t } from "@ValenceI18n/t";
 
 /**

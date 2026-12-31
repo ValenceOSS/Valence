@@ -9,7 +9,7 @@ import { FileGlyph } from "@ValenceLabs/core/components/FileManager/components/F
 import { TruncatedText } from "@ValenceLabs/core/components/TruncatedText/TruncatedText";
 import type { FileEntry } from "@ValenceLabs/core/components/FileManager/FileManager.types";
 import type { FileEntryProps } from "@ValenceLabs/core/components/FileManager/FileView.types";
-import type { FileColumnsProps } from "./FileColumns.types";
+import type { FileColumnsProps } from "@ValenceLabs/core/components/FileManager/components/FileColumns/FileColumns.types";
 
 const COLUMN = "flex w-60 shrink-0 flex-col gap-px overflow-y-auto border-e border-border p-1.5";
 

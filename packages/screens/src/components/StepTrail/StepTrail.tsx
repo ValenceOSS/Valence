@@ -6,10 +6,14 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { settleTween } from "@ValenceScreens/components/StepTrail/settleTween";
-import { StepTrailLines } from "./components/StepTrailLines/StepTrailLines";
-import { StepTrailMark } from "./components/StepTrailMark/StepTrailMark";
-import { StepTrailWords } from "./components/StepTrailWords/StepTrailWords";
-import type { StepTrailAside, StepTrailProps, StepTrailStep } from "./StepTrail.types";
+import { StepTrailLines } from "@ValenceScreens/components/StepTrail/components/StepTrailLines/StepTrailLines";
+import { StepTrailMark } from "@ValenceScreens/components/StepTrail/components/StepTrailMark/StepTrailMark";
+import { StepTrailWords } from "@ValenceScreens/components/StepTrail/components/StepTrailWords/StepTrailWords";
+import type {
+  StepTrailAside,
+  StepTrailProps,
+  StepTrailStep,
+} from "@ValenceScreens/components/StepTrail/StepTrail.types";
 import { t } from "@ValenceI18n/t";
 
 const SHOWN_AT_FIRST = 6;

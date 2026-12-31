@@ -2,7 +2,7 @@ import { act, fireEvent, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ArtistDiscography } from "./ArtistDiscography";
+import { ArtistDiscography } from "@ValenceScreens/components/MusicPage/components/ArtistView/components/ArtistDiscography/ArtistDiscography";
 import type { DiscographyRelease } from "@ValenceContracts/schemas/ArtistDiscography";
 
 vi.mock("@ValenceClient/requests/useMayRequestMusic", () => ({ useMayRequestMusic: () => true }));

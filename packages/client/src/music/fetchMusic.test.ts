@@ -12,7 +12,7 @@ import {
   searchMusic,
   setArtistFollowed,
   trackStreamUrl,
-} from "./fetchMusic";
+} from "@ValenceClient/music/fetchMusic";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 

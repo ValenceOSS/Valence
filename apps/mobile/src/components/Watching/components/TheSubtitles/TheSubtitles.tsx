@@ -11,7 +11,7 @@ import { theCueAt } from "@ValenceMobile/components/Watching/theCueAt";
 import { whereASignGoes } from "@ValenceMobile/components/Watching/whereASignGoes";
 import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 import type { CaptionTextStyle } from "@ValenceNative/playback/captionTextStyle";
-import type { TheSubtitlesProps } from "./TheSubtitles.types";
+import type { TheSubtitlesProps } from "@ValenceMobile/components/Watching/components/TheSubtitles/TheSubtitles.types";
 
 const READS_AT = 19;
 

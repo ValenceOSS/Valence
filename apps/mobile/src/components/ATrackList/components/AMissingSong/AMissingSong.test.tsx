@@ -2,7 +2,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
 import { fireEvent, render } from "@testing-library/react-native";
-import { AMissingSong } from "./AMissingSong";
+import { AMissingSong } from "@ValenceMobile/components/ATrackList/components/AMissingSong/AMissingSong";
 
 const mockPicture = jest.fn<null, [string]>(() => null);
 

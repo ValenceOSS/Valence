@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { aLibraryToImportInto } from "./aLibraryToImportInto";
-import { aSourceToImport } from "./aSourceToImport";
-import { planImport } from "./planImport";
-import { someImportServices } from "./someImportServices";
-import type { ImportServices } from "./ImportServices";
+import { aLibraryToImportInto } from "@ValenceServer/imports/aLibraryToImportInto";
+import { aSourceToImport } from "@ValenceServer/imports/aSourceToImport";
+import { planImport } from "@ValenceServer/imports/planImport";
+import { someImportServices } from "@ValenceServer/imports/someImportServices";
+import type { ImportServices } from "@ValenceServer/imports/ImportServices";
 
 const MAPPINGS = [
   { from: "/data/tv", to: "/media/tv" },

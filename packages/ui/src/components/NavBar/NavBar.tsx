@@ -12,8 +12,8 @@ import { cn } from "@ValenceUI/cn";
 import { useFitWidth } from "@ValenceUI/useFitWidth";
 import { menuGroupsOf } from "@ValenceUI/menuGroupsOf";
 import { letterArrival, openSpring, popArrival } from "@ValenceUI/animations/reveal";
-import { useOpenAction } from "./useOpenAction";
-import type { NavBarProps } from "./NavBar.types";
+import { useOpenAction } from "@ValenceUI/useOpenAction";
+import type { NavBarProps } from "@ValenceUI/NavBar.types";
 import { t } from "@ValenceI18n/t";
 
 const TOOL_STEP = 0.05;

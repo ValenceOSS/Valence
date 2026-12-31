@@ -1,5 +1,5 @@
 import type { TitleSubjectKind } from "@ValenceContracts/schemas/TitleEdit";
-import type { SubjectKeys } from "./subjectKeysOf";
+import type { SubjectKeys } from "@ValenceServer/metadata/subjectKeysOf";
 
 type KeyMove = { from: string; to: string; kind: TitleSubjectKind };
 

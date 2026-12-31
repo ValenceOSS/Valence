@@ -1,6 +1,6 @@
-import { renditionFor } from "./renditionFor";
+import { renditionFor } from "@ValenceServer/music/renditionFor";
 import type { ListeningSession, MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
-import type { TrackFile } from "./MusicService";
+import type { TrackFile } from "@ValenceServer/music/MusicService";
 
 /**
  * What an operator is told about a device playing music: the song, where it has got to, and how it

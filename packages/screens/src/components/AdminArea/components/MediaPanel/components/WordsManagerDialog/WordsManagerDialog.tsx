@@ -21,8 +21,8 @@ import { editTitlesInParts } from "@ValenceClient/admin/editTitlesInParts";
 import { fetchTitleKeys } from "@ValenceClient/admin/fetchTitleKeys";
 import { undoTitlesInParts } from "@ValenceClient/admin/undoTitlesInParts";
 import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
-import { WordRow } from "./components/WordRow/WordRow";
-import type { WordsManagerDialogProps } from "./WordsManagerDialog.types";
+import { WordRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/WordsManagerDialog/components/WordRow/WordRow";
+import type { WordsManagerDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/WordsManagerDialog/WordsManagerDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const KINDS = [

@@ -1,7 +1,7 @@
 import { ChevronDown as ChevronDownIcon } from "@keyline-icons/react/fill";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
-import type { PanelCardMenuProps } from "./PanelCardMenu.types";
+import type { PanelCardMenuProps } from "@ValenceScreens/components/PanelCardMenu/PanelCardMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

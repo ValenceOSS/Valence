@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfSession } from "./nameOfSession";
+import { nameOfSession } from "@ValenceScreens/admin/nameOfSession";
 
 describe("nameOfSession", () => {
   it("calls a viewer by their own name", () => {

@@ -5,7 +5,7 @@ import { cn } from "@ValenceUI/cn";
 import { Kbd } from "@ValenceUI/Kbd";
 import { usePortalContainer } from "@ValenceUI/usePortalContainer";
 import { windowBarHeight } from "@ValenceUI/windowBarHeight";
-import type { TooltipProps } from "./Tooltip.types";
+import type { TooltipProps } from "@ValenceUI/Tooltip.types";
 
 const COLLISION_PADDING = 8;
 

@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useSheetDrag } from "./useSheetDrag";
+import { useSheetDrag } from "@ValenceUI/useSheetDrag";
 
 const pointer = (clientY: number, timeStamp: number) => ({
   clientY,

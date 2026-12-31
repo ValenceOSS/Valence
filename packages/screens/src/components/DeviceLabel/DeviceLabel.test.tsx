@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DeviceIdentitySchema } from "@ValenceContracts/schemas/DeviceIdentity";
-import { DeviceLabel } from "./DeviceLabel";
+import { DeviceLabel } from "@ValenceScreens/components/DeviceLabel/DeviceLabel";
 
 const AN_IPHONE = DeviceIdentitySchema.parse({
   app: "phone",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { overlayMatchedChapters } from "./overlayMatchedChapters";
+import { overlayMatchedChapters } from "@ValenceServer/books/matching/overlayMatchedChapters";
 
 const chapter = (title: string, startSeconds: number, endSeconds: number) => ({
   title,

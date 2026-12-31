@@ -1,6 +1,6 @@
 import { cn } from "@ValenceUI/cn";
-import type { IconProps, IconTone } from "./Icon.types";
-import { SIDEWAYS_GLYPHS } from "./SIDEWAYS_GLYPHS";
+import type { IconProps, IconTone } from "@ValenceUI/Icon.types";
+import { SIDEWAYS_GLYPHS } from "@ValenceUI/SIDEWAYS_GLYPHS";
 
 const TONES: Readonly<Record<IconTone, string>> = {
   inherit: "",

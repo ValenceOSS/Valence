@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Likeness, TitleKind } from "./Likeness";
-import { indexLikeness } from "./indexLikeness";
-import { rankLikeness } from "./rankLikeness";
+import type { Likeness, TitleKind } from "@ValenceServer/likeness/Likeness";
+import { indexLikeness } from "@ValenceServer/likeness/indexLikeness";
+import { rankLikeness } from "@ValenceServer/likeness/rankLikeness";
 
 const NOTHING_ALIKE: Likeness = {
   genres: [],

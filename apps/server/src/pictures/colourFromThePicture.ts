@@ -1,6 +1,6 @@
 import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { colourOfAKeptFace } from "./colourOfAKeptFace";
+import { colourOfAKeptFace } from "@ValenceServer/pictures/colourOfAKeptFace";
 
 const FACES_COLOURED_AT_ONCE = 4;
 

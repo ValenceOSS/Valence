@@ -4,7 +4,7 @@ import { z } from "zod";
 import type { MoodBackgroundProps } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 import { setHomeLights } from "@ValenceScreens/library/homeLights";
 import { setMusicLights } from "@ValenceScreens/music/musicLights";
-import { ShellMood } from "./ShellMood";
+import { ShellMood } from "@ValenceScreens/components/ValenceShell/components/ShellMood/ShellMood";
 
 const HOME = [{ color: "rgb(90 60 140)", at: "20% 30%" }];
 

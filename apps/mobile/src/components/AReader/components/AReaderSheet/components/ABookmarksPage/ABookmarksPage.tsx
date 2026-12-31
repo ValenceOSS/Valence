@@ -27,7 +27,7 @@ import {
 } from "@expo/ui/swift-ui/modifiers";
 import { StyleSheet, View } from "react-native";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
-import type { ABookmarksPageProps } from "./ABookmarksPage.types";
+import type { ABookmarksPageProps } from "@ValenceMobile/components/AReader/components/AReaderSheet/components/ABookmarksPage/ABookmarksPage.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

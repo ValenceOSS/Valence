@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { AddLibrariesStep } from "./AddLibrariesStep";
+import { AddLibrariesStep } from "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep";
 import type * as FetchLibrary from "@ValenceClient/library/fetchLibrary";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { AddLibraryDialogProps } from "@ValenceScreens/components/AddLibraryDialog/AddLibraryDialog.types";

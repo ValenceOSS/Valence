@@ -13,7 +13,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { useAskAboutAnAlbum } from "@ValenceMobile/music/useAskAboutAnAlbum";
 import type { AlbumOrder } from "@ValenceClient/music/fetchMusic";
-import type { TheAlbumsProps } from "./TheAlbums.types";
+import type { TheAlbumsProps } from "@ValenceMobile/components/TheAlbums/TheAlbums.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

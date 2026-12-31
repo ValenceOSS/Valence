@@ -46,26 +46,26 @@ import { ApproveRequestDialog } from "@ValenceScreens/components/AdminArea/compo
 import { RefuseRequestDialog } from "@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseRequestDialog";
 import { RequestBlocklistTab } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestBlocklistTab/RequestBlocklistTab";
 import { RequestHistoryTab } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestHistoryTab/RequestHistoryTab";
-import { InteractiveSearchDialog } from "./components/InteractiveSearchDialog/InteractiveSearchDialog";
-import { ItemList } from "./components/ItemList/ItemList";
-import { AskerStrip } from "./components/AskerStrip/AskerStrip";
-import { TrackTable } from "./components/TrackTable/TrackTable";
+import { InteractiveSearchDialog } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/InteractiveSearchDialog/InteractiveSearchDialog";
+import { ItemList } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/ItemList/ItemList";
+import { AskerStrip } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/AskerStrip/AskerStrip";
+import { TrackTable } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TrackTable/TrackTable";
 import { FolderLink } from "@ValenceScreens/components/FolderLink/FolderLink";
 import { folderOf } from "@ValenceCore/functions/folderOf";
-import { RemoveTitleDialog } from "./components/RemoveTitleDialog/RemoveTitleDialog";
+import { RemoveTitleDialog } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RemoveTitleDialog/RemoveTitleDialog";
 import { SeasonList } from "@ValenceScreens/components/AdminArea/components/SeasonList/SeasonList";
-import { StopDownloadDialog } from "./components/StopDownloadDialog/StopDownloadDialog";
-import { TitleDetails } from "./components/TitleDetails/TitleDetails";
-import { TitleHero } from "./components/TitleHero/TitleHero";
-import { TitleProgress } from "./components/TitleProgress/TitleProgress";
-import { ProfileAskCard } from "./components/ProfileAskCard/ProfileAskCard";
-import { NarrationAskCard } from "./components/NarrationAskCard/NarrationAskCard";
-import { SeriesBookList } from "./components/SeriesBookList/SeriesBookList";
-import { BookFormats } from "./components/BookFormats/BookFormats";
-import { AnimeQuestionCard } from "./components/AnimeQuestionCard/AnimeQuestionCard";
-import { AnimeSettingsCard } from "./components/AnimeSettingsCard/AnimeSettingsCard";
-import { IndexerChoiceCard } from "./components/IndexerChoiceCard/IndexerChoiceCard";
-import { HandedToNote } from "./components/HandedToNote/HandedToNote";
+import { StopDownloadDialog } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/StopDownloadDialog/StopDownloadDialog";
+import { TitleDetails } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TitleDetails/TitleDetails";
+import { TitleHero } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TitleHero/TitleHero";
+import { TitleProgress } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TitleProgress/TitleProgress";
+import { ProfileAskCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/ProfileAskCard/ProfileAskCard";
+import { NarrationAskCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/NarrationAskCard/NarrationAskCard";
+import { SeriesBookList } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/SeriesBookList/SeriesBookList";
+import { BookFormats } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/BookFormats/BookFormats";
+import { AnimeQuestionCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/AnimeQuestionCard/AnimeQuestionCard";
+import { AnimeSettingsCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/AnimeSettingsCard/AnimeSettingsCard";
+import { IndexerChoiceCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/IndexerChoiceCard/IndexerChoiceCard";
+import { HandedToNote } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/HandedToNote/HandedToNote";
 import { askOfEntry } from "@ValenceClient/requests/askOfEntry";
 import type { Refusal } from "@ValenceClient/admin/readRefusal";
 import type { RequestDownload } from "@ValenceClient/requests/downloadsOfRequest";
@@ -79,8 +79,8 @@ import type {
   MenuGroup,
   MenuChoice,
 } from "@ValenceScreens/components/GroupedMenu/GroupedMenu.types";
-import type { TitleFact } from "./components/TitleDetails/TitleDetails.types";
-import type { TitlePageProps } from "./TitlePage.types";
+import type { TitleFact } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TitleDetails/TitleDetails.types";
+import type { TitlePageProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/TitlePage.types";
 import { t } from "@ValenceI18n/t";
 
 const ON_ITS_WAY_EVERY_MS = 5000;

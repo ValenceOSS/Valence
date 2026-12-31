@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { linkingQueries } from "@ValenceClient/query/linkingQueries";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
-import type { Askable } from "./whoCanBeAsked";
+import type { Askable } from "@ValenceClient/party/whoCanBeAsked";
 
 /**
  * Everybody who could be asked along to a watch party: the household here, and then the people

@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useWatchParty } from "./useWatchParty";
+import { useWatchParty } from "@ValenceClient/party/useWatchParty";
 import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
 import type {
   PartyMember,

@@ -3,10 +3,10 @@ import { Minus, Plus } from "@keyline-icons/react";
 import { useMemo, useState } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { RollingText } from "@ValenceLabs/core/components/NumberField/components/RollingText/RollingText";
-import type { NumberFieldProps } from "./NumberField.types";
-import "./number-field.css";
+import type { NumberFieldProps } from "@ValenceLabs/core/components/NumberField/NumberField.types";
+import "@ValenceLabs/core/components/NumberField/number-field.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { rollStyles } from "./rollStyles";
+import { rollStyles } from "@ValenceLabs/core/components/NumberField/rollStyles";
 
 /** A number set a step at a time between a least and a most: minus and plus on either side, the value between them rolling to its new digits, optionally written as something else such as a duration, with a ring of how far along it is and ready values beneath. */
 const NumberField = ({
@@ -65,7 +65,7 @@ const NumberField = ({
         }}
       >
         <BaseNumberField.Group
-          className="flex items-center gap-2 rounded-[999px] bg-wash p-1.5 [corner-shape:round] has-[.v-num-input:focus-visible]:[box-shadow:0_0_0_2px_var(--color-ring)]"
+          className="flex items-center gap-2 rounded-[999px] bg-field p-1.5 [corner-shape:round] has-[.v-num-input:focus-visible]:[box-shadow:0_0_0_2px_var(--color-ring)]"
           aria-label={label}
         >
           <BaseNumberField.Decrement

@@ -3,7 +3,7 @@ import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HeldFiles } from "@ValenceLabs/core/testing/HeldFiles";
-import { FileInput } from "./FileInput";
+import { FileInput } from "@ValenceLabs/core/components/FileInput/FileInput";
 
 const poster = new File(["poster"], "poster.png", { type: "image/png" });
 const notes = new File(["notes"], "notes.txt", { type: "text/plain" });

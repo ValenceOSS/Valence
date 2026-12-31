@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { WayInMark } from "./WayInMark";
+import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
 
 describe("WayInMark", () => {
   it("draws Valence’s mark for a server that goes by Valence", () => {

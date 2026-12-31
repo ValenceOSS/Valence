@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { BookText } from "./BookText";
+import { BookText } from "@ValenceScreens/components/BookText/BookText";
 
 /**
  * Draws a part of a book.

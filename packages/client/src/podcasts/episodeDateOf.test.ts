@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { episodeDateOf } from "./episodeDateOf";
+import { episodeDateOf } from "@ValenceClient/podcasts/episodeDateOf";
 
 describe("episodeDateOf", () => {
   it("writes the day an episode came out, and nothing where its feed does not say", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { relayMonitor } from "./relayMonitor";
+import { relayMonitor } from "@ValenceServer/realtime/relayMonitor";
 import type { TranscoderSocket } from "@ValenceServer/transcoder/TranscoderClient";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 

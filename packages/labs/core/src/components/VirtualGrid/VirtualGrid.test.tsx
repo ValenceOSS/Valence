@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { VirtualGrid } from "./VirtualGrid";
+import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
 
 describe("VirtualGrid", () => {
   it("draws the things it is asked for, under the label it is given", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { measureSurface } from "./measureSurface";
+import { measureSurface } from "@ValenceSDK/surface/measureSurface";
 
 describe("measureSurface", () => {
   it("counts nothing for an empty surface", () => {

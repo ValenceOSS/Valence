@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pinFirst } from "./pinFirst";
+import { pinFirst } from "@ValenceScreens/admin/pinFirst";
 
 const ROWS = [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }];
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { StillAnimation } from "@ValenceLabs/core/testing/StillAnimation";
-import { resetContent } from "./resetContent";
+import { resetContent } from "@ValenceLabs/core/animations/resetContent";
 
 describe("resetContent", () => {
   it("stops what the items were doing", () => {

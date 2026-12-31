@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { TheSungLines } from "./TheSungLines";
+import { TheSungLines } from "@ValenceMobile/components/TheMusicPlayer/components/TheLyrics/components/TheSungLines/TheSungLines";
 
 describe("TheSungLines", () => {
   it("lists words that are not timed without offering to play from them", async () => {

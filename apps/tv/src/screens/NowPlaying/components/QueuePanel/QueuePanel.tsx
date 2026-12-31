@@ -2,7 +2,7 @@ import { FlatList, StyleSheet, Text } from "react-native";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { TrackRow } from "@ValenceTv/components/TrackRow/TrackRow";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { QueuePanelProps } from "./QueuePanel.types";
+import type { QueuePanelProps } from "@ValenceTv/screens/NowPlaying/components/QueuePanel/QueuePanel.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

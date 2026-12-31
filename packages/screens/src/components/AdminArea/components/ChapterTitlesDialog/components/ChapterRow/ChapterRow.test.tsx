@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ChapterRow } from "./ChapterRow";
-import type { ChapterRowProps } from "./ChapterRow.types";
+import { ChapterRow } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/components/ChapterRow/ChapterRow";
+import type { ChapterRowProps } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/components/ChapterRow/ChapterRow.types";
 
 const draw = (props: Partial<ChapterRowProps> = {}) => {
   const onChange = vi.fn();

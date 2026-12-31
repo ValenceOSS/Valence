@@ -52,7 +52,7 @@ import { TooltipGroup } from "@ValenceLabs/core/components/TooltipGroup/TooltipG
 import { PROFILE } from "@ValenceLabsSite/pages/media/PROFILE";
 import { filmOf } from "@ValenceLabsSite/pages/media/filmOf";
 import "@ValenceLabs/screens/media/media.css";
-import "./media-lab.css";
+import "@ValenceLabsSite/pages/media-lab.css";
 import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 
 const VARIANTS: readonly ButtonVariant[] = [

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { FirstPassword } from "./FirstPassword";
+import { FirstPassword } from "@ValenceScreens/components/FirstPassword/FirstPassword";
 
 const hasAPassword = vi.hoisted(() => vi.fn<() => Promise<boolean>>());
 const giveFirstPassword = vi.hoisted(() =>

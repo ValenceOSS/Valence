@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createWorkLock } from "./createWorkLock";
+import { createWorkLock } from "@ValenceServer/jobs/createWorkLock";
 /**
  * A piece of work that does not finish until it is told to.
  */

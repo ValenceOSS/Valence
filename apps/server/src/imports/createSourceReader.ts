@@ -1,12 +1,12 @@
 /* oxlint-disable valence/no-hard-coded-strings -- product names, which are never translated */
 import type { MediaImportKind } from "@ValenceContracts/schemas/MediaImport";
-import { createMediaBrowserReader } from "./createMediaBrowserReader";
-import { createPlexReader } from "./createPlexReader";
-import { createPlexTvCaller } from "./createPlexTvCaller";
-import { createSourceCaller } from "./createSourceCaller";
-import { plexHeadersOf } from "./plexHeadersOf";
-import type { SourceFetch } from "./createSourceCaller";
-import type { SourceReader } from "./SourceReader";
+import { createMediaBrowserReader } from "@ValenceServer/imports/createMediaBrowserReader";
+import { createPlexReader } from "@ValenceServer/imports/createPlexReader";
+import { createPlexTvCaller } from "@ValenceServer/imports/createPlexTvCaller";
+import { createSourceCaller } from "@ValenceServer/imports/createSourceCaller";
+import { plexHeadersOf } from "@ValenceServer/imports/plexHeadersOf";
+import type { SourceFetch } from "@ValenceServer/imports/createSourceCaller";
+import type { SourceReader } from "@ValenceServer/imports/SourceReader";
 
 type SourceAddress = {
   kind: MediaImportKind;

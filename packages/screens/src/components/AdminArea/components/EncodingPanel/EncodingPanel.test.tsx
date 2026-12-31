@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { waitForArrivals } from "@ValenceScreens/testing/waitForArrivals";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { EncodingPanel } from "./EncodingPanel";
+import { EncodingPanel } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/EncodingPanel";
 import type { Reencode, ReencodeState } from "@ValenceContracts/schemas/Reencode";
 
 const at = (id: string, state: ReencodeState, overrides: Partial<Reencode> = {}): Reencode => ({

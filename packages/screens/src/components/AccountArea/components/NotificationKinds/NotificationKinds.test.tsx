@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NOTIFICATION_EVENTS } from "@ValenceContracts/schemas/Notification";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import type * as Notifications from "@ValenceClient/notifications/fetchNotifications";
-import { NotificationKinds } from "./NotificationKinds";
+import { NotificationKinds } from "@ValenceScreens/components/AccountArea/components/NotificationKinds/NotificationKinds";
 
 const { settingsMock, chooseMock, mayRequestMock, isOwnerMock } = vi.hoisted(() => ({
   settingsMock: vi.fn(),

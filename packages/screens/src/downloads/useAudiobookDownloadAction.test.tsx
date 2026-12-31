@@ -10,7 +10,7 @@ import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles"
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { fetchEveryFileOf } from "@ValenceClient/testing/fetchEveryFileOf";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
-import { useAudiobookDownloadAction } from "./useAudiobookDownloadAction";
+import { useAudiobookDownloadAction } from "@ValenceScreens/downloads/useAudiobookDownloadAction";
 
 const DETAIL = anAudiobook();
 

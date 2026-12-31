@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { LOCALES } from "./LOCALES";
-import { problemsWithEnglish } from "./problemsWithEnglish";
-import { readWords } from "./readWords";
+import { LOCALES } from "@ValenceI18n/LOCALES";
+import { problemsWithEnglish } from "@ValenceI18n/problemsWithEnglish";
+import { readWords } from "@ValenceI18n/readWords";
 
 describe("the English strings", () => {
   it("have a note for every key, and no key or text written twice, in key order", () => {

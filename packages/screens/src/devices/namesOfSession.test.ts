@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
-import { namesOfSession } from "./namesOfSession";
+import { namesOfSession } from "@ValenceScreens/devices/namesOfSession";
 
 const A_SESSION: ActiveSession = {
   clientId: "tab-1",

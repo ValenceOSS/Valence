@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { FramedPicture } from "./FramedPicture";
+import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/FramedPicture";
 
 const loaded = (picture: HTMLImageElement, width: number, height: number) => {
   Object.defineProperty(picture, "naturalWidth", { configurable: true, value: width });

@@ -1,4 +1,4 @@
-import { UPLOAD_PICTURE } from "./UPLOAD_PICTURE";
+import { UPLOAD_PICTURE } from "@ValenceServer/library/UPLOAD_PICTURE";
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 
 /**

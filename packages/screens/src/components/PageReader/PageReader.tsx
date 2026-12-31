@@ -26,7 +26,7 @@ import { ScrollingPages } from "@ValenceScreens/components/ScrollingPages/Scroll
 import { ReaderContents } from "@ValenceScreens/components/ReaderContents/ReaderContents";
 import { SlidersHorizontal as SlidersHorizontalIcon } from "@keyline-icons/react";
 import { SlidersHorizontal as SlidersHorizontalFilledIcon } from "@keyline-icons/react/fill";
-import type { PageReaderProps } from "./PageReader.types";
+import type { PageReaderProps } from "@ValenceScreens/components/PageReader/PageReader.types";
 import { t } from "@ValenceI18n/t";
 
 const FIT_CLASSES = {

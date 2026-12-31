@@ -7,7 +7,7 @@ import { useId, useRef, useState, type PointerEvent } from "react";
 import { TooltipAt } from "@ValenceLabs/core/components/TooltipAt/TooltipAt";
 import { monotoneArea } from "@ValenceLabs/graphs/components/Chart/monotoneArea";
 import { monotoneLine } from "@ValenceLabs/graphs/components/Chart/monotoneLine";
-import type { TrendChartProps } from "./TrendChart.types";
+import type { TrendChartProps } from "@ValenceLabs/graphs/components/TrendChart/TrendChart.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { chartStyles } from "@ValenceLabs/graphs/components/Chart/chartStyles";
 import { chartAxisStyles } from "@ValenceLabs/graphs/components/Chart/chartAxisStyles";

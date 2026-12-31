@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aLibraryAt } from "@ValenceServer/files/aLibraryAt";
-import { withoutHostFolders } from "./withoutHostFolders";
+import { withoutHostFolders } from "@ValenceServer/library/withoutHostFolders";
 
 describe("withoutHostFolders", () => {
   it("drops where a library is on the machine, and keeps what a client shows of it", () => {

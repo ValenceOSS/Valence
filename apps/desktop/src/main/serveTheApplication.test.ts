@@ -26,7 +26,7 @@ const {
   serveTheApplication,
   underThePolicy,
   worthCarrying,
-} = await import("./serveTheApplication");
+} = await import("@ValenceDesktop/main/serveTheApplication");
 
 const SERVER = "http://localhost:8420";
 

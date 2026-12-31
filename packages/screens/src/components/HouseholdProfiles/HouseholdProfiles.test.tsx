@@ -12,7 +12,7 @@ import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { t } from "@ValenceI18n/t";
-import { HouseholdProfiles } from "./HouseholdProfiles";
+import { HouseholdProfiles } from "@ValenceScreens/components/HouseholdProfiles/HouseholdProfiles";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 

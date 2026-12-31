@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { DialogHeadlinePartProps } from "./DialogHeadlinePart.types";
+import type { DialogHeadlinePartProps } from "@ValenceScreens/components/DialogHeadlinePart/DialogHeadlinePart.types";
 
 /**
  * One part of a dialog's headline, rising into place in its turn, or only fading for somebody who

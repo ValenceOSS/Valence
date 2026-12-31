@@ -5,7 +5,10 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { MusicLibrary, isSameView } from "./MusicLibrary";
+import {
+  MusicLibrary,
+  isSameView,
+} from "@ValenceScreens/components/MusicPage/components/MusicLibrary/MusicLibrary";
 
 const held = vi.hoisted(() => ({ hasSmart: false, isKids: false }));
 

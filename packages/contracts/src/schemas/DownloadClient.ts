@@ -1,11 +1,14 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import { t } from "@ValenceI18n/t";
-import { ProblemCodeFieldSchema } from "./ProblemCode";
-import { ReleaseProtocolSchema } from "./Indexer";
-import { ClientGiveUpRulesDraftSchema, ClientGiveUpRulesSchema } from "./GiveUpRules";
-import type { ReleaseProtocol } from "./Indexer";
-import type { LibraryKind } from "./Library";
+import { ProblemCodeFieldSchema } from "@ValenceContracts/schemas/ProblemCode";
+import { ReleaseProtocolSchema } from "@ValenceContracts/schemas/Indexer";
+import {
+  ClientGiveUpRulesDraftSchema,
+  ClientGiveUpRulesSchema,
+} from "@ValenceContracts/schemas/GiveUpRules";
+import type { ReleaseProtocol } from "@ValenceContracts/schemas/Indexer";
+import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 const BUILT_IN_CLIENT_KINDS = [
   "qbittorrent",

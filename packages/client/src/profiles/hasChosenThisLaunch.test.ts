@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { CHOSEN_THIS_LAUNCH } from "./CHOSEN_THIS_LAUNCH";
-import { hasChosenThisLaunch } from "./hasChosenThisLaunch";
-import { launchStore } from "./launchStore";
+import { CHOSEN_THIS_LAUNCH } from "@ValenceClient/profiles/CHOSEN_THIS_LAUNCH";
+import { hasChosenThisLaunch } from "@ValenceClient/profiles/hasChosenThisLaunch";
+import { launchStore } from "@ValenceClient/profiles/launchStore";
 
 beforeEach(() => {
   installPlatform(aFakePlatform({ thisLaunch: aFakePlatform().store }));

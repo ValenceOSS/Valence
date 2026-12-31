@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ReencodeReview } from "./ReencodeReview";
+import { ReencodeReview } from "@ValenceScreens/components/ReencodeReview/ReencodeReview";
 import type { Reencode } from "@ValenceContracts/schemas/Reencode";
 
 const waiting: Reencode = {

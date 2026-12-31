@@ -3,7 +3,7 @@ import { PlaylistImportSourceSchema } from "@ValenceContracts/schemas/PlaylistIm
 import { upsert } from "@ValenceDatabase/upsert";
 import { playlistImport } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { PlaylistImportStore } from "./PlaylistImportStore";
+import type { PlaylistImportStore } from "@ValenceServer/playlists/import/PlaylistImportStore";
 
 /**
  * Where each playlist kept in step with a catalogue, ListenBrainz or Last.fm came from, and when it was last

@@ -5,7 +5,7 @@ import { DialogContent } from "@ValenceLabs/core/components/DialogContent/Dialog
 import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
 import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
-import type { RemoveDownloadDialogProps } from "./RemoveDownloadDialog.types";
+import type { RemoveDownloadDialogProps } from "@ValenceScreens/components/AdminArea/components/RemoveDownloadDialog/RemoveDownloadDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
-import { openDatabase } from "./openDatabase";
+import { openDatabase } from "@ValenceMetrics/db/openDatabase";
 
 /**
  * Brings the database up to date with every migration shipped beside the app, as it starts.

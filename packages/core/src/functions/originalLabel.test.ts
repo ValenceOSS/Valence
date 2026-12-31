@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { originalLabel } from "./originalLabel";
+import { originalLabel } from "@ValenceCore/functions/originalLabel";
 
 describe("originalLabel", () => {
   it("names the resolution of a film cropped wider than the screen", () => {

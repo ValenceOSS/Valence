@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_JOB_TRIGGERS, JOB_DEFINITIONS, jobDefinitionsFor } from "./jobDefinitions";
+import {
+  DEFAULT_JOB_TRIGGERS,
+  JOB_DEFINITIONS,
+  jobDefinitionsFor,
+} from "@ValenceServer/jobs/jobDefinitions";
 
 describe("jobDefinitionsFor", () => {
   it("offers every job when requesting is on", () => {

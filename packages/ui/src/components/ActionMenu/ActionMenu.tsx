@@ -11,9 +11,9 @@ import { MenuItemFace } from "@ValenceUI/MenuItemFace";
 import { HoverHighlight } from "@ValenceUI/HoverHighlight";
 import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
 import { usePortalContainer } from "@ValenceUI/usePortalContainer";
-import { separateDestructive } from "./separateDestructive";
-import { MenuTiles } from "./components/MenuTiles/MenuTiles";
-import type { ActionMenuProps, ActionMenuSize } from "./ActionMenu.types";
+import { separateDestructive } from "@ValenceUI/separateDestructive";
+import { MenuTiles } from "@ValenceUI/MenuTiles";
+import type { ActionMenuProps, ActionMenuSize } from "@ValenceUI/ActionMenu.types";
 
 const TRIGGER_SIZES: Record<ActionMenuSize, string> = {
   sm: "size-7",

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPartyRegistry } from "./createPartyRegistry";
+import { createPartyRegistry } from "@ValenceServer/parties/createPartyRegistry";
 
 const someone = (connectionId: string, name: string) => ({
   connectionId,

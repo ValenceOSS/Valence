@@ -3,8 +3,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Notification } from "@ValenceContracts/schemas/Notification";
-import { NotificationList } from "./NotificationList";
-import type { NotificationListProps } from "./NotificationList.types";
+import { NotificationList } from "@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList";
+import type { NotificationListProps } from "@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList.types";
 
 const aNotification = (overrides: Partial<Notification> = {}): Notification => ({
   id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",

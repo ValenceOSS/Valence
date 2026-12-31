@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { HOME_FEATURES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES";
-import { FeatureStage } from "./FeatureStage";
+import { FeatureStage } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/FeatureStage";
 
 const [library, next] = HOME_FEATURES;
 

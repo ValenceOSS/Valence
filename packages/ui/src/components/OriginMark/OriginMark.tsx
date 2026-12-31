@@ -1,6 +1,6 @@
 import { Tooltip } from "@ValenceUI/Tooltip";
 import { cn } from "@ValenceUI/cn";
-import type { OriginMarkProps } from "./OriginMark.types";
+import type { OriginMarkProps } from "@ValenceUI/OriginMark.types";
 
 /**
  * Which other server something comes from, drawn as that server's picture, or its initial in its

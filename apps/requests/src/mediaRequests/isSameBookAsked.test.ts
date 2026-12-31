@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSameBookAsked } from "./isSameBookAsked";
+import { isSameBookAsked } from "@ValenceRequests/mediaRequests/isSameBookAsked";
 
 describe("isSameBookAsked", () => {
   it("takes the same Open Library work for the same book", () => {

@@ -20,7 +20,7 @@ import { AccountPane } from "@ValenceTv/screens/Account/components/AccountPane/A
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { StatisticsPageProps } from "./StatisticsPage.types";
+import type { StatisticsPageProps } from "@ValenceTv/screens/Account/components/StatisticsPage/StatisticsPage.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

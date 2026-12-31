@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { WordReveal } from "./WordReveal";
+import { WordReveal } from "@ValenceLabs/core/components/WordReveal/WordReveal";
 
 describe("WordReveal", () => {
   it("is hidden from screen readers, since the word is said elsewhere", () => {

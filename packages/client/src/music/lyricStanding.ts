@@ -1,4 +1,4 @@
-import type { LyricStanding } from "./lyricStanding.types";
+import type { LyricStanding } from "@ValenceClient/music/lyricStanding.types";
 
 const BLUR_PER_LINE = 1.4;
 

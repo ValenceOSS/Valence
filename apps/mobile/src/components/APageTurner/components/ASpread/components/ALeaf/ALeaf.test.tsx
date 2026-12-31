@@ -1,6 +1,6 @@
 import { act, render } from "@testing-library/react-native";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
-import { ALeaf } from "./ALeaf";
+import { ALeaf } from "@ValenceMobile/components/APageTurner/components/ASpread/components/ALeaf/ALeaf";
 
 jest.mock("@ValenceMobile/components/ARemotePicture/ARemotePicture", () => ({
   ARemotePicture: jest.fn(() => null),

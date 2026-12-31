@@ -1,7 +1,7 @@
 import { cn } from "@ValenceUI/cn";
 import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
-import { RATING_PICTURES } from "./RATING_PICTURES";
-import type { AgeRatingProps } from "./AgeRating.types";
+import { RATING_PICTURES } from "@ValenceUI/RATING_PICTURES";
+import type { AgeRatingProps } from "@ValenceUI/AgeRating.types";
 
 const SIZES = {
   sm: "h-6",

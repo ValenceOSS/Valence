@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { mediaItem, viewerProfile } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { indexLikeness } from "./indexLikeness";
-import type { Likeness, TitleKind } from "./Likeness";
-import { readSeasonalFilms } from "./readSeasonalFilms";
+import { indexLikeness } from "@ValenceServer/likeness/indexLikeness";
+import type { Likeness, TitleKind } from "@ValenceServer/likeness/Likeness";
+import { readSeasonalFilms } from "@ValenceServer/likeness/readSeasonalFilms";
 import { OCCASION_KEYWORDS } from "@ValenceServer/library/OCCASION_KEYWORDS";
 
 const STARTING_POSTGRES_MS = 60_000;

@@ -1,8 +1,8 @@
 import { cn } from "@ValenceUI/cn";
-import { buttonStyles } from "./buttonStyles";
+import { buttonStyles } from "@ValenceUI/Button/buttonStyles";
 import { Spinner } from "@ValenceUI/Spinner";
 import { Tooltip } from "@ValenceUI/Tooltip";
-import type { ButtonProps } from "./Button.types";
+import type { ButtonProps } from "@ValenceUI/Button.types";
 import { t } from "@ValenceI18n/t";
 
 /**

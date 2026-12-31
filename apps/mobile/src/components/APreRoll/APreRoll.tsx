@@ -9,7 +9,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
 import { turnThisPhoneSideways } from "@ValenceMobile/platform/turnThisPhoneSideways";
 import type { VideoSource } from "expo-video";
-import type { APreRollProps } from "./APreRoll.types";
+import type { APreRollProps } from "@ValenceMobile/components/APreRoll/APreRoll.types";
 import { t } from "@ValenceI18n/t";
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;
@@ -27,9 +27,10 @@ const styles = StyleSheet.create({
  * delay a title, never stop it.
  *
  * @param address - Where the clip is on the server.
+ * @param isSkippable - Whether this viewer may skip it.
  * @param onDone - Told once the title should start.
  */
-const APreRoll = ({ address, onDone }: APreRollProps) => {
+const APreRoll = ({ address, isSkippable = true, onDone }: APreRollProps) => {
   const room = useSafeAreaInsets();
   const [source, setSource] = useState<VideoSource | null>(null);
   const player = useVideoPlayer(source, (ready) => {
@@ -86,19 +87,21 @@ const APreRoll = ({ address, onDone }: APreRollProps) => {
         contentFit="contain"
       />
 
-      <View
-        style={[
-          styles.skip,
-          {
-            bottom: Math.max(room.bottom, PLAYER_LOOK.edge),
-            right: Math.max(room.right, PLAYER_LOOK.edge),
-          },
-        ]}
-      >
-        <Button tone="ghost" onPress={onDone}>
-          {t("common.skip")}
-        </Button>
-      </View>
+      {isSkippable ? (
+        <View
+          style={[
+            styles.skip,
+            {
+              bottom: Math.max(room.bottom, PLAYER_LOOK.edge),
+              right: Math.max(room.right, PLAYER_LOOK.edge),
+            },
+          ]}
+        >
+          <Button tone="ghost" onPress={onDone}>
+            {t("common.skip")}
+          </Button>
+        </View>
+      ) : null}
     </View>
   );
 };

@@ -1,4 +1,4 @@
-import { switchProfile } from "./switchProfile";
+import { switchProfile } from "@ValenceClient/profiles/switchProfile";
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { createElement } from "react";
@@ -11,10 +11,10 @@ import { controlDevice, readControlledDevice } from "@ValenceClient/video/contro
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { hasChosenThisLaunch } from "./hasChosenThisLaunch";
-import { noteChosenThisLaunch } from "./noteChosenThisLaunch";
-import { profileLetGo } from "./profileLetGo";
-import { useProfileChoice } from "./useProfileChoice";
+import { hasChosenThisLaunch } from "@ValenceClient/profiles/hasChosenThisLaunch";
+import { noteChosenThisLaunch } from "@ValenceClient/profiles/noteChosenThisLaunch";
+import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
+import { useProfileChoice } from "@ValenceClient/profiles/useProfileChoice";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 type ProfileList = {

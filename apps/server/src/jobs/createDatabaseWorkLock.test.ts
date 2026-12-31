@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createDatabaseWorkLock } from "./createDatabaseWorkLock";
-import type { LockSession, LockSessions } from "./createDatabaseWorkLock";
+import { createDatabaseWorkLock } from "@ValenceServer/jobs/createDatabaseWorkLock";
+import type { LockSession, LockSessions } from "@ValenceServer/jobs/createDatabaseWorkLock";
 
 type FakeDatabase = {
   sessions: LockSessions;

@@ -8,7 +8,10 @@ import { theColours } from "@ValenceMobile/theme/theColours";
 import { APaletteLayer } from "@ValenceMobile/components/AMoodBackground/components/APaletteLayer/APaletteLayer";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
-import type { ALight, AMoodBackgroundProps } from "./AMoodBackground.types";
+import type {
+  ALight,
+  AMoodBackgroundProps,
+} from "@ValenceMobile/components/AMoodBackground/AMoodBackground.types";
 
 const CHANGES_OVER = 1200;
 

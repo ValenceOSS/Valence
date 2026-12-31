@@ -1,4 +1,4 @@
-import { APP_CLIENT_PREFIX } from "./APP_CLIENT_PREFIX";
+import { APP_CLIENT_PREFIX } from "@ValenceServer/music/apps/APP_CLIENT_PREFIX";
 
 /**
  * Whether a device is an app outside Valence, shown while it plays, which can't be controlled and

@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { WebhooksPanel } from "./WebhooksPanel";
+import { WebhooksPanel } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/WebhooksPanel";
 import type { CreatedWebhook } from "@ValenceClient/admin/fetchWebhooks";
 import { aWebhook } from "@ValenceScreens/testing/aWebhook";
 

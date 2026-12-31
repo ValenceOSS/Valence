@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { HouseholdFace } from "./HouseholdFace";
+import { HouseholdFace } from "@ValenceScreens/components/HouseholdFace/HouseholdFace";
 import type { Household } from "@ValenceContracts/schemas/Household";
 
 const HOUSEHOLD: Household = {

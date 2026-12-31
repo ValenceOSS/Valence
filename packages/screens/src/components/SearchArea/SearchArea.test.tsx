@@ -3,11 +3,11 @@ import { screen, waitFor } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { SearchArea } from "./SearchArea";
+import { SearchArea } from "@ValenceScreens/components/SearchArea/SearchArea";
 import { readsWhole } from "@ValenceScreens/testing/readsWhole";
 import type { LibraryFacets, MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { Book } from "@ValenceContracts/schemas/Book";
-import type { SearchAreaProps } from "./SearchArea.types";
+import type { SearchAreaProps } from "@ValenceScreens/components/SearchArea/SearchArea.types";
 
 type Page = { items: MediaSummary[]; total: number };
 type Options = {

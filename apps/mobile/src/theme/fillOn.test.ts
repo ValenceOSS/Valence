@@ -1,4 +1,4 @@
-import { fillOn } from "./fillOn";
+import { fillOn } from "@ValenceMobile/theme/fillOn";
 
 describe("fillOn", () => {
   it("lightens what sits on near black", () => {

@@ -7,7 +7,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { APlayOnSheetProps } from "./APlayOnSheet.types";
+import type { APlayOnSheetProps } from "@ValenceMobile/components/APlayOnSheet/APlayOnSheet.types";
 import { t } from "@ValenceI18n/t";
 import { playOnTelevision } from "@ValenceMobile/playback/playOnTelevision";
 

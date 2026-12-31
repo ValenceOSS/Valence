@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { draftOfSongRules } from "./draftOfSongRules";
+import { draftOfSongRules } from "@ValenceClient/smart/draftOfSongRules";
 
 describe("draftOfSongRules", () => {
   it("starts a new playlist as fifty shuffled songs", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseLyrics } from "./parseLyrics";
+import { parseLyrics } from "@ValenceServer/music/parseLyrics";
 
 describe("parseLyrics", () => {
   it("reads each stamped line at its time", () => {

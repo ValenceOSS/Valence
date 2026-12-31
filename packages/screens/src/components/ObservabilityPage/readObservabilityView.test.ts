@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readObservabilityView } from "./readObservabilityView";
+import { readObservabilityView } from "@ValenceScreens/components/ObservabilityPage/readObservabilityView";
 
 describe("readObservabilityView", () => {
   it.each(["logs", "jobs", "health", "run"] as const)(

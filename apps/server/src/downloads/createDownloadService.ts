@@ -1,3 +1,4 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { t } from "@ValenceI18n/t";
@@ -17,13 +18,17 @@ import { sourcesOf } from "@ValenceCore/functions/sourcesOf";
 import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
 import { DownloadQualitySchema, DownloadStateSchema } from "@ValenceContracts/schemas/Download";
 import { downloadHolding, mediaItem, preparedDownload, viewerProfile } from "#dialect/Schema";
-import { theEpisodesAskedFor } from "./theEpisodesAskedFor";
+import { theEpisodesAskedFor } from "@ValenceServer/downloads/theEpisodesAskedFor";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 import type { Download, DownloadQuality, Holding } from "@ValenceContracts/schemas/Download";
-import type { DownloadOffer, DownloadService, FollowedDownload } from "./DownloadService";
-import type { MediaForDownload } from "./MediaForDownload";
+import type {
+  DownloadOffer,
+  DownloadService,
+  FollowedDownload,
+} from "@ValenceServer/downloads/DownloadService";
+import type { MediaForDownload } from "@ValenceServer/downloads/MediaForDownload";
 
 const DOWNLOAD_NAME = "download.mp4";
 
@@ -710,7 +715,7 @@ const createDownloadService = ({
       const [stillHere] = await db
         .select({ id: mediaItem.id })
         .from(mediaItem)
-        .where(eq(mediaItem.id, mediaId))
+        .where(and(eq(mediaItem.id, mediaId), isNotExcluded()))
         .limit(1);
 
       if (stillHere === undefined) {

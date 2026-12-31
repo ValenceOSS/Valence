@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { seasonsOfTitle } from "./seasonsOfTitle";
+import { seasonsOfTitle } from "@ValenceClient/requests/seasonsOfTitle";
 import type { TitleFile } from "@ValenceContracts/schemas/AdminCatalogue";
 
 /**

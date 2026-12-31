@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildMixes } from "./buildMixes";
+import { buildMixes } from "@ValenceServer/music/mixes/buildMixes";
 import type { CatalogueSong } from "@ValenceServer/music/MusicService";
 
 const DAY_MS = 86_400_000;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SonarrSeriesSchema } from "./SonarrSeriesSchema";
+import { SonarrSeriesSchema } from "@ValenceRequests/arrApps/schemas/SonarrSeriesSchema";
 
 describe("SonarrSeriesSchema", () => {
   it("reads a series from a lookup, which has no id yet", () => {

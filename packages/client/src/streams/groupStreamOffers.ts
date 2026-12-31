@@ -1,7 +1,7 @@
 import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
 import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
 import { t } from "@ValenceI18n/t";
-import { isLowerQuality } from "./isLowerQuality";
+import { isLowerQuality } from "@ValenceClient/streams/isLowerQuality";
 
 const GROUPS = ["2160p", "1080p", "720p", "other", "lower"] as const;
 

@@ -1,7 +1,7 @@
 import { Text } from "react-native";
 import { render } from "@testing-library/react-native";
 import { pickFromAMenu } from "@ValenceMobile/testing/pickFromAMenu";
-import { AMenu } from "./AMenu";
+import { AMenu } from "@ValenceMobile/components/AMenu/AMenu";
 
 const items = (onHide = jest.fn()) => [
   {

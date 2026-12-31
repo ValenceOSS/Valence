@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AuthPicture } from "./AuthPicture";
+import { AuthPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/AuthVignette/components/AuthPicture/AuthPicture";
 
 describe("AuthPicture", () => {
   it("shows the code as it is typed", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TestAnswerSchema } from "./TestAnswerSchema";
+import { TestAnswerSchema } from "@ValenceSDK/downloadClients/TestAnswerSchema";
 
 describe("TestAnswerSchema", () => {
   it("reads a version and a note, either of which may be left out", () => {

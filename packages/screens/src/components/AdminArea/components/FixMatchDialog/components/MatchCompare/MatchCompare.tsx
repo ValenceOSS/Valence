@@ -12,7 +12,7 @@ import { labelOfField } from "@ValenceScreens/components/AdminArea/components/Me
 import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { MatchPreview } from "@ValenceContracts/schemas/TitleEdit";
-import type { MatchCompareProps } from "./MatchCompare.types";
+import type { MatchCompareProps } from "@ValenceScreens/components/AdminArea/components/FixMatchDialog/components/MatchCompare/MatchCompare.types";
 import { t } from "@ValenceI18n/t";
 
 type Row = MatchPreview["rows"][number];

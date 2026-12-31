@@ -4,7 +4,10 @@ import { lazyNamed } from "@ValenceLanding/lazyNamed";
 import type { Preloadable } from "@ValenceLanding/lazyNamed";
 import { cn } from "@ValenceUI/cn";
 import { IsometricStage } from "@ValenceLanding/components/IsometricStage/IsometricStage";
-import type { FeatureVisualKind, FeatureVisualProps } from "./FeatureVisual.types";
+import type {
+  FeatureVisualKind,
+  FeatureVisualProps,
+} from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual.types";
 
 const DevicesVignette = lazyNamed(
   () =>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seerrServerOf } from "./seerrServerOf";
+import { seerrServerOf } from "@ValenceScreens/components/AdminArea/components/SeerrCard/seerrServerOf";
 
 describe("seerrServerOf", () => {
   it("splits the address into what the dialog asks for", () => {

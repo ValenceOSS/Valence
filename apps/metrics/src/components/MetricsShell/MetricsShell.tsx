@@ -5,7 +5,7 @@ import { SiteFooter } from "@ValenceUI/SiteFooter";
 import { SiteNav } from "@ValenceUI/SiteNav";
 import { SiteStart } from "@ValenceUI/SiteStart";
 import { MetricsLink } from "@ValenceMetrics/components/MetricsLink/MetricsLink";
-import type { MetricsShellProps } from "./MetricsShell.types";
+import type { MetricsShellProps } from "@ValenceMetrics/components/MetricsShell/MetricsShell.types";
 
 /**
  * What every page of the statistics site sits in: the bar every Valence site carries, clear over

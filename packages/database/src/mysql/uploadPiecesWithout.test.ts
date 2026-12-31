@@ -1,9 +1,9 @@
 import { eq, sql } from "drizzle-orm";
 import { json, mysqlTable, varchar } from "drizzle-orm/mysql-core";
 import { beforeAll, describe, expect, it } from "vitest";
-import { aPlayground } from "./aPlayground";
-import { uploadPiecesWithout } from "./uploadPiecesWithout";
-import type { AnyDatabase } from "./AnyDatabase";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { uploadPiecesWithout } from "@ValenceDatabase/mysql/uploadPiecesWithout";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 const PIECES = mysqlTable("pieces", {
   id: varchar("id", { length: 64 }).primaryKey(),

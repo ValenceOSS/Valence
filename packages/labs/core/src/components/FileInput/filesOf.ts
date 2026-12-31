@@ -1,4 +1,8 @@
-import type { Dropped, DroppedEntry, DroppedReader } from "./FileInput.types";
+import type {
+  Dropped,
+  DroppedEntry,
+  DroppedReader,
+} from "@ValenceLabs/core/components/FileInput/FileInput.types";
 
 /**
  * Reads one batch from a folder reader, giving an empty batch if it fails.

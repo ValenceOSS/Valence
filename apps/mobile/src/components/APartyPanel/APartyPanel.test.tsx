@@ -6,7 +6,7 @@ import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aWatchPartyStateWith } from "@ValenceClient/testing/aWatchPartyStateWith";
 import { Share } from "react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { APartyPanel } from "./APartyPanel";
+import { APartyPanel } from "@ValenceMobile/components/APartyPanel/APartyPanel";
 
 const HOSTING = aWatchParty({
   isHeld: true,

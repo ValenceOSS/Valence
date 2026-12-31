@@ -6,7 +6,7 @@ import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ServerCardProps } from "./ServerCard.types";
+import type { ServerCardProps } from "@ValenceTv/screens/ChooseServer/components/ServerCard/ServerCard.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seerrServerAddressOf } from "./seerrServerAddressOf";
+import { seerrServerAddressOf } from "@ValenceRequests/arrImport/seerrServerAddressOf";
 
 const A_SERVER = {
   id: 0,

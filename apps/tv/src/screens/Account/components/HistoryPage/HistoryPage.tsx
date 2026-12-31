@@ -9,7 +9,7 @@ import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { HistoryPageProps } from "./HistoryPage.types";
+import type { HistoryPageProps } from "@ValenceTv/screens/Account/components/HistoryPage/HistoryPage.types";
 import { t } from "@ValenceI18n/t";
 
 /**

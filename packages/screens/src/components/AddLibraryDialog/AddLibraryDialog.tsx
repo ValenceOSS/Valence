@@ -17,10 +17,10 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { SELECTABLE_LIBRARY_KINDS } from "@ValenceContracts/schemas/Library";
-import { LIBRARY_PRESETS } from "./LIBRARY_PRESETS";
+import { LIBRARY_PRESETS } from "@ValenceScreens/components/AddLibraryDialog/LIBRARY_PRESETS";
 import { createLibrary } from "@ValenceClient/library/fetchLibrary";
-import { AddLibraryFormSchema } from "./AddLibraryFormSchema";
-import { CUSTOM_PRESET } from "./CUSTOM_PRESET";
+import { AddLibraryFormSchema } from "@ValenceScreens/components/AddLibraryDialog/AddLibraryFormSchema";
+import { CUSTOM_PRESET } from "@ValenceScreens/components/AddLibraryDialog/CUSTOM_PRESET";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
 import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
@@ -28,7 +28,7 @@ import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
 import { ChosenChoice } from "@ValenceScreens/components/ChosenChoice/ChosenChoice";
 import type { z } from "zod";
 import type { IconGlyph } from "@ValenceLabs/core/components/Icon/Icon.types";
-import type { AddLibraryDialogProps } from "./AddLibraryDialog.types";
+import type { AddLibraryDialogProps } from "@ValenceScreens/components/AddLibraryDialog/AddLibraryDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const INITIAL: z.input<typeof AddLibraryFormSchema> = {

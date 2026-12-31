@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { STEP, positionBetween } from "./positionBetween";
+import { STEP, positionBetween } from "@ValenceServer/playlists/positionBetween";
 
 describe("positionBetween", () => {
   it("starts an empty playlist a step in", () => {

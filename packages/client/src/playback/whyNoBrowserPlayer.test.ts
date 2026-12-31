@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whyNoBrowserPlayer } from "./whyNoBrowserPlayer";
+import { whyNoBrowserPlayer } from "@ValenceClient/playback/whyNoBrowserPlayer";
 
 const EVERYTHING = {
   isSecureContext: true,

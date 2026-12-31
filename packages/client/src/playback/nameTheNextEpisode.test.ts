@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameTheNextEpisode } from "./nameTheNextEpisode";
+import { nameTheNextEpisode } from "@ValenceClient/playback/nameTheNextEpisode";
 
 describe("nameTheNextEpisode", () => {
   it("names an episode by its place and its title", () => {

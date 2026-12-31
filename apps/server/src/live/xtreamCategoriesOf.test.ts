@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xtreamCategoriesOf } from "./xtreamCategoriesOf";
+import { xtreamCategoriesOf } from "@ValenceServer/live/xtreamCategoriesOf";
 
 const stream = (id: string, categoryId: string | null, isAdult = false) => ({
   id,

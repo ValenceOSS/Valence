@@ -7,7 +7,7 @@ import { PreRollClip } from "@ValenceTv/components/PreRollClip/PreRollClip";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { Player } from "@ValenceTv/screens/Player/Player";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PlayingTogetherProps } from "./PlayingTogether.types";
+import type { PlayingTogetherProps } from "@ValenceTv/screens/SignedIn/components/PlayingTogether/PlayingTogether.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
@@ -67,11 +67,14 @@ const PlayingTogether = ({
   });
   const preRoll = usePreRoll(
     mediaId,
-    rest.carriedOn === 0 &&
-      beginning.kind !== "wait" &&
+    beginning.kind !== "wait" &&
       beginning.atSeconds === 0 &&
       invitedTo === null &&
-      partyMediaId === null,
+      partyMediaId === null
+      ? rest.carriedOn === 0
+        ? "start"
+        : "between"
+      : null,
   );
   const leaveTheParty = () => {
     if (invitedTo !== null || watchParty.party?.kind === "watch") {
@@ -103,7 +106,14 @@ const PlayingTogether = ({
   }
 
   if (preRoll.kind === "clip") {
-    return <PreRollClip address={preRoll.address} onDone={preRoll.onDone} />;
+    return (
+      <PreRollClip
+        key={preRoll.address}
+        address={preRoll.address}
+        isSkippable={preRoll.isSkippable}
+        onDone={preRoll.onDone}
+      />
+    );
   }
 
   return (

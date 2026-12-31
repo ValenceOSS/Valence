@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cueAt, parseWebVtt, secondsOf } from "./parseWebVtt";
+import { cueAt, parseWebVtt, secondsOf } from "@ValenceClient/playback/parseWebVtt";
 
 const A_FILE = `WEBVTT
 

@@ -17,7 +17,7 @@ import type { RequestsVpn } from "@ValenceContracts/schemas/Requests";
 import { createIndexerService } from "@ValenceRequests/indexers/createIndexerService";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
 import type { IndexerRecord } from "@ValenceRequests/indexers/IndexerRecord";
-import { createApp } from "./App";
+import { createApp } from "@ValenceRequests/App";
 import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
 import {
   IndexerCatalogueSchema,

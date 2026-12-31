@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { ApiKey } from "@ValenceContracts/schemas/ApiKey";
-import { ApiKeyList } from "./ApiKeyList";
-import type { ApiKeyListProps } from "./ApiKeyList.types";
+import { ApiKeyList } from "@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList";
+import type { ApiKeyListProps } from "@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList.types";
 
 const HOME_ASSISTANT: ApiKey = {
   id: "key-1",

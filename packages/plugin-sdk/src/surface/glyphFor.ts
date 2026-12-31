@@ -1,6 +1,6 @@
-import { ICON_GLYPHS } from "./ICON_GLYPHS";
-import type { IconGlyphName } from "./ICON_GLYPHS";
-import type { IconName } from "./IconNameSchema";
+import { ICON_GLYPHS } from "@ValenceSDK/surface/ICON_GLYPHS";
+import type { IconGlyphName } from "@ValenceSDK/surface/ICON_GLYPHS";
+import type { IconName } from "@ValenceSDK/surface/IconNameSchema";
 
 /**
  * The Keyline icon a plugin's icon name is drawn as, taken from whichever of Keyline's sets a

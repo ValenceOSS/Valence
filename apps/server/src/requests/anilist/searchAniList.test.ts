@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { searchAniList } from "./searchAniList";
+import { searchAniList } from "@ValenceServer/requests/anilist/searchAniList";
 import type { QueryWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const media = (id: number, extra: Record<string, string | number | object | null> = {}) => ({

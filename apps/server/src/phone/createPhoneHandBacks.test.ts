@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPhoneHandBacks } from "./createPhoneHandBacks";
+import { createPhoneHandBacks } from "@ValenceServer/phone/createPhoneHandBacks";
 
 const A_MINUTE = 60 * 1000;
 

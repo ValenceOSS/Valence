@@ -1,7 +1,7 @@
-import { mediaTypeOf } from "./mediaTypeOf";
+import { mediaTypeOf } from "@ValenceServer/live/mediaTypeOf";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { headersFor } from "./headersFor";
-import { FINAL_ADDRESS } from "./FINAL_ADDRESS";
+import { headersFor } from "@ValenceServer/live/headersFor";
+import { FINAL_ADDRESS } from "@ValenceServer/live/FINAL_ADDRESS";
 
 const LINKS_LAST_MS = 6 * 60 * 60 * 1000;
 

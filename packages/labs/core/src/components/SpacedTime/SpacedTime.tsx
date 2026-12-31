@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { SpacedTimeProps } from "./SpacedTime.types";
+import type { SpacedTimeProps } from "@ValenceLabs/core/components/SpacedTime/SpacedTime.types";
 
 /**
  * A length of time such as 3:43:52, in figures of one width, with a little room either side of each

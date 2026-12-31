@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { quotedForMusicBrainz } from "./quotedForMusicBrainz";
+import { quotedForMusicBrainz } from "@ValenceServer/music/web/quotedForMusicBrainz";
 
 describe("quotedForMusicBrainz", () => {
   it("quotes a name, escaping the quotation marks and backslashes in it", () => {

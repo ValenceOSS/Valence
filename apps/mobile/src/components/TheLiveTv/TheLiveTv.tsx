@@ -31,7 +31,7 @@ import type { LiveChannel, LiveProgramme, LiveRecording } from "@ValenceContract
 import { useKeepLiveChannel } from "@ValenceClient/live/useKeepLiveChannel";
 import { useLiveWindow } from "@ValenceClient/live/useLiveWindow";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
-import type { TheLiveTvProps } from "./TheLiveTv.types";
+import type { TheLiveTvProps } from "@ValenceMobile/components/TheLiveTv/TheLiveTv.types";
 import { t } from "@ValenceI18n/t";
 import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";

@@ -1,4 +1,4 @@
-import type { JobQueue } from "./JobQueue";
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
 
 /**
  * A queue that answers every question and runs nothing, for the tests and the tools that exercise

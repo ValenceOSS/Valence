@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { FaceCircle } from "./FaceCircle";
+import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const createObjectURL = vi.fn().mockReturnValue("blob:chosen");

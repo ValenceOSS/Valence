@@ -5,7 +5,7 @@ import type {
   MusicPreferences,
   MusicPreferencesChange,
 } from "@ValenceContracts/schemas/MusicPreferences";
-import { saveMusicPreferences } from "./saveMusicPreferences";
+import { saveMusicPreferences } from "@ValenceClient/music/saveMusicPreferences";
 
 /**
  * What this profile chose for its music, and a way to change it. A change is shown at once and then

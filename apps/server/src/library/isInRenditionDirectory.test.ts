@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isInRenditionDirectory } from "./isInRenditionDirectory";
+import { isInRenditionDirectory } from "@ValenceServer/library/isInRenditionDirectory";
 
 describe("isInRenditionDirectory", () => {
   it("knows a file in the folder at the top of a library", () => {

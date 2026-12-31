@@ -9,9 +9,9 @@ import {
 } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { VALENCE_TOKENS } from "@ValenceUI/tokens";
-import { drawStroke } from "./drawStroke";
-import { rubberBand } from "./rubberBand";
-import type { ResizablePanelProps, ResizePhase } from "./ResizablePanel.types";
+import { drawStroke } from "@ValenceUI/drawStroke";
+import { rubberBand } from "@ValenceUI/rubberBand";
+import type { ResizablePanelProps, ResizePhase } from "@ValenceUI/ResizablePanel.types";
 
 const STEP = 16;
 const PRESS_SLOP = 4;

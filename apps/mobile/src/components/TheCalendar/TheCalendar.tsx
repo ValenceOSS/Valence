@@ -34,7 +34,7 @@ import { ACalendarMonth } from "@ValenceMobile/components/TheCalendar/components
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
 import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
-import type { TheCalendarProps } from "./TheCalendar.types";
+import type { TheCalendarProps } from "@ValenceMobile/components/TheCalendar/TheCalendar.types";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 const UPCOMING_DAYS = 60;

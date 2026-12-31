@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { findSayingWhy } from "./findSayingWhy";
-import { troubleWatch } from "./troubleWatch";
+import { findSayingWhy } from "@ValenceServer/sources/findSayingWhy";
+import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 describe("findSayingWhy", () => {
   it("hands back what was found", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTimeToGo } from "./describeTimeToGo";
+import { describeTimeToGo } from "@ValenceCore/functions/describeTimeToGo";
 
 describe("describeTimeToGo", () => {
   it("rounds to the units a person would say", () => {

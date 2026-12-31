@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MediaSummarySchema } from "./Library";
+import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 
 const TITLE_SORTS = [
   "title",
@@ -12,7 +12,7 @@ const TITLE_SORTS = [
   "added",
 ] as const;
 
-const TITLE_SHOWS = ["all", "look", "twice", "unreadable", "edited"] as const;
+const TITLE_SHOWS = ["all", "look", "twice", "unreadable", "edited", "excluded"] as const;
 
 const TITLE_FILTER_KINDS = [
   "missing",
@@ -93,6 +93,7 @@ const TitleRowSchema = z.object({
   looks: TitleLooksSchema,
   problemFiles: ProblemFilesSchema,
   isEdited: z.boolean(),
+  excluded: z.number().int().nonnegative().default(0),
 });
 
 const TitleCountsSchema = z.object({
@@ -101,6 +102,7 @@ const TitleCountsSchema = z.object({
   twice: z.number().int().nonnegative(),
   unreadable: z.number().int().nonnegative(),
   edited: z.number().int().nonnegative(),
+  excluded: z.number().int().nonnegative().default(0),
 });
 
 const TitlePageSchema = z.object({
@@ -137,7 +139,14 @@ const LibraryProblemsSchema = z.object({
 const TitleFilesSchema = z.object({
   files: z.array(MediaSummarySchema),
   paths: z.record(z.string(), z.string()).default({}),
+  excludedIds: z.array(z.string()).default([]),
 });
+
+const TitleExclusionRequestSchema = z.object({
+  mediaIds: z.array(z.string().min(1)).min(1).max(5000),
+});
+
+const TitleExclusionOutcomeSchema = z.object({ changed: z.number().int().nonnegative() });
 
 const TitleValuesSchema = z.object({
   values: z.array(z.object({ value: z.string(), count: z.number().int().positive() })),
@@ -174,6 +183,8 @@ type TitleKeys = z.infer<typeof TitleKeysSchema>;
 type TitleChoices = z.infer<typeof TitleChoicesSchema>;
 type LibraryProblems = z.infer<typeof LibraryProblemsSchema>;
 type TitleFiles = z.infer<typeof TitleFilesSchema>;
+type TitleExclusionRequest = z.infer<typeof TitleExclusionRequestSchema>;
+type TitleExclusionOutcome = z.infer<typeof TitleExclusionOutcomeSchema>;
 type TitleValues = z.infer<typeof TitleValuesSchema>;
 type TitleValueField = (typeof TITLE_VALUE_FIELDS)[number];
 type TitleCandidates = z.infer<typeof TitleCandidatesSchema>;
@@ -193,6 +204,8 @@ export type {
   TitleChoices,
   LibraryProblems,
   TitleFiles,
+  TitleExclusionRequest,
+  TitleExclusionOutcome,
   TitleValues,
   TitleValueField,
   TitleCandidates,
@@ -212,6 +225,8 @@ export {
   TitleChoicesSchema,
   LibraryProblemsSchema,
   TitleFilesSchema,
+  TitleExclusionRequestSchema,
+  TitleExclusionOutcomeSchema,
   TitleValuesSchema,
   TitleCandidatesSchema,
 };

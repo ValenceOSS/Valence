@@ -1,7 +1,7 @@
 import { Heart } from "@keyline-icons/react-native";
 import { render, userEvent } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
-import { ARoundAction } from "./ARoundAction";
+import { ARoundAction } from "@ValenceMobile/components/ARoundAction/ARoundAction";
 
 describe("ARoundAction", () => {
   it("says whether what it stands for is on", async () => {

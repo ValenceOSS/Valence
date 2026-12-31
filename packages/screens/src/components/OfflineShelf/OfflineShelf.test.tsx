@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
-import { OfflineShelf, byProgramme } from "./OfflineShelf";
+import { OfflineShelf, byProgramme } from "@ValenceScreens/components/OfflineShelf/OfflineShelf";
 
 const aFile = (over: Partial<HeldFile> = {}): HeldFile => ({
   downloadId: "00000000-0000-4000-8000-000000000001",

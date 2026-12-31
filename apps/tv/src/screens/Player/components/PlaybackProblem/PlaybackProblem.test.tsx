@@ -1,6 +1,6 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybackProblem";
-import { PlaybackProblem } from "./PlaybackProblem";
+import { PlaybackProblem } from "@ValenceTv/screens/Player/components/PlaybackProblem/PlaybackProblem";
 
 describe("PlaybackProblem", () => {
   it("says what is wrong, who to tell, and the code to read out", async () => {

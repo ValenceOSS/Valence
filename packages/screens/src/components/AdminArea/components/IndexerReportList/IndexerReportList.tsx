@@ -3,7 +3,7 @@ import { t } from "@ValenceI18n/t";
 import { docsFor } from "@ValenceCore/functions/docsFor";
 import { HowToFix } from "@ValenceScreens/components/HowToFix/HowToFix";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
-import type { IndexerReportListProps } from "./IndexerReportList.types";
+import type { IndexerReportListProps } from "@ValenceScreens/components/AdminArea/components/IndexerReportList/IndexerReportList.types";
 
 /**
  * What each indexer said to a search: how many it found and how long it took, or why it could not

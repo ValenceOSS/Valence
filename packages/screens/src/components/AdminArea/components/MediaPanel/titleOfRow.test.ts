@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { titleOfRow } from "./titleOfRow";
+import { titleOfRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/titleOfRow";
 
 describe("titleOfRow", () => {
   it("draws a listed programme as a title whose episodes are read once it is opened", () => {
@@ -37,6 +37,7 @@ describe("titleOfRow", () => {
       },
       problemFiles: { duplicate: [], unreadable: [] },
       isEdited: false,
+      excluded: 0,
     });
 
     expect(title).toMatchObject({

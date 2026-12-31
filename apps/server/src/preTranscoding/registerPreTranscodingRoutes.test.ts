@@ -16,7 +16,7 @@ import {
 } from "@ValenceContracts/schemas/PreTranscoding";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { PreTranscodingSettings } from "@ValenceContracts/schemas/PreTranscoding";
-import type { PreTranscodingService } from "./PreTranscodingService";
+import type { PreTranscodingService } from "@ValenceServer/preTranscoding/PreTranscodingService";
 
 const BASE = "http://localhost:8420";
 

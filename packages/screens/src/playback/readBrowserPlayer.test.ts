@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readBrowserPlayer } from "./readBrowserPlayer";
+import { readBrowserPlayer } from "@ValenceScreens/playback/readBrowserPlayer";
 
 const asked = vi.hoisted(() => ({ readEngineSupport: vi.fn(), hasAGpuAdapter: vi.fn() }));
 

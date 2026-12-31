@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { failureOfTest } from "./failureOfTest";
+import { failureOfTest } from "@ValenceScreens/components/AdminArea/components/IndexersPanel/failureOfTest";
 
 const ANSWERED = { problem: null, problemCode: null, capabilities: null, captcha: null };
 

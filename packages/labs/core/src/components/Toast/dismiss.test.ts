@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { dismiss } from "./dismiss";
-import { toastManager } from "./toastManager";
+import { dismiss } from "@ValenceLabs/core/components/Toast/dismiss";
+import { toastManager } from "@ValenceLabs/core/components/Toast/toastManager";
 
 describe("dismiss", () => {
   it("takes one toast away", () => {

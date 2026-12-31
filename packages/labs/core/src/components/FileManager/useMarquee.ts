@@ -1,5 +1,5 @@
 import { useRef, useState, type PointerEvent, type RefObject } from "react";
-import { boxesMeet } from "./boxesMeet";
+import { boxesMeet } from "@ValenceLabs/core/components/FileManager/boxesMeet";
 
 type Marquee = { left: number; top: number; width: number; height: number };
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTitleValue } from "./describeTitleValue";
+import { describeTitleValue } from "@ValenceScreens/components/AdminArea/components/SourcedField/describeTitleValue";
 
 describe("describeTitleValue", () => {
   it("writes each kind of value out in a line", () => {

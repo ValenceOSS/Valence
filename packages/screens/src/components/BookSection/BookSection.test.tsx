@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
-import { BookSection } from "./BookSection";
+import { BookSection } from "@ValenceScreens/components/BookSection/BookSection";
 import type { BookShelfProps } from "@ValenceScreens/components/BookShelf/BookShelf.types";
 import type { ContinueListeningProps } from "@ValenceScreens/components/ContinueListening/ContinueListening.types";
 

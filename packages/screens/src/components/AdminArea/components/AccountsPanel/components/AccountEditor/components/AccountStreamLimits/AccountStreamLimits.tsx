@@ -5,7 +5,7 @@ import { Spinner } from "@ValenceUI/Spinner";
 import { accountStreamLimit } from "@ValenceClient/admin/accountStreamLimit";
 import { saveAccountStreamLimit } from "@ValenceClient/admin/saveAccountStreamLimit";
 import { StreamLimitEditor } from "@ValenceScreens/components/AdminArea/components/StreamLimitEditor/StreamLimitEditor";
-import type { AccountStreamLimitsProps } from "./AccountStreamLimits.types";
+import type { AccountStreamLimitsProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits.types";
 import { t } from "@ValenceI18n/t";
 
 /**

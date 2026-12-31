@@ -6,15 +6,15 @@ import { folderOf } from "@ValenceCore/functions/folderOf";
 import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
 import { ARTWORK_LIMITS } from "@ValenceServer/playlists/ARTWORK_LIMITS";
 import { whatIsWrongWithThePicture } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import { diskPictureAddress } from "./diskPictureAddress";
-import { uploadPictureAddress } from "./uploadPictureAddress";
-import { uploadAddressOf } from "./uploadAddressOf";
+import { diskPictureAddress } from "@ValenceServer/library/diskPictureAddress";
+import { uploadPictureAddress } from "@ValenceServer/library/uploadPictureAddress";
+import { uploadAddressOf } from "@ValenceServer/library/uploadAddressOf";
 import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 import { mediaArtworkChoice, mediaItem } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import { upsert } from "@ValenceDatabase/upsert";
 import type { ArtworkChoices, ArtworkKind } from "@ValenceContracts/schemas/ArtworkChoice";
-import type { MetadataProvider } from "./MetadataProvider";
+import type { MetadataProvider } from "@ValenceServer/library/MetadataProvider";
 
 type ArtworkRefusal = "missing" | "unmatched" | "unavailable" | "refused";
 

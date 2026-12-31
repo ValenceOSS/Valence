@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { NO_WORK, SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
 import type { RequestsStatus, RequestsVpn } from "@ValenceContracts/schemas/Requests";
 import type { RequestsReading } from "@ValenceServer/requests/createRequestsClient";
-import { createRequestsMonitor } from "./createRequestsMonitor";
+import { createRequestsMonitor } from "@ValenceServer/requests/createRequestsMonitor";
 
 const NOW = new Date("2026-09-19T12:00:00.000Z");
 

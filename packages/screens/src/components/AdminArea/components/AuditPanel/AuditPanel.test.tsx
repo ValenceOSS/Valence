@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AuditPanel } from "./AuditPanel";
+import { AuditPanel } from "@ValenceScreens/components/AdminArea/components/AuditPanel/AuditPanel";
 import type { AuditEntry } from "@ValenceContracts/schemas/Audit";
 
 const CHROME =

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityUnderCeiling } from "./qualityUnderCeiling";
+import { qualityUnderCeiling } from "@ValenceContracts/functions/qualityUnderCeiling";
 
 describe("qualityUnderCeiling", () => {
   it("plays what was asked for where it is within the ceiling", () => {

@@ -1,6 +1,6 @@
 import { render, waitFor } from "@testing-library/react-native";
 import { DRAWINGS } from "@ValenceClient/profiles/DRAWINGS";
-import { FaceDrawing } from "./FaceDrawing";
+import { FaceDrawing } from "@ValenceTv/components/Face/components/FaceDrawing/FaceDrawing";
 
 const SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>';

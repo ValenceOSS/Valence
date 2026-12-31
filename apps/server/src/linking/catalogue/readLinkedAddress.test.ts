@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { linkedAddressOf } from "./linkedAddressOf";
-import { readLinkedAddress } from "./readLinkedAddress";
+import { linkedAddressOf } from "@ValenceServer/linking/catalogue/linkedAddressOf";
+import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAddress";
 
 const FILMS = "00000000-0000-4000-8000-0000000000f1";
 

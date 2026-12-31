@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asSubtitleLines } from "./asSubtitleLines";
+import { asSubtitleLines } from "@ValenceClient/playback/asSubtitleLines";
 
 const WEB_VTT = ["WEBVTT", "", "00:00:01.000 --> 00:00:03.000", "Hello there", ""].join("\n");
 

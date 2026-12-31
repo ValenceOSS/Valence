@@ -1,7 +1,7 @@
 import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
 import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
 import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
-import type { NetworkInfoProps } from "./NetworkInfo.types";
+import type { NetworkInfoProps } from "@ValenceScreens/components/AdminArea/components/NetworkInfo/NetworkInfo.types";
 import { t } from "@ValenceI18n/t";
 
 /**

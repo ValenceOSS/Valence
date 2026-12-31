@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
-import { TheEpisodePlayer } from "./TheEpisodePlayer";
+import { TheEpisodePlayer } from "@ValenceMobile/components/TheMusicPlayer/components/TheEpisodePlayer/TheEpisodePlayer";
 import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 const EPISODE: WhatIsPlaying = {

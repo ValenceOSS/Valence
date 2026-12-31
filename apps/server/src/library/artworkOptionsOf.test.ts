@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artworkOptionsOf } from "./artworkOptionsOf";
+import { artworkOptionsOf } from "@ValenceServer/library/artworkOptionsOf";
 
 const image = (path: string, language: string | null, rating = 5, votes = 1) => ({
   file_path: path,

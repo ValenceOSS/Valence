@@ -5,7 +5,7 @@ import { ROUND_ART_WIDTH } from "@ValenceMobile/components/ARoundArt/ROUND_ART_W
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ARoundArtProps } from "./ARoundArt.types";
+import type { ARoundArtProps } from "@ValenceMobile/components/ARoundArt/ARoundArt.types";
 
 const styles = StyleSheet.create({
   fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },

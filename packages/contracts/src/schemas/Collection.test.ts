@@ -6,7 +6,7 @@ import {
   ReplaceCollectionEntriesSchema,
   UpdateCollectionSchema,
   CollectionReadSchema,
-} from "./Collection";
+} from "@ValenceContracts/schemas/Collection";
 
 describe("Collection", () => {
   it("makes a collection from a name alone", () => {

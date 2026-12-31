@@ -4,7 +4,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { RING_WIDTH } from "@ValenceMobile/components/AGlassRing/RING_WIDTH";
 import { glassOf } from "@ValenceNative/pictures/glassOf";
-import type { AGlassRingProps } from "./AGlassRing.types";
+import type { AGlassRingProps } from "@ValenceMobile/components/AGlassRing/AGlassRing.types";
 
 const styles = StyleSheet.create({
   disc: { alignItems: "center", justifyContent: "center", overflow: "hidden" },

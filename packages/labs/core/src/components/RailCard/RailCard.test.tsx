@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { RailCard } from "./RailCard";
-import { useRailCardClose } from "./useRailCardClose";
+import { RailCard } from "@ValenceLabs/core/components/RailCard/RailCard";
+import { useRailCardClose } from "@ValenceLabs/core/components/RailCard/useRailCardClose";
 
 const Done = () => {
   const close = useRailCardClose();

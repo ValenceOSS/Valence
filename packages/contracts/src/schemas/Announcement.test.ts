@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AnnouncementDraftSchema } from "./Announcement";
+import { AnnouncementDraftSchema } from "@ValenceContracts/schemas/Announcement";
 
 describe("AnnouncementDraftSchema", () => {
   it("reads an announcement as information that never ends, unless told otherwise", () => {

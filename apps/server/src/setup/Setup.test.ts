@@ -1,4 +1,4 @@
-import { createSetupCode } from "./createSetupCode";
+import { createSetupCode } from "@ValenceServer/setup/createSetupCode";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { createApp } from "@ValenceServer/App";

@@ -4,8 +4,8 @@ import {
   findMountFor,
   isUnderPressure,
   LOW_DISK_BYTES,
-} from "./findDisksUnderPressure";
-import type { DiskUse } from "./DiskUse";
+} from "@ValenceServer/maintenance/findDisksUnderPressure";
+import type { DiskUse } from "@ValenceServer/maintenance/DiskUse";
 
 const TERABYTE = 1024 * 1024 * 1024 * 1024;
 

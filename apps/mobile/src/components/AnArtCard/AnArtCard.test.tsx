@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AnArtCard } from "./AnArtCard";
+import { AnArtCard } from "@ValenceMobile/components/AnArtCard/AnArtCard";
 
 const thePictures = () => theDrawnRoot().queryAll((node) => node.type === "Image");
 

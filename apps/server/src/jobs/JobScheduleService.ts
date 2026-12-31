@@ -1,4 +1,4 @@
-import type { ScheduleTrigger } from "./scheduleTrigger";
+import type { ScheduleTrigger } from "@ValenceServer/jobs/scheduleTrigger";
 
 type JobTrigger = {
   id: string;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickerLabelOf } from "./pickerLabelOf";
+import { pickerLabelOf } from "@ValenceServer/devices/pickerLabelOf";
 
 describe("pickerLabelOf", () => {
   it("names a browser by the browser it is, since two on one Mac are both a Mac", () => {

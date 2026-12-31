@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { profilesAddress } from "./profilesAddress";
+import { profilesAddress } from "@ValenceClient/profiles/profilesAddress";
 
 describe("profilesAddress", () => {
   it("points at the signed-in account’s own profiles where no account is named", () => {

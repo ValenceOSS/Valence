@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { IndexerCategorySchema } from "./Indexer";
+import { IndexerCategorySchema } from "@ValenceContracts/schemas/Indexer";
 
 const IndexerPrivacySchema = z.enum(["public", "semi-private", "private"]);
 

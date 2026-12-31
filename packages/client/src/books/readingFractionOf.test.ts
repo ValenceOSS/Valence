@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readingFractionOf } from "./readingFractionOf";
+import { readingFractionOf } from "@ValenceClient/books/readingFractionOf";
 import type { BookReading } from "@ValenceContracts/schemas/Book";
 
 const reading = (overrides: Partial<BookReading>): BookReading => ({

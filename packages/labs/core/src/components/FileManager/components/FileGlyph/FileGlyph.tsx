@@ -2,7 +2,7 @@ import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/Framed
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { fileKindGlyph } from "@ValenceLabs/core/components/FileManager/fileKindGlyph";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { FileGlyphProps } from "./FileGlyph.types";
+import type { FileGlyphProps } from "@ValenceLabs/core/components/FileManager/components/FileGlyph/FileGlyph.types";
 
 const ICON_SIZES = { sm: 16, lg: 40, xl: 56 } as const;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GifSearchSchema } from "./Gif";
+import { GifSearchSchema } from "@ValenceContracts/schemas/Gif";
 
 describe("GIFs to choose a picture from", () => {
   it("starts a search on its first page with nothing typed", () => {

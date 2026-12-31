@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { motionValue } from "motion/react";
 import { describe, expect, it, vi } from "vitest";
-import { PageDots } from "./PageDots";
+import { PageDots } from "@ValenceUI/PageDots";
 
 /**
  * The fill counting down the page that is showing, where there is one.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readBrowsing } from "./readBrowsing";
+import { readBrowsing } from "@ValenceScreens/requests/readBrowsing";
 
 describe("readBrowsing", () => {
   it("reads the kind, the list and the studio out of what the address carries", () => {

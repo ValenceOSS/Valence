@@ -7,7 +7,7 @@ import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
 import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
-import type { GridSizeChooserProps } from "./GridSizeChooser.types";
+import type { GridSizeChooserProps } from "@ValenceScreens/components/GridSizeChooser/GridSizeChooser.types";
 import { t } from "@ValenceI18n/t";
 
 const SIZES: readonly {

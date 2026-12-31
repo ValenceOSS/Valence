@@ -29,7 +29,7 @@ import { TitleGenres } from "@ValenceLabs/screens/media/TitleGenres";
 import { TitleMenu } from "@ValenceLabs/screens/media/TitleMenu";
 import { TitleMeta } from "@ValenceLabs/screens/media/TitleMeta";
 import { TitlePreview } from "@ValenceLabs/screens/media/TitlePreview";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 const TitleDialog = ({ film, like, cast, open, onClose, onOpen, frame }: TitleDialogProps) => {
   const [loved, setLoved] = useState(false);

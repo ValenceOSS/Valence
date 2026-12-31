@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DiscordStatusCard } from "./DiscordStatusCard";
+import { DiscordStatusCard } from "@ValenceScreens/components/DiscordSettings/components/DiscordStatusCard/DiscordStatusCard";
 
 describe("DiscordStatusCard", () => {
   it("draws a Rich Presence key from its own copy of the asset, and an address as it is", async () => {

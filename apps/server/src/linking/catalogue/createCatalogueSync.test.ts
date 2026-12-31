@@ -5,9 +5,9 @@ import { book, library, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { twoLinkingServers } from "@ValenceServer/testing/twoLinkingServers";
 import { createDatabaseLinkStore } from "@ValenceServer/linking/createDatabaseLinkStore";
-import { createCatalogueReader } from "./createCatalogueReader";
-import { createCatalogueSync } from "./createCatalogueSync";
-import { localIdOf } from "./localIdOf";
+import { createCatalogueReader } from "@ValenceServer/linking/catalogue/createCatalogueReader";
+import { createCatalogueSync } from "@ValenceServer/linking/catalogue/createCatalogueSync";
+import { localIdOf } from "@ValenceServer/linking/catalogue/localIdOf";
 import type { SharedLibrary } from "@ValenceContracts/schemas/LinkSharing";
 import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
 

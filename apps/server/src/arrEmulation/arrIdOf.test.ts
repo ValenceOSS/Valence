@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { arrIdOf } from "./arrIdOf";
+import { arrIdOf } from "@ValenceServer/arrEmulation/arrIdOf";
 
 describe("arrIdOf", () => {
   it("reads the same number from the same identifier every time", () => {

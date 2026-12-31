@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Host, Slider } from "@expo/ui/swift-ui";
 import { accessibilityLabel, tint as tinted } from "@expo/ui/swift-ui/modifiers";
 import { StyleSheet } from "react-native";
-import type { ASystemSliderProps } from "./ASystemSlider.types";
+import type { ASystemSliderProps } from "@ValenceMobile/components/ASystemSlider/ASystemSlider.types";
 
 const styles = StyleSheet.create({
   whole: { alignSelf: "stretch" },

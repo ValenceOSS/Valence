@@ -18,7 +18,7 @@ import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCar
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import type { SubtitleSetup } from "@ValenceContracts/schemas/SubtitleFinding";
 import type { SubtitleSettings } from "@ValenceContracts/schemas/SubtitleSettings";
-import { SourceRow } from "./components/SourceRow/SourceRow";
+import { SourceRow } from "@ValenceScreens/components/AdminArea/components/SubtitlesCard/components/SourceRow/SourceRow";
 import { t } from "@ValenceI18n/t";
 
 const LANGUAGE_NAMES = new Intl.DisplayNames(undefined, { type: "language" });

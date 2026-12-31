@@ -1,5 +1,5 @@
 import { motion, useTransform } from "motion/react";
-import type { FeatureBarProps } from "./FeatureBar.types";
+import type { FeatureBarProps } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureBar/FeatureBar.types";
 
 /**
  * A thin bar that fills as the page is scrolled through one kind of thing Valence does.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leavingOff } from "./leavingOff";
+import { leavingOff } from "@ValenceClient/home/leavingOff";
 
 const WAS = { leftOutLibraryIds: ["anime"], leftOutGenres: ["Horror"], leftOutSections: ["music"] };
 

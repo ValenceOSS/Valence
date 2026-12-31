@@ -8,7 +8,7 @@ import { aChapter } from "@ValenceMobile/testing/aChapter";
 import { aBookmark } from "@ValenceMobile/testing/aBookmark";
 import { aReaderMarks } from "@ValenceMobile/testing/aReaderMarks";
 import type { AReaderMarks } from "@ValenceMobile/components/AReader/AReaderMarks";
-import { ATextReader } from "./ATextReader";
+import { ATextReader } from "@ValenceMobile/components/AReader/components/ATextReader/ATextReader";
 
 jest.mock("@ValenceMobile/platform/drawsNatively", () => ({
   drawsNatively: () => false,

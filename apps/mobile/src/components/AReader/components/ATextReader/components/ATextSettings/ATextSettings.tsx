@@ -1,6 +1,6 @@
 import { Picker, Section, Text, Toggle } from "@expo/ui/swift-ui";
 import { pickerStyle, tag } from "@expo/ui/swift-ui/modifiers";
-import type { ATextSettingsProps } from "./ATextSettings.types";
+import type { ATextSettingsProps } from "@ValenceMobile/components/AReader/components/ATextReader/components/ATextSettings/ATextSettings.types";
 import { t } from "@ValenceI18n/t";
 
 /**

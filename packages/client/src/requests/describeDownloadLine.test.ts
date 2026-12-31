@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeDownloadLine } from "./describeDownloadLine";
+import { describeDownloadLine } from "@ValenceClient/requests/describeDownloadLine";
 import type { RequestProgress } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const aProgress = (overrides: Partial<RequestProgress>): RequestProgress => ({

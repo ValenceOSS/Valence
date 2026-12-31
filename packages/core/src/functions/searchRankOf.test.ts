@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchRankOf } from "./searchRankOf";
+import { searchRankOf } from "@ValenceCore/functions/searchRankOf";
 
 describe("searchRankOf", () => {
   it("ranks a title holding every word in another order after one holding it as typed", () => {

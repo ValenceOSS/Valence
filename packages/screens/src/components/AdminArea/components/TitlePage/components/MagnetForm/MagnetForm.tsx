@@ -6,7 +6,7 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { pickMediaRelease } from "@ValenceClient/requests/fetchMediaRequests";
 import { releaseFromMagnet } from "@ValenceClient/requests/releaseFromMagnet";
 import type { SearchScope } from "@ValenceContracts/schemas/MediaRequest";
-import type { MagnetFormProps } from "./MagnetForm.types";
+import type { MagnetFormProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/MagnetForm/MagnetForm.types";
 import { t } from "@ValenceI18n/t";
 
 /**

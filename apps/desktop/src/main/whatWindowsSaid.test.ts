@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whatWindowsSaid } from "./whatWindowsSaid";
+import { whatWindowsSaid } from "@ValenceDesktop/main/whatWindowsSaid";
 
 describe("whatWindowsSaid", () => {
   it("reads a closed prompt as somebody changing their mind", () => {

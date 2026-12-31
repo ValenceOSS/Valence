@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aRelease } from "@ValenceRequests/testing/aRelease";
-import { withoutRepeats } from "./withoutRepeats";
+import { withoutRepeats } from "@ValenceRequests/releases/withoutRepeats";
 
 const HASH = "a".repeat(40);
 

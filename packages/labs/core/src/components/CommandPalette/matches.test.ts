@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matches } from "./matches";
+import { matches } from "@ValenceLabs/core/components/CommandPalette/matches";
 
 const item = { id: "scan", label: "Scan library", detail: "Films and shows" };
 

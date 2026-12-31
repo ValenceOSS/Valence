@@ -4,7 +4,7 @@ import { Image } from "expo-image";
 import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
 import { RATING_PICTURES } from "@ValenceNative/library/RATING_PICTURES";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { AgeRatingProps } from "./AgeRating.types";
+import type { AgeRatingProps } from "@ValenceTv/components/AgeRating/AgeRating.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const HIGH = 40;

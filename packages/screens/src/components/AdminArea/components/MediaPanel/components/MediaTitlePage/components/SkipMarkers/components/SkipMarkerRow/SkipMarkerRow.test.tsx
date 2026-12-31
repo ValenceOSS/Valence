@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { SegmentMarker } from "@ValenceContracts/schemas/SegmentMarker";
-import { SkipMarkerRow } from "./SkipMarkerRow";
+import { SkipMarkerRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/components/SkipMarkerRow/SkipMarkerRow";
 
 const aRow = (marker: SegmentMarker, isEditing = false) => {
   const onEdit = vi.fn();

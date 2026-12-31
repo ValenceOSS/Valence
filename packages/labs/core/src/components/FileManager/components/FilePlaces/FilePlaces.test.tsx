@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FilePlaces } from "./FilePlaces";
+import { FilePlaces } from "@ValenceLabs/core/components/FileManager/components/FilePlaces/FilePlaces";
 
 describe("FilePlaces", () => {
   it("names the place the open folder is in and goes to another from its menu", async () => {

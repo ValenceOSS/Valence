@@ -6,8 +6,8 @@ import type { Account } from "@ValenceClient/admin/fetchAccounts";
 import type { Role } from "@ValenceContracts/schemas/Permission";
 import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RoleEditor } from "./RoleEditor";
-import type { RoleEditorProps } from "./RoleEditor.types";
+import { RoleEditor } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleEditor/RoleEditor";
+import type { RoleEditorProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleEditor/RoleEditor.types";
 
 const mocks = vi.hoisted(() => ({
   createRole: vi.fn(),

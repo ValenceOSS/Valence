@@ -7,7 +7,7 @@ import {
   MOST_FACES_GATHERED,
   OVERLAP_STEP_PX,
   placeFaces,
-} from "./placeFaces";
+} from "@ValenceUI/placeFaces";
 
 const together = [
   { id: "dan", atSeconds: 500 },

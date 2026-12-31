@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { coverPage } from "@ValenceLabs/core/functions/coverPage";
 import { forgetPageCovers } from "@ValenceLabs/core/functions/forgetPageCovers";
-import { useIsPageCovered } from "./useIsPageCovered";
+import { useIsPageCovered } from "@ValenceScreens/visibility/useIsPageCovered";
 
 afterEach(forgetPageCovers);
 

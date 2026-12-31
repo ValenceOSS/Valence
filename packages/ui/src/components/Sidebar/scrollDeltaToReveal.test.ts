@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scrollDeltaToReveal } from "./scrollDeltaToReveal";
+import { scrollDeltaToReveal } from "@ValenceUI/scrollDeltaToReveal";
 
 const BOX = { top: 100, bottom: 500 };
 

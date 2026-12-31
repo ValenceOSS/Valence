@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toneMatrix } from "./toneMatrix";
+import { toneMatrix } from "@ValenceCore/pictures/toneMatrix";
 
 const AS_IT_IS = { saturate: 1, hueRotate: 0, contrast: 1, brightness: 1, layer: null };
 

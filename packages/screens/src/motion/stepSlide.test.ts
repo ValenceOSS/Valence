@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stepSlide } from "./stepSlide";
+import { stepSlide } from "@ValenceScreens/motion/stepSlide";
 
 describe("stepSlide", () => {
   it("only fades where motion is reduced", () => {

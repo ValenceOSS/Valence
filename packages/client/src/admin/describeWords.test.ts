@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeWords } from "./describeWords";
+import { describeWords } from "@ValenceClient/admin/describeWords";
 
 describe("describeWords", () => {
   it.each([

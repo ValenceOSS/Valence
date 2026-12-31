@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapArrPath } from "./mapArrPath";
+import { mapArrPath } from "@ValenceRequests/arrImport/mapArrPath";
 
 describe("mapArrPath", () => {
   it("writes a path as Valence sees it through the longest mapping it starts with", () => {

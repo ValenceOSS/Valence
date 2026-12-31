@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { quietLinkedViewers } from "./quietLinkedViewers";
+import { quietLinkedViewers } from "@ValenceServer/linking/quietLinkedViewers";
 
 const NOW = 1_000_000;
 

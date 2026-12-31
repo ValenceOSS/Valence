@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMarks } from "./readMarks";
+import { readMarks } from "@ValenceCore/functions/readMarks";
 
 describe("readMarks", () => {
   it("keeps plain words as they were written", () => {

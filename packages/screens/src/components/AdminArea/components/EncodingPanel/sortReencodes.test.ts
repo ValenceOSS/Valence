@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Reencode, ReencodeState } from "@ValenceContracts/schemas/Reencode";
-import { sortReencodes } from "./sortReencodes";
+import { sortReencodes } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/sortReencodes";
 
 const at = (id: string, state: ReencodeState): Reencode => ({
   id,

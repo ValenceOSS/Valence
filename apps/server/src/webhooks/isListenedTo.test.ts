@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isListenedTo } from "./isListenedTo";
+import { isListenedTo } from "@ValenceServer/webhooks/isListenedTo";
 
 describe("isListenedTo", () => {
   it("listens to songs and audiobooks, and watches everything else", () => {

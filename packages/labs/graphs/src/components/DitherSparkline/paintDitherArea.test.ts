@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { paintDitherArea } from "./paintDitherArea";
+import { paintDitherArea } from "@ValenceLabs/graphs/components/DitherSparkline/paintDitherArea";
 
 const imageOf = (width: number, height: number): ImageData => ({
   width,

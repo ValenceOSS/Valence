@@ -6,7 +6,7 @@ import { coverPage, forgetPageCovers } from "@ValenceUI/pageCover";
 import { coverPage as coverPageWithLabs } from "@ValenceLabs/core/functions/coverPage";
 import { forgetPageCovers as forgetLabsPageCovers } from "@ValenceLabs/core/functions/forgetPageCovers";
 import { MotionConfig } from "motion/react";
-import { Hero } from "./Hero";
+import { Hero } from "@ValenceScreens/components/Hero/Hero";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { MediaPreviewProps } from "@ValenceScreens/components/MediaPreview/MediaPreview.types";
 import type * as MotionModule from "motion/react";

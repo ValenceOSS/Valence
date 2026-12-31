@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
 import { localIdOf } from "@ValenceServer/linking/catalogue/localIdOf";
 import { createPersonScope } from "@ValenceServer/linking/content/createPersonScope";
-import { createPartyRelayClient } from "./createPartyRelayClient";
+import { createPartyRelayClient } from "@ValenceServer/linking/parties/createPartyRelayClient";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { Asking } from "@ValenceServer/linking/content/createLinkedAsker";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";

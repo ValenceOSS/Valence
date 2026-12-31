@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readExtraKind } from "./readExtraKind";
+import { readExtraKind } from "@ValenceServer/library/naming/readExtraKind";
 import type { ExtraKind } from "@ValenceContracts/schemas/Library";
 
 const BY_NAME: [string, ExtraKind | null][] = [

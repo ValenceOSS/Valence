@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { readAlbumBarcodes } from "./readAlbumBarcodes";
-import { readAlbumFacts } from "./readAlbumFacts";
+import { readAlbumBarcodes } from "@ValenceServer/requests/musicBrainz/readAlbumBarcodes";
+import { readAlbumFacts } from "@ValenceServer/requests/musicBrainz/readAlbumFacts";
 
 const RELEASES = {
   "release-count": 4,

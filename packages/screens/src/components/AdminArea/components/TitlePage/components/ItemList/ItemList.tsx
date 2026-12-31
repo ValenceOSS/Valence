@@ -6,7 +6,7 @@ import { partOfItem } from "@ValenceClient/requests/partOfItem";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { TITLE_PART_LOOKS } from "@ValenceScreens/requests/TITLE_PART_LOOKS";
 import { QUALITY_NAMES } from "@ValenceScreens/components/AdminArea/QUALITY_NAMES";
-import type { ItemListProps } from "./ItemList.types";
+import type { ItemListProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/ItemList/ItemList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

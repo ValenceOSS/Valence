@@ -2,7 +2,7 @@ import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { useQuietMusic } from "./useQuietMusic";
+import { useQuietMusic } from "@ValenceScreens/music/useQuietMusic";
 
 describe("useQuietMusic", () => {
   it("pauses music playing on this device", () => {

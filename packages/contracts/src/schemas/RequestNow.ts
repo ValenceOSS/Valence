@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { RequestProgressSchema } from "./CatalogueTitle";
+import { RequestProgressSchema } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const INDEXER_ASKING_STATES = ["asking", "answered", "failed"] as const;
 

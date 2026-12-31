@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cardArtworkOf } from "./cardArtworkOf";
+import { cardArtworkOf } from "@ValenceClient/library/cardArtworkOf";
 
 const media = { id: "a", hasBackdrop: true, hasPoster: true };
 

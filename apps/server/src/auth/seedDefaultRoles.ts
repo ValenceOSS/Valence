@@ -4,7 +4,7 @@ import {
   DEFAULT_ROLE_NAME,
 } from "@ValenceCore/functions/defaultRoles";
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
-import type { PermissionService } from "./PermissionService";
+import type { PermissionService } from "@ValenceServer/auth/PermissionService";
 
 type SeedableAccount = {
   id: string;

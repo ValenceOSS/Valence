@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFilterOptions } from "./buildFilterOptions";
+import { buildFilterOptions } from "@ValenceClient/library/buildFilterOptions";
 import type { LibraryFacets } from "@ValenceContracts/schemas/Library";
 
 const facets = (overrides: Partial<LibraryFacets> = {}): LibraryFacets => ({

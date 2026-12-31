@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { readTrustedKeysVariable } from "./readTrustedKeysVariable";
+import { readTrustedKeysVariable } from "@ValenceServer/plugins/keys/readTrustedKeysVariable";
 
 const aKey = () =>
   generateKeyPairSync("ed25519").publicKey.export({ type: "spki", format: "pem" }).toString();

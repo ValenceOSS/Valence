@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readComponentDocs } from "./readComponentDocs";
+import { readComponentDocs } from "@ValenceLanding/uiCatalogue/readComponentDocs";
 
 const COMPONENT = `
 import type { ChipProps } from "./Chip.types";

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { ChooseQualityDialog } from "./ChooseQualityDialog";
+import { ChooseQualityDialog } from "@ValenceScreens/components/AskableDialog/components/ChooseQualityDialog/ChooseQualityDialog";
 
 const CHOICES = [
   { id: "uhd", name: "4K", kind: "video" as const },

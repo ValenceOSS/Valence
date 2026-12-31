@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { writeLinkInvite } from "./writeLinkInvite";
-import { readLinkInvite } from "./readLinkInvite";
+import { writeLinkInvite } from "@ValenceServer/linking/writeLinkInvite";
+import { readLinkInvite } from "@ValenceServer/linking/readLinkInvite";
 
 const CONTENTS = {
   v: 1,

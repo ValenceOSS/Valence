@@ -5,8 +5,8 @@ import {
   installPlatform,
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
-import { chosenOf } from "./chosenOf";
-import { TRANSPARENCY } from "./TRANSPARENCY";
+import { chosenOf } from "@ValenceClient/shell/choices/chosenOf";
+import { TRANSPARENCY } from "@ValenceClient/shell/choices/TRANSPARENCY";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

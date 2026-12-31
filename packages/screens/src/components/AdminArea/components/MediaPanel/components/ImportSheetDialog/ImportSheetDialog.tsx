@@ -17,7 +17,7 @@ import { labelOfField } from "@ValenceScreens/components/AdminArea/components/Me
 import { changesOfSheet } from "@ValenceScreens/components/AdminArea/components/MediaPanel/changesOfSheet";
 import type { SheetChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/changesOfSheet";
 import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
-import type { ImportSheetDialogProps } from "./ImportSheetDialog.types";
+import type { ImportSheetDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/ImportSheetDialog/ImportSheetDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const PAGE = 500;

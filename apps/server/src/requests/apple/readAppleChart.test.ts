@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAppleChart } from "./readAppleChart";
+import { readAppleChart } from "@ValenceServer/requests/apple/readAppleChart";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

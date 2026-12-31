@@ -15,9 +15,9 @@ vi.mock("electron", () => ({
   },
 }));
 
-const { answerAboutThisLaunch } = await import("./answerAboutThisLaunch");
+const { answerAboutThisLaunch } = await import("@ValenceDesktop/main/answerAboutThisLaunch");
 const { FORGET_THIS_LAUNCH, READ_THIS_LAUNCH, WRITE_THIS_LAUNCH } =
-  await import("./launchChannels");
+  await import("@ValenceDesktop/main/launchChannels");
 
 const asked = (channel: string, ...what: JsonValue[]): Record<string, string> | undefined => {
   const event: Asking = {};

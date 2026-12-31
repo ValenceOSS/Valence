@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readDroppedFiles } from "./readDroppedFiles";
-import type { Dropped, DroppedEntry } from "./readDroppedFiles";
+import { readDroppedFiles } from "@ValenceUI/readDroppedFiles";
+import type { Dropped, DroppedEntry } from "@ValenceUI/readDroppedFiles";
 
 const aFile = (name: string): File => new File(["x"], name);
 

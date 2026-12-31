@@ -6,7 +6,7 @@ import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
 import { durationWheels } from "@ValenceClient/screenTime/durationWheels";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { ADurationWheelsProps } from "./ADurationWheels.types";
+import type { ADurationWheelsProps } from "@ValenceMobile/components/ADurationWheels/ADurationWheels.types";
 import { t } from "@ValenceI18n/t";
 
 const TALL = 180;

@@ -3,7 +3,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import { collectionArtworkUrl } from "@ValenceClient/collections/fetchCollections";
-import type { CollectionCoverProps } from "./CollectionCover.types";
+import type { CollectionCoverProps } from "@ValenceScreens/components/CollectionCover/CollectionCover.types";
 
 /**
  * A collection's cover, standing upright like the posters beside it: the artwork somebody gave it,

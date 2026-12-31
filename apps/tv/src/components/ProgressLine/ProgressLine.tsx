@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ProgressLineProps } from "./ProgressLine.types";
+import type { ProgressLineProps } from "@ValenceTv/components/ProgressLine/ProgressLine.types";
 import { t } from "@ValenceI18n/t";
 
 const HEIGHT = 8;

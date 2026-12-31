@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cuesOfScript } from "./cuesOfScript";
+import { cuesOfScript } from "@ValenceServer/subtitles/cuesOfScript";
 
 const SCRIPT = [
   "[Events]",

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { createChapterNamer } from "./createChapterNamer";
+import { createChapterNamer } from "@ValenceServer/books/createChapterNamer";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import type { ChapterShelf } from "./createChapterNamer";
+import type { ChapterShelf } from "@ValenceServer/books/createChapterNamer";
 
 const aShelf = () => {
   const renamed: [string, string][] = [];

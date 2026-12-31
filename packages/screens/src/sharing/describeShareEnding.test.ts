@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeShareEnding } from "./describeShareEnding";
+import { describeShareEnding } from "@ValenceScreens/sharing/describeShareEnding";
 import { SHARE_ENDINGS } from "@ValenceContracts/schemas/Share";
 
 describe("describeShareEnding", () => {

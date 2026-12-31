@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
-import type { OrbGl } from "./MoodBackground.types";
-import { orbsOf } from "./orbsOf";
-import { paintOrbs } from "./paintOrbs";
+import type { OrbGl } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
+import { orbsOf } from "@ValenceLabs/core/components/MoodBackground/orbsOf";
+import { paintOrbs } from "@ValenceLabs/core/components/MoodBackground/paintOrbs";
 
 const glThat = (compiles = true): OrbGl => ({
   ARRAY_BUFFER: 0x8892,

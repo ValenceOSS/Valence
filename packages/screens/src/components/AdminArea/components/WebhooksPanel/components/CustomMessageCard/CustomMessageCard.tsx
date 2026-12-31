@@ -11,11 +11,11 @@ import {
 } from "@ValenceContracts/schemas/Webhook";
 import { renderWebhookTemplate } from "@ValenceContracts/functions/renderWebhookTemplate";
 import { DEFAULT_CUSTOM_TEMPLATES } from "@ValenceContracts/constants/DEFAULT_CUSTOM_TEMPLATES";
-import { SAMPLE_EVENTS } from "./SAMPLE_EVENTS";
-import { describeTemplateProblem } from "./describeTemplateProblem";
-import { pathsOf } from "./pathsOf";
+import { SAMPLE_EVENTS } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/SAMPLE_EVENTS";
+import { describeTemplateProblem } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/describeTemplateProblem";
+import { pathsOf } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/pathsOf";
 import type { WebhookEvent } from "@ValenceContracts/schemas/Webhook";
-import type { CustomMessageCardProps } from "./CustomMessageCard.types";
+import type { CustomMessageCardProps } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/CustomMessageCard.types";
 import { t } from "@ValenceI18n/t";
 
 const HIDDEN = "••••••••";

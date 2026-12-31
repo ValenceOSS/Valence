@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_DISCORD_PRESENCE, DiscordPresenceSchema } from "./DiscordPresence";
+import {
+  DEFAULT_DISCORD_PRESENCE,
+  DiscordPresenceSchema,
+} from "@ValenceContracts/schemas/DiscordPresence";
 
 describe("DiscordPresenceSchema", () => {
   it("fills in whatever a stored set leaves out, so settings added later need nothing moved", () => {

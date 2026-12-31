@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { artworkAddresses } from "./artworkAddresses";
-import { artworkRevisions } from "./artworkRevisions";
-import { artworkUrl } from "./artworkUrl";
+import { artworkAddresses } from "@ValenceClient/library/artworkAddresses";
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
+import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 
 describe("artworkUrl", () => {
   it("names where an item’s picture is served from", () => {

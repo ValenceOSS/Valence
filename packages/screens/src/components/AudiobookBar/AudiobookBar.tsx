@@ -30,7 +30,7 @@ import { useAudiobookInFront } from "@ValenceScreens/listening/useAudiobookInFro
 import { keepBarRoom } from "@ValenceScreens/music/keepBarRoom";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
 import type { Variants } from "motion/react";
-import type { AudiobookBarProps } from "./AudiobookBar.types";
+import type { AudiobookBarProps } from "@ValenceScreens/components/AudiobookBar/AudiobookBar.types";
 import { t } from "@ValenceI18n/t";
 
 const ARRIVING: Variants = {

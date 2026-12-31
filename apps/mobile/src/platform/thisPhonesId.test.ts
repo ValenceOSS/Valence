@@ -1,4 +1,4 @@
-import { thisPhonesId } from "./thisPhonesId";
+import { thisPhonesId } from "@ValenceMobile/platform/thisPhonesId";
 import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 
 const aStore = (): DeviceStore => {

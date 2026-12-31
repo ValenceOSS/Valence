@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react-native";
 import { WAITS_FOR_DRAWING } from "@ValenceMobile/carrying/WAITS_FOR_DRAWING";
-import { useSayingWhenDrawn } from "./useSayingWhenDrawn";
+import { useSayingWhenDrawn } from "@ValenceMobile/carrying/useSayingWhenDrawn";
 import type { ReactNode } from "react";
 
 /**

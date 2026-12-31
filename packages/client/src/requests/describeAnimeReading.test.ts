@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAnimeReading } from "./describeAnimeReading";
+import { describeAnimeReading } from "@ValenceClient/requests/describeAnimeReading";
 
 describe("describeAnimeReading", () => {
   it("says the episodes a reading holds and how it numbers them", () => {

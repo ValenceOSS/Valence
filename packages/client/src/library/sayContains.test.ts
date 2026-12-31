@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sayContains } from "./sayContains";
+import { sayContains } from "@ValenceClient/library/sayContains";
 
 describe("sayContains", () => {
   it("says in one line what a title contains", () => {

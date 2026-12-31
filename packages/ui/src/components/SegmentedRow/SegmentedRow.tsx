@@ -3,7 +3,7 @@ import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { SlidingMark } from "@ValenceUI/SlidingMark";
 import { SEGMENTED } from "@ValenceUI/tokens/segmented";
-import type { SegmentedRowProps } from "./SegmentedRow.types";
+import type { SegmentedRowProps } from "@ValenceUI/SegmentedRow.types";
 
 /**
  * A set of choices drawn as one track rather than as separate pills: a single rounded rail with the

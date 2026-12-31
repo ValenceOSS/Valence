@@ -1,7 +1,7 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
-import type { ImportRunOptions } from "./ImportRecords";
-import type { SourceUser } from "./SourceReader";
+import type { ImportRunOptions } from "@ValenceServer/imports/ImportRecords";
+import type { SourceUser } from "@ValenceServer/imports/SourceReader";
 
 /**
  * Why somebody on the source is left out of an import, where they are.

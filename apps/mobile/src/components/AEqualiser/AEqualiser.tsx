@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Animated, Easing, StyleSheet, View } from "react-native";
 import { EQUALISER_BARS } from "@ValenceCore/tokens/EQUALISER_BARS";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import type { AEqualiserProps } from "./AEqualiser.types";
+import type { AEqualiserProps } from "@ValenceMobile/components/AEqualiser/AEqualiser.types";
 
 const styles = StyleSheet.create({
   bar: { borderRadius: 2, height: "100%", transformOrigin: "bottom", width: 3 },

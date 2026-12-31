@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { LoadFigureProps } from "./LoadFigure.types";
+import type { LoadFigureProps } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/components/LoadFigure/LoadFigure.types";
 
 const ALIGNMENTS = {
   start: "",

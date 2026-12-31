@@ -4,7 +4,7 @@ import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { somePluginContributions } from "@ValenceClient/testing/somePluginContributions";
 import type { MyPermissions } from "@ValenceContracts/schemas/Permission";
 import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
-import { useMayStream } from "./useMayStream";
+import { useMayStream } from "@ValenceClient/streams/useMayStream";
 
 const fetchMyPermissions = vi.fn<() => Promise<MyPermissions>>();
 const fetchPluginContributions = vi.fn<() => Promise<PluginContributions>>();

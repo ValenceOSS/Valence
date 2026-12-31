@@ -1,9 +1,9 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
-import { handedOutCopyOf } from "./handedOutCopyOf";
-import { processedNameOf } from "./processedNameOf";
-import type { PictureCrop } from "./PictureCrop";
+import { PICTURE_FOLDERS } from "@ValenceServer/pictures/PICTURE_FOLDERS";
+import { handedOutCopyOf } from "@ValenceServer/pictures/handedOutCopyOf";
+import { processedNameOf } from "@ValenceServer/pictures/processedNameOf";
+import type { PictureCrop } from "@ValenceServer/pictures/PictureCrop";
 
 /**
  * Keeps an uploaded picture as it came among the originals, and beside it the cleaned copy that is

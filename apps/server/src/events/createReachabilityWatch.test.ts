@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createReachabilityWatch } from "./createReachabilityWatch";
+import { createReachabilityWatch } from "@ValenceServer/events/createReachabilityWatch";
 
 const watching = () => {
   const onLost = vi.fn();

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchScreenTime } from "./fetchScreenTime";
+import { fetchScreenTime } from "@ValenceClient/screenTime/fetchScreenTime";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

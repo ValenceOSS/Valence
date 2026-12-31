@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namesOfJobs } from "./namesOfJobs";
+import { namesOfJobs } from "@ValenceServer/library/namesOfJobs";
 
 describe("namesOfJobs", () => {
   it("names each person who did one of the jobs once, in order", () => {

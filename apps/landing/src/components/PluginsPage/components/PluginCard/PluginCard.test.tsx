@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { aCatalogueEntry } from "@ValenceLanding/testing/aCatalogueEntry";
-import { PluginCard } from "./PluginCard";
+import { PluginCard } from "@ValenceLanding/components/PluginsPage/components/PluginCard/PluginCard";
 
 describe("PluginCard", () => {
   it("says what the plugin is, who made it, which version, and in short what it may reach", () => {

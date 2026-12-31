@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rubberBand } from "./rubberBand";
+import { rubberBand } from "@ValenceLabs/core/components/Resizable/rubberBand";
 
 describe("rubberBand", () => {
   it("leaves a width inside its limits alone", () => {

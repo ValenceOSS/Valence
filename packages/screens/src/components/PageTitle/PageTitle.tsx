@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { PageTitleProps } from "./PageTitle.types";
+import type { PageTitleProps } from "@ValenceScreens/components/PageTitle/PageTitle.types";
 
 /**
  * The name of a page, written large at its top, the same on every page but the home page.

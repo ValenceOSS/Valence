@@ -5,7 +5,7 @@ import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGri
 import { RailCard } from "@ValenceScreens/components/RailCard/RailCard";
 import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import { groupCopies } from "@ValenceScreens/library/groupCopies";
-import type { MediaGridProps } from "./MediaGrid.types";
+import type { MediaGridProps } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
 import { t } from "@ValenceI18n/t";
 
 const POSTER_TO_WIDTH = 1.5;

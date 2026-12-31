@@ -5,7 +5,7 @@ import {
   fetchPlaylistFolders,
   filePlaylist,
   removePlaylistFolder,
-} from "./fetchPlaylistFolders";
+} from "@ValenceClient/music/fetchPlaylistFolders";
 
 const FOLDER = { id: "00000000-0000-4000-8000-0000000000f1", parentId: null, name: "Moving" };
 

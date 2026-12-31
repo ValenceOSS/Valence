@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xtreamClockOf } from "./xtreamClockOf";
+import { xtreamClockOf } from "@ValenceServer/live/xtreamClockOf";
 
 describe("xtreamClockOf", () => {
   it("writes a moment in the provider’s time zone, as its catch-up addresses take it", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeQuality } from "./describeQuality";
+import { describeQuality } from "@ValenceServer/library/describeQuality";
 
 describe("describeQuality", () => {
   it("names a plain sixteen-by-nine release by its height", () => {

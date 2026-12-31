@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAnnouncementUp } from "./isAnnouncementUp";
+import { isAnnouncementUp } from "@ValenceContracts/functions/isAnnouncementUp";
 
 const announcement = (endsAt: string | null) => ({
   id: "a",

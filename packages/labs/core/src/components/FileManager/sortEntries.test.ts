@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { sortEntries } from "./sortEntries";
-import type { FileEntry } from "./FileManager.types";
+import { sortEntries } from "@ValenceLabs/core/components/FileManager/sortEntries";
+import type { FileEntry } from "@ValenceLabs/core/components/FileManager/FileManager.types";
 
 const entries: FileEntry[] = [
   { id: "b", name: "Episode 10.mkv", kind: "video", sizeBytes: 30, changedAt: 1 },

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { numberInFile } from "./numberInFile";
+import { numberInFile } from "@ValenceRequests/cgroup/numberInFile";
 
 const NO_LIMIT = 2 ** 60;
 

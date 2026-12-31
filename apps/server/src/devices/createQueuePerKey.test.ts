@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createQueuePerKey } from "./createQueuePerKey";
+import { createQueuePerKey } from "@ValenceServer/devices/createQueuePerKey";
 
 /**
  * A promise the test settles by hand, so it decides when a piece of work finishes.

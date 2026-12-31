@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BusyHoursGrid } from "./BusyHoursGrid";
+import { BusyHoursGrid } from "@ValenceScreens/components/AdminArea/components/BusyHoursGrid/BusyHoursGrid";
 
 const startedAt = (day: number, hour: number, count: number) =>
   Array.from({ length: 7 }, (_, d) =>

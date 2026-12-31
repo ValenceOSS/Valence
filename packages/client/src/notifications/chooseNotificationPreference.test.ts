@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { chooseNotificationPreference } from "./chooseNotificationPreference";
+import { chooseNotificationPreference } from "@ValenceClient/notifications/chooseNotificationPreference";
 
 afterEach(() => {
   vi.unstubAllGlobals();

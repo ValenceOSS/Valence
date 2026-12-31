@@ -1,5 +1,5 @@
 import { render, userEvent } from "@testing-library/react-native";
-import { TheTelevisionsChoices } from "./TheTelevisionsChoices";
+import { TheTelevisionsChoices } from "@ValenceMobile/components/TheVideoRemote/components/TheTelevisionsChoices/TheTelevisionsChoices";
 import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
 
 const aSet = (heading: string, onChoose = jest.fn()): ASetOfChoices => ({

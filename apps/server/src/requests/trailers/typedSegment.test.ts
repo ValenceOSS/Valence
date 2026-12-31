@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { typedSegment } from "./typedSegment";
+import { typedSegment } from "@ValenceServer/requests/trailers/typedSegment";
 
 const streamOf = (...chunks: number[][]): ReadableStream<Uint8Array> =>
   new ReadableStream<Uint8Array>({

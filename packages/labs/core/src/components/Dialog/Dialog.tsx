@@ -1,18 +1,18 @@
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import { ListRowAnswerContext } from "@ValenceLabs/core/components/ListRow/ListRowAnswerContext";
 import { useCallback, useEffect, useRef } from "react";
-import type { DialogProps } from "./Dialog.types";
+import type { DialogProps } from "@ValenceLabs/core/components/Dialog/Dialog.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { coverPage } from "@ValenceLabs/core/functions/coverPage";
-import { dialogBackdropStyles } from "./dialogBackdropStyles";
-import { dialogFaceStyles } from "./dialogFaceStyles";
-import { dialogStyles } from "./dialogStyles";
-import { dialogViewportStyles } from "./dialogViewportStyles";
-import { useSheetDrag } from "./useSheetDrag";
+import { dialogBackdropStyles } from "@ValenceLabs/core/components/Dialog/dialogBackdropStyles";
+import { dialogFaceStyles } from "@ValenceLabs/core/components/Dialog/dialogFaceStyles";
+import { dialogStyles } from "@ValenceLabs/core/components/Dialog/dialogStyles";
+import { dialogViewportStyles } from "@ValenceLabs/core/components/Dialog/dialogViewportStyles";
+import { useSheetDrag } from "@ValenceLabs/core/components/Dialog/useSheetDrag";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { reduced } from "@ValenceLabs/core/animations/reduced";
 import { usePortalContainer } from "@ValenceLabs/core/functions/usePortalContainer";
-import "./dialog.css";
+import "@ValenceLabs/core/components/Dialog/dialog.css";
 
 /** A window over the page, framed twice like the app's panels, that fades and grows in, or as a sheet rises from the foot of the screen with a grabber that pulls it away, holds the page still while it is open and gives focus back where it came from when it closes. */
 const Dialog = ({

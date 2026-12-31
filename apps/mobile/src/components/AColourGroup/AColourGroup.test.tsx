@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react-nativ
 import { colourName } from "@ValenceClient/profiles/colourName";
 import { t } from "@ValenceI18n/t";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AColourGroup } from "./AColourGroup";
+import { AColourGroup } from "@ValenceMobile/components/AColourGroup/AColourGroup";
 
 /**
  * Lays the ready colours out across a card as wide as a phone's, as they wait to be before drawing.

@@ -7,7 +7,7 @@ import { t } from "@ValenceI18n/t";
 import { fuzzyScore } from "@ValenceCore/functions/fuzzyScore";
 import { requestAdminCommand } from "@ValenceScreens/admin/pendingAdminCommand";
 import { ADMIN_COMMANDS } from "@ValenceScreens/components/AdminArea/adminCommands";
-import type { AdminSearchProps } from "./AdminSearch.types";
+import type { AdminSearchProps } from "@ValenceScreens/components/AdminPage/components/AdminSearch/AdminSearch.types";
 
 const ACTION_PREFIX = "do:";
 

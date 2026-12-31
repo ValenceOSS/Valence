@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import type { ImportedList } from "./ImportedSong";
+import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
 
 const PageSchema = z.object({
   props: z.object({

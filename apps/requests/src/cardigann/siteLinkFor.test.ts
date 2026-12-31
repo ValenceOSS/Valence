@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readDefinition } from "./readDefinition";
-import { siteLinkFor } from "./siteLinkFor";
+import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
+import { siteLinkFor } from "@ValenceRequests/cardigann/siteLinkFor";
 
 const DEFINITION = readDefinition(`id: x
 name: X

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { UpdatesPanel } from "./UpdatesPanel";
+import { UpdatesPanel } from "@ValenceScreens/components/AdminArea/components/UpdatesPanel/UpdatesPanel";
 
 afterEach(() => {
   vi.unstubAllGlobals();

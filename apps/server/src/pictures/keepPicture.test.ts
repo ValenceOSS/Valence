@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { CROPS } from "./CROPS";
-import { keepPicture } from "./keepPicture";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { keepPicture } from "@ValenceServer/pictures/keepPicture";
 
 describe("keepPicture", () => {
   it("keeps the upload as it came among the originals, and its cleaned copy beside it", async () => {

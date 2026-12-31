@@ -1,5 +1,5 @@
 import { LinearGradient } from "expo-linear-gradient";
-import type { ShadeProps } from "./Shade.types";
+import type { ShadeProps } from "@ValenceTv/components/Shade/Shade.types";
 
 /**
  * Darkens part of a picture so what is written over it stays readable, as a gradient that falls

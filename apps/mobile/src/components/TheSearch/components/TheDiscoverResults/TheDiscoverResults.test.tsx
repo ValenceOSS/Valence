@@ -4,7 +4,7 @@ import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
 import { useDiscoverSearch } from "@ValenceClient/requests/useDiscoverSearch";
 import { useServerHas } from "@ValenceClient/about/useServerHas";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
-import { TheDiscoverResults } from "./TheDiscoverResults";
+import { TheDiscoverResults } from "@ValenceMobile/components/TheSearch/components/TheDiscoverResults/TheDiscoverResults";
 import type { ReactNode } from "react";
 
 jest.mock("@ValenceClient/requests/useDiscoverSearch");

@@ -1,4 +1,4 @@
-import { whereTheRoomIs } from "./whereTheRoomIs";
+import { whereTheRoomIs } from "@ValenceCore/functions/whereTheRoomIs";
 
 const TOGETHER_WITHIN_SECONDS = 2;
 

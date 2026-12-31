@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useTakingTurns } from "./useTakingTurns";
+import { useTakingTurns } from "@ValenceScreens/requests/useTakingTurns";
 
 beforeEach(() => {
   vi.useFakeTimers();

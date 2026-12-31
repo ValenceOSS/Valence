@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityBadges } from "./qualityBadges";
+import { qualityBadges } from "@ValenceClient/library/qualityBadges";
 
 describe("qualityBadges", () => {
   it("lets Atmos speak for the soundtrack on its own", () => {

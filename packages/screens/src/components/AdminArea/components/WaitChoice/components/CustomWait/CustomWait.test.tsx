@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CustomWait } from "./CustomWait";
+import { CustomWait } from "@ValenceScreens/components/AdminArea/components/WaitChoice/components/CustomWait/CustomWait";
 
 /**
  * Draws the field holding the wait given, in minutes.

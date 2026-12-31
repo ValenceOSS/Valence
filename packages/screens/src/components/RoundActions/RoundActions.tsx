@@ -5,7 +5,10 @@ import { ButtonMenu } from "@ValenceLabs/core/components/ButtonMenu/ButtonMenu";
 import { DropdownGroup } from "@ValenceLabs/core/components/DropdownGroup/DropdownGroup";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { RoundAction, RoundActionsProps } from "./RoundActions.types";
+import type {
+  RoundAction,
+  RoundActionsProps,
+} from "@ValenceScreens/components/RoundActions/RoundActions.types";
 
 const MOST_SHOWN = 5;
 

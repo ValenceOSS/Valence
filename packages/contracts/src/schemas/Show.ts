@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { ArtworkAddressesSchema } from "./ArtworkAddresses";
-import { MediaSummarySchema } from "./Library";
+import { ArtworkAddressesSchema } from "@ValenceContracts/schemas/ArtworkAddresses";
+import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 
 const ShowSummarySchema = z.object({
   id: z.string().min(1),

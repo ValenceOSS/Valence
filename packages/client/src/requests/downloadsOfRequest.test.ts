@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { downloadsOfRequest } from "./downloadsOfRequest";
+import { downloadsOfRequest } from "@ValenceClient/requests/downloadsOfRequest";
 import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 
 const PACK = "6ba7b810-9dad-11d1-80b4-000000000101";

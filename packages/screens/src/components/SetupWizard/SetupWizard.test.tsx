@@ -1,18 +1,19 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { chooseTheme } from "@ValenceClient/shell/theme";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { SetupWizard } from "./SetupWizard";
+import { SetupWizard } from "@ValenceScreens/components/SetupWizard/SetupWizard";
 import type * as Auth from "@ValenceClient/session/auth";
 import type { Answer } from "@ValenceClient/admin/sendToServer";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { SetupRequest, SetupResult, SetupStatus } from "@ValenceContracts/schemas/Setup";
-import type { AddLibrariesStepProps } from "./components/AddLibrariesStep/AddLibrariesStep.types";
-import type { CatalogueStepProps } from "./components/CatalogueStep/CatalogueStep.types";
-import type { HouseholdStepProps } from "./components/HouseholdStep/HouseholdStep.types";
-import type { ImportFromStepProps } from "./components/ImportFromStep/ImportFromStep.types";
-import type { ProfileStepProps } from "./components/ProfileStep/ProfileStep.types";
-import type { SetupWizardProps } from "./SetupWizard.types";
+import type { AddLibrariesStepProps } from "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep.types";
+import type { CatalogueStepProps } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep.types";
+import type { HouseholdStepProps } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep.types";
+import type { ImportFromStepProps } from "@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep.types";
+import type { ProfileStepProps } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep.types";
+import type { SetupWizardProps } from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
 
 const status: SetupStatus = {
   isComplete: false,
@@ -65,7 +66,7 @@ vi.mock("@ValenceClient/session/auth", async (importOriginal) => ({
   signInWithUsernameOrEmail,
 }));
 
-vi.mock("./components/ProfileStep/ProfileStep", () => ({
+vi.mock("@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep", () => ({
   ProfileStep: ({ onContinue }: ProfileStepProps) => (
     <section aria-label="Profile step">
       <button type="button" onClick={onContinue}>
@@ -75,7 +76,7 @@ vi.mock("./components/ProfileStep/ProfileStep", () => ({
   ),
 }));
 
-vi.mock("./components/HouseholdStep/HouseholdStep", () => ({
+vi.mock("@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep", () => ({
   HouseholdStep: ({ onBack, onContinue }: HouseholdStepProps) => (
     <section aria-label="Household step">
       <button type="button" onClick={onBack}>
@@ -93,7 +94,7 @@ vi.mock("./components/HouseholdStep/HouseholdStep", () => ({
   ),
 }));
 
-vi.mock("./components/CatalogueStep/CatalogueStep", () => ({
+vi.mock("@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep", () => ({
   CatalogueStep: ({ onBack, onSaved, onSkip }: CatalogueStepProps) => (
     <section aria-label="Catalogue step">
       <button type="button" onClick={onBack}>
@@ -109,54 +110,57 @@ vi.mock("./components/CatalogueStep/CatalogueStep", () => ({
   ),
 }));
 
-vi.mock("./components/AddLibrariesStep/AddLibrariesStep", () => ({
-  AddLibrariesStep: ({
-    libraries,
-    scans,
-    onRead,
-    onAdded,
-    onBack,
-    onContinue,
-  }: AddLibrariesStepProps) => (
-    <section aria-label="Libraries step">
-      <span>
-        {`${(libraries?.length ?? -1).toString()} held, ${scans.size.toString()} followed`}
-      </span>
-      <button
-        type="button"
-        onClick={() => {
-          onRead([]);
-        }}
-      >
-        Read none
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          onAdded(LIBRARY, "job-1");
-        }}
-      >
-        Add one being read
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          onAdded({ ...LIBRARY, id: "00000000-0000-4000-8000-000000000002" }, null);
-        }}
-      >
-        Add one not being read
-      </button>
-      <button type="button" onClick={onBack}>
-        Libraries back
-      </button>
-      <button type="button" onClick={onContinue}>
-        Libraries done
-      </button>
-    </section>
-  ),
-}));
+vi.mock(
+  "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep",
+  () => ({
+    AddLibrariesStep: ({
+      libraries,
+      scans,
+      onRead,
+      onAdded,
+      onBack,
+      onContinue,
+    }: AddLibrariesStepProps) => (
+      <section aria-label="Libraries step">
+        <span>
+          {`${(libraries?.length ?? -1).toString()} held, ${scans.size.toString()} followed`}
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            onRead([]);
+          }}
+        >
+          Read none
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            onAdded(LIBRARY, "job-1");
+          }}
+        >
+          Add one being read
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            onAdded({ ...LIBRARY, id: "00000000-0000-4000-8000-000000000002" }, null);
+          }}
+        >
+          Add one not being read
+        </button>
+        <button type="button" onClick={onBack}>
+          Libraries back
+        </button>
+        <button type="button" onClick={onContinue}>
+          Libraries done
+        </button>
+      </section>
+    ),
+  }),
+);
 
-vi.mock("./components/ImportFromStep/ImportFromStep", () => ({
+vi.mock("@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep", () => ({
   ImportFromStep: ({ onBack, onDone }: ImportFromStepProps) => (
     <section aria-label="Import step">
       <button type="button" onClick={onBack}>
@@ -210,8 +214,11 @@ const createAccount = async (email = "") => {
   await userEvent.click(screen.getByRole("button", { name: "Create my account" }));
 };
 
-const currentStep = () =>
-  screen.getByRole("navigation", { name: "Set up Valence" }).querySelector('[aria-current="step"]');
+const currentStep = () => screen.getByRole("navigation", { name: "Set up Valence" });
+
+afterEach(() => {
+  chooseTheme("system");
+});
 
 beforeEach(() => {
   completeSetup.mockReset().mockResolvedValue({
@@ -224,6 +231,14 @@ beforeEach(() => {
 });
 
 describe("SetupWizard", () => {
+  it("starts on the welcome, and says how many steps there are", () => {
+    renderWizard();
+
+    expect(screen.getByRole("heading", { name: "Set up Valence" })).toBeInTheDocument();
+    expect(currentStep()).toHaveTextContent("Welcome");
+    expect(currentStep()).toHaveTextContent("Step 1 of");
+  });
+
   it("walks from the welcome to the account and back again", async () => {
     renderWizard();
 
@@ -293,6 +308,11 @@ describe("SetupWizard", () => {
 
     await reachAccess("admin@valence.test");
     await userEvent.click(screen.getByRole("button", { name: "Remove http://192.168.1.40:5173" }));
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("button", { name: "Remove http://192.168.1.40:5173" }),
+      ).not.toBeInTheDocument();
+    });
     await userEvent.click(screen.getByRole("switch", { name: "Valence is served over HTTPS" }));
     await userEvent.click(screen.getByRole("button", { name: "Create my account" }));
 
@@ -552,8 +572,8 @@ describe("SetupWizard", () => {
   it("changes the theme from the header", async () => {
     renderWizard();
 
-    await userEvent.click(screen.getByRole("button", { name: "Dark" }));
+    await userEvent.click(screen.getByRole("button", { name: "Theme: System" }));
 
-    expect(screen.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Theme: Light" })).toBeInTheDocument();
   });
 });

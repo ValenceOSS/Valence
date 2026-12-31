@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { frameFromQuery } from "./frameFromQuery";
+import { frameFromQuery } from "@ValenceServer/pictures/frameFromQuery";
 
 describe("frameFromQuery", () => {
   it("reads where the picture sits", () => {

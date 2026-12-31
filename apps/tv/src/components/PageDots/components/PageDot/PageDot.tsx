@@ -4,7 +4,7 @@ import { PAGE_DOT } from "@ValenceTv/components/PageDots/PAGE_DOT";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { placeOfDot } from "@ValenceTv/components/PageDots/placeOfDot";
 import { StretchPill } from "@ValenceTv/components/StretchPill/StretchPill";
-import type { PageDotProps } from "./PageDot.types";
+import type { PageDotProps } from "@ValenceTv/components/PageDots/components/PageDot/PageDot.types";
 
 const HANDS_OVER = {
   duration: 300,

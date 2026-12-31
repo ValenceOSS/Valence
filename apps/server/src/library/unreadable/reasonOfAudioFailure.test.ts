@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { SoundlessFileError } from "./SoundlessFileError";
-import { reasonOfAudioFailure } from "./reasonOfAudioFailure";
+import { SoundlessFileError } from "@ValenceServer/library/unreadable/SoundlessFileError";
+import { reasonOfAudioFailure } from "@ValenceServer/library/unreadable/reasonOfAudioFailure";
 
 /**
  * An error by the name a reader gives it.

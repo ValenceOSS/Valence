@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { DialogCompanionDemo } from "./DialogCompanionDemo";
+import { DialogCompanionDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/DialogCompanionDemo";
 
 describe("DialogCompanionDemo", () => {
   it("opens a companion from the dialog", async () => {

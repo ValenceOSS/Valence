@@ -2,7 +2,7 @@ import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { aPluginFolder } from "@ValenceSDK/testing/aPluginFolder";
-import { readPluginDirectory } from "./readPluginDirectory";
+import { readPluginDirectory } from "@ValenceSDK/cli/readPluginDirectory";
 
 describe("readPluginDirectory", () => {
   it("reads the manifest, the code the entry names, and only the pictures under assets", () => {

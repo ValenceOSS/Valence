@@ -4,7 +4,7 @@ import { collectionQueries } from "@ValenceClient/query/collectionQueries";
 import { collectionsHolding } from "@ValenceClient/collections/collectionsHolding";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import { CollectionTile } from "@ValenceScreens/components/CollectionTile/CollectionTile";
-import type { CollectionShelfProps } from "./CollectionShelf.types";
+import type { CollectionShelfProps } from "@ValenceScreens/components/CollectionShelf/CollectionShelf.types";
 import { t } from "@ValenceI18n/t";
 
 /**

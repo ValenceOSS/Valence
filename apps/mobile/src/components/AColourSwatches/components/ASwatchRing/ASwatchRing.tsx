@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { SWATCH } from "@ValenceMobile/components/AColourSwatches/SWATCH";
 import { SWATCH_RING } from "@ValenceMobile/components/AColourSwatches/SWATCH_RING";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ASwatchRingProps } from "./ASwatchRing.types";
+import type { ASwatchRingProps } from "@ValenceMobile/components/AColourSwatches/components/ASwatchRing/ASwatchRing.types";
 
 const styles = StyleSheet.create({
   ring: {

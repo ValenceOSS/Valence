@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react-native";
 import { useAnimatedRef } from "react-native-reanimated";
 import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
 import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
-import { useShowsHere } from "./useShowsHere";
+import { useShowsHere } from "@ValenceMobile/carrying/useShowsHere";
 
 describe("useShowsHere", () => {
   it("shows a thing in a place once it is that place’s turn, and no longer once it goes", async () => {

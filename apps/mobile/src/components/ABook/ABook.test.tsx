@@ -10,7 +10,7 @@ import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlaye
 import { aBook } from "@ValenceMobile/testing/aBook";
 import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
 import { aChapter } from "@ValenceMobile/testing/aChapter";
-import { ABook } from "./ABook";
+import { ABook } from "@ValenceMobile/components/ABook/ABook";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import { profileQueries } from "@ValenceClient/query/profileQueries";

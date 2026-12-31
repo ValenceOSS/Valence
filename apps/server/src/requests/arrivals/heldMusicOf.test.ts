@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { heldMusicOf } from "./heldMusicOf";
+import { heldMusicOf } from "@ValenceServer/requests/arrivals/heldMusicOf";
 import type { MusicQuality } from "@ValenceContracts/schemas/ParsedRelease";
 
 const SONG = {

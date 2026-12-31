@@ -1,3 +1,4 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import {
@@ -17,9 +18,9 @@ import {
   REGENERATE_PREVIEWS_JOB,
   REGENERATE_TRICKPLAY_JOB,
 } from "@ValenceServer/jobs/JobQueue";
-import { clearJobCompletions } from "./createMediaStore";
+import { clearJobCompletions } from "@ValenceServer/library/createMediaStore";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { ClearableLibrary } from "./clearLibraryParts";
+import type { ClearableLibrary } from "@ValenceServer/library/clearLibraryParts";
 
 /**
  * The addresses a part pointed at, each once, leaving out the items that pointed at nothing.
@@ -44,7 +45,7 @@ const distinct = (held: (string | null)[]): string[] => [
  * @returns The library's parts, as the clearing work reaches them.
  */
 const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
-  const inLibrary = (libraryId: string) => eq(mediaItem.libraryId, libraryId);
+  const inLibrary = (libraryId: string) => and(eq(mediaItem.libraryId, libraryId), isNotExcluded());
 
   const itemsIn = (libraryId: string) =>
     db.select({ id: mediaItem.id }).from(mediaItem).where(inLibrary(libraryId));

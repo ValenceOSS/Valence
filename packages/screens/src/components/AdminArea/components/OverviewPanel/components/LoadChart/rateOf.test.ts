@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rateOf } from "./rateOf";
+import { rateOf } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/rateOf";
 
 describe("rateOf", () => {
   it("writes a rate as a size a second", () => {

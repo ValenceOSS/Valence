@@ -1,4 +1,4 @@
-import { REMOTE } from "./rcloneEnvironment";
+import { REMOTE } from "@ValenceServer/buckets/rcloneEnvironment";
 import type { StoredBucket } from "@ValenceContracts/schemas/Bucket";
 
 /**

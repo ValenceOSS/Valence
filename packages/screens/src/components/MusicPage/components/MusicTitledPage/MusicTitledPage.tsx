@@ -3,7 +3,7 @@ import { cardTintOf } from "@ValenceCore/functions/cardTintOf";
 import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGround";
 import { useMusicLights } from "@ValenceScreens/music/musicLights";
 import { useIsDarkPage } from "@ValenceScreens/library/useIsDarkPage";
-import type { MusicTitledPageProps } from "./MusicTitledPage.types";
+import type { MusicTitledPageProps } from "@ValenceScreens/components/MusicPage/components/MusicTitledPage/MusicTitledPage.types";
 
 /**
  * An album, an artist or a list of songs as a page of the music section, grounded in the colour of

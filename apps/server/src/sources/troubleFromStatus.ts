@@ -1,4 +1,4 @@
-import type { TroubleReason } from "./SourceTrouble";
+import type { TroubleReason } from "@ValenceServer/sources/SourceTrouble";
 
 /**
  * Says what went wrong when a site answered with something other than what was asked for, or

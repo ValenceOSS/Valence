@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { daysBefore } from "./daysBefore";
+import { daysBefore } from "@ValenceServer/smart/daysBefore";
 
 describe("daysBefore", () => {
   it("counts back whole days", () => {

@@ -1,5 +1,8 @@
-import { FACE_SIZES } from "./FACE_SIZES";
-import type { FaceOnTimeline, TimelineGroup } from "./AvatarTimeline.types";
+import { FACE_SIZES } from "@ValenceLabs/core/components/AvatarTimeline/FACE_SIZES";
+import type {
+  FaceOnTimeline,
+  TimelineGroup,
+} from "@ValenceLabs/core/components/AvatarTimeline/AvatarTimeline.types";
 
 type Gathering = { id: string; x: number; atSeconds: number; index: number }[];
 

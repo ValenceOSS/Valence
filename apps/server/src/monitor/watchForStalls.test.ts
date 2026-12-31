@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { watchForStalls } from "./watchForStalls";
+import { watchForStalls } from "@ValenceServer/monitor/watchForStalls";
 
 describe("watchForStalls", () => {
   beforeEach(() => {

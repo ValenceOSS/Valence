@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { describeVideoAxis, describeAudioAxis } from "./describePlaybackAxis";
+import { describeVideoAxis, describeAudioAxis } from "@ValenceCore/functions/describePlaybackAxis";
 import type { AudioDecision, Reason, VideoDecision } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const reason: Reason = {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formFor } from "./readIndexerForm";
+import { formFor } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/readIndexerForm";
 import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 
 const KEPT: Indexer = {

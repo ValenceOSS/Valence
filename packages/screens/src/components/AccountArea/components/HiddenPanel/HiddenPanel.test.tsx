@@ -3,7 +3,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { HiddenPanel } from "./HiddenPanel";
+import { HiddenPanel } from "@ValenceScreens/components/AccountArea/components/HiddenPanel/HiddenPanel";
 import type { Hidden } from "@ValenceContracts/schemas/Hidden";
 import type { HiddenSubject } from "@ValenceClient/library/fetchHidden";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";

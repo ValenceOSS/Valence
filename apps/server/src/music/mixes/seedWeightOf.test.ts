@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seedWeightOf } from "./seedWeightOf";
+import { seedWeightOf } from "@ValenceServer/music/mixes/seedWeightOf";
 
 describe("seedWeightOf", () => {
   it("counts an artist more the more they are played, up to a limit", () => {

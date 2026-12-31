@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { StatTile } from "./StatTile";
+import { StatTile } from "@ValenceUI/StatTile";
 
 describe("StatTile", () => {
   it("never draws a bar fuller than full or emptier than empty", () => {

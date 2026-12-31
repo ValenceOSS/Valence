@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { StillWatchingProps } from "./StillWatching.types";
+import type { StillWatchingProps } from "@ValenceMobile/components/StillWatching/StillWatching.types";
 import { t } from "@ValenceI18n/t";
 
 const A_SECOND = 1000;

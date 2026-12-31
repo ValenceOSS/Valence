@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { VALENCE_TOKENS } from "@ValenceUI/tokens";
 import type { HighlightRect } from "@ValenceUI/useSlidingHighlight";
-import type { HoverHighlightProps } from "./HoverHighlight.types";
+import type { HoverHighlightProps } from "@ValenceUI/HoverHighlight.types";
 
 const RADIUS_CLASSES = {
   none: "rounded-none",

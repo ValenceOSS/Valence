@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Checkbox } from "./Checkbox";
+import { Checkbox } from "@ValenceUI/Checkbox";
 
 describe("Checkbox", () => {
   it("ticks when its words are pressed, not only its box, and once", async () => {

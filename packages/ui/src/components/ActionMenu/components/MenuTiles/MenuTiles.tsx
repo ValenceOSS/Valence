@@ -3,10 +3,10 @@ import { useState } from "react";
 import { cn } from "@ValenceUI/cn";
 import { PageDots } from "@ValenceUI/PageDots";
 import { usePagedScroller } from "@ValenceUI/usePagedScroller";
-import { tileColumnsFor } from "./tileColumnsFor";
-import { tileScale } from "./tileScale";
+import { tileColumnsFor } from "@ValenceUI/tileColumnsFor";
+import { tileScale } from "@ValenceUI/tileScale";
 import type { CSSProperties } from "react";
-import type { MenuTilesProps } from "./MenuTiles.types";
+import type { MenuTilesProps } from "@ValenceUI/MenuTiles.types";
 
 /**
  * A menu's group drawn as tiles, a face over a name, side by side across the menu's whole width,

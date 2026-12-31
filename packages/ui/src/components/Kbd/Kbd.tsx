@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { KbdProps } from "./Kbd.types";
+import type { KbdProps } from "@ValenceUI/Kbd.types";
 
 const TONES = {
   field: "border border-[var(--surface-line)] bg-[var(--surface-active)] text-text-muted",

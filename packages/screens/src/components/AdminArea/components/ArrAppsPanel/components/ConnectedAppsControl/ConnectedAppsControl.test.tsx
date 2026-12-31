@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ConnectedAppsControl } from "./ConnectedAppsControl";
+import { ConnectedAppsControl } from "@ValenceScreens/components/AdminArea/components/ArrAppsPanel/components/ConnectedAppsControl/ConnectedAppsControl";
 
 const admin = vi.hoisted(() => ({ controlsConnectedApps: false }));
 

@@ -5,7 +5,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
 import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { ReaderContentsProps } from "./ReaderContents.types";
+import type { ReaderContentsProps } from "@ValenceScreens/components/ReaderContents/ReaderContents.types";
 import { t } from "@ValenceI18n/t";
 
 const INDENT_REM = 0.875;

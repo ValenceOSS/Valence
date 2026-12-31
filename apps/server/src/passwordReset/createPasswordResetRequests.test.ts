@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPasswordResetRequests } from "./createPasswordResetRequests";
+import { createPasswordResetRequests } from "@ValenceServer/passwordReset/createPasswordResetRequests";
 
 const ADA = { userId: "u1", email: "ada@example.com" };
 

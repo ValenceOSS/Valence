@@ -1,6 +1,6 @@
 import { getQuickJS } from "quickjs-emscripten";
 import { describe, expect, it } from "vitest";
-import { SANDBOX_HELPERS } from "./SANDBOX_HELPERS";
+import { SANDBOX_HELPERS } from "@ValenceServer/plugins/sandbox/SANDBOX_HELPERS";
 
 /**
  * Runs the helpers and then a script inside QuickJS, as a plugin's code runs, and reads back what

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { StepperChecklist } from "./StepperChecklist";
+import { StepperChecklist } from "@ValenceLabs/core/components/StepperChecklist/StepperChecklist";
 
 const steps = [
   {

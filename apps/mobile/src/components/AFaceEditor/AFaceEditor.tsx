@@ -22,7 +22,7 @@ import type {
 import { toneOfFilter } from "@ValenceContracts/functions/toneOfFilter";
 import type { LetterFont } from "@ValenceContracts/schemas/LetterFont";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
-import type { AFaceEditorProps } from "./AFaceEditor.types";
+import type { AFaceEditorProps } from "@ValenceMobile/components/AFaceEditor/AFaceEditor.types";
 import { t } from "@ValenceI18n/t";
 
 const PREVIEW = 180;

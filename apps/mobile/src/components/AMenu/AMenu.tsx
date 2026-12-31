@@ -3,7 +3,7 @@ import { Animated, Platform, StyleSheet } from "react-native";
 import { requireNativeView } from "expo";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
-import type { AMenuProps, NativeMenuProps } from "./AMenu.types";
+import type { AMenuProps, NativeMenuProps } from "@ValenceMobile/components/AMenu/AMenu.types";
 import { t } from "@ValenceI18n/t";
 
 const TheMenu = requireNativeView<NativeMenuProps>("ValenceMenu");

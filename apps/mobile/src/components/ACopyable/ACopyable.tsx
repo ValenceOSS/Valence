@@ -7,7 +7,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
-import type { ACopyableProps } from "./ACopyable.types";
+import type { ACopyableProps } from "@ValenceMobile/components/ACopyable/ACopyable.types";
 
 const SAID_FOR = 2000;
 

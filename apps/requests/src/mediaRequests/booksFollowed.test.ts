@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { booksFollowed } from "./booksFollowed";
+import { booksFollowed } from "@ValenceRequests/mediaRequests/booksFollowed";
 
 const book = (asin: string, isCompanion: boolean, openLibraryId: number | null = 1) => ({
   asin,

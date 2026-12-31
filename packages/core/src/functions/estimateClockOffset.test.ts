@@ -4,8 +4,8 @@ import {
   measurementJitter,
   offsetOf,
   roundTripOf,
-} from "./estimateClockOffset";
-import type { Reading } from "./estimateClockOffset";
+} from "@ValenceCore/functions/estimateClockOffset";
+import type { Reading } from "@ValenceCore/functions/estimateClockOffset";
 
 const exchange = (sentAtMs: number, serverAtMs: number, backAtMs: number): Reading => ({
   sentAtMs,

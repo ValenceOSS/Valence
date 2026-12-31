@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Hono } from "hono";
-import { createStreamMeter } from "./createStreamMeter";
+import { createStreamMeter } from "@ValenceServer/monitor/createStreamMeter";
 
 const appWith = (meter: ReturnType<typeof createStreamMeter>) => {
   const app = new Hono();

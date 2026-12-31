@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countsOf } from "./countsOf";
+import { countsOf } from "@ValenceMetrics/stats/countsOf";
 
 describe("countsOf", () => {
   it("counts the rows in each group, each row once per group", () => {

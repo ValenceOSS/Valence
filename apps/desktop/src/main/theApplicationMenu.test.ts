@@ -17,7 +17,7 @@ vi.mock("electron", () => ({
   shell: { openExternal: vi.fn() },
 }));
 
-const { theApplicationMenu } = await import("./theApplicationMenu");
+const { theApplicationMenu } = await import("@ValenceDesktop/main/theApplicationMenu");
 
 const everyItem = (items: Item[]): Item[] =>
   items.flatMap((item) => [item, ...everyItem(item.submenu ?? [])]);

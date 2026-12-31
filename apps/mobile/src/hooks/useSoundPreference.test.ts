@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { readSoundPreference } from "@ValenceClient/playback/soundPreference";
-import { useSoundPreference } from "./useSoundPreference";
+import { useSoundPreference } from "@ValenceMobile/hooks/useSoundPreference";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

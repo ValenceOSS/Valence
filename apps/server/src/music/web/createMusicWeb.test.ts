@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createServer } from "node:http";
-import { createMusicWeb } from "./createMusicWeb";
-import type { WebFetch } from "./createMusicWeb";
+import { createMusicWeb } from "@ValenceServer/music/web/createMusicWeb";
+import type { WebFetch } from "@ValenceServer/music/web/createMusicWeb";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 
 const PUBLIC = () => Promise.resolve(["93.184.216.34"]);

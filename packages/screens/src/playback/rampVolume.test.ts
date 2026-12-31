@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { rampVolume, STEP_MILLISECONDS } from "./rampVolume";
+import { rampVolume, STEP_MILLISECONDS } from "@ValenceScreens/playback/rampVolume";
 
 const OVER_MILLISECONDS = 700;
 

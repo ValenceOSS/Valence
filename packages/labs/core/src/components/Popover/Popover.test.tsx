@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import { Popover } from "./Popover";
+import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
 
 describe("Popover", () => {
   it("opens from its trigger, named by its title", async () => {

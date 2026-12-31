@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findProseComments } from "./findProseComments";
+import { findProseComments } from "@ValenceLint/comments/findProseComments";
 
 describe("findProseComments", () => {
   it("finds a line comment in Rust", () => {

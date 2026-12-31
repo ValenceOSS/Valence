@@ -7,7 +7,7 @@ import { ContextMenuTrigger } from "@ValenceLabs/core/components/ContextMenuTrig
 import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
 import { GroupedMenuItems } from "@ValenceScreens/components/GroupedMenu/components/GroupedMenuItems/GroupedMenuItems";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { MusicTileProps } from "./MusicTile.types";
+import type { MusicTileProps } from "@ValenceScreens/components/MusicTile/MusicTile.types";
 import { t } from "@ValenceI18n/t";
 
 const LIFTS = [

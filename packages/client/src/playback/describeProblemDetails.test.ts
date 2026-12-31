@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeProblemDetails } from "./describeProblemDetails";
+import { describeProblemDetails } from "@ValenceClient/playback/describeProblemDetails";
 
 describe("describeProblemDetails", () => {
   it("copies everything an admin needs, a line each", () => {

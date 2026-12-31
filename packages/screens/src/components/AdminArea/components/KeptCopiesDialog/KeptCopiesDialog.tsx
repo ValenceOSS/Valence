@@ -14,7 +14,7 @@ import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
 import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
-import type { KeptCopiesDialogProps } from "./KeptCopiesDialog.types";
+import type { KeptCopiesDialogProps } from "@ValenceScreens/components/AdminArea/components/KeptCopiesDialog/KeptCopiesDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

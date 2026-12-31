@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveJobsTimezone } from "./resolveJobsTimezone";
+import { resolveJobsTimezone } from "@ValenceServer/jobs/resolveJobsTimezone";
 
 describe("resolveJobsTimezone", () => {
   it("takes what the operator set, over anything detected", () => {

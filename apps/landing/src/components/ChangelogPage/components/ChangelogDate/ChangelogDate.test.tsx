@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ChangelogDate } from "./ChangelogDate";
+import { ChangelogDate } from "@ValenceLanding/components/ChangelogPage/components/ChangelogDate/ChangelogDate";
 
 describe("ChangelogDate", () => {
   it("says when the release shipped and which version it was", () => {

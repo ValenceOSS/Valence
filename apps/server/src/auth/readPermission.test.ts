@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS } from "@ValenceContracts/schemas/Permission";
-import { readPermission } from "./readPermission";
+import { readPermission } from "@ValenceServer/auth/readPermission";
 
 describe("readPermission", () => {
   it("reads back every permission the catalogue has", () => {

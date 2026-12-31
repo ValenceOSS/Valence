@@ -4,7 +4,7 @@ import { ShareBar } from "@ValenceLabs/core/components/ShareBar/ShareBar";
 import { PLAYBACK_MODES } from "@ValenceContracts/functions/describePlaybackMode";
 import { PLAYBACK_DELIVERIES } from "@ValenceScreens/admin/PLAYBACK_DELIVERIES";
 import { t } from "@ValenceI18n/t";
-import type { PlaybackModeShareProps } from "./PlaybackModeShare.types";
+import type { PlaybackModeShareProps } from "@ValenceScreens/components/AdminArea/components/PlaybackModeShare/PlaybackModeShare.types";
 
 const SHARE = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 0 });
 

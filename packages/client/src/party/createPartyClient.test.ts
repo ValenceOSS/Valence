@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPartyClient } from "./createPartyClient";
+import { createPartyClient } from "@ValenceClient/party/createPartyClient";
 import type { WatchParty } from "@ValenceContracts/schemas/WatchParty";
 import type { RealtimeClient } from "@ValenceClient/realtime/createRealtimeClient";
 import type { RealtimeEvent } from "@ValenceContracts/schemas/Realtime";

@@ -1,4 +1,4 @@
-import type { StatsSummaryProps } from "./StatsSummary.types";
+import type { StatsSummaryProps } from "@ValenceScreens/components/StatsSummary/StatsSummary.types";
 import { t } from "@ValenceI18n/t";
 
 /**

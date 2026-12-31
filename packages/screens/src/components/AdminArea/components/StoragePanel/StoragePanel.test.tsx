@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { StoragePanel } from "./StoragePanel";
+import { StoragePanel } from "@ValenceScreens/components/AdminArea/components/StoragePanel/StoragePanel";
 import type { Bucket } from "@ValenceContracts/schemas/Bucket";
 
 const fetchBuckets = vi.hoisted(() => vi.fn());

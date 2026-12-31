@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageCurlOf } from "./pageCurlOf";
+import { pageCurlOf } from "@ValenceCore/functions/pageCurlOf";
 
 describe("pageCurlOf", () => {
   const leaf = { x: 0, y: 0, width: 100, height: 100, spine: "left" as const };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describePicture } from "./describePicture";
+import { describePicture } from "@ValenceClient/library/describePicture";
 
 describe("describePicture", () => {
   it("says a picture’s resolution, and its range where it has more than the ordinary", () => {

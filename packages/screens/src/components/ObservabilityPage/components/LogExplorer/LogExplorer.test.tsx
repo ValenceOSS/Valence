@@ -7,12 +7,12 @@ import { fetchLogFacets } from "@ValenceClient/admin/fetchLogFacets";
 import { fetchLogHistogram } from "@ValenceClient/admin/fetchLogHistogram";
 import { fetchLogs } from "@ValenceClient/admin/fetchLogs";
 import { ObservabilitySearchHost } from "@ValenceScreens/testing/ObservabilitySearchHost";
-import { LogExplorer } from "./LogExplorer";
+import { LogExplorer } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/LogExplorer";
 import type { ReactElement } from "react";
 import type { JobDefinition } from "@ValenceClient/admin/fetchAdmin";
 import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
-import type { LogExplorerProps } from "./LogExplorer.types";
+import type { LogExplorerProps } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/LogExplorer.types";
 
 vi.mock("@ValenceClient/admin/fetchLogs", () => ({ fetchLogs: vi.fn(), watchLogs: vi.fn() }));
 vi.mock("@ValenceClient/admin/fetchLogHistogram", () => ({ fetchLogHistogram: vi.fn() }));

@@ -1,5 +1,6 @@
 type APreRollProps = {
   address: string;
+  isSkippable?: boolean;
   onDone: () => void;
 };
 

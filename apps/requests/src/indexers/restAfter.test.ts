@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { restAfter } from "./restAfter";
+import { restAfter } from "@ValenceRequests/indexers/restAfter";
 
 const MINUTE = 60_000;
 

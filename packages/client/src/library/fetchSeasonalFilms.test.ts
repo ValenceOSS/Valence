@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchSeasonalFilms } from "./fetchSeasonalFilms";
+import { fetchSeasonalFilms } from "@ValenceClient/library/fetchSeasonalFilms";
 
 const fetchMock = vi.fn();
 

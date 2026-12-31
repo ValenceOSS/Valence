@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupSeriesByFolder } from "./createMediaStore";
+import { groupSeriesByFolder } from "@ValenceServer/library/createMediaStore";
 
 const CURB = "/media/shows/Curb Your Enthusiasm";
 

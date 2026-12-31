@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readCertifications } from "./readCertifications";
+import { readCertifications } from "@ValenceServer/library/readCertifications";
 
 describe("collecting the certificates a catalogue holds", () => {
   it("reads a programme, which carries one rating per country", () => {

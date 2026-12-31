@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { diskShares } from "./diskShares";
+import { diskShares } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/DiskUsageCard/diskShares";
 
 const NAMES = { valence: "Valence", else: "Everything else", free: "Free" };
 

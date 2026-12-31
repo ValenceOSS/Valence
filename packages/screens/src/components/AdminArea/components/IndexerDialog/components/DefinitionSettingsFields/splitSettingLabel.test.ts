@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitSettingLabel } from "./splitSettingLabel";
+import { splitSettingLabel } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/splitSettingLabel";
 
 describe("splitSettingLabel", () => {
   it("splits a label into its title and the explanation after it", () => {

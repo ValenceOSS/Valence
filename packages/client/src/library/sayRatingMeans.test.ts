@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sayRatingMeans } from "./sayRatingMeans";
+import { sayRatingMeans } from "@ValenceClient/library/sayRatingMeans";
 
 describe("sayRatingMeans", () => {
   it("says what a British rating means", () => {

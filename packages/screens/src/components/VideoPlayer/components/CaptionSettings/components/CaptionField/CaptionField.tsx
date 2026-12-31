@@ -1,4 +1,4 @@
-import type { CaptionFieldProps } from "./CaptionField.types";
+import type { CaptionFieldProps } from "@ValenceScreens/components/VideoPlayer/components/CaptionSettings/components/CaptionField/CaptionField.types";
 
 /**
  * One setting in the caption panel: its name on the left, what it is set to on the right, and the

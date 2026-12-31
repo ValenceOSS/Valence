@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isWithoutADatabase } from "./isWithoutADatabase";
+import { isWithoutADatabase } from "@ValenceMetrics/db/isWithoutADatabase";
 
 describe("isWithoutADatabase", () => {
   afterEach(() => {

@@ -1,8 +1,8 @@
 import { ReadDeviceSchema } from "@ValenceContracts/schemas/SignedInDevice";
 import type { ReadDevice } from "@ValenceContracts/schemas/SignedInDevice";
 import { readFromServer } from "@ValenceClient/query/readFromServer";
-import { readRefusal } from "./readRefusal";
-import type { Refusal } from "./readRefusal";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
+import type { Refusal } from "@ValenceClient/admin/readRefusal";
 import { z } from "zod";
 import { t } from "@ValenceI18n/t";
 

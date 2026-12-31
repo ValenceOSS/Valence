@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aJellyfinServer } from "./testing/aJellyfinServer";
+import { aJellyfinServer } from "@ValenceServer/jellyfin/testing/aJellyfinServer";
 
 describe("registerJellyfinImages", () => {
   it("send a picture by its tag without a token, narrowed to the size asked for", async () => {

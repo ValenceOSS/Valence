@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Animated } from "react-native";
-import type { ALetterProps } from "./ALetter.types";
+import type { ALetterProps } from "@ValenceMobile/components/ASplash/components/AWordOpening/components/ALetter/ALetter.types";
 
 const RISES_FROM = 8;
 

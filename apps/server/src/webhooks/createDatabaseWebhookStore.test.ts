@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { createDatabaseWebhookStore } from "./createDatabaseWebhookStore";
+import { createDatabaseWebhookStore } from "@ValenceServer/webhooks/createDatabaseWebhookStore";
 import type { CustomWebhook } from "@ValenceContracts/schemas/Webhook";
 
 const STARTING_POSTGRES_MS = 60_000;

@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, userEvent } from "@testing-library/react-native";
 import { liveQueries } from "@ValenceClient/query/liveQueries";
 import type { LiveRecording } from "@ValenceContracts/schemas/LiveTv";
-import { ACatchUpSheet } from "./ACatchUpSheet";
+import { ACatchUpSheet } from "@ValenceMobile/components/TheLiveTv/components/ACatchUpSheet/ACatchUpSheet";
 
 const CHANNEL = {
   id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",

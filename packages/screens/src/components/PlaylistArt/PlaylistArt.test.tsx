@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { PlaylistArt } from "./PlaylistArt";
+import { PlaylistArt } from "@ValenceScreens/components/PlaylistArt/PlaylistArt";
 
 const URL = "https://music.apple.com/gb/playlist/x/pl.1";
 

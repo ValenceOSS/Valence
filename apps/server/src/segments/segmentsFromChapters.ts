@@ -1,8 +1,8 @@
 import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
-import type { HeldSegment } from "./HeldSegment";
-import { kindOfChapter } from "./kindOfChapter";
-import { isPlausible } from "./SegmentProvider";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
+import { kindOfChapter } from "@ValenceServer/segments/kindOfChapter";
+import { isPlausible } from "@ValenceServer/segments/SegmentProvider";
 
 type Stretch = { kind: SegmentKind; startSeconds: number; endSeconds: number };
 

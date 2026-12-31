@@ -1,4 +1,4 @@
-import type { Role } from "./palette.types";
+import type { Role } from "@ValenceLabsSite/lab/palette.types";
 
 const ROLES: readonly Role[] = [
   { name: "surface", light: "mist", dark: "void", use: "The page" },

@@ -1,7 +1,7 @@
 import { Worker } from "node:worker_threads";
 import { z } from "zod";
 import type { Range } from "@ValenceCore/functions/findSharedAudio";
-import type { AudioMatcher } from "./AudioMatcher";
+import type { AudioMatcher } from "@ValenceServer/segments/AudioMatcher";
 
 const RangeSchema = z.object({ startSeconds: z.number(), endSeconds: z.number() });
 

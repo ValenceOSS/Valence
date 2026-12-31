@@ -14,7 +14,7 @@ import { ThisPhonesNotifications } from "@ValenceMobile/components/TheAccount/co
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
-import type { TheDevicesProps } from "./TheDevices.types";
+import type { TheDevicesProps } from "@ValenceMobile/components/TheAccount/components/TheDevices/TheDevices.types";
 
 const styles = StyleSheet.create({
   section: { padding: 16 },

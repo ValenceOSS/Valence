@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useCopied } from "./useCopied";
+import { useCopied } from "@ValenceLabs/core/functions/useCopied";
 
 afterEach(() => {
   vi.useRealTimers();

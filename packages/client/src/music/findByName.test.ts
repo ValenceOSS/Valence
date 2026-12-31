@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { findByName } from "./findByName";
+import { findByName } from "@ValenceClient/music/findByName";
 import type { MusicAlbum, MusicArtist } from "@ValenceContracts/schemas/Music";
 import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 

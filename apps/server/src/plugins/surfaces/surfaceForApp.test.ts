@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
-import { surfaceForApp } from "./surfaceForApp";
+import { surfaceForApp } from "@ValenceServer/plugins/surfaces/surfaceForApp";
 
 const SURFACE: Surface = {
   blocks: [{ type: "toggle", field: "a", label: "A", value: true, action: { id: "save" } }],

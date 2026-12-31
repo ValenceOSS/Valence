@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AddAccountFormSchema } from "./AddAccountFormSchema";
+import { AddAccountFormSchema } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AddAccountDialog/AddAccountFormSchema";
 
 const FILLED = {
   name: "Ada",

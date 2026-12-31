@@ -7,11 +7,11 @@ import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGrou
 import { DiscordStatusCard } from "@ValenceScreens/components/DiscordSettings/components/DiscordStatusCard/DiscordStatusCard";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { PanelCardAction } from "@ValenceScreens/components/PanelCardAction/PanelCardAction";
-import { useDiscordSamples } from "./useDiscordSamples";
-import { theDiscordPreview } from "./theDiscordPreview";
-import { theCardOf } from "./theCardOf";
-import type { PreviewState } from "./theDiscordPreview";
-import type { DiscordPreviewProps } from "./DiscordPreview.types";
+import { useDiscordSamples } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/useDiscordSamples";
+import { theDiscordPreview } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/theDiscordPreview";
+import { theCardOf } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/theCardOf";
+import type { PreviewState } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/theDiscordPreview";
+import type { DiscordPreviewProps } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/DiscordPreview.types";
 import { theBuildInfo } from "@ValenceClient/about/theBuildInfo";
 import { t } from "@ValenceI18n/t";
 

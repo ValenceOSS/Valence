@@ -10,7 +10,7 @@ import {
   settleTween,
   staggerVariants,
 } from "@ValenceUI/animations/reveal";
-import type { StepperProps } from "./Stepper.types";
+import type { StepperProps } from "@ValenceUI/Stepper.types";
 import { t } from "@ValenceI18n/t";
 
 /**

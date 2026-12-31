@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useRef } from "react";
 import { describe, expect, it } from "vitest";
-import { useEdgeFade } from "./useEdgeFade";
+import { useEdgeFade } from "@ValenceLabs/core/components/Sidebar/useEdgeFade";
 
 const List = () => {
   const box = useRef<HTMLDivElement>(null);

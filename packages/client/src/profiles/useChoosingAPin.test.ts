@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useChoosingAPin } from "./useChoosingAPin";
+import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
 
 describe("useChoosingAPin", () => {
   it("starts empty, on the first time, with nothing missed", () => {

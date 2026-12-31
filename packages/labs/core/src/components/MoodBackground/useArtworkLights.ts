@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { cardTintOf } from "@ValenceCore/functions/cardTintOf";
 import { lightsOfPixels, READ_AT } from "@ValenceCore/pictures/lightsOfPixels";
-import type { MoodLight } from "./MoodBackground.types";
+import type { MoodLight } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 
 type Read = { lights: readonly MoodLight[]; tint: string | null };
 

@@ -5,8 +5,8 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { user, userProfile } from "#dialect/Schema";
-import { createDatabaseHouseholdService } from "./createDatabaseHouseholdService";
-import { HOUSEHOLD_LIMITS } from "./HouseholdPicture";
+import { createDatabaseHouseholdService } from "@ValenceServer/household/createDatabaseHouseholdService";
+import { HOUSEHOLD_LIMITS } from "@ValenceServer/household/HouseholdPicture";
 
 const STARTING_POSTGRES_MS = 60_000;
 

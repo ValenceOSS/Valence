@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { audnexusRegionOf } from "./audnexusRegionOf";
+import { audnexusRegionOf } from "@ValenceServer/books/matching/audnexusRegionOf";
 
 describe("audnexusRegionOf", () => {
   it("files a store under its own region, and an unknown one under the American", () => {

@@ -3,7 +3,7 @@ import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/Fo
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { RUN_FILTER_LOOKS } from "@ValenceScreens/status/RUN_FILTER_LOOKS";
 import type { JobRunFilter } from "@ValenceContracts/schemas/JobRun";
-import type { JobRunMixProps } from "./JobRunMix.types";
+import type { JobRunMixProps } from "@ValenceScreens/components/ObservabilityPage/components/JobRunMix/JobRunMix.types";
 import { Fragment } from "react";
 import type { ReactNode } from "react";
 import { t } from "@ValenceI18n/t";

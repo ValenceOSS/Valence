@@ -4,7 +4,7 @@ import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircl
 import { APageScrubber } from "@ValenceMobile/components/APageScrubber/APageScrubber";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AReaderRailProps } from "./AReaderRail.types";
+import type { AReaderRailProps } from "@ValenceMobile/components/AReader/components/AReaderRail/AReaderRail.types";
 import { t } from "@ValenceI18n/t";
 
 const OUTLINES = {

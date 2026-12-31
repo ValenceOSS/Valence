@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryDrives } from "./libraryDrives";
+import { libraryDrives } from "@ValenceScreens/components/AdminArea/libraryDrives";
 
 const disk = (
   mountPoint: string,

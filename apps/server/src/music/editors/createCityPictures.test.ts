@@ -4,7 +4,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { createCityPictures } from "./createCityPictures";
+import { createCityPictures } from "@ValenceServer/music/editors/createCityPictures";
 
 const aPhoto = async () =>
   new Uint8Array(

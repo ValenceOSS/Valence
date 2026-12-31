@@ -1,4 +1,7 @@
-import type { LogoCrop, LogoPainter } from "./ProgrammeGuide.types";
+import type {
+  LogoCrop,
+  LogoPainter,
+} from "@ValenceLabs/core/components/ProgrammeGuide/ProgrammeGuide.types";
 
 const LONGEST = 320;
 

@@ -4,7 +4,7 @@ import { forgetTheMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
 import { forgetThePreviewPlayer, thePreviewPlayer } from "@ValenceClient/music/thePreviewPlayer";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { useStopsPreviewsOnLeaving } from "./useStopsPreviewsOnLeaving";
+import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
 import type { PreviewAudio } from "@ValenceClient/music/PreviewAudio";
 
 afterEach(() => {

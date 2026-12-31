@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemotePicture";
 import { thumbnailAt } from "@ValenceClient/playback/fetchTrickplay";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
-import type { TheFrameAtProps } from "./TheFrameAt.types";
+import type { TheFrameAtProps } from "@ValenceMobile/components/Watching/components/TheFrameAt/TheFrameAt.types";
 
 const styles = StyleSheet.create({
   frame: {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { TelemetryReportSchema } from "./TelemetryReport";
+import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport";
 
 const TELEMETRY_HELD_OFF_REASONS = ["setting", "environment", "setup"] as const;
 

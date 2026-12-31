@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
-import { describePlaybackMode } from "./describePlaybackMode";
+import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
 const reason: Reason = {
   code: "ClientSupportsSource",
   detail: verbatimMessage("Client declares support"),

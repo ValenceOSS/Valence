@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { discFolderOf } from "./discFolderOf";
+import { discFolderOf } from "@ValenceServer/library/naming/discFolderOf";
 
 describe("discFolderOf", () => {
   it("reads the folder a disc was copied into from one of its streams", () => {

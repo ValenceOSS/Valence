@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hashOfRelease } from "./hashOfRelease";
+import { hashOfRelease } from "@ValenceCore/releases/hashOfRelease";
 
 const HASH = "c12fe1c06bba254a9dc9f519b335aa7c1367a88a";
 

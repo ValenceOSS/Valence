@@ -1,4 +1,4 @@
-import { FILMS } from "./FILMS";
+import { FILMS } from "@ValenceLabsSite/pages/media/FILMS";
 import type { Film } from "@ValenceLabs/screens/media/Film.types";
 
 /** The film with the id given, or the first film where there is none. */

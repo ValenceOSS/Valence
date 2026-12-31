@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pathInLibrary } from "./pathInLibrary";
+import { pathInLibrary } from "@ValenceScreens/components/AdminArea/pathInLibrary";
 
 describe("pathInLibrary", () => {
   it("writes a path as it sits inside its library", () => {

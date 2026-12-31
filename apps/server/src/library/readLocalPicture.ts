@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import { handedOutCopyOf } from "@ValenceServer/pictures/handedOutCopyOf";
-import { uploadAddressOf } from "./uploadAddressOf";
+import { uploadAddressOf } from "@ValenceServer/library/uploadAddressOf";
 
 const DISK = /^valence-disk:([A-Za-z0-9_-]+)$/u;
 

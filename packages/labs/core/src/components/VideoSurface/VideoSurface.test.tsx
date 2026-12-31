@@ -1,7 +1,7 @@
 import { createRef } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { VideoSurface } from "./VideoSurface";
+import { VideoSurface } from "@ValenceLabs/core/components/VideoSurface/VideoSurface";
 
 const ENGLISH = { id: "en", label: "English", language: "en", src: "/en.vtt" };
 

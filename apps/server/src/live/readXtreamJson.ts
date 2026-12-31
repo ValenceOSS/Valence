@@ -1,4 +1,4 @@
-import { readRemoteText } from "./readRemoteText";
+import { readRemoteText } from "@ValenceServer/live/readRemoteText";
 import type { z } from "zod";
 
 /**

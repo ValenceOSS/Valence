@@ -15,7 +15,7 @@ import { FilmCard } from "@ValenceLabs/screens/media/FilmCard";
 import type { HomeScreenProps } from "@ValenceLabs/screens/media/HomeScreen.types";
 import { PlayButton } from "@ValenceLabs/screens/media/PlayButton";
 import { runtimeText } from "@ValenceLabs/screens/media/runtimeText";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 const HomeScreen = ({
   featured,

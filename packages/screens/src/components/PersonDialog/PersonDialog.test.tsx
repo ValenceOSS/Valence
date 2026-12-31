@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { PersonDialog } from "./PersonDialog";
+import { PersonDialog } from "@ValenceScreens/components/PersonDialog/PersonDialog";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { Person, PersonCredits } from "@ValenceContracts/schemas/Person";
 

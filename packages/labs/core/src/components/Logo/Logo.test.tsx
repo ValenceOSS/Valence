@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Logo } from "./Logo";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
 
 /**
  * The box the mark is drawn in, which is the element taking the size.

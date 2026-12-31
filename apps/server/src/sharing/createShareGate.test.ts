@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { createShareGate, SHARE_COOKIE } from "./createShareGate";
-import type { ResolvedShare, ShareService } from "./ShareService";
+import { createShareGate, SHARE_COOKIE } from "@ValenceServer/sharing/createShareGate";
+import type { ResolvedShare, ShareService } from "@ValenceServer/sharing/ShareService";
 
 const A_SHARE: ResolvedShare = {
   id: "share-1",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { homeRowKey } from "./homeRowKey";
+import { homeRowKey } from "@ValenceServer/plugins/service/homeRowKey";
 
 describe("homeRowKey", () => {
   it("keeps one person’s row apart from another’s, whatever the ids hold", () => {

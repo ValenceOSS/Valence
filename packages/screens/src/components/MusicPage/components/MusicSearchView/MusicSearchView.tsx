@@ -16,8 +16,8 @@ import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
 import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
 import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
-import { NotInYourLibrary } from "./components/NotInYourLibrary/NotInYourLibrary";
-import type { MusicSearchViewProps } from "./MusicSearchView.types";
+import { NotInYourLibrary } from "@ValenceScreens/components/MusicPage/components/MusicSearchView/components/NotInYourLibrary/NotInYourLibrary";
+import type { MusicSearchViewProps } from "@ValenceScreens/components/MusicPage/components/MusicSearchView/MusicSearchView.types";
 import { t } from "@ValenceI18n/t";
 
 const SETTLE_MS = 250;

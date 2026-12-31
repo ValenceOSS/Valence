@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { t } from "@ValenceI18n/t";
-import { hoursInWords } from "./hoursInWords";
+import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
 
 describe("hoursInWords", () => {
   it("says minutes under an hour", () => {

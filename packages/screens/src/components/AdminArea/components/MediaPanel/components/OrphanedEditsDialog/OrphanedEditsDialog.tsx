@@ -19,7 +19,7 @@ import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
-import type { OrphanedEditsDialogProps } from "./OrphanedEditsDialog.types";
+import type { OrphanedEditsDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/OrphanedEditsDialog/OrphanedEditsDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const SEARCH_SETTLES_MS = 250;

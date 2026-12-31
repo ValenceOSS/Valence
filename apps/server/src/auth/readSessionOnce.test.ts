@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { readSessionOnce } from "./readSessionOnce";
-import type { ResolvesSessions } from "./readSessionOnce";
-import type { ValenceAuth } from "./Auth";
+import { readSessionOnce } from "@ValenceServer/auth/readSessionOnce";
+import type { ResolvesSessions } from "@ValenceServer/auth/readSessionOnce";
+import type { ValenceAuth } from "@ValenceServer/auth/Auth";
 
 type Session = Awaited<ReturnType<ValenceAuth["api"]["getSession"]>>;
 

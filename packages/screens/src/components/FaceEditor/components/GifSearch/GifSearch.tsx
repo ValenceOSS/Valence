@@ -4,7 +4,7 @@ import { GifPicker } from "@ValenceLabs/core/components/GifPicker/GifPicker";
 import { gifQueries } from "@ValenceClient/query/gifQueries";
 import { useSettledValue } from "@ValenceClient/profiles/useSettledValue";
 import { t } from "@ValenceI18n/t";
-import type { GifSearchProps } from "./GifSearch.types";
+import type { GifSearchProps } from "@ValenceScreens/components/FaceEditor/components/GifSearch/GifSearch.types";
 
 const SETTLES_AFTER = 300;
 

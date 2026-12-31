@@ -1,7 +1,7 @@
 import { TomatoMark } from "@ValenceScreens/components/TomatoMark/TomatoMark";
 import { describeTitleDetails } from "@ValenceClient/library/describeTitleDetails";
 import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
-import type { TitleDetailsProps } from "./TitleDetails.types";
+import type { TitleDetailsProps } from "@ValenceScreens/components/TitleDetails/TitleDetails.types";
 import { t } from "@ValenceI18n/t";
 
 /**

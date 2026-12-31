@@ -19,7 +19,7 @@ import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheManagedProfileProps } from "./TheManagedProfile.types";
+import type { TheManagedProfileProps } from "@ValenceMobile/components/TheAccount/components/TheManagedProfile/TheManagedProfile.types";
 import { t } from "@ValenceI18n/t";
 import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
 

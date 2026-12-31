@@ -1,8 +1,8 @@
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
-import { dailyInstalls, installs } from "./Schema";
-import type { MetricsSchema } from "./MetricsDatabase";
+import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
+import type { MetricsSchema } from "@ValenceMetrics/db/MetricsDatabase";
 
 let opened: PostgresJsDatabase<MetricsSchema> | null = null;
 

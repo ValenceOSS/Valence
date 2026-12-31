@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { createCategoryMap } from "./createCategoryMap";
-import { createThreadedSearchReader } from "./createThreadedSearchReader";
-import { pageForTest } from "./pageForTest";
-import { readSearchResults } from "./readSearchResults";
+import { createCategoryMap } from "@ValenceRequests/cardigann/createCategoryMap";
+import { createThreadedSearchReader } from "@ValenceRequests/cardigann/createThreadedSearchReader";
+import { pageForTest } from "@ValenceRequests/cardigann/pageForTest";
+import { readSearchResults } from "@ValenceRequests/cardigann/readSearchResults";
 
 describe("createThreadedSearchReader", () => {
   it("reads a page on a thread into the same releases as reading it here", async () => {

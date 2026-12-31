@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
-import { NavLink } from "./NavLink";
+import { NavLink } from "@ValenceUI/SiteNav/NavLink";
 
 /**
  * Stands in for a site's own router link, marking which links went through it.

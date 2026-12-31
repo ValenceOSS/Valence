@@ -2,7 +2,7 @@ import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { describeCredit } from "@ValenceClient/people/describeCredit";
 import { IN_LIBRARY_BADGE } from "@ValenceScreens/library/IN_LIBRARY_BADGE";
-import type { CreditRowProps } from "./CreditRow.types";
+import type { CreditRowProps } from "@ValenceScreens/components/PersonDialog/components/CreditRow/CreditRow.types";
 
 /**
  * One title somebody was in, on their timeline: its poster, its name and the part they played,

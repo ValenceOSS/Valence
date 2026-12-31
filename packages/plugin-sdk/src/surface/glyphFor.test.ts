@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ICON_NAMES } from "./ICON_NAMES";
-import { glyphFor } from "./glyphFor";
-import type { IconGlyphName } from "./ICON_GLYPHS";
+import { ICON_NAMES } from "@ValenceSDK/surface/ICON_NAMES";
+import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import type { IconGlyphName } from "@ValenceSDK/surface/ICON_GLYPHS";
 
 const SET: Readonly<Record<IconGlyphName, string>> = {
   CircleAlert: "CircleAlert",

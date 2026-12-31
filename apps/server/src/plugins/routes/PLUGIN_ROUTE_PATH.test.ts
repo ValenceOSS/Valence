@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLUGIN_ROUTE_PATH } from "./PLUGIN_ROUTE_PATH";
+import { PLUGIN_ROUTE_PATH } from "@ValenceServer/plugins/routes/PLUGIN_ROUTE_PATH";
 
 describe("PLUGIN_ROUTE_PATH", () => {
   it("matches a plugin route and anything under it", () => {

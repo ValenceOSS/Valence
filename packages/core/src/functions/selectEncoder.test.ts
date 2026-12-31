@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { selectEncoder } from "./selectEncoder";
-import type { Capabilities } from "./selectEncoder";
+import { selectEncoder } from "@ValenceCore/functions/selectEncoder";
+import type { Capabilities } from "@ValenceCore/functions/selectEncoder";
 
 const capabilities: Capabilities = {
   encoders: [

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { syntheticJellyfinId } from "./syntheticJellyfinId";
+import { syntheticJellyfinId } from "@ValenceServer/jellyfin/syntheticJellyfinId";
 
 describe("syntheticJellyfinId", () => {
   it("tells different things and different kinds apart", () => {

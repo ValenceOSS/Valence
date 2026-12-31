@@ -2,8 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
 import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 import type { Acting } from "@ValenceServer/profiles/acting/Acting";
-import { readViewer } from "./readViewer";
-import type { ReadsViewers } from "./readViewer";
+import { readViewer } from "@ValenceServer/visibility/readViewer";
+import type { ReadsViewers } from "@ValenceServer/visibility/readViewer";
 
 const acting = vi.fn<(headers: Headers) => Promise<Acting | null>>();
 const grants = vi.fn<(headers: Headers) => Promise<ReadonlySet<GrantedPermission>>>();

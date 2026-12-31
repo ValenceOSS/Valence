@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
 import { fetchShows } from "@ValenceClient/library/fetchShows";
 import { LibrarySchema } from "@ValenceContracts/schemas/Library";
-import { useTheProgrammeOf } from "./useTheProgrammeOf";
+import { useTheProgrammeOf } from "@ValenceMobile/components/SignedIn/useTheProgrammeOf";
 import type { ReactNode } from "react";
 
 jest.mock("@ValenceClient/library/fetchLibrary");

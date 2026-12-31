@@ -7,8 +7,8 @@ import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { aboutQueries } from "@ValenceClient/query/aboutQueries";
 import { valenceUserAgent } from "@ValenceCore/network/valenceUserAgent";
 import { t } from "@ValenceI18n/t";
-import { XTREAM_USER_AGENTS } from "./XTREAM_USER_AGENTS";
-import type { XtreamUserAgentFieldProps } from "./XtreamUserAgentField.types";
+import { XTREAM_USER_AGENTS } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XTREAM_USER_AGENTS";
+import type { XtreamUserAgentFieldProps } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XtreamUserAgentField.types";
 
 type UserAgentChoice = "valence" | "vlc" | "chrome" | "custom";
 

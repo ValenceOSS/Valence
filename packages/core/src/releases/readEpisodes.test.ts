@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readEpisodes } from "./readEpisodes";
+import { readEpisodes } from "@ValenceCore/releases/readEpisodes";
 
 describe("readEpisodes", () => {
   it("reads one episode, several, and a range", () => {

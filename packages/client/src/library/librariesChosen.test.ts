@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
-import { librariesChosen } from "./librariesChosen";
+import { librariesChosen } from "@ValenceClient/library/librariesChosen";
 
 const MINE = aLibrary({ id: "mine" });
 const THEIRS = aLibrary({ id: "theirs", linkedServerId: "films" });

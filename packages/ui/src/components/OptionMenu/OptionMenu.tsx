@@ -16,7 +16,7 @@ import { usePortalContainer } from "@ValenceUI/usePortalContainer";
 import { HoverHighlight } from "@ValenceUI/HoverHighlight";
 import { MenuPages } from "@ValenceUI/MenuPages";
 import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
-import type { MenuGroup, MenuOption, OptionMenuProps } from "./OptionMenu.types";
+import type { MenuGroup, MenuOption, OptionMenuProps } from "@ValenceUI/OptionMenu.types";
 import { t } from "@ValenceI18n/t";
 
 const HOVER_OPENS_MS = 120;

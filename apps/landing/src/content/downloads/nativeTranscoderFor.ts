@@ -1,5 +1,5 @@
 import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
-import type { Platform } from "./Platform";
+import type { Platform } from "@ValenceLanding/content/downloads/Platform";
 
 type NativeTranscoder = { label: string; url: string };
 

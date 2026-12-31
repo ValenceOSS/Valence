@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fileKindOf } from "./fileKindOf";
+import { fileKindOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/fileKindOf";
 
 describe("fileKindOf", () => {
   it("tells a folder, and a file by its extension whatever its case", () => {

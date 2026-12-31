@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fillTemplate } from "./fillTemplate";
+import { fillTemplate } from "@ValenceSDK/cli/fillTemplate";
 
 describe("fillTemplate", () => {
   it("fills every hole, escaping what goes in", () => {

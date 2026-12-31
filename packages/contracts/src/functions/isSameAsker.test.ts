@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSameAsker } from "./isSameAsker";
+import { isSameAsker } from "@ValenceContracts/functions/isSameAsker";
 
 const KID = { profileId: "p-kid", name: "Kid" };
 const PARENT = { profileId: "p-parent", name: "Parent" };

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import { readAppleEditorsShelves } from "./readAppleEditorsShelves";
+import { readAppleEditorsShelves } from "@ValenceServer/music/web/apple/readAppleEditorsShelves";
 
 const playlist = (n: number): JsonValue => ({
   titleLinks: [{ title: `List ${n.toString()}` }],

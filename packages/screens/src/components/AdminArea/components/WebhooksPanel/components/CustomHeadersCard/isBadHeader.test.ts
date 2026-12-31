@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isBadHeader } from "./isBadHeader";
+import { isBadHeader } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomHeadersCard/isBadHeader";
 
 describe("isBadHeader", () => {
   it("takes an ordinary header", () => {

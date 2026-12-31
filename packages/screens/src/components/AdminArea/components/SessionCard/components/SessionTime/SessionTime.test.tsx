@@ -2,7 +2,7 @@ import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { anActiveSession } from "@ValenceScreens/testing/anActiveSession";
 import { aSessionPlayback } from "@ValenceScreens/testing/aSessionPlayback";
-import { SessionTime } from "./SessionTime";
+import { SessionTime } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionTime/SessionTime";
 
 afterEach(() => {
   vi.useRealTimers();

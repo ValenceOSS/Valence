@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { labApi } from "./labApi";
+import { labApi } from "@ValenceLabsScripts/labApi";
 
 describe("labApi", () => {
   it("reads each family from its source", () => {

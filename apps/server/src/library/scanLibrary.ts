@@ -1,38 +1,38 @@
 import type { UnreadableExplainer } from "@ValenceServer/library/unreadable/UnreadableExplainer";
 import { reportUnreadablePaths } from "@ValenceServer/library/unreadable/reportUnreadablePaths";
-import { withExtraChoices } from "./withExtraChoices";
+import { withExtraChoices } from "@ValenceServer/library/withExtraChoices";
 import { releaseVersionsOfGone } from "@ValenceServer/library/placement/releaseVersionsOfGone";
-import type { ExtraChoice } from "./withExtraChoices";
-import { orderOf } from "./orderOf";
-import type { EpisodePin } from "./EpisodePin.types";
-import type { SeasonSourceRow } from "./SeasonSourceRow.types";
-import { borrowedSeasonsIn } from "./borrowedSeasonsIn";
-import { inOriginalTitle } from "./inOriginalTitle";
+import type { ExtraChoice } from "@ValenceServer/library/withExtraChoices";
+import { orderOf } from "@ValenceServer/library/orderOf";
+import type { EpisodePin } from "@ValenceServer/library/EpisodePin.types";
+import type { SeasonSourceRow } from "@ValenceServer/library/SeasonSourceRow.types";
+import { borrowedSeasonsIn } from "@ValenceServer/library/borrowedSeasonsIn";
+import { inOriginalTitle } from "@ValenceServer/library/inOriginalTitle";
 import { underAnyOf } from "@ValenceServer/library/underAnyOf";
 import { joinedProbe } from "@ValenceServer/library/joinedProbe";
 import { discFolderOf } from "@ValenceServer/library/naming/discFolderOf";
 import { keepMainDiscStreams } from "@ValenceServer/library/placement/keepMainDiscStreams";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { isMediaFile } from "./isMediaFile";
-import { resolveMetadata } from "./MetadataProvider";
-import { createFilenameMetadataProvider } from "./createFilenameMetadataProvider";
-import { describeQuality } from "./describeQuality";
-import { reasonOfProbeFailure } from "./reasonOfProbeFailure";
-import { nameOfFile } from "./nameOfFile";
-import { placeInLibrary } from "./placement/placeInLibrary";
-import { readNfoIds } from "./naming/readNfoIds";
-import { NOT_AN_EPISODE } from "./placement/NOT_AN_EPISODE";
-import { NO_IDS } from "./placement/NO_IDS";
+import { isMediaFile } from "@ValenceServer/library/isMediaFile";
+import { resolveMetadata } from "@ValenceServer/library/MetadataProvider";
+import { createFilenameMetadataProvider } from "@ValenceServer/library/createFilenameMetadataProvider";
+import { describeQuality } from "@ValenceServer/library/describeQuality";
+import { reasonOfProbeFailure } from "@ValenceServer/library/reasonOfProbeFailure";
+import { nameOfFile } from "@ValenceServer/library/nameOfFile";
+import { placeInLibrary } from "@ValenceServer/library/placement/placeInLibrary";
+import { readNfoIds } from "@ValenceServer/library/naming/readNfoIds";
+import { NOT_AN_EPISODE } from "@ValenceServer/library/placement/NOT_AN_EPISODE";
+import { NO_IDS } from "@ValenceServer/library/placement/NO_IDS";
 import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
-import type { Metadata, MetadataProvider } from "./MetadataProvider";
-import type { EpisodeNumbering } from "./EpisodeNumbering.types";
-import type { ExternalIds } from "./naming/ExternalIds.types";
+import type { Metadata, MetadataProvider } from "@ValenceServer/library/MetadataProvider";
+import type { EpisodeNumbering } from "@ValenceServer/library/EpisodeNumbering.types";
+import type { ExternalIds } from "@ValenceServer/library/naming/ExternalIds.types";
 import type { MediaProbe, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 import type { ExtraKind, ScanResult } from "@ValenceContracts/schemas/Library";
-import { seriesFolderUnder } from "./placement/seriesFolderUnder";
-import { filesToLookUpAgain } from "./filesToLookUpAgain";
-import { reachOfEachSeries } from "./reachOfEachSeries";
+import { seriesFolderUnder } from "@ValenceServer/library/placement/seriesFolderUnder";
+import { filesToLookUpAgain } from "@ValenceServer/library/filesToLookUpAgain";
+import { reachOfEachSeries } from "@ValenceServer/library/reachOfEachSeries";
 
 const KEPT_MISSING_FOR_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -59,6 +59,7 @@ type StoredItem = {
   videoFrameRate: number | null;
   probeVersion: number | null;
   missingSince?: Date | null;
+  excludedAt?: Date | null;
   parts?: readonly StoredPart[];
 };
 
@@ -643,7 +644,10 @@ const scanLibrary = async ({
 
     return parts.length === 0 ? before.length > 0 : !isStillJoined(before, parts, listedByPath);
   });
-  const changed = force
+  const excluded = new Set(
+    stored.filter((item) => (item.excludedAt ?? null) !== null).map((item) => item.path),
+  );
+  const toRead = force
     ? seen.changed
     : [
         ...new Set([
@@ -652,6 +656,7 @@ const scanLibrary = async ({
           ...filesToLookUpAgain(found, stored, seen.changed, seriesFolders, catalogueBySeries),
         ]),
       ];
+  const changed = toRead.filter((file) => !excluded.has(file.path));
   const nfoRead = new Map<string, Promise<ExternalIds | null>>();
 
   /**

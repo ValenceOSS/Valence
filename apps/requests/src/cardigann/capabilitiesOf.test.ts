@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { capabilitiesOf } from "./capabilitiesOf";
-import { readDefinition } from "./readDefinition";
+import { capabilitiesOf } from "@ValenceRequests/cardigann/capabilitiesOf";
+import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
 
 describe("capabilitiesOf", () => {
   it("says what a definition can search, as a Torznab indexer would", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { segmentsFromChapters } from "./segmentsFromChapters";
+import { segmentsFromChapters } from "@ValenceServer/segments/segmentsFromChapters";
 
 const FfprobeChaptersSchema = z.object({
   chapters: z.array(

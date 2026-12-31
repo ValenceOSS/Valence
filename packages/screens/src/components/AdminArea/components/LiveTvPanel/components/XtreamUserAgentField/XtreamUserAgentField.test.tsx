@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { aboutQueries } from "@ValenceClient/query/aboutQueries";
-import { XtreamUserAgentField } from "./XtreamUserAgentField";
+import { XtreamUserAgentField } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XtreamUserAgentField";
 
 const drawn = (initial: string | null) => {
   const onChange = vi.fn();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { heightAlong } from "./heightAlong";
+import { heightAlong } from "@ValenceLabs/graphs/components/DitherSparkline/heightAlong";
 
 describe("heightAlong", () => {
   it("stands the highest reading near the top and nothing near the bottom", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authorFromPath } from "./authorFromPath";
+import { authorFromPath } from "@ValenceServer/books/authorFromPath";
 
 describe("authorFromPath", () => {
   it("reads the author from the folder a book or its series sits in", () => {

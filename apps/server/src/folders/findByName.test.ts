@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findByName } from "./findByName";
+import { findByName } from "@ValenceServer/folders/findByName";
 import type { DirectoryRead, FolderDisk, FolderEntry } from "@ValenceServer/folders/FolderDisk";
 
 const folder = (name: string): FolderEntry => ({ name, isDirectory: true, isSymbolicLink: false });

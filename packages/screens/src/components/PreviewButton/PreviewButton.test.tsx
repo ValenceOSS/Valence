@@ -5,7 +5,7 @@ import { forgetTheMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
 import { forgetThePreviewPlayer } from "@ValenceClient/music/thePreviewPlayer";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { PreviewButton } from "./PreviewButton";
+import { PreviewButton } from "@ValenceScreens/components/PreviewButton/PreviewButton";
 import type { PreviewAudio } from "@ValenceClient/music/PreviewAudio";
 
 afterEach(() => {

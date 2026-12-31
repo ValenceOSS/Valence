@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { findMediaDisk } from "./findMediaDisk";
-import type { DiskUse } from "./DiskUse";
+import { findMediaDisk } from "@ValenceServer/maintenance/findMediaDisk";
+import type { DiskUse } from "@ValenceServer/maintenance/DiskUse";
 
 const TERABYTE = 1024 * 1024 * 1024 * 1024;
 

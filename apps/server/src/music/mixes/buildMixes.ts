@@ -1,8 +1,8 @@
 import { addToGroup } from "@ValenceCore/functions/addToGroup";
-import { seededShuffle } from "./seededShuffle";
+import { seededShuffle } from "@ValenceServer/music/mixes/seededShuffle";
 import type { CatalogueSong } from "@ValenceServer/music/MusicService";
-import type { Mix, MixFace } from "./Mix";
-import type { PlayCount } from "./MusicPlays";
+import type { Mix, MixFace } from "@ValenceServer/music/mixes/Mix";
+import type { PlayCount } from "@ValenceServer/music/mixes/MusicPlays";
 import { t } from "@ValenceI18n/t";
 
 const DAY_MS = 86_400_000;

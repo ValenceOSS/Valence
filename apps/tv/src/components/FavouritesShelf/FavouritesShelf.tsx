@@ -3,7 +3,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { Shelf } from "@ValenceTv/components/Shelf/Shelf";
-import type { FavouritesShelfProps } from "./FavouritesShelf.types";
+import type { FavouritesShelfProps } from "@ValenceTv/components/FavouritesShelf/FavouritesShelf.types";
 import { t } from "@ValenceI18n/t";
 
 const AT_MOST = 40;

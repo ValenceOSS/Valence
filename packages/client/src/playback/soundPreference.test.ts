@@ -6,7 +6,7 @@ import {
   saveSoundPreference,
   DEFAULT_SOUND_PREFERENCE,
   STORAGE_KEY,
-} from "./soundPreference";
+} from "@ValenceClient/playback/soundPreference";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

@@ -15,7 +15,7 @@ import { summarisePermissions } from "@ValenceLanding/content/plugins/summariseP
 import { PluginDetails } from "@ValenceLanding/components/PluginsPage/components/PluginDetails/PluginDetails";
 import { PluginMark } from "@ValenceLanding/components/PluginsPage/components/PluginMark/PluginMark";
 import type { PermissionSummary } from "@ValenceLanding/content/plugins/PermissionSummary";
-import type { PluginCardProps } from "./PluginCard.types";
+import type { PluginCardProps } from "@ValenceLanding/components/PluginsPage/components/PluginCard/PluginCard.types";
 
 const KIND_LABELS = { extension: "Extension", theme: "Theme" } as const;
 

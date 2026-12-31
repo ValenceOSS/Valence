@@ -3,8 +3,8 @@ import { Animated } from "react-native";
 import { useVideoPlayer } from "expo-video";
 import { theFakePlayer } from "@ValenceMobile/testing/theFakePlayer";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AClip } from "./AClip";
-import type { AClipProps } from "./AClip.types";
+import { AClip } from "@ValenceMobile/components/APreview/components/AClip/AClip";
+import type { AClipProps } from "@ValenceMobile/components/APreview/components/AClip/AClip.types";
 
 const NOTHING_TOLD = () => undefined;
 

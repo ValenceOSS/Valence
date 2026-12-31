@@ -15,7 +15,7 @@ import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryP
 import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
 import { createMemoryShareService } from "@ValenceServer/sharing/createMemoryShareService";
 import { createMemoryDownloadService } from "@ValenceServer/downloads/createMemoryDownloadService";
-import { subjectOfRequest } from "./subjectOfRequest";
+import { subjectOfRequest } from "@ValenceServer/visibility/subjectOfRequest";
 import type { Library, MediaDetail } from "@ValenceContracts/schemas/Library";
 
 const BASE = "http://localhost:8420";

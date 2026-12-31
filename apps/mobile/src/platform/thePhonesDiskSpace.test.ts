@@ -1,5 +1,5 @@
 import { getFreeDiskStorageAsync, getTotalDiskCapacityAsync } from "expo-file-system/legacy";
-import { thePhonesDiskSpace } from "./thePhonesDiskSpace";
+import { thePhonesDiskSpace } from "@ValenceMobile/platform/thePhonesDiskSpace";
 
 jest.mock("expo-file-system/legacy", () => ({
   getFreeDiskStorageAsync: jest.fn(),

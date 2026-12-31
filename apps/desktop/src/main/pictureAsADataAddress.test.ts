@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { pictureAsADataAddress } from "./pictureAsADataAddress";
+import { pictureAsADataAddress } from "@ValenceDesktop/main/pictureAsADataAddress";
 
 const MOST = 2 * 1024 * 1024;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isNextPage } from "./isNextPage";
+import { isNextPage } from "@ValenceRequests/cardigann/isNextPage";
 
 describe("isNextPage", () => {
   it("takes the same search one page on for the next page", () => {

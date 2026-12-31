@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { StreamTrendProps } from "./StreamTrend.types";
+import type { StreamTrendProps } from "@ValenceTv/screens/Player/components/StreamStats/components/StreamTrend/StreamTrend.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

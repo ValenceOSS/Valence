@@ -29,7 +29,7 @@ import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
 import type { GrantedPermission } from "@ValenceContracts/schemas/Permission";
 import { PermissionEditor } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/PermissionEditor";
 import { RoleMembers } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleMembers/RoleMembers";
-import type { RoleEditorProps } from "./RoleEditor.types";
+import type { RoleEditorProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleEditor/RoleEditor.types";
 import { t } from "@ValenceI18n/t";
 
 const TABS = ["permissions", "members", "streaming"] as const;

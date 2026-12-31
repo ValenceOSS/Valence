@@ -3,10 +3,10 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import { eq } from "drizzle-orm";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { jobSchedule, queuedJob } from "#dialect/Schema";
-import { createJobQueue } from "./createJobQueue";
+import { createJobQueue } from "@ValenceServer/jobs/createJobQueue";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import type { JobQueue } from "./JobQueue";
-import type { JobPauses } from "./JobPauseStore";
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
+import type { JobPauses } from "@ValenceServer/jobs/JobPauseStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

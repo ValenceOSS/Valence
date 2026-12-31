@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereTo } from "./whereTo";
+import { whereTo } from "@ValenceUI/SiteNav/whereTo";
 
 describe("whereTo", () => {
   it("keeps a page on this site with the site’s own link", () => {

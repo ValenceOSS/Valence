@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchTitlePage } from "./fetchTitlePage";
+import { fetchTitlePage } from "@ValenceClient/admin/fetchTitlePage";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -14,7 +14,7 @@ describe("fetchTitlePage", () => {
             titles: [],
             next: null,
             total: 0,
-            counts: { all: 0, look: 0, twice: 0, unreadable: 0, edited: 0 },
+            counts: { all: 0, look: 0, twice: 0, unreadable: 0, edited: 0, excluded: 0 },
           }),
         ),
       ),

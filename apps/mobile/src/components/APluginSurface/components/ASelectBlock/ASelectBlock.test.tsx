@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { ASelectBlock } from "./ASelectBlock";
+import { ASelectBlock } from "@ValenceMobile/components/APluginSurface/components/ASelectBlock/ASelectBlock";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

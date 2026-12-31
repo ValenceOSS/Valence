@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isDeadlock } from "./isDeadlock";
+import { isDeadlock } from "@ValenceDatabase/mysql/isDeadlock";
 
 describe("isDeadlock", () => {
   it("knows a deadlock the database gave up on, through Drizzle’s wrapper", () => {

@@ -1,13 +1,14 @@
-import { ExtraChoiceDialog } from "./components/ExtraChoiceDialog/ExtraChoiceDialog";
+import { exclusionOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/exclusionOf";
+import { ExtraChoiceDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/ExtraChoiceDialog/ExtraChoiceDialog";
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
-import { TitleChapters } from "./components/TitleChapters/TitleChapters";
-import { SkipMarkers } from "./components/SkipMarkers/SkipMarkers";
-import { EpisodeNumberDialog } from "./components/EpisodeNumberDialog/EpisodeNumberDialog";
-import { EpisodeOrderPicker } from "./components/EpisodeOrderPicker/EpisodeOrderPicker";
-import { SeasonSourceDialog } from "./components/SeasonSourceDialog/SeasonSourceDialog";
+import { TitleChapters } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleChapters/TitleChapters";
+import { SkipMarkers } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SkipMarkers/SkipMarkers";
+import { EpisodeNumberDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/EpisodeNumberDialog/EpisodeNumberDialog";
+import { EpisodeOrderPicker } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/EpisodeOrderPicker/EpisodeOrderPicker";
+import { SeasonSourceDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/SeasonSourceDialog/SeasonSourceDialog";
 import { nameOfCatalogueShow } from "@ValenceScreens/admin/nameOfCatalogueShow";
-import { TitleVersions } from "./components/TitleVersions/TitleVersions";
+import { TitleVersions } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleVersions/TitleVersions";
 import { useMemo, useState } from "react";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -49,14 +50,14 @@ import { TabList } from "@ValenceLabs/core/components/TabList/TabList";
 import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
 import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
 import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
-import { TitleDetails } from "./components/TitleDetails/TitleDetails";
-import { TitleHistory } from "./components/TitleHistory/TitleHistory";
-import { TitlePartPage } from "./components/TitlePartPage/TitlePartPage";
-import { TitleCollections } from "./components/TitleCollections/TitleCollections";
+import { TitleDetails } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/TitleDetails";
+import { TitleHistory } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/TitleHistory";
+import { TitlePartPage } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePartPage/TitlePartPage";
+import { TitleCollections } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleCollections/TitleCollections";
 import { EpisodeTable } from "@ValenceScreens/components/AdminArea/components/EpisodeTable/EpisodeTable";
 import { folderOf } from "@ValenceCore/functions/folderOf";
-import { RefreshTitleDialog } from "./components/RefreshTitleDialog/RefreshTitleDialog";
-import { useTitleChange } from "./components/TitleDetails/useTitleChange";
+import { RefreshTitleDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/RefreshTitleDialog/RefreshTitleDialog";
+import { useTitleChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange";
 import { unmatchTitle } from "@ValenceClient/admin/unmatchTitle";
 import { watchJob } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 import { SeasonList } from "@ValenceScreens/components/AdminArea/components/SeasonList/SeasonList";
@@ -71,7 +72,7 @@ import { describeTitle } from "@ValenceScreens/components/AdminArea/components/M
 import { t } from "@ValenceI18n/t";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
-import type { MediaTitlePageProps } from "./MediaTitlePage.types";
+import type { MediaTitlePageProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/MediaTitlePage.types";
 import type { ReactNode } from "react";
 import {
   AppWindow as AppWindowFilledIcon,
@@ -94,7 +95,7 @@ import type {
   TitleTab,
 } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TitlePlace.types";
 import { ArtworkChooser } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser";
-import { TitlePeople } from "./components/TitlePeople/TitlePeople";
+import { TitlePeople } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/TitlePeople";
 import { TITLE_TABS } from "@ValenceScreens/components/AdminArea/components/MediaPanel/TITLE_TABS";
 import { useShortcut } from "@ValenceLabs/core/functions/useShortcut";
 import type { TitleEpisode, TitleSeason } from "@ValenceClient/requests/seasonsOfTitle";
@@ -145,6 +146,8 @@ const describeMatch = (title: MediaTitle): string | null => {
   return /^\d+$/u.test(id) ? [t("screens.adminArea.sourcedField.tmdb"), id].join(" ") : id;
 };
 
+const NO_EXCLUDED: ReadonlySet<string> = new Set();
+
 /**
  * One title opened from Media: its poster, the facts of it and its match, what can be done to it,
  * its files with their quality and sound, and any re-encodes asked of them.
@@ -171,6 +174,7 @@ const MediaTitlePage = ({
   title,
   library,
   actionsFor,
+  excludedIds = NO_EXCLUDED,
   place,
   paths,
   onOpenFolder,
@@ -1065,6 +1069,16 @@ const MediaTitlePage = ({
                 {title.isMatched ? null : (
                   <Badge size="sm" tone="warning">
                     {t("screens.adminArea.mediaPanel.unmatched")}
+                  </Badge>
+                )}
+                {exclusionOf(title, excludedIds).excluded === 0 ? null : (
+                  <Badge tone="warning">
+                    {exclusionOf(title, excludedIds).excluded ===
+                    exclusionOf(title, excludedIds).files
+                      ? t("screens.adminArea.folderView.excluded")
+                      : t("screens.adminArea.mediaPanel.count.partlyExcluded", {
+                          count: exclusionOf(title, excludedIds).excluded,
+                        })}
                   </Badge>
                 )}
                 {isRefreshing ? (

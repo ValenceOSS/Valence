@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { progressOfRequest } from "./progressOfRequest";
+import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
 import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 const ONE = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";

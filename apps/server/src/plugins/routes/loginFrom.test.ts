@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { loginFrom } from "./loginFrom";
+import { loginFrom } from "@ValenceServer/plugins/routes/loginFrom";
 
 describe("loginFrom", () => {
   it("makes a plain login from a name, accents and all", () => {

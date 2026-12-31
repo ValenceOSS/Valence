@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appleEditorialNotesIn } from "./appleEditorialNotesIn";
+import { appleEditorialNotesIn } from "@ValenceServer/music/web/appleEditorialNotesIn";
 
 const pageSaying = (data: string) =>
   `<html><head></head><body><script type="application/json" id="serialized-server-data">${data}</script></body></html>`;

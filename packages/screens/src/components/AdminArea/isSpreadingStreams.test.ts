@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
-import { isSpreadingStreams } from "./isSpreadingStreams";
+import { isSpreadingStreams } from "@ValenceScreens/components/AdminArea/isSpreadingStreams";
 
 const device = (id: string, streams: number): PlacedDevice => ({
   id,

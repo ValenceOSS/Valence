@@ -1,6 +1,6 @@
-import { HEVC_SPS } from "./HEVC_SPS";
-import { unlabelHevcSps } from "./unlabelHevcSps";
-import type { HevcColour } from "./readHevcColour";
+import { HEVC_SPS } from "@ValenceScreens/playback/engine/hevc/HEVC_SPS";
+import { unlabelHevcSps } from "@ValenceScreens/playback/engine/hevc/unlabelHevcSps";
+import type { HevcColour } from "@ValenceScreens/playback/engine/hevc/readHevcColour";
 
 const ARRAYS_AT = 22;
 

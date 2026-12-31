@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { EditorsShelf } from "@ValenceContracts/schemas/MusicEditors";
-import { createEditorsShelves } from "./createEditorsShelves";
+import { createEditorsShelves } from "@ValenceServer/music/editors/createEditorsShelves";
 
 const shelf = (title: string | null, source: "apple" | "deezer"): EditorsShelf => ({
   title,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { placeIn } from "@ValenceClient/navigation/readLocation";
-import { addressAfter } from "./addressAfter";
+import { addressAfter } from "@ValenceScreens/navigation/addressAfter";
 
 describe("addressAfter", () => {
   it("keeps what a move within a page does not change", () => {

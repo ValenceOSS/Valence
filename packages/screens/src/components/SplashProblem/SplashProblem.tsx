@@ -1,7 +1,7 @@
 import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 import { SplashScreenWithBrand } from "@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand";
 import { t } from "@ValenceI18n/t";
-import type { SplashProblemProps } from "./SplashProblem.types";
+import type { SplashProblemProps } from "@ValenceScreens/components/SplashProblem/SplashProblem.types";
 
 /**
  * The splash screen saying the app can't go on: a page that stopped working, an address that leads

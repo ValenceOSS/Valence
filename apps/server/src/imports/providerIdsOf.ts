@@ -1,5 +1,5 @@
-import { NO_IDS } from "./NO_IDS";
-import type { SourceIds } from "./SourceReader";
+import { NO_IDS } from "@ValenceServer/imports/NO_IDS";
+import type { SourceIds } from "@ValenceServer/imports/SourceReader";
 
 const KEYS: Readonly<Record<string, keyof SourceIds>> = {
   tmdb: "tmdb",

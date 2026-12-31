@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
 import { diskPictureAddress } from "@ValenceServer/library/diskPictureAddress";
 import { uploadPictureAddress } from "@ValenceServer/library/uploadPictureAddress";
-import { forgetRawLocalCopies } from "./forgetRawLocalCopies";
+import { forgetRawLocalCopies } from "@ValenceServer/images/forgetRawLocalCopies";
 
 const UPLOADED = uploadPictureAddress("00000000-0000-4000-8000-000000000001");
 

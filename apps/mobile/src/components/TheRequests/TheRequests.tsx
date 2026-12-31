@@ -6,7 +6,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { useAskedBy } from "@ValenceMobile/hooks/useAskedBy";
 import { AWhoAskedMenu } from "@ValenceMobile/components/TheRequests/components/AWhoAskedMenu/AWhoAskedMenu";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheRequestsProps } from "./TheRequests.types";
+import type { TheRequestsProps } from "@ValenceMobile/components/TheRequests/TheRequests.types";
 import { t } from "@ValenceI18n/t";
 
 const APART = 10;

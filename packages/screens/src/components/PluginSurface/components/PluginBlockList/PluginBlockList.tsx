@@ -1,7 +1,7 @@
 import { List } from "@ValenceLabs/core/components/List/List";
 import { PluginBlock } from "@ValenceScreens/components/PluginSurface/components/PluginBlock/PluginBlock";
 import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
-import type { PluginBlockListProps } from "./PluginBlockList.types";
+import type { PluginBlockListProps } from "@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList.types";
 
 type Run = { isLines: boolean; blocks: SurfaceBlock[] };
 

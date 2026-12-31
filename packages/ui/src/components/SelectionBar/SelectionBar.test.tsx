@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SelectionBar } from "./SelectionBar";
+import { SelectionBar } from "@ValenceUI/SelectionBar";
 
 describe("SelectionBar", () => {
   it("says how many are ticked, offers to tick them all, and unticks them", async () => {

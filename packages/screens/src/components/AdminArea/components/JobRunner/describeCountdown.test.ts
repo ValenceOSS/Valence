@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeCountdown } from "./describeCountdown";
+import { describeCountdown } from "@ValenceScreens/components/AdminArea/components/JobRunner/describeCountdown";
 
 describe("describeCountdown", () => {
   it("counts the last hour to the second", () => {

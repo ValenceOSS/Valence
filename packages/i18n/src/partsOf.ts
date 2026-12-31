@@ -1,4 +1,4 @@
-import { GAP } from "./GAP";
+import { GAP } from "@ValenceI18n/GAP";
 
 /**
  * Splits words at their gaps and puts what is given in each, for a sentence whose gap holds an

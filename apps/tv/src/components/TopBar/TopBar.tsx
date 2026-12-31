@@ -12,7 +12,7 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import { LOCKUP } from "@ValenceTv/theme/LOCKUP";
 import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
 import type { Tab } from "@ValenceTv/navigation/Tab";
-import type { TopBarProps } from "./TopBar.types";
+import type { TopBarProps } from "@ValenceTv/components/TopBar/TopBar.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

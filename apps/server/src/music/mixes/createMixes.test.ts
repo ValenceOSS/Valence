@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createMemoryMusicPlays } from "./createMemoryMusicPlays";
-import { createMixes } from "./createMixes";
+import { createMemoryMusicPlays } from "@ValenceServer/music/mixes/createMemoryMusicPlays";
+import { createMixes } from "@ValenceServer/music/mixes/createMixes";
 import type { CatalogueSong } from "@ValenceServer/music/MusicService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 

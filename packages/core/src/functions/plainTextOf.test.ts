@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plainTextOf } from "./plainTextOf";
+import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
 
 describe("plainTextOf", () => {
   it("spells out entities, drops tags and keeps paragraphs apart", () => {

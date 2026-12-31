@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { mixAsShown } from "./mixAsShown";
-import { FIRST_MIX_KINDS } from "./FIRST_MIX_KINDS";
+import { mixAsShown } from "@ValenceServer/music/mixes/mixAsShown";
+import { FIRST_MIX_KINDS } from "@ValenceServer/music/mixes/FIRST_MIX_KINDS";
 import type { MixKind } from "@ValenceContracts/schemas/MusicMix";
 
 const FIRST = new Set(FIRST_MIX_KINDS);

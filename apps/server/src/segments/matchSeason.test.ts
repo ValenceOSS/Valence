@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchSeason } from "./matchSeason";
+import { matchSeason } from "@ValenceServer/segments/matchSeason";
 
 const FPS = 15.625;
 

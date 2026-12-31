@@ -10,7 +10,7 @@ import { aTrack } from "@ValenceClient/testing/aTrack";
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { keptAlready } from "@ValenceMobile/testing/keptAlready";
-import { TheDownloads } from "./TheDownloads";
+import { TheDownloads } from "@ValenceMobile/components/TheDownloads/TheDownloads";
 
 jest.mock("@ValenceClient/downloads/fetchDownloads", () => ({
   ...jest.requireActual<object>("@ValenceClient/downloads/fetchDownloads"),

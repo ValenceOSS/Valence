@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aReport } from "@ValenceMetrics/testing/aReport";
-import { installRowOf } from "./installRowOf";
+import { installRowOf } from "@ValenceMetrics/reports/installRowOf";
 
 describe("installRowOf", () => {
   it("lays a report out as the columns it is grouped by, beside the report itself", () => {

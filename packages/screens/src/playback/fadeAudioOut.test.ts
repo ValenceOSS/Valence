@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { STEP_MILLISECONDS } from "@ValenceScreens/playback/rampVolume";
-import { fadeAudioOut } from "./fadeAudioOut";
+import { fadeAudioOut } from "@ValenceScreens/playback/fadeAudioOut";
 
 const FADE_MILLISECONDS = 700;
 

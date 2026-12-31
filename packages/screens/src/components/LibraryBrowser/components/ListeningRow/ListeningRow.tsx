@@ -8,7 +8,7 @@ import { AlbumShelf } from "@ValenceScreens/components/AlbumShelf/AlbumShelf";
 import { ContinueListening } from "@ValenceScreens/components/ContinueListening/ContinueListening";
 import { MixShelf } from "@ValenceScreens/components/MixShelf/MixShelf";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import type { ListeningRowProps } from "./ListeningRow.types";
+import type { ListeningRowProps } from "@ValenceScreens/components/LibraryBrowser/components/ListeningRow/ListeningRow.types";
 import { t } from "@ValenceI18n/t";
 
 const ROW_LENGTH = 18;

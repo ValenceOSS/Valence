@@ -17,7 +17,7 @@ import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import type { LinkSharing, LinkSharingChange } from "@ValenceContracts/schemas/LinkSharing";
 import { QUALITY_STEPS, QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
-import type { SharingCardProps } from "./SharingCard.types";
+import type { SharingCardProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/SharingCard/SharingCard.types";
 import { t } from "@ValenceI18n/t";
 
 const NO_LIMIT = "none";

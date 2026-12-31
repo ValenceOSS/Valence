@@ -6,7 +6,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { MOST_FRAME_ZOOM } from "@ValenceContracts/constants/MOST_FRAME_ZOOM";
 import { isUnframed } from "@ValenceCore/pictures/isUnframed";
 import { PhotoFilters } from "@ValenceScreens/components/FaceEditor/components/PhotoFilters/PhotoFilters";
-import type { PhotoStudioProps } from "./PhotoStudio.types";
+import type { PhotoStudioProps } from "@ValenceScreens/components/FaceEditor/components/PhotoStudio/PhotoStudio.types";
 import { t } from "@ValenceI18n/t";
 
 const UNFRAMED = { zoom: 1, x: 0, y: 0 };

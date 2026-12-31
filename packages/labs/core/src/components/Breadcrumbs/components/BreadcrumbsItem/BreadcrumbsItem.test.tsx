@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BreadcrumbsItem } from "./BreadcrumbsItem";
+import { BreadcrumbsItem } from "@ValenceLabs/core/components/Breadcrumbs/components/BreadcrumbsItem/BreadcrumbsItem";
 
 describe("BreadcrumbsItem", () => {
   it("is a link with one", () => {

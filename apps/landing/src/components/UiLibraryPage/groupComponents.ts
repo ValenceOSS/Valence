@@ -1,6 +1,6 @@
 import type { UiComponentDoc } from "virtual:ui-catalogue";
-import type { UiExampleGroup } from "./examples/UiExample.types";
-import type { UiComponentGroup } from "./UiLibraryPage.types";
+import type { UiExampleGroup } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
+import type { UiComponentGroup } from "@ValenceLanding/components/UiLibraryPage/UiLibraryPage.types";
 
 /**
  * Sorts the documented components into the groups their examples are kept in, in the order those

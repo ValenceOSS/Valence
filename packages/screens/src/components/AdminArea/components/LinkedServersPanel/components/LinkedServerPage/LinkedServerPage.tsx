@@ -16,7 +16,7 @@ import { LINK_STATE_NAMES } from "@ValenceClient/linking/LINK_STATE_NAMES";
 import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { t } from "@ValenceI18n/t";
-import type { LinkedServerPageProps } from "./LinkedServerPage.types";
+import type { LinkedServerPageProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerPage/LinkedServerPage.types";
 
 /**
  * One linked server on a page of its own: who it is and how the link stands, with unlinking in a

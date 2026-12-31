@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPlaybackTally } from "./createPlaybackTally";
+import { createPlaybackTally } from "@ValenceServer/telemetry/createPlaybackTally";
 
 describe("createPlaybackTally", () => {
   it("counts each player once, by the kind of app it is", () => {

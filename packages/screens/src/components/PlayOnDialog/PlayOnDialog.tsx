@@ -9,7 +9,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { controlDevice } from "@ValenceClient/video/controlledDevice";
 import { sendVideoCommand } from "@ValenceClient/video/videoDevices";
 import { useVideoDevices } from "@ValenceClient/video/useVideoDevices";
-import type { PlayOnDialogProps } from "./PlayOnDialog.types";
+import type { PlayOnDialogProps } from "@ValenceScreens/components/PlayOnDialog/PlayOnDialog.types";
 import { t } from "@ValenceI18n/t";
 import { readPlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
 

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { sendSayingWhy } from "./sendSayingWhy";
+import { sendSayingWhy } from "@ValenceClient/admin/sendSayingWhy";
 
 const fetchMock = vi.fn<typeof fetch>();
 

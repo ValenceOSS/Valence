@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeJobStatus } from "./describeJobStatus";
+import { describeJobStatus } from "@ValenceScreens/status/describeJobStatus";
 
 describe("describeJobStatus", () => {
   it("waits in orange while queued", () => {

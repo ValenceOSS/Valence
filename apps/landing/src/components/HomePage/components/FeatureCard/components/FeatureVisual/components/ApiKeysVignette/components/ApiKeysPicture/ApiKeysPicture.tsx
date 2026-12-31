@@ -4,7 +4,7 @@ import { PanelCard } from "@ValenceUI/PanelCard";
 import { ApiKeyList } from "@ValenceScreens/components/ApiKeyPanel/components/ApiKeyList/ApiKeyList";
 import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
 import { t } from "@ValenceI18n/t";
-import type { ApiKeysPictureProps } from "./ApiKeysPicture.types";
+import type { ApiKeysPictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ApiKeysVignette/components/ApiKeysPicture/ApiKeysPicture.types";
 
 const MINUTE = 60_000;
 

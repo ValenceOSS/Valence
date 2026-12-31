@@ -11,8 +11,8 @@ import { MusicDiscoverRows } from "@ValenceScreens/components/MusicDiscoverRows/
 import { radioQueries } from "@ValenceClient/query/radioQueries";
 import { useMusicPreferences } from "@ValenceClient/music/useMusicPreferences";
 import { StationShelf } from "@ValenceScreens/components/StationShelf/StationShelf";
-import { QuickPicks } from "./components/QuickPicks/QuickPicks";
-import type { QuickPick } from "./components/QuickPicks/QuickPicks.types";
+import { QuickPicks } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/QuickPicks/QuickPicks";
+import type { QuickPick } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/QuickPicks/QuickPicks.types";
 import { Fragment, useState } from "react";
 import type { ReactNode } from "react";
 import {
@@ -23,7 +23,7 @@ import { arrangeMusicHome } from "@ValenceClient/music/arrangeMusicHome";
 import { chooseMusicHero } from "@ValenceClient/music/chooseMusicHero";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import type { MusicHero, MusicHomeSection } from "@ValenceContracts/schemas/MusicPreferences";
-import { CustomiseMusicHome } from "./components/CustomiseMusicHome/CustomiseMusicHome";
+import { CustomiseMusicHome } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/CustomiseMusicHome/CustomiseMusicHome";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
 import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
@@ -34,8 +34,8 @@ import { SeeAllButton } from "@ValenceScreens/components/SeeAllButton/SeeAllButt
 import { PlaylistShelf } from "@ValenceScreens/components/PlaylistShelf/PlaylistShelf";
 import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import { MusicFeature } from "./components/MusicFeature/MusicFeature";
-import { heroSlidesOf } from "./heroSlidesOf";
+import { MusicFeature } from "@ValenceScreens/components/MusicPage/components/MusicHome/components/MusicFeature/MusicFeature";
+import { heroSlidesOf } from "@ValenceScreens/components/MusicPage/components/MusicHome/heroSlidesOf";
 import { t } from "@ValenceI18n/t";
 
 const RECENT = 18;

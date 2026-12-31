@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupSessionsByViewer } from "./groupSessionsByViewer";
+import { groupSessionsByViewer } from "@ValenceScreens/components/AdminArea/groupSessionsByViewer";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 
 const session = (overrides: Partial<ActiveSession> = {}): ActiveSession => ({

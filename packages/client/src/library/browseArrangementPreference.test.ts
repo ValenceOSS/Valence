@@ -6,7 +6,7 @@ import {
   STORAGE_KEY,
   readBrowseArrangement,
   saveBrowseArrangement,
-} from "./browseArrangementPreference";
+} from "@ValenceClient/library/browseArrangementPreference";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

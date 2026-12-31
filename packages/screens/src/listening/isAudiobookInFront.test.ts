@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAudiobookInFront } from "./isAudiobookInFront";
+import { isAudiobookInFront } from "@ValenceScreens/listening/isAudiobookInFront";
 
 describe("isAudiobookInFront", () => {
   it("puts the audiobook in front where there is one, unless music came to the front after it", () => {

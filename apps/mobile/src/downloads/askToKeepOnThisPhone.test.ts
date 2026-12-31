@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { DownloadSchema } from "@ValenceContracts/schemas/Download";
 import { chooseADownloadQuality } from "@ValenceMobile/downloads/chooseADownloadQuality";
-import { askToKeepOnThisPhone } from "./askToKeepOnThisPhone";
+import { askToKeepOnThisPhone } from "@ValenceMobile/downloads/askToKeepOnThisPhone";
 
 jest.mock("@ValenceClient/downloads/fetchDownloads");
 jest.mock("@ValenceMobile/downloads/chooseADownloadQuality");

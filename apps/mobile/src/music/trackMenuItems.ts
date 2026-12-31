@@ -1,6 +1,6 @@
 import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
 import type { AMenuItem } from "@ValenceMobile/components/AMenu/AMenu.types";
-import type { TrackMenu } from "./trackMenuItems.types";
+import type { TrackMenu } from "@ValenceMobile/music/trackMenuItems.types";
 import { t } from "@ValenceI18n/t";
 
 /**

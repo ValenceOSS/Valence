@@ -17,7 +17,7 @@ import { TintedGround } from "@ValenceScreens/components/TintedGround/TintedGrou
 import { TitleHero } from "@ValenceScreens/components/TitleHero/TitleHero";
 import { TitleLogo } from "@ValenceScreens/components/TitleLogo/TitleLogo";
 import { useArtworkTint } from "@ValenceScreens/library/useArtworkTint";
-import type { MissingEpisodeDialogProps } from "./MissingEpisodeDialog.types";
+import type { MissingEpisodeDialogProps } from "@ValenceScreens/components/ShowDialog/components/MissingRow/components/MissingEpisodeDialog/MissingEpisodeDialog.types";
 import { nameEpisodeOnTheWay } from "@ValenceClient/requests/nameEpisodeOnTheWay";
 import { t } from "@ValenceI18n/t";
 

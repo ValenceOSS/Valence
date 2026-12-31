@@ -1,7 +1,7 @@
 import { useWindowDimensions } from "react-native";
 import { ADotField } from "@ValenceMobile/components/ADotField/ADotField";
 import { AMoodBackground } from "@ValenceMobile/components/AMoodBackground/AMoodBackground";
-import type { AWayInLightsProps } from "./AWayInLights.types";
+import type { AWayInLightsProps } from "@ValenceMobile/components/AWayInLights/AWayInLights.types";
 
 const DOTS_REACH = 0.7;
 

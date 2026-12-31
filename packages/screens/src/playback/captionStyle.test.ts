@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
-import { toCueCss } from "./captionStyle";
+import { toCueCss } from "@ValenceScreens/playback/captionStyle";
 
 describe("edgeStyle", () => {
   it("fades the edge with the lettering, so turning the text down turns it down", () => {

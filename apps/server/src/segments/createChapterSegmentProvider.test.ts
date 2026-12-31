@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createChapterSegmentProvider } from "./createChapterSegmentProvider";
-import type { SegmentCandidate } from "./SegmentProvider";
+import { createChapterSegmentProvider } from "@ValenceServer/segments/createChapterSegmentProvider";
+import type { SegmentCandidate } from "@ValenceServer/segments/SegmentProvider";
 
 const aFile = (mediaId: string, chapters: SegmentCandidate["probe"]["chapters"]) => ({
   mediaId,

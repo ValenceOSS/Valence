@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { twoDeckAudio } from "./twoDeckAudio";
-import type { Deck } from "./twoDeckAudio";
+import { twoDeckAudio } from "@ValenceScreens/music/twoDeckAudio";
+import type { Deck } from "@ValenceScreens/music/twoDeckAudio";
 
 type FakeDeck = Deck & { paused: boolean; fire: (type: string) => void };
 

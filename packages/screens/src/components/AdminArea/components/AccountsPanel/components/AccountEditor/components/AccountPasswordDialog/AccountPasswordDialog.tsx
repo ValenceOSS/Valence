@@ -12,7 +12,7 @@ import { TextField } from "@ValenceUI/TextField";
 import { notify } from "@ValenceUI/notify";
 import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
 import { t } from "@ValenceI18n/t";
-import type { AccountPasswordDialogProps } from "./AccountPasswordDialog.types";
+import type { AccountPasswordDialogProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountPasswordDialog/AccountPasswordDialog.types";
 
 const PASSWORD = z.object({
   password: z

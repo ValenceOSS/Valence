@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { groupSameFilms } from "./groupSameFilms";
-import type { FilmOnDisk } from "./groupSameFilms";
+import { groupSameFilms } from "@ValenceServer/library/placement/groupSameFilms";
+import type { FilmOnDisk } from "@ValenceServer/library/placement/groupSameFilms";
 
 const film = (id: string, path: string, overrides: Partial<FilmOnDisk> = {}): FilmOnDisk => ({
   id,

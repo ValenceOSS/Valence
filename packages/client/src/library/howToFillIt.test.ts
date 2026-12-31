@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { howToFillIt } from "./howToFillIt";
+import { howToFillIt } from "@ValenceClient/library/howToFillIt";
 
 describe("howToFillIt", () => {
   it("tells an admin to add a library, and anybody else whom to ask", () => {

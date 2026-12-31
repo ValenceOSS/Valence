@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { FormattedNumberProps } from "./FormattedNumber.types";
+import type { FormattedNumberProps } from "@ValenceUI/FormattedNumber.types";
 
 /**
  * A number written in the reader's own way, with its digits set to one width so a figure that

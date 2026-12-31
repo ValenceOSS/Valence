@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
 import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
-import { createArrCaller } from "./createArrCaller";
-import { readArrQueue } from "./readArrQueue";
+import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
+import { readArrQueue } from "@ValenceRequests/arrApps/readArrQueue";
 
 describe("readArrQueue", () => {
   it("reads the whole queue in one large page", async () => {

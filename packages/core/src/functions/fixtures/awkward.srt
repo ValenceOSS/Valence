@@ -1,0 +1,23 @@
+﻿1
+0:00:01,000 --> 0:00:02,500
+<i>Where were you?</i>
+
+2
+00:00:02.000 --> 00:00:04.000
+- At the shop.
+- Again?
+
+00:00:05,000 --> 00:00:06,000
+No number above me
+
+4
+00:00:07,000 --> 00:00:09,000
+First half
+
+Second half
+
+5
+00:00:10,000 --> 00:00:11,000 X1:100 X2:600 Y1:400 Y2:450
+<font color="#ffff00">Coordinates</font>
+
+

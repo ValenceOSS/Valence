@@ -3,7 +3,7 @@ import { Menu } from "@base-ui/react/menu";
 import type { ComponentProps, ReactNode } from "react";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
 import { Kbd } from "@ValenceLabs/core/components/Kbd/Kbd";
-import { ariaShortcut } from "./ariaShortcut";
+import { ariaShortcut } from "@ValenceLabs/core/components/DropdownItem/ariaShortcut";
 import { isElsewhere } from "@ValenceLabs/core/components/Link/isElsewhere";
 import { isPlainClick } from "@ValenceLabs/core/components/Link/isPlainClick";
 import { shortcutKey } from "@ValenceLabs/core/components/Dropdown/shortcutKey";

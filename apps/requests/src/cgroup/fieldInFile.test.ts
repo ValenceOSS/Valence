@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { aFolderOf } from "@ValenceRequests/testing/aFolderOf";
-import { fieldInFile } from "./fieldInFile";
+import { fieldInFile } from "@ValenceRequests/cgroup/fieldInFile";
 
 describe("fieldInFile", () => {
   it("reads a field by its whole name", async () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ReleaseInSchema } from "./ReleaseInSchema";
+import { ReleaseInSchema } from "@ValenceSDK/downloadClients/ReleaseInSchema";
 
 describe("ReleaseInSchema", () => {
   it("refuses a magnet that is not one, and a torrent that is not base64", () => {

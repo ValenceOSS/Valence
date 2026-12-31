@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { MotionConfig } from "motion/react";
 import { describe, expect, it, vi } from "vitest";
-import { NextEpisodeCard } from "./NextEpisodeCard";
+import { NextEpisodeCard } from "@ValenceScreens/components/VideoPlayer/components/NextEpisodeCard/NextEpisodeCard";
 
 const EPISODE = {
   id: "episode-2",

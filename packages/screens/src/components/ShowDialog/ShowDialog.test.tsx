@@ -6,7 +6,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { fetchSeriesDownloadOffer } from "@ValenceClient/downloads/fetchDownloads";
 import { aCatalogueTitleDetail } from "@ValenceClient/testing/aCatalogueTitleDetail";
-import { ShowDialog } from "./ShowDialog";
+import { ShowDialog } from "@ValenceScreens/components/ShowDialog/ShowDialog";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ShowDetail, ShowSummary } from "@ValenceContracts/schemas/Show";
 import type * as MotionReact from "motion/react";

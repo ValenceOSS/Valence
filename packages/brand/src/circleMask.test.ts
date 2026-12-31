@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { circleMask } from "./circleMask";
+import { circleMask } from "@ValenceBrand/circleMask";
 
 /**
  * How opaque one pixel of a mask is.

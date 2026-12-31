@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aCatalogueEntry } from "@ValenceLanding/testing/aCatalogueEntry";
-import { PluginsPage } from "./PluginsPage";
+import { PluginsPage } from "@ValenceLanding/components/PluginsPage/PluginsPage";
 
 afterEach(() => {
   vi.unstubAllGlobals();

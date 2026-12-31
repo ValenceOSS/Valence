@@ -12,7 +12,7 @@ import { describeTrigger } from "@ValenceClient/admin/describeTrigger";
 import { describeCountdown } from "@ValenceScreens/components/AdminArea/components/JobRunner/describeCountdown";
 import { ScanProgressBar } from "@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar";
 import type { JobTrigger } from "@ValenceClient/admin/fetchAdmin";
-import type { JobRunnerRowProps } from "./JobRunnerRow.types";
+import type { JobRunnerRowProps } from "@ValenceScreens/components/AdminArea/components/JobRunner/components/JobRunnerRow/JobRunnerRow.types";
 
 /**
  * Says when a job runs on its own in a few words: its first trigger, and how many more it has.

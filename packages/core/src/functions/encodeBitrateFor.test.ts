@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { encodeBitrateFor, efficiencyOf, downscaleShare } from "./encodeBitrateFor";
+import {
+  encodeBitrateFor,
+  efficiencyOf,
+  downscaleShare,
+} from "@ValenceCore/functions/encodeBitrateFor";
 
 describe("efficiencyOf", () => {
   it("weighs the modern codecs against h264", () => {

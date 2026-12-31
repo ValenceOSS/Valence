@@ -1,5 +1,5 @@
-import type { BorrowedSeason } from "./MetadataProvider";
-import type { SeasonSourceRow } from "./SeasonSourceRow.types";
+import type { BorrowedSeason } from "@ValenceServer/library/MetadataProvider";
+import type { SeasonSourceRow } from "@ValenceServer/library/SeasonSourceRow.types";
 
 /**
  * Says which seasons of a file's programme are read from another catalogue entry, where somebody

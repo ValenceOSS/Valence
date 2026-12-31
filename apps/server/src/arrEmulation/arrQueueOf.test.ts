@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { arrQueueOf } from "./arrQueueOf";
-import { aSeerrRequest } from "./testing/aSeerrRequest";
+import { arrQueueOf } from "@ValenceServer/arrEmulation/arrQueueOf";
+import { aSeerrRequest } from "@ValenceServer/arrEmulation/testing/aSeerrRequest";
 import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 

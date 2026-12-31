@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { partsForOne } from "./partsForOne";
+import { partsForOne } from "@ValenceServer/notifications/partsForOne";
 import type { AddedItem } from "@ValenceServer/notifications/summariseNewMedia";
 
 const ITEMS: AddedItem[] = [];

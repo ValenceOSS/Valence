@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAge } from "./describeAge";
+import { describeAge } from "@ValenceCore/functions/describeAge";
 
 const NOW = Date.parse("2026-09-19T12:00:00.000Z");
 

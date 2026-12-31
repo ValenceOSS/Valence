@@ -27,7 +27,7 @@ import { AFaceSlot } from "@ValenceMobile/components/TheAccount/components/AFace
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { t } from "@ValenceI18n/t";
 import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
-import type { AFaceChooserProps } from "./AFaceChooser.types";
+import type { AFaceChooserProps } from "@ValenceMobile/components/TheAccount/components/AFaceChooser/AFaceChooser.types";
 
 const SIDE = 104;
 

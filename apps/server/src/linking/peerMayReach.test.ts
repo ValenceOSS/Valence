@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NOTHING_SHARED } from "@ValenceContracts/constants/NOTHING_SHARED";
-import { peerMayReach } from "./peerMayReach";
+import { peerMayReach } from "@ValenceServer/linking/peerMayReach";
 
 const SHARING = { ...NOTHING_SHARED, libraryIds: ["films", "music"] };
 

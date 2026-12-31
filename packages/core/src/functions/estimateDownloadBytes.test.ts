@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { estimateDownloadBytes } from "./estimateDownloadBytes";
+import { estimateDownloadBytes } from "@ValenceCore/functions/estimateDownloadBytes";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { PlaybackPlan } from "@ValenceContracts/schemas/PlaybackPlan";
 

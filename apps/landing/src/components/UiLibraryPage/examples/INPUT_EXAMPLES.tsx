@@ -28,7 +28,7 @@ import { TimeField } from "@ValenceUI/TimeField";
 import { ROLE_COLOURS } from "@ValenceUI/tokens/roleColours";
 import { AppliedFiltersDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/AppliedFiltersDemo";
 import { RichTextFieldDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/RichTextFieldDemo";
-import type { UiExample } from "./UiExample.types";
+import type { UiExample } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const nothing = () => undefined;
 

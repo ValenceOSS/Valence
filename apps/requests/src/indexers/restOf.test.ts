@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { restOf } from "./restOf";
+import { restOf } from "@ValenceRequests/indexers/restOf";
 
 describe("restOf", () => {
   it("rests five minutes at first, and longer each time after, up to a day", () => {

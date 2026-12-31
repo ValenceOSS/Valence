@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ProfileLibrary } from "@ValenceContracts/schemas/ProfileLibraries";
-import { fetchProfileLibraries } from "./fetchProfileLibraries";
+import { fetchProfileLibraries } from "@ValenceClient/profiles/fetchProfileLibraries";
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 

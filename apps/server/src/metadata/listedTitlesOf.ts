@@ -2,7 +2,7 @@ import { folderOf } from "@ValenceCore/functions/folderOf";
 import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 import { sortKeyOf } from "@ValenceCore/functions/sortKeyOf";
 import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
-import { subjectKeysOf } from "./subjectKeysOf";
+import { subjectKeysOf } from "@ValenceServer/metadata/subjectKeysOf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
 
@@ -19,6 +19,7 @@ type ListedFile = {
   tags: readonly string[];
   certification: string | null;
   hasSubtitles: boolean;
+  isExcluded?: boolean;
 };
 
 type ListedTitle = {
@@ -238,6 +239,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
       },
       problemFiles: { duplicate, unreadable },
       isEdited,
+      excluded: ordered.filter((file) => file.isExcluded === true).length,
     };
 
     return {
@@ -261,7 +263,7 @@ const listedTitlesOf = (files: readonly ListedFile[], context: ListingContext): 
       hasSubtitles: anyFile((file) => file.hasSubtitles),
       maxHeight: Math.max(0, ...ordered.map((file) => file.summary.height)),
       audioKey: audios.isMixed ? "~" : audioKeyOf(leadFile),
-      needsALook: !isMatched || (!isShow && posterFrom === null),
+      needsALook: row.excluded < ordered.length && (!isMatched || (!isShow && posterFrom === null)),
       isTwice: duplicate.length > 0,
       isUnreadable: unreadable.length > 0,
     };

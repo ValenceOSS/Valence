@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyMatrix } from "./applyMatrix";
+import { applyMatrix } from "@ValenceCore/functions/applyMatrix";
 
 describe("applyMatrix", () => {
   it("leaves a point where it is under the identity", () => {

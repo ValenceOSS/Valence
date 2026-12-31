@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decodeXmlText } from "./decodeXmlText";
+import { decodeXmlText } from "@ValenceServer/books/decodeXmlText";
 
 describe("decodeXmlText", () => {
   it("spells out the named entities", () => {

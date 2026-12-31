@@ -1,6 +1,6 @@
 import { QueryClient, QueryObserver } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { adminQueries } from "./adminQueries";
+import { adminQueries } from "@ValenceClient/query/adminQueries";
 
 const answered = vi.hoisted(() => (value: object) => vi.fn().mockResolvedValue(value));
 

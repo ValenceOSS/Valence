@@ -13,7 +13,7 @@ import type {
   AFaceChoice,
   AFaceEditorProps,
 } from "@ValenceMobile/components/AFaceEditor/AFaceEditor.types";
-import { TheProfile } from "./TheProfile";
+import { TheProfile } from "@ValenceMobile/components/TheAccount/components/TheProfile/TheProfile";
 
 const mockChoice: AFaceChoice = {
   avatar: { kind: "photo", isVideo: false, frame: null, hasFramedPicture: false },

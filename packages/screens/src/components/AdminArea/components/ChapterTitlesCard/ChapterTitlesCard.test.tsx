@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { ChapterTitlesCard } from "./ChapterTitlesCard";
+import { ChapterTitlesCard } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesCard/ChapterTitlesCard";
 
 const held = vi.hoisted(() => ({ isThere: true }));
 const fetchChapterSetup = vi.hoisted(() => vi.fn());

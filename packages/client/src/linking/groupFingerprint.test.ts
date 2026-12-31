@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupFingerprint } from "./groupFingerprint";
+import { groupFingerprint } from "@ValenceClient/linking/groupFingerprint";
 
 describe("groupFingerprint", () => {
   it("writes a fingerprint in groups of four", () => {

@@ -1,6 +1,6 @@
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
-import type { SettingChoiceProps } from "./SettingChoice.types";
+import type { SettingChoiceProps } from "@ValenceScreens/components/SettingChoice/SettingChoice.types";
 
 /**
  * A choice set at the end of a setting's row, as wide as a short answer rather than the whole

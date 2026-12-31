@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ASheetProps } from "./ASheet.types";
+import type { ASheetProps } from "@ValenceMobile/components/ASheet/ASheet.types";
 import { t } from "@ValenceI18n/t";
 
 const PULLED_TO_CLOSE = 70;

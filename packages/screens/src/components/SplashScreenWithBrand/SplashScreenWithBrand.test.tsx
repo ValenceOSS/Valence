@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
-import { SplashScreenWithBrand } from "./SplashScreenWithBrand";
+import { SplashScreenWithBrand } from "@ValenceScreens/components/SplashScreenWithBrand/SplashScreenWithBrand";
 
 const branded = (logo: string | null) => {
   const cache = new QueryClient();

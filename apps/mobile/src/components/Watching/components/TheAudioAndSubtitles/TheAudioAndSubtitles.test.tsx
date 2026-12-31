@@ -1,5 +1,5 @@
 import { render, userEvent } from "@testing-library/react-native";
-import { TheAudioAndSubtitles } from "./TheAudioAndSubtitles";
+import { TheAudioAndSubtitles } from "@ValenceMobile/components/Watching/components/TheAudioAndSubtitles/TheAudioAndSubtitles";
 import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
 
 const subtitles: ASetOfChoices = {

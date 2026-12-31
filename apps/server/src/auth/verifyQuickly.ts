@@ -1,4 +1,4 @@
-import { hashQuickly } from "./hashQuickly";
+import { hashQuickly } from "@ValenceServer/auth/hashQuickly";
 
 /**
  * Checks a password against a hash made by hashQuickly.

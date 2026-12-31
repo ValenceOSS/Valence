@@ -26,7 +26,7 @@ import { askableGroups } from "@ValenceClient/party/askableGroups";
 import { faceOfAskable } from "@ValenceClient/party/faceOfAskable";
 import { AFace } from "@ValenceMobile/components/AFace/AFace";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import type { APartyPanelProps } from "./APartyPanel.types";
+import type { APartyPanelProps } from "@ValenceMobile/components/APartyPanel/APartyPanel.types";
 import { t } from "@ValenceI18n/t";
 
 const HERE = "here";

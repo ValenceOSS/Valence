@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityFromProbe } from "./qualityFromProbe";
+import { qualityFromProbe } from "@ValenceRequests/media/qualityFromProbe";
 
 /**
  * A probe of a file, with only what a test cares about given.

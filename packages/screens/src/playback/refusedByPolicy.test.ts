@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { refusedByPolicy } from "./refusedByPolicy";
+import { refusedByPolicy } from "@ValenceScreens/playback/refusedByPolicy";
 
 const aRefusal = (blockedURI: string): Event =>
   Object.assign(new Event("securitypolicyviolation"), { blockedURI });

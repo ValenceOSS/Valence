@@ -1,7 +1,7 @@
 import { HistoryArrows } from "@ValenceLabs/core/components/HistoryArrows/HistoryArrows";
 import { t } from "@ValenceI18n/t";
 import { useHistoryWays } from "@ValenceScreens/desktop/useHistoryWays";
-import type { ShellHistoryProps } from "./ShellHistory.types";
+import type { ShellHistoryProps } from "@ValenceScreens/components/AppShell/components/ShellHistory/ShellHistory.types";
 
 /**
  * A back and a forward button beside Valence's name, for a browser's history, each dimmed where

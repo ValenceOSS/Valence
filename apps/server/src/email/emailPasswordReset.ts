@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { PASSWORD_RESET_LIFETIME_SECONDS } from "@ValenceServer/auth/PASSWORD_RESET_LIFETIME_SECONDS";
-import type { EmailOutcome, EmailService } from "./EmailService";
+import type { EmailOutcome, EmailService } from "@ValenceServer/email/EmailService";
 
 /**
  * Emails a password reset link better-auth has just made, keyed on the link itself so the same

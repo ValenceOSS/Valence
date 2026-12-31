@@ -1,6 +1,6 @@
 import { partyAllows, powersOf } from "@ValenceContracts/schemas/WatchParty";
 import type { WatchPartyState } from "@ValenceClient/party/useWatchParty";
-import type { ListeningParty } from "./listeningParty";
+import type { ListeningParty } from "@ValenceClient/party/listeningParty";
 
 /**
  * The listening party this window is in, read out of whichever party it is in, with what it may do

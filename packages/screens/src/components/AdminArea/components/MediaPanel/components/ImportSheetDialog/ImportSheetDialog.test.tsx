@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { ImportSheetDialog } from "./ImportSheetDialog";
+import { ImportSheetDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/ImportSheetDialog/ImportSheetDialog";
 
 const LEAD = { ...aMediaSummary({ id: "one" }), externalId: "1", genres: ["Drama"] };
 
@@ -52,7 +52,7 @@ describe("ImportSheetDialog", () => {
       ],
       next: null,
       total: 1,
-      counts: { all: 1, look: 0, twice: 0, unreadable: 0, edited: 0 },
+      counts: { all: 1, look: 0, twice: 0, unreadable: 0, edited: 0, excluded: 0 },
     });
     editing.mockResolvedValue({ kind: "saved", outcome: {} });
 

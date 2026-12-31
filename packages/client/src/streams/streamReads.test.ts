@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aServerAnswering } from "@ValenceClient/testing/aServerAnswering";
 import { aStreamOffer } from "@ValenceClient/testing/aStreamOffer";
-import { fetchStreamOffers } from "./fetchStreamOffers";
-import { fetchStreamedLibrary } from "./fetchStreamedLibrary";
-import { playStream } from "./playStream";
+import { fetchStreamOffers } from "@ValenceClient/streams/fetchStreamOffers";
+import { fetchStreamedLibrary } from "@ValenceClient/streams/fetchStreamedLibrary";
+import { playStream } from "@ValenceClient/streams/playStream";
 
 afterEach(() => {
   vi.unstubAllGlobals();

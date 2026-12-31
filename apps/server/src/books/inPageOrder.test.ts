@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inPageOrder } from "./inPageOrder";
+import { inPageOrder } from "@ValenceServer/books/inPageOrder";
 
 describe("inPageOrder", () => {
   it("puts page nine before page ten, which sorting by character gets backwards", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readLastFmTracks } from "./readLastFmTracks";
+import { readLastFmTracks } from "@ValenceServer/playlists/import/readLastFmTracks";
 
 describe("readLastFmTracks", () => {
   it("reads the songs somebody loved on Last.fm", async () => {

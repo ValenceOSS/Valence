@@ -1,7 +1,7 @@
 import { Alert } from "react-native";
 import { putThePromptAway, whenPrompted } from "@ValenceTv/navigation/prompts";
 import type { Prompt } from "@ValenceTv/navigation/prompts";
-import { chooseOnScreen } from "./chooseOnScreen";
+import { chooseOnScreen } from "@ValenceTv/requests/chooseOnScreen";
 
 const CHOICE = {
   title: "Request this song",

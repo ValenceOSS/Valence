@@ -4,7 +4,7 @@ import { View } from "react-native";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AMusicArt } from "./AMusicArt";
+import { AMusicArt } from "@ValenceMobile/components/AMusicArt/AMusicArt";
 
 const thePictures = () => theDrawnRoot().queryAll((node) => node.type === "Image");
 

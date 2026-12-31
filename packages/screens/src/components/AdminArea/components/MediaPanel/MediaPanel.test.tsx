@@ -6,14 +6,14 @@ import type { Book } from "@ValenceContracts/schemas/Book";
 import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
 import type { ReactElement } from "react";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import { MediaPanel } from "./MediaPanel";
+import { MediaPanel } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaPanel";
 import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { TitleRow } from "@ValenceContracts/schemas/TitleList";
 import type { TitleListAsk } from "@ValenceClient/admin/TitleListAsk.types";
-import type { MediaTitle } from "./MediaTitle.types";
-import { gatherTitles } from "./gatherTitles";
-import { filesOf } from "./filesOf";
-import { lengthOf } from "./lengthOf";
+import type { MediaTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/MediaTitle.types";
+import { gatherTitles } from "@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles";
+import { filesOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/filesOf";
+import { lengthOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/lengthOf";
 import { folderOf } from "@ValenceCore/functions/folderOf";
 import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
 import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
@@ -33,6 +33,8 @@ const server = vi.hoisted(() => ({
   choices: vi.fn(),
   files: vi.fn(),
   health: vi.fn(),
+  exclude: vi.fn(),
+  include: vi.fn(),
 }));
 
 vi.mock("@ValenceClient/admin/fetchTitlePage", () => ({ fetchTitlePage: server.page }));
@@ -42,6 +44,8 @@ vi.mock("@ValenceClient/admin/fetchLibraryProblems", () => ({
 }));
 vi.mock("@ValenceClient/admin/fetchTitleChoices", () => ({ fetchTitleChoices: server.choices }));
 vi.mock("@ValenceClient/admin/fetchTitleFiles", () => ({ fetchTitleFiles: server.files }));
+vi.mock("@ValenceClient/admin/excludeTitles", () => ({ excludeTitles: server.exclude }));
+vi.mock("@ValenceClient/admin/includeTitles", () => ({ includeTitles: server.include }));
 vi.mock("@ValenceClient/admin/fetchLibraryHealth", () => ({ fetchLibraryHealth: server.health }));
 
 afterEach(() => {
@@ -50,12 +54,15 @@ afterEach(() => {
 
 beforeEach(() => {
   served([]);
+  server.exclude.mockReset().mockResolvedValue({ changed: 1 });
+  server.include.mockReset().mockResolvedValue({ changed: 1 });
 });
 
 type Served = {
   paths?: Readonly<Record<string, string>>;
   duplicate?: readonly { id: string; path: string; group: string | null }[];
   unreadable?: UnreadableFile[];
+  excluded?: readonly string[];
 };
 
 const BROKEN_FILE: UnreadableFile = {
@@ -138,6 +145,7 @@ const rowOf = (title: MediaTitle, served: Served): TitleRow => {
       unreadable: [],
     },
     isEdited: false,
+    excluded: files.filter((file) => served.excluded?.includes(file.id)).length,
   };
 };
 
@@ -154,6 +162,8 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
   const needsALook = (title: MediaTitle) =>
     !title.isMatched || (title.kind === "film" && title.posterFrom === null);
 
+  const isExcluded = (title: MediaTitle) => rowOf(title, given).excluded > 0;
+
   const listed = (asked: TitleListAsk) => {
     const words = asked.search.toLowerCase();
     const searched = titles.filter(
@@ -163,6 +173,7 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
       asked.sort === "size" ? String(title.sizeBytes ?? 0).padStart(15, "0") : title.order;
     const shown = searched
       .filter((title) => asked.show !== "look" || needsALook(title))
+      .filter((title) => asked.show !== "excluded" || isExcluded(title))
       .sort(
         (left, right) =>
           valueOf(left).localeCompare(valueOf(right)) * (asked.isDescending ? -1 : 1),
@@ -184,6 +195,7 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
         twice: 0,
         unreadable: 0,
         edited: 0,
+        excluded: searched.filter(isExcluded).length,
       },
     });
   });
@@ -233,6 +245,7 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
               : file.id === title.lead.id || file.parentId === title.lead.id,
           ),
           paths: given.paths ?? {},
+          excludedIds: [...(given.excluded ?? [])],
         });
   });
 };
@@ -337,6 +350,72 @@ const loaded = async () => {
 const NOWHERE = { tab: "details", season: null, episode: null, isSeasonPage: false };
 
 describe("MediaPanel", () => {
+  it("excludes a title from its actions", async () => {
+    const user = userEvent.setup({ delay: null });
+
+    served([item()]);
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+
+    await user.click(screen.getByRole("button", { name: "Actions for Parasite" }));
+
+    expect(screen.queryByRole("menuitem", { name: "Include" })).not.toBeInTheDocument();
+
+    await user.click(await screen.findByRole("menuitem", { name: "Exclude" }));
+
+    await waitFor(() => {
+      expect(server.exclude).toHaveBeenCalledWith(["item-1"]);
+    });
+    expect(server.include).not.toHaveBeenCalled();
+  });
+
+  it("lists what is excluded, and includes it again", async () => {
+    const user = userEvent.setup({ delay: null });
+
+    served([item(), item({ id: "item-2", title: "Heat" })], { excluded: ["item-2"] });
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+    await chooseTitles(user, "Excluded 1");
+    await waitFor(() => {
+      expect(screen.queryByText("Parasite")).not.toBeInTheDocument();
+    });
+
+    expect(screen.getByText("Excluded")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Actions for Heat" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Include" }));
+
+    await waitFor(() => {
+      expect(server.include).toHaveBeenCalledWith(["item-2"]);
+    });
+  });
+
+  it("excludes every episode of a programme, and says where only some are", async () => {
+    const user = userEvent.setup({ delay: null });
+
+    served([episode("one", 1, 1, "Pilot"), episode("two", 1, 2, "Second")], {
+      excluded: ["two"],
+    });
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+    await chooseLibrary(user, "Shows");
+
+    expect(await screen.findByText("1 excluded")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Actions for From" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Exclude" }));
+
+    await waitFor(() => {
+      expect(server.exclude).toHaveBeenCalledWith(["one", "two"]);
+    });
+  });
+
   it("switches to its folders, which the address keeps where it is asked to", async () => {
     const user = userEvent.setup({ delay: null });
     const onView = vi.fn();

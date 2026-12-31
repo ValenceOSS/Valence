@@ -10,7 +10,7 @@ import { saveLibraryLock } from "@ValenceClient/admin/saveLibraryLock";
 import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
 import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingChoice";
-import type { LibraryLockRowProps } from "./LibraryLockRow.types";
+import type { LibraryLockRowProps } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LibraryLockRow/LibraryLockRow.types";
 import { t } from "@ValenceI18n/t";
 
 const USUAL_MINUTES = "60";

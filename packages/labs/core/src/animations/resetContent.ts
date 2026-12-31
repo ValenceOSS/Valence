@@ -1,4 +1,4 @@
-import { contentOf } from "./contentOf";
+import { contentOf } from "@ValenceLabs/core/animations/contentOf";
 
 /** Restarts the entrance of a popup's items and stops anything else they were doing. */
 const resetContent = (el: HTMLElement) => {

@@ -1,6 +1,6 @@
 import { describeLength } from "@ValenceClient/books/describeLength";
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
-import type { AudiobookChapterListProps } from "./AudiobookChapterList.types";
+import type { AudiobookChapterListProps } from "@ValenceScreens/components/BookDialog/components/AudiobookChapterList/AudiobookChapterList.types";
 
 /**
  * The chapters of an audiobook, numbered in order, each with how long it runs.

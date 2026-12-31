@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
-import { wouldGainNothing } from "./wouldGainNothing";
+import { wouldGainNothing } from "@ValenceCore/functions/wouldGainNothing";
 
 const remux: MediaItem = {
   id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",

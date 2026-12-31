@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aServerAnswering } from "@ValenceClient/testing/aServerAnswering";
-import { radioQueries } from "./radioQueries";
+import { radioQueries } from "@ValenceClient/query/radioQueries";
 
 afterEach(() => {
   vi.unstubAllGlobals();

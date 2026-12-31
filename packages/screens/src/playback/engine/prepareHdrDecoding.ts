@@ -1,12 +1,12 @@
-import { readAv1PeakNits } from "./av1/readAv1PeakNits";
-import { unlabelAv1Obus } from "./av1/unlabelAv1Obus";
-import { decoderColourOf } from "./decoderColourOf";
-import { nalsOfPacket } from "./hevc/nalsOfPacket";
-import { nalsOfRecord } from "./hevc/nalsOfRecord";
-import { readHevcPeakNits } from "./hevc/readHevcPeakNits";
-import { unlabelHevcConfig } from "./hevc/unlabelHevcConfig";
-import { unlabelHevcPacket } from "./hevc/unlabelHevcPacket";
-import type { HdrSignal } from "./HdrSignal";
+import { readAv1PeakNits } from "@ValenceScreens/playback/engine/av1/readAv1PeakNits";
+import { unlabelAv1Obus } from "@ValenceScreens/playback/engine/av1/unlabelAv1Obus";
+import { decoderColourOf } from "@ValenceScreens/playback/engine/decoderColourOf";
+import { nalsOfPacket } from "@ValenceScreens/playback/engine/hevc/nalsOfPacket";
+import { nalsOfRecord } from "@ValenceScreens/playback/engine/hevc/nalsOfRecord";
+import { readHevcPeakNits } from "@ValenceScreens/playback/engine/hevc/readHevcPeakNits";
+import { unlabelHevcConfig } from "@ValenceScreens/playback/engine/hevc/unlabelHevcConfig";
+import { unlabelHevcPacket } from "@ValenceScreens/playback/engine/hevc/unlabelHevcPacket";
+import type { HdrSignal } from "@ValenceScreens/playback/engine/HdrSignal";
 
 const PQ = 16;
 

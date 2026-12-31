@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { brotliDecompressSync, gunzipSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { compressTheBundle } from "./compressTheBundle";
+import { compressTheBundle } from "@ValenceCore/build/compressTheBundle";
 
 let folder = "";
 

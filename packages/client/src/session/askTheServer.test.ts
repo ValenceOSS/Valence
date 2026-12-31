@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { PLACEHOLDER, askTheServer, theAuthBase } from "./askTheServer";
+import { PLACEHOLDER, askTheServer, theAuthBase } from "@ValenceClient/session/askTheServer";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 

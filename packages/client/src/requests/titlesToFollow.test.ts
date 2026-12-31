@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
-import { titlesToFollow } from "./titlesToFollow";
+import { titlesToFollow } from "@ValenceClient/requests/titlesToFollow";
 
 const TAKING = new Set(["films", "shows", "music"]);
 

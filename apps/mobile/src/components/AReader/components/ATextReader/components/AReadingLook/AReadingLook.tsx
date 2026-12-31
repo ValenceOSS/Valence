@@ -10,7 +10,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { READING_SERIF } from "@ValenceMobile/theme/READING_SERIF";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AReadingLookProps } from "./AReadingLook.types";
+import type { AReadingLookProps } from "@ValenceMobile/components/AReader/components/ATextReader/components/AReadingLook/AReadingLook.types";
 import { t } from "@ValenceI18n/t";
 
 const BRIGHTNESS_STEP = 0.1;

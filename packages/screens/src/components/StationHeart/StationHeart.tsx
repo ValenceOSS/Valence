@@ -4,7 +4,7 @@ import { Heart as HeartFilledIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { radioQueries } from "@ValenceClient/query/radioQueries";
 import { useFavouriteStation } from "@ValenceScreens/radio/useFavouriteStation";
-import type { StationHeartProps } from "./StationHeart.types";
+import type { StationHeartProps } from "@ValenceScreens/components/StationHeart/StationHeart.types";
 import { t } from "@ValenceI18n/t";
 
 /**

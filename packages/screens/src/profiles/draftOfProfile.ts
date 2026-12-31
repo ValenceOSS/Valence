@@ -1,4 +1,4 @@
-import { readDeviceChoices } from "./readDeviceChoices";
+import { readDeviceChoices } from "@ValenceScreens/profiles/readDeviceChoices";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import type { ProfileDraft } from "@ValenceScreens/profiles/ProfileDraft";
 

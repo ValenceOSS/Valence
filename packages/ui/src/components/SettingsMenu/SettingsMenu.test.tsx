@@ -1,8 +1,8 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SettingsMenu } from "./SettingsMenu";
-import type { SettingsRow } from "./SettingsMenu.types";
+import { SettingsMenu } from "@ValenceUI/SettingsMenu";
+import type { SettingsRow } from "@ValenceUI/SettingsMenu.types";
 import type * as MotionReact from "motion/react";
 
 const motion = vi.hoisted(() => ({ isReduced: false }));

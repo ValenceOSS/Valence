@@ -1,5 +1,5 @@
-import { DEFAULT_JOB_TRIGGERS } from "./jobDefinitions";
-import type { JobScheduleService } from "./JobScheduleService";
+import { DEFAULT_JOB_TRIGGERS } from "@ValenceServer/jobs/jobDefinitions";
+import type { JobScheduleService } from "@ValenceServer/jobs/JobScheduleService";
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 
 type SeedDefaultJobTriggersOptions = {

@@ -2,7 +2,7 @@ import { render as renderBare, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { AddTagsDialog } from "./AddTagsDialog";
+import { AddTagsDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/AddTagsDialog/AddTagsDialog";
 import type { ReactElement } from "react";
 
 const { editing } = vi.hoisted(() => ({ editing: vi.fn() }));

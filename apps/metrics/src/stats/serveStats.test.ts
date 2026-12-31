@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { someStats } from "@ValenceMetrics/testing/someStats";
-import { serveStats } from "./serveStats";
+import { serveStats } from "@ValenceMetrics/stats/serveStats";
 
-vi.mock("./readCachedStats", () => ({
+vi.mock("@ValenceMetrics/stats/readCachedStats", () => ({
   readCachedStats: vi.fn(() => Promise.resolve(someStats())),
 }));
 

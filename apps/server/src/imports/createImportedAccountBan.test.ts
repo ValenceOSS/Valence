@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { user } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createImportedAccountBan } from "./createImportedAccountBan";
+import { createImportedAccountBan } from "@ValenceServer/imports/createImportedAccountBan";
 
 describe("createImportedAccountBan", { timeout: 60_000 }, () => {
   it("bans an account, saying why, and says when there is no such account", async () => {

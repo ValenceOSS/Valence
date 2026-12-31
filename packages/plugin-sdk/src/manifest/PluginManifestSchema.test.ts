@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { RouteSignIn } from "./RouteSignInSchema";
+import type { RouteSignIn } from "@ValenceSDK/manifest/RouteSignInSchema";
 import { aManifest } from "@ValenceSDK/testing/aManifest";
-import { PluginManifestSchema } from "./PluginManifestSchema";
-import type { PluginManifestInput } from "./PluginManifestSchema";
+import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
+import type { PluginManifestInput } from "@ValenceSDK/manifest/PluginManifestSchema";
 
 const problemsOf = (input: Parameters<typeof PluginManifestSchema.safeParse>[0]): string[] => {
   const read = PluginManifestSchema.safeParse(input);
@@ -53,6 +53,9 @@ describe("PluginManifestSchema", () => {
 
   it("refuses a version that is not full semver, and an api range it cannot read", () => {
     expect(problemsOf(aManifest({ version: "1.2" }))).toContain(
+      "A plugin version is a full semver version",
+    );
+    expect(problemsOf(aManifest({ version: "01.2.3" }))).toContain(
       "A plugin version is a full semver version",
     );
     expect(problemsOf(aManifest({ apiVersion: ">=1 <2" }))).toContain(

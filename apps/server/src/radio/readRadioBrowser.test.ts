@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readRadioBrowser } from "./readRadioBrowser";
+import { readRadioBrowser } from "@ValenceServer/radio/readRadioBrowser";
 
 describe("readRadioBrowser", () => {
   it("reads the stations the directory finds, leaving out any that cannot be played", async () => {

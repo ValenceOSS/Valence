@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PRE_TRANSCODING_DEFAULTS } from "@ValenceContracts/schemas/PreTranscoding";
-import { fetchPreTranscoding } from "./fetchPreTranscoding";
+import { fetchPreTranscoding } from "@ValenceClient/admin/fetchPreTranscoding";
 
 const status = {
   settings: PRE_TRANSCODING_DEFAULTS,

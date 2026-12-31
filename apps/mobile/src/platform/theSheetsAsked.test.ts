@@ -1,4 +1,4 @@
-import { theSheetsAsked } from "./theSheetsAsked";
+import { theSheetsAsked } from "@ValenceMobile/platform/theSheetsAsked";
 
 describe("theSheetsAsked", () => {
   it("holds what is asked until it is answered, and tells whoever asked", () => {

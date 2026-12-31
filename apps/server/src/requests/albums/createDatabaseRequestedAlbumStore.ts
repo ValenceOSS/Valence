@@ -1,4 +1,4 @@
-import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
 import { and, eq, sql } from "drizzle-orm";
 import { mediaItem, musicAlbum, musicTrack } from "#dialect/Schema";
@@ -22,7 +22,7 @@ const createDatabaseRequestedAlbumStore = (db: AnyValenceDatabase): RequestedAlb
         and(
           eq(musicAlbum.libraryId, libraryId),
           eq(musicAlbum.releaseGroupMusicbrainzId, releaseGroupId),
-          albumHasSomethingStillThere(db),
+          albumHasSomethingStillThere(db, isFileThere),
         ),
       )
       .limit(1);
@@ -40,7 +40,7 @@ const createDatabaseRequestedAlbumStore = (db: AnyValenceDatabase): RequestedAlb
         and(
           eq(mediaItem.libraryId, libraryId),
           sql`left(${mediaItem.path}, ${within.length}) = ${within}`,
-          isStillThere(),
+          isFileThere(),
         ),
       )
       .limit(1);

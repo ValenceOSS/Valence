@@ -1,6 +1,6 @@
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
-import type { PlanAxisProps } from "./PlanAxis.types";
+import type { PlanAxisProps } from "@ValenceScreens/components/PlanAxis/PlanAxis.types";
 import { t } from "@ValenceI18n/t";
 
 const TONES: Record<string, BadgeTone> = {

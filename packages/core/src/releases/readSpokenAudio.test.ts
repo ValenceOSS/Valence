@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readSpokenAudio } from "./readSpokenAudio";
+import { readSpokenAudio } from "@ValenceCore/releases/readSpokenAudio";
 
 describe("readSpokenAudio", () => {
   it("reads dual audio however it is written", () => {

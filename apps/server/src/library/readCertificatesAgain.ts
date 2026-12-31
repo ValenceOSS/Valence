@@ -1,4 +1,5 @@
-import { eq, isNotNull } from "drizzle-orm";
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
+import { and, eq, isNotNull } from "drizzle-orm";
 import { mediaItem } from "#dialect/Schema";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import { certificationAgeOf } from "@ValenceServer/library/certificationAgeOf";
@@ -30,7 +31,7 @@ const readCertificatesAgain = async (
   const rows = await db
     .select({ id: mediaItem.id, certifications: mediaItem.certifications })
     .from(mediaItem)
-    .where(isNotNull(mediaItem.certifications));
+    .where(and(isNotNull(mediaItem.certifications), isNotExcluded()));
 
   let rated = 0;
 

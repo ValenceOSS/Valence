@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { issueKey } from "./issueKey";
+import { issueKey } from "@ValenceLabs/core/components/Form/issueKey";
 
 describe("issueKey", () => {
   it("names the field from the first step of the path", () => {

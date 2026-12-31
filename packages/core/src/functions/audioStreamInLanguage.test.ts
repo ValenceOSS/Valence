@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { audioStreamInLanguage } from "./audioStreamInLanguage";
+import { audioStreamInLanguage } from "@ValenceCore/functions/audioStreamInLanguage";
 
 const commentary = { index: 1, language: "jpn", isDefault: false };
 const main = { index: 2, language: "ja", isDefault: true };

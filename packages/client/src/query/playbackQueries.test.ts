@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { playbackQueries } from "./playbackQueries";
+import { playbackQueries } from "@ValenceClient/query/playbackQueries";
 
 describe("playbackQueries", () => {
   it("waits longer each time before asking for a track’s lines again, up to half a minute", () => {

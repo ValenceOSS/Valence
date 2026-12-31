@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { OnItsWayShelf } from "./OnItsWayShelf";
+import { OnItsWayShelf } from "@ValenceScreens/components/RequestsPage/components/OnItsWayShelf/OnItsWayShelf";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 import type * as Motion from "motion/react";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { trustedOriginsFor } from "./trustedOriginsFor";
+import { trustedOriginsFor } from "@ValenceServer/auth/trustedOriginsFor";
 
 const settingsSaying = (trustedOrigins: readonly string[]) => ({
   read: () => Promise.resolve({ trustedOrigins }),

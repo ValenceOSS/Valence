@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react-native";
-import { APaletteLayer } from "./APaletteLayer";
+import { APaletteLayer } from "@ValenceMobile/components/AMoodBackground/components/APaletteLayer/APaletteLayer";
 
 const PALETTE = [
   { colour: "#ff0000", at: "10% 10%" },

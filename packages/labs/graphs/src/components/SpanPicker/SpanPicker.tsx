@@ -1,7 +1,7 @@
 import { useRef, type KeyboardEvent, type PointerEvent } from "react";
 import { monotoneArea } from "@ValenceLabs/graphs/components/Chart/monotoneArea";
 import type { ChosenSpan } from "@ValenceLabs/graphs/components/Chart/Chart.types";
-import type { SpanPickerProps } from "./SpanPicker.types";
+import type { SpanPickerProps } from "@ValenceLabs/graphs/components/SpanPicker/SpanPicker.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 const TICKS = 6;

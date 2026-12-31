@@ -6,7 +6,7 @@ import {
   Square as MaximiseIcon,
   X as CloseIcon,
 } from "@keyline-icons/react";
-import type { WindowControlsProps } from "./WindowControls.types";
+import type { WindowControlsProps } from "@ValenceScreens/components/WindowBar/components/WindowControls/WindowControls.types";
 import { t } from "@ValenceI18n/t";
 
 const MINIMISE_GLYPH = 13;

@@ -1,6 +1,6 @@
-import { bounce } from "./bounce";
-import { reduced } from "./reduced";
-import { resetContent } from "./resetContent";
+import { bounce } from "@ValenceLabs/core/animations/bounce";
+import { reduced } from "@ValenceLabs/core/animations/reduced";
+import { resetContent } from "@ValenceLabs/core/animations/resetContent";
 
 /** Opens a popup along the frames given, on the house bounce, or as a quick fade when motion is reduced. */
 const openWith = (el: HTMLElement, framesOf: () => Keyframe[]) => {

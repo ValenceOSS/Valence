@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinAdvancedSubStation } from "./joinAdvancedSubStation";
+import { joinAdvancedSubStation } from "@ValenceServer/subtitles/joinAdvancedSubStation";
 
 const script = (events: string[], after = "") =>
   [
@@ -62,5 +62,38 @@ describe("joinAdvancedSubStation", () => {
     ]);
 
     expect(joined).toContain("Dialogue: 0:00:11.00,0:00:12.00,0,Default,Moved");
+  });
+
+  it("keeps an old script's styles heading, so its alignments keep their meaning", () => {
+    const old = [
+      "[Script Info]",
+      "ScriptType: v4.00",
+      "",
+      "[V4 Styles]",
+      "Format: Name, Fontname, Alignment",
+      "Style: Default,Tahoma,6",
+      "",
+      "[Events]",
+      "Dialogue: Marked=0,0:00:01.00,0:00:02.00,Default,,0000,0000,0000,,Up top",
+    ].join("\r");
+    const lines = joinAdvancedSubStation([
+      { content: old, offsetSeconds: 0 },
+      { content: old, offsetSeconds: 60 },
+    ]).split("\n");
+
+    expect(lines).toContain("[V4 Styles]");
+    expect(lines.filter((line) => line.startsWith("Dialogue:"))).toEqual([
+      "Dialogue: Marked=0,0:00:01.00,0:00:02.00,Default,,0000,0000,0000,,Up top",
+      "Dialogue: Marked=0,0:01:01.00,0:01:02.00,Default,,0000,0000,0000,,Up top",
+    ]);
+  });
+
+  it("writes each line's text exactly as the script wrote it", () => {
+    const text = "{\\pos(1,2)\\unknown5}A {comment} sign\\N{\\i1}here";
+    const joined = joinAdvancedSubStation([
+      { content: script([`Dialogue: 0,0:00:01.00,0:00:02.00,Default,${text}`]), offsetSeconds: 0 },
+    ]);
+
+    expect(joined).toContain(`Dialogue: 0,0:00:01.00,0:00:02.00,Default,${text}`);
   });
 });

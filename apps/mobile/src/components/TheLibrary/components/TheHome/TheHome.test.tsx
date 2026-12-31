@@ -16,7 +16,7 @@ import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
 import { useKidsHomeRows } from "@ValenceClient/library/useKidsHomeRows";
 import { useQuery } from "@tanstack/react-query";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
-import { TheHome } from "./TheHome";
+import { TheHome } from "@ValenceMobile/components/TheLibrary/components/TheHome/TheHome";
 
 const mockRows: { made: (() => ReturnType<typeof useHomeRows>) | null } = { made: null };
 

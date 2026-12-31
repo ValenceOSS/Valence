@@ -7,7 +7,7 @@ import { tracksOf } from "@ValenceClient/books/tracksOf";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
 import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlayer";
-import { TheFloatingPlayer } from "./TheFloatingPlayer";
+import { TheFloatingPlayer } from "@ValenceMobile/components/TheFloatingPlayer/TheFloatingPlayer";
 import { usePictureLights } from "@ValenceMobile/hooks/usePictureLights";
 
 jest.mock("@ValenceMobile/hooks/usePictureLights", () => {

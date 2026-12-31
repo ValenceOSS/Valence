@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createMemoryHistoryService } from "@ValenceServer/history/createMemoryHistoryService";
 import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
 import { aPluginHostForTest } from "@ValenceServer/plugins/broker/aPluginHostForTest";
-import { createPluginHost } from "./createPluginHost";
+import { createPluginHost } from "@ValenceServer/plugins/host/createPluginHost";
 import type { PlaylistService } from "@ValenceServer/playlists/PlaylistService";
 import type { PlaylistEntry, PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";

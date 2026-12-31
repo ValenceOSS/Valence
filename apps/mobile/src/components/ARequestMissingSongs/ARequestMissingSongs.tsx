@@ -15,7 +15,7 @@ import { Toggle } from "@ValenceMobile/components/Toggle/Toggle";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ARequestMissingSongsProps } from "./ARequestMissingSongs.types";
+import type { ARequestMissingSongsProps } from "@ValenceMobile/components/ARequestMissingSongs/ARequestMissingSongs.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

@@ -2,7 +2,7 @@ import { createRoute, z } from "@hono/zod-openapi";
 import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
 import { BookMatchListSchema } from "@ValenceContracts/schemas/BookMatch";
 import { MusicCatalogueHitSchema } from "@ValenceContracts/schemas/MediaRequest";
-import { SOURCE_TROUBLE_RESPONSE } from "./SOURCE_TROUBLE_RESPONSE";
+import { SOURCE_TROUBLE_RESPONSE } from "@ValenceServer/routes/SOURCE_TROUBLE_RESPONSE";
 
 const CorrectionError = RefusalSchema.openapi("CorrectionError");
 

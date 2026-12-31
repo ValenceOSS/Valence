@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { chartStyles } from "@ValenceLabs/graphs/components/Chart/chartStyles";
-import { heightAlong } from "./heightAlong";
-import { paintDitherArea } from "./paintDitherArea";
-import { rgbOf } from "./rgbOf";
-import { TONE_COLOURS } from "./TONE_COLOURS";
-import type { DitherSparklineProps } from "./DitherSparkline.types";
+import { heightAlong } from "@ValenceLabs/graphs/components/DitherSparkline/heightAlong";
+import { paintDitherArea } from "@ValenceLabs/graphs/components/DitherSparkline/paintDitherArea";
+import { rgbOf } from "@ValenceLabs/graphs/components/DitherSparkline/rgbOf";
+import { TONE_COLOURS } from "@ValenceLabs/graphs/components/DitherSparkline/TONE_COLOURS";
+import type { DitherSparklineProps } from "@ValenceLabs/graphs/components/DitherSparkline/DitherSparkline.types";
 
 const SQUARE_PX = 3;
 

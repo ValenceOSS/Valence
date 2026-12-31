@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { certificationAgeOf } from "./certificationAgeOf";
+import { certificationAgeOf } from "@ValenceServer/library/certificationAgeOf";
 
 const HELD = { GB: "15", US: "R", DE: "16" };
 

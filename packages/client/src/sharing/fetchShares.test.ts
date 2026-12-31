@@ -7,7 +7,7 @@ import {
   revokeAnybodysShare,
   revokeShare,
   shareAddress,
-} from "./fetchShares";
+} from "@ValenceClient/sharing/fetchShares";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type FetchLike = (

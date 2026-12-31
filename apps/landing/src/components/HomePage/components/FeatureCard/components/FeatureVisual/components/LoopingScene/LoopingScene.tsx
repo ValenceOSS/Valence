@@ -3,7 +3,10 @@ import { Thumbnail } from "@remotion/player";
 import { useInView, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { STAGE } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/STAGE";
-import type { LoopingSceneProps, SceneAnchor } from "./LoopingScene.types";
+import type {
+  LoopingSceneProps,
+  SceneAnchor,
+} from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/LoopingScene/LoopingScene.types";
 
 const FPS = 30;
 

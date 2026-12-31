@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { jobBehindTheKey } from "./jobBehindTheKey";
+import { jobBehindTheKey } from "@ValenceServer/library/jobBehindTheKey";
 
 const SCAN = "library.scan";
 

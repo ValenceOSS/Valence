@@ -1,9 +1,9 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Audible's own field values and query terms, read by Audible rather than by people */
 import { z } from "zod";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import { readAudibleBooks } from "./readAudibleBooks";
-import type { AudibleBook } from "./AudibleBook";
-import type { AudibleMarket } from "./audibleMarketOf";
+import { readAudibleBooks } from "@ValenceServer/books/discover/readAudibleBooks";
+import type { AudibleBook } from "@ValenceServer/books/discover/AudibleBook";
+import type { AudibleMarket } from "@ValenceServer/books/discover/audibleMarketOf";
 
 const AT_ONCE = 50;
 

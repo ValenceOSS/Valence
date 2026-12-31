@@ -2,7 +2,7 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { createRcloneMachinery } from "./createRcloneMachinery";
+import { createRcloneMachinery } from "@ValenceServer/buckets/createRcloneMachinery";
 
 describe("createRcloneMachinery", () => {
   it("says an ordinary folder has nothing mounted on it", async () => {

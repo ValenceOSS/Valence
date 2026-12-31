@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DOC_SOURCES } from "./DOC_SOURCES";
+import { DOC_SOURCES } from "@ValenceDocs/content/DOC_SOURCES";
 
 describe("DOC_SOURCES", () => {
   it("reads each page’s own words, for search", async () => {

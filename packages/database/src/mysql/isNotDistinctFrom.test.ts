@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { isNotDistinctFrom } from "./isNotDistinctFrom";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/mysql/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { isNotDistinctFrom } from "@ValenceDatabase/mysql/isNotDistinctFrom";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 let db: AnyDatabase;
 

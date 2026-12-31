@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { easeInQuad } from "./easeInQuad";
+import { easeInQuad } from "@ValenceCore/functions/easeInQuad";
 
 describe("easeInQuad", () => {
   it("starts and ends where it should", () => {

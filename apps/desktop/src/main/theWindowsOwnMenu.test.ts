@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { theWindowsOwnMenu } from "./theWindowsOwnMenu";
+import { theWindowsOwnMenu } from "@ValenceDesktop/main/theWindowsOwnMenu";
 
 describe("theWindowsOwnMenu", () => {
   it("raises no menu on a right click", () => {

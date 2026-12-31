@@ -12,7 +12,7 @@ import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlayer";
 import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
-import { AKeptListeningRow } from "./AKeptListeningRow";
+import { AKeptListeningRow } from "@ValenceMobile/components/TheDownloads/components/AKeptListeningRow/AKeptListeningRow";
 import type { KeptListeningStanding } from "@ValenceClient/downloads/standingOfKeptListening";
 
 const mockMusic = { play: jest.fn() };

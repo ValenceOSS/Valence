@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PLAIN_LOOK, ProfileLookSchema } from "./ProfileLook";
+import { PLAIN_LOOK, ProfileLookSchema } from "@ValenceContracts/schemas/ProfileLook";
 
 describe("how a profile looks beyond its picture", () => {
   it("is plain when nothing was chosen", () => {

@@ -6,7 +6,7 @@ import { VideoSurface } from "@ValenceLabs/core/components/VideoSurface/VideoSur
 import { readSoundPreference, saveSoundPreference } from "@ValenceClient/playback/soundPreference";
 import { attachShaka } from "@ValenceScreens/playback/attachShaka";
 import { t } from "@ValenceI18n/t";
-import type { TrailerBackdropProps } from "./TrailerBackdrop.types";
+import type { TrailerBackdropProps } from "@ValenceScreens/components/TrailerBackdrop/TrailerBackdrop.types";
 
 const SETTLE_MILLISECONDS = 1200;
 

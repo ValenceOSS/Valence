@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { collapseToShows } from "./collapseToShows";
+import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 let counter = 0;

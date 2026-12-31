@@ -8,8 +8,8 @@ import { somePluginContributions } from "@ValenceClient/testing/somePluginContri
 import type { MyPermissions } from "@ValenceContracts/schemas/Permission";
 import type { PluginContributions } from "@ValenceContracts/schemas/Plugin";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PermissionEditor } from "./PermissionEditor";
-import type { PermissionEditorProps } from "./PermissionEditor.types";
+import { PermissionEditor } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/PermissionEditor";
+import type { PermissionEditorProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/PermissionEditor.types";
 
 const requesting = vi.hoisted(() => ({ isEnabled: false, kinds: ["film"] }));
 

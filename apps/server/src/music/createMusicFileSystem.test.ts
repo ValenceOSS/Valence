@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { createMusicFileSystem } from "./createMusicFileSystem";
+import { createMusicFileSystem } from "@ValenceServer/music/createMusicFileSystem";
 
 const aLibrary = async () => {
   const root = await mkdtemp(join(tmpdir(), "valence-music-"));

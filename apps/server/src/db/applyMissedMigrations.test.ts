@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { applyMissedMigrations } from "./applyMissedMigrations";
-import type { MissedMigration } from "./applyMissedMigrations";
+import { applyMissedMigrations } from "@ValenceServer/db/applyMissedMigrations";
+import type { MissedMigration } from "@ValenceServer/db/applyMissedMigrations";
 
 const JOURNAL = JSON.stringify({
   entries: [

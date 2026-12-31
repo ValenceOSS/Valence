@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { refuseWith } from "./refuseWith";
-import { verbatimMessage } from "./verbatimMessage";
+import { refuseWith } from "@ValenceI18n/refuseWith";
+import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 
 describe("refuseWith", () => {
   it("answers with a message already held", () => {

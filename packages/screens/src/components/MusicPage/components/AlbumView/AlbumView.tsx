@@ -24,7 +24,7 @@ import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
 import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
 import { playlistGroupFor } from "@ValenceScreens/music/playlistGroupFor";
 import { DownloadToListen } from "@ValenceScreens/components/DownloadToListen/DownloadToListen";
-import type { AlbumViewProps } from "./AlbumView.types";
+import type { AlbumViewProps } from "@ValenceScreens/components/MusicPage/components/AlbumView/AlbumView.types";
 import { t } from "@ValenceI18n/t";
 
 /**

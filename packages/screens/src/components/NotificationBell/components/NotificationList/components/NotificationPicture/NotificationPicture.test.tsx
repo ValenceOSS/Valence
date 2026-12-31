@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { NotificationPicture } from "./NotificationPicture";
+import { NotificationPicture } from "@ValenceScreens/components/NotificationBell/components/NotificationList/components/NotificationPicture/NotificationPicture";
 
 describe("NotificationPicture", () => {
   it("shows the cover of the album a notification opens", () => {

@@ -1,8 +1,8 @@
 import { Hono } from "hono";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import type { Acting } from "./Acting";
-import { createProfileGate } from "./createProfileGate";
+import type { Acting } from "@ValenceServer/profiles/acting/Acting";
+import { createProfileGate } from "@ValenceServer/profiles/acting/createProfileGate";
 
 const BASE = "http://localhost:8420";
 

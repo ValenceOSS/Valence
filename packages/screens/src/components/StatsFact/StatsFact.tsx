@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { StatsFactProps } from "./StatsFact.types";
+import type { StatsFactProps } from "@ValenceScreens/components/StatsFact/StatsFact.types";
 
 /**
  * One named fact in a statistics card. A fact with nothing to report is drawn as a quiet dash rather

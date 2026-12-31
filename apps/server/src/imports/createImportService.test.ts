@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { aLibraryToImportInto } from "./aLibraryToImportInto";
-import { aSourceToImport } from "./aSourceToImport";
-import { createImportService } from "./createImportService";
-import { readFixture } from "./readFixture";
-import { someImportServices } from "./someImportServices";
-import { SourceFailure } from "./SourceFailure";
-import type { ImportServices } from "./ImportServices";
+import { aLibraryToImportInto } from "@ValenceServer/imports/aLibraryToImportInto";
+import { aSourceToImport } from "@ValenceServer/imports/aSourceToImport";
+import { createImportService } from "@ValenceServer/imports/createImportService";
+import { readFixture } from "@ValenceServer/imports/readFixture";
+import { someImportServices } from "@ValenceServer/imports/someImportServices";
+import { SourceFailure } from "@ValenceServer/imports/SourceFailure";
+import type { ImportServices } from "@ValenceServer/imports/ImportServices";
 
 const DETAILS = {
   serverId: "den",

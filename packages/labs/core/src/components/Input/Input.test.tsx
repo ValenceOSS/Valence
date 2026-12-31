@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Input } from "./Input";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
 
 describe("Input", () => {
   it("takes what is typed", async () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LIBRARIES } from "@ValenceRequests/arrImport/testing/LIBRARIES";
-import { libraryForPath } from "./libraryForPath";
+import { libraryForPath } from "@ValenceRequests/arrImport/libraryForPath";
 
 const MAPPINGS = [
   { from: "/movies", to: "/media/Films" },

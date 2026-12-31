@@ -3,7 +3,7 @@ import { cn } from "@ValenceUI/cn";
 import { placedPicture } from "@ValenceCore/pictures/placedPicture";
 import { toneFilter } from "@ValenceCore/pictures/toneFilter";
 import type { CSSProperties } from "react";
-import type { FramedPictureProps } from "./FramedPicture.types";
+import type { FramedPictureProps } from "@ValenceUI/FramedPicture.types";
 
 /**
  * A picture showing the part its frame chose, filling a box of the frame's shape that holds it. A

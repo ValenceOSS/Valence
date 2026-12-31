@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Animated, Easing, StyleSheet, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { LoadingBarProps } from "./LoadingBar.types";
+import type { LoadingBarProps } from "@ValenceTv/components/LoadingBar/LoadingBar.types";
 
 const WIDE = 240;
 

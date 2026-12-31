@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { MarkedWords } from "@ValenceMobile/components/MarkedWords/MarkedWords";
 import { FONTS } from "@ValenceNative/theme/FONTS";
-import type { TheNoticeProps } from "./TheNotice.types";
+import type { TheNoticeProps } from "@ValenceMobile/components/TheNotice/TheNotice.types";
 import { t } from "@ValenceI18n/t";
 
 const OVER_THE_PICTURE = "#ffffff";

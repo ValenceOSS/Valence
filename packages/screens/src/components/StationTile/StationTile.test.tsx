@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aRadioStation } from "@ValenceScreens/testing/aRadioStation";
-import { StationTile } from "./StationTile";
+import { StationTile } from "@ValenceScreens/components/StationTile/StationTile";
 
 const play = vi.hoisted(() => vi.fn());
 const favourite = vi.hoisted(() => vi.fn());

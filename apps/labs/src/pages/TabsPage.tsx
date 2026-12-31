@@ -45,7 +45,7 @@ import { Tabs } from "@ValenceLabs/core/components/Tabs/Tabs";
 import { Demo } from "@ValenceLabsSite/lab/Demo";
 import { Section } from "@ValenceLabsSite/lab/Section";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
-import "./admin-lab.css";
+import "@ValenceLabsSite/pages/admin-lab.css";
 
 const SHELVES = [
   "Overview",
@@ -252,6 +252,7 @@ const TabsPage = () => {
               )}
               value={place}
               onNavigate={setPlace}
+              shape="pill"
             />
           </div>
         </Demo>

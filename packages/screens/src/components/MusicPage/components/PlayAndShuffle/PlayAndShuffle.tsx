@@ -2,7 +2,7 @@ import { Play as PlayFilledIcon } from "@keyline-icons/react/fill";
 import { Shuffle as ShuffleIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
-import type { PlayAndShuffleProps } from "./PlayAndShuffle.types";
+import type { PlayAndShuffleProps } from "@ValenceScreens/components/MusicPage/components/PlayAndShuffle/PlayAndShuffle.types";
 
 /**
  * The two ways to start a list of tracks at the head of an album, a playlist, a mix or the liked

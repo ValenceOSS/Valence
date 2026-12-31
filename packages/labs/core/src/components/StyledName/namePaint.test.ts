@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namePaint } from "./namePaint";
+import { namePaint } from "@ValenceLabs/core/components/StyledName/namePaint";
 
 describe("namePaint", () => {
   it("leaves a name plain when nothing was chosen", () => {

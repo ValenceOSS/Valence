@@ -5,7 +5,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { accountStreamLimit } from "@ValenceClient/admin/accountStreamLimit";
 import { saveAccountStreamLimit } from "@ValenceClient/admin/saveAccountStreamLimit";
 import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
-import { AccountStreamLimits } from "./AccountStreamLimits";
+import { AccountStreamLimits } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountStreamLimits/AccountStreamLimits";
 
 vi.mock("@ValenceClient/admin/accountStreamLimit", () => ({ accountStreamLimit: vi.fn() }));
 vi.mock("@ValenceClient/admin/saveAccountStreamLimit", () => ({ saveAccountStreamLimit: vi.fn() }));

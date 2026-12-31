@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createElement } from "react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useAdminAttention } from "./useAdminAttention";
+import { useAdminAttention } from "@ValenceScreens/admin/useAdminAttention";
 
 const ANSWERS: Record<string, object> = {
   "/api/requests/availability": { isEnabled: false },

@@ -30,7 +30,7 @@ import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/Dat
 import { LIBRARY_KINDS } from "@ValenceContracts/schemas/Library";
 import { QUEUED_DOWNLOAD_STATES } from "@ValenceContracts/schemas/DownloadQueue";
 import type { QueuedDownload, QueuedDownloadState } from "@ValenceContracts/schemas/DownloadQueue";
-import type { DownloadQueueTableProps } from "./DownloadQueueTable.types";
+import type { DownloadQueueTableProps } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadQueueTable/DownloadQueueTable.types";
 import { t } from "@ValenceI18n/t";
 
 const STATE_NAMES: Readonly<Record<QueuedDownloadState, string>> = {

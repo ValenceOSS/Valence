@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isKeptFromAdultChannels } from "./isKeptFromAdultChannels";
+import { isKeptFromAdultChannels } from "@ValenceServer/live/isKeptFromAdultChannels";
 
 describe("isKeptFromAdultChannels", () => {
   it("keeps anybody with an age limit below 18 anywhere from adult channels", () => {

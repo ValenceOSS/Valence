@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
-import { jellyfinProfileOfDevice } from "./jellyfinProfileOfDevice";
+import { jellyfinProfileOfDevice } from "@ValenceClient/jellyfin/jellyfinProfileOfDevice";
 
 describe("jellyfinProfileOfDevice", () => {
   it("says what the app plays as a Jellyfin device profile", () => {

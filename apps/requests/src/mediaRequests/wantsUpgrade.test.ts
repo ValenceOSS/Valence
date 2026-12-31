@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
-import { wantsUpgrade } from "./wantsUpgrade";
+import { wantsUpgrade } from "@ValenceRequests/mediaRequests/wantsUpgrade";
 
 const UPGRADING = aProfile({
   isUpgrading: true,

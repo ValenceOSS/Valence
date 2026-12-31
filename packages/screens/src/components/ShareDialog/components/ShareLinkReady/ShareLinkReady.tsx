@@ -3,7 +3,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { t } from "@ValenceI18n/t";
-import type { ShareLinkReadyProps } from "./ShareLinkReady.types";
+import type { ShareLinkReadyProps } from "@ValenceScreens/components/ShareDialog/components/ShareLinkReady/ShareLinkReady.types";
 
 /**
  * A share link once it is made: the one time it is shown, and a button that copies it.

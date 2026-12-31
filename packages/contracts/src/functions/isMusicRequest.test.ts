@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMusicRequest } from "./isMusicRequest";
+import { isMusicRequest } from "@ValenceContracts/functions/isMusicRequest";
 
 describe("isMusicRequest", () => {
   it("tells music from films and series", () => {

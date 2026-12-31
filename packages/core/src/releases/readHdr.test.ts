@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readHdr } from "./readHdr";
+import { readHdr } from "@ValenceCore/releases/readHdr";
 
 describe("readHdr", () => {
   it("reads Dolby Vision with HDR10+, without also calling it HDR10", () => {

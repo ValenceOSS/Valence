@@ -6,7 +6,7 @@ import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
 import type { IndexerRecord } from "@ValenceRequests/indexers/IndexerRecord";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { createProwlarrSync } from "./createProwlarrSync";
+import { createProwlarrSync } from "@ValenceRequests/arrApps/createProwlarrSync";
 
 const PROWLARR = anArrApp({
   id: "5a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c4d",

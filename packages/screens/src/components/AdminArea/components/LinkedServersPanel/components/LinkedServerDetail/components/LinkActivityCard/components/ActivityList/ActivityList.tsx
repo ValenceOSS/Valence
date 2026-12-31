@@ -6,7 +6,7 @@ import { FEDERATION_OUTCOME_NAMES } from "@ValenceClient/linking/FEDERATION_OUTC
 import { t } from "@ValenceI18n/t";
 import type { DataTableColumn } from "@ValenceUI/DataTable.types";
 import type { FederationActivity } from "@ValenceContracts/schemas/LinkSharing";
-import type { ActivityListProps } from "./ActivityList.types";
+import type { ActivityListProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/LinkActivityCard/components/ActivityList/ActivityList.types";
 
 /**
  * A record of what one server asked another for, as a table like the audit log: who asked, what

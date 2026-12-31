@@ -4,7 +4,7 @@ import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
 import { foldedActionsOf } from "@ValenceUI/foldedActionsOf";
-import type { ActionBarAction, ActionBarProps } from "./ActionBar.types";
+import type { ActionBarAction, ActionBarProps } from "@ValenceUI/ActionBar.types";
 
 const MOST_SHOWN_WHOLE = 4;
 

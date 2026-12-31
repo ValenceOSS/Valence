@@ -23,7 +23,7 @@ import { useLookAgainWhenShown } from "@ValenceClient/query/useLookAgainWhenShow
 import { AdminPageActions } from "@ValenceScreens/components/AdminPage/components/AdminPageActions/AdminPageActions";
 import { t } from "@ValenceI18n/t";
 import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
-import type { StatisticsPanelProps } from "./StatisticsPanel.types";
+import type { StatisticsPanelProps } from "@ValenceScreens/components/AdminArea/components/StatisticsPanel/StatisticsPanel.types";
 
 type ClientRow = Statistics["clients"][number];
 

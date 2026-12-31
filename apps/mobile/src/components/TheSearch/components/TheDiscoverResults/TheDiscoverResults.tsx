@@ -8,7 +8,7 @@ import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheDiscoverResultsProps } from "./TheDiscoverResults.types";
+import type { TheDiscoverResultsProps } from "@ValenceMobile/components/TheSearch/components/TheDiscoverResults/TheDiscoverResults.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

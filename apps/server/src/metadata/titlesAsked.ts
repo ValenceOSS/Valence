@@ -1,7 +1,7 @@
 import { TITLE_FILTER_KINDS } from "@ValenceContracts/schemas/TitleList";
-import { compareSorted } from "./compareSorted";
-import { valueOfSort } from "./valueOfSort";
-import type { ListedTitle } from "./listedTitlesOf";
+import { compareSorted } from "@ValenceServer/metadata/compareSorted";
+import { valueOfSort } from "@ValenceServer/metadata/valueOfSort";
+import type { ListedTitle } from "@ValenceServer/metadata/listedTitlesOf";
 import type {
   TitleCounts,
   TitleFilterKind,
@@ -32,6 +32,8 @@ const isShown = (title: ListedTitle, show: TitleShow): boolean => {
       return title.isUnreadable;
     case "edited":
       return title.row.isEdited;
+    case "excluded":
+      return title.row.excluded > 0;
   }
 };
 
@@ -170,6 +172,7 @@ const titlesAsked = (
       twice: searched.filter((title) => isShown(title, "twice")).length,
       unreadable: searched.filter((title) => isShown(title, "unreadable")).length,
       edited: searched.filter((title) => isShown(title, "edited")).length,
+      excluded: searched.filter((title) => isShown(title, "excluded")).length,
     },
     shown: ordered(
       searched.filter((title) => isShown(title, query.show)),

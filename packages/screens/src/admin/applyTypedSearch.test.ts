@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
-import { applyTypedSearch } from "./applyTypedSearch";
+import { applyTypedSearch } from "@ValenceScreens/admin/applyTypedSearch";
 
 describe("applyTypedSearch", () => {
   it("leaves what is still being typed alone", () => {

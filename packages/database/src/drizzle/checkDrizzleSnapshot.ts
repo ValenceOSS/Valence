@@ -1,9 +1,9 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { describeOutOfOrderMigrations } from "./describeOutOfOrderMigrations";
-import { describeSnapshotDrift } from "./describeSnapshotDrift";
-import { findOutOfOrderMigrations } from "./findOutOfOrderMigrations";
+import { describeOutOfOrderMigrations } from "@ValenceDatabase/drizzle/describeOutOfOrderMigrations";
+import { describeSnapshotDrift } from "@ValenceDatabase/drizzle/describeSnapshotDrift";
+import { findOutOfOrderMigrations } from "@ValenceDatabase/drizzle/findOutOfOrderMigrations";
 import { z } from "zod";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");

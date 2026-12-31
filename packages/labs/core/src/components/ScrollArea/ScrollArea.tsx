@@ -1,10 +1,10 @@
 import { ScrollArea as BaseScrollArea } from "@base-ui/react/scroll-area";
 import { useEffect, useRef } from "react";
-import type { ScrollAreaProps } from "./ScrollArea.types";
+import type { ScrollAreaProps } from "@ValenceLabs/core/components/ScrollArea/ScrollArea.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { scrollAreaBarStyles } from "./scrollAreaBarStyles";
-import { scrollAreaThumbStyles } from "./scrollAreaThumbStyles";
-import { scrollAreaViewportStyles } from "./scrollAreaViewportStyles";
+import { scrollAreaBarStyles } from "@ValenceLabs/core/components/ScrollArea/scrollAreaBarStyles";
+import { scrollAreaThumbStyles } from "@ValenceLabs/core/components/ScrollArea/scrollAreaThumbStyles";
+import { scrollAreaViewportStyles } from "@ValenceLabs/core/components/ScrollArea/scrollAreaViewportStyles";
 
 /** A box that scrolls, fading an edge only where there's more beyond it, with Valence's own scrollbar; sideways it stays in view and a mouse wheel turns it. */
 const ScrollArea = ({

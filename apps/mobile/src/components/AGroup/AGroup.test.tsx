@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { render } from "@testing-library/react-native";
 import { Text } from "react-native";
-import { AGroup } from "./AGroup";
+import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
 
 const mounted = jest.fn();
 

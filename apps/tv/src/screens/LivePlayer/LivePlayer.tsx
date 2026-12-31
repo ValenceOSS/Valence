@@ -23,7 +23,7 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import { NowAndNext } from "@ValenceTv/screens/LivePlayer/components/NowAndNext/NowAndNext";
 import { CatchUpPanel } from "@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel";
 import type { HWEvent } from "react-native";
-import type { LivePlayerProps } from "./LivePlayer.types";
+import type { LivePlayerProps } from "@ValenceTv/screens/LivePlayer/LivePlayer.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 import { recoverTheLiveStream } from "@ValenceClient/live/recoverTheLiveStream";

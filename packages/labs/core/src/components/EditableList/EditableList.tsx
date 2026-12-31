@@ -3,8 +3,8 @@ import { Children, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import { reduced } from "@ValenceLabs/core/animations/reduced";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { EditableListContext } from "./EditableListContext";
-import type { EditableListProps } from "./EditableList.types";
+import { EditableListContext } from "@ValenceLabs/core/components/EditableList/EditableListContext";
+import type { EditableListProps } from "@ValenceLabs/core/components/EditableList/EditableList.types";
 
 const FOLDS_MS = 220;
 
@@ -92,7 +92,7 @@ const EditableList = ({
         role="group"
         aria-label={label}
         className={cn(
-          "v-editable-list overflow-hidden rounded-[calc(2.75rem*var(--round))] bg-wash",
+          "v-editable-list overflow-hidden rounded-[calc(2.75rem*var(--round))] bg-field",
           className,
         )}
       >

@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
-import { SessionTable } from "./SessionTable";
+import { SessionTable } from "@ValenceScreens/components/AdminArea/components/SessionTable/SessionTable";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 
 const IDLE_SESSION: ActiveSession = {

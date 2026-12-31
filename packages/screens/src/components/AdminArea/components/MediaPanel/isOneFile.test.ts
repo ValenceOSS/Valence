@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { gatherTitles } from "./gatherTitles";
-import { isOneFile } from "./isOneFile";
+import { gatherTitles } from "@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles";
+import { isOneFile } from "@ValenceScreens/components/AdminArea/components/MediaPanel/isOneFile";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 
 describe("isOneFile", () => {

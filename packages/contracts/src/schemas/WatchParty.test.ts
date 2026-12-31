@@ -5,8 +5,8 @@ import {
   powerForCommand,
   powersOf,
   whoKeepsTime,
-} from "./WatchParty";
-import type { PartyMember } from "./WatchParty";
+} from "@ValenceContracts/schemas/WatchParty";
+import type { PartyMember } from "@ValenceContracts/schemas/WatchParty";
 
 const OPEN = { everyoneMaySeek: true, everyoneMayPlayPause: true };
 const SHUT = { everyoneMaySeek: false, everyoneMayPlayPause: false };

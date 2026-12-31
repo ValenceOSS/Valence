@@ -8,7 +8,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { whatAPhoneAsksFor } from "@ValenceMobile/components/TheSearch/whatAPhoneAsksFor";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
-import type { ACatalogueListProps } from "./ACatalogueList.types";
+import type { ACatalogueListProps } from "@ValenceMobile/components/ACatalogueList/ACatalogueList.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

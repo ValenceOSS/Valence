@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { SkeletonProps } from "./Skeleton.types";
+import type { SkeletonProps } from "@ValenceUI/Skeleton.types";
 
 const SHAPES = {
   card: "rounded-lg",

@@ -1,9 +1,9 @@
-import type { NotificationStore } from "./NotificationStore";
+import type { NotificationStore } from "@ValenceServer/notifications/NotificationStore";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { notification, phonePush, pushSubscription, user, viewerProfile } from "#dialect/Schema";
-import { createDatabaseNotificationStore } from "./createDatabaseNotificationStore";
+import { createDatabaseNotificationStore } from "@ValenceServer/notifications/createDatabaseNotificationStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

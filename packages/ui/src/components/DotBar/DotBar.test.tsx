@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { DotBar } from "./DotBar";
+import { DotBar } from "@ValenceUI/DotBar";
 
 const SEGMENTS = [
   { id: "films", share: 0.6, colour: "var(--color-accent)" },

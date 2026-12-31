@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PageAnswerSchema } from "@ValenceRequests/solver/PageAnswerSchema";
-import { fetchHere } from "./fetchHere";
+import { fetchHere } from "@ValenceRequests/solver/fetchHere";
 
 /**
  * Stands in for the browser's FileReader, reading a blob into a data URL or failing to.

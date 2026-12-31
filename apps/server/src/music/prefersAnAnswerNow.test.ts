@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { prefersAnAnswerNow } from "./prefersAnAnswerNow";
+import { prefersAnAnswerNow } from "@ValenceServer/music/prefersAnAnswerNow";
 
 describe("prefersAnAnswerNow", () => {
   it("hears respond-async among the preferences, and nothing else", () => {

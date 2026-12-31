@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Sentence } from "./Sentence";
+import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 
 describe("Sentence", () => {
   it("puts each filling in its gap, between the words around it", () => {

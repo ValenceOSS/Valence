@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CatalogueTitleSchema } from "./CatalogueTitle";
+import { CatalogueTitleSchema } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const BookAuthorSchema = z.object({
   name: z.string().min(1),

@@ -1,5 +1,5 @@
 import type { PluginEvent } from "@ValenceSDK/host/PluginDefinition";
-import { isAboutViewing } from "./isAboutViewing";
+import { isAboutViewing } from "@ValenceServer/plugins/service/isAboutViewing";
 
 const ABOUT_NOBODY = new Set(["media.added", "media.removed", "library.scanned"]);
 

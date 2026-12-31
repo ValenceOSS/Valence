@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { book } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabaseBookStandings } from "./createDatabaseBookStandings";
+import { createDatabaseBookStandings } from "@ValenceServer/books/standings/createDatabaseBookStandings";
 
 const STARTING_POSTGRES_MS = 60_000;
 

@@ -1,4 +1,4 @@
-import { splitArtists } from "./splitArtists";
+import { splitArtists } from "@ValenceServer/music/splitArtists";
 import type { ArtistSeparators } from "@ValenceContracts/schemas/ArtistSeparators";
 import type { UnreadableExplainer } from "@ValenceServer/library/unreadable/UnreadableExplainer";
 import { reasonOfAudioFailure } from "@ValenceServer/library/unreadable/reasonOfAudioFailure";
@@ -10,12 +10,12 @@ import type { TrackLoudness } from "@ValenceContracts/schemas/Music";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { basename, dirname } from "node:path";
-import { isAudioFile } from "./isAudioFile";
-import { hasRealWords } from "./hasRealWords";
-import { nameKey } from "./nameKey";
-import { isVariousArtists, VARIOUS_ARTISTS } from "./isVariousArtists";
+import { isAudioFile } from "@ValenceServer/music/isAudioFile";
+import { hasRealWords } from "@ValenceServer/music/hasRealWords";
+import { nameKey } from "@ValenceServer/music/nameKey";
+import { isVariousArtists, VARIOUS_ARTISTS } from "@ValenceServer/music/isVariousArtists";
 import type { ScanResult } from "@ValenceContracts/schemas/Library";
-import type { TrackPicture, TrackTags } from "./TrackTags";
+import type { TrackPicture, TrackTags } from "@ValenceServer/music/TrackTags";
 
 type ScanFindings = {
   files: ScannedFile[];
@@ -34,6 +34,7 @@ type ScannedFile = {
 type StoredTrack = ScannedFile & {
   lyricsModifiedAtMs: number | null;
   missingSince?: Date | null;
+  excludedAt?: Date | null;
 };
 
 type ArtworkSource = { picture: TrackPicture } | { path: string } | { bytes: Uint8Array };
@@ -227,6 +228,10 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
 
   const changed = found.filter((file) => {
     const already = stored.get(file.path);
+
+    if ((already?.excludedAt ?? null) !== null) {
+      return false;
+    }
 
     return (
       force ||

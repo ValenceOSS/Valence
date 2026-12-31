@@ -1,5 +1,5 @@
-import { aRuleTester } from "./aRuleTester";
-import { bannedSyntax } from "./bannedSyntax";
+import { aRuleTester } from "@ValenceLint/oxlint/aRuleTester";
+import { bannedSyntax } from "@ValenceLint/oxlint/bannedSyntax";
 
 const NO_AS = {
   selector: 'TSAsExpression[typeAnnotation.typeName.name!="const"]',

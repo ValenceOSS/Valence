@@ -7,7 +7,7 @@ import {
   saveProfile,
   removeProfile,
   uploadProfilePhoto,
-} from "./fetchProfiles";
+} from "@ValenceClient/profiles/fetchProfiles";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";

@@ -6,7 +6,7 @@ import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/Dropdo
 import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
 import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
 import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioItem/DropdownRadioItem";
-import { DropdownRadioGroup } from "./DropdownRadioGroup";
+import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
 
 const Menu = ({ children }: { children: ReactNode }) => (
   <DropdownRoot>

@@ -5,7 +5,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchNotifications } from "@ValenceClient/notifications/fetchNotifications";
 import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
-import { ANotificationsList } from "./ANotificationsList";
+import { ANotificationsList } from "@ValenceMobile/components/TheNotifications/components/ANotificationsList/ANotificationsList";
 
 jest.mock("@ValenceClient/notifications/fetchNotifications", () => ({
   ...jest.requireActual<object>("@ValenceClient/notifications/fetchNotifications"),

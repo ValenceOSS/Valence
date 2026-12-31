@@ -1,10 +1,16 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { describe, expect, it, vi } from "vitest";
-import { scanLibrary, selectChanged } from "./scanLibrary";
-import type { MediaRow, ScanPhase, ScannedFile, ScannedItem, StoredItem } from "./scanLibrary";
-import type { MediaFacts, MetadataProvider } from "./MetadataProvider";
-import type { SeasonSourceRow } from "./SeasonSourceRow.types";
-import { resolveSeriesKey } from "./resolveSeriesKey";
+import { scanLibrary, selectChanged } from "@ValenceServer/library/scanLibrary";
+import type {
+  MediaRow,
+  ScanPhase,
+  ScannedFile,
+  ScannedItem,
+  StoredItem,
+} from "@ValenceServer/library/scanLibrary";
+import type { MediaFacts, MetadataProvider } from "@ValenceServer/library/MetadataProvider";
+import type { SeasonSourceRow } from "@ValenceServer/library/SeasonSourceRow.types";
+import { resolveSeriesKey } from "@ValenceServer/library/resolveSeriesKey";
 import type {
   MediaInput,
   MediaProbe,
@@ -822,6 +828,22 @@ describe("selectChanged", () => {
 });
 
 describe("scanLibrary", () => {
+  it.each([false, true])(
+    "leaves an excluded file unread and keeps its row, even when forced: %s",
+    async (force) => {
+      const { run, rows, removedPaths } = harness({
+        force,
+        found: [file("/media/films/Heat (1995).mkv", { sizeBytes: 2000 })],
+        existing: [stored("/media/films/Heat (1995).mkv", { excludedAt: new Date() })],
+      });
+
+      await run();
+
+      expect(rows).toEqual([]);
+      expect(removedPaths).toEqual([]);
+    },
+  );
+
   it("adds new media", async () => {
     const { run, rows } = harness({ found: [file("/media/films/Arrival (2016).mkv")] });
 

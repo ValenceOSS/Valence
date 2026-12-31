@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { whatToReport } from "./whatToReport";
-import type { Player } from "./whatToReport";
+import { whatToReport } from "@ValenceCore/functions/whatToReport";
+import type { Player } from "@ValenceCore/functions/whatToReport";
 
 const player = (over?: Partial<Player>): Player => ({
   isSessionPlaying: true,

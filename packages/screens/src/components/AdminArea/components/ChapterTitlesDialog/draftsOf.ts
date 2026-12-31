@@ -1,6 +1,6 @@
 import { clockToTheTenth } from "@ValenceScreens/admin/clockToTheTenth";
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
-import type { ChapterDraft } from "./ChapterDraft.types";
+import type { ChapterDraft } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterDraft.types";
 
 /**
  * A title's chapters as they are laid out to be edited. The first starts where the title does.

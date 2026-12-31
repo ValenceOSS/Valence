@@ -17,7 +17,7 @@ import { askableGroups } from "@ValenceClient/party/askableGroups";
 import { faceOfAskable } from "@ValenceClient/party/faceOfAskable";
 import { Face } from "@ValenceTv/components/Face/Face";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import type { PartyPanelProps } from "./PartyPanel.types";
+import type { PartyPanelProps } from "@ValenceTv/components/PartyPanel/PartyPanel.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

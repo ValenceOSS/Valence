@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_PRE_TRANSCODE_TARGET } from "@ValenceContracts/schemas/PreTranscoding";
-import { preTranscodeTargetOf } from "./preTranscodeTargetOf";
+import { preTranscodeTargetOf } from "@ValenceServer/preTranscoding/preTranscodeTargetOf";
 
 describe("preTranscodeTargetOf", () => {
   it("asks for a copy kept beside each film, in the rung’s picture, codec and container", () => {

@@ -1,7 +1,7 @@
 import { getIosPushNotificationServiceEnvironmentAsync } from "expo-application";
 import { getDevicePushTokenAsync, getPermissionsAsync } from "expo-notifications";
 import { Platform } from "react-native";
-import { thisPhonesPushAddress } from "./thisPhonesPushAddress";
+import { thisPhonesPushAddress } from "@ValenceMobile/push/thisPhonesPushAddress";
 import { NOTIFICATIONS_ALLOWED } from "@ValenceMobile/testing/NOTIFICATIONS_ALLOWED";
 
 describe("thisPhonesPushAddress", () => {

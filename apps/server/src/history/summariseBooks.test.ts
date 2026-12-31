@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Book, BookListening, BookReading } from "@ValenceContracts/schemas/Book";
-import { summariseBooks } from "./summariseBooks";
+import { summariseBooks } from "@ValenceServer/history/summariseBooks";
 
 const LATELY = "2026-12-10T12:00:00.000Z";
 

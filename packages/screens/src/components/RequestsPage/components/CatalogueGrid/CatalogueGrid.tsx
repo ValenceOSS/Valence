@@ -6,7 +6,7 @@ import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGrid";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
-import type { CatalogueGridProps } from "./CatalogueGrid.types";
+import type { CatalogueGridProps } from "@ValenceScreens/components/RequestsPage/components/CatalogueGrid/CatalogueGrid.types";
 import { t } from "@ValenceI18n/t";
 
 const LEAST_CARD_WIDTH = 170;

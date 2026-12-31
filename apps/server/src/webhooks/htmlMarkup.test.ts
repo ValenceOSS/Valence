@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { htmlMarkup } from "./htmlMarkup";
+import { htmlMarkup } from "@ValenceServer/webhooks/htmlMarkup";
 
 describe("htmlMarkup", () => {
   it("escapes what HTML would read as markup", () => {

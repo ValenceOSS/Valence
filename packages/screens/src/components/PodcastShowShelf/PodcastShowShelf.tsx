@@ -2,7 +2,7 @@ import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwo
 import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
 import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
-import type { PodcastShowShelfProps } from "./PodcastShowShelf.types";
+import type { PodcastShowShelfProps } from "@ValenceScreens/components/PodcastShowShelf/PodcastShowShelf.types";
 
 /**
  * A row of podcasts, or a grid of them, each its artwork with its name and who makes it, opening

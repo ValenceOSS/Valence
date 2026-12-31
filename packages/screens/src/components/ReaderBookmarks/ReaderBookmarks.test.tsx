@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ReaderBookmarks } from "./ReaderBookmarks";
+import { ReaderBookmarks } from "@ValenceScreens/components/ReaderBookmarks/ReaderBookmarks";
 import type { DescribedBookmark } from "@ValenceClient/books/describeBookmark";
 
 const A_PAGE: DescribedBookmark = {

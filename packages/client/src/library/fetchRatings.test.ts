@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchHouseholdRating, fetchRatings, setRating } from "./fetchRatings";
+import { fetchHouseholdRating, fetchRatings, setRating } from "@ValenceClient/library/fetchRatings";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";

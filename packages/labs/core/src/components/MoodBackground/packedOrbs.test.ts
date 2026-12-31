@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { packedOrbs } from "./packedOrbs";
+import { packedOrbs } from "@ValenceLabs/core/components/MoodBackground/packedOrbs";
 
 describe("packedOrbs", () => {
   it("packs each orb into place, strength and one number for its colour", () => {

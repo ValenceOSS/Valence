@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Hidden } from "@ValenceContracts/schemas/Hidden";
-import { hiddenByKind } from "./hiddenByKind";
+import { hiddenByKind } from "@ValenceClient/library/hiddenByKind";
 
 const entry = (title: string, overrides: Partial<Hidden> = {}): Hidden => ({
   kind: "item",

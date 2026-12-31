@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PlainTextSchema } from "./PlainTextSchema";
+import { PlainTextSchema } from "@ValenceSDK/surface/PlainTextSchema";
 
 describe("PlainTextSchema", () => {
   it("accepts ordinary text, markup characters and all, since it is never read as markup", () => {

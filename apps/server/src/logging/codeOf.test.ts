@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { codeOf } from "./codeOf";
+import { codeOf } from "@ValenceServer/logging/codeOf";
 
 describe("codeOf", () => {
   it("reads the code a failure carries", () => {

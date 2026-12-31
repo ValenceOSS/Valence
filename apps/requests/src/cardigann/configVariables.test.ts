@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { configVariables } from "./configVariables";
-import type { CardigannDefinition } from "./CardigannDefinitionSchema";
+import { configVariables } from "@ValenceRequests/cardigann/configVariables";
+import type { CardigannDefinition } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
 
 const NOW = Date.parse("2026-09-19T12:00:00.000Z");
 

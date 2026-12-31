@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveKlipyKey } from "./saveKlipyKey";
+import { saveKlipyKey } from "@ValenceClient/admin/saveKlipyKey";
 
 afterEach(() => {
   vi.unstubAllGlobals();

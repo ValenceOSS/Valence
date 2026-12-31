@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { successRate, toneOfSuccessRate } from "./successRate";
+import { successRate, toneOfSuccessRate } from "@ValenceScreens/admin/successRate";
 
 describe("successRate", () => {
   it("is the share of finished runs that ended well", () => {

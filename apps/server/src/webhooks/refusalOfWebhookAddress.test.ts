@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { refusalOfWebhookAddress } from "./refusalOfWebhookAddress";
+import { refusalOfWebhookAddress } from "@ValenceServer/webhooks/refusalOfWebhookAddress";
 
 describe("refusalOfWebhookAddress", () => {
   it("allows a public address, and a private one where the local network is on", () => {

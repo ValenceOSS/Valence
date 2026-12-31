@@ -5,7 +5,7 @@ import { usePreview } from "@ValenceClient/music/usePreview";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PreviewRowProps } from "./PreviewRow.types";
+import type { PreviewRowProps } from "@ValenceTv/components/PreviewRow/PreviewRow.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 import { t } from "@ValenceI18n/t";
 

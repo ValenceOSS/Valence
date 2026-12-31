@@ -4,7 +4,7 @@ import {
   checkRequestsNow,
   fetchRequestsAvailability,
   fetchRequestsOverview,
-} from "./fetchRequests";
+} from "@ValenceClient/requests/fetchRequests";
 
 const AN_OVERVIEW = {
   address: "http://requests:8421",

@@ -9,7 +9,7 @@ import { refuse } from "@ValenceI18n/refuse";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
-import type { EmailService } from "./EmailService";
+import type { EmailService } from "@ValenceServer/email/EmailService";
 
 const MAY_NOT = refuse("common.thatIsForAdministrators");
 

@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { describeBadBranchName, isWellNamedBranch } from "./isWellNamedBranch";
+import { describeBadBranchName, isWellNamedBranch } from "@ValenceLint/branches/isWellNamedBranch";
 
 /**
  * Refuses a push from a branch this repository would not name that way.

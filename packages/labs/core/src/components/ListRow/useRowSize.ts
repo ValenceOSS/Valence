@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ListRowAnswerContext } from "./ListRowAnswerContext";
+import { ListRowAnswerContext } from "@ValenceLabs/core/components/ListRow/ListRowAnswerContext";
 
 /**
  * The size a control stands at: as asked, except that a small one answering a ListRow stands at

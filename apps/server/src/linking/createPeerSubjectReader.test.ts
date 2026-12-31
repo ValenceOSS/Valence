@@ -10,7 +10,7 @@ import {
   musicTrack,
 } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createPeerSubjectReader } from "./createPeerSubjectReader";
+import { createPeerSubjectReader } from "@ValenceServer/linking/createPeerSubjectReader";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

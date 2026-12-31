@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readPickedPicture } from "./readPickedPicture";
+import { readPickedPicture } from "@ValenceScreens/pictures/readPickedPicture";
 
 const LIMITS = { mostBytes: 6 * 1024 * 1024, mostPixelsAnEdge: 4096 };
 

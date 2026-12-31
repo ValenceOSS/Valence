@@ -1,5 +1,5 @@
-import { PEER_MEMBER } from "./PEER_MEMBER";
-import { THEIR_OWN } from "./THEIR_OWN";
+import { PEER_MEMBER } from "@ValenceServer/linking/parties/PEER_MEMBER";
+import { THEIR_OWN } from "@ValenceServer/linking/parties/THEIR_OWN";
 import { FromServerSchema } from "@ValenceContracts/schemas/Realtime";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { FromServer } from "@ValenceContracts/schemas/Realtime";

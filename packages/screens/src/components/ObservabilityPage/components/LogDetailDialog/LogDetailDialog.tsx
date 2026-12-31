@@ -5,7 +5,7 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { describeLogDay, describeLogTime } from "@ValenceClient/admin/describeLogTime";
 import type { ReactNode } from "react";
-import type { LogDetailDialogProps } from "./LogDetailDialog.types";
+import type { LogDetailDialogProps } from "@ValenceScreens/components/ObservabilityPage/components/LogDetailDialog/LogDetailDialog.types";
 import { t } from "@ValenceI18n/t";
 
 type RowProps = {

@@ -19,7 +19,7 @@ import { useSoundPreference } from "@ValenceMobile/hooks/useSoundPreference";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows";
-import type { AFeatureProps } from "./AFeature.types";
+import type { AFeatureProps } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature.types";
 import { t } from "@ValenceI18n/t";
 
 const TELL_FOR = 8000;

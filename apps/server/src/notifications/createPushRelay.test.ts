@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
-import { createPushRelay } from "./createPushRelay";
-import type { Phone } from "./NotificationStore";
+import { createPushRelay } from "@ValenceServer/notifications/createPushRelay";
+import type { Phone } from "@ValenceServer/notifications/NotificationStore";
 
 const PHONE: Phone = {
   platform: "apple",

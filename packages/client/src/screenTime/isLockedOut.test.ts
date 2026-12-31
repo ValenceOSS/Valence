@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
-import { isLockedOut } from "./isLockedOut";
+import { isLockedOut } from "@ValenceClient/screenTime/isLockedOut";
 
 const standing = (state: ScreenTimeStanding["state"]): ScreenTimeStanding => ({
   state,

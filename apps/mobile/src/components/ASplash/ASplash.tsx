@@ -19,7 +19,7 @@ import { FONTS } from "@ValenceNative/theme/FONTS";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
-import type { ASplashProps } from "./ASplash.types";
+import type { ASplashProps } from "@ValenceMobile/components/ASplash/ASplash.types";
 import { t } from "@ValenceI18n/t";
 
 const GROUND = { dark: "#1c1c1c", light: "#ffffff" } as const;

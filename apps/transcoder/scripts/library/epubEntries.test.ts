@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { epubEntries } from "./epubEntries";
+import { epubEntries } from "@ValenceTranscoder/library/epubEntries";
 
 const COVER = { data: Buffer.from([0xff, 0xd8]), mediaType: "image/jpeg", extension: "jpg" };
 

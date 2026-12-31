@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { SharesPanel } from "./SharesPanel";
+import { SharesPanel } from "@ValenceScreens/components/AdminArea/components/SharesPanel/SharesPanel";
 import { anAdminShare } from "@ValenceScreens/testing/anAdminShare";
 import type { AdminShare } from "@ValenceContracts/schemas/Share";
 

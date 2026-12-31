@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { A_NEW_INDEXER } from "./readIndexerForm";
-import type { IndexerForm } from "./readIndexerForm";
-import { indexerFormSchema } from "./indexerFormSchema";
+import { A_NEW_INDEXER } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/readIndexerForm";
+import type { IndexerForm } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/readIndexerForm";
+import { indexerFormSchema } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/indexerFormSchema";
 
 const FILLED = {
   ...A_NEW_INDEXER,

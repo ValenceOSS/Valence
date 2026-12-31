@@ -5,7 +5,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { namesOfSignedInDevice } from "@ValenceClient/account/namesOfSignedInDevice";
 import { nameTheAddress } from "@ValenceClient/format/nameTheAddress";
 import { WORDMARKS, marksOfDevice } from "@ValenceScreens/devices/marksOfDevice";
-import type { DeviceIdentityProps } from "./DeviceIdentity.types";
+import type { DeviceIdentityProps } from "@ValenceScreens/components/DeviceIdentity/DeviceIdentity.types";
 import { t } from "@ValenceI18n/t";
 
 /**

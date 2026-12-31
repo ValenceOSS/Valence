@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { PluginCall, PluginCallAnswer } from "@ValenceContracts/schemas/PluginCall";
-import { relayPluginCalls } from "./relayPluginCalls";
+import { relayPluginCalls } from "@ValenceServer/requests/relayPluginCalls";
 
 const CALL: PluginCall = {
   id: "6f1c3c43-3a8e-4f5b-9f39-2f9f0d6c1a11",

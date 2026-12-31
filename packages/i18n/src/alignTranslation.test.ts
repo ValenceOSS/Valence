@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alignTranslation } from "./alignTranslation";
+import { alignTranslation } from "@ValenceI18n/alignTranslation";
 
 const ENGLISH = {
   "common.cancel": "Cancel",

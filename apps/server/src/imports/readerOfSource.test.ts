@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import { aSourceToImport } from "./aSourceToImport";
-import { readerOfSource } from "./readerOfSource";
-import { readFixture } from "./readFixture";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import { aSourceToImport } from "@ValenceServer/imports/aSourceToImport";
+import { readerOfSource } from "@ValenceServer/imports/readerOfSource";
+import { readFixture } from "@ValenceServer/imports/readFixture";
 
 const SOURCE = {
   id: "source",

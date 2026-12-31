@@ -18,7 +18,7 @@ import { IconTile } from "@ValenceScreens/components/IconTile/IconTile";
 import { DOWNLOAD_CLIENT_LOOKS } from "@ValenceScreens/components/AdminArea/DOWNLOAD_CLIENT_LOOKS";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { DownloadClient } from "@ValenceContracts/schemas/DownloadClient";
-import type { DownloadClientsTableProps } from "./DownloadClientsTable.types";
+import type { DownloadClientsTableProps } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadClientsTable/DownloadClientsTable.types";
 import { t } from "@ValenceI18n/t";
 
 /**

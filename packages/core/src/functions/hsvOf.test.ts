@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { hexOfHsv } from "./hexOfHsv";
-import { hsvOf } from "./hsvOf";
+import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
+import { hsvOf } from "@ValenceCore/functions/hsvOf";
 
 describe("hsvOf", () => {
   it("reads a colour as its hue, saturation and brightness", () => {

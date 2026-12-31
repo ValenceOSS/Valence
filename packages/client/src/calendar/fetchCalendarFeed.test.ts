@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchCalendarFeed } from "./fetchCalendarFeed";
+import { fetchCalendarFeed } from "@ValenceClient/calendar/fetchCalendarFeed";
 
 describe("fetchCalendarFeed", () => {
   afterEach(() => {

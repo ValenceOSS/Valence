@@ -1,0 +1,22 @@
+WEBVTT - Rip by hand
+Kind: captions
+Language: en
+
+STYLE
+::cue { color: yellow; }
+
+NOTE This line was timed by ear
+
+REGION
+id:fred width:40% lines:3 regionanchor:0%,100% viewportanchor:10%,90% scroll:up
+
+opening
+00:58.000 --> 01:02.000 line:10% align:start
+Named, without hours
+
+2
+00:01:30.000 --> 00:01:33.000 position:90%,line-right size:30%
+<v Anna>Positioned</v>
+
+00:01:31.000 --> 00:01:32.000
+Overlapping

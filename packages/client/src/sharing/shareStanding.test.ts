@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shareStanding } from "./shareStanding";
+import { shareStanding } from "@ValenceClient/sharing/shareStanding";
 import type { Share } from "@ValenceContracts/schemas/Share";
 
 const NOW = Date.parse("2026-08-18T00:00:00.000Z");

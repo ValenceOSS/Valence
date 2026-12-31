@@ -2,7 +2,7 @@ import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFon
 import { FaceCircle } from "@ValenceScreens/components/FaceCircle/FaceCircle";
 import { SHOWCASE_COLOURS } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/SHOWCASE_COLOURS";
 import { NOBODYS_COLOUR } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/NOBODYS_COLOUR";
-import type { ShowcaseFaceProps } from "./ShowcaseFace.types";
+import type { ShowcaseFaceProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseFace/ShowcaseFace.types";
 
 /**
  * Somebody in the made-up household the landing shows, drawn by the app's own face: their initial

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { bounce } from "./bounce";
+import { bounce } from "@ValenceLabs/core/animations/bounce";
 
 afterEach(() => {
   document.documentElement.removeAttribute("style");

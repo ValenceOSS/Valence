@@ -23,7 +23,7 @@ import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
 import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { PluginLogo } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginLogo/PluginLogo";
-import type { InstalledPluginCardProps } from "./InstalledPluginCard.types";
+import type { InstalledPluginCardProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstalledPluginCard/InstalledPluginCard.types";
 
 const STATES = {
   running: { label: t("common.running"), tone: "success" },

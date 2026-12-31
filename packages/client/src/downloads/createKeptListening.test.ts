@@ -7,8 +7,11 @@ import { aTrack } from "@ValenceClient/testing/aTrack";
 import type { FakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles";
 import type { DeviceStore } from "@ValenceClient/platform/Platform.types";
 import type { KeptListeningFile } from "@ValenceContracts/schemas/KeptListening";
-import { createKeptListening } from "./createKeptListening";
-import type { KeptListeningNeeds, KeptListeningShelfKeeper } from "./createKeptListening";
+import { createKeptListening } from "@ValenceClient/downloads/createKeptListening";
+import type {
+  KeptListeningNeeds,
+  KeptListeningShelfKeeper,
+} from "@ValenceClient/downloads/createKeptListening";
 
 const ALBUM = aKeptListening();
 

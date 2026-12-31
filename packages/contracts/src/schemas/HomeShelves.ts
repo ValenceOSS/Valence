@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MediaSummarySchema } from "./Library";
+import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 
 const HomeShelfSchema = z
   .object({

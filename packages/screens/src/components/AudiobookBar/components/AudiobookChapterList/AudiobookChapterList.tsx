@@ -1,7 +1,7 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { chapterPlaying } from "@ValenceClient/books/chapterPlaying";
-import type { AudiobookChapterListProps } from "./AudiobookChapterList.types";
+import type { AudiobookChapterListProps } from "@ValenceScreens/components/AudiobookBar/components/AudiobookChapterList/AudiobookChapterList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

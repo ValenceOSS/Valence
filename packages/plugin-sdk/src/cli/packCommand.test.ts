@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { readPluginPackage } from "@ValenceSDK/package/readPluginPackage";
 import { aPluginFolder } from "@ValenceSDK/testing/aPluginFolder";
-import { packCommand } from "./packCommand";
+import { packCommand } from "@ValenceSDK/cli/packCommand";
 
 describe("packCommand", () => {
   it("writes a package that opens as the same plugin", () => {
