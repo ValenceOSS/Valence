@@ -6,6 +6,21 @@ import { setLog } from "mupdf";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { openPortableDocument } from "@ValenceServer/books/openPortableDocument";
 
+const OBJECTS = [
+  "1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj",
+  "2 0 obj<</Type/Pages/Kids[3 0 R 5 0 R]/Count 2>>endobj",
+  "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]/Contents 4 0 R>>endobj",
+  ["4 0 obj<</Length 23>>stream", "0 0 1 rg 0 0 99 99 re f", "endstream", "endobj"].join("\n"),
+  "5 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 100]/Contents 4 0 R>>endobj",
+];
+
+const HEADER = "%PDF-1.4\n";
+
+const STARTS = OBJECTS.reduce<number[]>(
+  (starts, object, at) => [...starts, (starts[at] ?? 0) + object.length + 1],
+  [HEADER.length],
+);
+
 const A_DOCUMENT = [
   HEADER,
   ...OBJECTS.map((object) => `${object}\n`),
