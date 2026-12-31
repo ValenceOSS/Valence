@@ -199,12 +199,15 @@ describe("setup completion", () => {
     const finish = vi.fn(() => Promise.resolve());
     const { app, promoteToAdmin } = buildApp(0, { matches: setup.matches, finish });
 
+    const complaints = vi.spyOn(console, "error").mockImplementation(() => undefined);
+
     promoteToAdmin.mockRejectedValueOnce(new Error("the database is away"));
 
     const response = await app.request(postSetup({ ...adminPayload, setupCode: setup.code }));
 
     expect(response.status).toBe(500);
     expect(finish).toHaveBeenCalledOnce();
+    expect(complaints).toHaveBeenCalledWith(new Error("the database is away"));
   });
 
   it("still makes the administrator after a stranger tried to sign up first", async () => {
