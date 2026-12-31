@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { GridSizeChooser } from "./GridSizeChooser";
+import { GridSizeChooser } from "@ValenceScreens/components/GridSizeChooser/GridSizeChooser";
 
 describe("GridSizeChooser", () => {
   it("says which size is in force rather than only drawing it differently", () => {

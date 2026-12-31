@@ -7,13 +7,13 @@ import { DialogFooter } from "@ValenceUI/DialogFooter";
 import { DialogTitle } from "@ValenceUI/DialogTitle";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { RangeSlider } from "@ValenceUI/RangeSlider";
-import { clipEnd } from "./clipEnd";
-import { limitClip } from "./limitClip";
+import { clipEnd } from "@ValenceScreens/components/PreviewMomentPicker/clipEnd";
+import { limitClip } from "@ValenceScreens/components/PreviewMomentPicker/limitClip";
 import { clearPreviewMoment, setPreviewMoment } from "@ValenceClient/library/fetchLibrary";
 import { fetchTrickplay } from "@ValenceClient/playback/fetchTrickplay";
 import { TrickplayFrame } from "@ValenceScreens/components/VideoPlayer/components/TrickplayFrame/TrickplayFrame";
 import type { Trickplay } from "@ValenceClient/playback/fetchTrickplay";
-import type { PreviewMomentPickerProps } from "./PreviewMomentPicker.types";
+import type { PreviewMomentPickerProps } from "@ValenceScreens/components/PreviewMomentPicker/PreviewMomentPicker.types";
 import { t } from "@ValenceI18n/t";
 
 const AUTOMATIC_POSITION = 0.2;

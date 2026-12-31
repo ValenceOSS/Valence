@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { planToSessionSpec, selectEncoder } from "./planToSessionSpec";
-import type { Capabilities } from "./planToSessionSpec";
+import { planToSessionSpec, selectEncoder } from "@ValenceCore/functions/planToSessionSpec";
+import type { Capabilities } from "@ValenceCore/functions/planToSessionSpec";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const reason: Reason = {

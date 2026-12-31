@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { isWatchedThrough } from "./isWatchedThrough";
+import { isWatchedThrough } from "@ValenceClient/library/isWatchedThrough";
 
 const TODAY = "2026-10-06";
 

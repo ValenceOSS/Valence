@@ -5,7 +5,7 @@ import type { HandOffControl } from "@ValenceRequests/arrApps/handOff/createHand
 import type { RequestService } from "@ValenceRequests/mediaRequests/createRequestService";
 import { showMediaRequest } from "@ValenceRequests/mediaRequests/showMediaRequest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
-import { createHandOffRoutes } from "./createHandOffRoutes";
+import { createHandOffRoutes } from "@ValenceRequests/arrApps/handOff/createHandOffRoutes";
 
 const REQUEST: MediaRequest = showMediaRequest(aMediaRequest(), []);
 

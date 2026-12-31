@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
-import { theCookiesThisPhoneHolds } from "./theCookiesThisPhoneHolds";
+import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
 
 jest.unmock("@ValenceMobile/platform/theCookiesThisPhoneHolds");
 

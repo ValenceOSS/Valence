@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { AChoiceRowProps } from "./AChoiceRow.types";
+import type { AChoiceRowProps } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AChoiceRow/AChoiceRow.types";
 
 const styles = StyleSheet.create({
   row: {

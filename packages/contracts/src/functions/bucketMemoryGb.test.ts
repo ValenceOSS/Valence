@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bucketMemoryGb } from "./bucketMemoryGb";
+import { bucketMemoryGb } from "@ValenceContracts/functions/bucketMemoryGb";
 
 const GIGABYTE = 1024 ** 3;
 

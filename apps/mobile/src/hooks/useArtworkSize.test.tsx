@@ -3,7 +3,7 @@ import { renderHook, waitFor } from "@testing-library/react-native";
 import type { ReactNode } from "react";
 import { PixelRatio } from "react-native";
 import { aboutQueries } from "@ValenceClient/query/aboutQueries";
-import { useArtworkSize } from "./useArtworkSize";
+import { useArtworkSize } from "@ValenceMobile/hooks/useArtworkSize";
 
 const mockFetchServerBuildInfo = jest.fn(() => new Promise<never>(() => undefined));
 

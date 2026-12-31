@@ -1,4 +1,4 @@
-import { splitElapsed } from "./splitElapsed";
+import { splitElapsed } from "@ValenceClient/admin/splitElapsed";
 
 /**
  * How long something took, in the largest units that still say it plainly — "850 ms", "1.4 s",

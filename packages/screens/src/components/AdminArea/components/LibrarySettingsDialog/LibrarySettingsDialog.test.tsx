@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import type { ReactElement } from "react";
-import { LibrarySettingsDialog } from "./LibrarySettingsDialog";
+import { LibrarySettingsDialog } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/LibrarySettingsDialog";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { ArrApp } from "@ValenceContracts/schemas/ArrApp";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";

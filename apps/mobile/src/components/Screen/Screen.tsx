@@ -34,7 +34,7 @@ import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
 import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
 import { TheTopBar } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar";
 import { useNarrowSide } from "@ValenceMobile/components/Screen/useNarrowSide";
-import type { ScreenProps } from "./Screen.types";
+import type { ScreenProps } from "@ValenceMobile/components/Screen/Screen.types";
 
 const CLEAR_OF_THE_ARROW = 56;
 

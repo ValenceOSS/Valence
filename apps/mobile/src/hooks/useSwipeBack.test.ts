@@ -1,5 +1,5 @@
 import { renderHook, waitFor } from "@testing-library/react-native";
-import { useSwipeBack } from "./useSwipeBack";
+import { useSwipeBack } from "@ValenceMobile/hooks/useSwipeBack";
 
 type ATouch = { x: number; y: number };
 

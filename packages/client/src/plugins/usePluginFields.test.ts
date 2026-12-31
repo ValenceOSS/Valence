@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
-import { usePluginFields } from "./usePluginFields";
+import { usePluginFields } from "@ValenceClient/plugins/usePluginFields";
 
 const PAGE: Surface = {
   blocks: [

@@ -1,5 +1,5 @@
-import { createBitReader } from "./createBitReader";
-import type { BitReader } from "./createBitReader";
+import { createBitReader } from "@ValenceScreens/playback/engine/hevc/createBitReader";
+import type { BitReader } from "@ValenceScreens/playback/engine/hevc/createBitReader";
 
 type HevcColour = {
   primaries: number;

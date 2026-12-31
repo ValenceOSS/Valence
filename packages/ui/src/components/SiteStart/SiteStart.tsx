@@ -5,7 +5,7 @@ import { DocsGlyph } from "@ValenceUI/DocsGlyph";
 import { DownloadGlyph } from "@ValenceUI/DownloadGlyph";
 import { DotField } from "@ValenceUI/DotField";
 import { NavLink } from "@ValenceUI/SiteNav/NavLink";
-import type { SiteStartProps } from "./SiteStart.types";
+import type { SiteStartProps } from "@ValenceUI/SiteStart.types";
 
 const ACTION = "group gap-2 no-underline";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readsAgainAfterClearing } from "./readsAgainAfterClearing";
+import { readsAgainAfterClearing } from "@ValenceCore/functions/readsAgainAfterClearing";
 
 describe("readsAgainAfterClearing", () => {
   it("reads every file again for what the catalogue says about each one", () => {

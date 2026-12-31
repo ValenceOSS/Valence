@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { setupStateOf } from "./setupStateOf";
+import { setupStateOf } from "@ValenceServer/accounts/setupLinks/setupStateOf";
 
 const NOW = new Date(Date.UTC(2026, 9, 2));
 

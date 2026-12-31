@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readServerSentEvents } from "./readServerSentEvents";
+import { readServerSentEvents } from "@ValenceServer/requests/readServerSentEvents";
 
 /**
  * A stream that arrives in the pieces given.

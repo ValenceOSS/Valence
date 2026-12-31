@@ -9,15 +9,15 @@ import {
   FederationActionSchema,
   FederationOutcomeSchema,
 } from "@ValenceContracts/schemas/LinkSharing";
-import { AUDIT_FOLDS_WITHIN_MS } from "./AUDIT_FOLDS_WITHIN_MS";
-import { sameAuditEvent } from "./sameAuditEvent";
+import { AUDIT_FOLDS_WITHIN_MS } from "@ValenceServer/linking/AUDIT_FOLDS_WITHIN_MS";
+import { sameAuditEvent } from "@ValenceServer/linking/sameAuditEvent";
 import type {
   FederationActivity,
   LinkSharing,
   RemotePerson,
 } from "@ValenceContracts/schemas/LinkSharing";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { LinkSharingStore } from "./LinkSharingStore";
+import type { LinkSharingStore } from "@ValenceServer/linking/LinkSharingStore";
 
 /**
  * A person from another server as the admin sees them.

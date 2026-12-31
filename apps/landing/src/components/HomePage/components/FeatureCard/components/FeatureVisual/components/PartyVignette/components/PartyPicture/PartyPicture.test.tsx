@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PartyPicture } from "./PartyPicture";
+import { PartyPicture } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PartyVignette/components/PartyPicture/PartyPicture";
 
 describe("PartyPicture", () => {
   it("shows one of the party drifting behind the others", () => {

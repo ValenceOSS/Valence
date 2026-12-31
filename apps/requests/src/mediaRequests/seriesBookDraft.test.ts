@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
-import { seriesBookDraft } from "./seriesBookDraft";
+import { seriesBookDraft } from "@ValenceRequests/mediaRequests/seriesBookDraft";
 
 const BOOK = {
   asin: "B000000001",

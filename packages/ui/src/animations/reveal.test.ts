@@ -6,7 +6,7 @@ import {
   revealTransition,
   riseVariants,
   fadeVariants,
-} from "./reveal";
+} from "@ValenceUI/animations/reveal";
 
 describe("revealVariants", () => {
   it("lifts content into place by default", () => {

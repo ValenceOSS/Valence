@@ -1,7 +1,7 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
-import { describeMusicMatch } from "./describeMusicMatch";
-import type { MusicMatchListProps } from "./MusicMatchList.types";
+import { describeMusicMatch } from "@ValenceScreens/components/AdminArea/components/MusicMatchList/describeMusicMatch";
+import type { MusicMatchListProps } from "@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

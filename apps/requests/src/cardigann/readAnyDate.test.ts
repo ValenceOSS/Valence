@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAnyDate } from "./readAnyDate";
+import { readAnyDate } from "@ValenceRequests/cardigann/readAnyDate";
 
 const NOW = Date.parse("2026-09-19T12:00:00.000Z");
 

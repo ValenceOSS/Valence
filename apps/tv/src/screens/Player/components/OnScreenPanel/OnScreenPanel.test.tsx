@@ -1,8 +1,8 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { aPersonOnScreen } from "@ValenceClient/testing/aPersonOnScreen";
 import { aSongOnScreen } from "@ValenceClient/testing/aSongOnScreen";
-import { OnScreenPanel } from "./OnScreenPanel";
-import type { OnScreenPanelProps } from "./OnScreenPanel.types";
+import { OnScreenPanel } from "@ValenceTv/screens/Player/components/OnScreenPanel/OnScreenPanel";
+import type { OnScreenPanelProps } from "@ValenceTv/screens/Player/components/OnScreenPanel/OnScreenPanel.types";
 
 const ways = () => ({ onOpenPerson: jest.fn(), onOpenAlbum: jest.fn(), onClose: jest.fn() });
 

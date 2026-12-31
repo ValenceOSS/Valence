@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tagsFromPath } from "./tagsFromPath";
+import { tagsFromPath } from "@ValenceTranscoder/library/tagsFromPath";
 
 describe("tagsFromPath", () => {
   it("reads a track filed under its artist and album", () => {

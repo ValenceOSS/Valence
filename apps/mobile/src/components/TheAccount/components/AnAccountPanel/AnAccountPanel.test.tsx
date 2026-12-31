@@ -5,7 +5,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchPluginContributions } from "@ValenceClient/plugins/fetchPluginContributions";
 import { somePluginContributions } from "@ValenceClient/testing/somePluginContributions";
-import { AnAccountPanel } from "./AnAccountPanel";
+import { AnAccountPanel } from "@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel";
 
 const mockMarker = (said: string) => <Text>{said}</Text>;
 

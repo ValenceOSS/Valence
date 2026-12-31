@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { redeemSetupLink } from "./redeemSetupLink";
+import { redeemSetupLink } from "@ValenceClient/setup/redeemSetupLink";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

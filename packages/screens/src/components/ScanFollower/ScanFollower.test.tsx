@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ScanFollower } from "./ScanFollower";
+import { ScanFollower } from "@ValenceScreens/components/ScanFollower/ScanFollower";
 
 type Scan = {
   jobId: string;

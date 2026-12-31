@@ -13,7 +13,7 @@ import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { BookFormat } from "@ValenceContracts/schemas/Book";
 import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { BookService } from "./createDatabaseBookService";
+import type { BookService } from "@ValenceServer/books/createDatabaseBookService";
 import type { BookStandingStore } from "@ValenceServer/books/standings/BookStandingStore";
 import { refuse } from "@ValenceI18n/refuse";
 import type { RefusalBody } from "@ValenceI18n/RefusalBody";

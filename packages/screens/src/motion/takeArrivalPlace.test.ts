@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { takeArrivalPlace } from "./takeArrivalPlace";
+import { takeArrivalPlace } from "@ValenceScreens/motion/takeArrivalPlace";
 
 describe("takeArrivalPlace", () => {
   it("lines up things arriving together, one after another", () => {

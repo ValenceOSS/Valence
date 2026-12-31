@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { TitleHistory } from "./TitleHistory";
+import { TitleHistory } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/TitleHistory";
 
 const { history, undo } = vi.hoisted(() => ({ history: vi.fn(), undo: vi.fn() }));
 

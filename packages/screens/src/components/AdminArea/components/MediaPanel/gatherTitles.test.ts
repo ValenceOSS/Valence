@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gatherTitles } from "./gatherTitles";
+import { gatherTitles } from "@ValenceScreens/components/AdminArea/components/MediaPanel/gatherTitles";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const item = (overrides: Partial<MediaSummary> = {}): MediaSummary => ({

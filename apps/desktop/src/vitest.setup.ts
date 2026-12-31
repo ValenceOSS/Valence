@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { configure } from "@testing-library/react";
 import { afterEach } from "vitest";
-import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import { tidyAfterATest } from "@ValenceDesktop/testing/tidyAfterATest";
 
 if (typeof Element !== "undefined" && !("animate" in Element.prototype)) {
   Object.defineProperty(Element.prototype, "animate", {

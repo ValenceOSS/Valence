@@ -5,7 +5,7 @@ import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { usePluginSurface } from "@ValenceClient/plugins/usePluginSurface";
 import { PluginSurface } from "@ValenceScreens/components/PluginSurface/PluginSurface";
-import type { PluginSurfaceViewProps } from "./PluginSurfaceView.types";
+import type { PluginSurfaceViewProps } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView.types";
 import { t } from "@ValenceI18n/t";
 
 /**

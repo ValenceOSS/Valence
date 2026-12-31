@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MOST_FOUND, SearchAnswerSchema } from "./SearchAnswerSchema";
+import { MOST_FOUND, SearchAnswerSchema } from "@ValenceSDK/downloadClients/SearchAnswerSchema";
 
 const aFound = (ref: string) => ({ ref, title: ref });
 

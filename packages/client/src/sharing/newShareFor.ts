@@ -1,5 +1,5 @@
 import type { NewShare } from "@ValenceContracts/schemas/Share";
-import type { ShareChoice, ShareSubject } from "./newShareFor.types";
+import type { ShareChoice, ShareSubject } from "@ValenceClient/sharing/newShareFor.types";
 
 const HOURS_IN_A_DAY = 24;
 

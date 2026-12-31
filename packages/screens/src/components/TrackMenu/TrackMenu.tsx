@@ -21,7 +21,7 @@ import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { useMyPlaylists } from "@ValenceClient/music/useMyPlaylists";
 import { playlistGroupFor } from "@ValenceScreens/music/playlistGroupFor";
-import type { TrackMenuProps } from "./TrackMenu.types";
+import type { TrackMenuProps } from "@ValenceScreens/components/TrackMenu/TrackMenu.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,7 +1,7 @@
 import { render, userEvent, waitFor } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { verifyBackupCode, verifyTotp } from "@ValenceClient/session/auth";
-import { AskForTheCode } from "./AskForTheCode";
+import { AskForTheCode } from "@ValenceMobile/components/AskForTheCode/AskForTheCode";
 
 jest.mock("@ValenceClient/session/auth");
 

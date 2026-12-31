@@ -7,7 +7,7 @@ import { aShell } from "@ValenceClient/testing/aShell";
 import { FEATURE_PAGES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeaturePages/FEATURE_PAGES";
 import { OVER_THE_WINDOW } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeaturePages/OVER_THE_WINDOW";
 import { HOME_FEATURES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES";
-import type { FeaturePagesProps } from "./FeaturePages.types";
+import type { FeaturePagesProps } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeaturePages/FeaturePages.types";
 
 /**
  * The app's own page for each kind of thing Valence does, laid over one another and each drawn once

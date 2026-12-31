@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aJellyfinFilm } from "@ValenceServer/jellyfin/testing/aJellyfinFilm";
-import { keptHomeRows } from "./keptHomeRows";
+import { keptHomeRows } from "@ValenceServer/home/keptHomeRows";
 
 const ANIME = "7c1d1a52-3c6e-4f0b-9d55-1b2f4a7e9c01";
 

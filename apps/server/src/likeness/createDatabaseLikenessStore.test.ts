@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { library, mediaItem } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createDatabaseLikenessStore } from "./createDatabaseLikenessStore";
+import { createDatabaseLikenessStore } from "@ValenceServer/likeness/createDatabaseLikenessStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

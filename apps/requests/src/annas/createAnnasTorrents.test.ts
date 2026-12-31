@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createAnnasTorrents } from "./createAnnasTorrents";
+import { createAnnasTorrents } from "@ValenceRequests/annas/createAnnasTorrents";
 
 const LIST = [
   {

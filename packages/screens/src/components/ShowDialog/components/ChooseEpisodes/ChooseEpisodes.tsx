@@ -7,7 +7,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { nameSeason } from "@ValenceClient/library/nameSeason";
-import type { ChooseEpisodesProps } from "./ChooseEpisodes.types";
+import type { ChooseEpisodesProps } from "@ValenceScreens/components/ShowDialog/components/ChooseEpisodes/ChooseEpisodes.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -3,7 +3,7 @@ import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
 import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
 import { t } from "@ValenceI18n/t";
-import type { ColourRailProps } from "./ColourRail.types";
+import type { ColourRailProps } from "@ValenceScreens/components/ColourRail/ColourRail.types";
 
 const OFFERED_COLOURS = [
   PROFILE_COLOURS[0],

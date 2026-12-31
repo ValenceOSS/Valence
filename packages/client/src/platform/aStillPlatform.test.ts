@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aStillPlatform } from "./aStillPlatform";
+import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
 
 describe("aStillPlatform", () => {
   it("keeps a preference in memory until it is forgotten", () => {

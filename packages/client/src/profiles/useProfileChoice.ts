@@ -5,12 +5,12 @@ import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { reconnectRealtimeClient } from "@ValenceClient/realtime/reconnectRealtimeClient";
 import { forgetTheControlledDevice } from "@ValenceClient/video/controlledDevice";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { ASKING_FOR } from "./ASKING_FOR";
-import { forgetChosenProfile } from "./forgetChosenProfile";
-import { hasChosenThisLaunch } from "./hasChosenThisLaunch";
-import { launchStore } from "./launchStore";
-import { noteChosenThisLaunch } from "./noteChosenThisLaunch";
-import { profileLetGo } from "./profileLetGo";
+import { ASKING_FOR } from "@ValenceClient/profiles/ASKING_FOR";
+import { forgetChosenProfile } from "@ValenceClient/profiles/forgetChosenProfile";
+import { hasChosenThisLaunch } from "@ValenceClient/profiles/hasChosenThisLaunch";
+import { launchStore } from "@ValenceClient/profiles/launchStore";
+import { noteChosenThisLaunch } from "@ValenceClient/profiles/noteChosenThisLaunch";
+import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
 
 const KEPT_ACROSS_PROFILES = new Set(["session/who", "session/setup", "session/version"]);
 

@@ -11,15 +11,15 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import sharp from "sharp";
-import { circleMask } from "./circleMask";
-import { matteOf } from "./matteOf";
-import { opaqueBounds } from "./opaqueBounds";
-import { planBanner } from "./planBanner";
-import { planBrandOutputs } from "./planBrandOutputs";
-import { restyleIcon } from "./restyleIcon";
-import type { Bounds } from "./opaqueBounds";
-import type { BrandOutput } from "./planBrandOutputs";
-import type { Restyle } from "./restyleIcon";
+import { circleMask } from "@ValenceBrand/circleMask";
+import { matteOf } from "@ValenceBrand/matteOf";
+import { opaqueBounds } from "@ValenceBrand/opaqueBounds";
+import { planBanner } from "@ValenceBrand/planBanner";
+import { planBrandOutputs } from "@ValenceBrand/planBrandOutputs";
+import { restyleIcon } from "@ValenceBrand/restyleIcon";
+import type { Bounds } from "@ValenceBrand/opaqueBounds";
+import type { BrandOutput } from "@ValenceBrand/planBrandOutputs";
+import type { Restyle } from "@ValenceBrand/restyleIcon";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..");
 

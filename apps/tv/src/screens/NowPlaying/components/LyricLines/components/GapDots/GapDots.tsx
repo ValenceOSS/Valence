@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { StyleSheet, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { GapDotsProps } from "./GapDots.types";
+import type { GapDotsProps } from "@ValenceTv/screens/NowPlaying/components/LyricLines/components/GapDots/GapDots.types";
 
 const DOTS = 3;
 

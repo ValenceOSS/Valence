@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withoutBranding } from "./withoutBranding";
+import { withoutBranding } from "@ValenceServer/books/matching/withoutBranding";
 
 const chapter = (title: string, startSeconds: number, endSeconds: number) => ({
   title,

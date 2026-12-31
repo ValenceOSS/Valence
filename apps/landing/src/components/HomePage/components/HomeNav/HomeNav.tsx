@@ -3,7 +3,7 @@ import { SiteNav } from "@ValenceUI/SiteNav";
 import { HomeReleaseStrip } from "@ValenceLanding/components/HomePage/components/HomeReleaseStrip/HomeReleaseStrip";
 import { LandingLink } from "@ValenceLanding/components/LandingLink/LandingLink";
 import repository from "virtual:github-stars";
-import type { HomeNavProps } from "./HomeNav.types";
+import type { HomeNavProps } from "@ValenceLanding/components/HomePage/components/HomeNav/HomeNav.types";
 
 const STAR_COUNT = readStarCount(repository);
 

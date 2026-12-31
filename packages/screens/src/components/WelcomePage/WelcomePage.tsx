@@ -18,7 +18,7 @@ import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PAS
 import { UsernameSchema } from "@ValenceContracts/schemas/SetupLink";
 import { isPasskeySupported } from "@ValenceScreens/passkeys/isPasskeySupported";
 import { t } from "@ValenceI18n/t";
-import type { WelcomePageProps } from "./WelcomePage.types";
+import type { WelcomePageProps } from "@ValenceScreens/components/WelcomePage/WelcomePage.types";
 import { EMAIL_PATTERN } from "@ValenceContracts/constants/EMAIL_PATTERN";
 
 type Finish = "choosing" | "passkeyFailed" | "needsSignIn";

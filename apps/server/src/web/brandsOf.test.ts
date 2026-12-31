@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandsOf } from "./brandsOf";
+import { brandsOf } from "@ValenceServer/web/brandsOf";
 
 describe("brandsOf", () => {
   it("reads the brands a Chromium browser names in its client hint", () => {

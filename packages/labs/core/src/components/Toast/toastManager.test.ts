@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toastManager } from "./toastManager";
+import { toastManager } from "@ValenceLabs/core/components/Toast/toastManager";
 
 describe("toastManager", () => {
   it("keeps one queue for each toaster", () => {

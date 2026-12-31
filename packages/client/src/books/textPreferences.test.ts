@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { readTextPreferences, writeTextPreferences } from "./textPreferences";
+import { readTextPreferences, writeTextPreferences } from "@ValenceClient/books/textPreferences";
 
 const held = new Map<string, string>();
 

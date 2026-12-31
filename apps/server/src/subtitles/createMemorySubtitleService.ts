@@ -1,8 +1,8 @@
-import { cuesOfScript } from "./cuesOfScript";
+import { cuesOfScript } from "@ValenceServer/subtitles/cuesOfScript";
 import { toWebVtt } from "@ValenceCore/functions/toWebVtt";
 import { isStyledSubtitle } from "@ValenceContracts/functions/isStyledSubtitle";
-import { trackId } from "./SubtitleService";
-import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import { trackId } from "@ValenceServer/subtitles/SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "@ValenceServer/subtitles/SubtitleService";
 
 type MemorySubtitle = {
   path: string;

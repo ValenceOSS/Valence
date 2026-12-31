@@ -5,8 +5,8 @@ import { forgetPlatform, installPlatform } from "@ValenceClient/platform/install
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { tidyAfterATest } from "@ValenceClient/testing/tidyAfterATest";
-import { readKeptBookmarks } from "./readKeptBookmarks";
-import { useBookmarks } from "./useBookmarks";
+import { readKeptBookmarks } from "@ValenceClient/books/readKeptBookmarks";
+import { useBookmarks } from "@ValenceClient/books/useBookmarks";
 import { SaveBookmarkSchema } from "@ValenceContracts/schemas/Book";
 import type { Bookmark } from "@ValenceContracts/schemas/Book";
 

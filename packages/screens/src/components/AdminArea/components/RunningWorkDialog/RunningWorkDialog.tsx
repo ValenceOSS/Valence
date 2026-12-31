@@ -11,9 +11,9 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { ScanProgressBar } from "@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar";
 import { describeQueueKind } from "@ValenceScreens/components/AdminArea/describeQueueKind";
 import { describeJobStatus } from "@ValenceScreens/status/describeJobStatus";
-import { tallyWork } from "./tallyWork";
+import { tallyWork } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/tallyWork";
 import type { Job } from "@ValenceClient/admin/fetchAdmin";
-import type { RunningWorkDialogProps } from "./RunningWorkDialog.types";
+import type { RunningWorkDialogProps } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const isActive = (task: Job): boolean => task.state === "running" || task.state === "queued";

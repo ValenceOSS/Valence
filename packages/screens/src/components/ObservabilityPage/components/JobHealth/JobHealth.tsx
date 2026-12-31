@@ -22,7 +22,7 @@ import { describeLogDay, describeLogTime } from "@ValenceClient/admin/describeLo
 import { successRate, toneOfSuccessRate } from "@ValenceScreens/admin/successRate";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { JobKindStats } from "@ValenceContracts/schemas/JobRun";
-import type { JobHealthProps } from "./JobHealth.types";
+import type { JobHealthProps } from "@ValenceScreens/components/ObservabilityPage/components/JobHealth/JobHealth.types";
 
 const DAY_MS = 86_400_000;
 

@@ -3,7 +3,7 @@ import {
   MediaRequestKindSchema,
   MediaRequestStateSchema,
 } from "@ValenceContracts/schemas/MediaRequest";
-import { MediaKindSchema } from "./MediaKind";
+import { MediaKindSchema } from "@ValenceContracts/schemas/MediaKind";
 import { PLAYBACK_MODES } from "@ValenceContracts/functions/describePlaybackMode";
 import { t } from "@ValenceI18n/t";
 

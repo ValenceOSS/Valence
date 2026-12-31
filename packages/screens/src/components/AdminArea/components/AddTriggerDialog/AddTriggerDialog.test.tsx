@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AddTriggerDialog } from "./AddTriggerDialog";
+import { AddTriggerDialog } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/AddTriggerDialog";
 const build = (props: Partial<Parameters<typeof AddTriggerDialog>[0]> = {}) => (
   <AddTriggerDialog isOpen onAdd={vi.fn()} onClose={vi.fn()} {...props} />
 );

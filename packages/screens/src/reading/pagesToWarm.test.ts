@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pagesToWarm } from "./pagesToWarm";
+import { pagesToWarm } from "@ValenceScreens/reading/pagesToWarm";
 
 describe("pagesToWarm", () => {
   it("starts with the page somebody is on, then two ahead for every one behind", () => {

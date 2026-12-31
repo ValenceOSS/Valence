@@ -5,7 +5,7 @@ import { TitleRating } from "@ValenceScreens/components/TitleRating/TitleRating"
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import type { ReactNode } from "react";
-import type { MediaFactsProps } from "./MediaFacts.types";
+import type { MediaFactsProps } from "@ValenceScreens/components/MediaFacts/MediaFacts.types";
 import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
 import { t } from "@ValenceI18n/t";
 

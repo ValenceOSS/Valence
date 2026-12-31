@@ -1,4 +1,4 @@
-import type { SubtitleFinder } from "./SubtitleFinder";
+import type { SubtitleFinder } from "@ValenceServer/subtitles/finding/SubtitleFinder";
 
 const NOT_SET_UP = {
   hasOpenSubtitlesKey: false,

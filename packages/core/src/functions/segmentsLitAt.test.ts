@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { segmentsLitAt } from "./segmentsLitAt";
+import { segmentsLitAt } from "@ValenceCore/functions/segmentsLitAt";
 
 describe("segmentsLitAt", () => {
   it("lights one more segment on each tick until the ring is full", () => {

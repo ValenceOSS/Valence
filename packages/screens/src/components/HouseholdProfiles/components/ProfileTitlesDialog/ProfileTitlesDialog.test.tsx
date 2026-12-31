@@ -5,8 +5,8 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { fetchProfileTitles } from "@ValenceClient/profiles/fetchProfileTitles";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { t } from "@ValenceI18n/t";
-import { ProfileTitlesDialog } from "./ProfileTitlesDialog";
-import type { ProfileTitlesDialogProps } from "./ProfileTitlesDialog.types";
+import { ProfileTitlesDialog } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/ProfileTitlesDialog";
+import type { ProfileTitlesDialogProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/ProfileTitlesDialog.types";
 
 vi.mock("@ValenceClient/profiles/fetchProfileTitles", () => ({ fetchProfileTitles: vi.fn() }));
 

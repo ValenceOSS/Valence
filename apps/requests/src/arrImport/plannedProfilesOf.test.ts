@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aSetup } from "@ValenceRequests/arrImport/testing/aSetup";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
-import { plannedProfilesOf } from "./plannedProfilesOf";
+import { plannedProfilesOf } from "@ValenceRequests/arrImport/plannedProfilesOf";
 
 describe("plannedProfilesOf", () => {
   it("brings in only the profiles something uses", async () => {

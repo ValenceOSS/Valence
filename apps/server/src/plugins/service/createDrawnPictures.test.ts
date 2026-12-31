@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createDrawnPictures } from "./createDrawnPictures";
+import { createDrawnPictures } from "@ValenceServer/plugins/service/createDrawnPictures";
 
 const A = "https://example.com/a.png";
 

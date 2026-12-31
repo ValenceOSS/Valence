@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { t } from "./t";
+import { t } from "@ValenceI18n/t";
 
 describe("t", () => {
   it("translates a key", () => {

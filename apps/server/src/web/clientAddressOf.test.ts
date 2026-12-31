@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { clientAddressOf } from "./clientAddressOf";
-import { trustedProxyCheck } from "./trustedProxyCheck";
+import { clientAddressOf } from "@ValenceServer/web/clientAddressOf";
+import { trustedProxyCheck } from "@ValenceServer/web/trustedProxyCheck";
 
 const isTrustedProxy = trustedProxyCheck(["127.0.0.0/8", "10.0.0.0/8", "192.168.0.0/16"]);
 

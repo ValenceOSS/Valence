@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Phone } from "./NotificationStore";
+import type { Phone } from "@ValenceServer/notifications/NotificationStore";
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 
 const RENEWS_WITHIN_MS = 7 * 24 * 60 * 60 * 1000;

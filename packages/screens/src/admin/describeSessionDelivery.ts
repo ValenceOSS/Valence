@@ -1,7 +1,7 @@
 import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
-import { PLAYBACK_DELIVERIES } from "./PLAYBACK_DELIVERIES";
-import type { SessionDelivery } from "./PLAYBACK_DELIVERIES";
+import { PLAYBACK_DELIVERIES } from "@ValenceScreens/admin/PLAYBACK_DELIVERIES";
+import type { SessionDelivery } from "@ValenceScreens/admin/PLAYBACK_DELIVERIES";
 
 /**
  * How a session is being served, and what that costs the box.

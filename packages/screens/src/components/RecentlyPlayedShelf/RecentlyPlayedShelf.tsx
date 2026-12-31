@@ -9,7 +9,7 @@ import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
 import { recentlyPlayedEntryOf } from "@ValenceScreens/music/recentlyPlayedEntryOf";
 import { sourceOfMix } from "@ValenceScreens/music/sourceOfMix";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
-import type { RecentlyPlayedShelfProps } from "./RecentlyPlayedShelf.types";
+import type { RecentlyPlayedShelfProps } from "@ValenceScreens/components/RecentlyPlayedShelf/RecentlyPlayedShelf.types";
 
 /**
  * The places music was played from lately — albums, artists, playlists, mixes and liked songs — as

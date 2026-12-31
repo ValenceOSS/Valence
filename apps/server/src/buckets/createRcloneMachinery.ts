@@ -1,7 +1,7 @@
 import { execFile, spawn } from "node:child_process";
 import { access, mkdir, stat } from "node:fs/promises";
 import { dirname } from "node:path";
-import type { MountMachinery } from "./MountMachinery";
+import type { MountMachinery } from "@ValenceServer/buckets/MountMachinery";
 
 const MOST_SAID = 8000;
 

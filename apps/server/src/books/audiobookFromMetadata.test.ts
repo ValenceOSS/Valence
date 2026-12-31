@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { audiobookFromMetadata } from "./audiobookFromMetadata";
+import { audiobookFromMetadata } from "@ValenceServer/books/audiobookFromMetadata";
 import type { IAudioMetadata } from "music-metadata";
 
 const metadata = (

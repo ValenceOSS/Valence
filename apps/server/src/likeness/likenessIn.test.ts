@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAST_COMPARED, likenessIn } from "./likenessIn";
+import { CAST_COMPARED, likenessIn } from "@ValenceServer/likeness/likenessIn";
 
 describe("reading what makes a title like another", () => {
   it("reads a film, whose keywords come under keywords", () => {

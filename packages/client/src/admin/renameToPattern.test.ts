@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { renameToPattern } from "./renameToPattern";
+import { renameToPattern } from "@ValenceClient/admin/renameToPattern";
 
 afterEach(() => {
   vi.unstubAllGlobals();

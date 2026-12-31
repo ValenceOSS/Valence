@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { CodeBlock } from "./CodeBlock";
+import { CodeBlock } from "@ValenceLabs/core/components/CodeBlock/CodeBlock";
 
 const code = Array.from({ length: 12 }, (_, i) => `const line${i} = ${i};`).join("\n");
 

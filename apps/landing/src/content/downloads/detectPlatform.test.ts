@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { detectPlatform } from "./detectPlatform";
+import { detectPlatform } from "@ValenceLanding/content/downloads/detectPlatform";
 
 describe("detectPlatform", () => {
   it.each([

@@ -42,7 +42,7 @@ vi.mock("conf", () => ({
   },
 }));
 
-const { thePreferenceFile } = await import("./thePreferenceFile");
+const { thePreferenceFile } = await import("@ValenceDesktop/main/thePreferenceFile");
 
 beforeEach(() => {
   held.clear();
@@ -51,13 +51,13 @@ beforeEach(() => {
 
 describe("theServerAddress", () => {
   it("answers with nothing before anybody has said", async () => {
-    const { theServerAddress } = await import("./theServerAddress");
+    const { theServerAddress } = await import("@ValenceDesktop/main/theServerAddress");
 
     expect(theServerAddress()).toBe("");
   });
 
   it("answers with what the window wrote down", async () => {
-    const { theServerAddress } = await import("./theServerAddress");
+    const { theServerAddress } = await import("@ValenceDesktop/main/theServerAddress");
 
     held.set("valence.server.address", "https://valence.example.com");
     changed();
@@ -66,7 +66,8 @@ describe("theServerAddress", () => {
   });
 
   it("forgets it when asked, so this client asks again", async () => {
-    const { forgetTheServerAddress, theServerAddress } = await import("./theServerAddress");
+    const { forgetTheServerAddress, theServerAddress } =
+      await import("@ValenceDesktop/main/theServerAddress");
 
     held.set("valence.server.address", "https://valence.example.com");
     forgetTheServerAddress();

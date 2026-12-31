@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, series } from "#dialect/Schema";
-import { answersSearch } from "./answersSearch";
+import { answersSearch } from "@ValenceServer/library/answersSearch";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 
 const NAMES = [

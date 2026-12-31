@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { beginReadiedSession } from "./beginReadiedSession";
+import { beginReadiedSession } from "@ValenceClient/playback/beginReadiedSession";
 
 afterEach(() => {
   vi.unstubAllGlobals();

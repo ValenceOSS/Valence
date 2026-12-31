@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clipEnd } from "./clipEnd";
+import { clipEnd } from "@ValenceScreens/components/PreviewMomentPicker/clipEnd";
 
 describe("clipEnd", () => {
   it("ends a clip its length after it starts", () => {

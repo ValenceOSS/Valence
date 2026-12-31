@@ -41,13 +41,13 @@ import { readGridSize, saveGridSize } from "@ValenceScreens/library/gridSizePref
 import { AskForMediaDialog } from "@ValenceScreens/components/AdminArea/components/AskForMediaDialog/AskForMediaDialog";
 import { RefuseRequestDialog } from "@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseRequestDialog";
 import { TitlePage } from "@ValenceScreens/components/AdminArea/components/TitlePage/TitlePage";
-import { CatalogueGrid } from "./components/CatalogueGrid/CatalogueGrid";
-import { CatalogueTiles } from "./components/CatalogueTiles/CatalogueTiles";
-import { FollowAllDialog } from "./components/FollowAllDialog/FollowAllDialog";
+import { CatalogueGrid } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/CatalogueGrid/CatalogueGrid";
+import { CatalogueTiles } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/CatalogueTiles/CatalogueTiles";
+import { FollowAllDialog } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/FollowAllDialog/FollowAllDialog";
 import type { CatalogueTab, TitleStatus } from "@ValenceContracts/schemas/AdminCatalogue";
 import type { CatalogueKind, CatalogueSort } from "@ValenceClient/requests/CatalogueView.types";
 import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
-import type { CataloguePanelProps } from "./CataloguePanel.types";
+import type { CataloguePanelProps } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CataloguePanel.types";
 import { t } from "@ValenceI18n/t";
 import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
 

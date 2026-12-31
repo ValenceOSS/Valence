@@ -2,7 +2,7 @@ import { useLikeThis } from "@ValenceClient/library/useLikeThis";
 import { ACard } from "@ValenceMobile/components/ACard/ACard";
 import { AShelf } from "@ValenceMobile/components/AShelf/AShelf";
 import { t } from "@ValenceI18n/t";
-import type { ALikeThisShelfProps } from "./ALikeThisShelf.types";
+import type { ALikeThisShelfProps } from "@ValenceMobile/components/ALikeThisShelf/ALikeThisShelf.types";
 
 /**
  * A shelf of the films and programmes in the libraries most like a title, on that title's page, a

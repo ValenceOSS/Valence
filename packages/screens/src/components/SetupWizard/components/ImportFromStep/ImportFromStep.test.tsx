@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ImportFromStep } from "./ImportFromStep";
+import { ImportFromStep } from "@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep";
 import type { ImportWizardProps } from "@ValenceScreens/components/ImportWizard/ImportWizard.types";
 
 vi.mock("@ValenceScreens/components/ImportWizard/ImportWizard", () => ({

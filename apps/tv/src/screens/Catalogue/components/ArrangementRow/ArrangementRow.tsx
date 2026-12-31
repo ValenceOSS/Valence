@@ -4,7 +4,7 @@ import { BrowseOrderSchema } from "@ValenceClient/library/BrowseOrder";
 import { nameBrowseOrder } from "@ValenceClient/library/nameBrowseOrder";
 import { Button } from "@ValenceTv/components/Button/Button";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ArrangementRowProps } from "./ArrangementRow.types";
+import type { ArrangementRowProps } from "@ValenceTv/screens/Catalogue/components/ArrangementRow/ArrangementRow.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";

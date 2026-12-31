@@ -1,8 +1,8 @@
-import { songStretchesOf } from "./songStretchesOf";
+import { songStretchesOf } from "@ValenceServer/onScreen/songStretchesOf";
 import type { SoughtSong, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
-import type { HeldSongs } from "./HeldOnScreen";
-import type { SoundtrackSong } from "./findSoundtrack";
-import type { TitleToLookThrough } from "./createOnScreenStore";
+import type { HeldSongs } from "@ValenceServer/onScreen/HeldOnScreen";
+import type { SoundtrackSong } from "@ValenceServer/onScreen/findSoundtrack";
+import type { TitleToLookThrough } from "@ValenceServer/onScreen/createOnScreenStore";
 
 const ENOUGH_OF_THEM = 0.5;
 

@@ -12,7 +12,7 @@ import { TELEMETRY_DOCS_URL } from "@ValenceMetrics/constants/TELEMETRY_DOCS_URL
 import { formatCount } from "@ValenceMetrics/format/formatCount";
 import { releaseShares } from "@ValenceMetrics/downloads/releaseShares";
 import { formatDay } from "@ValenceMetrics/format/formatDay";
-import type { StatsDashboardProps } from "./StatsDashboard.types";
+import type { StatsDashboardProps } from "@ValenceMetrics/components/StatsDashboard/StatsDashboard.types";
 
 const RECENT_RELEASES = 8;
 

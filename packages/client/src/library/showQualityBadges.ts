@@ -3,7 +3,7 @@ import { describeRange } from "@ValenceClient/library/describeRange";
 import { sharpnessOf } from "@ValenceClient/library/sharpnessOf";
 import { soundOf } from "@ValenceClient/library/soundOf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { ShowQualityBadge } from "./showQualityBadges.types";
+import type { ShowQualityBadge } from "@ValenceClient/library/showQualityBadges.types";
 import { t } from "@ValenceI18n/t";
 
 const SHARPEST_FIRST: readonly string[] = ["4K", "HD", "SD"];

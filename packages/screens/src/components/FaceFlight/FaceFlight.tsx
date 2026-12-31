@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useAnimate, useReducedMotionConfig } from "motion/react";
 import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace";
-import type { FaceFlightProps } from "./FaceFlight.types";
+import type { FaceFlightProps } from "@ValenceScreens/components/FaceFlight/FaceFlight.types";
 
 const LIFTS_BY = 18;
 

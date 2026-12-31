@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clipToFold } from "./clipToFold";
+import { clipToFold } from "@ValenceCore/functions/clipToFold";
 
 describe("clipToFold", () => {
   const square = [

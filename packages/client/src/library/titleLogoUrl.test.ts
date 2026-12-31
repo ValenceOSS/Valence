@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { artworkRevisions } from "./artworkRevisions";
-import { titleLogoUrl } from "./titleLogoUrl";
+import { artworkRevisions } from "@ValenceClient/library/artworkRevisions";
+import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
 
 describe("titleLogoUrl", () => {
   it("marks it as the full-size logo, so a browser holding the smaller one asks again", () => {

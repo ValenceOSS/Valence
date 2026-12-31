@@ -13,8 +13,8 @@ import { ATextReader } from "@ValenceMobile/components/AReader/components/ATextR
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AReaderProps } from "./AReader.types";
-import type { AReaderMarks } from "./AReaderMarks";
+import type { AReaderProps } from "@ValenceMobile/components/AReader/AReader.types";
+import type { AReaderMarks } from "@ValenceMobile/components/AReader/AReaderMarks";
 import type { Bookmark } from "@ValenceContracts/schemas/Book";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";

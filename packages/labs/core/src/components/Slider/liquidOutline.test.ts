@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { liquidOutline } from "./liquidOutline";
+import { liquidOutline } from "@ValenceLabs/core/components/Slider/liquidOutline";
 
 const heights = (path: string) =>
   [...path.matchAll(/L [\d.]+ ([\d.]+)/gu)].map((m) => Number(m[1]));

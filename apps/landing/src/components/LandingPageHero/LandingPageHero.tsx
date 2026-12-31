@@ -3,7 +3,7 @@ import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/an
 import { cn } from "@ValenceUI/cn";
 import { DitherGradient } from "@ValenceUI/DitherGradient";
 import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
-import type { LandingPageHeroProps } from "./LandingPageHero.types";
+import type { LandingPageHeroProps } from "@ValenceLanding/components/LandingPageHero/LandingPageHero.types";
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
 

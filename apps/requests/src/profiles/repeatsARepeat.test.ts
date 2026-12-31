@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { hasWord } from "./hasWord";
-import { repeatsARepeat } from "./repeatsARepeat";
+import { hasWord } from "@ValenceRequests/profiles/hasWord";
+import { repeatsARepeat } from "@ValenceRequests/profiles/repeatsARepeat";
 
 describe("repeatsARepeat", () => {
   it("finds a repeated group that repeats, however deep", () => {

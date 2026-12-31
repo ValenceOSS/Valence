@@ -1,5 +1,5 @@
 import { Children, isValidElement, type ReactNode } from "react";
-import type { SelectItemProps } from "./Select.types";
+import type { SelectItemProps } from "@ValenceLabs/core/components/Select/Select.types";
 
 type Option = Pick<SelectItemProps, "value" | "children" | "icon" | "detail">;
 

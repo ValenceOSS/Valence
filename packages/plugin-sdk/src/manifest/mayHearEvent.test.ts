@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mayHearEvent } from "./mayHearEvent";
+import { mayHearEvent } from "@ValenceSDK/manifest/mayHearEvent";
 
 describe("mayHearEvent", () => {
   it("tells a plugin about watching only with its viewing permission", () => {

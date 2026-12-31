@@ -38,7 +38,7 @@ import emby from "@ValenceBrands/emby.svg";
 import silo from "@ValenceBrands/silo.svg";
 import { cn } from "@ValenceUI/cn";
 import { BRAND_OPTICS } from "@ValenceUI/tokens/BRAND_OPTICS";
-import type { BrandGlyphProps, BrandMarkName } from "./BrandGlyph.types";
+import type { BrandGlyphProps, BrandMarkName } from "@ValenceUI/BrandGlyph.types";
 
 const MARKS: Readonly<Record<BrandMarkName, string>> = {
   android,

@@ -3,7 +3,7 @@ import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { useWatchingMay } from "./useWatchingMay";
+import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
 
 const fetchProfileList =
   vi.fn<() => Promise<{ profiles: ViewerProfile[]; chosenProfileId: string | null }>>();

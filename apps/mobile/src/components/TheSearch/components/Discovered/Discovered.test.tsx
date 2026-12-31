@@ -1,7 +1,7 @@
 import { render, waitFor } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { Discovered } from "./Discovered";
+import { Discovered } from "@ValenceMobile/components/TheSearch/components/Discovered/Discovered";
 import type { ReactNode } from "react";
 import type { CatalogueDiscovery } from "@ValenceContracts/schemas/CatalogueTitle";
 

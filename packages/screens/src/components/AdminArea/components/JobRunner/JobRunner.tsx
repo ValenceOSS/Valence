@@ -10,11 +10,11 @@ import { ClearLibraryPartsDialog } from "@ValenceScreens/components/AdminArea/co
 import { RunLibraryJobDialog } from "@ValenceScreens/components/AdminArea/components/RunLibraryJobDialog/RunLibraryJobDialog";
 import { RunningWorkDialog } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog";
 import { nextRunOf } from "@ValenceClient/admin/nextRunOf";
-import { JobRunnerRow } from "./components/JobRunnerRow/JobRunnerRow";
-import { describeJobGroup } from "./describeJobGroup";
-import { summariseProgress } from "./summariseProgress";
+import { JobRunnerRow } from "@ValenceScreens/components/AdminArea/components/JobRunner/components/JobRunnerRow/JobRunnerRow";
+import { describeJobGroup } from "@ValenceScreens/components/AdminArea/components/JobRunner/describeJobGroup";
+import { summariseProgress } from "@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress";
 import type { JobDefinition, JobTrigger } from "@ValenceClient/admin/fetchAdmin";
-import type { JobRunnerProps } from "./JobRunner.types";
+import type { JobRunnerProps } from "@ValenceScreens/components/AdminArea/components/JobRunner/JobRunner.types";
 import { usePageIsShown } from "@ValenceScreens/visibility/usePageIsShown";
 
 const NO_TRIGGERS: JobTrigger[] = [];

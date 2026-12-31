@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { editAccount } from "@ValenceClient/admin/fetchAccounts";
-import { useAccountEdit } from "./useAccountEdit";
+import { useAccountEdit } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/useAccountEdit";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

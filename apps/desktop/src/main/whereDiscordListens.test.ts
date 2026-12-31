@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereDiscordListens } from "./whereDiscordListens";
+import { whereDiscordListens } from "@ValenceDesktop/main/whereDiscordListens";
 
 describe("whereDiscordListens", () => {
   it("tries ten, since Discord numbers its socket and more than one build can run", () => {

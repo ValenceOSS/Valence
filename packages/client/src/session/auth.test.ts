@@ -25,7 +25,7 @@ import {
   signOut,
   verifyBackupCode,
   verifyTotp,
-} from "./auth";
+} from "@ValenceClient/session/auth";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

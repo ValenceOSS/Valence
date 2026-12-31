@@ -2,7 +2,7 @@ import { chmod, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { accessProblemOf } from "./accessProblemOf";
+import { accessProblemOf } from "@ValenceServer/library/unreadable/accessProblemOf";
 
 const IS_ROOT = process.getuid?.() === 0;
 

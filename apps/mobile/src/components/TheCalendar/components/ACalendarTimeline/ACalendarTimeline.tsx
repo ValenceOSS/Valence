@@ -9,7 +9,7 @@ import { nameTheShortMonth } from "@ValenceClient/calendar/nameTheShortMonth";
 import { nameTheWeekday } from "@ValenceClient/calendar/nameTheWeekday";
 import { timelineDaysOf } from "@ValenceClient/calendar/timelineDaysOf";
 import { timelineRowsOf } from "@ValenceClient/calendar/timelineRowsOf";
-import type { ACalendarTimelineProps } from "./ACalendarTimeline.types";
+import type { ACalendarTimelineProps } from "@ValenceMobile/components/TheCalendar/components/ACalendarTimeline/ACalendarTimeline.types";
 
 const DAY_WIDE = 46;
 

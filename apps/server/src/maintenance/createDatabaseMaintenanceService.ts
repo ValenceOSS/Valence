@@ -1,5 +1,5 @@
 import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
-import type { MaintenanceService, QueuedJob } from "./MaintenanceService";
+import type { MaintenanceService, QueuedJob } from "@ValenceServer/maintenance/MaintenanceService";
 
 type CreateDatabaseMaintenanceServiceOptions = {
   jobs: JobQueue;

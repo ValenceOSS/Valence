@@ -1,4 +1,4 @@
-import { STREAMED_PREFIX } from "./STREAMED_PREFIX";
+import { STREAMED_PREFIX } from "@ValenceServer/streamSources/STREAMED_PREFIX";
 
 /**
  * Which film a path names, where it is a streamed film's rather than a file's.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { videoQualityOf } from "./videoQualityOf";
+import { videoQualityOf } from "@ValenceRequests/arrImport/videoQualityOf";
 
 describe("videoQualityOf", () => {
   it("reads Radarr’s and Sonarr’s quality names as a source and a resolution", () => {

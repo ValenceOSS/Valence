@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stillFits } from "./stillFits";
+import { stillFits } from "@ValenceServer/chapters/stillFits";
 
 describe("stillFits", () => {
   it("keeps chapters for about the same length, or for one that is not known", () => {

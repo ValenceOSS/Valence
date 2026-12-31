@@ -8,7 +8,7 @@ import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { RunProgress } from "@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress";
 import { useImportRun } from "@ValenceScreens/components/ImportWizard/useImportRun";
-import type { ImportStepProps } from "./ImportStep.types";
+import type { ImportStepProps } from "@ValenceScreens/components/ImportWizard/components/ImportStep/ImportStep.types";
 
 /**
  * The import itself, followed live until it is done, with a way to stop it and to carry on after a

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { FormattedNumber } from "./FormattedNumber";
+import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 
 describe("FormattedNumber", () => {
   it("writes the number in the format it is given", () => {

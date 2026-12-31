@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { curlCornerOf } from "./curlCornerOf";
+import { curlCornerOf } from "@ValenceCore/functions/curlCornerOf";
 
 describe("curlCornerOf", () => {
   const left = { x: 0, y: 0, width: 100, height: 200, spine: "left" as const };

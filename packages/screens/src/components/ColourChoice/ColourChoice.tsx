@@ -4,7 +4,7 @@ import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { colourName } from "@ValenceClient/profiles/colourName";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
-import type { ColourChoiceProps } from "./ColourChoice.types";
+import type { ColourChoiceProps } from "@ValenceScreens/components/ColourChoice/ColourChoice.types";
 import { t } from "@ValenceI18n/t";
 
 const CLEAR = "transparent";

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { Film, Tv } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
 import { createRef } from "react";
-import { SidebarGroup } from "./SidebarGroup";
+import { SidebarGroup } from "@ValenceLabs/core/components/Sidebar/components/SidebarGroup/SidebarGroup";
 
 const groups = [
   {

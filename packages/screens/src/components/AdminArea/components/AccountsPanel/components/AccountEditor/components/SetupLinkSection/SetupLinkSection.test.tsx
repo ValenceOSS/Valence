@@ -5,7 +5,7 @@ import { issueSetupLink } from "@ValenceClient/admin/issueSetupLink";
 import { emailSetupLink } from "@ValenceClient/admin/emailSetupLink";
 import { revokeSetupLink } from "@ValenceClient/admin/revokeSetupLink";
 import { AccountSchema } from "@ValenceContracts/schemas/Account";
-import { SetupLinkSection } from "./SetupLinkSection";
+import { SetupLinkSection } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/SetupLinkSection/SetupLinkSection";
 
 vi.mock("@ValenceClient/admin/issueSetupLink", () => ({ issueSetupLink: vi.fn() }));
 vi.mock("@ValenceClient/admin/emailSetupLink", () => ({ emailSetupLink: vi.fn() }));

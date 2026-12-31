@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareVersions } from "./compareVersions";
+import { compareVersions } from "@ValenceSDK/package/compareVersions";
 
 describe("compareVersions", () => {
   it("orders by major, minor and patch as numbers, not as text", () => {

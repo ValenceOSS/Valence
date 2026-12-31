@@ -1,5 +1,5 @@
 import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
-import type { SourceMarker } from "./SourceReader";
+import type { SourceMarker } from "@ValenceServer/imports/SourceReader";
 
 /**
  * Puts markers read from the old server beside what Valence already keeps for an item, replacing

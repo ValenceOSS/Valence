@@ -4,8 +4,8 @@ import {
   absoluteStreamUrl,
   watchCastState,
   promptForDevice,
-} from "./castPlayback";
-import type { CastState } from "./castPlayback.types";
+} from "@ValenceScreens/playback/castPlayback";
+import type { CastState } from "@ValenceScreens/playback/castPlayback.types";
 
 /**
  * A video element as Safari presents one: its own route picker, and no sign of the standard

@@ -13,7 +13,7 @@ import { AddLibraryDialog } from "@ValenceScreens/components/AddLibraryDialog/Ad
 import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
 import { ScanFollower } from "@ValenceScreens/components/ScanFollower/ScanFollower";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
-import type { AddLibrariesStepProps } from "./AddLibrariesStep.types";
+import type { AddLibrariesStepProps } from "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep.types";
 
 /**
  * Where the media is: each library added the way the admin area adds one, then read straight away,

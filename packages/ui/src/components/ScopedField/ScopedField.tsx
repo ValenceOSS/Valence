@@ -6,7 +6,7 @@ import { TextField } from "@ValenceUI/TextField";
 import { cn } from "@ValenceUI/cn";
 import { menuGroupsOf } from "@ValenceUI/menuGroupsOf";
 import { JOINED_LOOKS } from "@ValenceUI/tokens/joinedLooks";
-import type { ScopedFieldProps } from "./ScopedField.types";
+import type { ScopedFieldProps } from "@ValenceUI/ScopedField.types";
 
 /**
  * A field for typing in, with what it is typed into chosen at its end: a search that can look for

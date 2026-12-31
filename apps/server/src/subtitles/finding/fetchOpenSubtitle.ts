@@ -1,7 +1,7 @@
 import { z } from "zod";
-import type { DownloadedSubtitle } from "./DownloadedSubtitle";
-import { OPEN_SUBTITLES_AGENT } from "./OPEN_SUBTITLES_AGENT";
-import { OPEN_SUBTITLES_API } from "./OPEN_SUBTITLES_API";
+import type { DownloadedSubtitle } from "@ValenceServer/subtitles/finding/DownloadedSubtitle";
+import { OPEN_SUBTITLES_AGENT } from "@ValenceServer/subtitles/finding/OPEN_SUBTITLES_AGENT";
+import { OPEN_SUBTITLES_API } from "@ValenceServer/subtitles/finding/OPEN_SUBTITLES_API";
 import { readBodyUpTo } from "@ValenceCore/network/readBodyUpTo";
 
 const MOST_SUBTITLE_BYTES = 5 * 1024 * 1024;

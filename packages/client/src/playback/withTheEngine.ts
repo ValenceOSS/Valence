@@ -1,6 +1,6 @@
-import { ENGINE_CONTAINERS } from "./ENGINE_CONTAINERS";
+import { ENGINE_CONTAINERS } from "@ValenceClient/playback/ENGINE_CONTAINERS";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
-import type { EngineSupport } from "./EngineSupport";
+import type { EngineSupport } from "@ValenceClient/playback/EngineSupport";
 
 const TONE_MAPPED_RANGES = ["HDR10", "HDR10Plus", "HLG"] as const;
 

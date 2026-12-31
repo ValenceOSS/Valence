@@ -1,5 +1,5 @@
 import { readDownloads } from "@ValenceMetrics/downloads/readDownloads";
-import { readCachedStats } from "./readCachedStats";
+import { readCachedStats } from "@ValenceMetrics/stats/readCachedStats";
 
 /**
  * Answers with every figure the page shows, as JSON for anybody who would rather read them

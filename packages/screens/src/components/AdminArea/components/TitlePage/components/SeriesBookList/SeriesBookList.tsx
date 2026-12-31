@@ -2,7 +2,7 @@ import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { BookFormats } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/BookFormats/BookFormats";
 import type { SeriesBook } from "@ValenceContracts/schemas/MediaRequest";
-import type { SeriesBookListProps } from "./SeriesBookList.types";
+import type { SeriesBookListProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/SeriesBookList/SeriesBookList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

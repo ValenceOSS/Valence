@@ -5,20 +5,24 @@ import {
   PublicServerKeySchema,
 } from "@ValenceContracts/schemas/LinkedServer";
 import { hashShareToken, makeShareToken } from "@ValenceServer/sharing/shareToken";
-import { createLinkTokenReader } from "./createLinkTokenReader";
-import { fingerprintOf } from "./fingerprintOf";
-import { makePseudonymSecret } from "./makePseudonymSecret";
-import { makeServerKey } from "./makeServerKey";
-import { pseudonymOf } from "./pseudonymOf";
-import { readLinkInvite } from "./readLinkInvite";
-import { signLinkToken } from "./signLinkToken";
-import { writeLinkInvite } from "./writeLinkInvite";
+import { createLinkTokenReader } from "@ValenceServer/linking/createLinkTokenReader";
+import { fingerprintOf } from "@ValenceServer/linking/fingerprintOf";
+import { makePseudonymSecret } from "@ValenceServer/linking/makePseudonymSecret";
+import { makeServerKey } from "@ValenceServer/linking/makeServerKey";
+import { pseudonymOf } from "@ValenceServer/linking/pseudonymOf";
+import { readLinkInvite } from "@ValenceServer/linking/readLinkInvite";
+import { signLinkToken } from "@ValenceServer/linking/signLinkToken";
+import { writeLinkInvite } from "@ValenceServer/linking/writeLinkInvite";
 import type { LinkIdentity, LinkState, LinkedServer } from "@ValenceContracts/schemas/LinkedServer";
-import type { LinkSettings } from "./LinkSettings";
-import type { LinkService } from "./LinkService";
-import type { LinkStore, NewLinkedServer, StoredLinkedServer } from "./LinkStore";
-import type { LinkTokenPerson } from "./LinkTokenPerson";
-import type { PeerClient } from "./createPeerClient";
+import type { LinkSettings } from "@ValenceServer/linking/LinkSettings";
+import type { LinkService } from "@ValenceServer/linking/LinkService";
+import type {
+  LinkStore,
+  NewLinkedServer,
+  StoredLinkedServer,
+} from "@ValenceServer/linking/LinkStore";
+import type { LinkTokenPerson } from "@ValenceServer/linking/LinkTokenPerson";
+import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
 
 const INVITE_LASTS_MS = 24 * 60 * 60 * 1000;
 

@@ -7,7 +7,7 @@ import { fillOn } from "@ValenceMobile/theme/fillOn";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { GROUPS_SEE_THROUGH } from "@ValenceMobile/components/AGroup/GROUPS_SEE_THROUGH";
-import type { AGroupProps } from "./AGroup.types";
+import type { AGroupProps } from "@ValenceMobile/components/AGroup/AGroup.types";
 
 const SETTLES = LinearTransition.duration(200).easing(Easing.out(Easing.cubic));
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isJsonList } from "./isJsonList";
+import { isJsonList } from "@ValenceRequests/cardigann/isJsonList";
 
 describe("isJsonList", () => {
   it("knows a list", () => {

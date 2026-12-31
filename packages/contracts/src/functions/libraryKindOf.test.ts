@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryKindOf } from "./libraryKindOf";
+import { libraryKindOf } from "@ValenceContracts/functions/libraryKindOf";
 
 describe("libraryKindOf", () => {
   it("files each kind of request into the library that holds that sort of thing", () => {

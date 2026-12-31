@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { foldCrumbs } from "./foldCrumbs";
+import { foldCrumbs } from "@ValenceLabs/core/components/Breadcrumbs/foldCrumbs";
 
 describe("foldCrumbs", () => {
   it("keeps a short trail whole", () => {

@@ -2,8 +2,8 @@ import { useEffect, useSyncExternalStore } from "react";
 import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
 import type { AudiobookPlayer } from "@ValenceClient/books/createAudiobookPlayer";
 import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
-import { isAudiobookInFront } from "./isAudiobookInFront";
-import { setFrontPlayer, useFrontPlayer } from "./frontPlayer";
+import { isAudiobookInFront } from "@ValenceScreens/listening/isAudiobookInFront";
+import { setFrontPlayer, useFrontPlayer } from "@ValenceScreens/listening/frontPlayer";
 
 /**
  * Whether the audiobook's bar, rather than the music's, is the one at the foot of the page — the one

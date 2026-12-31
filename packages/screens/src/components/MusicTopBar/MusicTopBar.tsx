@@ -1,6 +1,6 @@
 import { MUSIC_LANES } from "@ValenceScreens/music/musicLanes";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { MusicTopBarProps } from "./MusicTopBar.types";
+import type { MusicTopBarProps } from "@ValenceScreens/components/MusicTopBar/MusicTopBar.types";
 
 /**
  * The bar across the top of a page of the music section that holds what finds, narrows and orders

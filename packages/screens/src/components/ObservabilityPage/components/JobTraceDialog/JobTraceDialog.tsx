@@ -32,7 +32,7 @@ import { describeLogSpan, describeLogTick } from "@ValenceClient/admin/describeL
 import { logsAsText } from "@ValenceClient/admin/logsAsText";
 import { describeLogLevel } from "@ValenceScreens/admin/describeLogLevel";
 import { describeRunStatus } from "@ValenceScreens/status/describeRunStatus";
-import type { JobTraceDialogProps } from "./JobTraceDialog.types";
+import type { JobTraceDialogProps } from "@ValenceScreens/components/ObservabilityPage/components/JobTraceDialog/JobTraceDialog.types";
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 
 const A_SECOND = 1000;

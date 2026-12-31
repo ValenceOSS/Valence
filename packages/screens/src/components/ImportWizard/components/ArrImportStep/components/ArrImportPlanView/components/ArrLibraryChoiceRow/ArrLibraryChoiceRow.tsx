@@ -1,7 +1,7 @@
 import { Badge } from "@ValenceUI/Badge";
 import { SegmentedRow } from "@ValenceUI/SegmentedRow";
 import type { ArrLibraryChoice } from "@ValenceContracts/schemas/ArrImport";
-import type { ArrLibraryChoiceRowProps } from "./ArrLibraryChoiceRow.types";
+import type { ArrLibraryChoiceRowProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

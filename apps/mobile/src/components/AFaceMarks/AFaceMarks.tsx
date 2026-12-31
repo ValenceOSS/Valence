@@ -1,8 +1,8 @@
 import { Lock, LockOff, Stroller } from "@keyline-icons/react-native/fill";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
-import { AFaceMark } from "./components/AFaceMark/AFaceMark";
-import type { AFaceMarksProps } from "./AFaceMarks.types";
+import { AFaceMark } from "@ValenceMobile/components/AFaceMarks/components/AFaceMark/AFaceMark";
+import type { AFaceMarksProps } from "@ValenceMobile/components/AFaceMarks/AFaceMarks.types";
 
 /**
  * The marks over the bottom corners of a face, on the edge of its picture where the ring turns the

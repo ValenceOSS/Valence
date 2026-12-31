@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readStreamLimit } from "./readStreamLimit";
+import { readStreamLimit } from "@ValenceServer/streams/readStreamLimit";
 
 describe("readStreamLimit", () => {
   const LIMITS = {

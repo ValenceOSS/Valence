@@ -17,13 +17,17 @@ import { sourcesOf } from "@ValenceCore/functions/sourcesOf";
 import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
 import { DownloadQualitySchema, DownloadStateSchema } from "@ValenceContracts/schemas/Download";
 import { downloadHolding, mediaItem, preparedDownload, viewerProfile } from "#dialect/Schema";
-import { theEpisodesAskedFor } from "./theEpisodesAskedFor";
+import { theEpisodesAskedFor } from "@ValenceServer/downloads/theEpisodesAskedFor";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 import type { Download, DownloadQuality, Holding } from "@ValenceContracts/schemas/Download";
-import type { DownloadOffer, DownloadService, FollowedDownload } from "./DownloadService";
-import type { MediaForDownload } from "./MediaForDownload";
+import type {
+  DownloadOffer,
+  DownloadService,
+  FollowedDownload,
+} from "@ValenceServer/downloads/DownloadService";
+import type { MediaForDownload } from "@ValenceServer/downloads/MediaForDownload";
 
 const DOWNLOAD_NAME = "download.mp4";
 

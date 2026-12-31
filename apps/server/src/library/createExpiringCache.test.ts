@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createExpiringCache } from "./createExpiringCache";
+import { createExpiringCache } from "@ValenceServer/library/createExpiringCache";
 
 describe("createExpiringCache", () => {
   it("hands back what it was given, while it is still young", () => {

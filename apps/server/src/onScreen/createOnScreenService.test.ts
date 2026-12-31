@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { A_MUSIC_TRACK_FOR_TEST } from "@ValenceServer/music/A_MUSIC_TRACK_FOR_TEST";
-import { createOnScreenService } from "./createOnScreenService";
+import { createOnScreenService } from "@ValenceServer/onScreen/createOnScreenService";
 
 const VIEWER = { kind: "server" } as const;
 

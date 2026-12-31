@@ -1,4 +1,4 @@
-import type { APage } from "./SignedIn.types";
+import type { APage } from "@ValenceMobile/components/SignedIn/SignedIn.types";
 
 const MUSIC_PAGES: ReadonlySet<APage["kind"]> = new Set([
   "album",

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TrendChart } from "./TrendChart";
+import { TrendChart } from "@ValenceLabs/graphs/components/TrendChart/TrendChart";
 
 describe("TrendChart", () => {
   it("says what to when there is nothing to draw", () => {

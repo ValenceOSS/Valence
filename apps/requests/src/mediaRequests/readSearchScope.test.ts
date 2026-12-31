@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readSearchScope } from "./readSearchScope";
+import { readSearchScope } from "@ValenceRequests/mediaRequests/readSearchScope";
 
 describe("readSearchScope", () => {
   it("reads a season, and an episode of it", () => {

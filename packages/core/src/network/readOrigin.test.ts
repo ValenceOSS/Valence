@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readOrigin } from "./readOrigin";
+import { readOrigin } from "@ValenceCore/network/readOrigin";
 
 describe("readOrigin", () => {
   it("reads an address down to its origin", () => {

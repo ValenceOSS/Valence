@@ -8,7 +8,7 @@ import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { chooseEpisodeOrder } from "@ValenceClient/admin/chooseEpisodeOrder";
 import { fetchEpisodeOrders } from "@ValenceClient/admin/fetchEpisodeOrders";
-import type { EpisodeOrderPickerProps } from "./EpisodeOrderPicker.types";
+import type { EpisodeOrderPickerProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/EpisodeOrderPicker/EpisodeOrderPicker.types";
 import { t } from "@ValenceI18n/t";
 
 const OWN = "tmdb";

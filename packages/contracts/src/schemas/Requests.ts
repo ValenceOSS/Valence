@@ -1,8 +1,12 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { IndexerHealthSchema } from "./Indexer";
-import { ProblemCodeFieldSchema } from "./ProblemCode";
-import { BookFormatSchema, MEDIA_REQUEST_KINDS, MediaRequestKindSchema } from "./MediaRequest";
+import { IndexerHealthSchema } from "@ValenceContracts/schemas/Indexer";
+import { ProblemCodeFieldSchema } from "@ValenceContracts/schemas/ProblemCode";
+import {
+  BookFormatSchema,
+  MEDIA_REQUEST_KINDS,
+  MediaRequestKindSchema,
+} from "@ValenceContracts/schemas/MediaRequest";
 
 const RequestsVpnSchema = z.object({
   isConfigured: z.boolean(),

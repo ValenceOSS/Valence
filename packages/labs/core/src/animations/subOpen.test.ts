@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { placeAt } from "@ValenceLabs/core/testing/placeAt";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
-import { recent } from "./recent";
-import { subOpen } from "./subOpen";
+import { recent } from "@ValenceLabs/core/animations/recent";
+import { subOpen } from "@ValenceLabs/core/animations/subOpen";
 
 afterEach(() => {
   vi.restoreAllMocks();

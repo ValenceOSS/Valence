@@ -2,9 +2,9 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { RailCardProps } from "./RailCard.types";
+import type { RailCardProps } from "@ValenceLabs/core/components/RailCard/RailCard.types";
 import { reduced } from "@ValenceLabs/core/animations/reduced";
-import { RailCardClose } from "./RailCardClose";
+import { RailCardClose } from "@ValenceLabs/core/components/RailCard/RailCardClose";
 import { hasFinePointer } from "@ValenceLabs/core/functions/hasFinePointer";
 
 const HOVER_DELAY_MS = 180;

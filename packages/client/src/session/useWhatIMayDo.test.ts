@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useWhatIMayDo } from "./useWhatIMayDo";
+import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import type { MyPermissions } from "@ValenceContracts/schemas/Permission";
 
 const fetchMyPermissions = vi.fn<() => Promise<MyPermissions>>();

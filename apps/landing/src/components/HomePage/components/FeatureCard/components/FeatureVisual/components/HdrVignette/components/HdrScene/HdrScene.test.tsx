@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { HdrScene } from "./HdrScene";
+import { HdrScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HdrVignette/components/HdrScene/HdrScene";
 
 const lineAt = (frame: number): string => {
   const { container } = render(

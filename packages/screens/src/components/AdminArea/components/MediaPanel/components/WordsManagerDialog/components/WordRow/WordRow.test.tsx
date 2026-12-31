@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { WordRow } from "./WordRow";
+import { WordRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/WordsManagerDialog/components/WordRow/WordRow";
 
 describe("WordRow", () => {
   it("renames only once the name is changed, and on Enter", async () => {

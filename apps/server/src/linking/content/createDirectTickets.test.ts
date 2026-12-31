@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createDirectTickets } from "./createDirectTickets";
+import { createDirectTickets } from "@ValenceServer/linking/content/createDirectTickets";
 
 const A_SESSION = {
   serverId: "films",

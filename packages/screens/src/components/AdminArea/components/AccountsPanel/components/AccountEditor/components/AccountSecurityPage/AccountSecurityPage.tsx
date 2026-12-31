@@ -6,7 +6,7 @@ import { SettingRow } from "@ValenceUI/SettingRow";
 import { SetupLinkSection } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/SetupLinkSection/SetupLinkSection";
 import { AccountPasswordDialog } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountPasswordDialog/AccountPasswordDialog";
 import { t } from "@ValenceI18n/t";
-import type { AccountSecurityPageProps } from "./AccountSecurityPage.types";
+import type { AccountSecurityPageProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/components/AccountSecurityPage/AccountSecurityPage.types";
 
 /**
  * How somebody else's account is signed in to, as their own Security page shows them: its setup

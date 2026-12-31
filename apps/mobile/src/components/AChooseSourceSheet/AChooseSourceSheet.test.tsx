@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { aStreamOffer } from "@ValenceClient/testing/aStreamOffer";
-import { AChooseSourceSheet } from "./AChooseSourceSheet";
-import type { AChooseSourceSheetProps } from "./AChooseSourceSheet.types";
+import { AChooseSourceSheet } from "@ValenceMobile/components/AChooseSourceSheet/AChooseSourceSheet";
+import type { AChooseSourceSheetProps } from "@ValenceMobile/components/AChooseSourceSheet/AChooseSourceSheet.types";
 
 const drawIt = async (overrides: Partial<AChooseSourceSheetProps> = {}) => {
   const props: AChooseSourceSheetProps = {

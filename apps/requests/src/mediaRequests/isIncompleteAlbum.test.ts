@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isIncompleteAlbum } from "./isIncompleteAlbum";
+import { isIncompleteAlbum } from "@ValenceRequests/mediaRequests/isIncompleteAlbum";
 
 describe("isIncompleteAlbum", () => {
   it("calls an album short only once it is filed with fewer tracks than its longest edition", () => {

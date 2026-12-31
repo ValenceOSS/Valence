@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
-import { SessionMessageFormSchema } from "./SessionMessageFormSchema";
+import { SessionMessageFormSchema } from "@ValenceScreens/components/AdminArea/components/SessionMessageDialog/SessionMessageFormSchema";
 import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
 import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
@@ -10,7 +10,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { SESSION_MESSAGE_MAX_LENGTH } from "@ValenceContracts/schemas/SessionMessage";
-import type { SessionMessageDialogProps } from "./SessionMessageDialog.types";
+import type { SessionMessageDialogProps } from "@ValenceScreens/components/AdminArea/components/SessionMessageDialog/SessionMessageDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

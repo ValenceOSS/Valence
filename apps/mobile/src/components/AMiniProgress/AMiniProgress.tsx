@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AMiniProgressProps } from "./AMiniProgress.types";
+import type { AMiniProgressProps } from "@ValenceMobile/components/AMiniProgress/AMiniProgress.types";
 
 const styles = StyleSheet.create({
   track: { borderRadius: 2, height: 3, marginTop: 5, overflow: "hidden" },

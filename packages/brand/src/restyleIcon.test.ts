@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { restyleIcon } from "./restyleIcon";
+import { restyleIcon } from "@ValenceBrand/restyleIcon";
 
 const DOCUMENT = JSON.stringify({
   fill: { "automatic-gradient": "extended-srgb:0,0.5,1,1" },

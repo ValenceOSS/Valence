@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { newestTitles } from "./newestTitles";
+import { newestTitles } from "@ValenceServer/subtitles/newestTitles";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

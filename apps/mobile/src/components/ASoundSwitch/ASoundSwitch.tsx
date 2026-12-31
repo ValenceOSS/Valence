@@ -2,7 +2,7 @@ import { Volume, VolumeX } from "@keyline-icons/react-native";
 import { StyleSheet, View } from "react-native";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
-import type { ASoundSwitchProps } from "./ASoundSwitch.types";
+import type { ASoundSwitchProps } from "@ValenceMobile/components/ASoundSwitch/ASoundSwitch.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

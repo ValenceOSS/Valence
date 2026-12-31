@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays } from "./addDays";
+import { addDays } from "@ValenceCore/functions/addDays";
 
 describe("addDays", () => {
   it("counts on and back across months and years", () => {

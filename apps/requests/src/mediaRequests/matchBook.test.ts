@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchBook } from "./matchBook";
+import { matchBook } from "@ValenceRequests/mediaRequests/matchBook";
 
 const BOOK = { title: "Project Hail Mary", aliases: [], artistName: "Andy Weir" };
 

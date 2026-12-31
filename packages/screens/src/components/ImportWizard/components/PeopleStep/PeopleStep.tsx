@@ -11,7 +11,7 @@ import type { MediaImportPerson } from "@ValenceContracts/schemas/MediaImport";
 import { t } from "@ValenceI18n/t";
 import { Choice } from "@ValenceScreens/components/Choice/Choice";
 import { PanelCard } from "@ValenceUI/PanelCard";
-import type { PeopleStepProps } from "./PeopleStep.types";
+import type { PeopleStepProps } from "@ValenceScreens/components/ImportWizard/components/PeopleStep/PeopleStep.types";
 
 const NOBODY = "";
 

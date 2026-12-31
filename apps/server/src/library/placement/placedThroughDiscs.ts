@@ -1,5 +1,5 @@
 import { discFolderOf } from "@ValenceServer/library/naming/discFolderOf";
-import type { Placement } from "./Placement.types";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 /**
  * Places a library's files as though each Blu-ray copied whole were one file named for the folder

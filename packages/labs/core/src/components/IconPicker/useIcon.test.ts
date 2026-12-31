@@ -1,8 +1,8 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { iconByName } from "./iconByName";
-import { loadIcons } from "./loadIcons";
-import { useIcon } from "./useIcon";
+import { iconByName } from "@ValenceLabs/core/components/IconPicker/iconByName";
+import { loadIcons } from "@ValenceLabs/core/components/IconPicker/loadIcons";
+import { useIcon } from "@ValenceLabs/core/components/IconPicker/useIcon";
 
 describe("useIcon", () => {
   it("gives a hand-picked icon straight away", () => {

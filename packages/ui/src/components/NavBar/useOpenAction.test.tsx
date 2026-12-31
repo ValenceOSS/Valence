@@ -1,6 +1,6 @@
 import { render, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useOpenAction } from "./useOpenAction";
+import { useOpenAction } from "@ValenceUI/useOpenAction";
 
 /**
  * A dock's worth of actions, each marked the way the real one marks them, so a test can open and

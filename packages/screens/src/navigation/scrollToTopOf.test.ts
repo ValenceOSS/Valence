@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { scrollToTopOf } from "./scrollToTopOf";
+import { scrollToTopOf } from "@ValenceScreens/navigation/scrollToTopOf";
 
 /**
  * jsdom lays nothing out, so a panel that scrolls has to be described.

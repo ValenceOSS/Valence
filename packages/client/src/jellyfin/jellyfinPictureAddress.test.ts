@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinPictureAddress } from "./jellyfinPictureAddress";
+import { jellyfinPictureAddress } from "@ValenceClient/jellyfin/jellyfinPictureAddress";
 
 describe("jellyfinPictureAddress", () => {
   it("addresses a picture by its item, its kind and its tag, with a query a width can join", () => {

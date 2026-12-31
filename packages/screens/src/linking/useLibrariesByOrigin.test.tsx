@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { useLibrariesByOrigin } from "./useLibrariesByOrigin";
+import { useLibrariesByOrigin } from "@ValenceScreens/linking/useLibrariesByOrigin";
 
 vi.mock("@ValenceClient/linking/useOriginOf", () => ({
   useOriginOf: () => (libraryId: string) =>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PLAIN_LOOK } from "@ValenceContracts/schemas/ProfileLook";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { faceOfDraft } from "./faceOfDraft";
+import { faceOfDraft } from "@ValenceScreens/components/ProfileStudio/faceOfDraft";
 
 const PROFILE = aViewerProfile({ name: "Marques" });
 

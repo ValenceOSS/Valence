@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PLAYBACK_PROBLEM_NAMES } from "@ValenceContracts/schemas/PlaybackProblem";
-import { describePlaybackProblem } from "./describePlaybackProblem";
+import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybackProblem";
 
 describe("describePlaybackProblem", () => {
   it("says plainly that a damaged file is damaged, and who to tell", () => {

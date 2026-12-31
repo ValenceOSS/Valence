@@ -9,7 +9,7 @@ import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { useSavedSetting } from "@ValenceScreens/admin/useSavedSetting";
 import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCardInfo";
 import { t } from "@ValenceI18n/t";
-import type { RequestPageCardProps } from "./RequestPageCard.types";
+import type { RequestPageCardProps } from "@ValenceScreens/components/AdminArea/components/RequestPageCard/RequestPageCard.types";
 
 /**
  * How a title's request page looks: whether a muted trailer plays behind it, which needs trailers

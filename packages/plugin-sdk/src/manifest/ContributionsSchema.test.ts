@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ContributionsSchema } from "./ContributionsSchema";
+import { ContributionsSchema } from "@ValenceSDK/manifest/ContributionsSchema";
 
 describe("ContributionsSchema", () => {
   it("defaults every list to empty", () => {

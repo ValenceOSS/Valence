@@ -3,9 +3,9 @@ import { join } from "node:path";
 import type { Backup } from "@ValenceContracts/schemas/Backup";
 import { listSnapshots } from "@ValenceServer/db/listSnapshots";
 import { pruneSnapshots } from "@ValenceServer/db/pruneSnapshots";
-import { detailsOfSnapshot } from "./detailsOfSnapshot";
-import { nameBackup } from "./nameBackup";
-import type { BackupService } from "./BackupService";
+import { detailsOfSnapshot } from "@ValenceServer/backups/detailsOfSnapshot";
+import { nameBackup } from "@ValenceServer/backups/nameBackup";
+import type { BackupService } from "@ValenceServer/backups/BackupService";
 
 type CreateBackupServiceOptions = {
   folder: string;

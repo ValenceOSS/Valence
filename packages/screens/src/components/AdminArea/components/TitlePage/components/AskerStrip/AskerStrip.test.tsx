@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { AskerStrip } from "./AskerStrip";
+import { AskerStrip } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/AskerStrip/AskerStrip";
 
 vi.mock("@ValenceClient/admin/fetchAccounts", () => ({
   fetchAccounts: () => Promise.resolve([]),

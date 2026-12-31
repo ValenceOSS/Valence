@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stepIndex } from "./stepIndex";
+import { stepIndex } from "@ValenceLabs/core/components/FileManager/stepIndex";
 
 describe("stepIndex", () => {
   it("starts at the first item going down and the last going up", () => {

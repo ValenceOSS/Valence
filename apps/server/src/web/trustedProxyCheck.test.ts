@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { trustedProxyCheck } from "./trustedProxyCheck";
+import { trustedProxyCheck } from "@ValenceServer/web/trustedProxyCheck";
 
 describe("trustedProxyCheck", () => {
   const isTrusted = trustedProxyCheck(["127.0.0.0/8", "::1", "172.16.0.0/12", "fc00::/7"]);

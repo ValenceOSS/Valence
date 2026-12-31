@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ChangelogPicture } from "./ChangelogPicture";
+import { ChangelogPicture } from "@ValenceLanding/components/ChangelogPage/components/ChangelogPicture/ChangelogPicture";
 
 const PICTURE = { src: "/changelog/music.png", alt: "An album page" };
 

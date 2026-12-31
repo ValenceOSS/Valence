@@ -1,6 +1,6 @@
-import { includesTitle } from "./includesTitle";
-import type { BookAboutFound } from "./BookAboutFound";
-import type { BookDetailsAsk } from "./BookDetailsAsk";
+import { includesTitle } from "@ValenceServer/books/about/includesTitle";
+import type { BookAboutFound } from "@ValenceServer/books/about/BookAboutFound";
+import type { BookDetailsAsk } from "@ValenceServer/books/about/BookDetailsAsk";
 
 type BookDetailsSources = {
   audible: (ask: BookDetailsAsk) => Promise<BookAboutFound | null>;

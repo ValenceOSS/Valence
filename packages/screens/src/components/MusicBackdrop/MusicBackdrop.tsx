@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { BackdropLook, MusicBackdropProps } from "./MusicBackdrop.types";
+import type {
+  BackdropLook,
+  MusicBackdropProps,
+} from "@ValenceScreens/components/MusicBackdrop/MusicBackdrop.types";
 
 const LOOKS: Readonly<Record<BackdropLook, string>> = {
   sharp: "object-[center_25%]",

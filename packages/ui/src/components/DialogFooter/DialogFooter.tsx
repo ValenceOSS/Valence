@@ -1,6 +1,6 @@
 import { Button } from "@ValenceUI/Button";
 import { cn } from "@ValenceUI/cn";
-import type { DialogFooterProps } from "./DialogFooter.types";
+import type { DialogFooterProps } from "@ValenceUI/DialogFooter.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { usePreferredCopy } from "./usePreferredCopy";
+import { usePreferredCopy } from "@ValenceClient/linking/usePreferredCopy";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

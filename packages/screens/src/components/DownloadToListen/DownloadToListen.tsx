@@ -14,7 +14,7 @@ import { waysToKeepMusic } from "@ValenceClient/downloads/waysToKeepMusic";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import type { AudioQuality } from "@ValenceContracts/schemas/Music";
-import type { DownloadToListenProps } from "./DownloadToListen.types";
+import type { DownloadToListenProps } from "@ValenceScreens/components/DownloadToListen/DownloadToListen.types";
 import { t } from "@ValenceI18n/t";
 
 /**

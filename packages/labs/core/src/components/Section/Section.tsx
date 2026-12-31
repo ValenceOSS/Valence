@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
-import type { SectionProps } from "./Section.types";
+import type { SectionProps } from "@ValenceLabs/core/components/Section/Section.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** A part of a page with a heading, laid flat on the page with no box of its own, so it's never a card and can't end up as a card inside one. */

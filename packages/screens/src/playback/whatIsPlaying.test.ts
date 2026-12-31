@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whatIsPlaying } from "./whatIsPlaying";
+import { whatIsPlaying } from "@ValenceScreens/playback/whatIsPlaying";
 
 describe("what is playing", () => {
   it("is the film where nothing says otherwise", () => {

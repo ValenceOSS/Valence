@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { popOutWithCaptions, currentLines } from "./popOutWithCaptions";
+import { popOutWithCaptions, currentLines } from "@ValenceScreens/playback/popOutWithCaptions";
 
 /**
  * A video with the cues a browser would say are showing.

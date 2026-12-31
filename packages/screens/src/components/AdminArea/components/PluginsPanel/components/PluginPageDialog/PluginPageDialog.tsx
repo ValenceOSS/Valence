@@ -4,7 +4,7 @@ import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFo
 import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { PluginSurfaceView } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView";
-import type { PluginPageDialogProps } from "./PluginPageDialog.types";
+import type { PluginPageDialogProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginPageDialog/PluginPageDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

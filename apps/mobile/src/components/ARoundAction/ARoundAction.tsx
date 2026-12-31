@@ -4,7 +4,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ARoundActionProps } from "./ARoundAction.types";
+import type { ARoundActionProps } from "@ValenceMobile/components/ARoundAction/ARoundAction.types";
 
 const ROUND = 54;
 

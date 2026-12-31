@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { searchMusicCatalogue } from "@ValenceServer/requests/musicBrainz/searchMusicCatalogue";
-import { createAlbumCorrections } from "./createAlbumCorrections";
-import { findAppleAlbumCoverUrl } from "./findAppleAlbumCoverUrl";
-import type { AlbumCorrectingStore } from "./AlbumCorrectingStore";
-import type { MusicWeb } from "./createMusicWeb";
+import { createAlbumCorrections } from "@ValenceServer/music/web/createAlbumCorrections";
+import { findAppleAlbumCoverUrl } from "@ValenceServer/music/web/findAppleAlbumCoverUrl";
+import type { AlbumCorrectingStore } from "@ValenceServer/music/web/AlbumCorrectingStore";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
-vi.mock("./findAppleAlbumCoverUrl", () => ({ findAppleAlbumCoverUrl: vi.fn() }));
+vi.mock("@ValenceServer/music/web/findAppleAlbumCoverUrl", () => ({
+  findAppleAlbumCoverUrl: vi.fn(),
+}));
 vi.mock("@ValenceServer/requests/musicBrainz/searchMusicCatalogue", () => ({
   searchMusicCatalogue: vi.fn(),
 }));

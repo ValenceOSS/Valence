@@ -2,7 +2,7 @@ import { readRefusal } from "@ValenceClient/admin/readRefusal";
 import { ViewerProfileSchema } from "@ValenceContracts/schemas/ViewerProfile";
 import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { t } from "@ValenceI18n/t";
-import { profilesAddress } from "./profilesAddress";
+import { profilesAddress } from "@ValenceClient/profiles/profilesAddress";
 
 /**
  * Adds a profile to an account and answers with the profile the server made, so a caller can go on

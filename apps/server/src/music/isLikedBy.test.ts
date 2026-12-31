@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { favourite, mediaItem } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { isLikedBy } from "./isLikedBy";
+import { isLikedBy } from "@ValenceServer/music/isLikedBy";
 
 const STARTING_POSTGRES_MS = 60_000;
 

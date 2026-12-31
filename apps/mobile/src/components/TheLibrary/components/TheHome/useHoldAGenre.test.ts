@@ -4,7 +4,7 @@ import { useServerHas } from "@ValenceClient/about/useServerHas";
 import { useHomePreferences } from "@ValenceClient/home/useHomePreferences";
 import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
 import { showActionSheet } from "@ValenceMobile/platform/showActionSheet";
-import { useHoldAGenre } from "./useHoldAGenre";
+import { useHoldAGenre } from "@ValenceMobile/components/TheLibrary/components/TheHome/useHoldAGenre";
 
 type Change = ReturnType<typeof useHomePreferences>["change"];
 

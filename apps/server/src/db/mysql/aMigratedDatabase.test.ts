@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "./aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/mysql/aMigratedDatabase";
 import { serverSetting } from "@ValenceServer/db/mysql/Schema";
 
 const MIGRATING_MS = 60_000;

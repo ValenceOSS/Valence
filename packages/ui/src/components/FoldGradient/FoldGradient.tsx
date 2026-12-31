@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useReducedMotionConfig } from "motion/react";
-import { useFadingStops } from "./useFadingStops";
+import { useFadingStops } from "@ValenceUI/useFadingStops";
 import { ShaderMount } from "@paper-design/shaders-react";
 import { canDrawShaders } from "@ValenceUI/canDrawShaders";
 import { cn } from "@ValenceUI/cn";
@@ -9,8 +9,8 @@ import {
   DEFAULT_FOLD_GRADIENT_COLORS,
   DEFAULT_FOLD_GRADIENT_SHADOW,
   fragmentShader,
-} from "./foldGradientShader";
-import type { FoldGradientProps } from "./FoldGradient.types";
+} from "@ValenceUI/foldGradientShader";
+import type { FoldGradientProps } from "@ValenceUI/FoldGradient.types";
 
 const FADE_MS = 700;
 

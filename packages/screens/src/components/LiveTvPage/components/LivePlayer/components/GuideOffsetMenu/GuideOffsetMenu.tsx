@@ -11,7 +11,7 @@ import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 import { saveGuideOffset } from "@ValenceClient/live/saveGuideOffset";
 import { LIVE_GUIDE_OFFSET_SCOPES } from "@ValenceContracts/schemas/LiveGuideOffset";
 import type { LiveGuideOffsetScope } from "@ValenceContracts/schemas/LiveGuideOffset";
-import type { GuideOffsetMenuProps } from "./GuideOffsetMenu.types";
+import type { GuideOffsetMenuProps } from "@ValenceScreens/components/LiveTvPage/components/LivePlayer/components/GuideOffsetMenu/GuideOffsetMenu.types";
 import { t } from "@ValenceI18n/t";
 
 const STEPS = [-60, -30, 30, 60] as const;

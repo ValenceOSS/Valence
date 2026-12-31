@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rankOfReleaseGroup } from "./rankOfReleaseGroup";
+import { rankOfReleaseGroup } from "@ValenceServer/requests/musicBrainz/rankOfReleaseGroup";
 
 describe("rankOfReleaseGroup", () => {
   it("puts an album first, then an EP or single, then anything else, then compilations", () => {

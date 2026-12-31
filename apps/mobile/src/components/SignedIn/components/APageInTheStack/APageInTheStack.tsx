@@ -31,7 +31,7 @@ import { TheNotifications } from "@ValenceMobile/components/TheNotifications/The
 import { TheVideoRemote } from "@ValenceMobile/components/TheVideoRemote/TheVideoRemote";
 import { TheRequests } from "@ValenceMobile/components/TheRequests/TheRequests";
 import type { ReactNode } from "react";
-import type { APageInTheStackProps } from "./APageInTheStack.types";
+import type { APageInTheStackProps } from "@ValenceMobile/components/SignedIn/components/APageInTheStack/APageInTheStack.types";
 
 /**
  * Draws what a page of the stack shows, wired to the ways out of it.

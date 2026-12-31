@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { covers, reachOf } from "./shareReach";
+import { covers, reachOf } from "@ValenceServer/sharing/shareReach";
 
 const FILM = "9c858901-8a57-4791-81fe-4c455b099bc9";
 const SESSION = "5d3e2c1b-0a9f-4e8d-9c7b-6a5f4e3d2c1b";

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { zipSync } from "fflate";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { openEpub } from "./openEpub";
+import { openEpub } from "@ValenceServer/books/openEpub";
 
 const say = (text: string): Uint8Array => new TextEncoder().encode(text);
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { scrollingParent } from "./scrollingParent";
+import { scrollingParent } from "@ValenceLabs/core/functions/scrollingParent";
 
 describe("scrollingParent", () => {
   afterEach(() => {

@@ -5,8 +5,8 @@ import {
   describeChannels,
   readLanguage,
   selectAudioStream,
-} from "./describeTrack";
-import type { AudioTrackFacts } from "./describeTrack";
+} from "@ValenceCore/functions/describeTrack";
+import type { AudioTrackFacts } from "@ValenceCore/functions/describeTrack";
 
 const track = (overrides: Partial<AudioTrackFacts> = {}): AudioTrackFacts => ({
   index: 1,

@@ -7,7 +7,7 @@ import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
 import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
 import { useServerHas } from "@ValenceClient/about/useServerHas";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { TheSeasonalRows } from "./TheSeasonalRows";
+import { TheSeasonalRows } from "@ValenceMobile/components/TheAccount/components/TheSeasonalRows/TheSeasonalRows";
 
 const change = jest.fn<Promise<boolean>, Parameters<ReturnType<typeof useProfileChange>>>();
 

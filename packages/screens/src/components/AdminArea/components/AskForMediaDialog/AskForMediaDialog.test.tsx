@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { AskForMediaDialog } from "./AskForMediaDialog";
+import { AskForMediaDialog } from "@ValenceScreens/components/AdminArea/components/AskForMediaDialog/AskForMediaDialog";
 import type * as Admin from "@ValenceClient/admin/fetchAdmin";
 import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";
 import type * as Askable from "@ValenceClient/requests/fetchAskable";

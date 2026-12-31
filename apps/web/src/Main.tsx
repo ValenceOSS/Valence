@@ -20,7 +20,7 @@ import { t } from "@ValenceI18n/t";
 import { answerOtherTabs } from "@ValenceClient/profiles/answerOtherTabs";
 import { settleThisLaunch } from "@ValenceClient/profiles/settleThisLaunch";
 import { loadWords } from "virtual:valence-words";
-import "./styles/main.css";
+import "@ValenceWeb/styles/main.css";
 
 installBrowserPlatform();
 import.meta.hot?.on("valence:words", takeNewWords);

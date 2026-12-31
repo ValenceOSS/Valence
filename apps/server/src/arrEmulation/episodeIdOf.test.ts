@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { episodeIdOf } from "./episodeIdOf";
+import { episodeIdOf } from "@ValenceServer/arrEmulation/episodeIdOf";
 
 describe("episodeIdOf", () => {
   it("gives every episode of a series a number of its own", () => {

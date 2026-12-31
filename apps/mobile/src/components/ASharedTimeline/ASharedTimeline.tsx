@@ -2,7 +2,7 @@ import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { SIDE_PANEL } from "@ValenceMobile/components/ASidePanel/SIDE_PANEL";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { ASharedTimelineProps } from "./ASharedTimeline.types";
+import type { ASharedTimelineProps } from "@ValenceMobile/components/ASharedTimeline/ASharedTimeline.types";
 
 const FACE = 22;
 

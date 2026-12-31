@@ -1,5 +1,5 @@
-import { PLURAL_FORM } from "./PLURAL_FORM";
-import type { Words } from "./Words";
+import { PLURAL_FORM } from "@ValenceI18n/PLURAL_FORM";
+import type { Words } from "@ValenceI18n/Words";
 
 /**
  * Finds what is wrong with the English strings and their notes for translators: keys out of order,

@@ -4,7 +4,7 @@ import { DialogContent } from "@ValenceLabs/core/components/DialogContent/Dialog
 import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
 import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHeader";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
-import type { AlertDialogProps } from "./AlertDialog.types";
+import type { AlertDialogProps } from "@ValenceLabs/core/components/AlertDialog/AlertDialog.types";
 import "@ValenceLabs/core/components/Dialog/dialog.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { dialogBackdropStyles } from "@ValenceLabs/core/components/Dialog/dialogBackdropStyles";

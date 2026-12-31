@@ -1,5 +1,5 @@
 import { render, userEvent } from "@testing-library/react-native";
-import { ArrangementRow } from "./ArrangementRow";
+import { ArrangementRow } from "@ValenceTv/screens/Catalogue/components/ArrangementRow/ArrangementRow";
 
 describe("ArrangementRow", () => {
   it("is told the order pressed, keeping what is left out as it was", async () => {

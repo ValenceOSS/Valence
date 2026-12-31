@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { followTheUpdates } from "./followTheUpdates";
-import type { FollowedUpdates } from "./followTheUpdates";
+import { followTheUpdates } from "@ValenceDesktop/main/followTheUpdates";
+import type { FollowedUpdates } from "@ValenceDesktop/main/followTheUpdates";
 import type { UpdateCheckResult } from "electron-updater";
 import type { DesktopUpdate } from "@ValenceContracts/schemas/DesktopUpdate";
 

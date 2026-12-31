@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { fetchEditorsShelves } from "./fetchEditorsShelves";
+import { fetchEditorsShelves } from "@ValenceClient/music/fetchEditorsShelves";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };
 

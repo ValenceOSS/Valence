@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { scrollMarginIn } from "./scrollMarginIn";
+import { scrollMarginIn } from "@ValenceLabs/core/functions/scrollMarginIn";
 
 afterEach(() => {
   vi.restoreAllMocks();

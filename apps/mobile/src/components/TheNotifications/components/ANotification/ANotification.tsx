@@ -27,7 +27,7 @@ import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { whatANotificationIsAbout } from "@ValenceClient/notifications/whatANotificationIsAbout";
 import type { NotificationSubject } from "@ValenceClient/notifications/whatANotificationIsAbout";
-import type { ANotificationProps } from "./ANotification.types";
+import type { ANotificationProps } from "@ValenceMobile/components/TheNotifications/components/ANotification/ANotification.types";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 
 const PICTURE = 46;

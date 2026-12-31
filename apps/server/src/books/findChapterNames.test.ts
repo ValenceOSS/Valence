@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { findChapterNames } from "./findChapterNames";
+import { findChapterNames } from "@ValenceServer/books/findChapterNames";
 
 const ID = "11111111-2222-4333-8444-555555555555";
 

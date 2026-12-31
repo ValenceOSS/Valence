@@ -2,7 +2,7 @@ import { Button } from "@ValenceUI/Button";
 import { ProgressBar } from "@ValenceUI/ProgressBar";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
-import type { RunProgressProps } from "./RunProgress.types";
+import type { RunProgressProps } from "@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress.types";
 
 /**
  * How far an import's dry run or the import itself has got: the phase it is in, a bar for how much

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BarChart } from "./BarChart";
+import { BarChart } from "@ValenceLabs/graphs/components/BarChart/BarChart";
 
 const data = [
   { label: "Mon", value: 3 },

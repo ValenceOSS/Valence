@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { systemOf } from "./systemOf";
+import { systemOf } from "@ValenceCore/functions/systemOf";
 
 describe("systemOf", () => {
   it("names an iPhone and an iPad by name, though both claim to be like a Mac", () => {

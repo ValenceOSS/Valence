@@ -16,7 +16,7 @@ import { SettingGroup } from "@ValenceTv/components/SettingGroup/SettingGroup";
 import { SettingRow } from "@ValenceTv/components/SettingRow/SettingRow";
 import { AccountPane } from "@ValenceTv/screens/Account/components/AccountPane/AccountPane";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { HomeChoicesPageProps } from "./HomeChoicesPage.types";
+import type { HomeChoicesPageProps } from "@ValenceTv/screens/Account/components/HomeChoicesPage/HomeChoicesPage.types";
 import { t } from "@ValenceI18n/t";
 import { libraryGlyphOf } from "@ValenceNative/library/libraryGlyphOf";
 

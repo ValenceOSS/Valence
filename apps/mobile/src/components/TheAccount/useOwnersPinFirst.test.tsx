@@ -8,7 +8,7 @@ import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { typeOnThePad } from "@ValenceMobile/testing/typeOnThePad";
 import { t } from "@ValenceI18n/t";
-import { useOwnersPinFirst } from "./useOwnersPinFirst";
+import { useOwnersPinFirst } from "@ValenceMobile/components/TheAccount/useOwnersPinFirst";
 
 jest.mock("@ValenceClient/profiles/changeProfiles", () => ({ changeProfiles: jest.fn() }));
 

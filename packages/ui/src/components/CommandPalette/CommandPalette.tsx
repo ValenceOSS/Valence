@@ -4,7 +4,7 @@ import { Dialog } from "@ValenceUI/Dialog";
 import { Icon } from "@ValenceUI/Icon";
 import { Kbd } from "@ValenceUI/Kbd";
 import { cn } from "@ValenceUI/cn";
-import type { CommandPaletteProps } from "./CommandPalette.types";
+import type { CommandPaletteProps } from "@ValenceUI/CommandPalette.types";
 import { t } from "@ValenceI18n/t";
 
 /**

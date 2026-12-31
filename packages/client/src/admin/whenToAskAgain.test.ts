@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Reencode, ReencodeState } from "@ValenceContracts/schemas/Reencode";
-import { ENCODING_EVERY_MS, whenToAskAgain } from "./whenToAskAgain";
+import { ENCODING_EVERY_MS, whenToAskAgain } from "@ValenceClient/admin/whenToAskAgain";
 
 const at = (state: ReencodeState): Reencode => ({
   id: "reencode-1",

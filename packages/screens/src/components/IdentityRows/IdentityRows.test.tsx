@@ -9,7 +9,7 @@ import { colourName } from "@ValenceClient/profiles/colourName";
 import { NAME_MAX } from "@ValenceContracts/schemas/ViewerProfile";
 import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
 import type { KeptFaceEditorProps } from "@ValenceScreens/components/KeptFaceEditor/KeptFaceEditor.types";
-import { IdentityRows } from "./IdentityRows";
+import { IdentityRows } from "@ValenceScreens/components/IdentityRows/IdentityRows";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

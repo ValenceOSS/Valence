@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readChapterNumberFromPath } from "./readChapterNumberFromPath";
+import { readChapterNumberFromPath } from "@ValenceServer/books/readChapterNumberFromPath";
 
 describe("readChapterNumberFromPath", () => {
   it("reads a volume out of a real filename, past the year it also carries", () => {

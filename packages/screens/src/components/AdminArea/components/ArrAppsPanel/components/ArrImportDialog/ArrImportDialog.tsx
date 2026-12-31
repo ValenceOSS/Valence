@@ -4,7 +4,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { ArrImportStep } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep";
-import type { ArrImportDialogProps } from "./ArrImportDialog.types";
+import type { ArrImportDialogProps } from "@ValenceScreens/components/AdminArea/components/ArrAppsPanel/components/ArrImportDialog/ArrImportDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

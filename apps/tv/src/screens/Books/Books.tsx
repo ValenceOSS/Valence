@@ -14,7 +14,7 @@ import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { useHandOff } from "@ValenceTv/navigation/useHandOff";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { Book } from "@ValenceContracts/schemas/Book";
-import type { BooksProps } from "./Books.types";
+import type { BooksProps } from "@ValenceTv/screens/Books/Books.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";

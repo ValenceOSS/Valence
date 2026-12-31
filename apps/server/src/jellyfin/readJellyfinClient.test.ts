@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readJellyfinClient } from "./readJellyfinClient";
+import { readJellyfinClient } from "@ValenceServer/jellyfin/readJellyfinClient";
 
 describe("readJellyfinClient", () => {
   it("reads the app, its device and its token from the authorization header", () => {

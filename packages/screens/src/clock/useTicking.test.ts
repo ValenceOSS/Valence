@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useTicking } from "./useTicking";
+import { useTicking } from "@ValenceScreens/clock/useTicking";
 
 beforeEach(() => {
   vi.useFakeTimers();

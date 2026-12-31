@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { DurationMenus } from "./DurationMenus";
+import { DurationMenus } from "@ValenceScreens/components/ScreenTimeIsUp/components/DurationMenus/DurationMenus";
 
 const draw = (minutes: number) => {
   const onChange = vi.fn();

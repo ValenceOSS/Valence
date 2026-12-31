@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import type { DotFieldProps } from "./DotField.types";
+import type { DotFieldProps } from "@ValenceTv/components/DotField/DotField.types";
 
 const PITCH = 6;
 

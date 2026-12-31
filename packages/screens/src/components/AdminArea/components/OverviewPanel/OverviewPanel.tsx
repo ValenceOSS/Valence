@@ -39,8 +39,8 @@ import { LoadChart } from "@ValenceScreens/components/AdminArea/components/Overv
 import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
 import { describeQueueKind } from "@ValenceScreens/components/AdminArea/describeQueueKind";
 import type { LoadRange } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadRangeToggle/LoadRangeToggle.types";
-import type { OverviewPanelProps } from "./OverviewPanel.types";
-import type { OverviewReading } from "./OverviewReading.types";
+import type { OverviewPanelProps } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/OverviewPanel.types";
+import type { OverviewReading } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/OverviewReading.types";
 import { describeJobStatus } from "@ValenceScreens/status/describeJobStatus";
 import { useTicking } from "@ValenceScreens/clock/useTicking";
 import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";

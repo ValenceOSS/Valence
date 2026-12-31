@@ -9,7 +9,7 @@ import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ChoicePanelProps } from "./ChoicePanel.types";
+import type { ChoicePanelProps } from "@ValenceTv/components/ChoicePanel/ChoicePanel.types";
 import { LinearGradient } from "expo-linear-gradient";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";

@@ -6,7 +6,7 @@ import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayI
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import { handBackToThePhone } from "@ValenceClient/phone/handBackToThePhone";
 import { signedInOnThisPage } from "@ValenceScreens/phone/signedInOnThisPage";
-import type { PhoneSignInProps } from "./PhoneSignIn.types";
+import type { PhoneSignInProps } from "@ValenceScreens/components/PhoneSignIn/PhoneSignIn.types";
 import { t } from "@ValenceI18n/t";
 
 type Standing = "asking" | "handing" | "handed" | "failed";

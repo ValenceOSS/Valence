@@ -8,8 +8,8 @@ import Animated, {
 } from "react-native-reanimated";
 import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import { APinBox } from "./components/APinBox/APinBox";
-import type { APinBoxesProps } from "./APinBoxes.types";
+import { APinBox } from "@ValenceMobile/components/APinEntry/components/APinBoxes/components/APinBox/APinBox";
+import type { APinBoxesProps } from "@ValenceMobile/components/APinEntry/components/APinBoxes/APinBoxes.types";
 
 const SHAKES_BY = [-12, 10, -8, 6, -3, 0] as const;
 

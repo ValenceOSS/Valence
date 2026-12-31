@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { removeProfile } from "@ValenceClient/profiles/fetchProfiles";
 import { t } from "@ValenceI18n/t";
-import type { ForgetProfileButtonProps } from "./ForgetProfileButton.types";
+import type { ForgetProfileButtonProps } from "@ValenceScreens/components/ForgetProfileButton/ForgetProfileButton.types";
 
 /**
  * Takes somebody back off the account while it is being set up, from the end of their row, so a

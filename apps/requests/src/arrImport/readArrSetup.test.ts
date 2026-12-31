@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createArrCaller } from "@ValenceRequests/arrApps/createArrCaller";
 import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
 import { arrFixture } from "@ValenceRequests/arrImport/testing/arrFixture";
-import { readArrSetup } from "./readArrSetup";
+import { readArrSetup } from "@ValenceRequests/arrImport/readArrSetup";
 
 const SOURCE = {
   kind: "radarr" as const,

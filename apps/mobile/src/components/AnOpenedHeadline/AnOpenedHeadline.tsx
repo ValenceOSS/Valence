@@ -3,7 +3,7 @@ import { ABadge } from "@ValenceMobile/components/ABadge/ABadge";
 import { AnAgeRating } from "@ValenceMobile/components/TheBadges/components/AnAgeRating/AnAgeRating";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AnOpenedHeadlineProps } from "./AnOpenedHeadline.types";
+import type { AnOpenedHeadlineProps } from "@ValenceMobile/components/AnOpenedHeadline/AnOpenedHeadline.types";
 
 const styles = StyleSheet.create({
   row: {

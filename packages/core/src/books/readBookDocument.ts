@@ -1,4 +1,4 @@
-import type { BookNode } from "./readBookDocument.types";
+import type { BookNode } from "@ValenceCore/books/readBookDocument.types";
 
 const EMPTY_TAGS: ReadonlySet<string> = new Set(["br", "hr", "img"]);
 

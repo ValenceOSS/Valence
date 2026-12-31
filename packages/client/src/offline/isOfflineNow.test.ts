@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { chooseOffline } from "@ValenceClient/offline/chosenOffline";
-import { isOfflineNow } from "./isOfflineNow";
+import { isOfflineNow } from "@ValenceClient/offline/isOfflineNow";
 
 const unreachable = { isReachable: () => false, whenChanged: () => () => {} };
 

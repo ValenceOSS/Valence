@@ -16,7 +16,7 @@ import { useFileAddress } from "@ValenceScreens/pictures/useFileAddress";
 import { isUnframed } from "@ValenceCore/pictures/isUnframed";
 import { readPickedPicture } from "@ValenceScreens/pictures/readPickedPicture";
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
-import type { FramePictureDialogProps } from "./FramePictureDialog.types";
+import type { FramePictureDialogProps } from "@ValenceScreens/components/FramePictureDialog/FramePictureDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const UNFRAMED: PhotoFrame = { zoom: 1, x: 0, y: 0 };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { histogramWindow } from "./histogramWindow";
+import { histogramWindow } from "@ValenceServer/logging/histogramWindow";
 
 const NOW = 10_000_000;
 

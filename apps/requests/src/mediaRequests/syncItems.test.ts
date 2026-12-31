@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
-import { syncItems } from "./syncItems";
+import { syncItems } from "@ValenceRequests/mediaRequests/syncItems";
 
 const SERIES = aMediaRequest({ kind: "series", title: "Severance", seasons: null });
 

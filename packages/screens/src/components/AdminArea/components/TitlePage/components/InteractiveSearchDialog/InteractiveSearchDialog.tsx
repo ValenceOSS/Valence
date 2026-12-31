@@ -6,7 +6,7 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { RequestReleasesTab } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/RequestReleasesTab";
 import { MagnetForm } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/MagnetForm/MagnetForm";
 import { nameSearchScope } from "@ValenceClient/requests/nameSearchScope";
-import type { InteractiveSearchDialogProps } from "./InteractiveSearchDialog.types";
+import type { InteractiveSearchDialogProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/InteractiveSearchDialog/InteractiveSearchDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

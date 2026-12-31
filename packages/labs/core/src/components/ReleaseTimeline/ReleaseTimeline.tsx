@@ -8,13 +8,16 @@ import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGrou
 import { TimelineBar } from "@ValenceLabs/core/components/ReleaseTimeline/components/TimelineBar/TimelineBar";
 import { TimelineShowCell } from "@ValenceLabs/core/components/ReleaseTimeline/components/TimelineShowCell/TimelineShowCell";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import { dayPartsOf } from "./dayPartsOf";
-import { dateOfDay } from "./dateOfDay";
-import { dayOfDate } from "./dayOfDate";
-import { daysBetween } from "./daysBetween";
-import { rowsInView } from "./rowsInView";
-import { TIMELINE_SIZES } from "./TIMELINE_SIZES";
-import type { ReleaseTimelineProps, TimelineScale } from "./ReleaseTimeline.types";
+import { dayPartsOf } from "@ValenceLabs/core/components/ReleaseTimeline/dayPartsOf";
+import { dateOfDay } from "@ValenceLabs/core/components/ReleaseTimeline/dateOfDay";
+import { dayOfDate } from "@ValenceLabs/core/components/ReleaseTimeline/dayOfDate";
+import { daysBetween } from "@ValenceLabs/core/components/ReleaseTimeline/daysBetween";
+import { rowsInView } from "@ValenceLabs/core/components/ReleaseTimeline/rowsInView";
+import { TIMELINE_SIZES } from "@ValenceLabs/core/components/ReleaseTimeline/TIMELINE_SIZES";
+import type {
+  ReleaseTimelineProps,
+  TimelineScale,
+} from "@ValenceLabs/core/components/ReleaseTimeline/ReleaseTimeline.types";
 
 /**
  * What comes out when, as a timeline: the shows down the side, held in place as the days scroll

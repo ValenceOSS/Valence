@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { random } from "./random";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/mysql/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { random } from "@ValenceDatabase/mysql/random";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 let db: AnyDatabase;
 

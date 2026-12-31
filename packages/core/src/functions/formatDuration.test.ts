@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDuration } from "./formatDuration";
+import { formatDuration } from "@ValenceCore/functions/formatDuration";
 
 describe("formatDuration", () => {
   it("formats a duration under a minute", () => {

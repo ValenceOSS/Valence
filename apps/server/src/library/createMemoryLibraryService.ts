@@ -4,7 +4,7 @@ import { holdsWords } from "@ValenceCore/functions/holdsWords";
 import { mayBecomeKind } from "@ValenceContracts/functions/mayBecomeKind";
 import { searchRankOf } from "@ValenceCore/functions/searchRankOf";
 import { randomUUID } from "node:crypto";
-import { groupIntoShows, buildShowDetail } from "./groupIntoShows";
+import { groupIntoShows, buildShowDetail } from "@ValenceServer/library/groupIntoShows";
 import { audioTracksWanted } from "@ValenceServer/library/audioTracksWanted";
 import { audioFacetsOf } from "@ValenceServer/library/audioFacetsOf";
 import type {
@@ -13,10 +13,14 @@ import type {
   MediaSummary,
   PreviewMoment,
 } from "@ValenceContracts/schemas/Library";
-import type { LibraryService, ListItemsOptions, PreviewMomentOutcome } from "./LibraryService";
+import type {
+  LibraryService,
+  ListItemsOptions,
+  PreviewMomentOutcome,
+} from "@ValenceServer/library/LibraryService";
 import type { Person } from "@ValenceContracts/schemas/Person";
 import type { LeftOut } from "@ValenceContracts/schemas/LeftOut";
-import { isUnderAny } from "./isUnderAny";
+import { isUnderAny } from "@ValenceServer/library/isUnderAny";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import { isKeptOnHome } from "@ValenceServer/home/isKeptOnHome";
 import { LIBRARY_PARTS_BY_KIND } from "@ValenceContracts/schemas/LibraryPart";

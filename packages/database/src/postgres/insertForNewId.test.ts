@@ -2,8 +2,8 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { integer, pgTable, text } from "drizzle-orm/pg-core";
 import { beforeAll, describe, expect, it } from "vitest";
-import { insertForNewId } from "./insertForNewId";
-import type { AnyDatabase } from "./AnyDatabase";
+import { insertForNewId } from "@ValenceDatabase/postgres/insertForNewId";
+import type { AnyDatabase } from "@ValenceDatabase/postgres/AnyDatabase";
 
 const NUMBERED = pgTable("numbered", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),

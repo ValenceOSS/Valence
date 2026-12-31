@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MusicAlbum, MusicTrack } from "@ValenceContracts/schemas/Music";
-import { trackRowsOf } from "./trackRowsOf";
+import { trackRowsOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/trackRowsOf";
 
 const ALBUM: MusicAlbum = {
   id: "6b1f0000-0000-4000-8000-000000000001",

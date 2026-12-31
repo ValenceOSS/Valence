@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateOf } from "./dateOf";
+import { dateOf } from "@ValenceServer/imports/dateOf";
 
 describe("dateOf", () => {
   it("reads ISO text and epoch seconds", () => {

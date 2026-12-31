@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { usePinnedJobRuns } from "./usePinnedJobRuns";
+import { usePinnedJobRuns } from "@ValenceScreens/admin/usePinnedJobRuns";
 
 afterEach(() => {
   window.localStorage.clear();

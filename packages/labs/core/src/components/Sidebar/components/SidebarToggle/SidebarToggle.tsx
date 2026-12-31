@@ -1,4 +1,4 @@
-import { sideToggleStyles } from "./sideToggleStyles";
+import { sideToggleStyles } from "@ValenceLabs/core/components/Sidebar/components/SidebarToggle/sideToggleStyles";
 import { PanelLeft, PanelLeftClose, PanelLeftOpen } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 

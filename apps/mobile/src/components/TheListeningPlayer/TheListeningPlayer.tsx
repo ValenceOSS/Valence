@@ -41,7 +41,7 @@ import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { drawsNatively } from "@ValenceMobile/platform/drawsNatively";
 import type { ListeningPanel } from "@ValenceClient/books/listeningChoices";
-import type { TheListeningPlayerProps } from "./TheListeningPlayer.types";
+import type { TheListeningPlayerProps } from "@ValenceMobile/components/TheListeningPlayer/TheListeningPlayer.types";
 import { t } from "@ValenceI18n/t";
 
 const TITLE_ROOM = 90;

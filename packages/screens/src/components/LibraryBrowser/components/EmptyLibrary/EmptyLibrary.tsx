@@ -1,6 +1,6 @@
 import { FolderOpen as FolderOpenIcon, Search as SearchIcon } from "@keyline-icons/react";
 import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
-import type { EmptyLibraryProps } from "./EmptyLibrary.types";
+import type { EmptyLibraryProps } from "@ValenceScreens/components/LibraryBrowser/components/EmptyLibrary/EmptyLibrary.types";
 import { t } from "@ValenceI18n/t";
 
 /**

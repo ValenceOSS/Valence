@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { followTheDownloads } from "./followTheDownloads";
-import type { FollowedDownload } from "./DownloadService";
+import { followTheDownloads } from "@ValenceServer/downloads/followTheDownloads";
+import type { FollowedDownload } from "@ValenceServer/downloads/DownloadService";
 
 const A_CHANGE: FollowedDownload = {
   profileId: "a-profile",

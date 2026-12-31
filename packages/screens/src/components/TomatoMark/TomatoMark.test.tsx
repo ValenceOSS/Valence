@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { TomatoMark } from "./TomatoMark";
+import { TomatoMark } from "@ValenceScreens/components/TomatoMark/TomatoMark";
 
 describe("TomatoMark", () => {
   it("shows a tomato for a score of 60% or more", () => {

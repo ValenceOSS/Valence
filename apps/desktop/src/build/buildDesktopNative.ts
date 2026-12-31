@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { planNativeBuild } from "./planNativeBuild";
+import { planNativeBuild } from "@ValenceDesktop/build/planNativeBuild";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 

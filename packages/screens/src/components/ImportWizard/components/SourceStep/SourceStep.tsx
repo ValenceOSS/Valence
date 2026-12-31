@@ -8,7 +8,7 @@ import { MediaImportKindSchema } from "@ValenceContracts/schemas/MediaImport";
 import type { MediaImportKind } from "@ValenceContracts/schemas/MediaImport";
 import { t } from "@ValenceI18n/t";
 import { PanelCard } from "@ValenceUI/PanelCard";
-import type { SourceStepProps } from "./SourceStep.types";
+import type { SourceStepProps } from "@ValenceScreens/components/ImportWizard/components/SourceStep/SourceStep.types";
 
 /**
  * The words that help somebody find what each kind of server asks for.

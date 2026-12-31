@@ -4,7 +4,7 @@ import type {
   CredentialRecord,
   InstalledRecord,
   PluginStore,
-} from "./PluginStore";
+} from "@ValenceServer/plugins/store/PluginStore";
 
 /**
  * Plugins held in memory, for tests and for a server built without a database: the same rules as

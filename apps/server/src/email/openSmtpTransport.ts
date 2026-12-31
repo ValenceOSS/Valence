@@ -1,6 +1,6 @@
 import { createTransport } from "nodemailer";
-import type { SmtpServer } from "./EmailConnection";
-import type { MailTransport } from "./MailTransport";
+import type { SmtpServer } from "@ValenceServer/email/EmailConnection";
+import type { MailTransport } from "@ValenceServer/email/MailTransport";
 
 const CONNECTION_TIMEOUT_MS = 10_000;
 

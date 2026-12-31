@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { recordReport } from "@ValenceMetrics/reports/recordReport";
 import { aMigratedDatabase } from "@ValenceMetrics/testing/aMigratedDatabase";
 import { aReport } from "@ValenceMetrics/testing/aReport";
-import { readInstallSummaries } from "./readInstallSummaries";
+import { readInstallSummaries } from "@ValenceMetrics/stats/readInstallSummaries";
 
 describe("readInstallSummaries", () => {
   it("reads only the installs that reported since the given moment", async () => {

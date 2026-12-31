@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readPodcastFeed } from "./readPodcastFeed";
+import { readPodcastFeed } from "@ValenceServer/podcasts/readPodcastFeed";
 
 const FEED_URL = "https://example.test/feed.xml";
 

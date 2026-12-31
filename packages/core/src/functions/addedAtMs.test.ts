@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addedAtMs } from "./addedAtMs";
+import { addedAtMs } from "@ValenceCore/functions/addedAtMs";
 
 describe("addedAtMs", () => {
   it("reads a timestamp the server wrote", () => {

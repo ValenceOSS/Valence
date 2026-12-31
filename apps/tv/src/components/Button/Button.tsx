@@ -3,7 +3,11 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ButtonProps, ButtonSize, ButtonVariant } from "./Button.types";
+import type {
+  ButtonProps,
+  ButtonSize,
+  ButtonVariant,
+} from "@ValenceTv/components/Button/Button.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 type Look = {

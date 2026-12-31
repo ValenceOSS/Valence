@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seededShuffle } from "./seededShuffle";
+import { seededShuffle } from "@ValenceServer/music/mixes/seededShuffle";
 
 const NUMBERS = Array.from({ length: 40 }, (_, at) => at);
 

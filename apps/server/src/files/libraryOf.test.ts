@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aLibraryAt } from "./aLibraryAt";
-import { libraryOf } from "./libraryOf";
+import { aLibraryAt } from "@ValenceServer/files/aLibraryAt";
+import { libraryOf } from "@ValenceServer/files/libraryOf";
 
 const MEDIA = aLibraryAt("/media", "media");
 const ANIME = aLibraryAt("/media/anime", "anime");

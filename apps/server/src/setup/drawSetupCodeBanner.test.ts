@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawSetupCodeBanner } from "./drawSetupCodeBanner";
+import { drawSetupCodeBanner } from "@ValenceServer/setup/drawSetupCodeBanner";
 
 describe("drawSetupCodeBanner", () => {
   it("sets the code on a line of its own, between two rules", () => {

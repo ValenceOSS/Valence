@@ -1,8 +1,12 @@
 import { reduced } from "@ValenceLabs/core/animations/reduced";
-import { compileShader } from "./compileShader";
-import { moodOrbShader } from "./moodOrbShader";
-import type { OrbGl, OrbPainting, Orbs } from "./MoodBackground.types";
-import { packedOrbs } from "./packedOrbs";
+import { compileShader } from "@ValenceLabs/core/components/MoodBackground/compileShader";
+import { moodOrbShader } from "@ValenceLabs/core/components/MoodBackground/moodOrbShader";
+import type {
+  OrbGl,
+  OrbPainting,
+  Orbs,
+} from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
+import { packedOrbs } from "@ValenceLabs/core/components/MoodBackground/packedOrbs";
 
 const ORB_REACH = 0.24;
 const FOLLOWS_WITHIN_MS = 240;

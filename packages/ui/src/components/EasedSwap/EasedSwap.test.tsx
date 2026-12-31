@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { EasedSwap } from "./EasedSwap";
+import { EasedSwap } from "@ValenceUI/EasedSwap";
 
 describe("EasedSwap", () => {
   it("shows what it holds, and lets what it swaps out go out of reach", async () => {

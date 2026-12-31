@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CopyableAddress } from "./CopyableAddress";
+import { CopyableAddress } from "@ValenceScreens/components/CopyableAddress/CopyableAddress";
 
 describe("CopyableAddress", () => {
   it("shows an address and copies it exactly", async () => {

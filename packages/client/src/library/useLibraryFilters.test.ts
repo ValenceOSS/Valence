@@ -1,7 +1,7 @@
 import { act, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useLibraryFilters } from "./useLibraryFilters";
+import { useLibraryFilters } from "@ValenceClient/library/useLibraryFilters";
 import type { LibraryFacets } from "@ValenceContracts/schemas/Library";
 
 const fetchFacets = vi.fn<() => Promise<LibraryFacets>>();

@@ -1,5 +1,5 @@
 import { escapeHtml } from "@ValenceServer/text/escapeHtml";
-import type { NoticeMarkup } from "./noticeBodyOf";
+import type { NoticeMarkup } from "@ValenceServer/webhooks/noticeBodyOf";
 
 const pushoverMarkup: NoticeMarkup = {
   escape: escapeHtml,

@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useFitWidth } from "./useFitWidth";
+import { useFitWidth } from "@ValenceLabs/core/functions/useFitWidth";
 
 let resized: (() => void) | null = null;
 

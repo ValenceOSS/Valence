@@ -6,7 +6,7 @@ import { useStoredChoice } from "@ValenceClient/shell/choices/useStoredChoice";
 import { ACCENT } from "@ValenceClient/shell/choices/ACCENT";
 import { TEXT_SIZE } from "@ValenceClient/shell/choices/TEXT_SIZE";
 import { TRANSPARENCY } from "@ValenceClient/shell/choices/TRANSPARENCY";
-import { applyLook } from "./applyLook";
+import { applyLook } from "@ValenceScreens/look/applyLook";
 
 /**
  * Keeps the document looking the way this device asked: its text size, how much it sees through,

@@ -1,6 +1,6 @@
 import type { ColumnDef, RowData } from "@tanstack/react-table";
 import type { ComponentProps, PointerEvent, ReactNode } from "react";
-import type { dataTableFeatures } from "./dataTableFeatures";
+import type { dataTableFeatures } from "@ValenceLabs/core/components/DataTable/dataTableFeatures";
 
 type DataTableColumnMeta = {
   filterOptions?: readonly { id: string; label: string }[];

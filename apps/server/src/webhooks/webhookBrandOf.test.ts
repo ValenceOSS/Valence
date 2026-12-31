@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { webhookBrandOf } from "./webhookBrandOf";
+import { webhookBrandOf } from "@ValenceServer/webhooks/webhookBrandOf";
 
 const NO_BRAND = { name: null, accent: null };
 

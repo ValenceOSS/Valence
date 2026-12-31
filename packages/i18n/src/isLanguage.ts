@@ -1,5 +1,5 @@
-import { LANGUAGES } from "./LANGUAGES";
-import type { Language } from "./LANGUAGES";
+import { LANGUAGES } from "@ValenceI18n/LANGUAGES";
+import type { Language } from "@ValenceI18n/LANGUAGES";
 
 /**
  * Whether a tag is one of the languages Valence is translated into, as written in `LANGUAGES`.

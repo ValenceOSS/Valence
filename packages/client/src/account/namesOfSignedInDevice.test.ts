@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { SignedInDeviceSchema } from "@ValenceContracts/schemas/SignedInDevice";
-import { namesOfSignedInDevice } from "./namesOfSignedInDevice";
+import { namesOfSignedInDevice } from "@ValenceClient/account/namesOfSignedInDevice";
 
 const A_DEVICE = {
   id: "device-1",

@@ -1,11 +1,11 @@
 import { Switch as BaseSwitch } from "@base-ui/react/switch";
 import { useId, useState } from "react";
-import type { SwitchProps } from "./Switch.types";
+import type { SwitchProps } from "@ValenceLabs/core/components/Switch/Switch.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./switch.css";
-import { switchKnobStyles } from "./switchKnobStyles";
-import { switchStyles } from "./switchStyles";
-import { switchTrackStyles } from "./switchTrackStyles";
+import "@ValenceLabs/core/components/Switch/switch.css";
+import { switchKnobStyles } from "@ValenceLabs/core/components/Switch/switchKnobStyles";
+import { switchStyles } from "@ValenceLabs/core/components/Switch/switchStyles";
+import { switchTrackStyles } from "@ValenceLabs/core/components/Switch/switchTrackStyles";
 
 /** One setting that's on or off and takes effect at once, its long knob stretching as it slides and settling when it arrives. */
 const Switch = ({

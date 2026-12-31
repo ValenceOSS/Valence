@@ -1,4 +1,4 @@
-import type { PermissionService } from "./PermissionService";
+import type { PermissionService } from "@ValenceServer/auth/PermissionService";
 
 /**
  * Gives every role a rank of its own where any two share one, keeping the order they are listed in,

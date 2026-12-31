@@ -17,7 +17,7 @@ import { SettingChoice } from "@ValenceScreens/components/SettingChoice/SettingC
 import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
-import { indexerFormSchema } from "./indexerFormSchema";
+import { indexerFormSchema } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/indexerFormSchema";
 import { useQuery } from "@tanstack/react-query";
 import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
@@ -34,12 +34,12 @@ import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { LibraryUseList } from "@ValenceScreens/components/AdminArea/components/LibraryUseList/LibraryUseList";
 import { addIndexer, changeIndexer, tryIndexer } from "@ValenceClient/requests/fetchIndexers";
 import { TryItButton } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton";
-import { DefinitionSettingsFields } from "./components/DefinitionSettingsFields/DefinitionSettingsFields";
-import { CategoryPicker } from "./components/CategoryPicker/CategoryPicker";
-import { formFor } from "./readIndexerForm";
+import { DefinitionSettingsFields } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/DefinitionSettingsFields";
+import { CategoryPicker } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/CategoryPicker/CategoryPicker";
+import { formFor } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/readIndexerForm";
 import type { IndexerCategory, IndexerTest } from "@ValenceContracts/schemas/Indexer";
-import type { IndexerForm } from "./readIndexerForm";
-import type { IndexerDialogProps } from "./IndexerDialog.types";
+import type { IndexerForm } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/readIndexerForm";
+import type { IndexerDialogProps } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/IndexerDialog.types";
 import type { TryVerdict } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types";
 
 const CUSTOM_URL = "custom";

@@ -1,8 +1,8 @@
 import { Input as BaseInput } from "@base-ui/react/input";
 import { Fragment, useState } from "react";
-import type { OtpInputProps } from "./OtpInput.types";
+import type { OtpInputProps } from "@ValenceLabs/core/components/OtpInput/OtpInput.types";
 import "@ValenceLabs/core/components/Input/input.css";
-import "./otp-input.css";
+import "@ValenceLabs/core/components/OtpInput/otp-input.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { inputStyles } from "@ValenceLabs/core/components/Input/inputStyles";
 

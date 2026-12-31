@@ -3,7 +3,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HrefOf } from "@ValenceScreens/navigation/HrefOf";
-import { RailCard } from "./RailCard";
+import { RailCard } from "@ValenceScreens/components/RailCard/RailCard";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";

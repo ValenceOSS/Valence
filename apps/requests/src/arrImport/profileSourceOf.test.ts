@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { profileSourceOf } from "./profileSourceOf";
+import { profileSourceOf } from "@ValenceRequests/arrImport/profileSourceOf";
 
 describe("profileSourceOf", () => {
   it("names a profile by its app’s address and its id there", () => {

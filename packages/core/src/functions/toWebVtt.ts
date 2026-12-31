@@ -1,4 +1,4 @@
-import { parseAdvancedSubStation } from "./parseAdvancedSubStation";
+import { parseAdvancedSubStation } from "@ValenceCore/functions/parseAdvancedSubStation";
 
 const WEBVTT_HEADER = "WEBVTT";
 

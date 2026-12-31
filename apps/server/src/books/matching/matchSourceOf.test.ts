@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchSourceOf } from "./matchSourceOf";
+import { matchSourceOf } from "@ValenceServer/books/matching/matchSourceOf";
 
 describe("matchSourceOf", () => {
   it("names the catalogue a kept id is from", () => {

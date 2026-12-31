@@ -4,8 +4,8 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { useCopied } from "@ValenceLabs/core/functions/useCopied";
-import { copyFrom } from "./copyFrom";
-import type { CopyableAddressProps } from "./CopyableAddress.types";
+import { copyFrom } from "@ValenceScreens/components/CopyableAddress/copyFrom";
+import type { CopyableAddressProps } from "@ValenceScreens/components/CopyableAddress/CopyableAddress.types";
 import { t } from "@ValenceI18n/t";
 
 /**

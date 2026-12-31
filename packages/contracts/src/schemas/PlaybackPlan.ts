@@ -6,7 +6,7 @@ import {
   AudioCodecSchema,
   SubtitleFormatSchema,
   VideoRangeSchema,
-} from "./MediaItem";
+} from "@ValenceContracts/schemas/MediaItem";
 
 const ReasonCodeSchema = z.enum([
   "ClientSupportsSource",

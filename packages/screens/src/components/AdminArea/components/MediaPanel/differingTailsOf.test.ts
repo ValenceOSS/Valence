@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { differingTailsOf } from "./differingTailsOf";
+import { differingTailsOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/differingTailsOf";
 
 describe("differingTailsOf", () => {
   it("drops the folders two paths share", () => {

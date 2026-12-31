@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { describeRequestFilters } from "./describeRequestFilters";
+import { describeRequestFilters } from "@ValenceScreens/requests/describeRequestFilters";
 
 describe("describeRequestFilters", () => {
   it("offers every kind that can be asked for, whether or not any have been", () => {

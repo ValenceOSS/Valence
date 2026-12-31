@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { FileDetails } from "./FileDetails";
+import { FileDetails } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/FileDetails";
 
 vi.mock("@ValenceClient/admin/fetchFolderMeasure", () => ({
   fetchFolderMeasure: () =>

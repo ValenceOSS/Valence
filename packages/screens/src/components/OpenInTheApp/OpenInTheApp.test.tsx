@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { OpenInTheApp } from "./OpenInTheApp";
+import { OpenInTheApp } from "@ValenceScreens/components/OpenInTheApp/OpenInTheApp";
 
 const AN_IPHONE =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1";

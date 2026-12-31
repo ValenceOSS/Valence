@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import { tParts } from "@ValenceI18n/tParts";
-import type { SentenceProps } from "./Sentence.types";
+import type { SentenceProps } from "@ValenceScreens/components/Sentence/Sentence.types";
 
 /**
  * A sentence from the strings file with something other than words in its gaps, such as a link

@@ -1,8 +1,8 @@
-import { placeEpisodes } from "./placeEpisodes";
-import { placeFilms } from "./placeFilms";
-import { placeAnime } from "./placeAnime";
-import { placedThroughDiscs } from "./placedThroughDiscs";
-import type { Placement } from "./Placement.types";
+import { placeEpisodes } from "@ValenceServer/library/placement/placeEpisodes";
+import { placeFilms } from "@ValenceServer/library/placement/placeFilms";
+import { placeAnime } from "@ValenceServer/library/placement/placeAnime";
+import { placedThroughDiscs } from "@ValenceServer/library/placement/placedThroughDiscs";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 /**
  * Places every file of a library by what kind of library it is, as Jellyfin does: a films library

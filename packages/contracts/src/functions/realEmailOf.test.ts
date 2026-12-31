@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { realEmailOf } from "./realEmailOf";
+import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
 
 describe("realEmailOf", () => {
   it("keeps a real address", () => {

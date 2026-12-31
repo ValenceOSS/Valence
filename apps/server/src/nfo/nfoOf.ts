@@ -1,4 +1,4 @@
-import type { NfoTitle } from "./NfoTitle.types";
+import type { NfoTitle } from "@ValenceServer/nfo/NfoTitle.types";
 
 /**
  * Writes text the way XML holds it, so an ampersand or an angle bracket in a title cannot break the

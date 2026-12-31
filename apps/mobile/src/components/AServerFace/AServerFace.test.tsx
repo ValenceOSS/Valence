@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AServerFace } from "./AServerFace";
+import { AServerFace } from "@ValenceMobile/components/AServerFace/AServerFace";
 
 const MARQUES = "00000000-0000-4000-8000-00000000c0de";
 

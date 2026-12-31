@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isProfileAbove } from "./isProfileAbove";
+import { isProfileAbove } from "@ValenceContracts/functions/isProfileAbove";
 
 describe("isProfileAbove", () => {
   it("puts a profile placed nearer the top above one placed lower", () => {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { RouteSignIn } from "./RouteSignInSchema";
+import type { RouteSignIn } from "@ValenceSDK/manifest/RouteSignInSchema";
 import { aManifest } from "@ValenceSDK/testing/aManifest";
-import { PluginManifestSchema } from "./PluginManifestSchema";
-import type { PluginManifestInput } from "./PluginManifestSchema";
+import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
+import type { PluginManifestInput } from "@ValenceSDK/manifest/PluginManifestSchema";
 
 const problemsOf = (input: Parameters<typeof PluginManifestSchema.safeParse>[0]): string[] => {
   const read = PluginManifestSchema.safeParse(input);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseLogSearch } from "./parseLogSearch";
+import { parseLogSearch } from "@ValenceClient/admin/parseLogSearch";
 
 describe("parseLogSearch", () => {
   it("has nothing to narrow by, and no text, for an empty box", () => {

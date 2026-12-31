@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { readUpdateStepsShown, saveUpdateStepsShown } from "./updateStepsPreference";
+import {
+  readUpdateStepsShown,
+  saveUpdateStepsShown,
+} from "@ValenceScreens/admin/updateStepsPreference";
 
 afterEach(() => {
   window.localStorage.clear();

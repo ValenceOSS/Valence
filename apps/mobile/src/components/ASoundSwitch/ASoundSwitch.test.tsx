@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ASoundSwitch } from "./ASoundSwitch";
+import { ASoundSwitch } from "@ValenceMobile/components/ASoundSwitch/ASoundSwitch";
 
 describe("ASoundSwitch", () => {
   it("says what pressing it will do", async () => {

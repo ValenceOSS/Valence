@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addToGroup } from "./addToGroup";
+import { addToGroup } from "@ValenceCore/functions/addToGroup";
 
 describe("addToGroup", () => {
   it("starts a group with its first item and adds the rest in order", () => {

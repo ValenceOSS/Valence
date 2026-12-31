@@ -9,7 +9,7 @@ import { giveFirstPassword } from "@ValenceClient/setup/giveFirstPassword";
 import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
 import { PasskeyOffer } from "@ValenceScreens/components/PasskeyOffer/PasskeyOffer";
 import { useSignInStanding } from "@ValenceScreens/passkeys/useSignInStanding";
-import type { PasskeyStepProps } from "./PasskeyStep.types";
+import type { PasskeyStepProps } from "@ValenceScreens/components/HouseholdOnboarding/components/PasskeyStep/PasskeyStep.types";
 import { t } from "@ValenceI18n/t";
 
 /**

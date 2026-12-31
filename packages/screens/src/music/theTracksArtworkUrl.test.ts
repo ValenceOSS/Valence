@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theTracksArtworkUrl } from "./theTracksArtworkUrl";
+import { theTracksArtworkUrl } from "@ValenceScreens/music/theTracksArtworkUrl";
 
 describe("theTracksArtworkUrl", () => {
   it("draws an album matched to MusicBrainz from the Cover Art Archive", () => {

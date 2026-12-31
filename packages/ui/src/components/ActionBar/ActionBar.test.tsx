@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ActionBar } from "./ActionBar";
+import { ActionBar } from "@ValenceUI/ActionBar";
 
 /**
  * One of the bar's arrangements, where every arrangement is drawn and CSS shows one of them.

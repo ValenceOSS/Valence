@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { ProblemCodeFieldSchema } from "./ProblemCode";
-import { JudgementSchema } from "./QualityProfile";
+import { ProblemCodeFieldSchema } from "@ValenceContracts/schemas/ProblemCode";
+import { JudgementSchema } from "@ValenceContracts/schemas/QualityProfile";
 
 const INDEXER_KINDS = ["torznab", "newznab", "cardigann", "opds", "annas"] as const;
 

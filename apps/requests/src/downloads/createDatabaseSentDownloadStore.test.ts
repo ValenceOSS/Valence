@@ -1,9 +1,9 @@
 import { DEFAULT_DOWNLOAD_CATEGORIES } from "@ValenceContracts/schemas/DownloadClient";
 import { describe, expect, it } from "vitest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseDownloadClientStore } from "./createDatabaseDownloadClientStore";
-import { createDatabaseSentDownloadStore } from "./createDatabaseSentDownloadStore";
-import type { SentDownloadRecord } from "./SentDownloadRecord";
+import { createDatabaseDownloadClientStore } from "@ValenceRequests/downloads/createDatabaseDownloadClientStore";
+import { createDatabaseSentDownloadStore } from "@ValenceRequests/downloads/createDatabaseSentDownloadStore";
+import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownloadRecord";
 
 const CLIENT_ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 

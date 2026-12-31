@@ -1,6 +1,6 @@
-import { decodeXmlText } from "./decodeXmlText";
-import { insideTheBook } from "./readEpubPackage";
-import { tagsOf } from "./tagsOf";
+import { decodeXmlText } from "@ValenceServer/books/decodeXmlText";
+import { insideTheBook } from "@ValenceServer/books/readEpubPackage";
+import { tagsOf } from "@ValenceServer/books/tagsOf";
 
 type ContentsEntry = {
   title: string;

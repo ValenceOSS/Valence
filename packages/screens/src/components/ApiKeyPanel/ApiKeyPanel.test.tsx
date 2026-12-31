@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ApiKeyPanel } from "./ApiKeyPanel";
+import { ApiKeyPanel } from "@ValenceScreens/components/ApiKeyPanel/ApiKeyPanel";
 import type { ApiKey } from "@ValenceContracts/schemas/ApiKey";
 
 const { fetchMock, createMock, enableMock, revokeMock } = vi.hoisted(() => ({

@@ -1,4 +1,4 @@
-import type { BookAbout } from "./BookFile";
+import type { BookAbout } from "@ValenceServer/books/BookFile";
 
 const COMIC_INFO = "comicinfo.xml";
 

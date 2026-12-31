@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { BookShelf } from "./BookShelf";
+import { BookShelf } from "@ValenceScreens/components/BookShelf/BookShelf";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import { aBookArrangement } from "@ValenceScreens/testing/aBookArrangement";
 

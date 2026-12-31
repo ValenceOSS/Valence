@@ -1,6 +1,6 @@
-import { databaseTlsOf } from "./databaseTlsOf";
-import type { DatabaseConnection } from "./DatabaseConnection";
-import type { DatabaseTls } from "./DatabaseTls";
+import { databaseTlsOf } from "@ValenceDatabase/databaseTlsOf";
+import type { DatabaseConnection } from "@ValenceDatabase/DatabaseConnection";
+import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
 
 /**
  * Reads how to connect to the database from the settings it was started with: how many connections

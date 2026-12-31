@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { homeLibrariesOf } from "./homeLibrariesOf";
+import { homeLibrariesOf } from "@ValenceClient/home/homeLibrariesOf";
 
 describe("homeLibrariesOf", () => {
   it("keeps the libraries of films and programmes, by name", () => {

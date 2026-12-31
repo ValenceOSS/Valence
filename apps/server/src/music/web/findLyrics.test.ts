@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { findLyrics } from "./findLyrics";
+import { findLyrics } from "@ValenceServer/music/web/findLyrics";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const SONG = {
   title: "Caramel",

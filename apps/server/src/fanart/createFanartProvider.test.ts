@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createFanartProvider } from "./createFanartProvider";
+import { createFanartProvider } from "@ValenceServer/fanart/createFanartProvider";
 
 const IMAGE = (url: string, likes: string, lang = "en") => ({ id: "1", url, lang, likes });
 

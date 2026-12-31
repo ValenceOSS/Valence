@@ -4,10 +4,10 @@ import { upsert } from "@ValenceDatabase/upsert";
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { library, mediaItem, mediaOnScreen } from "#dialect/Schema";
-import { HeldAppearancesSchema, HeldSongsSchema } from "./HeldOnScreen";
+import { HeldAppearancesSchema, HeldSongsSchema } from "@ValenceServer/onScreen/HeldOnScreen";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { CastMember } from "@ValenceContracts/schemas/Library";
-import type { HeldAppearances, HeldSongs } from "./HeldOnScreen";
+import type { HeldAppearances, HeldSongs } from "@ValenceServer/onScreen/HeldOnScreen";
 
 const CastSchema = CastMemberSchema.array().catch([]);
 

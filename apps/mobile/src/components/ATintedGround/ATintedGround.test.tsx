@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ATintedGround } from "./ATintedGround";
+import { ATintedGround } from "@ValenceMobile/components/ATintedGround/ATintedGround";
 
 describe("ATintedGround", () => {
   it("draws the tint without taking a press", async () => {

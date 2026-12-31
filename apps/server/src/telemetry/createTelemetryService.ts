@@ -4,12 +4,12 @@ import type { TelemetryHeldOffReason } from "@ValenceContracts/schemas/Telemetry
 import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
 import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
-import { buildTelemetryReport } from "./buildTelemetryReport";
-import { createPlaybackTally } from "./createPlaybackTally";
-import { sendTelemetryReport } from "./sendTelemetryReport";
-import type { LibraryCounts } from "./countTelemetryLibrary";
-import type { PlaybackTally } from "./createPlaybackTally";
-import type { TelemetryService } from "./TelemetryService";
+import { buildTelemetryReport } from "@ValenceServer/telemetry/buildTelemetryReport";
+import { createPlaybackTally } from "@ValenceServer/telemetry/createPlaybackTally";
+import { sendTelemetryReport } from "@ValenceServer/telemetry/sendTelemetryReport";
+import type { LibraryCounts } from "@ValenceServer/telemetry/countTelemetryLibrary";
+import type { PlaybackTally } from "@ValenceServer/telemetry/createPlaybackTally";
+import type { TelemetryService } from "@ValenceServer/telemetry/TelemetryService";
 
 const MEDIA_SERVICE_PATIENCE_MS = 5000;
 

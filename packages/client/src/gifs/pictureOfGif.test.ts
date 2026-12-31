@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { pictureOfGif } from "./pictureOfGif";
+import { pictureOfGif } from "@ValenceClient/gifs/pictureOfGif";
 
 const GIF = {
   id: "wave",

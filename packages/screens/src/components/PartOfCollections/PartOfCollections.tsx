@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { collectionQueries } from "@ValenceClient/query/collectionQueries";
 import { DialogSection } from "@ValenceScreens/components/DialogSection/DialogSection";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
-import type { PartOfCollectionsProps } from "./PartOfCollections.types";
+import type { PartOfCollectionsProps } from "@ValenceScreens/components/PartOfCollections/PartOfCollections.types";
 import { t } from "@ValenceI18n/t";
 
 /**

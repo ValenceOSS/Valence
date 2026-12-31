@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { readOpenPlaylistFolders, saveOpenPlaylistFolders } from "./openPlaylistFolders";
+import {
+  readOpenPlaylistFolders,
+  saveOpenPlaylistFolders,
+} from "@ValenceScreens/music/openPlaylistFolders";
 
 afterEach(() => {
   window.localStorage.clear();

@@ -5,7 +5,7 @@ import { FramedPicture } from "@ValenceLabs/core/components/FramedPicture/Framed
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { ServerChoiceProps } from "./ServerChoice.types";
+import type { ServerChoiceProps } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/components/ServerChoice/ServerChoice.types";
 import { t } from "@ValenceI18n/t";
 
 const TWO_LINES = "\u00a0";

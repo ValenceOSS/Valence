@@ -4,7 +4,7 @@ import { cn } from "@ValenceUI/cn";
 import { columnsIn } from "@ValenceUI/columnsIn";
 import { scrollMarginIn } from "@ValenceUI/scrollMarginIn";
 import { scrollerAbove } from "@ValenceUI/scrollerAbove";
-import type { VirtualGridProps } from "./VirtualGrid.types";
+import type { VirtualGridProps } from "@ValenceUI/VirtualGrid.types";
 
 const OVERSCAN_ROWS = 6;
 

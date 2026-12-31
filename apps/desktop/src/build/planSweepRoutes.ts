@@ -1,4 +1,4 @@
-import { SWEEP_ROUTES } from "./SWEEP_ROUTES";
+import { SWEEP_ROUTES } from "@ValenceDesktop/build/SWEEP_ROUTES";
 
 /**
  * The routes a leak sweep visits: every page that needs nothing, then the reader on a book and the

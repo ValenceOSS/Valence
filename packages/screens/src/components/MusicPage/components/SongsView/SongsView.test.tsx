@@ -6,7 +6,7 @@ import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
-import { SongsView } from "./SongsView";
+import { SongsView } from "@ValenceScreens/components/MusicPage/components/SongsView/SongsView";
 
 vi.mock("@ValenceClient/music/theMusicPlayer", () => ({ theMusicPlayer: () => fake.player }));
 

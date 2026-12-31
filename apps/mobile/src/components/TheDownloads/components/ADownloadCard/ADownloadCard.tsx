@@ -3,7 +3,7 @@ import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemote
 import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ADownloadCardProps } from "./ADownloadCard.types";
+import type { ADownloadCardProps } from "@ValenceMobile/components/TheDownloads/components/ADownloadCard/ADownloadCard.types";
 
 const POSTER_WIDE = 64;
 

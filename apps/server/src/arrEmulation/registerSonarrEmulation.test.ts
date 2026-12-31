@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { z } from "zod";
-import { arrIdOf } from "./arrIdOf";
-import { registerSonarrEmulation } from "./registerSonarrEmulation";
-import { aSeerrRequest } from "./testing/aSeerrRequest";
-import { anArrEmulation, SEERR_KEY, SHOWS_LIBRARY } from "./testing/anArrEmulation";
-import type { ArrEmulation } from "./ArrEmulation";
+import { arrIdOf } from "@ValenceServer/arrEmulation/arrIdOf";
+import { registerSonarrEmulation } from "@ValenceServer/arrEmulation/registerSonarrEmulation";
+import { aSeerrRequest } from "@ValenceServer/arrEmulation/testing/aSeerrRequest";
+import {
+  anArrEmulation,
+  SEERR_KEY,
+  SHOWS_LIBRARY,
+} from "@ValenceServer/arrEmulation/testing/anArrEmulation";
+import type { ArrEmulation } from "@ValenceServer/arrEmulation/ArrEmulation";
 import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 
 const SeasonSchema = z

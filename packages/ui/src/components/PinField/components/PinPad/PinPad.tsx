@@ -3,7 +3,7 @@ import { Delete as DeleteIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { t } from "@ValenceI18n/t";
-import type { PinPadProps } from "./PinPad.types";
+import type { PinPadProps } from "@ValenceUI/PinPad.types";
 
 const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 

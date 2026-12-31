@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readJobPayload } from "./readJobPayload";
+import { readJobPayload } from "@ValenceServer/jobs/readJobPayload";
 
 describe("readJobPayload", () => {
   it("reads a job that carries something", () => {

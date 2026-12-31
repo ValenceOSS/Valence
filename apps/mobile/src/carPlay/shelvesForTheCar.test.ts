@@ -6,7 +6,7 @@ import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { anArtist } from "@ValenceMobile/testing/anArtist";
 import { aPlaylist } from "@ValenceMobile/testing/aPlaylist";
-import { shelvesForTheCar } from "./shelvesForTheCar";
+import { shelvesForTheCar } from "@ValenceMobile/carPlay/shelvesForTheCar";
 
 const NOTHING = { liked: [], newest: [], albums: [], playlists: [], artists: [] };
 

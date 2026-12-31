@@ -1,6 +1,6 @@
 import { RotateCcw, RotateCw } from "@keyline-icons/react-native";
 import { theGlyphsDrawn } from "@ValenceMobile/testing/theGlyphsDrawn";
-import { ASkipBy } from "./ASkipBy";
+import { ASkipBy } from "@ValenceMobile/components/TheListeningPlayer/components/ASkipBy/ASkipBy";
 
 describe("ASkipBy", () => {
   it("turns its arrow back where it skips back, and on where it skips on", async () => {

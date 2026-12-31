@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { Section, Text } from "@expo/ui/swift-ui";
-import { AReaderSheet } from "./AReaderSheet";
-import type { AReaderSheetProps } from "./AReaderSheet.types";
+import { AReaderSheet } from "@ValenceMobile/components/AReader/components/AReaderSheet/AReaderSheet";
+import type { AReaderSheetProps } from "@ValenceMobile/components/AReader/components/AReaderSheet/AReaderSheet.types";
 
 const PLACES = [
   { id: "one", label: "Chapter one", depth: 0, isHere: true },

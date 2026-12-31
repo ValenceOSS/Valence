@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { LIVE_LEFT } from "./LIVE_LEFT";
-import { rememberLiveLeft } from "./rememberLiveLeft";
+import { LIVE_LEFT } from "@ValenceClient/live/LIVE_LEFT";
+import { rememberLiveLeft } from "@ValenceClient/live/rememberLiveLeft";
 
 describe("rememberLiveLeft", () => {
   it("keeps what a player closed on, and when", () => {

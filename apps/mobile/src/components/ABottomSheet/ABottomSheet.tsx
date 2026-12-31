@@ -27,7 +27,7 @@ import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ABottomSheetProps } from "./ABottomSheet.types";
+import type { ABottomSheetProps } from "@ValenceMobile/components/ABottomSheet/ABottomSheet.types";
 import { t } from "@ValenceI18n/t";
 
 const ROUND = 28;

@@ -1,5 +1,5 @@
 import { render, userEvent, waitFor } from "@testing-library/react-native";
-import { TheSubtitleSearch } from "./TheSubtitleSearch";
+import { TheSubtitleSearch } from "@ValenceMobile/components/Watching/components/TheSubtitleSearch/TheSubtitleSearch";
 import type { FoundSubtitle, FoundSubtitles } from "@ValenceContracts/schemas/SubtitleFinding";
 import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
 

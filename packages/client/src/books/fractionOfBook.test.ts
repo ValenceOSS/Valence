@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fractionOfBook } from "./fractionOfBook";
-import { placeInBook } from "./placeInBook";
+import { fractionOfBook } from "@ValenceClient/books/fractionOfBook";
+import { placeInBook } from "@ValenceClient/books/placeInBook";
 
 describe("fractionOfBook", () => {
   it("says the start of a book is none of the way through", () => {

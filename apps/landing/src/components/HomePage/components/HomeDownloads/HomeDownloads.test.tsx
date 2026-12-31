@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { HomeDownloads } from "./HomeDownloads";
+import { HomeDownloads } from "@ValenceLanding/components/HomePage/components/HomeDownloads/HomeDownloads";
 
 describe("HomeDownloads", () => {
   it("offers the phone app from the App Store, and says how to get it on Android", async () => {

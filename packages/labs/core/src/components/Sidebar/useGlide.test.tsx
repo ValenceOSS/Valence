@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { useRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { useGlide } from "./useGlide";
+import { useGlide } from "@ValenceLabs/core/components/Sidebar/useGlide";
 
 const Items = ({ on }: { on: string }) => {
   const frame = useRef<HTMLDivElement>(null);

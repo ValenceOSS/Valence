@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { certificationAge } from "./certificationAge";
+import { certificationAge } from "@ValenceCore/functions/certificationAge";
 
 describe("reading a certificate as an age", () => {
   it.each([

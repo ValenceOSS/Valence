@@ -11,12 +11,12 @@ import {
   series,
 } from "#dialect/Schema";
 import { upsert } from "@ValenceDatabase/upsert";
-import { localIdOf } from "./localIdOf";
+import { localIdOf } from "@ValenceServer/linking/catalogue/localIdOf";
 import { keepKidsFromLibrary } from "@ValenceServer/profiles/limits/keepKidsFromLibrary";
-import { linkedAddressOf } from "./linkedAddressOf";
-import { localRowsOf } from "./localRowsOf";
-import { setEverythingFrom } from "./setEverythingFrom";
-import { foldCopiesHere } from "./foldCopiesHere";
+import { linkedAddressOf } from "@ValenceServer/linking/catalogue/linkedAddressOf";
+import { localRowsOf } from "@ValenceServer/linking/catalogue/localRowsOf";
+import { setEverythingFrom } from "@ValenceServer/linking/catalogue/setEverythingFrom";
+import { foldCopiesHere } from "@ValenceServer/linking/catalogue/foldCopiesHere";
 import { fingerprintOf } from "@ValenceServer/linking/fingerprintOf";
 import { linkedPictureKey } from "@ValenceServer/linking/linkedPictureKey";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
@@ -24,7 +24,7 @@ import type { SharedLibrary } from "@ValenceContracts/schemas/LinkSharing";
 import type { LinkService } from "@ValenceServer/linking/LinkService";
 import type { LinkStore } from "@ValenceServer/linking/LinkStore";
 import type { PeerAnswer, PeerClient } from "@ValenceServer/linking/createPeerClient";
-import type { CataloguePage } from "./CataloguePageSchema";
+import type { CataloguePage } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 import type { ServerPictures } from "@ValenceServer/linking/createServerPictures";
 
 type PageRows = ReturnType<typeof localRowsOf>;

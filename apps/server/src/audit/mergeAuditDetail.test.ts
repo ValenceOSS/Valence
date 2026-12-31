@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mergeAuditDetail } from "./mergeAuditDetail";
+import { mergeAuditDetail } from "@ValenceServer/audit/mergeAuditDetail";
 
 describe("mergeAuditDetail", () => {
   it("lists every setting changed across the changes, each once", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { holdTheSame } from "./holdTheSame";
+import { holdTheSame } from "@ValenceScreens/admin/holdTheSame";
 
 describe("holdTheSame", () => {
   it("ignores order and how the things are held", () => {

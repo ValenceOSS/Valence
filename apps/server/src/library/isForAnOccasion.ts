@@ -4,7 +4,7 @@ import { mediaItem, titleLikeness } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { Occasion } from "@ValenceContracts/constants/OCCASIONS";
 import { jsonContains } from "@ValenceDatabase/jsonContains";
-import { OCCASION_KEYWORDS } from "./OCCASION_KEYWORDS";
+import { OCCASION_KEYWORDS } from "@ValenceServer/library/OCCASION_KEYWORDS";
 
 /**
  * Narrows media items to the films the catalogue ties to any of some occasions, such as Christmas,

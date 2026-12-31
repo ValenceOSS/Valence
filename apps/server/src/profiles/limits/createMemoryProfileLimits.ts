@@ -1,5 +1,5 @@
 import type { AgeExceptionEntry, AgeSubject } from "@ValenceServer/library/LibraryService";
-import type { ProfileCeiling, ProfileLimits } from "./ProfileLimits";
+import type { ProfileCeiling, ProfileLimits } from "@ValenceServer/profiles/limits/ProfileLimits";
 
 type KnownTitle = { id: string; title: string };
 

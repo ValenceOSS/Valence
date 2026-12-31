@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lightsOfPixels, READ_AT, ZONES } from "./lightsOfPixels";
+import { lightsOfPixels, READ_AT, ZONES } from "@ValenceCore/pictures/lightsOfPixels";
 
 const QUARTERS = {
   topLeft: [220, 30, 30],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SurfaceActionSchema } from "./SurfaceActionSchema";
+import { SurfaceActionSchema } from "@ValenceSDK/surface/SurfaceActionSchema";
 
 describe("SurfaceActionSchema", () => {
   it("refuses a payload over 4 KB and nested payload values", () => {

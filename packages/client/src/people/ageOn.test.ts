@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageOn } from "./ageOn";
+import { ageOn } from "@ValenceClient/people/ageOn";
 
 describe("ageOn", () => {
   it("counts the years somebody has lived", () => {

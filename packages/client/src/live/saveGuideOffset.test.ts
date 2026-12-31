@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveGuideOffset } from "./saveGuideOffset";
+import { saveGuideOffset } from "@ValenceClient/live/saveGuideOffset";
 
 afterEach(() => {
   vi.unstubAllGlobals();

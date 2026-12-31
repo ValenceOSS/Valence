@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@ValenceUI/Button";
 import { TextField } from "@ValenceUI/TextField";
 import { t } from "@ValenceI18n/t";
-import type { SavedTextProps } from "./SavedText.types";
+import type { SavedTextProps } from "@ValenceScreens/components/AdminArea/components/SavedText/SavedText.types";
 
 const FINE = () => null;
 

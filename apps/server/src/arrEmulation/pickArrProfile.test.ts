@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { arrIdOf } from "./arrIdOf";
-import { pickArrProfile } from "./pickArrProfile";
+import { arrIdOf } from "@ValenceServer/arrEmulation/arrIdOf";
+import { pickArrProfile } from "@ValenceServer/arrEmulation/pickArrProfile";
 
 const HD = { id: "0f8fad5b-d9cb-469f-a165-70867728950e", name: "HD" };
 

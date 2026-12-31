@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { JobsScene } from "./JobsScene";
+import { JobsScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/JobsVignette/components/JobsScene/JobsScene";
 
 /**
  * Draws the scene at one frame of it.

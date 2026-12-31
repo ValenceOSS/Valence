@@ -9,7 +9,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CatalogueCardProps } from "./CatalogueCard.types";
+import type { CatalogueCardProps } from "@ValenceTv/components/CatalogueCard/CatalogueCard.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

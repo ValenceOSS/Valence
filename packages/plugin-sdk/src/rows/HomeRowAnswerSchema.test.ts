@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HomeRowAnswerSchema } from "./HomeRowAnswerSchema";
+import { HomeRowAnswerSchema } from "@ValenceSDK/rows/HomeRowAnswerSchema";
 
 describe("HomeRowAnswerSchema", () => {
   it("takes up to forty ids and nothing else", () => {

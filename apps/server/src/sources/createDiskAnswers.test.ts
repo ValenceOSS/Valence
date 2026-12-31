@@ -2,7 +2,7 @@ import { mkdtemp, readdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { createDiskAnswers } from "./createDiskAnswers";
+import { createDiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
 
 describe("createDiskAnswers", () => {
   it("keeps an answer on the disk and reads it back while it is fresh", async () => {

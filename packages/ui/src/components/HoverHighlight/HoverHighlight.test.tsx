@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { HoverHighlight } from "./HoverHighlight";
+import { HoverHighlight } from "@ValenceUI/HoverHighlight";
 import type * as MotionReact from "motion/react";
 
 const motion = vi.hoisted(() => ({ isReduced: false }));

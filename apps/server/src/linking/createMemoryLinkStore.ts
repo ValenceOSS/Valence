@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { LinkInvite } from "@ValenceContracts/schemas/LinkedServer";
-import type { LinkStore, StoredLinkedServer } from "./LinkStore";
+import type { LinkStore, StoredLinkedServer } from "@ValenceServer/linking/LinkStore";
 
 type HeldInvite = LinkInvite & { codeHash: string; usedAt: string | null };
 

@@ -31,8 +31,8 @@ import { useAdminCommand } from "@ValenceScreens/admin/useAdminCommand";
 import { useTicking } from "@ValenceScreens/clock/useTicking";
 import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
 import { t } from "@ValenceI18n/t";
-import { RestoreBackupDialog } from "./components/RestoreBackupDialog/RestoreBackupDialog";
-import type { BackupsPanelProps } from "./BackupsPanel.types";
+import { RestoreBackupDialog } from "@ValenceScreens/components/AdminArea/components/BackupsPanel/components/RestoreBackupDialog/RestoreBackupDialog";
+import type { BackupsPanelProps } from "@ValenceScreens/components/AdminArea/components/BackupsPanel/BackupsPanel.types";
 
 const KIND_NAMES: Readonly<Record<BackupKind, string>> = {
   beforeUpgrade: t("screens.adminArea.backupsPanel.beforeAnUpgrade"),

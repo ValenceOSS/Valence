@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { PluginLogo } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginLogo/PluginLogo";
-import type { CatalogueEntryRowProps } from "./CatalogueEntryRow.types";
+import type { CatalogueEntryRowProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/CatalogueEntryRow/CatalogueEntryRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

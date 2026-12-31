@@ -1,6 +1,6 @@
 import type { ConsoleLine } from "@ValenceContracts/schemas/ServiceConsole";
 import type { LogSource } from "@ValenceContracts/schemas/Log";
-import type { Logger } from "./Logger";
+import type { Logger } from "@ValenceServer/logging/Logger";
 
 /**
  * Copies what another of Valence's services wrote to its console into the server's own log, under

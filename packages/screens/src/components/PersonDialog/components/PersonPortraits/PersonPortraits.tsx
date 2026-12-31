@@ -7,7 +7,7 @@ import {
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { PersonPortraitsProps } from "./PersonPortraits.types";
+import type { PersonPortraitsProps } from "@ValenceScreens/components/PersonDialog/components/PersonPortraits/PersonPortraits.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -6,8 +6,8 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { SettingInfo } from "@ValenceScreens/components/SettingInfo/SettingInfo";
-import { groupCategories } from "./groupCategories";
-import type { CategoryPickerProps } from "./CategoryPicker.types";
+import { groupCategories } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/CategoryPicker/groupCategories";
+import type { CategoryPickerProps } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/CategoryPicker/CategoryPicker.types";
 import { t } from "@ValenceI18n/t";
 
 const TURNS = "transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none";

@@ -3,9 +3,12 @@ import { describe, expect, it, vi } from "vitest";
 import { hidden, library, mediaItem, rating, series, watchHistory } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createDatabaseLikenessStore } from "./createDatabaseLikenessStore";
-import { WATCHED_ENOUGH_SECONDS, createLikenessService } from "./createLikenessService";
-import type { Likeness, TitleKind } from "./Likeness";
+import { createDatabaseLikenessStore } from "@ValenceServer/likeness/createDatabaseLikenessStore";
+import {
+  WATCHED_ENOUGH_SECONDS,
+  createLikenessService,
+} from "@ValenceServer/likeness/createLikenessService";
+import type { Likeness, TitleKind } from "@ValenceServer/likeness/Likeness";
 
 const STARTING_POSTGRES_MS = 60_000;
 

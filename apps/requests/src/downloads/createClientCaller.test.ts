@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createClientCaller } from "./createClientCaller";
-import type { ClientFetch } from "./DownloadClientAdapter";
+import { createClientCaller } from "@ValenceRequests/downloads/createClientCaller";
+import type { ClientFetch } from "@ValenceRequests/downloads/DownloadClientAdapter";
 
 describe("createClientCaller", () => {
   it("asks with what it was given, and nothing it was not", async () => {

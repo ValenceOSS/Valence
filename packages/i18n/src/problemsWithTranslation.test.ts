@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemsWithTranslation } from "./problemsWithTranslation";
+import { problemsWithTranslation } from "@ValenceI18n/problemsWithTranslation";
 
 const ENGLISH = {
   "common.cancel": "Cancel",

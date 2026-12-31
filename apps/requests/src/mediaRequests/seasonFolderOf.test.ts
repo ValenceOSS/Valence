@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seasonFolderOf } from "./seasonFolderOf";
+import { seasonFolderOf } from "@ValenceRequests/mediaRequests/seasonFolderOf";
 
 describe("seasonFolderOf", () => {
   it("puts a new season in a folder of its own inside the series", () => {

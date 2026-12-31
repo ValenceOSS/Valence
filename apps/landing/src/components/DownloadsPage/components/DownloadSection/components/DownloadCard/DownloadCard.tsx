@@ -1,6 +1,6 @@
 import { motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
-import type { DownloadCardProps } from "./DownloadCard.types";
+import type { DownloadCardProps } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/components/DownloadCard/DownloadCard.types";
 
 const TONES = {
   back: "bg-[var(--home-back)]",

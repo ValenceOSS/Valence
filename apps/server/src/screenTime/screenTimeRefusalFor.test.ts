@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { screenTimeRefusalFor } from "./screenTimeRefusalFor";
+import { screenTimeRefusalFor } from "@ValenceServer/screenTime/screenTimeRefusalFor";
 
 describe("screenTimeRefusalFor", () => {
   it("lets anything play where the server keeps no screen time or nobody is asking", async () => {

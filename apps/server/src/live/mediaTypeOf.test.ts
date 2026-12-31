@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mediaTypeOf } from "./mediaTypeOf";
+import { mediaTypeOf } from "@ValenceServer/live/mediaTypeOf";
 
 describe("mediaTypeOf", () => {
   it("keeps a media type, without its parameters", () => {

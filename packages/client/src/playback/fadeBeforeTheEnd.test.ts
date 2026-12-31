@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fadeBeforeTheEnd } from "./fadeBeforeTheEnd";
+import { fadeBeforeTheEnd } from "@ValenceClient/playback/fadeBeforeTheEnd";
 
 describe("fadeBeforeTheEnd", () => {
   it("leaves an episode whole until its last moments", () => {

@@ -3,7 +3,7 @@ import { createEpisodesHeard } from "@ValenceServer/screenTime/createEpisodesHea
 import type { EpisodesHeard } from "@ValenceServer/screenTime/createEpisodesHeard";
 import type { ScreenTimeClock } from "@ValenceServer/screenTime/createScreenTimeClock";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { servePodcasts } from "./servePodcasts";
+import { servePodcasts } from "@ValenceServer/api/servePodcasts";
 import type { Podcasts } from "@ValenceServer/podcasts/createPodcasts";
 
 const SHOW = {

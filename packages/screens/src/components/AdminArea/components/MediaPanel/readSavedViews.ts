@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { TITLE_SHOWS, TITLE_SORTS } from "@ValenceContracts/schemas/TitleList";
-import type { SavedView } from "./SavedView.types";
+import type { SavedView } from "@ValenceScreens/components/AdminArea/components/MediaPanel/SavedView.types";
 
 const STORAGE_KEY = "valence.mediaSavedViews";
 

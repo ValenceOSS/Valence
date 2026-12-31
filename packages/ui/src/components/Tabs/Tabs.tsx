@@ -1,6 +1,6 @@
 import * as RadixTabs from "@radix-ui/react-tabs";
 import { cn } from "@ValenceUI/cn";
-import type { TabsProps } from "./Tabs.types";
+import type { TabsProps } from "@ValenceUI/Tabs.types";
 
 /**
  * Holds which of a set of panels is showing, and hands that down to the bar and the panels so

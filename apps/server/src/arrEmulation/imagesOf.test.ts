@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { imagesOf } from "./imagesOf";
+import { imagesOf } from "@ValenceServer/arrEmulation/imagesOf";
 
 describe("imagesOf", () => {
   it("names the poster as both the address and the remote address", () => {

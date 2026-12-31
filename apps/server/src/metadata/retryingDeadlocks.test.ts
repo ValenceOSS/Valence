@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { retryingDeadlocks } from "./retryingDeadlocks";
+import { retryingDeadlocks } from "@ValenceServer/metadata/retryingDeadlocks";
 
 vi.mock("@ValenceDatabase/isDeadlock", () => ({
   isDeadlock: (error: { errno?: number }) => error.errno === 1213,

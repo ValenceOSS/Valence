@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isWebhookAddressAllowed } from "./isWebhookAddressAllowed";
+import { isWebhookAddressAllowed } from "@ValenceServer/webhooks/isWebhookAddressAllowed";
 
 describe("isWebhookAddressAllowed", () => {
   it.each([

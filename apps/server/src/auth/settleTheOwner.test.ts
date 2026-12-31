@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { settleTheOwner } from "./settleTheOwner";
+import { settleTheOwner } from "@ValenceServer/auth/settleTheOwner";
 
 const at = (when: string) => new Date(when);
 

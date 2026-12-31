@@ -27,7 +27,7 @@ import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayI
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import type { ChoosingStep } from "@ValenceClient/profiles/ChoosingStep";
 import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
-import type { WhoIsWatchingProps } from "./WhoIsWatching.types";
+import type { WhoIsWatchingProps } from "@ValenceScreens/components/WhoIsWatching/WhoIsWatching.types";
 import { t } from "@ValenceI18n/t";
 import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
 import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";

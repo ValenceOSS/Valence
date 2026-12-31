@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTrickplayAddress } from "./isTrickplayAddress";
+import { isTrickplayAddress } from "@ValenceServer/playback/isTrickplayAddress";
 
 describe("isTrickplayAddress", () => {
   it("takes the address the transcoder names thumbnails by", () => {

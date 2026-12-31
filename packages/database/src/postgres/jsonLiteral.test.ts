@@ -1,9 +1,9 @@
 import { eq } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { jsonLiteral } from "./jsonLiteral";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/postgres/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/postgres/aPlayground";
+import { jsonLiteral } from "@ValenceDatabase/postgres/jsonLiteral";
+import type { AnyDatabase } from "@ValenceDatabase/postgres/AnyDatabase";
 
 let db: AnyDatabase;
 

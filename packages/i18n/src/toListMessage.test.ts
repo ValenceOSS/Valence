@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { toListMessage } from "./toListMessage";
-import { toMessage } from "./toMessage";
+import { toListMessage } from "@ValenceI18n/toListMessage";
+import { toMessage } from "@ValenceI18n/toMessage";
 
 describe("toListMessage", () => {
   it("names one thing alone", () => {

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { sendWithProgress } from "./sendWithProgress";
+import { sendWithProgress } from "@ValenceScreens/admin/sendWithProgress";
 
 type Listener = (event: { loaded: number }) => void;
 

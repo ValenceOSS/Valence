@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
 import { screenTimeQueries } from "@ValenceClient/query/screenTimeQueries";
-import { useScreenTime } from "./useScreenTime";
+import { useScreenTime } from "@ValenceClient/screenTime/useScreenTime";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

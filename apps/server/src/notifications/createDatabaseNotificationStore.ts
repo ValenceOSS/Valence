@@ -18,8 +18,11 @@ import {
 import { toIso } from "@ValenceCore/functions/toIso";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { Notification } from "@ValenceContracts/schemas/Notification";
-import { keptSince } from "./keptSince";
-import type { NotificationRecipient, NotificationStore } from "./NotificationStore";
+import { keptSince } from "@ValenceServer/notifications/keptSince";
+import type {
+  NotificationRecipient,
+  NotificationStore,
+} from "@ValenceServer/notifications/NotificationStore";
 
 /**
  * Notifications and their read state, held in the database, along with the preferences saying which

@@ -7,7 +7,7 @@ import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
 import { fetchProfilePlugins } from "@ValenceClient/profiles/fetchProfilePlugins";
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { t } from "@ValenceI18n/t";
-import { ChildPlugins } from "./ChildPlugins";
+import { ChildPlugins } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/components/ChildPlugins/ChildPlugins";
 
 vi.mock("@ValenceClient/about/useServerHas", () => ({ useServerHas: vi.fn() }));
 

@@ -1,5 +1,5 @@
 import { Dialog } from "@ValenceUI/Dialog";
-import type { DrawerProps } from "./Drawer.types";
+import type { DrawerProps } from "@ValenceUI/Drawer.types";
 
 /**
  * A dialog that rises from the foot of the screen rather than standing at its centre, for content

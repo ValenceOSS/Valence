@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { overFrames } from "./overFrames";
+import { overFrames } from "@ValenceLabs/core/animations/overFrames";
 
 describe("overFrames", () => {
   it("grows from where the popup covers its trigger", () => {

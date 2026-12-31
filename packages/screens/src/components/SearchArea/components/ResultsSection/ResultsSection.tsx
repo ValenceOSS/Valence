@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { t } from "@ValenceI18n/t";
-import type { ResultsSectionProps } from "./ResultsSection.types";
+import type { ResultsSectionProps } from "@ValenceScreens/components/SearchArea/components/ResultsSection/ResultsSection.types";
 
 /**
  * One kind of search result under its own heading, with a way to see only that kind.

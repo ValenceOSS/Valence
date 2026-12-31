@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { databaseTlsOf } from "./databaseTlsOf";
+import { databaseTlsOf } from "@ValenceDatabase/databaseTlsOf";
 
 describe("databaseTlsOf", () => {
   it("has no certificate file where none was named", () => {

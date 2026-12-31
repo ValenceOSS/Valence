@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
-import { theListeningStatus } from "./theListeningStatus";
+import { theListeningStatus } from "@ValenceScreens/playback/theListeningStatus";
 
 const NOW = 1_755_000_000_000;
 

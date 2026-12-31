@@ -5,7 +5,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchMix } from "@ValenceClient/music/fetchMixes";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
-import { AMix } from "./AMix";
+import { AMix } from "@ValenceMobile/components/AMix/AMix";
 import type { MusicMix } from "@ValenceContracts/schemas/MusicMix";
 
 jest.mock("@ValenceClient/music/fetchMixes");

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { EditorsShelves } from "./EditorsShelves";
+import { EditorsShelves } from "@ValenceScreens/components/EditorsShelves/EditorsShelves";
 
 const PLAYLIST = {
   id: "apple:pl.1",

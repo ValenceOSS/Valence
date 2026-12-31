@@ -11,7 +11,7 @@ import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
 import { GuideCell } from "@ValenceTv/screens/LiveGuide/components/GuideCell/GuideCell";
 import type { View as ViewElement } from "react-native";
 import type { GuideCell as GuideCellShape } from "@ValenceClient/live/guideCellsOf";
-import type { GuideRowProps } from "./GuideRow.types";
+import type { GuideRowProps } from "@ValenceTv/screens/LiveGuide/components/GuideRow/GuideRow.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const CHANNEL_WIDTH = 400;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isTimeToReadyAhead } from "./isTimeToReadyAhead";
+import { isTimeToReadyAhead } from "@ValenceClient/playback/isTimeToReadyAhead";
 
 describe("isTimeToReadyAhead", () => {
   it("waits until the last stretch of an episode", () => {

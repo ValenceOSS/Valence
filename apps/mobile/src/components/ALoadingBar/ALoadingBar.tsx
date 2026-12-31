@@ -3,7 +3,7 @@ import { Animated, StyleSheet, View } from "react-native";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { ALoadingBarProps } from "./ALoadingBar.types";
+import type { ALoadingBarProps } from "@ValenceMobile/components/ALoadingBar/ALoadingBar.types";
 
 const WIDE = 160;
 

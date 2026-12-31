@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 import { APluginPanel } from "@ValenceMobile/components/APluginPanels/components/APluginPanel/APluginPanel";
 import { pluginQueries } from "@ValenceClient/query/pluginQueries";
-import type { APluginPanelsProps } from "./APluginPanels.types";
+import type { APluginPanelsProps } from "@ValenceMobile/components/APluginPanels/APluginPanels.types";
 
 const styles = StyleSheet.create({
   panels: { gap: 16 },

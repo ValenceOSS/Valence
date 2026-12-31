@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GetSessionResponseSchema, SignInResponseSchema } from "./Session";
+import { GetSessionResponseSchema, SignInResponseSchema } from "@ValenceContracts/schemas/Session";
 
 describe("GetSessionResponseSchema", () => {
   it("treats a null body as signed out", () => {

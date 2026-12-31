@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ProwlarrIndexerSchema } from "./ProwlarrIndexerSchema";
+import { ProwlarrIndexerSchema } from "@ValenceRequests/arrApps/schemas/ProwlarrIndexerSchema";
 
 describe("ProwlarrIndexerSchema", () => {
   it("reads an indexer of Prowlarr’s, with its categories and whether it is public", () => {

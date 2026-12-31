@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { useObservabilitySearch } from "./useObservabilitySearch";
+import { useObservabilitySearch } from "@ValenceScreens/admin/useObservabilitySearch";
 import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 
 const LOGS: ObservabilitySearch = { view: "logs" };

@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { GifSearch } from "./GifSearch";
+import { GifSearch } from "@ValenceScreens/components/FaceEditor/components/GifSearch/GifSearch";
 
 const GIF = {
   id: "wave",

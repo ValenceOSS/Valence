@@ -21,7 +21,7 @@ import { SHARE_LASTS } from "@ValenceClient/sharing/SHARE_LASTS";
 import { newShareFor } from "@ValenceClient/sharing/newShareFor";
 import { createShare, shareAddress } from "@ValenceClient/sharing/fetchShares";
 import { bookCoverUrl } from "@ValenceClient/books/fetchBooks";
-import type { ShareDialogProps } from "./ShareDialog.types";
+import type { ShareDialogProps } from "@ValenceScreens/components/ShareDialog/ShareDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

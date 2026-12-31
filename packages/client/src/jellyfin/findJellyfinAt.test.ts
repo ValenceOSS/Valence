@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { findJellyfinAt } from "./findJellyfinAt";
-import { aFakeJellyfin } from "./testing/aFakeJellyfin";
+import { findJellyfinAt } from "@ValenceClient/jellyfin/findJellyfinAt";
+import { aFakeJellyfin } from "@ValenceClient/jellyfin/testing/aFakeJellyfin";
 
 describe("findJellyfinAt", () => {
   it("finds a Jellyfin server by what it says about itself", async () => {

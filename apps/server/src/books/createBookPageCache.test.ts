@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
-import { createBookPageCache } from "./createBookPageCache";
-import type { BookPageBytes } from "./BookFile";
+import { createBookPageCache } from "@ValenceServer/books/createBookPageCache";
+import type { BookPageBytes } from "@ValenceServer/books/BookFile";
 
 const aPage = async (): Promise<BookPageBytes> => ({
   bytes: new Uint8Array(

@@ -12,7 +12,7 @@ import { shareQueries } from "@ValenceClient/query/shareQueries";
 import { shareStanding } from "@ValenceClient/sharing/shareStanding";
 import { ShareRow } from "@ValenceScreens/components/AccountArea/components/SharePanel/components/ShareRow/ShareRow";
 import type { Share } from "@ValenceContracts/schemas/Share";
-import type { SharePanelProps } from "./SharePanel.types";
+import type { SharePanelProps } from "@ValenceScreens/components/AccountArea/components/SharePanel/SharePanel.types";
 import { t } from "@ValenceI18n/t";
 
 /**

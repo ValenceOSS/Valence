@@ -13,7 +13,7 @@ import { RowFoldButton } from "@ValenceScreens/components/AdminArea/components/R
 import { MediaPoster } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { ShelfItem } from "@ValenceScreens/components/AdminArea/components/MediaPanel/ShelfItem.types";
-import type { ShelfTableProps } from "./ShelfTable.types";
+import type { ShelfTableProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/ShelfTable/ShelfTable.types";
 import { t } from "@ValenceI18n/t";
 
 /**

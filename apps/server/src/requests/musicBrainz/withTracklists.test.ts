@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withTracklists } from "./withTracklists";
+import { withTracklists } from "@ValenceServer/requests/musicBrainz/withTracklists";
 
 const ALBUM = { id: "album", title: "An Album", type: "album" as const, firstReleased: null };
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createMemoryAuth } from "./createMemoryAuth";
-import { carriesASessionCookie } from "./bearerWithoutACookie";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
+import { carriesASessionCookie } from "@ValenceServer/auth/bearerWithoutACookie";
 
 const BASE_URL = "http://localhost:8420";
 

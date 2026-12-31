@@ -6,8 +6,8 @@ import { createDatabaseMusicPlays } from "@ValenceServer/music/mixes/createDatab
 import { createDatabaseRatingService } from "@ValenceServer/ratings/createDatabaseRatingService";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
-import { createDatabaseMusicService } from "./createDatabaseMusicService";
-import { createDatabaseMusicStore } from "./createDatabaseMusicStore";
+import { createDatabaseMusicService } from "@ValenceServer/music/createDatabaseMusicService";
+import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

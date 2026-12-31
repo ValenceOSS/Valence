@@ -14,7 +14,7 @@ import { SettingGroup } from "@ValenceTv/components/SettingGroup/SettingGroup";
 import { SettingRow } from "@ValenceTv/components/SettingRow/SettingRow";
 import { AccountPane } from "@ValenceTv/screens/Account/components/AccountPane/AccountPane";
 import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
-import type { PlaybackPageProps } from "./PlaybackPage.types";
+import type { PlaybackPageProps } from "@ValenceTv/screens/Account/components/PlaybackPage/PlaybackPage.types";
 import { t } from "@ValenceI18n/t";
 
 /**

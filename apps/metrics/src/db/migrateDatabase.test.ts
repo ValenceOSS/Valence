@@ -1,13 +1,15 @@
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
-import { migrateDatabase } from "./migrateDatabase";
+import { migrateDatabase } from "@ValenceMetrics/db/migrateDatabase";
 
 vi.mock("drizzle-orm/postgres-js/migrator", () => ({
   migrate: vi.fn(() => Promise.resolve(undefined)),
 }));
 
-vi.mock("./openDatabase", () => ({ openDatabase: vi.fn(() => ({ isTheDatabase: true })) }));
+vi.mock("@ValenceMetrics/db/openDatabase", () => ({
+  openDatabase: vi.fn(() => ({ isTheDatabase: true })),
+}));
 
 describe("migrateDatabase", () => {
   afterEach(() => {

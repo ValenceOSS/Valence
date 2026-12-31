@@ -11,7 +11,7 @@ import { translateMessage } from "@ValenceI18n/translateMessage";
 import { ImportReportView } from "@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView";
 import { RunProgress } from "@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress";
 import { useImportRun } from "@ValenceScreens/components/ImportWizard/useImportRun";
-import type { PlanStepProps } from "./PlanStep.types";
+import type { PlanStepProps } from "@ValenceScreens/components/ImportWizard/components/PlanStep/PlanStep.types";
 
 /**
  * The dry run: everything on the old server read and matched without anything written, followed

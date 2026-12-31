@@ -6,7 +6,7 @@ import { timelineMarks } from "@ValenceClient/playback/timelineMarks";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { TrickplayThumb } from "@ValenceTv/screens/Player/components/TrickplayThumb/TrickplayThumb";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ScrubberProps } from "./Scrubber.types";
+import type { ScrubberProps } from "@ValenceTv/screens/Player/components/Scrubber/Scrubber.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

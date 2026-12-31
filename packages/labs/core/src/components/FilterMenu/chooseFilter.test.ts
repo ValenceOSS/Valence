@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseFilter } from "./chooseFilter";
+import { chooseFilter } from "@ValenceLabs/core/components/FilterMenu/chooseFilter";
 
 const GENRES = {
   name: "Genre",

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { SeasonMate } from "./SeasonMate";
+import { SeasonMate } from "@ValenceScreens/components/SeasonMate/SeasonMate";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episode: MediaSummary = {

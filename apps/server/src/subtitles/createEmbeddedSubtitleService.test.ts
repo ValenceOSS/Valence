@@ -4,8 +4,8 @@ import {
   createEmbeddedSubtitleService,
   describeSubtitle,
   marksHearingImpaired,
-} from "./createEmbeddedSubtitleService";
-import type { EmbeddedStream } from "./createEmbeddedSubtitleService";
+} from "@ValenceServer/subtitles/createEmbeddedSubtitleService";
+import type { EmbeddedStream } from "@ValenceServer/subtitles/createEmbeddedSubtitleService";
 import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
 
 const MEDIA_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";

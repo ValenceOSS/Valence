@@ -6,7 +6,7 @@ import { DotField } from "@ValenceLabs/core/components/DotField/DotField";
 import { useSiteTheme } from "@ValenceLabs/core/functions/useSiteTheme";
 import { glowOfLights } from "@ValenceCore/functions/glowOfLights";
 import { useUnderTheWindowBar } from "@ValenceScreens/desktop/useUnderTheWindowBar";
-import type { WayInBackgroundProps } from "./WayInBackground.types";
+import type { WayInBackgroundProps } from "@ValenceScreens/components/WayInBackground/WayInBackground.types";
 
 const VALENCE_BLUE = "var(--color-accent)";
 

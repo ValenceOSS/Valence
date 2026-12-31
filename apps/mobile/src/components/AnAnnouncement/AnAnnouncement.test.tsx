@@ -1,5 +1,5 @@
 import { render, userEvent } from "@testing-library/react-native";
-import { AnAnnouncement } from "./AnAnnouncement";
+import { AnAnnouncement } from "@ValenceMobile/components/AnAnnouncement/AnAnnouncement";
 
 const announcement = {
   id: "a",

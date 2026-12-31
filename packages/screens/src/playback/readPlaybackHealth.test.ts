@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { readPlaybackHealth, encodedSeconds, bufferedAhead } from "./readPlaybackHealth";
+import {
+  readPlaybackHealth,
+  encodedSeconds,
+  bufferedAhead,
+} from "@ValenceScreens/playback/readPlaybackHealth";
 
 type Range = { start: number; end: number };
 

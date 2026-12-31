@@ -12,7 +12,7 @@ import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemo
 import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
-import { createMemoryProfileService } from "./createMemoryProfileService";
+import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
 import { createMemoryHouseholdService } from "@ValenceServer/household/createMemoryHouseholdService";
 import { createMemoryPermissionService } from "@ValenceServer/auth/createMemoryPermissionService";
 import { makeAdministrator, signUpForTest } from "@ValenceServer/auth/signUpForTest";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Requester } from "@ValenceContracts/schemas/MediaRequest";
-import { askingProfilesOf } from "./askingProfilesOf";
+import { askingProfilesOf } from "@ValenceServer/requests/arrivals/askingProfilesOf";
 
 const DAD = "00000000-0000-4000-8000-000000000001";
 const KID = "00000000-0000-4000-8000-000000000002";

@@ -2,8 +2,8 @@ import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { isThere } from "./isThere";
-import { moveFile } from "./moveFile";
+import { isThere } from "@ValenceServer/pictures/isThere";
+import { moveFile } from "@ValenceServer/pictures/moveFile";
 
 describe("moveFile", () => {
   it("moves a file, leaving nothing where it was", async () => {

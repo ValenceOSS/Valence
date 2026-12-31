@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeFilms } from "./placeFilms";
+import { placeFilms } from "@ValenceServer/library/placement/placeFilms";
 
 const ROOT = "/movies";
 

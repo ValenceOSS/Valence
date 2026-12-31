@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { newestRunnable } from "./newestRunnable";
+import { newestRunnable } from "@ValenceServer/plugins/catalogue/newestRunnable";
 import type { CatalogueEntry, CatalogueVersion } from "@ValenceSDK/package/CatalogueSchema";
 
 const aVersion = (version: string, apiVersion: string): CatalogueVersion => ({

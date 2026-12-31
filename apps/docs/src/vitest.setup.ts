@@ -1,10 +1,8 @@
 import "@testing-library/jest-dom/vitest";
 import { configure } from "@testing-library/react";
 import { afterEach } from "vitest";
-import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import { tidyAfterATest } from "@ValenceDocs/testing/tidyAfterATest";
 import "@valence/ui/src/testing/stubTheLight";
-import "@valence/ui/src/testing/stubMediaElements";
-import "@valence/ui/src/testing/stubLayout";
 import { MotionGlobalConfig } from "motion/react";
 
 class LayoutlessResizeObserver implements ResizeObserver {
@@ -25,22 +23,12 @@ if (!("ResizeObserver" in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 
-if (!("getAnimations" in Element.prototype)) {
-  Object.defineProperty(Element.prototype, "getAnimations", {
-    configurable: true,
-    writable: true,
-    value: () => [],
-  });
-}
-
-if (!("scrollIntoView" in Element.prototype)) {
-  Element.prototype.scrollIntoView = (): void => undefined;
-}
-
 class UnwatchedIntersectionObserver implements IntersectionObserver {
   root: Element | Document | null = null;
 
   rootMargin = "";
+
+  readonly scrollMargin = "";
 
   thresholds: ReadonlyArray<number> = [];
 
@@ -64,6 +52,8 @@ class UnwatchedIntersectionObserver implements IntersectionObserver {
 if (!("IntersectionObserver" in globalThis)) {
   globalThis.IntersectionObserver = UnwatchedIntersectionObserver;
 }
+
+window.scrollTo = () => undefined;
 
 MotionGlobalConfig.skipAnimations = true;
 

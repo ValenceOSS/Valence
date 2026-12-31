@@ -7,7 +7,7 @@ import {
   createRoute,
   createRouter,
 } from "@tanstack/react-router";
-import type { RoutedAtProps } from "./RoutedAt.types";
+import type { RoutedAtProps } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeaturePages/components/RoutedAt/RoutedAt.types";
 
 /**
  * One of the app's own pages at one of its addresses, whatever the landing's own address is, so a

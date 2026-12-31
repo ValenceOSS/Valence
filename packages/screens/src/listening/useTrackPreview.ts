@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { bookAudioUrl } from "@ValenceClient/books/fetchListening";
 import { theAudiobookPlayer } from "@ValenceClient/books/theAudiobookPlayer";
 import { theMusicPlayer } from "@ValenceClient/music/theMusicPlayer";
-import { theBrowsersListeningAudio } from "./theBrowsersListeningAudio";
+import { theBrowsersListeningAudio } from "@ValenceScreens/listening/theBrowsersListeningAudio";
 import type { AudiobookTrack } from "@ValenceClient/books/createAudiobookPlayer";
 
 type TrackPreview = {

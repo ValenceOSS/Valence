@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { escapeHtml } from "@ValenceServer/text/escapeHtml";
-import { fitEscaped } from "./fitEscaped";
+import { fitEscaped } from "@ValenceServer/webhooks/fitEscaped";
 
 describe("fitEscaped", () => {
   it("escapes text that fits as it is", () => {

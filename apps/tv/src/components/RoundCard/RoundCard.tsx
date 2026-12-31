@@ -7,7 +7,7 @@ import { Shade } from "@ValenceTv/components/Shade/Shade";
 import { ROUND_CARD_SIZE } from "@ValenceTv/components/RoundCard/ROUND_CARD_SIZE";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { RoundCardProps } from "./RoundCard.types";
+import type { RoundCardProps } from "@ValenceTv/components/RoundCard/RoundCard.types";
 
 /**
  * A programme as a large round picture with its logo across the lower part, the way a child's front

@@ -8,8 +8,8 @@ import type { BadgeTone } from "@ValenceUI/Badge.types";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
-import { ArrLibraryChoiceRow } from "./components/ArrLibraryChoiceRow/ArrLibraryChoiceRow";
-import type { ArrImportPlanViewProps } from "./ArrImportPlanView.types";
+import { ArrLibraryChoiceRow } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow";
+import type { ArrImportPlanViewProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/ArrImportPlanView.types";
 
 const STANDINGS: Readonly<Record<ArrImportStanding, { label: string; tone: BadgeTone }>> = {
   new: { label: t("screens.importWizard.arrImportStep.willBeAdded"), tone: "accent" },

@@ -11,8 +11,8 @@ import { languageChoices } from "@ValenceClient/language/languageChoices";
 import { CopyableAddress } from "@ValenceScreens/components/CopyableAddress/CopyableAddress";
 import { DOCKER_COMMANDS } from "@ValenceScreens/admin/DOCKER_COMMANDS";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
-import { PosterDrift } from "./components/PosterDrift/PosterDrift";
-import type { WelcomeStepProps } from "./WelcomeStep.types";
+import { PosterDrift } from "@ValenceScreens/components/SetupWizard/components/WelcomeStep/components/PosterDrift/PosterDrift";
+import type { WelcomeStepProps } from "@ValenceScreens/components/SetupWizard/components/WelcomeStep/WelcomeStep.types";
 
 const BUTTON_LEAD = 0.45;
 

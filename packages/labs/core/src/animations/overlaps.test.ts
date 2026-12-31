@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { overlaps } from "./overlaps";
+import { overlaps } from "@ValenceLabs/core/animations/overlaps";
 
 describe("overlaps", () => {
   it("knows a popup over its trigger", () => {

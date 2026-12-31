@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aLibraryAt } from "./aLibraryAt";
-import { searchLibraryFiles } from "./searchLibraryFiles";
+import { aLibraryAt } from "@ValenceServer/files/aLibraryAt";
+import { searchLibraryFiles } from "@ValenceServer/files/searchLibraryFiles";
 import type { DirectoryRead, FolderDisk, FolderEntry } from "@ValenceServer/folders/FolderDisk";
 
 const folder = (name: string): FolderEntry => ({ name, isDirectory: true, isSymbolicLink: false });

@@ -23,12 +23,12 @@ import {
   watchProgress,
   musicArtist,
 } from "#dialect/Schema";
-import { createDatabaseLibraryService } from "./createDatabaseLibraryService";
+import { createDatabaseLibraryService } from "@ValenceServer/library/createDatabaseLibraryService";
 import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
-import type { MetadataProvider } from "./MetadataProvider";
+import type { MetadataProvider } from "@ValenceServer/library/MetadataProvider";
 import type { MediaProbe, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 
 const STARTING_POSTGRES_MS = 60_000;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DeviceProfileSchema } from "@ValenceContracts/schemas/DeviceProfile";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
-import { whySoundIsRefused } from "./whySoundIsRefused";
+import { whySoundIsRefused } from "@ValenceCore/functions/whySoundIsRefused";
 
 const profile = DeviceProfileSchema.parse({
   schemaVersion: 1,

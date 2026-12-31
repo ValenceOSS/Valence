@@ -1,4 +1,4 @@
-import { compressTheBundle } from "./compressTheBundle";
+import { compressTheBundle } from "@ValenceCore/build/compressTheBundle";
 
 const written = compressTheBundle(process.argv[2] ?? "web-dist");
 

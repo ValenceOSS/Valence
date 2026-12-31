@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import type * as FetchAdmin from "@ValenceClient/admin/fetchAdmin";
 import type * as FetchRequests from "@ValenceClient/requests/fetchRequests";
-import { AlertsPanel } from "./AlertsPanel";
+import { AlertsPanel } from "@ValenceScreens/components/AdminArea/components/AlertsPanel/AlertsPanel";
 
 const fetchAdminOverview = vi.hoisted(() => vi.fn());
 const saveHiddenAlerts = vi.hoisted(() => vi.fn());

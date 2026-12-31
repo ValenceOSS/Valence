@@ -7,7 +7,7 @@ import { askWhetherTheDeviceMayIn, startDeviceGrant } from "@ValenceClient/sessi
 import { anAddressAPhoneCanReach } from "@ValenceClient/session/anAddressAPhoneCanReach";
 import { whereToTypeTheCode } from "@ValenceClient/session/whereToTypeTheCode";
 import type { DeviceGrant } from "@ValenceClient/session/auth";
-import type { TelevisionHandoffProps } from "./TelevisionHandoff.types";
+import type { TelevisionHandoffProps } from "@ValenceScreens/components/TelevisionHandoff/TelevisionHandoff.types";
 import { t } from "@ValenceI18n/t";
 
 const SLOWS_BY_SECONDS = 5;

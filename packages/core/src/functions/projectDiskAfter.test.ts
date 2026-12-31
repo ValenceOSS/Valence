@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { projectDiskAfter } from "./projectDiskAfter";
+import { projectDiskAfter } from "@ValenceCore/functions/projectDiskAfter";
 
 const candidates = [
   { sizeBytes: 70_000_000_000, estimatedBytes: 6_000_000_000 },

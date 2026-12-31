@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { QueryClient } from "@tanstack/react-query";
-import { findAShow } from "./findAShow";
+import { findAShow } from "@ValenceClient/library/findAShow";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 import type { ShowSummary } from "@ValenceContracts/schemas/Show";
 

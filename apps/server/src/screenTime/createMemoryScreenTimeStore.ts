@@ -1,8 +1,8 @@
 import type { ScreenTimeDay } from "@ValenceContracts/schemas/ScreenTime";
-import { emptyDay } from "./emptyDay";
-import { limitsAnything } from "./limitsAnything";
-import { SECONDS_COLUMN_OF } from "./SECONDS_COLUMN_OF";
-import type { HeldRules, ScreenTimeStore } from "./ScreenTimeStore";
+import { emptyDay } from "@ValenceServer/screenTime/emptyDay";
+import { limitsAnything } from "@ValenceServer/screenTime/limitsAnything";
+import { SECONDS_COLUMN_OF } from "@ValenceServer/screenTime/SECONDS_COLUMN_OF";
+import type { HeldRules, ScreenTimeStore } from "@ValenceServer/screenTime/ScreenTimeStore";
 
 /**
  * Each profile's screen-time rules and what it played each day, held in memory for tests and for a

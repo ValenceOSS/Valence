@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createConsoleWindow } from "./createConsoleWindow";
+import { createConsoleWindow } from "@ValenceRequests/createConsoleWindow";
 
 describe("createConsoleWindow", () => {
   it("keeps each line with when it was written and how serious it is", () => {

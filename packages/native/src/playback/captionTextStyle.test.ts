@@ -1,5 +1,5 @@
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
-import { captionTextStyle } from "./captionTextStyle";
+import { captionTextStyle } from "@ValenceNative/playback/captionTextStyle";
 
 describe("captionTextStyle", () => {
   it("draws the defaults as white lettering on a dark box with an outline", () => {

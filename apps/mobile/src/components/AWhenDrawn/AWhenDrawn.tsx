@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { AWhenDrawnProps } from "./AWhenDrawn.types";
+import type { AWhenDrawnProps } from "@ValenceMobile/components/AWhenDrawn/AWhenDrawn.types";
 
 /**
  * Draws what it holds, and says so once when it first is — so a long list can ask for its next page

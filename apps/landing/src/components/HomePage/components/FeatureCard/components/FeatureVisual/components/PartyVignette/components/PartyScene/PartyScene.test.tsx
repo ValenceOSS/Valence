@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { PartyScene } from "./PartyScene";
+import { PartyScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PartyVignette/components/PartyScene/PartyScene";
 
 /**
  * Draws the scene at one frame of it.

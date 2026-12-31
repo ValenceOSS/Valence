@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createFilingBoard } from "./createFilingBoard";
+import { createFilingBoard } from "@ValenceRequests/downloads/createFilingBoard";
 
 describe("createFilingBoard", () => {
   it("says nothing of a download no pass has lined up", () => {

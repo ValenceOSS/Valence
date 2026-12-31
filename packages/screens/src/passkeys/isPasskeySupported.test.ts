@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { installPlatform, platformInUse } from "@ValenceClient/platform/installPlatform";
 import type { Passkeys } from "@ValenceClient/platform/Platform.types";
-import { isPasskeySupported, describePasskeyUnavailability } from "./isPasskeySupported";
+import {
+  isPasskeySupported,
+  describePasskeyUnavailability,
+} from "@ValenceScreens/passkeys/isPasskeySupported";
 
 const setContext = (options: { secure: boolean; hasCredential: boolean; origin?: string }) => {
   vi.stubGlobal("window", {

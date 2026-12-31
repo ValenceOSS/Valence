@@ -6,7 +6,7 @@ import {
   reportNowWatchingRoute,
 } from "@ValenceServer/routes/VideoDeviceRoute";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { VideoDevices } from "./createVideoDevices";
+import type { VideoDevices } from "@ValenceServer/video/createVideoDevices";
 import { refuse } from "@ValenceI18n/refuse";
 
 type VideoDeviceRouteOptions = {

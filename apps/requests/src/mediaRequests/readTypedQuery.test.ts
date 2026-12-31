@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readTypedQuery } from "./readTypedQuery";
+import { readTypedQuery } from "@ValenceRequests/mediaRequests/readTypedQuery";
 
 describe("readTypedQuery", () => {
   it("reads what was typed, with its spacing tidied", () => {

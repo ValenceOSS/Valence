@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchChapterTitles } from "./fetchChapterTitles";
+import { fetchChapterTitles } from "@ValenceClient/admin/fetchChapterTitles";
 
 const TITLES = { chapters: [], use: "automatic", isEdited: false, lastsSeconds: 60, foundBy: null };
 

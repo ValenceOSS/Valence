@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ContentAdvisory } from "./ContentAdvisory";
+import { ContentAdvisory } from "@ValenceScreens/components/VideoPlayer/components/ContentAdvisory/ContentAdvisory";
 
 describe("ContentAdvisory", () => {
   it("says what a title is rated and contains while it is the moment to", () => {

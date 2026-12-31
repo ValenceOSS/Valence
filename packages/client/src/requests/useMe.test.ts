@@ -5,7 +5,7 @@ import type { SessionUser } from "@ValenceContracts/schemas/Session";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { useMe } from "./useMe";
+import { useMe } from "@ValenceClient/requests/useMe";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 type ProfileList = { profiles: ViewerProfile[]; chosenProfileId: string | null };

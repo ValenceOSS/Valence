@@ -10,7 +10,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { addToCollection, createCollection } from "@ValenceClient/collections/fetchCollections";
 import { collectionQueries } from "@ValenceClient/query/collectionQueries";
-import type { AnAddToCollectionSheetProps } from "./AnAddToCollectionSheet.types";
+import type { AnAddToCollectionSheetProps } from "@ValenceMobile/components/AnAddToCollectionSheet/AnAddToCollectionSheet.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

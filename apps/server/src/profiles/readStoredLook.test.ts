@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { PLAIN_LOOK } from "@ValenceContracts/schemas/ProfileLook";
 import type { ProfileLook } from "@ValenceContracts/schemas/ProfileLook";
-import { readStoredLook } from "./readStoredLook";
+import { readStoredLook } from "@ValenceServer/profiles/readStoredLook";
 
 describe("readStoredLook", () => {
   it("reads nothing when no look was kept", () => {

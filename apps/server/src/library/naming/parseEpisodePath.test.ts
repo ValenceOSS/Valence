@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseEpisodePath } from "./parseEpisodePath";
+import { parseEpisodePath } from "@ValenceServer/library/naming/parseEpisodePath";
 
 const EPISODE_NUMBERS: [string, number | null][] = [
   ["Season 21/One Piece 1001", 1001],

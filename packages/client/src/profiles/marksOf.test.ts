@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
 import { t } from "@ValenceI18n/t";
-import { marksOf } from "./marksOf";
+import { marksOf } from "@ValenceClient/profiles/marksOf";
 
 describe("marksOf", () => {
   it("says an owner is an adult and the owner, and no more where nothing else applies", () => {

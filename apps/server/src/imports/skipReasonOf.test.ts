@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { skipReasonOf } from "./skipReasonOf";
-import type { SourceUser } from "./SourceReader";
+import { skipReasonOf } from "@ValenceServer/imports/skipReasonOf";
+import type { SourceUser } from "@ValenceServer/imports/SourceReader";
 
 const USER: SourceUser = {
   id: "u",

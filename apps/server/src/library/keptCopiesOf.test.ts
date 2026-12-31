@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, mediaRendition } from "#dialect/Schema";
-import { createMediaStore } from "./createMediaStore";
-import { keptCopiesOf } from "./keptCopiesOf";
+import { createMediaStore } from "@ValenceServer/library/createMediaStore";
+import { keptCopiesOf } from "@ValenceServer/library/keptCopiesOf";
 
 const STARTING_POSTGRES_MS = 60_000;
 

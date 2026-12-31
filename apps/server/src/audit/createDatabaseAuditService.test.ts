@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { user } from "#dialect/Schema";
 import { AuditQuerySchema } from "@ValenceContracts/schemas/Audit";
-import { createDatabaseAuditService } from "./createDatabaseAuditService";
+import { createDatabaseAuditService } from "@ValenceServer/audit/createDatabaseAuditService";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { rememberedWidth } from "./rememberedWidth";
+import { rememberedWidth } from "@ValenceScreens/layout/rememberedWidth";
 
 const KEY = "valence.testWidth";
 const width = rememberedWidth(KEY, { narrowest: 200, widest: 400, usual: 300 });

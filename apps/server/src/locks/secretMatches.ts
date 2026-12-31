@@ -1,5 +1,5 @@
 import { timingSafeEqual } from "node:crypto";
-import { scryptOf } from "./scryptOf";
+import { scryptOf } from "@ValenceServer/locks/scryptOf";
 
 /**
  * Whether a password or PIN somebody typed is the one a hash was made from, compared in constant

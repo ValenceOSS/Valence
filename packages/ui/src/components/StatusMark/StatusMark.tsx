@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { cn } from "@ValenceUI/cn";
-import type { StatusMarkProps, StatusMarkState } from "./StatusMark.types";
+import type { StatusMarkProps, StatusMarkState } from "@ValenceUI/StatusMark.types";
 
 const MORPH =
   "transition-[stroke-dasharray,stroke-dashoffset,transform,opacity,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";

@@ -7,7 +7,7 @@ import { SegmentedRow } from "@ValenceUI/SegmentedRow";
 import { TextField } from "@ValenceUI/TextField";
 import { ARR_IMPORT_SOURCE_NAMES } from "@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES";
 import { ARR_IMPORT_SOURCE_KINDS } from "@ValenceContracts/schemas/ArrImport";
-import type { ArrSourcesFormProps } from "./ArrSourcesForm.types";
+import type { ArrSourcesFormProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrSourcesForm/ArrSourcesForm.types";
 import { t } from "@ValenceI18n/t";
 
 const USUAL_ADDRESSES = {

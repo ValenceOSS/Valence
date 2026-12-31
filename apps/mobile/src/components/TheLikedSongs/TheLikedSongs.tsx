@@ -12,7 +12,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
 import { coverAlbumsOf } from "@ValenceClient/music/coverAlbumsOf";
 import type { ScreenRows } from "@ValenceMobile/components/Screen/Screen.types";
-import type { TheLikedSongsProps } from "./TheLikedSongs.types";
+import type { TheLikedSongsProps } from "@ValenceMobile/components/TheLikedSongs/TheLikedSongs.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

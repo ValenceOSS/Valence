@@ -1,7 +1,7 @@
-import type { Notice, ToastData, ToastTone } from "./Toast.types";
-import { toastManager } from "./toastManager";
-import { SHOWN_FOR_MS } from "./SHOWN_FOR_MS";
-import { live } from "./live";
+import type { Notice, ToastData, ToastTone } from "@ValenceLabs/core/components/Toast/Toast.types";
+import { toastManager } from "@ValenceLabs/core/components/Toast/toastManager";
+import { SHOWN_FOR_MS } from "@ValenceLabs/core/components/Toast/SHOWN_FOR_MS";
+import { live } from "@ValenceLabs/core/components/Toast/live";
 
 /** Puts a toast up in the tone given, or changes the one with the same id while it is still up. */
 const show = (tone: ToastTone, message: string, notice: Notice = {}) => {

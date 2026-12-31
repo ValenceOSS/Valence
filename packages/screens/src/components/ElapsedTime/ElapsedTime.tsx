@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { splitElapsed } from "@ValenceClient/admin/splitElapsed";
-import type { ElapsedTimeProps } from "./ElapsedTime.types";
+import type { ElapsedTimeProps } from "@ValenceScreens/components/ElapsedTime/ElapsedTime.types";
 
 /**
  * How long something took, or has been going, drawn with each of its numbers rolling to its new

@@ -11,7 +11,7 @@ import {
   ReadingProgressSchema,
   SaveBookmarkSchema,
   SaveReadingProgressSchema,
-} from "./Book";
+} from "@ValenceContracts/schemas/Book";
 
 const A_BOOK = {
   id: "3f1b6c9e-1a2b-4c3d-8e4f-5a6b7c8d9e0f",

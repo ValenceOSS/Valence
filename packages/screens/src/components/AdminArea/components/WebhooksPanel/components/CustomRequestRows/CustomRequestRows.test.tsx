@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_CUSTOM_TEMPLATES } from "@ValenceContracts/constants/DEFAULT_CUSTOM_TEMPLATES";
 import { DEFAULT_CUSTOM_WEBHOOK } from "@ValenceContracts/constants/DEFAULT_CUSTOM_WEBHOOK";
-import { CustomRequestRows } from "./CustomRequestRows";
+import { CustomRequestRows } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomRequestRows/CustomRequestRows";
 import type { CustomWebhook } from "@ValenceContracts/schemas/Webhook";
 
 const drawn = (setup: CustomWebhook = DEFAULT_CUSTOM_WEBHOOK) => {

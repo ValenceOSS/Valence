@@ -3,11 +3,11 @@ import { z } from "zod";
 import { plainTextOf } from "@ValenceCore/functions/plainTextOf";
 import { audnexusRegionOf } from "@ValenceServer/books/matching/audnexusRegionOf";
 import { titleWordsOf } from "@ValenceServer/books/matching/titleWordsOf";
-import { includesTitle } from "./includesTitle";
+import { includesTitle } from "@ValenceServer/books/about/includesTitle";
 import type { AudibleMarket } from "@ValenceServer/books/discover/audibleMarketOf";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";
-import type { BookAboutFound } from "./BookAboutFound";
+import type { BookAboutFound } from "@ValenceServer/books/about/BookAboutFound";
 
 const COVER_SIZE = "500";
 

@@ -1,6 +1,6 @@
-import { FINAL_ADDRESS } from "./FINAL_ADDRESS";
-import { isPublicWebAddress } from "./isPublicWebAddress";
-import type { Resolve } from "./isPublicWebAddress";
+import { FINAL_ADDRESS } from "@ValenceServer/live/FINAL_ADDRESS";
+import { isPublicWebAddress } from "@ValenceServer/live/isPublicWebAddress";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 
 const MOST_HOPS = 5;
 

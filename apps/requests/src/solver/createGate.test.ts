@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createGate } from "./createGate";
+import { createGate } from "@ValenceRequests/solver/createGate";
 
 /**
  * A task that finishes when told to, and says when it started.

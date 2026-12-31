@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeRatingAge } from "./describeRatingAge";
+import { describeRatingAge } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/describeRatingAge";
 
 describe("describeRatingAge", () => {
   it("says what age a rating is for", () => {

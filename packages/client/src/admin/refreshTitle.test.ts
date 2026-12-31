@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { refreshTitle } from "./refreshTitle";
+import { refreshTitle } from "@ValenceClient/admin/refreshTitle";
 
 const { send } = vi.hoisted(() => ({ send: vi.fn() }));
 

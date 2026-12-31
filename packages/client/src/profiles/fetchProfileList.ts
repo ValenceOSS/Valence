@@ -1,6 +1,6 @@
 import { readFromServer } from "@ValenceClient/query/readFromServer";
 import { ViewerProfileListSchema } from "@ValenceContracts/schemas/ViewerProfile";
-import { profilesAddress } from "./profilesAddress";
+import { profilesAddress } from "@ValenceClient/profiles/profilesAddress";
 
 /**
  * The profiles on an account, and which of them this device has chosen.

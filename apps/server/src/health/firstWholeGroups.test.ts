@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { firstWholeGroups } from "./firstWholeGroups";
+import { firstWholeGroups } from "@ValenceServer/health/firstWholeGroups";
 
 describe("firstWholeGroups", () => {
   it("takes whole groups up to the limit, leaving out a group that would not fit", () => {

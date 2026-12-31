@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namedPreviewUrl } from "./namedPreviewUrl";
+import { namedPreviewUrl } from "@ValenceServer/music/web/namedPreviewUrl";
 
 describe("namedPreviewUrl", () => {
   it("names the song, and its record where that is known", () => {

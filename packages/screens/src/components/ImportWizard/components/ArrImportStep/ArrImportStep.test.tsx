@@ -10,7 +10,7 @@ import type {
   ArrWantedOutcome,
 } from "@ValenceContracts/schemas/ArrImport";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
-import { ArrImportStep } from "./ArrImportStep";
+import { ArrImportStep } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep";
 import type { RequestsAvailability } from "@ValenceContracts/schemas/Requests";
 
 const fetchRequestsAvailability = vi.fn<() => Promise<RequestsAvailability>>();

@@ -12,7 +12,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { SegmentedRow } from "@ValenceMobile/components/SegmentedRow/SegmentedRow";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
-import type { AShareSheetProps } from "./AShareSheet.types";
+import type { AShareSheetProps } from "@ValenceMobile/components/AShareSheet/AShareSheet.types";
 import { t } from "@ValenceI18n/t";
 import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";
 

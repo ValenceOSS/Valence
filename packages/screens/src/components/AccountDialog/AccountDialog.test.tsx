@@ -8,7 +8,7 @@ import { somePluginContributions } from "@ValenceClient/testing/somePluginContri
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { chooseTheLayout } from "@ValenceClient/platform/chooseTheLayout";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { AccountDialog } from "./AccountDialog";
+import { AccountDialog } from "@ValenceScreens/components/AccountDialog/AccountDialog";
 import type { AccountAreaProps } from "@ValenceScreens/components/AccountArea/AccountArea.types";
 import type { AccountHeadProps } from "@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead.types";
 import type * as Auth from "@ValenceClient/session/auth";

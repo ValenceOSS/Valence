@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
-import { DeviceLoadList } from "./DeviceLoadList";
+import { DeviceLoadList } from "@ValenceScreens/components/AdminArea/components/DeviceLoadList/DeviceLoadList";
 
 const CARD: PlacedDevice = {
   id: "pci:0000:01:00.0",

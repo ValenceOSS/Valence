@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { applyLook } from "./applyLook";
+import { applyLook } from "@ValenceScreens/look/applyLook";
 
 const PLAIN = { textSize: "default", transparency: "system", accent: null } as const;
 

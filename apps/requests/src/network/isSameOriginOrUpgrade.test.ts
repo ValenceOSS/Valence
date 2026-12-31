@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSameOriginOrUpgrade } from "./isSameOriginOrUpgrade";
+import { isSameOriginOrUpgrade } from "@ValenceRequests/network/isSameOriginOrUpgrade";
 
 describe("isSameOriginOrUpgrade", () => {
   it("accepts the same origin, and the same host upgraded to https", () => {

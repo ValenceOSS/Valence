@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
-import { resolveQualityStep, frameRateAllowance } from "./resolveQualityStep";
+import { resolveQualityStep, frameRateAllowance } from "@ValenceCore/functions/resolveQualityStep";
 
 const media: MediaItem = {
   id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { LIBRARIES } from "@ValenceRequests/arrImport/testing/LIBRARIES";
 import { aSetup } from "@ValenceRequests/arrImport/testing/aSetup";
-import { plannedLibrariesOf } from "./plannedLibrariesOf";
-import { plannedProfilesOf } from "./plannedProfilesOf";
+import { plannedLibrariesOf } from "@ValenceRequests/arrImport/plannedLibrariesOf";
+import { plannedProfilesOf } from "@ValenceRequests/arrImport/plannedProfilesOf";
 
 const MAPPINGS = [
   { from: "/movies", to: "/media/Films" },

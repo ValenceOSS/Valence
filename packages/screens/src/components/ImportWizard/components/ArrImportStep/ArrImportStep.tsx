@@ -19,13 +19,16 @@ import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { applyArrImport } from "@ValenceClient/requests/applyArrImport";
 import { askForArrWanted } from "@ValenceClient/requests/askForArrWanted";
 import { planArrImport } from "@ValenceClient/requests/planArrImport";
-import { ArrImportOutcome } from "./components/ArrImportOutcome/ArrImportOutcome";
-import { ArrImportPlanView } from "./components/ArrImportPlanView/ArrImportPlanView";
-import { ArrPathMappingsForm } from "./components/ArrPathMappingsForm/ArrPathMappingsForm";
-import { ArrSourcesForm } from "./components/ArrSourcesForm/ArrSourcesForm";
-import { askOf } from "./askOf";
-import { wantedBatchesOf } from "./wantedBatchesOf";
-import type { ArrImportStepProps, ArrSourceRow } from "./ArrImportStep.types";
+import { ArrImportOutcome } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportOutcome/ArrImportOutcome";
+import { ArrImportPlanView } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/ArrImportPlanView";
+import { ArrPathMappingsForm } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrPathMappingsForm/ArrPathMappingsForm";
+import { ArrSourcesForm } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrSourcesForm/ArrSourcesForm";
+import { askOf } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/askOf";
+import { wantedBatchesOf } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/wantedBatchesOf";
+import type {
+  ArrImportStepProps,
+  ArrSourceRow,
+} from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep.types";
 import { t } from "@ValenceI18n/t";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 

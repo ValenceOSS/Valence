@@ -4,7 +4,7 @@ import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import type { ReactElement } from "react";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { ACatalogueCard } from "./ACatalogueCard";
+import { ACatalogueCard } from "@ValenceMobile/components/ACatalogueCard/ACatalogueCard";
 
 /**
  * Draws with a cache holding what this viewer has watched.

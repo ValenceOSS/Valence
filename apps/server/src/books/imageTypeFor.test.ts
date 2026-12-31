@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { imageTypeFor } from "./imageTypeFor";
+import { imageTypeFor } from "@ValenceServer/books/imageTypeFor";
 
 describe("imageTypeFor", () => {
   it("reads a drawing", () => {

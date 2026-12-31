@@ -8,7 +8,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { ADurationWheels } from "@ValenceMobile/components/ADurationWheels/ADurationWheels";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AnAllowanceChoiceProps } from "./AnAllowanceChoice.types";
+import type { AnAllowanceChoiceProps } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AnAllowanceChoice/AnAllowanceChoice.types";
 import { t } from "@ValenceI18n/t";
 
 const MOST_HOURS = 24;

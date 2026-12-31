@@ -1,11 +1,11 @@
 import { randomUUID } from "node:crypto";
 import type { AuditEntry } from "@ValenceContracts/schemas/Audit";
-import { auditEntryMatches } from "./auditEntryMatches";
-import { readAuditCursor, writeAuditCursor } from "./auditCursor";
-import { auditExpiry } from "./auditExpiry";
-import { mergeAuditDetail } from "./mergeAuditDetail";
-import { SIGN_IN_AUDIT_ACTIONS } from "./SIGN_IN_AUDIT_ACTIONS";
-import type { AuditService } from "./AuditService";
+import { auditEntryMatches } from "@ValenceServer/audit/auditEntryMatches";
+import { readAuditCursor, writeAuditCursor } from "@ValenceServer/audit/auditCursor";
+import { auditExpiry } from "@ValenceServer/audit/auditExpiry";
+import { mergeAuditDetail } from "@ValenceServer/audit/mergeAuditDetail";
+import { SIGN_IN_AUDIT_ACTIONS } from "@ValenceServer/audit/SIGN_IN_AUDIT_ACTIONS";
+import type { AuditService } from "@ValenceServer/audit/AuditService";
 
 /**
  * Orders two entries newest first, the later-written first where two share a moment.

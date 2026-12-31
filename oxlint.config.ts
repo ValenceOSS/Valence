@@ -1,11 +1,5 @@
 import { defineConfig } from "oxlint";
 
-const PARENT_IMPORT_BAN = {
-  group: ["../*"],
-  message:
-    "Parent-relative imports are banned. Use @ValenceUI/*, @ValenceLabs/*, @ValenceCore/*, @ValenceContracts/*, @ValenceSDK/* or @ValenceI18n/*.",
-};
-
 const RETIRED_ICON_SET_BAN = {
   group: ["@hugeicons/*"],
   message:
@@ -13,7 +7,6 @@ const RETIRED_ICON_SET_BAN = {
 };
 
 const SHARED_IMPORT_BANS = [
-  PARENT_IMPORT_BAN,
   {
     group: ["@tabler/icons-react", "@remixicon/react", "lucide-react", "@phosphor-icons/*"],
     message:
@@ -23,7 +16,6 @@ const SHARED_IMPORT_BANS = [
 ];
 
 const LANDING_IMPORT_BANS = [
-  PARENT_IMPORT_BAN,
   {
     group: ["@remixicon/react", "lucide-react", "@phosphor-icons/*"],
     message:
@@ -257,6 +249,7 @@ export default defineConfig({
     ...Object.fromEntries(TYPE_AWARE_RULES.map((rule) => [rule, "error"])),
     "valence/no-comments": "error",
     "valence/display-name": "error",
+    "valence/no-relative-imports": "error",
     "no-restricted-imports": ["error", { patterns: [...SHARED_IMPORT_BANS] }],
     "valence/banned-syntax": ["error", ...SYNTAX_BANS],
   },

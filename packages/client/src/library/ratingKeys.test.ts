@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keyFor, keyOf } from "./ratingKeys";
+import { keyFor, keyOf } from "@ValenceClient/library/ratingKeys";
 
 const AN_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";
 

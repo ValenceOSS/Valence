@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { SetupStepFrame } from "./SetupStepFrame";
+import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
 
 describe("SetupStepFrame", () => {
   it("moves focus to the heading as the step arrives", () => {

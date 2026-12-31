@@ -1,5 +1,5 @@
 import { testIndexer } from "@ValenceClient/requests/fetchIndexers";
-import { failureOfTest } from "./failureOfTest";
+import { failureOfTest } from "@ValenceScreens/components/AdminArea/components/IndexersPanel/failureOfTest";
 import type { Indexer } from "@ValenceContracts/schemas/Indexer";
 
 /**

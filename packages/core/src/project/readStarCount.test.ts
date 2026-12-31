@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readStarCount } from "./readStarCount";
+import { readStarCount } from "@ValenceCore/project/readStarCount";
 
 describe("readStarCount", () => {
   it("reads the star count out of the repository", () => {

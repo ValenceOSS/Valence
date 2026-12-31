@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fetchOpenSubtitle } from "./fetchOpenSubtitle";
+import { fetchOpenSubtitle } from "@ValenceServer/subtitles/finding/fetchOpenSubtitle";
 
 const ACCOUNT = { key: "a-key", username: "", password: "" };
 

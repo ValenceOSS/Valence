@@ -48,7 +48,7 @@ import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows"
 import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
 import type { VideoSetting } from "@ValenceContracts/schemas/VideoRemote";
 import type { VideoRemote } from "@ValenceClient/video/useVideoRemote";
-import type { TheVideoRemoteProps } from "./TheVideoRemote.types";
+import type { TheVideoRemoteProps } from "@ValenceMobile/components/TheVideoRemote/TheVideoRemote.types";
 import { t } from "@ValenceI18n/t";
 
 const A_STEP = 10;

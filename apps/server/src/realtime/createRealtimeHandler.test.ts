@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { createRealtimeHandler } from "./createRealtimeHandler";
-import { createRealtimeRegistry } from "./createRealtimeRegistry";
-import { createEntitlements } from "./createEntitlements";
+import { createRealtimeHandler } from "@ValenceServer/realtime/createRealtimeHandler";
+import { createRealtimeRegistry } from "@ValenceServer/realtime/createRealtimeRegistry";
+import { createEntitlements } from "@ValenceServer/realtime/createEntitlements";
 import { FromServerSchema } from "@ValenceContracts/schemas/Realtime";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
-import type { PresenceBinding, PresenceControl } from "./createRealtimeHandler";
-import type { Schedule } from "./createCoalescer";
+import type {
+  PresenceBinding,
+  PresenceControl,
+} from "@ValenceServer/realtime/createRealtimeHandler";
+import type { Schedule } from "@ValenceServer/realtime/createCoalescer";
 import type { FromServer } from "@ValenceContracts/schemas/Realtime";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
 import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";

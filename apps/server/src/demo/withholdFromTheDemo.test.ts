@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withholdFromTheDemo } from "./withholdFromTheDemo";
+import { withholdFromTheDemo } from "@ValenceServer/demo/withholdFromTheDemo";
 
 describe("withholdFromTheDemo", () => {
   it("takes away handing out share links and keeps everything else", () => {

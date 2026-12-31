@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { randomEpisode } from "./randomEpisode";
+import { randomEpisode } from "@ValenceCore/functions/randomEpisode";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const episodeOf = (id: string, season: number | null, episode: number | null): MediaSummary => ({

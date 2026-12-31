@@ -1,8 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import type { GetStartedProps, GetStartedStep } from "./GetStarted.types";
-import { GetStarted } from "./GetStarted";
+import type {
+  GetStartedProps,
+  GetStartedStep,
+} from "@ValenceScreens/components/GetStarted/GetStarted.types";
+import { GetStarted } from "@ValenceScreens/components/GetStarted/GetStarted";
 
 const aStep = (change: Partial<GetStartedStep> = {}): GetStartedStep => ({
   id: "picture",

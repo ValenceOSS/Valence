@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rangeBetween } from "./rangeBetween";
+import { rangeBetween } from "@ValenceLabs/core/components/FileManager/rangeBetween";
 
 describe("rangeBetween", () => {
   it("takes everything between two ids, either way round", () => {

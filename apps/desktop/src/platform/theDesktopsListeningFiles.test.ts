@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { theDesktopsListeningFiles } from "./theDesktopsListeningFiles";
+import { theDesktopsListeningFiles } from "@ValenceDesktop/platform/theDesktopsListeningFiles";
 
 /**
  * Stands in for what the preload hands the window, answering a fetch only once told to.

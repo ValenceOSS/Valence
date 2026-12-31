@@ -1,4 +1,4 @@
-import { JOB_DEFINITIONS, scheduleQueueNameFor } from "./jobDefinitions";
+import { JOB_DEFINITIONS, scheduleQueueNameFor } from "@ValenceServer/jobs/jobDefinitions";
 
 /**
  * Whether a job finishing is worth telling anybody about.

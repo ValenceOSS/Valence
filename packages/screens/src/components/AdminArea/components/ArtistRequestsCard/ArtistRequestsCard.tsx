@@ -9,7 +9,7 @@ import { useSavedSetting } from "@ValenceScreens/admin/useSavedSetting";
 import { ReleaseTypeChooser } from "@ValenceScreens/components/ReleaseTypeChooser/ReleaseTypeChooser";
 import { t } from "@ValenceI18n/t";
 import type { ReleaseType } from "@ValenceContracts/schemas/MediaRequest";
-import type { ArtistRequestsCardProps } from "./ArtistRequestsCard.types";
+import type { ArtistRequestsCardProps } from "@ValenceScreens/components/AdminArea/components/ArtistRequestsCard/ArtistRequestsCard.types";
 
 /**
  * Which of an artist's releases a request for them downloads, unless the person asking chooses

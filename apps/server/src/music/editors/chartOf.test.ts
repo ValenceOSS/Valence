@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chartOf } from "./chartOf";
+import { chartOf } from "@ValenceServer/music/editors/chartOf";
 
 describe("chartOf", () => {
   it("reads a country’s chart into its size, place and country", () => {

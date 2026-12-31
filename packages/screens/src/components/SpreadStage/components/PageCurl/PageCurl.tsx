@@ -6,7 +6,7 @@ import { composeMatrices } from "@ValenceCore/functions/composeMatrices";
 import { mirrorAcrossSpine } from "@ValenceCore/functions/mirrorAcrossSpine";
 import { pageCurlOf } from "@ValenceCore/functions/pageCurlOf";
 import type { CurlFold, CurlMatrix, CurlPoint } from "@ValenceCore/functions/pageCurl.types";
-import type { PageCurlProps } from "./PageCurl.types";
+import type { PageCurlProps } from "@ValenceScreens/components/SpreadStage/components/PageCurl/PageCurl.types";
 import { t } from "@ValenceI18n/t";
 
 const SHADE_DEPTH = 0.16;

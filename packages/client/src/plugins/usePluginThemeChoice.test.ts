@@ -2,7 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { usePluginThemeChoice } from "./usePluginThemeChoice";
+import { usePluginThemeChoice } from "@ValenceClient/plugins/usePluginThemeChoice";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

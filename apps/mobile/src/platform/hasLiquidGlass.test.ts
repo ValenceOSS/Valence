@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
-import { hasLiquidGlass } from "./hasLiquidGlass";
+import { hasLiquidGlass } from "@ValenceMobile/platform/hasLiquidGlass";
 
 jest.mock("expo", () => ({ requireOptionalNativeModule: jest.fn() }));
 

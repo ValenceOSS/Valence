@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { LinkedServersPanel } from "./LinkedServersPanel";
+import { LinkedServersPanel } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/LinkedServersPanel";
 import type { Linking } from "@ValenceContracts/schemas/LinkedServer";
 
 const fetchLinking = vi.fn<() => Promise<Linking>>();

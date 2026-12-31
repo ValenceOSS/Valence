@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeInEpisodeOrder } from "./placeInEpisodeOrder";
+import { placeInEpisodeOrder } from "@ValenceServer/library/placeInEpisodeOrder";
 
 const DVD = [
   { order: 0, episodes: [{ season: 0, episode: 3 }] },

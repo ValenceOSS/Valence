@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artworkOfANotification } from "./artworkOfANotification";
+import { artworkOfANotification } from "@ValenceClient/notifications/artworkOfANotification";
 
 describe("artworkOfANotification", () => {
   it("shows what the server said to, the programme’s own poster for an episode", () => {

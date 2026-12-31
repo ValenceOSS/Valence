@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { RouterProvider, createMemoryHistory } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
-import { buildRouter } from "./buildRouter";
+import { buildRouter } from "@ValenceLanding/routes/buildRouter";
 
 describe("buildRouter", () => {
   it("fetches a page’s code before drawing it, so it is whole on the first frame", async () => {

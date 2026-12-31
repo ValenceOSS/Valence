@@ -1,7 +1,17 @@
 import { followPlace } from "@ValenceScreens/playback/followPlace";
 import { describe, expect, it, vi } from "vitest";
-import { attachShaka, deliveredFormat, faultFrom, CRITICAL } from "./attachShaka";
-import type { ShakaModule, ShakaPlayer, ShakaStats, ShakaVariant } from "./attachShaka";
+import {
+  attachShaka,
+  deliveredFormat,
+  faultFrom,
+  CRITICAL,
+} from "@ValenceScreens/playback/attachShaka";
+import type {
+  ShakaModule,
+  ShakaPlayer,
+  ShakaStats,
+  ShakaVariant,
+} from "@ValenceScreens/playback/attachShaka";
 
 type Engine = {
   module: ShakaModule;

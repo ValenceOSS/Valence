@@ -3,8 +3,8 @@ import { aDownloadClient } from "@ValenceRequests/testing/aDownloadClient";
 import { aFakeClient } from "@ValenceRequests/testing/aFakeClient";
 import { createPluginCallChannel } from "@ValenceRequests/pluginCalls/createPluginCallChannel";
 import type { PluginCall } from "@ValenceContracts/schemas/PluginCall";
-import { createAdapterFor } from "./createAdapterFor";
-import { createLinkFetcher } from "./createLinkFetcher";
+import { createAdapterFor } from "@ValenceRequests/downloads/createAdapterFor";
+import { createLinkFetcher } from "@ValenceRequests/downloads/createLinkFetcher";
 
 describe("createAdapterFor", () => {
   it("speaks to each kind of client in its own way, and to a plugin’s through its plugin", async () => {

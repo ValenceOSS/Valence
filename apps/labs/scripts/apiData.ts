@@ -1,5 +1,5 @@
 import type { Plugin } from "vite";
-import { labApi } from "./labApi";
+import { labApi } from "@ValenceLabsScripts/labApi";
 
 const ID = "virtual:lab-api";
 

@@ -2,7 +2,7 @@ import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { formatsHeldIn } from "./formatsHeldIn";
+import { formatsHeldIn } from "@ValenceRequests/mediaRequests/formatsHeldIn";
 
 describe("formatsHeldIn", () => {
   it("says whether a folder holds a book to read, to listen to, or both", async () => {

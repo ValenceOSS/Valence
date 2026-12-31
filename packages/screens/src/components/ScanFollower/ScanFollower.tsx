@@ -3,7 +3,7 @@ import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { readScanState } from "@ValenceClient/library/fetchLibrary";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
-import type { ScanFollowerProps } from "./ScanFollower.types";
+import type { ScanFollowerProps } from "@ValenceScreens/components/ScanFollower/ScanFollower.types";
 import { usePageIsShown } from "@ValenceScreens/visibility/usePageIsShown";
 
 type Seen = {

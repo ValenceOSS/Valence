@@ -1,7 +1,7 @@
 import { whyNoBrowserPlayer } from "@ValenceClient/playback/whyNoBrowserPlayer";
 import { hasAGpuAdapter } from "@ValenceScreens/playback/hasAGpuAdapter";
 import { readEngineSupport } from "@ValenceScreens/playback/readEngineSupport";
-import type { BrowserPlayer } from "./BrowserPlayer";
+import type { BrowserPlayer } from "@ValenceScreens/playback/BrowserPlayer";
 
 /**
  * Whether Valence's own player can play video in this browser: ready where it decodes video here,

@@ -2,7 +2,7 @@ import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThis
 import { uploadAsync } from "expo-file-system/legacy";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { sendAPhoto } from "./sendAPhoto";
+import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
 
 jest.mock("expo-file-system/legacy", () => ({
   FileSystemUploadType: { BINARY_CONTENT: 0 },

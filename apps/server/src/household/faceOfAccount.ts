@@ -1,8 +1,8 @@
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
-import { householdNameOf } from "./householdNameOf";
+import { householdNameOf } from "@ValenceServer/household/householdNameOf";
 import type { Household } from "@ValenceContracts/schemas/Household";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import type { StoredHousehold } from "./StoredHousehold";
+import type { StoredHousehold } from "@ValenceServer/household/StoredHousehold";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const [DEFAULT_COLOUR] = PROFILE_COLOURS;

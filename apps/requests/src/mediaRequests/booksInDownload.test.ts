@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { booksInDownload } from "./booksInDownload";
-import type { SoundTags } from "./readSoundTags";
+import { booksInDownload } from "@ValenceRequests/mediaRequests/booksInDownload";
+import type { SoundTags } from "@ValenceRequests/mediaRequests/readSoundTags";
 
 const fileAt = (path: string) => ({ path, name: path.split("/").at(-1) ?? "", sizeBytes: 0 });
 

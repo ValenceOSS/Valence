@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { versionToBuild } from "./versionToBuild";
+import { versionToBuild } from "@ValenceCore/apple/versionToBuild";
 
 const APPROVED = { version: "1.11.0", state: "READY_FOR_SALE" };
 

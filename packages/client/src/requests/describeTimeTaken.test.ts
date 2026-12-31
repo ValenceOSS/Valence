@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTimeTaken } from "./describeTimeTaken";
+import { describeTimeTaken } from "@ValenceClient/requests/describeTimeTaken";
 
 const FROM = "2026-10-09T17:00:00.000Z";
 

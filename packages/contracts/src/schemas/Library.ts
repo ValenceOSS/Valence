@@ -1,11 +1,11 @@
 import { ArtistSeparatorsSchema } from "@ValenceContracts/schemas/ArtistSeparators";
-import { AdvisorySchema } from "./Advisory";
+import { AdvisorySchema } from "@ValenceContracts/schemas/Advisory";
 import { z } from "zod";
 import { CoverShapeSchema } from "@ValenceContracts/schemas/CoverShape";
-import { ArtworkAddressesSchema } from "./ArtworkAddresses";
-import { MediaItemSchema } from "./MediaItem";
-import { FulfilmentSchema } from "./ArrApp";
-import { HigherProfileAsksSchema } from "./HigherProfileAsks";
+import { ArtworkAddressesSchema } from "@ValenceContracts/schemas/ArtworkAddresses";
+import { MediaItemSchema } from "@ValenceContracts/schemas/MediaItem";
+import { FulfilmentSchema } from "@ValenceContracts/schemas/ArrApp";
+import { HigherProfileAsksSchema } from "@ValenceContracts/schemas/HigherProfileAsks";
 import { t } from "@ValenceI18n/t";
 const LIBRARY_KINDS = ["movies", "shows", "anime", "music", "books", "audiobooks"] as const;
 

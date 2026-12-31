@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AskableMusicShelf } from "./AskableMusicShelf";
+import { AskableMusicShelf } from "@ValenceScreens/components/RequestsPage/components/AskableMusicShelf/AskableMusicShelf";
 import type { CatalogueShelf } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const SHELF: CatalogueShelf = {

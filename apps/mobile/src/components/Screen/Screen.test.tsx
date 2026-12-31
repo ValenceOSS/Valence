@@ -8,7 +8,7 @@ import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
 import { BackArrow } from "@ValenceMobile/components/BackArrow/BackArrow";
 import { TheTopBar } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar";
 import { useWhereTheClockIs } from "@ValenceMobile/hooks/useWhereTheClockIs";
-import { Screen } from "./Screen";
+import { Screen } from "@ValenceMobile/components/Screen/Screen";
 
 jest.mock("react-native/Libraries/Utilities/useColorScheme");
 

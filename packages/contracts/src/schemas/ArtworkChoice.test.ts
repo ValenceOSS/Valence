@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ChooseArtworkSchema } from "./ArtworkChoice";
+import { ChooseArtworkSchema } from "@ValenceContracts/schemas/ArtworkChoice";
 
 const option = {
   url: "https://image.tmdb.org/t/p/original/a.png",

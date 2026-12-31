@@ -1,4 +1,4 @@
-import type { TableSectionProps } from "./TableSection.types";
+import type { TableSectionProps } from "@ValenceScreens/components/AdminArea/components/TableSection/TableSection.types";
 
 /**
  * One of several tables sharing a panel, under a small heading saying which part it holds.

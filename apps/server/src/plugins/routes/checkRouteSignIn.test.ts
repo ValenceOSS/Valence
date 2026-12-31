@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { CredentialRecord } from "@ValenceServer/plugins/store/PluginStore";
-import { checkRouteSignIn } from "./checkRouteSignIn";
-import type { SignInAsked } from "./checkRouteSignIn";
-import { hashOfSecret } from "./hashOfSecret";
+import { checkRouteSignIn } from "@ValenceServer/plugins/routes/checkRouteSignIn";
+import type { SignInAsked } from "@ValenceServer/plugins/routes/checkRouteSignIn";
+import { hashOfSecret } from "@ValenceServer/plugins/routes/hashOfSecret";
 
 const SECRET = "q8Zr1VbW3nK0yTf6LmP2sXhD";
 

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { importPlaylist, listListenBrainzPlaylists } from "@ValenceClient/music/importPlaylist";
-import { ImportPlaylistDialog } from "./ImportPlaylistDialog";
+import { ImportPlaylistDialog } from "@ValenceScreens/components/ImportPlaylistDialog/ImportPlaylistDialog";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn(), worked: vi.fn() }));
 

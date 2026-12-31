@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { traceJobs } from "./traceJobs";
-import { createLogScope } from "./createLogScope";
+import { traceJobs } from "@ValenceServer/logging/traceJobs";
+import { createLogScope } from "@ValenceServer/logging/createLogScope";
 import type { LogContext } from "@ValenceContracts/schemas/Log";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 

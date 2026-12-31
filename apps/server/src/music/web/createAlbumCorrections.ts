@@ -1,9 +1,9 @@
 import { searchMusicCatalogue } from "@ValenceServer/requests/musicBrainz/searchMusicCatalogue";
-import { findAppleAlbumCoverUrl } from "./findAppleAlbumCoverUrl";
+import { findAppleAlbumCoverUrl } from "@ValenceServer/music/web/findAppleAlbumCoverUrl";
 import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 import type { MusicArtwork } from "@ValenceServer/music/scanMusicLibrary";
-import type { AlbumCorrectingStore } from "./AlbumCorrectingStore";
-import type { MusicWeb } from "./createMusicWeb";
+import type { AlbumCorrectingStore } from "@ValenceServer/music/web/AlbumCorrectingStore";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 type AlbumCorrections = {
   search: (query: string) => Promise<MusicCatalogueHit[]>;

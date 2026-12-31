@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { iconData } from "./iconData";
+import { iconData } from "@ValenceLabs/core/components/IconPicker/components/PickerGrid/iconData";
 
 describe("iconData", () => {
   it("hands every icon over as if it were an emoji", async () => {

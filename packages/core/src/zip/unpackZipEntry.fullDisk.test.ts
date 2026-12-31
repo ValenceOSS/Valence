@@ -11,7 +11,7 @@ vi.mock("node:fs/promises", async (importOriginal) => ({
   statfs: () => Promise.resolve({ bavail: 0, bsize: 4096 }),
 }));
 
-const { unpackZipEntry } = await import("./unpackZipEntry");
+const { unpackZipEntry } = await import("@ValenceCore/zip/unpackZipEntry");
 
 describe("unpackZipEntry on a full disk", () => {
   it("writes nothing where the disk has no room left", async () => {

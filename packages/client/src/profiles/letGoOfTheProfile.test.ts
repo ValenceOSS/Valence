@@ -13,8 +13,8 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { controlDevice, readControlledDevice } from "@ValenceClient/video/controlledDevice";
 import type { ListeningAudio } from "@ValenceClient/books/createAudiobookPlayer";
-import { letGoOfTheProfile } from "./letGoOfTheProfile";
-import { profileLetGo } from "./profileLetGo";
+import { letGoOfTheProfile } from "@ValenceClient/profiles/letGoOfTheProfile";
+import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { captureFrame } from "./captureFrame";
-import type { DrawingSurface } from "./captureFrame";
+import { captureFrame } from "@ValenceScreens/playback/captureFrame";
+import type { DrawingSurface } from "@ValenceScreens/playback/captureFrame";
 
 const video = (width: number, height: number): HTMLVideoElement => {
   const element = document.createElement("video");

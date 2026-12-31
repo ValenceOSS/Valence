@@ -17,8 +17,11 @@ import {
 } from "@ValenceContracts/schemas/Reencode";
 import { RenditionListSchema } from "@ValenceContracts/schemas/Rendition";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
-import { createMemoryReencodeService } from "./createMemoryReencodeService";
-import type { HeldItem, CreateMemoryReencodeServiceOptions } from "./createMemoryReencodeService";
+import { createMemoryReencodeService } from "@ValenceServer/reencode/createMemoryReencodeService";
+import type {
+  HeldItem,
+  CreateMemoryReencodeServiceOptions,
+} from "@ValenceServer/reencode/createMemoryReencodeService";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { Rendition } from "@ValenceContracts/schemas/Rendition";
 

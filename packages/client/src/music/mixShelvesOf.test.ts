@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mixShelvesOf } from "./mixShelvesOf";
+import { mixShelvesOf } from "@ValenceClient/music/mixShelvesOf";
 import type { MixKind } from "@ValenceContracts/schemas/MusicMix";
 
 const aMix = (id: string, kind: MixKind) => ({ id, kind });

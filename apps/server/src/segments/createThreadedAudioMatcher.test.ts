@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createThreadedAudioMatcher } from "./createThreadedAudioMatcher";
-import { matchSeason } from "./matchSeason";
-import type { SeasonToMatch } from "./matchSeason";
+import { createThreadedAudioMatcher } from "@ValenceServer/segments/createThreadedAudioMatcher";
+import { matchSeason } from "@ValenceServer/segments/matchSeason";
+import type { SeasonToMatch } from "@ValenceServer/segments/matchSeason";
 
 const FPS = 15.625;
 

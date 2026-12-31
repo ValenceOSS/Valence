@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import type { LayerAnimation } from "./LayerAnimation";
-import { settleLayer } from "./settleLayer";
+import type { LayerAnimation } from "@ValenceLabs/core/components/StackingMark/LayerAnimation";
+import { settleLayer } from "@ValenceLabs/core/components/StackingMark/settleLayer";
 
 const TURN = 3200;
 

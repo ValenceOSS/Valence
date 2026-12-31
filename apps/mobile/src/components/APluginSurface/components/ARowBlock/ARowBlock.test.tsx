@@ -1,7 +1,7 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { ARowBlock } from "./ARowBlock";
+import { ARowBlock } from "@ValenceMobile/components/APluginSurface/components/ARowBlock/ARowBlock";
 
 beforeEach(() => {
   installPlatform(aFakePlatform({ serverAddress: () => "https://valence.test" }));

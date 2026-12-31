@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupsOf } from "./groupsOf";
+import { groupsOf } from "@ValenceLabs/core/components/TabNav/groupsOf";
 
 describe("groupsOf", () => {
   it("gathers neighbours in one group, keeping order", () => {

@@ -1,7 +1,7 @@
 import { AgeRating } from "@ValenceLabs/core/components/AgeRating/AgeRating";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import type { Film } from "@ValenceLabs/screens/media/Film.types";
-import "./media.css";
+import "@ValenceLabs/screens/media/media.css";
 
 const TitleBadges = ({ film, size = "sm" }: { film: Film; size?: "sm" | "md" | undefined }) => (
   <div className="mx-badges">

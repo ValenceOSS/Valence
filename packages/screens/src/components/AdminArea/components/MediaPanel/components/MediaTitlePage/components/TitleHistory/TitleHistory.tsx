@@ -1,4 +1,4 @@
-import { describeCastChange } from "./describeCastChange";
+import { describeCastChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/describeCastChange";
 import { useQuery } from "@tanstack/react-query";
 import { History as HistoryIcon } from "@keyline-icons/react/fill";
 import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
@@ -14,7 +14,7 @@ import { labelOfField } from "@ValenceScreens/components/AdminArea/components/Me
 import { useTitleChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { TitleChange } from "@ValenceContracts/schemas/TitleEdit";
-import type { TitleHistoryProps } from "./TitleHistory.types";
+import type { TitleHistoryProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleHistory/TitleHistory.types";
 import { t } from "@ValenceI18n/t";
 
 /**

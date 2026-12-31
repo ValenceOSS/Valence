@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guideCellsOf } from "./guideCellsOf";
+import { guideCellsOf } from "@ValenceClient/live/guideCellsOf";
 import type { LiveProgramme } from "@ValenceContracts/schemas/LiveTv";
 
 const CHANNEL = "00000000-0000-4000-8000-000000000001";

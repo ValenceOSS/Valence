@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { protocolOfClient } from "./protocolOfClient";
+import { protocolOfClient } from "@ValenceContracts/functions/protocolOfClient";
 
 describe("protocolOfClient", () => {
   it("says what a built-in client always takes", () => {

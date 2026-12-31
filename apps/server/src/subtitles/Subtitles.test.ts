@@ -9,9 +9,9 @@ import { createMemoryWatchProgressService } from "@ValenceServer/progress/create
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
-import { createMemorySubtitleService } from "./createMemorySubtitleService";
-import type { MemoryState } from "./createMemorySubtitleService";
-import type { SubtitleService } from "./SubtitleService";
+import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import type { MemoryState } from "@ValenceServer/subtitles/createMemorySubtitleService";
+import type { SubtitleService } from "@ValenceServer/subtitles/SubtitleService";
 
 const BASE = "http://localhost:8420";
 const MEDIA_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";

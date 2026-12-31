@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameSearchScope } from "./nameSearchScope";
+import { nameSearchScope } from "@ValenceClient/requests/nameSearchScope";
 
 describe("nameSearchScope", () => {
   it("names a season by its name and an episode as release names write it", () => {

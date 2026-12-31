@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { AColourSwatches } from "./AColourSwatches";
+import { AColourSwatches } from "@ValenceMobile/components/AColourSwatches/AColourSwatches";
 
 const OPTIONS = ["#e8503a", "#3ac47d"];
 

@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react-native";
 import { z } from "zod";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import { APinBoxes } from "./APinBoxes";
+import { APinBoxes } from "@ValenceMobile/components/APinEntry/components/APinBoxes/APinBoxes";
 
 jest.mock("@ValenceNative/motion/usePrefersStillness", () => ({
   usePrefersStillness: jest.fn(() => false),

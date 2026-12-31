@@ -3,7 +3,7 @@ import { Bin as BinFilledIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { TextField } from "@ValenceUI/TextField";
-import type { ArrPathMappingsFormProps } from "./ArrPathMappingsForm.types";
+import type { ArrPathMappingsFormProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrPathMappingsForm/ArrPathMappingsForm.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stepsOfRequestLog } from "./stepsOfRequestLog";
+import { stepsOfRequestLog } from "@ValenceClient/requests/stepsOfRequestLog";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import type { RequestLogEntry } from "@ValenceContracts/schemas/MediaRequest";
 import type { RequestNow } from "@ValenceContracts/schemas/RequestNow";

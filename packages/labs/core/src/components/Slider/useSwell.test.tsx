@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useSwell } from "./useSwell";
+import { useSwell } from "@ValenceLabs/core/components/Slider/useSwell";
 
 let frames: FrameRequestCallback[] = [];
 let clock = 0;

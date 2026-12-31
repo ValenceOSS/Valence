@@ -1,5 +1,5 @@
 import type { Plugin } from "vite";
-import { withSource } from "./withSource";
+import { withSource } from "@ValenceLabsScripts/withSource";
 
 /** Hands each lab page's Demos their own source as they are built. */
 const demoSource = (): Plugin => ({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMAIL_DEFAULTS } from "@ValenceContracts/schemas/EmailSettings";
-import { applyEmailChange } from "./applyEmailChange";
+import { applyEmailChange } from "@ValenceServer/email/applyEmailChange";
 
 const CURRENT = { ...EMAIL_DEFAULTS, username: "me", password: "secret" };
 

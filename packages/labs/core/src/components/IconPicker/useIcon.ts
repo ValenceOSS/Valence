@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { iconByName } from "./iconByName";
-import { loadIcons } from "./loadIcons";
+import { iconByName } from "@ValenceLabs/core/components/IconPicker/iconByName";
+import { loadIcons } from "@ValenceLabs/core/components/IconPicker/loadIcons";
 
 /** The Keyline icon by its name in words, loading the full set first when it isn't one of the hand-picked icons. */
 const useIcon = (name: string | null) => {

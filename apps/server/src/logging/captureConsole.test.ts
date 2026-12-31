@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { captureConsole } from "./captureConsole";
-import type { ConsoleStream } from "./captureConsole";
+import { captureConsole } from "@ValenceServer/logging/captureConsole";
+import type { ConsoleStream } from "@ValenceServer/logging/captureConsole";
 
 let written = {
   stdout: vi.spyOn(process.stdout, "write"),

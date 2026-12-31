@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { AFadedEdge } from "@ValenceMobile/components/AFadedEdge/AFadedEdge";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ADotFieldProps } from "./ADotField.types";
+import type { ADotFieldProps } from "@ValenceMobile/components/ADotField/ADotField.types";
 
 const styles = StyleSheet.create({
   dots: {

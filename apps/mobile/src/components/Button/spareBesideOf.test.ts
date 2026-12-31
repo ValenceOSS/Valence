@@ -1,5 +1,5 @@
 import { Check, ChevronDown, ChevronLeft, Film, X } from "@keyline-icons/react-native";
-import { spareBesideOf } from "./spareBesideOf";
+import { spareBesideOf } from "@ValenceMobile/components/Button/spareBesideOf";
 
 describe("spareBesideOf", () => {
   it("leaves the most room beside a sideways chevron", () => {

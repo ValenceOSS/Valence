@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { deviceProfileOfJellyfin } from "./deviceProfileOfJellyfin";
-import { JellyfinDeviceProfileSchema } from "./JellyfinRequests";
+import { deviceProfileOfJellyfin } from "@ValenceServer/jellyfin/deviceProfileOfJellyfin";
+import { JellyfinDeviceProfileSchema } from "@ValenceServer/jellyfin/JellyfinRequests";
 
 describe("deviceProfileOfJellyfin", () => {
   it("reads what the app plays as it is, container by container", () => {

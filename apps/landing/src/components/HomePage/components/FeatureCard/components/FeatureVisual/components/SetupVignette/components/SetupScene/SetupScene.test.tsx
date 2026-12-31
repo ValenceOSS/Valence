@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { SetupScene } from "./SetupScene";
+import { SetupScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SetupVignette/components/SetupScene/SetupScene";
 
 /**
  * Draws the scene at one frame of it.

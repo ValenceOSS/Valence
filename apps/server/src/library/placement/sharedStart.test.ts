@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sharedStart } from "./sharedStart";
+import { sharedStart } from "@ValenceServer/library/placement/sharedStart";
 
 describe("sharedStart", () => {
   it("finds the start two names share, whatever their case", () => {

@@ -1,5 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_GRID_SIZE, STORAGE_KEY, readGridSize, saveGridSize } from "./gridSizePreference";
+import {
+  DEFAULT_GRID_SIZE,
+  STORAGE_KEY,
+  readGridSize,
+  saveGridSize,
+} from "@ValenceScreens/library/gridSizePreference";
 
 afterEach(() => {
   window.localStorage.clear();

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { AvatarSchema, ProfileColourSchema } from "./ViewerProfile";
+import { AvatarSchema, ProfileColourSchema } from "@ValenceContracts/schemas/ViewerProfile";
 
 const NAME_MAX = 40;
 

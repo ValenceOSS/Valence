@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { WelcomeStep } from "./WelcomeStep";
+import { WelcomeStep } from "@ValenceScreens/components/SetupWizard/components/WelcomeStep/WelcomeStep";
 
 /**
  * The welcome, with the setup code typed so far.

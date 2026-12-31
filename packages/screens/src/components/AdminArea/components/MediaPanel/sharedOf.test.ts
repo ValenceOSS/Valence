@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sharedOf } from "./sharedOf";
+import { sharedOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/sharedOf";
 
 describe("sharedOf", () => {
   it("says a value every file shares once", () => {

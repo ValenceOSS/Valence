@@ -1,5 +1,5 @@
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import type { ProfileDraft } from "./ProfileStudio.types";
+import type { ProfileDraft } from "@ValenceScreens/components/ProfileStudio/ProfileStudio.types";
 
 /**
  * The profile as it would look with the picture in a draft, and the file still to be sent for it,

@@ -1,6 +1,6 @@
-import { createSourceCaller } from "./createSourceCaller";
-import type { SourceFetch } from "./createSourceCaller";
-import { plexHeadersOf } from "./plexHeadersOf";
+import { createSourceCaller } from "@ValenceServer/imports/createSourceCaller";
+import type { SourceFetch } from "@ValenceServer/imports/createSourceCaller";
+import { plexHeadersOf } from "@ValenceServer/imports/plexHeadersOf";
 
 const PLEX_TV = "https://plex.tv";
 

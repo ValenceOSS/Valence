@@ -1,7 +1,7 @@
 import { installPlatform, platformInUse } from "@ValenceClient/platform/installPlatform";
 import { jellyfinLinks } from "@ValenceClient/jellyfin/jellyfinLinks";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { whicheverAnswers } from "./whicheverAnswers";
+import { whicheverAnswers } from "@ValenceMobile/platform/whicheverAnswers";
 
 const asking = jest.fn<Promise<Response>, [string, RequestInit?]>();
 

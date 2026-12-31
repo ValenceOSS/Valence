@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { planSweepRoutes } from "./planSweepRoutes";
-import { SWEEP_ROUTES } from "./SWEEP_ROUTES";
+import { planSweepRoutes } from "@ValenceDesktop/build/planSweepRoutes";
+import { SWEEP_ROUTES } from "@ValenceDesktop/build/SWEEP_ROUTES";
 
 describe("planSweepRoutes", () => {
   it("adds the reader and the player where there is a book and a film", () => {

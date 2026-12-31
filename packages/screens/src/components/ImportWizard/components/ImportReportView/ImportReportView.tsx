@@ -7,7 +7,7 @@ import type {
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { PanelCard } from "@ValenceUI/PanelCard";
-import type { ImportReportViewProps } from "./ImportReportView.types";
+import type { ImportReportViewProps } from "@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView.types";
 
 /**
  * The numbers of an import, each as a tile.

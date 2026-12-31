@@ -1,7 +1,7 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
-import { askUntilReady } from "./askUntilReady";
-import { previewRequestFor } from "./previewRequestFor";
+import { askUntilReady } from "@ValenceServer/library/askUntilReady";
+import { previewRequestFor } from "@ValenceServer/library/previewRequestFor";
 import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 import type { PreviewQuality } from "@ValenceContracts/schemas/PreviewQuality";

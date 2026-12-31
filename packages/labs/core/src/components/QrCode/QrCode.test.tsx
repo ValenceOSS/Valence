@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { QrCode } from "./QrCode";
+import { QrCode } from "@ValenceLabs/core/components/QrCode/QrCode";
 
 const OTP_URI = "otpauth://totp/Valence:admin@valence.test?secret=JBSWY3DPEHPK3PXP&issuer=Valence";
 

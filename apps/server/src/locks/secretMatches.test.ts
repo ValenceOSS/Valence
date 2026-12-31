@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { hashSecret } from "./hashSecret";
-import { secretMatches } from "./secretMatches";
+import { hashSecret } from "@ValenceServer/locks/hashSecret";
+import { secretMatches } from "@ValenceServer/locks/secretMatches";
 
 describe("secretMatches", () => {
   it("knows the secret a hash was made from, and no other", async () => {

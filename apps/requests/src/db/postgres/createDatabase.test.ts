@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createDatabase } from "./createDatabase";
+import { createDatabase } from "@ValenceRequests/db/postgres/createDatabase";
 
 describe("createDatabase", () => {
   it("works in UTC on every connection, whatever zone the database keeps", async () => {

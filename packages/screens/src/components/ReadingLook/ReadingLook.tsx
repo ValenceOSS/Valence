@@ -10,7 +10,7 @@ import { READING_THEME_IDS } from "@ValenceCore/tokens/READING_THEME_IDS";
 import { READING_THEMES } from "@ValenceCore/tokens/READING_THEMES";
 import { nameReadingTheme } from "@ValenceClient/books/nameReadingTheme";
 import { READER_SERIF } from "@ValenceScreens/reading/READER_SERIF";
-import type { ReadingLookProps } from "./ReadingLook.types";
+import type { ReadingLookProps } from "@ValenceScreens/components/ReadingLook/ReadingLook.types";
 import { t } from "@ValenceI18n/t";
 
 /**

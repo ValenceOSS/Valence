@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { keepTheLatest } from "./keepTheLatest";
+import { keepTheLatest } from "@ValenceDesktop/preload/keepTheLatest";
 
 describe("keepTheLatest", () => {
   it("hands a late listener what was said before it joined", () => {

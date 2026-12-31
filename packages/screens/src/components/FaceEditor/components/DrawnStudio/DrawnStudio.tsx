@@ -6,7 +6,7 @@ import { useSettledValue } from "@ValenceClient/profiles/useSettledValue";
 import { ColourChoice } from "@ValenceScreens/components/ColourChoice/ColourChoice";
 import { AVATAR_STYLE_NAMES } from "@ValenceClient/profiles/AVATAR_STYLE_NAMES";
 import { AVATAR_STYLES } from "@ValenceContracts/schemas/ViewerProfile";
-import type { DrawnStudioProps } from "./DrawnStudio.types";
+import type { DrawnStudioProps } from "@ValenceScreens/components/FaceEditor/components/DrawnStudio/DrawnStudio.types";
 import { t } from "@ValenceI18n/t";
 
 const SETTLES_AFTER = 250;

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ReleaseTypeSchema } from "./MediaRequest";
+import { ReleaseTypeSchema } from "@ValenceContracts/schemas/MediaRequest";
 
 const DiscographyReleaseSchema = z.object({
   id: z.string().uuid(),

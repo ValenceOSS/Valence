@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Badge } from "@ValenceUI/Badge";
 import { ToneMark } from "@ValenceUI/ToneMark";
 import { Tooltip } from "@ValenceUI/Tooltip";
-import type { CardStatusProps } from "./CardStatus.types";
+import type { CardStatusProps } from "@ValenceUI/CardStatus.types";
 
 /**
  * A status laid over a card's artwork, in the tone it is drawn in everywhere else: on a dark,

@@ -5,7 +5,7 @@ import { Icon } from "@ValenceUI/Icon";
 import { TextField } from "@ValenceUI/TextField";
 import type { PathMapping } from "@ValenceContracts/schemas/MediaImport";
 import { t } from "@ValenceI18n/t";
-import type { PathMappingsProps } from "./PathMappings.types";
+import type { PathMappingsProps } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings.types";
 
 /**
  * Where the old server's folders are as Valence sees them, typed as pairs: a folder as the old

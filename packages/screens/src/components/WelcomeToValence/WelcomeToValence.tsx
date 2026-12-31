@@ -5,7 +5,7 @@ import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
 import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
 import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
 import { easeOut } from "@ValenceLabs/core/animations/easeOut";
-import type { WelcomeToValenceProps } from "./WelcomeToValence.types";
+import type { WelcomeToValenceProps } from "@ValenceScreens/components/WelcomeToValence/WelcomeToValence.types";
 import { t } from "@ValenceI18n/t";
 
 const MARKS_PLACE = "valence-mark";

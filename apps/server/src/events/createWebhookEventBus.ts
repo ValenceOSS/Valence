@@ -1,6 +1,6 @@
-import { stampWebhookEnvelope } from "./stampWebhookEnvelope";
+import { stampWebhookEnvelope } from "@ValenceServer/events/stampWebhookEnvelope";
 import { describeFailure } from "@ValenceServer/logging/describeFailure";
-import type { EventBus } from "./EventBus";
+import type { EventBus } from "@ValenceServer/events/EventBus";
 import type { WebhookStore } from "@ValenceServer/webhooks/WebhookStore";
 import { t } from "@ValenceI18n/t";
 

@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import type { SetupStep } from "@ValenceLabs/screens/admin/SetupStep.types";
 import { STEPS } from "@ValenceLabs/screens/admin/STEPS";
-import "./admin.css";
+import "@ValenceLabs/screens/admin/admin.css";
 
 const SetupCard = ({ done }: { done: readonly SetupStep[] }) => {
   const next = STEPS.find((step) => !done.includes(step.id))?.id;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { artistPictureUrl } from "@ValenceServer/requests/musicBrainz/artistPictureUrl";
-import { readAppleCharts } from "./readAppleCharts";
+import { readAppleCharts } from "@ValenceServer/requests/apple/readAppleCharts";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

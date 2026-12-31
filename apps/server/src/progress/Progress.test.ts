@@ -8,7 +8,7 @@ import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemor
 import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
 import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemorySubtitleService";
 import { createMemoryProfileService } from "@ValenceServer/profiles/createMemoryProfileService";
-import { createMemoryWatchProgressService } from "./createMemoryWatchProgressService";
+import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import type { MediaDetail } from "@ValenceContracts/schemas/Library";

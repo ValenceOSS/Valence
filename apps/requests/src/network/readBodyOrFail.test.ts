@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
-import { readBodyOrFail } from "./readBodyOrFail";
+import { readBodyOrFail } from "@ValenceRequests/network/readBodyOrFail";
 
 describe("readBodyOrFail", () => {
   it("reads a body within the limit whole, and an empty one as nothing", async () => {

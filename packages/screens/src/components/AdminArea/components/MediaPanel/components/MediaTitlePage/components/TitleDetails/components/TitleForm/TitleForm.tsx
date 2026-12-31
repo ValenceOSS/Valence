@@ -18,7 +18,7 @@ import { TITLE_FIELD_CARDS } from "@ValenceScreens/components/AdminArea/componen
 import { MetadataField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/MetadataField/MetadataField";
 import { CatalogueIdRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/CatalogueIdRow/CatalogueIdRow";
 import type { TitleField, TitleMetadata, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
-import type { TitleFormProps } from "./TitleForm.types";
+import type { TitleFormProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/TitleForm/TitleForm.types";
 import { t } from "@ValenceI18n/t";
 
 const FULL_WIDTH: readonly TitleField[] = ["tagline", "overview", "note"];

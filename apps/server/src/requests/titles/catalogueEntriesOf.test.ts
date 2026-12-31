@@ -4,7 +4,7 @@ import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 import { describe, expect, it } from "vitest";
 import { aShownRequest } from "@ValenceServer/testing/aShownRequest";
 import { aShownRequestItem } from "@ValenceServer/testing/aShownRequestItem";
-import { catalogueEntriesOf } from "./catalogueEntriesOf";
+import { catalogueEntriesOf } from "@ValenceServer/requests/titles/catalogueEntriesOf";
 import type { HeldTitle } from "@ValenceServer/requests/titles/HeldTitle";
 
 /**

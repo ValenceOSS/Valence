@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AFadingCover } from "./AFadingCover";
+import { AFadingCover } from "@ValenceMobile/components/TheNowPlayingBar/components/AFadingCover/AFadingCover";
 
 const theCovers = () => theDrawnRoot().queryAll((node) => node.type === "Image");
 

@@ -1,6 +1,6 @@
 import { ON_GREY } from "@ValenceLanding/tokens/ON_GREY";
 import { cn } from "@ValenceUI/cn";
-import type { BrandSectionProps } from "./BrandSection.types";
+import type { BrandSectionProps } from "@ValenceLanding/components/BrandPage/components/BrandSection/BrandSection.types";
 
 const TONES = {
   back: "bg-[var(--home-back)] [--brand-tile:var(--home-card)]",

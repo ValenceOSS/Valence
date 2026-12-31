@@ -23,12 +23,12 @@ import { ProfileFace } from "@ValenceScreens/components/ProfileFace/ProfileFace"
 import { useSignInStanding } from "@ValenceScreens/passkeys/useSignInStanding";
 import { draftOfProfile } from "@ValenceScreens/profiles/draftOfProfile";
 import { saveProfileDraft } from "@ValenceScreens/profiles/saveProfileDraft";
-import { PasskeyStep } from "./components/PasskeyStep/PasskeyStep";
-import { PeopleStep } from "./components/PeopleStep/PeopleStep";
+import { PasskeyStep } from "@ValenceScreens/components/HouseholdOnboarding/components/PasskeyStep/PasskeyStep";
+import { PeopleStep } from "@ValenceScreens/components/HouseholdOnboarding/components/PeopleStep/PeopleStep";
 import { WelcomeToValence } from "@ValenceScreens/components/WelcomeToValence/WelcomeToValence";
-import { whatIsWrongWithTheName } from "./whatIsWrongWithTheName";
+import { whatIsWrongWithTheName } from "@ValenceScreens/components/HouseholdOnboarding/whatIsWrongWithTheName";
 import type { FaceChoice } from "@ValenceScreens/components/FaceEditor/FaceEditor.types";
-import type { HouseholdOnboardingProps } from "./HouseholdOnboarding.types";
+import type { HouseholdOnboardingProps } from "@ValenceScreens/components/HouseholdOnboarding/HouseholdOnboarding.types";
 import { t } from "@ValenceI18n/t";
 
 const STEPS = ["name", "picture", "people", "passkey"] as const;

@@ -1,13 +1,16 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it, vi } from "vitest";
-import { IndexerFailure } from "./IndexerFailure";
-import { CaptchaNeeded } from "./CaptchaNeeded";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
+import { CaptchaNeeded } from "@ValenceRequests/indexers/CaptchaNeeded";
 import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
 import { QualityProfileDraftSchema } from "@ValenceContracts/schemas/QualityProfile";
-import { createIndexerService } from "./createIndexerService";
+import { createIndexerService } from "@ValenceRequests/indexers/createIndexerService";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
-import type { IndexerClient, IndexerConnection } from "./createIndexerClient";
-import type { IndexerRecord } from "./IndexerRecord";
+import type {
+  IndexerClient,
+  IndexerConnection,
+} from "@ValenceRequests/indexers/createIndexerClient";
+import type { IndexerRecord } from "@ValenceRequests/indexers/IndexerRecord";
 import type { IndexerAsking } from "@ValenceContracts/schemas/RequestNow";
 import type {
   IndexerCapabilities,

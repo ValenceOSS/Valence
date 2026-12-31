@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FEATURE_GROUPS } from "./FEATURE_GROUPS";
+import { FEATURE_GROUPS } from "@ValenceLanding/content/features/FEATURE_GROUPS";
 
 const DASHES = /—|–|--/u;
 

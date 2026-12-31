@@ -1,6 +1,6 @@
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
-import type { SettingMenuProps } from "./SettingMenu.types";
+import type { SettingMenuProps } from "@ValenceScreens/components/AdminArea/components/SettingMenu/SettingMenu.types";
 
 /**
  * The menu a setting row answers with: the chosen option in a field that opens the rest, at the

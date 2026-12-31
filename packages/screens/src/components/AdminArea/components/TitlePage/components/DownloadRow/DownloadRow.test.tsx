@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { DownloadRow } from "./DownloadRow";
+import { DownloadRow } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/DownloadRow/DownloadRow";
 import type { RequestDownload } from "@ValenceClient/requests/downloadsOfRequest";
 
 const DOWNLOAD: RequestDownload = {

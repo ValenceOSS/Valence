@@ -1,6 +1,6 @@
 import { Smartphone } from "@keyline-icons/react-native";
 import { CornerCard } from "@ValenceTv/components/CornerCard/CornerCard";
-import type { StartedFromProps } from "./StartedFrom.types";
+import type { StartedFromProps } from "@ValenceTv/screens/Player/components/StartedFrom/StartedFrom.types";
 import { t } from "@ValenceI18n/t";
 
 /**

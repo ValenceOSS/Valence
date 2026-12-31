@@ -5,7 +5,7 @@ import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { readableParts } from "@ValenceTv/library/readableParts";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { BiographyReaderProps } from "./BiographyReader.types";
+import type { BiographyReaderProps } from "@ValenceTv/screens/PersonPage/components/BiographyReader/BiographyReader.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

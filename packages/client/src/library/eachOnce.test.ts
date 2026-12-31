@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { eachOnce } from "./eachOnce";
+import { eachOnce } from "@ValenceClient/library/eachOnce";
 
 const ONE = aMediaSummary({ id: "00000000-0000-4000-8000-000000000001", title: "One" });
 

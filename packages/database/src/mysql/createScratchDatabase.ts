@@ -1,9 +1,9 @@
 import { createConnection } from "mysql2/promise";
 import { z } from "zod";
-import { readMysqlAddress } from "./connection/readMysqlAddress";
-import { COLLATIONS } from "./COLLATIONS";
-import { flavourOfVersion } from "./flavourOfVersion";
-import { scratchDatabaseName } from "./scratchDatabaseName";
+import { readMysqlAddress } from "@ValenceDatabase/mysql/connection/readMysqlAddress";
+import { COLLATIONS } from "@ValenceDatabase/mysql/COLLATIONS";
+import { flavourOfVersion } from "@ValenceDatabase/mysql/flavourOfVersion";
+import { scratchDatabaseName } from "@ValenceDatabase/mysql/scratchDatabaseName";
 
 const VersionSchema = z.tuple([z.object({ version: z.string() })]);
 

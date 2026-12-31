@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { composeTestEmail } from "./composeTestEmail";
+import { composeTestEmail } from "@ValenceServer/email/composeTestEmail";
 
 describe("composeTestEmail", () => {
   it("says email works, from which server, with nothing to press", () => {

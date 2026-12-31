@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
-import { meterOf } from "./meterOf";
+import { meterOf } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/CatalogueGrid/meterOf";
 
 describe("meterOf", () => {
   it("fills a title still on its way to how much is held, and says so", () => {

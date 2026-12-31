@@ -7,7 +7,7 @@ import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
 import { MixArtwork } from "@ValenceScreens/components/MixArtwork/MixArtwork";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
-import type { MixShelfProps } from "./MixShelf.types";
+import type { MixShelfProps } from "@ValenceScreens/components/MixShelf/MixShelf.types";
 import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
 import { t } from "@ValenceI18n/t";
 

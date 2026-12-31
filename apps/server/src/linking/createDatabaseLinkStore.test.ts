@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { createDatabaseLinkStore } from "./createDatabaseLinkStore";
+import { createDatabaseLinkStore } from "@ValenceServer/linking/createDatabaseLinkStore";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

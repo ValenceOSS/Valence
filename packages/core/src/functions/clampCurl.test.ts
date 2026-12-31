@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampCurl } from "./clampCurl";
+import { clampCurl } from "@ValenceCore/functions/clampCurl";
 
 describe("clampCurl", () => {
   const leaf = { x: 0, y: 0, width: 100, height: 200, spine: "left" as const };

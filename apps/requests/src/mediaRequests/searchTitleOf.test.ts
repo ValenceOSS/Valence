@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { searchTitleOf } from "./searchTitleOf";
+import { searchTitleOf } from "@ValenceRequests/mediaRequests/searchTitleOf";
 
 describe("searchTitleOf", () => {
   it("makes the title safe to search with before adding the year", () => {

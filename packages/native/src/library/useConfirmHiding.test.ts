@@ -3,7 +3,7 @@ import { renderHook } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { useConfirmHiding } from "./useConfirmHiding";
+import { useConfirmHiding } from "@ValenceNative/library/useConfirmHiding";
 import type { Hiding } from "@ValenceClient/library/useHidden";
 
 const aHiding = (overrides: Partial<Hiding> = {}): Hiding => ({

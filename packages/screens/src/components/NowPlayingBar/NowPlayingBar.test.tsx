@@ -9,7 +9,7 @@ import { setMusicPanel } from "@ValenceScreens/music/musicPanel";
 import { setMusicImmersive } from "@ValenceScreens/music/musicImmersive";
 import { setListeningParty } from "@ValenceClient/party/listeningParty";
 import type { ListeningParty } from "@ValenceClient/party/listeningParty";
-import { NowPlayingBar } from "./NowPlayingBar";
+import { NowPlayingBar } from "@ValenceScreens/components/NowPlayingBar/NowPlayingBar";
 
 const favourites = vi.hoisted(() => ({ fetchFavourites: vi.fn(), setFavourite: vi.fn() }));
 

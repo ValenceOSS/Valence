@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ACarriedMark } from "@ValenceMobile/components/ACarriedMark/ACarriedMark";
 import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
 import { useKeyboardIsUp } from "@ValenceMobile/hooks/useKeyboardIsUp";
-import { MARK_AT_THE_TOP_HIGH } from "./MARK_AT_THE_TOP_HIGH";
+import { MARK_AT_THE_TOP_HIGH } from "@ValenceMobile/components/AMarkAtTheTop/MARK_AT_THE_TOP_HIGH";
 
 const MAKES_ROOM = { duration: 200 };
 

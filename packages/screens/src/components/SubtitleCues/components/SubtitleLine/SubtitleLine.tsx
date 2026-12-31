@@ -3,8 +3,8 @@ import { howItLinesUp } from "@ValenceClient/playback/howItLinesUp";
 import { toSpanStyle } from "@ValenceScreens/playback/toSpanStyle";
 import { toCueDeclarations } from "@ValenceScreens/playback/captionStyle";
 import { dialogueFontSize } from "@ValenceScreens/playback/dialogueFontSize";
-import { haloEdge } from "./haloEdge";
-import type { SubtitleLineProps } from "./SubtitleLine.types";
+import { haloEdge } from "@ValenceScreens/components/SubtitleCues/components/SubtitleLine/haloEdge";
+import type { SubtitleLineProps } from "@ValenceScreens/components/SubtitleCues/components/SubtitleLine/SubtitleLine.types";
 
 /**
  * One line of subtitles, dressed for what it is and lined up left, centre or right as its alignment

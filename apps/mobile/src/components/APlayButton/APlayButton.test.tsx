@@ -1,6 +1,6 @@
 import { X } from "@keyline-icons/react-native";
 import { render, userEvent } from "@testing-library/react-native";
-import { APlayButton } from "./APlayButton";
+import { APlayButton } from "@ValenceMobile/components/APlayButton/APlayButton";
 
 describe("APlayButton", () => {
   it("cannot be pressed while it is disabled or busy", async () => {

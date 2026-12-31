@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { scryptOf } from "./scryptOf";
+import { scryptOf } from "@ValenceServer/locks/scryptOf";
 
 /**
  * Keeps a password or PIN as something that can be checked against and never read back: a salted

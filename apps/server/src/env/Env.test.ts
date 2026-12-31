@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readEnv } from "./Env";
+import { readEnv } from "@ValenceServer/env/Env";
 
 describe("readEnv", () => {
   it("applies defaults for an empty environment", () => {

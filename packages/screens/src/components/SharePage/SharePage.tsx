@@ -5,7 +5,7 @@ import { usePlace } from "@ValenceScreens/navigation/usePlace";
 import { shareEndingFor } from "@ValenceClient/sharing/shareEndingFor";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { ShareEnding } from "@ValenceContracts/schemas/Share";
-import type { SharePageProps } from "./SharePage.types";
+import type { SharePageProps } from "@ValenceScreens/components/SharePage/SharePage.types";
 import { GuestReader } from "@ValenceScreens/components/GuestReader/GuestReader";
 import type { Book } from "@ValenceContracts/schemas/Book";
 

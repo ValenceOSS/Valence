@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { saveMusicBrainzServer } from "./saveMusicBrainzServer";
+import { saveMusicBrainzServer } from "@ValenceClient/admin/saveMusicBrainzServer";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

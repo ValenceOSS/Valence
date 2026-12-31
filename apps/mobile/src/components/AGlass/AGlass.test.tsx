@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AGlass } from "./AGlass";
+import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
 
 describe("AGlass", () => {
   it("lays glass behind whatever holds it, rounded as asked, never in the way of a press", async () => {

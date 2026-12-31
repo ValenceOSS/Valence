@@ -5,8 +5,15 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { QrCode } from "@ValenceLabs/core/components/QrCode/QrCode";
 import { disableTwoFactor, enableTwoFactor, verifyTotp } from "@ValenceClient/session/auth";
-import { readTotpSecret, formatTotpSecret } from "./readTotpSecret";
-import type { Enrollment, SetupStage, TwoFactorSetupProps } from "./TwoFactorSetup.types";
+import {
+  readTotpSecret,
+  formatTotpSecret,
+} from "@ValenceScreens/components/TwoFactorSetup/readTotpSecret";
+import type {
+  Enrollment,
+  SetupStage,
+  TwoFactorSetupProps,
+} from "@ValenceScreens/components/TwoFactorSetup/TwoFactorSetup.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { showDetailOfJellyfin } from "./showDetailOfJellyfin";
-import { aFakeStore } from "./testing/aFakeStore";
-import { aJellyfinEpisode } from "./testing/aJellyfinEpisode";
-import { aJellyfinFilm } from "./testing/aJellyfinFilm";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { showDetailOfJellyfin } from "@ValenceClient/jellyfin/showDetailOfJellyfin";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
+import { aJellyfinEpisode } from "@ValenceClient/jellyfin/testing/aJellyfinEpisode";
+import { aJellyfinFilm } from "@ValenceClient/jellyfin/testing/aJellyfinFilm";
 
 describe("showDetailOfJellyfin", () => {
   it("gathers the episodes into their seasons, in order", () => {

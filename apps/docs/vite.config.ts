@@ -5,17 +5,19 @@ import { z } from "zod";
 import { tsImport } from "tsx/esm/api";
 import type { Plugin } from "vite";
 import { parse } from "yaml";
-import {
-  llmsFullTxtOf,
-  llmsTxtOf,
-  markdownOf,
-  markdownPathOf,
-} from "./src/content/aiReadableDocs.ts";
-import type { AiReadablePage } from "./src/content/aiReadableDocs.ts";
-import { sitemapOf } from "./src/content/sitemapOf.ts";
-import { DOC_SECTIONS } from "./src/content/DOC_SECTIONS.ts";
-import { DocFrontmatterSchema } from "./src/content/DocFrontmatterSchema.ts";
-import type { DocFrontmatter } from "./src/content/DocFrontmatterSchema.ts";
+import type {
+  llmsFullTxtOf as LlmsFullTxtOf,
+  llmsTxtOf as LlmsTxtOf,
+  markdownOf as MarkdownOf,
+  markdownPathOf as MarkdownPathOf,
+  AiReadablePage,
+} from "@ValenceDocs/content/aiReadableDocs.ts";
+import type { sitemapOf as SitemapOf } from "@ValenceDocs/content/sitemapOf.ts";
+import type { DOC_SECTIONS as DocSections } from "@ValenceDocs/content/DOC_SECTIONS.ts";
+import type {
+  DocFrontmatter,
+  DocFrontmatterSchema as FrontmatterSchema,
+} from "@ValenceDocs/content/DocFrontmatterSchema.ts";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@mdx-js/rollup";
@@ -34,6 +36,33 @@ import nginx from "highlight.js/lib/languages/nginx";
 import powershell from "highlight.js/lib/languages/powershell";
 import typescript from "highlight.js/lib/languages/typescript";
 import yaml from "highlight.js/lib/languages/yaml";
+
+const AiReadableDocsToolSchema = z.object({
+  llmsFullTxtOf: z.custom<typeof LlmsFullTxtOf>((value) => typeof value === "function"),
+  llmsTxtOf: z.custom<typeof LlmsTxtOf>((value) => typeof value === "function"),
+  markdownOf: z.custom<typeof MarkdownOf>((value) => typeof value === "function"),
+  markdownPathOf: z.custom<typeof MarkdownPathOf>((value) => typeof value === "function"),
+});
+
+const { llmsFullTxtOf, llmsTxtOf, markdownOf, markdownPathOf } = AiReadableDocsToolSchema.parse(
+  await tsImport("@ValenceDocs/content/aiReadableDocs.ts", import.meta.url),
+);
+
+const { sitemapOf } = z
+  .object({ sitemapOf: z.custom<typeof SitemapOf>((value) => typeof value === "function") })
+  .parse(await tsImport("@ValenceDocs/content/sitemapOf.ts", import.meta.url));
+
+const { DOC_SECTIONS } = z
+  .object({ DOC_SECTIONS: z.custom<typeof DocSections>((value) => Array.isArray(value)) })
+  .parse(await tsImport("@ValenceDocs/content/DOC_SECTIONS.ts", import.meta.url));
+
+const { DocFrontmatterSchema } = z
+  .object({
+    DocFrontmatterSchema: z.custom<typeof FrontmatterSchema>(
+      (value) => typeof value === "object" && value !== null,
+    ),
+  })
+  .parse(await tsImport("@ValenceDocs/content/DocFrontmatterSchema.ts", import.meta.url));
 
 /**
  * Compiles the pages under `src/content` from MDX, with tables, heading anchors, highlighted code

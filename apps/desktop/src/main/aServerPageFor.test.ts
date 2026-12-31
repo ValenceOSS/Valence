@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { aServerPageFor } from "./aServerPageFor";
+import { aServerPageFor } from "@ValenceDesktop/main/aServerPageFor";
 
 vi.mock("@ValenceDesktop/main/serveTheApplication", () => ({ ORIGIN: "valence://app" }));
 

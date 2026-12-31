@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { isYetToComeOut } from "./isYetToComeOut";
+import { isYetToComeOut } from "@ValenceClient/requests/isYetToComeOut";
 
 const TODAY = "2026-10-09";
 

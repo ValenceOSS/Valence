@@ -1,11 +1,11 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createMemoryNotificationStore } from "./createMemoryNotificationStore";
-import { notifyHousehold } from "./notifyHousehold";
-import type { NotificationStore } from "./NotificationStore";
-import type { WebPushSender } from "./sendWebPush";
-import { createPushDeliveries } from "./createPushDeliveries";
-import type { PushRelay } from "./createPushRelay";
+import { createMemoryNotificationStore } from "@ValenceServer/notifications/createMemoryNotificationStore";
+import { notifyHousehold } from "@ValenceServer/notifications/notifyHousehold";
+import type { NotificationStore } from "@ValenceServer/notifications/NotificationStore";
+import type { WebPushSender } from "@ValenceServer/notifications/sendWebPush";
+import { createPushDeliveries } from "@ValenceServer/notifications/createPushDeliveries";
+import type { PushRelay } from "@ValenceServer/notifications/createPushRelay";
 
 const keys = { publicKey: "public", privateKey: "private" };
 

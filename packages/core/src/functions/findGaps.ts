@@ -1,4 +1,4 @@
-import { episodeNumbersOf } from "./episodeNumbersOf";
+import { episodeNumbersOf } from "@ValenceCore/functions/episodeNumbersOf";
 import type { ShowDetail } from "@ValenceContracts/schemas/Show";
 
 type Gaps = {

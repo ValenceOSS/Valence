@@ -10,7 +10,7 @@ import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { LikenessIndex } from "./indexLikeness";
+import type { LikenessIndex } from "@ValenceServer/likeness/indexLikeness";
 import { OCCASION_KEYWORDS } from "@ValenceServer/library/OCCASION_KEYWORDS";
 import { keptOnHome } from "@ValenceServer/home/keptOnHome";
 import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";

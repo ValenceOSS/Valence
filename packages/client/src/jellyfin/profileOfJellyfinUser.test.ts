@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { profileOfJellyfinUser } from "./profileOfJellyfinUser";
-import { aFakeStore } from "./testing/aFakeStore";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { profileOfJellyfinUser } from "@ValenceClient/jellyfin/profileOfJellyfinUser";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
 
 describe("profileOfJellyfinUser", () => {
   it("makes the Jellyfin user the account’s own profile, with no PIN and no asking", () => {

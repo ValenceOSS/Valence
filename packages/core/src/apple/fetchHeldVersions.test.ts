@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchHeldVersions } from "./fetchHeldVersions";
+import { fetchHeldVersions } from "@ValenceCore/apple/fetchHeldVersions";
 
 const APPS = { data: [{ id: "app-1" }] };
 

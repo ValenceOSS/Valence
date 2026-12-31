@@ -2,7 +2,7 @@ import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONT
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { fetchWayIn } from "./fetchWayIn";
+import { fetchWayIn } from "@ValenceClient/profiles/fetchWayIn";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

@@ -1,4 +1,4 @@
-import type { DuskProps } from "./Dusk.types";
+import type { DuskProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/HdrVignette/components/HdrScene/components/Dusk/Dusk.types";
 
 const SKY = "absolute inset-0 bg-linear-to-b from-accent/70 via-danger/50 to-highlight";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HttpsUrlSchema } from "./HttpsUrlSchema";
+import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
 
 describe("HttpsUrlSchema", () => {
   it("accepts an https address on a named host", () => {

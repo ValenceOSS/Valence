@@ -2,7 +2,7 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { serviceEvent } from "#dialect/Schema";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseEventStore } from "./createDatabaseEventStore";
+import { createDatabaseEventStore } from "@ValenceRequests/events/createDatabaseEventStore";
 
 describe("createDatabaseEventStore", () => {
   it("keeps events, oldest first, until the server says it has them", async () => {

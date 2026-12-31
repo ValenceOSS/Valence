@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readOptions } from "./readOptions";
+import { readOptions } from "@ValenceSDK/cli/readOptions";
 
 describe("readOptions", () => {
   it("separates named options from positional words", () => {

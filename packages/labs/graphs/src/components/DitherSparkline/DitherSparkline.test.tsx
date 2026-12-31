@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { DitherSparkline } from "./DitherSparkline";
+import { DitherSparkline } from "@ValenceLabs/graphs/components/DitherSparkline/DitherSparkline";
 
 describe("DitherSparkline", () => {
   it("draws a second line when given one", () => {

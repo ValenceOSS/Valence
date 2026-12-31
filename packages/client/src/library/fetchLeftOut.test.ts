@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchLeftOut } from "./fetchLeftOut";
+import { fetchLeftOut } from "@ValenceClient/library/fetchLeftOut";
 
 const LEFT = {
   id: "left-1",

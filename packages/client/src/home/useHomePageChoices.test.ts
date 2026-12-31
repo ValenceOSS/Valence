@@ -2,7 +2,7 @@ import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
-import { useHomePageChoices } from "./useHomePageChoices";
+import { useHomePageChoices } from "@ValenceClient/home/useHomePageChoices";
 
 const serverHas = vi.hoisted(() => vi.fn<() => boolean | null>());
 

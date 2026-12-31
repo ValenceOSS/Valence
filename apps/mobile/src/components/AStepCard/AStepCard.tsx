@@ -3,7 +3,7 @@ import { STEP_GOES } from "@ValenceMobile/carrying/STEP_GOES";
 import { STEP_GOES_FOR } from "@ValenceMobile/carrying/STEP_GOES_FOR";
 import { STEP_MOVES } from "@ValenceMobile/carrying/STEP_MOVES";
 import { ARising } from "@ValenceMobile/components/ARising/ARising";
-import type { AStepCardProps } from "./AStepCard.types";
+import type { AStepCardProps } from "@ValenceMobile/components/AStepCard/AStepCard.types";
 
 /**
  * One card of a step of a page, which fades as the step is left and rises in once the step before

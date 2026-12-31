@@ -1,6 +1,6 @@
 import { refuse } from "@ValenceI18n/refuse";
 import type { StringKey } from "@ValenceI18n/StringKey";
-import type { SourceTrouble, TroubleReason } from "./SourceTrouble";
+import type { SourceTrouble, TroubleReason } from "@ValenceServer/sources/SourceTrouble";
 
 const SAID: Readonly<Record<TroubleReason, StringKey>> = {
   rateLimited: "error.sources.sourceIsLimitingHowOften",

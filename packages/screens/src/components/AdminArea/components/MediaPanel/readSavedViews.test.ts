@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { readSavedViews } from "./readSavedViews";
-import { saveSavedViews } from "./saveSavedViews";
+import { readSavedViews } from "@ValenceScreens/components/AdminArea/components/MediaPanel/readSavedViews";
+import { saveSavedViews } from "@ValenceScreens/components/AdminArea/components/MediaPanel/saveSavedViews";
 
 const VIEW = {
   name: "Missing posters",

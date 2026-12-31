@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPartyClient } from "./createPartyClient";
+import { createPartyClient } from "@ValenceClient/party/createPartyClient";
 import { whereTheRoomIs } from "@ValenceCore/functions/whereTheRoomIs";
 import { whoIsHoldingUp } from "@ValenceCore/functions/whoIsHoldingUp";
 import { getRealtimeClient } from "@ValenceClient/realtime/getRealtimeClient";
 import { profileLetGo } from "@ValenceClient/profiles/profileLetGo";
-import type { PartyClient } from "./createPartyClient";
+import type { PartyClient } from "@ValenceClient/party/createPartyClient";
 import type {
   PartyChatLine,
   PartyKind,

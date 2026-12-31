@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aTheme } from "@ValenceSDK/testing/aTheme";
-import { PluginThemeSchema } from "./PluginThemeSchema";
+import { PluginThemeSchema } from "@ValenceSDK/theme/PluginThemeSchema";
 
 describe("PluginThemeSchema", () => {
   it("accepts a dark theme and gives it standard corners", () => {

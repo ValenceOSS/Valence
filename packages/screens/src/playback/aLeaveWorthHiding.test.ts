@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aLeaveWorthHiding } from "./aLeaveWorthHiding";
+import { aLeaveWorthHiding } from "@ValenceScreens/playback/aLeaveWorthHiding";
 
 describe("a pointer leaving the picture", () => {
   it("means the viewer has gone when it is a mouse", () => {

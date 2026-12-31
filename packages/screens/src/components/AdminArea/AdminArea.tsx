@@ -10,28 +10,28 @@ import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 
 import { motion } from "motion/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { TabPanel } from "@ValenceLabs/core/components/TabPanel/TabPanel";
-import { EncodingSettings } from "./components/EncodingSettings/EncodingSettings";
-import { SettingsPanel } from "./components/SettingsPanel/SettingsPanel";
-import { ArtistRequestsCard } from "./components/ArtistRequestsCard/ArtistRequestsCard";
-import { RequestPageCard } from "./components/RequestPageCard/RequestPageCard";
-import { AlertsPanel } from "./components/AlertsPanel/AlertsPanel";
-import { AnnouncementCard } from "./components/AnnouncementCard/AnnouncementCard";
-import { EmailCard } from "./components/EmailCard/EmailCard";
+import { EncodingSettings } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/EncodingSettings";
+import { SettingsPanel } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/SettingsPanel";
+import { ArtistRequestsCard } from "@ValenceScreens/components/AdminArea/components/ArtistRequestsCard/ArtistRequestsCard";
+import { RequestPageCard } from "@ValenceScreens/components/AdminArea/components/RequestPageCard/RequestPageCard";
+import { AlertsPanel } from "@ValenceScreens/components/AdminArea/components/AlertsPanel/AlertsPanel";
+import { AnnouncementCard } from "@ValenceScreens/components/AdminArea/components/AnnouncementCard/AnnouncementCard";
+import { EmailCard } from "@ValenceScreens/components/AdminArea/components/EmailCard/EmailCard";
 import { LiveTvPanel } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/LiveTvPanel";
 import { StoragePanel } from "@ValenceScreens/components/AdminArea/components/StoragePanel/StoragePanel";
-import { OnScreenCard } from "./components/OnScreenCard/OnScreenCard";
+import { OnScreenCard } from "@ValenceScreens/components/AdminArea/components/OnScreenCard/OnScreenCard";
 import { SubtitlesCard } from "@ValenceScreens/components/AdminArea/components/SubtitlesCard/SubtitlesCard";
 import { WatchHistoryCard } from "@ValenceScreens/components/AdminArea/components/WatchHistoryCard/WatchHistoryCard";
-import { ActivityPanel } from "./components/ActivityPanel/ActivityPanel";
+import { ActivityPanel } from "@ValenceScreens/components/AdminArea/components/ActivityPanel/ActivityPanel";
 import { ObservabilityPage } from "@ValenceScreens/components/ObservabilityPage/ObservabilityPage";
-import { LibrariesPanel } from "./components/LibrariesPanel/LibrariesPanel";
-import { EncodingPanel } from "./components/EncodingPanel/EncodingPanel";
-import { KeptCopiesDialog } from "./components/KeptCopiesDialog/KeptCopiesDialog";
-import { PreTranscodingCard } from "./components/PreTranscodingCard/PreTranscodingCard";
+import { LibrariesPanel } from "@ValenceScreens/components/AdminArea/components/LibrariesPanel/LibrariesPanel";
+import { EncodingPanel } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/EncodingPanel";
+import { KeptCopiesDialog } from "@ValenceScreens/components/AdminArea/components/KeptCopiesDialog/KeptCopiesDialog";
+import { PreTranscodingCard } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/PreTranscodingCard";
 import { AudiobookMatchDialog } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/AudiobookMatchDialog";
 import type { CatalogueAddress } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CatalogueAddress.types";
-import type { KeptCopiesSubject } from "./components/KeptCopiesDialog/KeptCopiesDialog.types";
-import { MediaTab } from "./components/MediaTab/MediaTab";
+import type { KeptCopiesSubject } from "@ValenceScreens/components/AdminArea/components/KeptCopiesDialog/KeptCopiesDialog.types";
+import { MediaTab } from "@ValenceScreens/components/AdminArea/components/MediaTab/MediaTab";
 import { ReencodeDialog } from "@ValenceScreens/components/ReencodeDialog/ReencodeDialog";
 import { ReencodeReview } from "@ValenceScreens/components/ReencodeReview/ReencodeReview";
 import {
@@ -42,8 +42,8 @@ import {
   startReencodes,
 } from "@ValenceClient/admin/fetchReencodes";
 import { FixMatchDialog } from "@ValenceScreens/components/AdminArea/components/FixMatchDialog/FixMatchDialog";
-import { ArtworkPicker } from "./components/ArtworkPicker/ArtworkPicker";
-import type { ArtworkSubject } from "./components/ArtworkPicker/ArtworkPicker.types";
+import { ArtworkPicker } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker";
+import type { ArtworkSubject } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/ArtworkPicker.types";
 import { CorrectionPicker } from "@ValenceScreens/components/AdminArea/components/CorrectionPicker/CorrectionPicker";
 import { PosterMatchList } from "@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList";
 import { MusicMatchList } from "@ValenceScreens/components/AdminArea/components/MusicMatchList/MusicMatchList";
@@ -61,18 +61,18 @@ import type { BookMatch } from "@ValenceContracts/schemas/BookMatch";
 import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
 import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 import { PreviewMomentPicker } from "@ValenceScreens/components/PreviewMomentPicker/PreviewMomentPicker";
-import { ChapterTitlesDialog } from "./components/ChapterTitlesDialog/ChapterTitlesDialog";
-import { OverviewPanel } from "./components/OverviewPanel/OverviewPanel";
-import { RolesPanel } from "./components/RolesPanel/RolesPanel";
-import { WebhooksPanel } from "./components/WebhooksPanel/WebhooksPanel";
-import { LinkedServersPanel } from "./components/LinkedServersPanel/LinkedServersPanel";
-import { PluginsPanel } from "./components/PluginsPanel/PluginsPanel";
+import { ChapterTitlesDialog } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterTitlesDialog";
+import { OverviewPanel } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/OverviewPanel";
+import { RolesPanel } from "@ValenceScreens/components/AdminArea/components/RolesPanel/RolesPanel";
+import { WebhooksPanel } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/WebhooksPanel";
+import { LinkedServersPanel } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/LinkedServersPanel";
+import { PluginsPanel } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/PluginsPanel";
 import { ImportWizard } from "@ValenceScreens/components/ImportWizard/ImportWizard";
-import { SharesPanel } from "./components/SharesPanel/SharesPanel";
-import { StatisticsPanel } from "./components/StatisticsPanel/StatisticsPanel";
-import { AuditPanel } from "./components/AuditPanel/AuditPanel";
-import { BackupsPanel } from "./components/BackupsPanel/BackupsPanel";
-import { UpdatesPanel } from "./components/UpdatesPanel/UpdatesPanel";
+import { SharesPanel } from "@ValenceScreens/components/AdminArea/components/SharesPanel/SharesPanel";
+import { StatisticsPanel } from "@ValenceScreens/components/AdminArea/components/StatisticsPanel/StatisticsPanel";
+import { AuditPanel } from "@ValenceScreens/components/AdminArea/components/AuditPanel/AuditPanel";
+import { BackupsPanel } from "@ValenceScreens/components/AdminArea/components/BackupsPanel/BackupsPanel";
+import { UpdatesPanel } from "@ValenceScreens/components/AdminArea/components/UpdatesPanel/UpdatesPanel";
 import {
   changeWebhook,
   createWebhook,
@@ -81,7 +81,7 @@ import {
   setWebhookEnabled,
   testWebhook,
 } from "@ValenceClient/admin/fetchWebhooks";
-import { AccountsPanel } from "./components/AccountsPanel/AccountsPanel";
+import { AccountsPanel } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/AccountsPanel";
 import { fadeVariants } from "@ValenceLabs/core/animations/fadeVariants";
 import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
 import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
@@ -107,39 +107,42 @@ import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { useKeptAnswers } from "@ValenceClient/query/useKeptAnswers";
 import { useLookAgainWhenShown } from "@ValenceClient/query/useLookAgainWhenShown";
 import { freshnessOf } from "@ValenceClient/query/freshnessOf";
-import { StatStrip } from "./components/StatStrip/StatStrip";
-import { rateFigure } from "./components/StatStrip/rateFigure";
-import { ProcessorInfo } from "./components/ProcessorInfo/ProcessorInfo";
-import { NetworkInfo } from "./components/NetworkInfo/NetworkInfo";
-import { MemoryInfo } from "./components/MemoryInfo/MemoryInfo";
+import { StatStrip } from "@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip";
+import { rateFigure } from "@ValenceScreens/components/AdminArea/components/StatStrip/rateFigure";
+import { ProcessorInfo } from "@ValenceScreens/components/AdminArea/components/ProcessorInfo/ProcessorInfo";
+import { NetworkInfo } from "@ValenceScreens/components/AdminArea/components/NetworkInfo/NetworkInfo";
+import { MemoryInfo } from "@ValenceScreens/components/AdminArea/components/MemoryInfo/MemoryInfo";
 import { EngineGraphs } from "@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs";
 import type { EngineReading } from "@ValenceScreens/components/AdminArea/components/EngineGraphs/EngineGraphs.types";
-import { DriveList } from "./components/DriveList/DriveList";
-import { DeviceLoadList } from "./components/DeviceLoadList/DeviceLoadList";
-import { isSpreadingStreams } from "./isSpreadingStreams";
+import { DriveList } from "@ValenceScreens/components/AdminArea/components/DriveList/DriveList";
+import { DeviceLoadList } from "@ValenceScreens/components/AdminArea/components/DeviceLoadList/DeviceLoadList";
+import { isSpreadingStreams } from "@ValenceScreens/components/AdminArea/isSpreadingStreams";
 import { ListFact } from "@ValenceLabs/core/components/ListFact/ListFact";
 import { ListNote } from "@ValenceLabs/core/components/ListNote/ListNote";
-import type { LoadReading } from "./components/OverviewPanel/components/LoadChart/LoadChart.types";
-import { bucketReadings } from "./components/OverviewPanel/components/LoadChart/bucketReadings";
-import { ConcernsBell } from "./components/ConcernsBell/ConcernsBell";
-import { AdminSetupGuide } from "./components/AdminSetupGuide/AdminSetupGuide";
+import type { LoadReading } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/LoadChart.types";
+import { bucketReadings } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/bucketReadings";
+import { ConcernsBell } from "@ValenceScreens/components/AdminArea/components/ConcernsBell/ConcernsBell";
+import { AdminSetupGuide } from "@ValenceScreens/components/AdminArea/components/AdminSetupGuide/AdminSetupGuide";
 import {
   hasBeenTakenToSetup,
   hideSetupGuide,
   isSetupGuideHidden,
   markTakenToSetup,
-} from "./setupGuidePreference";
-import { collectConcerns } from "./collectConcerns";
-import { concernKey } from "./concernKey";
-import { readDismissedConcerns, saveDismissedConcerns } from "./dismissedConcerns";
-import { standingDismissals } from "./standingDismissals";
-import { memoryEnvelope } from "./memoryEnvelope";
-import { libraryDisk } from "./libraryDisk";
-import { describeGraphics } from "./describeGraphics";
-import { describeFfmpeg } from "./describeFfmpeg";
-import { describeAcceleration } from "./describeAcceleration";
-import { describeChains } from "./describeChains";
-import { describeToneMapping } from "./describeToneMapping";
+} from "@ValenceScreens/components/AdminArea/setupGuidePreference";
+import { collectConcerns } from "@ValenceScreens/components/AdminArea/collectConcerns";
+import { concernKey } from "@ValenceScreens/components/AdminArea/concernKey";
+import {
+  readDismissedConcerns,
+  saveDismissedConcerns,
+} from "@ValenceScreens/components/AdminArea/dismissedConcerns";
+import { standingDismissals } from "@ValenceScreens/components/AdminArea/standingDismissals";
+import { memoryEnvelope } from "@ValenceScreens/components/AdminArea/memoryEnvelope";
+import { libraryDisk } from "@ValenceScreens/components/AdminArea/libraryDisk";
+import { describeGraphics } from "@ValenceScreens/components/AdminArea/describeGraphics";
+import { describeFfmpeg } from "@ValenceScreens/components/AdminArea/describeFfmpeg";
+import { describeAcceleration } from "@ValenceScreens/components/AdminArea/describeAcceleration";
+import { describeChains } from "@ValenceScreens/components/AdminArea/describeChains";
+import { describeToneMapping } from "@ValenceScreens/components/AdminArea/describeToneMapping";
 import {
   watchJob,
   subscribe as subscribeToScans,
@@ -152,8 +155,8 @@ import {
   runDefinedJobAll,
   clearPartsOfAll,
   stopJobs,
-} from "./scanCoordinator";
-import { followRunningJobs } from "./followRunningJobs";
+} from "@ValenceScreens/components/AdminArea/scanCoordinator";
+import { followRunningJobs } from "@ValenceScreens/components/AdminArea/followRunningJobs";
 import { usePageIsShown } from "@ValenceScreens/visibility/usePageIsShown";
 import {
   failureOfAnswer,
@@ -172,14 +175,14 @@ import type { JobSchedules, ScheduleTrigger } from "@ValenceClient/admin/fetchAd
 import type { CreatedWebhook } from "@ValenceClient/admin/fetchWebhooks";
 import { ADMIN_PANELS } from "@ValenceScreens/components/AdminArea/adminSections";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
-import { RequestsPanel } from "./components/RequestsPanel/RequestsPanel";
-import { ArrAppsPanel } from "./components/ArrAppsPanel/ArrAppsPanel";
-import { SeerrCard } from "./components/SeerrCard/SeerrCard";
-import { IndexersPanel } from "./components/IndexersPanel/IndexersPanel";
+import { RequestsPanel } from "@ValenceScreens/components/AdminArea/components/RequestsPanel/RequestsPanel";
+import { ArrAppsPanel } from "@ValenceScreens/components/AdminArea/components/ArrAppsPanel/ArrAppsPanel";
+import { SeerrCard } from "@ValenceScreens/components/AdminArea/components/SeerrCard/SeerrCard";
+import { IndexersPanel } from "@ValenceScreens/components/AdminArea/components/IndexersPanel/IndexersPanel";
 import { CataloguePanel } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/CataloguePanel";
 import { ProfilesPanel } from "@ValenceScreens/components/AdminArea/components/ProfilesPanel/ProfilesPanel";
 import { DownloadsPanel } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/DownloadsPanel";
-import type { AdminAreaProps } from "./AdminArea.types";
+import type { AdminAreaProps } from "@ValenceScreens/components/AdminArea/AdminArea.types";
 import type { ObservabilitySearch } from "@ValenceClient/admin/ObservabilitySearchSchema";
 import type { LibraryPart } from "@ValenceContracts/schemas/LibraryPart";
 

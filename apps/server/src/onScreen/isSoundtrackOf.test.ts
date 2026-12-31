@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSoundtrackOf } from "./isSoundtrackOf";
+import { isSoundtrackOf } from "@ValenceServer/onScreen/isSoundtrackOf";
 
 describe("isSoundtrackOf", () => {
   it.each([

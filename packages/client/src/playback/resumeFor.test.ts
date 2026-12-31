@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resumeFor } from "./resumeFor";
+import { resumeFor } from "@ValenceClient/playback/resumeFor";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 
 const progress = (positionSeconds: number, isFinished = false): Map<string, WatchProgress> =>

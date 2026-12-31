@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { nameKey } from "@ValenceServer/music/nameKey";
-import { findDeezerArtist } from "./deezer/findDeezerArtist";
-import { deezerPreviewUrl } from "./deezer/deezerPreviewUrl";
-import type { MusicWeb } from "./createMusicWeb";
+import { findDeezerArtist } from "@ValenceServer/music/web/deezer/findDeezerArtist";
+import { deezerPreviewUrl } from "@ValenceServer/music/web/deezer/deezerPreviewUrl";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const SONGS_ASKED = 60;
 

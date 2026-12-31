@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inNameOrder } from "./inNameOrder";
+import { inNameOrder } from "@ValenceServer/linking/parties/inNameOrder";
 
 const from = (server: string, ownName: string) => ({
   name: `${ownName} from ${server}`,

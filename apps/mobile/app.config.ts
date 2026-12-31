@@ -1,9 +1,10 @@
+import "tsx/cjs";
 import type { ExpoConfig } from "expo/config";
-import { withTheSceneLifecycle } from "./plugins/withTheSceneLifecycle.ts";
-import { withCarPlay } from "./plugins/withCarPlay.ts";
-import { withNotificationService } from "./plugins/withNotificationService.ts";
+import { withTheSceneLifecycle } from "@ValenceMobilePlugins/withTheSceneLifecycle.ts";
+import { withCarPlay } from "@ValenceMobilePlugins/withCarPlay.ts";
+import { withNotificationService } from "@ValenceMobilePlugins/withNotificationService.ts";
 import { releaseVersion } from "@valence/core/src/functions/releaseVersion.ts";
-import { NOTIFICATION_CHANNEL } from "./src/push/NOTIFICATION_CHANNEL.ts";
+import { NOTIFICATION_CHANNEL } from "@ValenceMobile/push/NOTIFICATION_CHANNEL.ts";
 
 const version = releaseVersion();
 

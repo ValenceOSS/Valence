@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityOfReleaseTitle } from "./qualityOfReleaseTitle";
+import { qualityOfReleaseTitle } from "@ValenceClient/requests/qualityOfReleaseTitle";
 
 describe("qualityOfReleaseTitle", () => {
   it("reads a film’s or an episode’s resolution and source", () => {

@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchFavourites, fetchKeptBooks, setBookFavourite, setFavourite } from "./fetchFavourites";
+import {
+  fetchFavourites,
+  fetchKeptBooks,
+  setBookFavourite,
+  setFavourite,
+} from "@ValenceClient/library/fetchFavourites";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";

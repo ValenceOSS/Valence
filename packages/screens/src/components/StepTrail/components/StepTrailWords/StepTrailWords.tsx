@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { settleTween } from "@ValenceScreens/components/StepTrail/settleTween";
-import type { StepTrailWordsProps } from "./StepTrailWords.types";
+import type { StepTrailWordsProps } from "@ValenceScreens/components/StepTrail/components/StepTrailWords/StepTrailWords.types";
 
 /**
  * A few words in a step of a trail that change in place: when they become other words the old ones

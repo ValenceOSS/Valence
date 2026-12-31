@@ -1,6 +1,6 @@
 import { isIP } from "node:net";
 import { isPublicAddress } from "@ValenceCore/network/isPublicAddress";
-import type { Resolve } from "./isPublicWebAddress";
+import type { Resolve } from "@ValenceServer/live/isPublicWebAddress";
 import { resolveAll } from "@ValenceServer/web/resolveAll";
 
 /**

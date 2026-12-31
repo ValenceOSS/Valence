@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readJsonPath } from "./readJsonPath";
+import { readJsonPath } from "@ValenceRequests/cardigann/readJsonPath";
 
 const DOCUMENT = {
   data: { torrents: [{ name: "Dune" }, { name: "Arrival" }], count: 2 },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { showIdOf } from "./showIdOf";
+import { showIdOf } from "@ValenceClient/library/showIdOf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 /**

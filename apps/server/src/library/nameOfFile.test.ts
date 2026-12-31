@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfFile } from "./nameOfFile";
+import { nameOfFile } from "@ValenceServer/library/nameOfFile";
 
 describe("nameOfFile", () => {
   it("drops the folders above a file, which say nothing a scan line has room for", () => {

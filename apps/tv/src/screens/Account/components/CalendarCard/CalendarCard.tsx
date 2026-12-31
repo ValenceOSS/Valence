@@ -10,7 +10,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CalendarCardProps } from "./CalendarCard.types";
+import type { CalendarCardProps } from "@ValenceTv/screens/Account/components/CalendarCard/CalendarCard.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SHADOW_REACH = 12;

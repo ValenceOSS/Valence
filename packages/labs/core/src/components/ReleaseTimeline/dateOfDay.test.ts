@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dateOfDay } from "./dateOfDay";
+import { dateOfDay } from "@ValenceLabs/core/components/ReleaseTimeline/dateOfDay";
 
 describe("dateOfDay", () => {
   it("starts the day where the reader is", () => {

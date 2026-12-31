@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { channelPictureArguments } from "./channelPictureArguments";
+import { channelPictureArguments } from "@ValenceTranscoder/xtream/channelPictureArguments";
 
 describe("channelPictureArguments", () => {
   it("draws the channel name and the time", () => {

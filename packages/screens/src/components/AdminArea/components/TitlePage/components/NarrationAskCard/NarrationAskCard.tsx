@@ -1,6 +1,6 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { describeNarration } from "@ValenceClient/requests/describeNarration";
-import type { NarrationAskCardProps } from "./NarrationAskCard.types";
+import type { NarrationAskCardProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/NarrationAskCard/NarrationAskCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

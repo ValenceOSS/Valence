@@ -49,7 +49,7 @@ import { sayActivity } from "@ValenceClient/party/sayActivity";
 import { askableGroups } from "@ValenceClient/party/askableGroups";
 import type { Askable } from "@ValenceClient/party/whoCanBeAsked";
 import type { PartyMember } from "@ValenceContracts/schemas/WatchParty";
-import type { PartyPanelProps } from "./PartyPanel.types";
+import type { PartyPanelProps } from "@ValenceScreens/components/PartyPanel/PartyPanel.types";
 import { t } from "@ValenceI18n/t";
 import { formatList } from "@ValenceI18n/formatList";
 

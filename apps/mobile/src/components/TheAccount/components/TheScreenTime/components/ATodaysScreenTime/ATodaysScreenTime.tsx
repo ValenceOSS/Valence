@@ -11,7 +11,7 @@ import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRo
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ATodaysScreenTimeProps } from "./ATodaysScreenTime.types";
+import type { ATodaysScreenTimeProps } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATodaysScreenTime/ATodaysScreenTime.types";
 import { t } from "@ValenceI18n/t";
 
 const FIRST_MORE = 15;

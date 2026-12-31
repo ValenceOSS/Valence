@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { showTheWindowControls } from "./showTheWindowControls";
+import { showTheWindowControls } from "@ValenceDesktop/main/showTheWindowControls";
 
 const aWindow = () => ({ setWindowButtonVisibility: vi.fn() });
 

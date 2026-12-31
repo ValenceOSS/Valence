@@ -6,7 +6,7 @@ import { revealItemVariants, staggerVariants } from "@ValenceUI/animations/revea
 import { cn } from "@ValenceUI/cn";
 import { t } from "@ValenceI18n/t";
 import { WelcomeToValence } from "@ValenceScreens/components/WelcomeToValence/WelcomeToValence";
-import type { DoneStepProps } from "./DoneStep.types";
+import type { DoneStepProps } from "@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep.types";
 
 /**
  * The end of setting up, drawn as every first sign-in ends, with the household's name back at them,

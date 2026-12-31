@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { renderHookInAnAddress } from "@ValenceScreens/testing/renderHookInAnAddress";
 import type { Library } from "@ValenceContracts/schemas/Library";
-import { useShelvedBooks } from "./useShelvedBooks";
+import { useShelvedBooks } from "@ValenceScreens/books/useShelvedBooks";
 
 const fetchLibrariesMock = vi.hoisted(() => vi.fn());
 const fetchBooksMock = vi.hoisted(() => vi.fn());

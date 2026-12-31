@@ -1,6 +1,6 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
-import type { StudiosRailProps } from "./StudiosRail.types";
+import type { StudiosRailProps } from "@ValenceScreens/components/RequestsPage/components/StudiosRail/StudiosRail.types";
 import { t } from "@ValenceI18n/t";
 
 /**

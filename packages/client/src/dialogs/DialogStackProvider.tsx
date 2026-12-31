@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Provider } from "react-redux";
 import type { ReactNode } from "react";
-import { createDialogStore } from "./createDialogStore";
+import { createDialogStore } from "@ValenceClient/dialogs/createDialogStore";
 
 /**
  * Holds the order of the open dialogs for everything beneath it, in a store of its own that starts

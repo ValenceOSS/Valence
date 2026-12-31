@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AgeRating } from "./AgeRating";
+import { AgeRating } from "@ValenceLabs/core/components/AgeRating/AgeRating";
 
 describe("AgeRating", () => {
   it("draws a board rating from its artwork, named by the board", () => {

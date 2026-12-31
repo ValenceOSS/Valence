@@ -4,7 +4,7 @@ import { telemetryPreviewRoute, telemetryResetIdRoute } from "@ValenceServer/rou
 import { refuse } from "@ValenceI18n/refuse";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
-import type { TelemetryService } from "./TelemetryService";
+import type { TelemetryService } from "@ValenceServer/telemetry/TelemetryService";
 
 const MAY_NOT = refuse("common.thatIsForAdministrators");
 

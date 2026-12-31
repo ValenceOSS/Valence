@@ -8,7 +8,7 @@ import { resumeFor } from "@ValenceClient/playback/resumeFor";
 import { ChoicePanel } from "@ValenceTv/components/ChoicePanel/ChoicePanel";
 import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import type { HistoryChoicesProps } from "./HistoryChoices.types";
+import type { HistoryChoicesProps } from "@ValenceTv/screens/WatchHistory/components/HistoryChoices/HistoryChoices.types";
 import { t } from "@ValenceI18n/t";
 
 type Found = { after: string; next: MediaSummary | null };

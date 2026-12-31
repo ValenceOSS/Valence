@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { isVariousArtists, VARIOUS_ARTISTS_MUSICBRAINZ_ID } from "./isVariousArtists";
+import {
+  isVariousArtists,
+  VARIOUS_ARTISTS_MUSICBRAINZ_ID,
+} from "@ValenceServer/music/isVariousArtists";
 
 describe("isVariousArtists", () => {
   it.each([

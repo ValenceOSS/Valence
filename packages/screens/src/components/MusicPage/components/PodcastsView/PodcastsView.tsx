@@ -13,12 +13,12 @@ import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { PODCAST_GENRES } from "@ValenceScreens/podcasts/PODCAST_GENRES";
 import { useLoadsMoreNearTheEnd } from "@ValenceScreens/scrolling/useLoadsMoreNearTheEnd";
 import { SeeAllButton } from "@ValenceScreens/components/SeeAllButton/SeeAllButton";
-import { PodcastGenreShelf } from "./components/PodcastGenreShelf/PodcastGenreShelf";
+import { PodcastGenreShelf } from "@ValenceScreens/components/MusicPage/components/PodcastsView/components/PodcastGenreShelf/PodcastGenreShelf";
 import { t } from "@ValenceI18n/t";
 import { ButtonGroup } from "@ValenceLabs/core/components/ButtonGroup/ButtonGroup";
 import { MusicMenuButton } from "@ValenceScreens/components/MusicMenuButton/MusicMenuButton";
 import { MusicTopBar } from "@ValenceScreens/components/MusicTopBar/MusicTopBar";
-import type { PodcastsViewProps } from "./PodcastsView.types";
+import type { PodcastsViewProps } from "@ValenceScreens/components/MusicPage/components/PodcastsView/PodcastsView.types";
 
 const EVERY = "every";
 

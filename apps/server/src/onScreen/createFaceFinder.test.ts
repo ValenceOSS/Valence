@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createFaceFinder } from "./createFaceFinder";
+import { createFaceFinder } from "@ValenceServer/onScreen/createFaceFinder";
 
 const aTitle = (role = "Somebody") => ({
   path: "/films/one.mkv",

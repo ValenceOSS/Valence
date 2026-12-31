@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
-import { BuildInfoFooter } from "./BuildInfoFooter";
+import { BuildInfoFooter } from "@ValenceScreens/components/AccountDialog/components/BuildInfoFooter/BuildInfoFooter";
 
 const fetchMock = vi.fn();
 

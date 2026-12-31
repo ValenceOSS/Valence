@@ -4,7 +4,7 @@ import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
 import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";
 import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { TheCarrying } from "./TheCarrying";
+import { TheCarrying } from "@ValenceMobile/components/TheCarrying/TheCarrying";
 
 jest.mock("@ValenceMobile/carrying/whereIs", () => ({
   whereIs: jest.fn(() => ({ x: 20, y: 100, width: 80, height: 80 })),

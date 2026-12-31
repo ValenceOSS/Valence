@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { createLayeredSubtitleService } from "./createLayeredSubtitleService";
+import { createLayeredSubtitleService } from "@ValenceServer/subtitles/createLayeredSubtitleService";
 import type { AssCue } from "@ValenceCore/functions/parseAdvancedSubStation";
-import type { SubtitleService, SubtitleTrack } from "./SubtitleService";
+import type { SubtitleService, SubtitleTrack } from "@ValenceServer/subtitles/SubtitleService";
 
 const MEDIA_ID = "9c858901-8a57-4791-81fe-4c455b099bc9";
 

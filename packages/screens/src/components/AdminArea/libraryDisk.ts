@@ -1,5 +1,5 @@
-import { libraryDisks } from "./libraryDisks";
-import type { DiskUse } from "./libraryDisks";
+import { libraryDisks } from "@ValenceScreens/components/AdminArea/libraryDisks";
+import type { DiskUse } from "@ValenceScreens/components/AdminArea/libraryDisks";
 
 /**
  * Picks the one filesystem worth reporting for a set of libraries: of the disks holding any of them,

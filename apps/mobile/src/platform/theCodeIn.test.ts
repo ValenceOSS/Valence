@@ -1,4 +1,4 @@
-import { theCodeIn } from "./theCodeIn";
+import { theCodeIn } from "@ValenceMobile/platform/theCodeIn";
 
 describe("theCodeIn", () => {
   it("reads the code off the address", () => {

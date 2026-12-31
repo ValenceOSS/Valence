@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { ADMIN_SECTIONS } from "./adminSections";
-import { visibleAdminSections } from "./visibleAdminSections";
+import { ADMIN_SECTIONS } from "@ValenceScreens/components/AdminArea/adminSections";
+import { visibleAdminSections } from "@ValenceScreens/components/AdminArea/visibleAdminSections";
 
 describe("visibleAdminSections", () => {
   it("shows every section where requesting is on", () => {

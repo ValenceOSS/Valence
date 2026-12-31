@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TranscodeDeviceSchema } from "./TranscodeDevice";
+import { TranscodeDeviceSchema } from "@ValenceContracts/schemas/TranscodeDevice";
 
 describe("TranscodeDeviceSchema", () => {
   it("reads a device the media service has not checked yet", () => {

@@ -1,7 +1,7 @@
 import { eq, inArray } from "drizzle-orm";
 import { mediaItem } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { Succession } from "./successorsOf";
+import type { Succession } from "@ValenceServer/library/successorsOf";
 
 /**
  * Gives each item that succeeds another, such as a better copy of the same film, the day the one

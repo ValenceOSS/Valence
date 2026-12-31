@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { saidOfRefusal } from "./saidOfRefusal";
+import { saidOfRefusal } from "@ValenceServer/linking/content/saidOfRefusal";
 
 describe("saidOfRefusal", () => {
   it("passes on why a linked server refused, in its words", async () => {

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
-import { RequestMissingSongsDialog } from "./RequestMissingSongsDialog";
+import { RequestMissingSongsDialog } from "@ValenceScreens/components/RequestMissingSongsDialog/RequestMissingSongsDialog";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MissingAlbum } from "@ValenceContracts/schemas/MissingAlbums";

@@ -1,7 +1,7 @@
-import { escapeNal } from "./escapeNal";
-import { readHevcColour } from "./readHevcColour";
-import { unescapeNal } from "./unescapeNal";
-import type { HevcColour } from "./readHevcColour";
+import { escapeNal } from "@ValenceScreens/playback/engine/hevc/escapeNal";
+import { readHevcColour } from "@ValenceScreens/playback/engine/hevc/readHevcColour";
+import { unescapeNal } from "@ValenceScreens/playback/engine/hevc/unescapeNal";
+import type { HevcColour } from "@ValenceScreens/playback/engine/hevc/readHevcColour";
 
 const UNSPECIFIED = 2;
 

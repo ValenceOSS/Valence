@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ResolveAnswerSchema } from "./ResolveAnswerSchema";
+import { ResolveAnswerSchema } from "@ValenceSDK/sources/ResolveAnswerSchema";
 
 describe("ResolveAnswerSchema", () => {
   it("reads a link that is ready, with no expiry where none was given", () => {

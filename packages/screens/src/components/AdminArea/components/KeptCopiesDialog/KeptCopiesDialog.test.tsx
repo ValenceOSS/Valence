@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { KeptCopiesDialog } from "./KeptCopiesDialog";
+import { KeptCopiesDialog } from "@ValenceScreens/components/AdminArea/components/KeptCopiesDialog/KeptCopiesDialog";
 import type { Rendition } from "@ValenceContracts/schemas/Rendition";
 
 const fetchRenditionsMock = vi.hoisted(() => vi.fn());

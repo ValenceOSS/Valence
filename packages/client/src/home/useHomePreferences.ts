@@ -8,7 +8,7 @@ import type {
   HomePreferences,
   HomePreferencesChange,
 } from "@ValenceContracts/schemas/HomePreferences";
-import { saveHomePreferences } from "./saveHomePreferences";
+import { saveHomePreferences } from "@ValenceClient/home/saveHomePreferences";
 
 const SAVING = ["home", "preferences", "saving"];
 

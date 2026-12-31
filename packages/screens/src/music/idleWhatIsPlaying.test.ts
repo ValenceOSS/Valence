@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { idleWhatIsPlaying } from "./idleWhatIsPlaying";
+import { idleWhatIsPlaying } from "@ValenceScreens/music/idleWhatIsPlaying";
 
 describe("idleWhatIsPlaying", () => {
   it("says nothing is playing, at rest at the start of nothing", () => {

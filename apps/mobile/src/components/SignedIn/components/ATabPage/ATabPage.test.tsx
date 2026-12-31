@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { Text } from "react-native";
 import { useIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
-import { ATabPage } from "./ATabPage";
+import { ATabPage } from "@ValenceMobile/components/SignedIn/components/ATabPage/ATabPage";
 
 const SaysWhetherOnTop = () => <Text>{useIsOnTop() ? "on top" : "behind"}</Text>;
 

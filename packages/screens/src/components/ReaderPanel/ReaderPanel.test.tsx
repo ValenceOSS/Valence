@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ReaderPanel } from "./ReaderPanel";
+import { ReaderPanel } from "@ValenceScreens/components/ReaderPanel/ReaderPanel";
 
 /**
  * Draws the panel with the given overrides.

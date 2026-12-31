@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blankSecretHeaders } from "./blankSecretHeaders";
+import { blankSecretHeaders } from "@ValenceServer/webhooks/blankSecretHeaders";
 
 describe("blankSecretHeaders", () => {
   it("empties only the headers marked secret", () => {

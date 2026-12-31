@@ -2,7 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import { nextFocusOverrides } from "@ValenceTv/focus/nextFocusOverrides";
 import type { Ref } from "react";
 import type { View } from "react-native";
-import type { FocusHints, NextFocus } from "./FocusHints";
+import type {
+  FocusHints,
+  NextFocus,
+} from "@ValenceTv/components/Focusable/hooks/useFocusHints/FocusHints";
 import type { useFocusHints as onTheTelevision } from "@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints";
 
 /**

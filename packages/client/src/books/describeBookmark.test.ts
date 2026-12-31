@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeBookmark } from "./describeBookmark";
+import { describeBookmark } from "@ValenceClient/books/describeBookmark";
 import type { Bookmark } from "@ValenceContracts/schemas/Book";
 
 const A_BOOKMARK: Bookmark = {

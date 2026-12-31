@@ -1,8 +1,8 @@
-import { overlaps } from "./overlaps";
-import { sideOf } from "./sideOf";
-import { lerp } from "./lerp";
-import { cornerOf } from "./cornerOf";
-import { overFrames } from "./overFrames";
+import { overlaps } from "@ValenceLabs/core/animations/overlaps";
+import { sideOf } from "@ValenceLabs/core/animations/sideOf";
+import { lerp } from "@ValenceLabs/core/animations/lerp";
+import { cornerOf } from "@ValenceLabs/core/animations/cornerOf";
+import { overFrames } from "@ValenceLabs/core/animations/overFrames";
 
 /** The frames a popup grows by out of its trigger, from whichever side of the trigger it opens on. */
 const growFrames = (el: HTMLElement, trigger: HTMLElement): Keyframe[] => {

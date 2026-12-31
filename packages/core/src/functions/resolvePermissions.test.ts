@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS } from "@ValenceContracts/schemas/Permission";
-import { resolvePermissions } from "./resolvePermissions";
+import { resolvePermissions } from "@ValenceCore/functions/resolvePermissions";
 
 describe("resolvePermissions", () => {
   it("grants nothing to an account with no roles", () => {

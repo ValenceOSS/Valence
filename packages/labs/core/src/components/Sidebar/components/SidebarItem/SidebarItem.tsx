@@ -1,4 +1,4 @@
-import { sideItemStyles } from "./sideItemStyles";
+import { sideItemStyles } from "@ValenceLabs/core/components/Sidebar/components/SidebarItem/sideItemStyles";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";

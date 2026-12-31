@@ -13,7 +13,7 @@ import { CalendarDayShelf } from "@ValenceTv/screens/Account/components/Calendar
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CalendarPageProps } from "./CalendarPage.types";
+import type { CalendarPageProps } from "@ValenceTv/screens/Account/components/CalendarPage/CalendarPage.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

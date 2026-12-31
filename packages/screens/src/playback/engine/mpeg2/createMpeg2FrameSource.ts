@@ -1,6 +1,6 @@
-import { splitPictures } from "./splitPictures";
+import { splitPictures } from "@ValenceScreens/playback/engine/mpeg2/splitPictures";
 import type { EncodedPacket, EncodedPacketSink } from "mediabunny";
-import type { Mpeg2Worker } from "./createMpeg2Worker";
+import type { Mpeg2Worker } from "@ValenceScreens/playback/engine/mpeg2/createMpeg2Worker";
 
 const MICROSECONDS = 1_000_000;
 

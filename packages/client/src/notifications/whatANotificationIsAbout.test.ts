@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { whatANotificationIsAbout } from "./whatANotificationIsAbout";
+import { whatANotificationIsAbout } from "@ValenceClient/notifications/whatANotificationIsAbout";
 
 const SAID = verbatimMessage("Something happened");
 

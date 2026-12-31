@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { teachShakaOurScheme } from "./teachShakaOurScheme";
-import type { ShakaNetworking, ShakaSchemePlugin } from "./teachShakaOurScheme";
+import { teachShakaOurScheme } from "@ValenceScreens/playback/teachShakaOurScheme";
+import type {
+  ShakaNetworking,
+  ShakaSchemePlugin,
+} from "@ValenceScreens/playback/teachShakaOurScheme";
 
 const parse: ShakaSchemePlugin = () => {
   throw new Error("the plugin is registered with the engine, never called by us");

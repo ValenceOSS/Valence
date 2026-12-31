@@ -1,5 +1,5 @@
-import { compareVersions } from "./compareVersions";
-import type { HeldVersion } from "./HeldVersion";
+import { compareVersions } from "@ValenceCore/apple/compareVersions";
+import type { HeldVersion } from "@ValenceCore/apple/HeldVersion";
 
 const RELEASE = /^(\d+\.\d+\.\d+)-release$/u;
 

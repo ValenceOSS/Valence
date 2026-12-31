@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { MediaDetailSchema } from "@ValenceContracts/schemas/Library";
-import { TitleBadges } from "./TitleBadges";
+import { TitleBadges } from "@ValenceScreens/components/TitleBadges/TitleBadges";
 
 const detailWith = (
   metadata: {

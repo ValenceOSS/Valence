@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appIconFile } from "./appIconFile";
+import { appIconFile } from "@ValenceDesktop/main/appIconFile";
 
 describe("appIconFile", () => {
   it("follows the system until a light or dark icon is chosen", () => {

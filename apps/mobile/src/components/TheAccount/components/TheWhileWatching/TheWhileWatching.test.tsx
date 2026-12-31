@@ -8,7 +8,7 @@ import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
 import { useServerHas } from "@ValenceClient/about/useServerHas";
 import { useHasLinkedServers } from "@ValenceClient/linking/useHasLinkedServers";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { TheWhileWatching } from "./TheWhileWatching";
+import { TheWhileWatching } from "@ValenceMobile/components/TheAccount/components/TheWhileWatching/TheWhileWatching";
 
 const change = jest.fn<Promise<boolean>, Parameters<ReturnType<typeof useProfileChange>>>();
 

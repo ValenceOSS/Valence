@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { describeLibraryEntries } from "./describeLibraryEntries";
-import type { EntryFacts } from "./describeLibraryEntries";
+import { describeLibraryEntries } from "@ValenceServer/files/describeLibraryEntries";
+import type { EntryFacts } from "@ValenceServer/files/describeLibraryEntries";
 
 const LIBRARY = { id: "lib", path: "/media/films", kind: "movies" } as const;
 

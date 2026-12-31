@@ -2,14 +2,18 @@ import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { t } from "@ValenceI18n/t";
 import { linkToBookPlace } from "@ValenceContracts/schemas/Book";
-import { cleanBookDocument } from "./cleanBookDocument";
-import { imageTypeFor } from "./imageTypeFor";
-import { readEpubContents } from "./readEpubContents";
-import { insideTheBook, packagePathIn, readEpubPackage } from "./readEpubPackage";
+import { cleanBookDocument } from "@ValenceServer/books/cleanBookDocument";
+import { imageTypeFor } from "@ValenceServer/books/imageTypeFor";
+import { readEpubContents } from "@ValenceServer/books/readEpubContents";
+import {
+  insideTheBook,
+  packagePathIn,
+  readEpubPackage,
+} from "@ValenceServer/books/readEpubPackage";
 import { readZipDirectory } from "@ValenceCore/zip/readZipDirectory";
-import { MOST_XML_BYTES } from "./MOST_XML_BYTES";
-import { readZipEntry } from "./readZipEntry";
-import type { ContentsPlace, ReflowBook, SpineEntry } from "./BookFile";
+import { MOST_XML_BYTES } from "@ValenceServer/books/MOST_XML_BYTES";
+import { readZipEntry } from "@ValenceServer/books/readZipEntry";
+import type { ContentsPlace, ReflowBook, SpineEntry } from "@ValenceServer/books/BookFile";
 import type { ZipEntry } from "@ValenceCore/zip/readZipDirectory";
 
 const CONTAINER = "META-INF/container.xml";

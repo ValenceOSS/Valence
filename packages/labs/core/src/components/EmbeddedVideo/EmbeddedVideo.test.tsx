@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { EmbeddedVideo } from "./EmbeddedVideo";
+import { EmbeddedVideo } from "@ValenceLabs/core/components/EmbeddedVideo/EmbeddedVideo";
 
 describe("EmbeddedVideo", () => {
   it("frames the page, named, and kept to what a player needs", () => {

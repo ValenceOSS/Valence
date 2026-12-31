@@ -30,13 +30,13 @@ import { downloadFile } from "@ValenceScreens/admin/downloadFile";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { releaseColumns } from "@ValenceScreens/components/AdminArea/releaseColumns";
 import { IndexerReportList } from "@ValenceScreens/components/AdminArea/components/IndexerReportList/IndexerReportList";
-import { inReleaseOrder } from "./inReleaseOrder";
-import { describeWhereItGoes } from "./describeWhereItGoes";
-import { libraryKindOf } from "./libraryKindOf";
-import { profilesForMode } from "./profilesForMode";
+import { inReleaseOrder } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/inReleaseOrder";
+import { describeWhereItGoes } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/describeWhereItGoes";
+import { libraryKindOf } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/libraryKindOf";
+import { profilesForMode } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/profilesForMode";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { IndexerSearchMode, Release, ReleaseSearch } from "@ValenceContracts/schemas/Indexer";
-import type { ReleaseSearchPanelProps } from "./ReleaseSearchPanel.types";
+import type { ReleaseSearchPanelProps } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/ReleaseSearchPanel.types";
 import { t } from "@ValenceI18n/t";
 
 const SEND_AS = {

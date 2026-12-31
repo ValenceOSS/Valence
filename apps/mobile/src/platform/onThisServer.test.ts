@@ -1,6 +1,6 @@
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { onThisServer } from "./onThisServer";
+import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 
 afterEach(() => {
   forgetPlatform();

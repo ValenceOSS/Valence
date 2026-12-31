@@ -15,7 +15,7 @@ import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { t } from "@ValenceI18n/t";
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
-import type { CatalogueStepProps } from "./CatalogueStep.types";
+import type { CatalogueStepProps } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep.types";
 
 const CATALOGUE_KEY_PAGE = "https://www.themoviedb.org/settings/api";
 

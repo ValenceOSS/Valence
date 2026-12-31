@@ -34,12 +34,16 @@ import { readLanguage, LANGUAGE_NAMES } from "@ValenceCore/functions/describeTra
 import { updateLibrary } from "@ValenceClient/library/fetchLibrary";
 import { arrKindOf } from "@ValenceContracts/functions/arrKindOf";
 import type { Library } from "@ValenceContracts/schemas/Library";
-import { FulfilmentFields } from "./components/FulfilmentFields/FulfilmentFields";
-import { VALENCE, fulfilmentFormOf, readFulfilmentForm } from "./readFulfilmentForm";
-import type { FulfilmentForm } from "./readFulfilmentForm";
-import type { LibrarySettingsDialogProps } from "./LibrarySettingsDialog.types";
-import { LeftOutList } from "./components/LeftOutList/LeftOutList";
-import { LibraryLockRow } from "./components/LibraryLockRow/LibraryLockRow";
+import { FulfilmentFields } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/FulfilmentFields/FulfilmentFields";
+import {
+  VALENCE,
+  fulfilmentFormOf,
+  readFulfilmentForm,
+} from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/readFulfilmentForm";
+import type { FulfilmentForm } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/readFulfilmentForm";
+import type { LibrarySettingsDialogProps } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/LibrarySettingsDialog.types";
+import { LeftOutList } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LeftOutList/LeftOutList";
+import { LibraryLockRow } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LibraryLockRow/LibraryLockRow";
 import { t } from "@ValenceI18n/t";
 
 const HIGHER_PROFILE_ASK_CHOICES: readonly { id: HigherProfileAsks; label: string }[] = [

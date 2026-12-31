@@ -2,8 +2,8 @@ import { useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { DataTable } from "./DataTable";
-import type { DataTableColumn } from "./DataTable.types";
+import { DataTable } from "@ValenceUI/DataTable";
+import type { DataTableColumn } from "@ValenceUI/DataTable.types";
 
 type Library = { name: string; items: number };
 

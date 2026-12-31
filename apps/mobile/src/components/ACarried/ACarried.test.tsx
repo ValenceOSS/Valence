@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { Text, View } from "react-native";
 import { MARK_TAG } from "@ValenceMobile/carrying/MARK_TAG";
-import { ACarried } from "./ACarried";
+import { ACarried } from "@ValenceMobile/components/ACarried/ACarried";
 
 /**
  * Draws the first place's mark.

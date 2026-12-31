@@ -11,15 +11,15 @@ import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
 import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
 import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
 import { readServerAddress } from "@ValenceClient/session/readServerAddress";
-import { reachServer } from "./reachServer";
-import { ServerChoices } from "./components/ServerChoices/ServerChoices";
-import type { ConnectToServerProps } from "./ConnectToServer.types";
+import { reachServer } from "@ValenceScreens/components/ConnectToServer/reachServer";
+import { ServerChoices } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices";
+import type { ConnectToServerProps } from "@ValenceScreens/components/ConnectToServer/ConnectToServer.types";
 import { t } from "@ValenceI18n/t";
 import { nameWithoutItsPort } from "@ValenceClient/session/nameWithoutItsPort";
 import { readServerBrand } from "@ValenceClient/session/readServerBrand";
 import { useServerBrands } from "@ValenceClient/session/useServerBrands";
 import { useServerBackdrops } from "@ValenceClient/session/useServerBackdrops";
-import type { ServerChoice } from "./components/ServerChoices/ServerChoices.types";
+import type { ServerChoice } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices.types";
 
 /**
  * An address as somebody would say it, without the part a browser adds for them.

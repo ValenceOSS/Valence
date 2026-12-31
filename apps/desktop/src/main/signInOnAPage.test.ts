@@ -16,7 +16,7 @@ vi.mock("@ValenceDesktop/main/theServerAddress", () => ({
   theServerAddress: () => "https://valence.example",
 }));
 
-const { signInOnAPage } = await import("./signInOnAPage");
+const { signInOnAPage } = await import("@ValenceDesktop/main/signInOnAPage");
 
 const CHALLENGE = "a".repeat(64);
 

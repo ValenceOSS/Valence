@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lerp } from "./lerp";
+import { lerp } from "@ValenceLabs/core/animations/lerp";
 
 describe("lerp", () => {
   it("finds the number a share of the way along", () => {

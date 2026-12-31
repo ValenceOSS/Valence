@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RichTextInput } from "./RichTextInput";
+import { RichTextInput } from "@ValenceLabs/core/components/RichTextInput/RichTextInput";
 
 const box = () => screen.getByRole("textbox", { name: "Message" });
 

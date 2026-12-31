@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { Alert } from "react-native";
 import { fetchShares, revokeShare } from "@ValenceClient/sharing/fetchShares";
-import { TheShares } from "./TheShares";
+import { TheShares } from "@ValenceMobile/components/TheAccount/components/TheShares/TheShares";
 
 jest.mock("@ValenceClient/sharing/fetchShares", () => ({
   ...jest.requireActual<object>("@ValenceClient/sharing/fetchShares"),

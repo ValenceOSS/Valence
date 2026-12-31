@@ -1,7 +1,7 @@
 import { render, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { FeatureVisual } from "./FeatureVisual";
-import type { FeatureVisualKind } from "./FeatureVisual.types";
+import { FeatureVisual } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual";
+import type { FeatureVisualKind } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/FeatureVisual.types";
 
 const KINDS: FeatureVisualKind[] = [
   "devices",

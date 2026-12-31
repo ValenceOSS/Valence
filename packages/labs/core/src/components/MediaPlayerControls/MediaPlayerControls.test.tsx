@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { MediaPlayerControls } from "./MediaPlayerControls";
-import type { MediaPlayerControlsProps } from "./MediaPlayerControls.types";
+import { MediaPlayerControls } from "@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls";
+import type { MediaPlayerControlsProps } from "@ValenceLabs/core/components/MediaPlayerControls/MediaPlayerControls.types";
 
 const controls = (more: Partial<MediaPlayerControlsProps> = {}) => {
   const handlers = {

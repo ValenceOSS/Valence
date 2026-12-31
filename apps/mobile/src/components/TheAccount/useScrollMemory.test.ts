@@ -1,5 +1,5 @@
 import { renderHook } from "@testing-library/react-native";
-import { useScrollMemory } from "./useScrollMemory";
+import { useScrollMemory } from "@ValenceMobile/components/TheAccount/useScrollMemory";
 
 describe("useScrollMemory", () => {
   it("opens a page further in at its top, moving the screen up by however far it was scrolled", async () => {

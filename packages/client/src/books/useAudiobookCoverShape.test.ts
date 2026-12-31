@@ -2,7 +2,7 @@ import { waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
-import { useAudiobookCoverShape } from "./useAudiobookCoverShape";
+import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverShape";
 import type { Library } from "@ValenceContracts/schemas/Library";
 
 vi.mock("@ValenceClient/library/fetchLibrary", () => ({ fetchLibraries: vi.fn() }));

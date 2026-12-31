@@ -4,7 +4,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { piecesOfAPage } from "@ValenceClient/plugins/piecesOfAPage";
 import { usePluginFields } from "@ValenceClient/plugins/usePluginFields";
 import { PluginBlockList } from "@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList";
-import type { PluginSurfaceProps } from "./PluginSurface.types";
+import type { PluginSurfaceProps } from "@ValenceScreens/components/PluginSurface/PluginSurface.types";
 
 /**
  * A plugin's page or panel, drawn from the building blocks it described. The plugin never draws

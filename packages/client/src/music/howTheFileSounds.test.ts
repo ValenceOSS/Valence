@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { howTheFileSounds } from "./howTheFileSounds";
+import { howTheFileSounds } from "@ValenceClient/music/howTheFileSounds";
 
 describe("howTheFileSounds", () => {
   it("calls a CD-quality file lossless", () => {

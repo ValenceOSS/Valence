@@ -2,7 +2,7 @@ import { forgottenAfterMs, sameEventKey } from "@ValenceContracts/schemas/Log";
 import { redactSecrets } from "@ValenceCore/functions/redactSecrets";
 import type { LogContext, LogLevel, LogRecord, LogSource } from "@ValenceContracts/schemas/Log";
 import type { Schedule } from "@ValenceServer/realtime/createCoalescer";
-import type { LogAside, LogStore, Logger, StoredLog } from "./Logger";
+import type { LogAside, LogStore, Logger, StoredLog } from "@ValenceServer/logging/Logger";
 
 type LoggerOptions = {
   store: LogStore;

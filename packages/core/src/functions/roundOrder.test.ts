@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { roundOrder } from "./roundOrder";
+import { roundOrder } from "@ValenceCore/functions/roundOrder";
 
 describe("roundOrder", () => {
   it("puts every row in once", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { listeningPartyFrom } from "./listeningPartyFrom";
+import { listeningPartyFrom } from "@ValenceClient/party/listeningPartyFrom";
 import type { PartyMember, WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 const member = (connectionId: string, name: string, role: PartyMember["role"]): PartyMember => ({

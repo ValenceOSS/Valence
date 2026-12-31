@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { AMissingEpisode } from "./AMissingEpisode";
+import { AMissingEpisode } from "@ValenceMobile/components/AShow/components/AMissingEpisode/AMissingEpisode";
 
 describe("AMissingEpisode", () => {
   it("says which episode the library is missing, and when it aired", async () => {

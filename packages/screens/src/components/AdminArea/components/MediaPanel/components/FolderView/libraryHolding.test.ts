@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryHolding } from "./libraryHolding";
+import { libraryHolding } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/libraryHolding";
 import type { Library } from "@ValenceContracts/schemas/Library";
 
 const library = (id: string, path: string): Library => ({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lastsAsLong } from "./lastsAsLong";
+import { lastsAsLong } from "@ValenceServer/chapters/lastsAsLong";
 
 describe("lastsAsLong", () => {
   it("allows three hundredths either way", () => {

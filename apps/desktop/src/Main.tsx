@@ -7,7 +7,7 @@ import { TooltipScope } from "@ValenceUI/TooltipScope";
 import { buildQueryClient } from "@ValenceClient/query/queryClient";
 import { installDesktopPlatform } from "@ValenceDesktop/platform/installDesktopPlatform";
 import { Desktop } from "@ValenceDesktop/Desktop";
-import "./styles/main.css";
+import "@ValenceDesktop/styles/main.css";
 
 installDesktopPlatform();
 

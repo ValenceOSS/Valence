@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { titleKey } from "./titleKey";
+import { titleKey } from "@ValenceServer/likeness/titleKey";
 
 describe("naming a title", () => {
   it("names a film and a programme sharing a catalogue identifier apart", () => {

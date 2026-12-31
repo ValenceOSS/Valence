@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HostnameSchema } from "./HostnameSchema";
+import { HostnameSchema } from "@ValenceSDK/manifest/HostnameSchema";
 
 describe("HostnameSchema", () => {
   it.each(["api.spotify.com", "graphql.anilist.co", "a-b.example.org"])("accepts %s", (host) => {

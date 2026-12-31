@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { PodcastGenreShelf } from "./PodcastGenreShelf";
+import { PodcastGenreShelf } from "@ValenceScreens/components/MusicPage/components/PodcastsView/components/PodcastGenreShelf/PodcastGenreShelf";
 
 const { opened } = vi.hoisted(() => ({ opened: vi.fn() }));
 

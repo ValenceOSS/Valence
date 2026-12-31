@@ -5,7 +5,7 @@ import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
 import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
 import { glyphFor } from "@ValenceSDK/surface/glyphFor";
 import { PLUGIN_ICONS } from "@ValenceScreens/components/PluginSurface/PLUGIN_ICONS";
-import type { PluginRowProps } from "./PluginRow.types";
+import type { PluginRowProps } from "@ValenceScreens/components/PluginSurface/components/PluginRow/PluginRow.types";
 
 /**
  * One line of a plugin's page, as a labs ListRow: a picture or an icon, what it is and a line about

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextFiringOf } from "./nextFiringOf";
+import { nextFiringOf } from "@ValenceServer/jobs/nextFiringOf";
 
 describe("nextFiringOf", () => {
   it("fires at the next moment the cron names", () => {

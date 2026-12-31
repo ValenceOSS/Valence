@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sendToServer } from "./sendToServer";
+import { sendToServer } from "@ValenceClient/admin/sendToServer";
 
 const QueuedSchema = z.object({ jobId: z.string().nullable() });
 

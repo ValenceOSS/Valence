@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { readHiddenColumns } from "./readHiddenColumns";
-import { saveHiddenColumns } from "./saveHiddenColumns";
+import { readHiddenColumns } from "@ValenceScreens/components/AdminArea/components/MediaPanel/readHiddenColumns";
+import { saveHiddenColumns } from "@ValenceScreens/components/AdminArea/components/MediaPanel/saveHiddenColumns";
 
 afterEach(() => {
   window.localStorage.clear();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readRemoteText } from "./readRemoteText";
+import { readRemoteText } from "@ValenceServer/live/readRemoteText";
 
 const answering =
   (response: Response): typeof fetch =>

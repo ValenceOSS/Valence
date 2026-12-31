@@ -28,12 +28,12 @@ import type {
   SaveChapterTitles,
 } from "@ValenceContracts/schemas/ChapterTitles";
 import { t } from "@ValenceI18n/t";
-import type { ChapterDraft } from "./ChapterDraft.types";
-import type { ChapterTitlesDialogProps } from "./ChapterTitlesDialog.types";
-import { ChapterRow } from "./components/ChapterRow/ChapterRow";
-import { draftsOf } from "./draftsOf";
-import { isOutOfPlace } from "./isOutOfPlace";
-import { movedBy } from "./movedBy";
+import type { ChapterDraft } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterDraft.types";
+import type { ChapterTitlesDialogProps } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/ChapterTitlesDialog.types";
+import { ChapterRow } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/components/ChapterRow/ChapterRow";
+import { draftsOf } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/draftsOf";
+import { isOutOfPlace } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/isOutOfPlace";
+import { movedBy } from "@ValenceScreens/components/AdminArea/components/ChapterTitlesDialog/movedBy";
 
 const USE_LABELS: Record<ChapterUse, string> = {
   automatic: t("common.automatic"),

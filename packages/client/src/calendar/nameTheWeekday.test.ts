@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameTheWeekday } from "./nameTheWeekday";
+import { nameTheWeekday } from "@ValenceClient/calendar/nameTheWeekday";
 
 describe("nameTheWeekday", () => {
   it("names the weekday a day falls on, whatever the zone", () => {

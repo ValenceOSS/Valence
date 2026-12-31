@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitInside } from "./fitInside";
+import { fitInside } from "@ValenceLabs/core/components/PhotoViewer/fitInside";
 
 describe("fitInside", () => {
   it("fills the narrower side of the space", () => {

@@ -1,5 +1,5 @@
-import { colourOfAFace } from "./colourOfAFace";
-import { readFace } from "./readFace";
+import { colourOfAFace } from "@ValenceServer/pictures/colourOfAFace";
+import { readFace } from "@ValenceServer/pictures/readFace";
 
 /**
  * Works out a colour from a face the server keeps, as it is shown framed.

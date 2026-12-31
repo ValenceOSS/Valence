@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAskingNarration } from "./isAskingNarration";
+import { isAskingNarration } from "@ValenceContracts/functions/isAskingNarration";
 
 const TWO = [
   { asin: "A", narrators: ["One"], runtimeMinutes: 600, series: null },

@@ -1,8 +1,8 @@
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 import { describe, expect, it } from "vitest";
-import { faceOfAccount } from "./faceOfAccount";
+import { faceOfAccount } from "@ValenceServer/household/faceOfAccount";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import type { StoredHousehold } from "./StoredHousehold";
+import type { StoredHousehold } from "@ValenceServer/household/StoredHousehold";
 
 const NOTHING_OF_ITS_OWN: StoredHousehold = {
   name: null,

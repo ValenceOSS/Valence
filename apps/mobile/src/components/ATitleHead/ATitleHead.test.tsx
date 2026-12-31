@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ATitleHead } from "./ATitleHead";
+import { ATitleHead } from "@ValenceMobile/components/ATitleHead/ATitleHead";
 
 afterEach(() => {
   jest.restoreAllMocks();

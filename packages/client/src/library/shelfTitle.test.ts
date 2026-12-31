@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shelfTitle } from "./shelfTitle";
+import { shelfTitle } from "@ValenceClient/library/shelfTitle";
 
 describe("shelfTitle", () => {
   it("names a genre by itself", () => {

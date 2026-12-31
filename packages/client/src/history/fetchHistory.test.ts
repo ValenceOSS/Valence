@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchHistory, fetchHistorySummary, forgetViewing, forgetHistory } from "./fetchHistory";
+import {
+  fetchHistory,
+  fetchHistorySummary,
+  forgetViewing,
+  forgetHistory,
+} from "@ValenceClient/history/fetchHistory";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type FetchLike = (

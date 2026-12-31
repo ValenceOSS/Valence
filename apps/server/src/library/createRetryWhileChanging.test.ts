@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createRetryWhileChanging } from "./createRetryWhileChanging";
+import { createRetryWhileChanging } from "@ValenceServer/library/createRetryWhileChanging";
 
 const NOW = Date.UTC(2026, 11, 5, 12);
 

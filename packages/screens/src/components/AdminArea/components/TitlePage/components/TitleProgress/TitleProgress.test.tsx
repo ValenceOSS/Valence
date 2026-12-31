@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { TitleProgress } from "./TitleProgress";
+import { TitleProgress } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/TitleProgress/TitleProgress";
 
 describe("TitleProgress", () => {
   it("counts where everything a request waits for stands", () => {

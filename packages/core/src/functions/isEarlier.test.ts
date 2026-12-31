@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isEarlier } from "./isEarlier";
+import { isEarlier } from "@ValenceCore/functions/isEarlier";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 let counter = 0;

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { recordReport } from "@ValenceMetrics/reports/recordReport";
 import { aMigratedDatabase } from "@ValenceMetrics/testing/aMigratedDatabase";
 import { aReport } from "@ValenceMetrics/testing/aReport";
-import { readActiveTrend } from "./readActiveTrend";
+import { readActiveTrend } from "@ValenceMetrics/stats/readActiveTrend";
 
 const ANOTHER = "0b5f1c4e-58a5-4a3b-9a6f-2a8f0a8f6c11";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { invitationTo } from "./invitationTo";
+import { invitationTo } from "@ValenceClient/party/invitationTo";
 import { readLocation } from "@ValenceClient/navigation/readLocation";
 
 describe("invitationTo", () => {

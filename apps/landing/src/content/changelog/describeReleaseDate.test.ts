@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeReleaseDate } from "./describeReleaseDate";
+import { describeReleaseDate } from "@ValenceLanding/content/changelog/describeReleaseDate";
 
 describe("describeReleaseDate", () => {
   it("says a release date the way a person writes one", () => {

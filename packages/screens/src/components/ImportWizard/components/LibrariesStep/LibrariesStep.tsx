@@ -19,10 +19,10 @@ import { translateMessage } from "@ValenceI18n/translateMessage";
 import { Choice } from "@ValenceScreens/components/Choice/Choice";
 import { PanelCard } from "@ValenceUI/PanelCard";
 import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
-import { PathMappings } from "./components/PathMappings/PathMappings";
+import { PathMappings } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings";
 import { ScanFollower } from "@ValenceScreens/components/ScanFollower/ScanFollower";
-import { libraryNameFor } from "./libraryNameFor";
-import type { LibrariesStepProps } from "./LibrariesStep.types";
+import { libraryNameFor } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/libraryNameFor";
+import type { LibrariesStepProps } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/LibrariesStep.types";
 
 /**
  * The key a folder of a library on the old server is chosen by.

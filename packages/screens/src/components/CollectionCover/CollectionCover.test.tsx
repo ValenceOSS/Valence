@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CollectionCover } from "./CollectionCover";
+import { CollectionCover } from "@ValenceScreens/components/CollectionCover/CollectionCover";
 
 const SAGA = {
   id: "saga",

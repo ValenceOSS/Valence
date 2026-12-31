@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { opaqueBounds } from "./opaqueBounds";
+import { opaqueBounds } from "@ValenceBrand/opaqueBounds";
 
 const picture = (width: number, height: number, solid: [number, number, number][]) => {
   const rgba = new Uint8Array(width * height * 4);

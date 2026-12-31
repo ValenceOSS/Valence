@@ -6,7 +6,7 @@ import {
   hideAudiobooks,
   fetchAudiobookPreferences,
 } from "@ValenceClient/books/fetchAudiobookPreferences";
-import { useAudiobookWishes } from "./useAudiobookWishes";
+import { useAudiobookWishes } from "@ValenceScreens/books/useAudiobookWishes";
 
 const toast = vi.hoisted(() => vi.fn());
 

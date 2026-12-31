@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ticksOf } from "./ticksOf";
+import { ticksOf } from "@ValenceServer/jellyfin/ticksOf";
 
 describe("ticksOf", () => {
   it("counts ten million ticks to the second", () => {

@@ -5,7 +5,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ASheetChoiceProps } from "./ASheetChoice.types";
+import type { ASheetChoiceProps } from "@ValenceMobile/components/ASheetChoice/ASheetChoice.types";
 
 const styles = StyleSheet.create({
   row: {

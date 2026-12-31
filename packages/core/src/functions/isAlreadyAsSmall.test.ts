@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAlreadyAsSmall } from "./isAlreadyAsSmall";
+import { isAlreadyAsSmall } from "@ValenceCore/functions/isAlreadyAsSmall";
 
 describe("isAlreadyAsSmall", () => {
   it("sends a lossy file at the bitrate asked for as it is", () => {

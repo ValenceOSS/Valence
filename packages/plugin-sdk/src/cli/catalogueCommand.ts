@@ -6,7 +6,7 @@ import { readPluginPackage } from "@ValenceSDK/package/readPluginPackage";
 import { sha256Of } from "@ValenceSDK/package/sha256Of";
 import { compareVersions } from "@ValenceSDK/package/compareVersions";
 import { signBytes } from "@ValenceSDK/package/signBytes";
-import { fillTemplate } from "./fillTemplate";
+import { fillTemplate } from "@ValenceSDK/cli/fillTemplate";
 
 const MOST_EARLIER_VERSIONS = 20;
 

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PosterMatchList } from "./PosterMatchList";
+import { PosterMatchList } from "@ValenceScreens/components/AdminArea/components/PosterMatchList/PosterMatchList";
 
 const BOOK = {
   id: "ol:1",

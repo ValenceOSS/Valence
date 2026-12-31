@@ -1,6 +1,6 @@
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { theArtworkFor } from "./theArtworkFor";
+import { theArtworkFor } from "@ValenceMobile/components/APoster/theArtworkFor";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const aTitle = (overrides: Partial<MediaSummary> = {}): MediaSummary => ({

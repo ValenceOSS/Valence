@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import type { AudiobookCatalogue } from "./AudiobookCatalogue";
-import type { AudiobookFound } from "./AudiobookFound";
-import type { BookMatchSubject } from "./BookMatchSubject";
-import { chaptersForRecording } from "./chaptersForRecording";
+import type { AudiobookCatalogue } from "@ValenceServer/books/matching/AudiobookCatalogue";
+import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
+import type { BookMatchSubject } from "@ValenceServer/books/matching/BookMatchSubject";
+import { chaptersForRecording } from "@ValenceServer/books/matching/chaptersForRecording";
 
 const CHAPTERS = [{ title: "Dawn", startSeconds: 0, endSeconds: 200 }];
 

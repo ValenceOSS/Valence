@@ -2,9 +2,9 @@ import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
 import { FIELD_DISABLED } from "@ValenceUI/tokens/FIELD_DISABLED";
 import { FIELD_SURFACE } from "@ValenceUI/tokens/FIELD_SURFACE";
 import { useId } from "react";
-import { FieldNote } from "./components/FieldNote/FieldNote";
+import { FieldNote } from "@ValenceUI/FieldNote";
 import { cn } from "@ValenceUI/cn";
-import type { TextFieldProps } from "./TextField.types";
+import type { TextFieldProps } from "@ValenceUI/TextField.types";
 
 /**
  * The one place a single line of text is typed. Owns the label, the description and the error

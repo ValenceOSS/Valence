@@ -8,7 +8,7 @@ import { describeScanPhase } from "@ValenceScreens/components/AdminArea/describe
 import { describeQueueKind } from "@ValenceScreens/components/AdminArea/describeQueueKind";
 import { summariseProgress } from "@ValenceScreens/components/AdminArea/components/JobRunner/summariseProgress";
 import type { StepTrailStep } from "@ValenceScreens/components/StepTrail/StepTrail.types";
-import type { WorkUnderWayProps } from "./WorkUnderWay.types";
+import type { WorkUnderWayProps } from "@ValenceScreens/components/AdminArea/components/WorkUnderWay/WorkUnderWay.types";
 import { ScrollArea } from "@ValenceLabs/core/components/ScrollArea/ScrollArea";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";

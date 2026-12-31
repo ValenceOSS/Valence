@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aFakeMusicPlayerWith } from "@ValenceClient/testing/aFakeMusicPlayerWith";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { fetchPicks } from "@ValenceClient/music/fetchMusic";
-import { startRadio } from "./startRadio";
+import { startRadio } from "@ValenceClient/music/startRadio";
 
 vi.mock("@ValenceClient/music/fetchMusic", () => ({ fetchPicks: vi.fn() }));
 

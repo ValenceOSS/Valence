@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { BanDialog } from "./BanDialog";
+import { BanDialog } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/BanDialog/BanDialog";
 
 describe("BanDialog", () => {
   it("bans with the reason given", async () => {

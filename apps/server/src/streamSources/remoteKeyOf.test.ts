@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { remoteKeyOf } from "./remoteKeyOf";
+import { remoteKeyOf } from "@ValenceServer/streamSources/remoteKeyOf";
 
 const CHOSEN = {
   path: "streamed://film/603",

@@ -11,7 +11,7 @@ import { faceOfDraft } from "@ValenceScreens/components/ProfileStudio/faceOfDraf
 import { LETTER_FONT_LOOKS } from "@ValenceScreens/library/LETTER_FONT_LOOKS";
 import { t } from "@ValenceI18n/t";
 import type { ReactNode } from "react";
-import type { AccountHeadProps } from "./AccountHead.types";
+import type { AccountHeadProps } from "@ValenceScreens/components/AccountDialog/components/AccountHead/AccountHead.types";
 
 /**
  * Whose account is open, at the top of its list as the phone shows it: the profile's face large in

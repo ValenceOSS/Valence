@@ -10,8 +10,8 @@ import type {
   SubtitleFinder,
 } from "@ValenceServer/subtitles/finding/SubtitleFinder";
 import type { SubtitleFinding } from "@ValenceContracts/schemas/SubtitleFinding";
-import type { LinkedAsker } from "./createLinkedAsker";
-import type { LinkedTitle } from "./createLinkedPlayback";
+import type { LinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";
+import type { LinkedTitle } from "@ValenceServer/linking/content/createLinkedPlayback";
 
 const NOT_ALLOWED = "error.linking.yourServerMayNotFindSubtitlesHere";
 

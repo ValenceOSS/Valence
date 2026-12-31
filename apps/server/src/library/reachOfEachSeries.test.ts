@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { reachOfEachSeries } from "./reachOfEachSeries";
-import type { EpisodeNumbering } from "./EpisodeNumbering.types";
+import { reachOfEachSeries } from "@ValenceServer/library/reachOfEachSeries";
+import type { EpisodeNumbering } from "@ValenceServer/library/EpisodeNumbering.types";
 
 /**
  * Where an episode, or an extra, of a programme was placed.

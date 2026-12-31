@@ -1,5 +1,5 @@
 import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
-import type { HomePreferenceStore } from "./HomePreferenceStore";
+import type { HomePreferenceStore } from "@ValenceServer/home/HomePreferenceStore";
 
 /**
  * What each profile keeps off its home page, held in memory, so the routes can be exercised without

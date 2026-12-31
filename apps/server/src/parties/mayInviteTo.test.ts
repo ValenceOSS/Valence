@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import { mayInviteTo } from "./mayInviteTo";
+import { mayInviteTo } from "@ValenceServer/parties/mayInviteTo";
 
 const inviter: Viewer = {
   kind: "account",

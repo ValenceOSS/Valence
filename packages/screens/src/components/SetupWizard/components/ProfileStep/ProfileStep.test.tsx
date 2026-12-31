@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aViewerProfile } from "@ValenceClient/testing/aViewerProfile";
-import { ProfileStep } from "./ProfileStep";
+import { ProfileStep } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 
 type ProfileList = { profiles: ViewerProfile[]; chosenProfileId: string | null };

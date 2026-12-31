@@ -1,7 +1,7 @@
-import { createSourceReader } from "./createSourceReader";
-import type { ImportServices } from "./ImportServices";
-import type { StoredImportSource } from "./ImportRecords";
-import type { SourceReader } from "./SourceReader";
+import { createSourceReader } from "@ValenceServer/imports/createSourceReader";
+import type { ImportServices } from "@ValenceServer/imports/ImportServices";
+import type { StoredImportSource } from "@ValenceServer/imports/ImportRecords";
+import type { SourceReader } from "@ValenceServer/imports/SourceReader";
 
 /**
  * The reader for a source an administrator connected, with the tokens resolved for its people.

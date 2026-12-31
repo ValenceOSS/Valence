@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawnFromThisServer } from "./drawnFromThisServer";
+import { drawnFromThisServer } from "@ValenceServer/calendar/drawnFromThisServer";
 import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 
 const ENTRY: CalendarEntry = {

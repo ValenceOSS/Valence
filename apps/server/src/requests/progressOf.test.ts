@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { progressOf } from "./progressOf";
+import { progressOf } from "@ValenceServer/requests/progressOf";
 import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 import type { MediaRequest, RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 

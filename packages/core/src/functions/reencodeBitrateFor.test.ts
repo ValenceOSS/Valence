@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
-import { reencodeBitrateFor } from "./reencodeBitrateFor";
+import { reencodeBitrateFor } from "@ValenceCore/functions/reencodeBitrateFor";
 
 const remux: MediaItem = {
   id: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",

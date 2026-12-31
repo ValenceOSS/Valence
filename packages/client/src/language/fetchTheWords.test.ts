@@ -3,8 +3,8 @@ import { t } from "@ValenceI18n/t";
 import { switchLanguage } from "@ValenceI18n/switchLanguage";
 import { aStillPlatform } from "@ValenceClient/platform/aStillPlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { fetchTheWords } from "./fetchTheWords";
-import { readKeptWords } from "./readKeptWords";
+import { fetchTheWords } from "@ValenceClient/language/fetchTheWords";
+import { readKeptWords } from "@ValenceClient/language/readKeptWords";
 
 const DAY = 24 * 60 * 60 * 1000;
 

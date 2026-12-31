@@ -2,10 +2,10 @@ import { createElement } from "react";
 import "@testing-library/jest-dom/vitest";
 import { configure } from "@testing-library/react";
 import { afterEach, vi } from "vitest";
-import { tidyAfterATest } from "./src/testing/tidyAfterATest";
+import { tidyAfterATest } from "@ValenceUI/tidyAfterATest";
 import { MotionGlobalConfig } from "motion/react";
-import { quietLateRenderWarnings } from "./src/testing/quietLateRenderWarnings";
-import "./src/testing/stubLayout";
+import { quietLateRenderWarnings } from "@ValenceUI/quietLateRenderWarnings";
+import "@ValenceUI/stubLayout";
 
 class LayoutlessResizeObserver implements ResizeObserver {
   observe(): void {
@@ -63,6 +63,8 @@ class AlwaysInView implements IntersectionObserver {
 
   readonly rootMargin = "0px";
 
+  readonly scrollMargin = "";
+
   readonly thresholds = [0];
 
   private readonly report: IntersectionObserverCallback;
@@ -111,7 +113,7 @@ if (!("ResizeObserver" in globalThis)) {
   globalThis.ResizeObserver = LayoutlessResizeObserver;
 }
 
-if (!("scrollIntoView" in Element.prototype)) {
+if (typeof Element.prototype.scrollIntoView !== "function") {
   Element.prototype.scrollIntoView = (): void => undefined;
 }
 

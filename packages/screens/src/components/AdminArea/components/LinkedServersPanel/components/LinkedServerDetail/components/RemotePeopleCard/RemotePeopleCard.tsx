@@ -13,7 +13,7 @@ import { blockRemotePerson } from "@ValenceClient/admin/blockRemotePerson";
 import { saidWhen } from "@ValenceClient/format/saidWhen";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import type { RemotePerson } from "@ValenceContracts/schemas/LinkSharing";
-import type { RemotePeopleCardProps } from "./RemotePeopleCard.types";
+import type { RemotePeopleCardProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/RemotePeopleCard/RemotePeopleCard.types";
 import { t } from "@ValenceI18n/t";
 
 /**

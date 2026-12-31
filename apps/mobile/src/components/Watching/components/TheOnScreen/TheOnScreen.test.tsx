@@ -4,7 +4,7 @@ import { aPersonOnScreen } from "@ValenceClient/testing/aPersonOnScreen";
 import { aSongOnScreen } from "@ValenceClient/testing/aSongOnScreen";
 import { askWhichPlaylist } from "@ValenceMobile/music/askWhichPlaylist";
 import { forgetTheFakePlayer } from "@ValenceMobile/testing/theFakePlayer";
-import { TheOnScreen } from "./TheOnScreen";
+import { TheOnScreen } from "@ValenceMobile/components/Watching/components/TheOnScreen/TheOnScreen";
 import type { OnScreen } from "@ValenceContracts/schemas/OnScreen";
 
 jest.mock("@ValenceClient/music/useMyPlaylists", () => ({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pictureOf } from "./ArtistShelf";
+import { pictureOf } from "@ValenceScreens/components/ArtistShelf/ArtistShelf";
 
 const ARTIST = {
   id: "00000000-0000-4000-8000-00000000a7a7",

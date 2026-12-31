@@ -7,7 +7,7 @@ import {
   staggerVariants,
 } from "@ValenceUI/animations/reveal";
 import { cn } from "@ValenceUI/cn";
-import type { SetupStepFrameProps } from "./SetupStepFrame.types";
+import type { SetupStepFrameProps } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame.types";
 
 const WORD_STEP = 0.035;
 

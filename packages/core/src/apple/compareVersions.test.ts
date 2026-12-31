@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compareVersions } from "./compareVersions";
+import { compareVersions } from "@ValenceCore/apple/compareVersions";
 
 describe("compareVersions", () => {
   it("reads each part as a number rather than as text", () => {

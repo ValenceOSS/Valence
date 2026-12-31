@@ -8,7 +8,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     testTimeout: 15_000,
-    setupFiles: ["./vitest.setup.ts"],
+    setupFiles: ["./src/vitest.setup.ts"],
     sequence: { hooks: "list" },
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
     coverage: {

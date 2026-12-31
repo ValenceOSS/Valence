@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { describeAppleAlbum } from "./describeAppleAlbum";
+import { describeAppleAlbum } from "@ValenceServer/music/web/describeAppleAlbum";
 
 const ALBUM = {
   "itunes.apple.com/search": {

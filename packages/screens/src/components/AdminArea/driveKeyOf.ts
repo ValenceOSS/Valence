@@ -1,4 +1,4 @@
-import type { DiskUse } from "./libraryDisks";
+import type { DiskUse } from "@ValenceScreens/components/AdminArea/libraryDisks";
 
 const ZFS_DATASET = /^([^/:\s]+)\/\S/;
 

@@ -1,12 +1,15 @@
-import { addressToSend } from "./addressToSend";
-import type { WebhookBrand } from "./WebhookBrand";
-import { fetchPosterAttachment } from "./fetchPosterAttachment";
-import { formatWebhookBody } from "./formatWebhookBody";
-import { isSafeWebhookUrl } from "./isSafeWebhookUrl";
-import { createPinnedWebhookFetcher } from "./createPinnedWebhookFetcher";
-import { signWebhookPayload, WEBHOOK_SIGNATURE_HEADER } from "./signWebhookPayload";
-import { webhookNoticeFor } from "./webhookNoticeFor";
-import type { PosterAttachment } from "./fetchPosterAttachment";
+import { addressToSend } from "@ValenceServer/webhooks/addressToSend";
+import type { WebhookBrand } from "@ValenceServer/webhooks/WebhookBrand";
+import { fetchPosterAttachment } from "@ValenceServer/webhooks/fetchPosterAttachment";
+import { formatWebhookBody } from "@ValenceServer/webhooks/formatWebhookBody";
+import { isSafeWebhookUrl } from "@ValenceServer/webhooks/isSafeWebhookUrl";
+import { createPinnedWebhookFetcher } from "@ValenceServer/webhooks/createPinnedWebhookFetcher";
+import {
+  signWebhookPayload,
+  WEBHOOK_SIGNATURE_HEADER,
+} from "@ValenceServer/webhooks/signWebhookPayload";
+import { webhookNoticeFor } from "@ValenceServer/webhooks/webhookNoticeFor";
+import type { PosterAttachment } from "@ValenceServer/webhooks/fetchPosterAttachment";
 import type {
   CustomWebhook,
   WebhookPayload,

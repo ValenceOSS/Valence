@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupCategories } from "./groupCategories";
+import { groupCategories } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/CategoryPicker/groupCategories";
 
 const category = (id: number, name: string) => ({ id, name, subcategories: [] });
 

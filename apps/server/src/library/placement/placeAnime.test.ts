@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placeAnime } from "./placeAnime";
+import { placeAnime } from "@ValenceServer/library/placement/placeAnime";
 
 describe("placeAnime", () => {
   it("places a show's episodes as a show", () => {

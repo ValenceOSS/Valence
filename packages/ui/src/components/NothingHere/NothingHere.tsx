@@ -1,6 +1,6 @@
 import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
-import type { NothingHereProps } from "./NothingHere.types";
+import type { NothingHereProps } from "@ValenceUI/NothingHere.types";
 
 const IN_A_CARD =
   "in-[.valence-card-face]:h-full in-[.valence-card-face]:min-h-0 in-[.valence-card-face]:justify-center in-[.valence-card-face]:gap-3 in-[.valence-card-face]:py-8";

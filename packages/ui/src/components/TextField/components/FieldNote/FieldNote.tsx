@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { revealTransition, stillTransition } from "@ValenceUI/animations/reveal";
 import { cn } from "@ValenceUI/cn";
-import type { FieldNoteProps } from "./FieldNote.types";
+import type { FieldNoteProps } from "@ValenceUI/FieldNote.types";
 
 /**
  * The line under a field: what is wanted, or what is wrong in its place. A change of words fades

@@ -15,7 +15,7 @@ import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { fetchEveryFileOf } from "@ValenceClient/testing/fetchEveryFileOf";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { KeptListeningList } from "./KeptListeningList";
+import { KeptListeningList } from "@ValenceScreens/components/KeptListeningList/KeptListeningList";
 
 const { startListening } = vi.hoisted(() => ({
   startListening: vi.fn(() => Promise.resolve()),

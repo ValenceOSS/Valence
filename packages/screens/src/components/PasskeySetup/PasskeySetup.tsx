@@ -18,7 +18,7 @@ import {
 } from "@ValenceClient/session/auth";
 import { ConfirmItIsYou } from "@ValenceScreens/components/PasskeySetup/components/ConfirmItIsYou/ConfirmItIsYou";
 import type { Passkey } from "@ValenceContracts/schemas/Passkey";
-import type { PasskeySetupProps } from "./PasskeySetup.types";
+import type { PasskeySetupProps } from "@ValenceScreens/components/PasskeySetup/PasskeySetup.types";
 import { t } from "@ValenceI18n/t";
 
 const DEFAULT_NAME = t("common.thisDevice");

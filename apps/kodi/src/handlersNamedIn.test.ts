@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { handlersNamedIn } from "./handlersNamedIn";
+import { handlersNamedIn } from "@ValenceKodi/handlersNamedIn";
 
 describe("handlersNamedIn", () => {
   const known = new Set(["common.search", "kodi.signIn.signInToValence", "kodi.quality"]);

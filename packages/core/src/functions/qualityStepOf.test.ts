@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityStepOf } from "./qualityStepOf";
+import { qualityStepOf } from "@ValenceCore/functions/qualityStepOf";
 
 describe("qualityStepOf", () => {
   it("reads a scope film by its width, as a person would", () => {

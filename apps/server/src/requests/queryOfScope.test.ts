@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { queryOfScope } from "./queryOfScope";
+import { queryOfScope } from "@ValenceServer/requests/queryOfScope";
 
 describe("queryOfScope", () => {
   it("narrows to a season, or an episode of it", () => {

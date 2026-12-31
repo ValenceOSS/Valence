@@ -13,7 +13,7 @@ import {
   DEFAULT_PRE_TRANSCODE_TARGET,
   PRE_TRANSCODING_DEFAULTS,
 } from "@ValenceContracts/schemas/PreTranscoding";
-import { createPreTranscodingService } from "./createPreTranscodingService";
+import { createPreTranscodingService } from "@ValenceServer/preTranscoding/createPreTranscodingService";
 import type { PreTranscodingSettings } from "@ValenceContracts/schemas/PreTranscoding";
 import type {
   Reencode,

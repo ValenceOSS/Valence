@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isForThem } from "./isForThem";
+import { isForThem } from "@ValenceServer/plugins/service/isForThem";
 import type { PluginEvent } from "@ValenceSDK/host/PluginDefinition";
 
 const AN_EVENT: PluginEvent = {

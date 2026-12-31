@@ -1,5 +1,8 @@
 import type { DragEvent, MouseEvent, ReactNode } from "react";
-import type { FileEntry, FileManagerLabels } from "./FileManager.types";
+import type {
+  FileEntry,
+  FileManagerLabels,
+} from "@ValenceLabs/core/components/FileManager/FileManager.types";
 
 type FileEntryProps = {
   "data-entry": string;

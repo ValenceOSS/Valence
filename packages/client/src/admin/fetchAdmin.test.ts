@@ -41,9 +41,9 @@ import {
   saveSplashscreen,
   removeSplashscreen,
   fetchJobHistory,
-} from "./fetchAdmin";
+} from "@ValenceClient/admin/fetchAdmin";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import type { Monitor } from "./fetchAdmin";
+import type { Monitor } from "@ValenceClient/admin/fetchAdmin";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

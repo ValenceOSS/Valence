@@ -3,7 +3,7 @@ import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { EditorsPlaylist } from "@ValenceContracts/schemas/MusicEditors";
 import { catalogueArtistPictureUrl } from "@ValenceClient/music/catalogueArtistPictureUrl";
-import { EditorsArtwork } from "./EditorsArtwork";
+import { EditorsArtwork } from "@ValenceScreens/components/EditorsArtwork/EditorsArtwork";
 
 const PLAYLIST: EditorsPlaylist = {
   id: "apple:pl.1",

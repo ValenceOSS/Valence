@@ -10,7 +10,7 @@ import { IdentityRows } from "@ValenceScreens/components/IdentityRows/IdentityRo
 import { LanguageRow } from "@ValenceScreens/components/LanguageRow/LanguageRow";
 import { DeviceLookRows } from "@ValenceScreens/components/DeviceLookRows/DeviceLookRows";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
-import type { ProfileStepProps } from "./ProfileStep.types";
+import type { ProfileStepProps } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep.types";
 
 /**
  * The administrator's own profile, edited with the same rows their account offers: the name

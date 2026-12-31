@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { settleTween } from "@ValenceUI/animations/reveal";
-import type { StepTrailLinesProps } from "./StepTrailLines.types";
+import type { StepTrailLinesProps } from "@ValenceUI/StepTrailLines.types";
 
 const BEND = "absolute w-[7px] border-[var(--surface-line)]";
 

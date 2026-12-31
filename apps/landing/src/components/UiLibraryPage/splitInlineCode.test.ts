@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitInlineCode } from "./splitInlineCode";
+import { splitInlineCode } from "@ValenceLanding/components/UiLibraryPage/splitInlineCode";
 
 describe("splitInlineCode", () => {
   it("marks the words between backticks as code", () => {

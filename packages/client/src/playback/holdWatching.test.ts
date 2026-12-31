@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { holdWatching } from "./holdWatching";
+import { holdWatching } from "@ValenceClient/playback/holdWatching";
 
 const stopWatching = vi.hoisted(() => vi.fn(() => Promise.resolve()));
 

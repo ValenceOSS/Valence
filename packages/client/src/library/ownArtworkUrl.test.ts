@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ownArtworkUrl } from "./ownArtworkUrl";
+import { ownArtworkUrl } from "@ValenceClient/library/ownArtworkUrl";
 
 describe("ownArtworkUrl", () => {
   it("draws a picture kept on the server through the server", () => {

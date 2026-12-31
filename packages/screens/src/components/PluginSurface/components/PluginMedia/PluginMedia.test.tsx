@@ -2,7 +2,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { PluginMedia } from "./PluginMedia";
+import { PluginMedia } from "@ValenceScreens/components/PluginSurface/components/PluginMedia/PluginMedia";
 
 const fetchMediaDetail = vi.hoisted(() => vi.fn());
 

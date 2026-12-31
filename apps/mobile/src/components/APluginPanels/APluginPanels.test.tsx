@@ -6,7 +6,7 @@ import { somePluginContributions } from "@ValenceClient/testing/somePluginContri
 import { fetchPluginContributions } from "@ValenceClient/plugins/fetchPluginContributions";
 import { fetchPluginSurface } from "@ValenceClient/plugins/fetchPluginSurface";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
-import { APluginPanels } from "./APluginPanels";
+import { APluginPanels } from "@ValenceMobile/components/APluginPanels/APluginPanels";
 
 jest.mock("@ValenceClient/plugins/fetchPluginContributions", () => ({
   fetchPluginContributions: jest.fn(),

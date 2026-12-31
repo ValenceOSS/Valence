@@ -4,7 +4,7 @@ import { PageDot } from "@ValenceTv/components/PageDots/components/PageDot/PageD
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { PAGE_DOT } from "@ValenceTv/components/PageDots/PAGE_DOT";
 import { placeOfDot } from "@ValenceTv/components/PageDots/placeOfDot";
-import type { PageDotsProps } from "./PageDots.types";
+import type { PageDotsProps } from "@ValenceTv/components/PageDots/PageDots.types";
 
 /**
  * The dots that say how many things take turns in a space, which one it is now and how long it has

@@ -2,9 +2,9 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
-import { DataTable } from "./DataTable";
-import type { DataTableColumn } from "./DataTable.types";
-import { rowActionsColumn } from "./rowActionsColumn";
+import { DataTable } from "@ValenceLabs/core/components/DataTable/DataTable";
+import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { rowActionsColumn } from "@ValenceLabs/core/components/DataTable/rowActionsColumn";
 
 type Film = { id: string; title: string; year: number };
 

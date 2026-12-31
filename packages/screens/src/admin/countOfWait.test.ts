@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countOfWait } from "./countOfWait";
+import { countOfWait } from "@ValenceScreens/admin/countOfWait";
 
 describe("countOfWait", () => {
   it("says each unit as the number before it needs", () => {

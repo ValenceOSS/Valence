@@ -11,7 +11,7 @@ import {
   posterForAFile,
   sourceForAFile,
   trickplayForAFile,
-} from "./keepingFiles";
+} from "@ValenceClient/downloads/keepingFiles";
 
 const prepared: Download = {
   id: "2b2b7f7e-2f0e-4a5e-9c2f-2b9b1e1f0a11",

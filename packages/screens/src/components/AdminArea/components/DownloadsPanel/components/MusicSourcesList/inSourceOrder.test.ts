@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inSourceOrder } from "./inSourceOrder";
+import { inSourceOrder } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/MusicSourcesList/inSourceOrder";
 
 const ALL = ["soulseek", "torrent", "usenet"] as const;
 

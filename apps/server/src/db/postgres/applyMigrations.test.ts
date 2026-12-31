@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { applyMigrations } from "./applyMigrations";
-import { createDatabase } from "./createDatabase";
+import { applyMigrations } from "@ValenceServer/db/postgres/applyMigrations";
+import { createDatabase } from "@ValenceServer/db/postgres/createDatabase";
 
 describe("applyMigrations", () => {
   it("fails rather than pretending, where the database cannot be reached", async () => {

@@ -13,7 +13,7 @@ import { PasskeyOffer } from "@ValenceScreens/components/PasskeyOffer/PasskeyOff
 import { ProfileRoster } from "@ValenceScreens/components/ProfileRoster/ProfileRoster";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
 import type { ProfileColour } from "@ValenceContracts/schemas/ViewerProfile";
-import type { HouseholdStepProps } from "./HouseholdStep.types";
+import type { HouseholdStepProps } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep.types";
 
 /**
  * The people who watch on this account, each with a profile of their own, and a passkey for

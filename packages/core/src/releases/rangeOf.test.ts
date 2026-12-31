@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rangeOf } from "./rangeOf";
+import { rangeOf } from "@ValenceCore/releases/rangeOf";
 
 describe("rangeOf", () => {
   it("counts from one end to the other, whichever way round", () => {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Breadcrumbs } from "./Breadcrumbs";
+import { Breadcrumbs } from "@ValenceUI/Breadcrumbs";
 
 const CRUMBS = [
   { id: "top", label: "Libraries" },

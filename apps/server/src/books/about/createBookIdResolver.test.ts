@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createBookIdResolver } from "./createBookIdResolver";
+import { createBookIdResolver } from "@ValenceServer/books/about/createBookIdResolver";
 
 /**
  * A resolver whose sources know one book, under each of its names.

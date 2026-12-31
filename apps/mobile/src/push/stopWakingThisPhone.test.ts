@@ -1,6 +1,6 @@
 import { getPermissionsAsync } from "expo-notifications";
 import { forgetThisPhone } from "@ValenceClient/notifications/forgetThisPhone";
-import { stopWakingThisPhone } from "./stopWakingThisPhone";
+import { stopWakingThisPhone } from "@ValenceMobile/push/stopWakingThisPhone";
 import { NOTIFICATIONS_ALLOWED } from "@ValenceMobile/testing/NOTIFICATIONS_ALLOWED";
 
 const mockForgetSignIn = jest.fn();

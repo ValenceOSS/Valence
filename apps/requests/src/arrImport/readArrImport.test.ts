@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aFakeLan } from "@ValenceRequests/arrImport/testing/aFakeLan";
-import { readArrImport } from "./readArrImport";
+import { readArrImport } from "@ValenceRequests/arrImport/readArrImport";
 
 describe("readArrImport", () => {
   it("reads the Radarr and Sonarr an Overseerr sends to with the keys it keeps for them", async () => {

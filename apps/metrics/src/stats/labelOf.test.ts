@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { labelOf } from "./labelOf";
+import { labelOf } from "@ValenceMetrics/stats/labelOf";
 
 describe("labelOf", () => {
   it("names a group the way the page shows it", () => {

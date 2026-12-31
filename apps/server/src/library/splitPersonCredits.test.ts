@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { splitPersonCredits } from "./splitPersonCredits";
+import { splitPersonCredits } from "@ValenceServer/library/splitPersonCredits";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const item = (over: Partial<MediaSummary> = {}): MediaSummary => ({

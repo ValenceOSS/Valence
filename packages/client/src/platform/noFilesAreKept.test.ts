@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { noFilesAreKept } from "./noFilesAreKept";
+import { noFilesAreKept } from "@ValenceClient/platform/noFilesAreKept";
 
 describe("noFilesAreKept", () => {
   it("holds nothing", async () => {

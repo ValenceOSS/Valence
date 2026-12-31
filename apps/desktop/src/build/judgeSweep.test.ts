@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { judgeSweep } from "./judgeSweep";
-import type { SweepSample } from "./SweepSample";
+import { judgeSweep } from "@ValenceDesktop/build/judgeSweep";
+import type { SweepSample } from "@ValenceDesktop/build/SweepSample";
 
 const sample = (route: string, pass: number, heapMb: number, nodes = 1000, listeners = 300) =>
   ({ route, pass, heapMb, nodes, listeners }) satisfies SweepSample;

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Section } from "./Section";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
 
 describe("Section", () => {
   it("is a part named by its heading, with its actions", () => {

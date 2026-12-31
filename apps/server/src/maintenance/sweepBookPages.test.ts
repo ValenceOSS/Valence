@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { sweepBookPages } from "./sweepBookPages";
-import type { BookPageFiles, CachedChapter } from "./sweepBookPages";
+import { sweepBookPages } from "@ValenceServer/maintenance/sweepBookPages";
+import type { BookPageFiles, CachedChapter } from "@ValenceServer/maintenance/sweepBookPages";
 
 const DAY = 24 * 60 * 60 * 1000;
 

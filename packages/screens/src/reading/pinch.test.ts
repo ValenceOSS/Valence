@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { distanceBetween, heldWithin, scaleFrom } from "./pinch";
+import { distanceBetween, heldWithin, scaleFrom } from "@ValenceScreens/reading/pinch";
 
 describe("distanceBetween", () => {
   it("measures how far apart two fingers are", () => {

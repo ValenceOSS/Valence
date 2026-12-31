@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import { aFakeClient } from "@ValenceRequests/testing/aFakeClient";
-import { createNzbgetAdapter } from "./createNzbgetAdapter";
+import { createNzbgetAdapter } from "@ValenceRequests/downloads/createNzbgetAdapter";
 import type { FakeRequest } from "@ValenceRequests/testing/aFakeClient";
-import type { ClientSettings } from "./DownloadClientAdapter";
+import type { ClientSettings } from "@ValenceRequests/downloads/DownloadClientAdapter";
 
 const SETTINGS: ClientSettings = {
   name: "NZBGet",

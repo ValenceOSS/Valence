@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sortKeyOf } from "./sortKeyOf";
+import { sortKeyOf } from "@ValenceCore/functions/sortKeyOf";
 
 describe("sortKeyOf", () => {
   it("files a title under its first word after a leading article", () => {

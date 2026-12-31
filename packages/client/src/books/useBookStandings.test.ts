@@ -1,7 +1,7 @@
 import { act, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useBookStandings } from "./useBookStandings";
+import { useBookStandings } from "@ValenceClient/books/useBookStandings";
 
 const BOOK_ID = "00000000-0000-4000-8000-0000000000b0";
 

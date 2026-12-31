@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSchedulableZone } from "./isSchedulableZone";
+import { isSchedulableZone } from "@ValenceServer/jobs/isSchedulableZone";
 
 describe("isSchedulableZone", () => {
   it("accepts a named zone", () => {

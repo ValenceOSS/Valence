@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { withBazarrScores } from "./withBazarrScores";
+import { withBazarrScores } from "@ValenceServer/settings/withBazarrScores";
 
 describe("withBazarrScores", () => {
   it("keeps what each old level meant", () => {

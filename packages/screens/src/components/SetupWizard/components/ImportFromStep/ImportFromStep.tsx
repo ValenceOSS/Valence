@@ -8,7 +8,7 @@ import { ImportWizard } from "@ValenceScreens/components/ImportWizard/ImportWiza
 import { ArrImportStep } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/ArrImportStep";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
 import type { ImportedFrom } from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
-import type { ImportFromStepProps } from "./ImportFromStep.types";
+import type { ImportFromStepProps } from "@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep.types";
 
 type Stage = "choosing" | "server" | "requests";
 

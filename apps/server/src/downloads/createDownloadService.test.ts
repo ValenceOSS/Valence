@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, user, viewerProfile } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { keepingProfile } from "./keepingProfile";
-import { createDownloadService } from "./createDownloadService";
+import { keepingProfile } from "@ValenceServer/downloads/keepingProfile";
+import { createDownloadService } from "@ValenceServer/downloads/createDownloadService";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { DownloadFile, Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mediaItem, rating } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { yourStars } from "./yourStars";
+import { yourStars } from "@ValenceServer/library/yourStars";
 
 const STARTING_POSTGRES_MS = 60_000;
 

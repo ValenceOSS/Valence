@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressToLog } from "./addressToLog";
+import { addressToLog } from "@ValenceRequests/indexers/addressToLog";
 
 describe("addressToLog", () => {
   it("shows what was searched for", () => {

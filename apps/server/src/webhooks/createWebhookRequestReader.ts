@@ -1,4 +1,4 @@
-import { webhookRequestOf } from "./webhookRequestOf";
+import { webhookRequestOf } from "@ValenceServer/webhooks/webhookRequestOf";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 import type { WebhookRequest } from "@ValenceContracts/schemas/Webhook";
 

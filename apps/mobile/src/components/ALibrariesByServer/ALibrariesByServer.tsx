@@ -5,7 +5,7 @@ import { linkingQueries } from "@ValenceClient/query/linkingQueries";
 import { AServerHeading } from "@ValenceMobile/components/AServerHeading/AServerHeading";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
-import type { ALibrariesByServerProps } from "./ALibrariesByServer.types";
+import type { ALibrariesByServerProps } from "@ValenceMobile/components/ALibrariesByServer/ALibrariesByServer.types";
 
 /**
  * Libraries in a card, each drawn by the page it is on: as they are where all are this server's,

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { missingAlbumsForPlugins } from "./missingAlbumsForPlugins";
+import { missingAlbumsForPlugins } from "@ValenceServer/requests/missingAlbums/missingAlbumsForPlugins";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 import type { UnstoodTitle } from "@ValenceServer/requests/catalogue/UnstoodTitle";

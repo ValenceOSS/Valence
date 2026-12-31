@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { openSmtpTransport } from "./openSmtpTransport";
+import { openSmtpTransport } from "@ValenceServer/email/openSmtpTransport";
 
 const sendMail = vi.fn();
 const close = vi.fn();

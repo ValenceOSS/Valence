@@ -24,21 +24,21 @@ import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
 import { SAME_AS_THE_DEVICE } from "@ValenceClient/language/SAME_AS_THE_DEVICE";
 import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
 import { THEME_CHOICES } from "@ValenceScreens/theme/themeChoices";
-import { AccessStep } from "./components/AccessStep/AccessStep";
-import { AccountStep } from "./components/AccountStep/AccountStep";
-import { AddLibrariesStep } from "./components/AddLibrariesStep/AddLibrariesStep";
-import { ImportFromStep } from "./components/ImportFromStep/ImportFromStep";
-import { CatalogueStep } from "./components/CatalogueStep/CatalogueStep";
-import { DoneStep } from "./components/DoneStep/DoneStep";
-import { HouseholdStep } from "./components/HouseholdStep/HouseholdStep";
-import { ProfileStep } from "./components/ProfileStep/ProfileStep";
-import { WelcomeStep } from "./components/WelcomeStep/WelcomeStep";
+import { AccessStep } from "@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep";
+import { AccountStep } from "@ValenceScreens/components/SetupWizard/components/AccountStep/AccountStep";
+import { AddLibrariesStep } from "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep";
+import { ImportFromStep } from "@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep";
+import { CatalogueStep } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep";
+import { DoneStep } from "@ValenceScreens/components/SetupWizard/components/DoneStep/DoneStep";
+import { HouseholdStep } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep";
+import { ProfileStep } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep";
+import { WelcomeStep } from "@ValenceScreens/components/SetupWizard/components/WelcomeStep/WelcomeStep";
 import type {
   AccountDraft,
   ImportedFrom,
   SetupStepId,
   SetupWizardProps,
-} from "./SetupWizard.types";
+} from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
 import { thePageScroller } from "@ValenceUI/thePageScroller";
 
 const WRONG_SETUP_CODE = "error.setup.thatSetupCodeIsNotRight";

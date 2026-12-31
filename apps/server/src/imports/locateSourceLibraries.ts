@@ -1,8 +1,8 @@
-import { tidyPath } from "./tidyPath";
+import { tidyPath } from "@ValenceServer/imports/tidyPath";
 import type { MediaImportLibrary, PathMapping } from "@ValenceContracts/schemas/MediaImport";
-import { libraryLinkKey } from "./libraryLinkKey";
-import { mapSourcePath } from "./mapSourcePath";
-import type { SourceLibrary } from "./SourceReader";
+import { libraryLinkKey } from "@ValenceServer/imports/libraryLinkKey";
+import { mapSourcePath } from "@ValenceServer/imports/mapSourcePath";
+import type { SourceLibrary } from "@ValenceServer/imports/SourceReader";
 
 type ValenceLibraryPlace = {
   id: string;

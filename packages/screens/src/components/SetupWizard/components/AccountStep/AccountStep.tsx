@@ -8,7 +8,7 @@ import { t } from "@ValenceI18n/t";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
 import { validateAccount } from "@ValenceScreens/components/SetupWizard/validateAccount";
 import { UsernameField } from "@ValenceScreens/components/UsernameField/UsernameField";
-import type { AccountStepProps } from "./AccountStep.types";
+import type { AccountStepProps } from "@ValenceScreens/components/SetupWizard/components/AccountStep/AccountStep.types";
 
 /**
  * The administrator's own account: their name, the username they sign in with, an address for

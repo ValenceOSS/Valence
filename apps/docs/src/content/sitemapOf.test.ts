@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sitemapOf } from "./sitemapOf";
+import { sitemapOf } from "@ValenceDocs/content/sitemapOf";
 
 describe("sitemapOf", () => {
   it("lists the home page and every page by its published address", () => {

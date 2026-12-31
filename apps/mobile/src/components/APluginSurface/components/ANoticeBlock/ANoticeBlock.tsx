@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ANoticeBlockProps } from "./ANoticeBlock.types";
+import type { ANoticeBlockProps } from "@ValenceMobile/components/APluginSurface/components/ANoticeBlock/ANoticeBlock.types";
 
 const styles = StyleSheet.create({
   notice: { borderRadius: 14, borderWidth: 1, gap: 4, padding: 14 },

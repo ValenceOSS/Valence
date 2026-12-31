@@ -1,5 +1,5 @@
-import { aRuleTester } from "./aRuleTester";
-import { neutralQueries } from "./neutralQueries";
+import { aRuleTester } from "@ValenceLint/oxlint/aRuleTester";
+import { neutralQueries } from "@ValenceLint/oxlint/neutralQueries";
 
 const ruleTester = aRuleTester();
 

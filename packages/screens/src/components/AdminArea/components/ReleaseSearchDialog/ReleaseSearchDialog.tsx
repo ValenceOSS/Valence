@@ -5,7 +5,7 @@ import { DialogHeader } from "@ValenceLabs/core/components/DialogHeader/DialogHe
 import { DialogSubtitle } from "@ValenceLabs/core/components/DialogSubtitle/DialogSubtitle";
 import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitle";
 import { ReleaseSearchPanel } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/ReleaseSearchPanel";
-import type { ReleaseSearchDialogProps } from "./ReleaseSearchDialog.types";
+import type { ReleaseSearchDialogProps } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchDialog/ReleaseSearchDialog.types";
 
 /**
  * Searching the indexers by hand, in a dialog: for something no catalogue knows, to see how one

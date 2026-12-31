@@ -1,4 +1,4 @@
-import { sendToLinking } from "./sendToLinking";
+import { sendToLinking } from "@ValenceClient/admin/sendToLinking";
 import { LinkSharingSchema } from "@ValenceContracts/schemas/LinkSharing";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type { LinkSharing, LinkSharingChange } from "@ValenceContracts/schemas/LinkSharing";

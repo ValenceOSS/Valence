@@ -3,7 +3,7 @@ import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
 import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
-import type { ProblemCardProps } from "./ProblemCard.types";
+import type { ProblemCardProps } from "@ValenceScreens/components/ProblemCard/ProblemCard.types";
 
 /**
  * A page that could not be shown, said in the middle of the screen as one card: what went wrong in

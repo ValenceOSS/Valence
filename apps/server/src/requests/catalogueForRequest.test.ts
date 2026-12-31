@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { catalogueForRequest } from "./catalogueForRequest";
-import type { CatalogueSources } from "./catalogueForRequest";
+import { catalogueForRequest } from "@ValenceServer/requests/catalogueForRequest";
+import type { CatalogueSources } from "@ValenceServer/requests/catalogueForRequest";
 
 const FACTS = { title: "Found", year: null };
 

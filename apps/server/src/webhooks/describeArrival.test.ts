@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeArrival } from "./describeArrival";
+import { describeArrival } from "@ValenceServer/webhooks/describeArrival";
 
 describe("describeArrival", () => {
   it("names a programme once with how much of it arrived", () => {

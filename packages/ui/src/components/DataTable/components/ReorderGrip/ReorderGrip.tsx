@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import { GripVertical as GripVerticalIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
-import type { ReorderGripProps } from "./ReorderGrip.types";
+import type { ReorderGripProps } from "@ValenceUI/ReorderGrip.types";
 
 /**
  * The handle a row of a reorderable table is moved by: dragged with the row around it, or focused

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { recentServerNames } from "@ValenceClient/session/recentServerNames";
-import { rememberServerName } from "./rememberServerName";
+import { rememberServerName } from "@ValenceClient/session/rememberServerName";
 
 describe("rememberServerName", () => {
   beforeEach(() => {

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aServerAnswering } from "@ValenceClient/testing/aServerAnswering";
-import { fetchHomePreferences } from "./fetchHomePreferences";
+import { fetchHomePreferences } from "@ValenceClient/home/fetchHomePreferences";
 
 const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: ["Animation"], leftOutSections: [] };
 

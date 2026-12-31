@@ -10,7 +10,10 @@ import { Circle as CircleIcon } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { GetStartedProps, GetStartedStep } from "./GetStarted.types";
+import type {
+  GetStartedProps,
+  GetStartedStep,
+} from "@ValenceScreens/components/GetStarted/GetStarted.types";
 import { t } from "@ValenceI18n/t";
 
 const OPENS = { duration: 0.24, ease: [0.22, 1, 0.36, 1] } as const;

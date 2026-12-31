@@ -1,5 +1,5 @@
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import type { StoredChoice } from "./StoredChoice";
+import type { StoredChoice } from "@ValenceClient/shell/choices/StoredChoice";
 
 /**
  * What this device has chosen for one of its choices, or the choice's fallback where nothing was

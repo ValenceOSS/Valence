@@ -1,6 +1,6 @@
 import type { LookupAddress } from "node:dns";
 import { describe, expect, it } from "vitest";
-import { createPinnedLookup } from "./createPinnedLookup";
+import { createPinnedLookup } from "@ValenceServer/web/createPinnedLookup";
 
 const lookedUp = (hostname: string, allowed: readonly string[], all: boolean) =>
   new Promise<{

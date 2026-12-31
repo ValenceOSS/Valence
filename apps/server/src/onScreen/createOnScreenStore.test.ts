@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, mediaOnScreen } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createOnScreenStore } from "./createOnScreenStore";
+import { createOnScreenStore } from "@ValenceServer/onScreen/createOnScreenStore";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

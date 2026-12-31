@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
-import type { APlayerListProps } from "./APlayerList.types";
+import type { APlayerListProps } from "@ValenceMobile/components/Watching/components/APlayerList/APlayerList.types";
 
 const styles = StyleSheet.create({
   detail: PLAYER_LOOK.styles.small,

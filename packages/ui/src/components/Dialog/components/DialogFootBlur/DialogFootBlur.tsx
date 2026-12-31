@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@ValenceUI/cn";
-import type { DialogFootBlurProps } from "./DialogFootBlur.types";
+import type { DialogFootBlurProps } from "@ValenceUI/DialogFootBlur.types";
 
 const FADE_DISTANCE = 96;
 

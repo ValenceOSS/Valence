@@ -8,7 +8,7 @@ import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
 import { POINTER_LOOK } from "@ValenceLanding/components/SiteCursor/POINTER_LOOK";
-import type { SceneCursorProps } from "./SceneCursor.types";
+import type { SceneCursorProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/SceneCursor/SceneCursor.types";
 
 const PRESS_FRAMES = 7;
 

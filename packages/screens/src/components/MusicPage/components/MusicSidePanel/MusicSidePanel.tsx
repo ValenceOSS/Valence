@@ -8,7 +8,7 @@ import { ListeningPartyPanel } from "@ValenceScreens/components/MusicPage/compon
 import { LyricsPanel } from "@ValenceScreens/components/MusicPage/components/LyricsPanel/LyricsPanel";
 import { QueuePanel } from "@ValenceScreens/components/MusicPage/components/QueuePanel/QueuePanel";
 import type { MusicPanel } from "@ValenceScreens/music/musicPanel";
-import type { MusicSidePanelProps } from "./MusicSidePanel.types";
+import type { MusicSidePanelProps } from "@ValenceScreens/components/MusicPage/components/MusicSidePanel/MusicSidePanel.types";
 import { t } from "@ValenceI18n/t";
 
 const OPEN_WIDTH = "22.5rem";

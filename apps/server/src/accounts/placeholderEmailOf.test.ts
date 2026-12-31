@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
-import { placeholderEmailOf } from "./placeholderEmailOf";
+import { placeholderEmailOf } from "@ValenceServer/accounts/placeholderEmailOf";
 
 describe("placeholderEmailOf", () => {
   it("names the account at the domain that never receives mail", () => {

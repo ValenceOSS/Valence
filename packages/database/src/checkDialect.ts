@@ -1,6 +1,6 @@
 import { t } from "@ValenceI18n/t";
-import { dialectOfUrl } from "./dialectOfUrl";
-import type { Dialect } from "./Dialect";
+import { dialectOfUrl } from "@ValenceDatabase/dialectOfUrl";
+import type { Dialect } from "@ValenceDatabase/Dialect";
 
 /**
  * Refuses to start a build of Valence against the other kind of database, which it would otherwise

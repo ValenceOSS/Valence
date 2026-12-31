@@ -13,7 +13,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { HUES } from "@ValenceMobile/pictures/HUES";
 import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
-import type { ACustomSwatchProps } from "./ACustomSwatch.types";
+import type { ACustomSwatchProps } from "@ValenceMobile/components/AColourSwatches/components/ACustomSwatch/ACustomSwatch.types";
 
 const WHEEL = 3;
 

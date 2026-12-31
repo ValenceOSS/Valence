@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readBrowsing } from "./readBrowsing";
-import { viewOfBrowsing } from "./viewOfBrowsing";
+import { readBrowsing } from "@ValenceScreens/requests/readBrowsing";
+import { viewOfBrowsing } from "@ValenceScreens/requests/viewOfBrowsing";
 
 describe("viewOfBrowsing", () => {
   it("writes what the address carries, and reads back as it was written", () => {

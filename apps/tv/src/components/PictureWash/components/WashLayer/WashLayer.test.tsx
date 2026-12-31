@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { WashLayer } from "./WashLayer";
+import { WashLayer } from "@ValenceTv/components/PictureWash/components/WashLayer/WashLayer";
 
 describe("WashLayer", () => {
   it("lays each light as a glow where it came from, stronger near the top", async () => {

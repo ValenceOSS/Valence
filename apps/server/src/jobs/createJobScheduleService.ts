@@ -1,9 +1,9 @@
-import { JOB_DEFINITIONS, scheduleQueueNameFor } from "./jobDefinitions";
-import type { JobDefinition } from "./jobDefinitions";
-import { toCron } from "./scheduleTrigger";
-import type { JobQueue } from "./JobQueue";
-import type { JobScheduleService } from "./JobScheduleService";
-import type { JobTriggerStore } from "./JobTriggerStore";
+import { JOB_DEFINITIONS, scheduleQueueNameFor } from "@ValenceServer/jobs/jobDefinitions";
+import type { JobDefinition } from "@ValenceServer/jobs/jobDefinitions";
+import { toCron } from "@ValenceServer/jobs/scheduleTrigger";
+import type { JobQueue } from "@ValenceServer/jobs/JobQueue";
+import type { JobScheduleService } from "@ValenceServer/jobs/JobScheduleService";
+import type { JobTriggerStore } from "@ValenceServer/jobs/JobTriggerStore";
 
 type CreateJobScheduleServiceOptions = {
   store: JobTriggerStore;

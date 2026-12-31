@@ -9,7 +9,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { canThisPhonePlay } from "@ValenceMobile/music/canThisPhonePlay";
 import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
-import { thePhonesListeningFiles } from "./thePhonesListeningFiles";
+import { thePhonesListeningFiles } from "@ValenceMobile/platform/thePhonesListeningFiles";
 import type { AppStateStatus } from "react-native";
 
 type Progress = { totalBytesWritten: number; totalBytesExpectedToWrite: number };

@@ -1,8 +1,8 @@
 import { load } from "cheerio";
 import { describe, expect, it } from "vitest";
-import { readHtmlSelector } from "./readHtmlSelector";
-import { SelectorMiss } from "./SelectorMiss";
-import type { CardigannSelector } from "./CardigannDefinitionSchema";
+import { readHtmlSelector } from "@ValenceRequests/cardigann/readHtmlSelector";
+import { SelectorMiss } from "@ValenceRequests/cardigann/SelectorMiss";
+import type { CardigannSelector } from "@ValenceRequests/cardigann/CardigannDefinitionSchema";
 
 const PAGE = `<html><body>
   <div id="site">Tracker</div>

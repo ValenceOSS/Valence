@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import type { BookPageBytes } from "./BookFile";
+import type { BookPageBytes } from "@ValenceServer/books/BookFile";
 
 const WEBP_QUALITY = 82;
 

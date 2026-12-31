@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 import { Image } from "expo-image";
 import { tomatoMarkOf } from "@ValenceNative/library/tomatoMarkOf";
-import type { TomatoMarkProps } from "./TomatoMark.types";
+import type { TomatoMarkProps } from "@ValenceTv/components/TomatoMark/TomatoMark.types";
 
 const SIZE = 30;
 

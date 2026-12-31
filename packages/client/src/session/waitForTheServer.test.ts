@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { waitForTheServer } from "./waitForTheServer";
+import { waitForTheServer } from "@ValenceClient/session/waitForTheServer";
 
 const answers = vi.hoisted(() => ({ isUp: vi.fn<() => Promise<boolean>>() }));
 

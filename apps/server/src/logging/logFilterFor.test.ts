@@ -1,7 +1,7 @@
 import { PgDialect } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
-import { logFilterFor } from "./logFilterFor";
-import type { LogFilters } from "./logFilterFor";
+import { logFilterFor } from "@ValenceServer/logging/logFilterFor";
+import type { LogFilters } from "@ValenceServer/logging/logFilterFor";
 
 const dialect = new PgDialect();
 

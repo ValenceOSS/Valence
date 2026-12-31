@@ -19,7 +19,7 @@ import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY
 import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
-import { profileFormSchema } from "./profileFormSchema";
+import { profileFormSchema } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/profileFormSchema";
 import { useQuery } from "@tanstack/react-query";
 import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
@@ -44,11 +44,11 @@ import { addProfile, changeProfile } from "@ValenceClient/requests/fetchProfiles
 import { QualitySizes } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/QualitySizes/QualitySizes";
 import { RankedChoices } from "@ValenceScreens/components/AdminArea/components/RankedChoices/RankedChoices";
 import { QUALITY_NAMES } from "@ValenceScreens/components/AdminArea/QUALITY_NAMES";
-import { formFor } from "./readProfileForm";
+import { formFor } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/readProfileForm";
 import { ChoiceRow } from "@ValenceScreens/components/ChoiceRow/ChoiceRow";
 import type { ProfileKind, ReleaseWait } from "@ValenceContracts/schemas/QualityProfile";
-import type { ProfileTab } from "./readProfileForm";
-import type { ProfileEditorProps } from "./ProfileEditor.types";
+import type { ProfileTab } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/readProfileForm";
+import type { ProfileEditorProps } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/ProfileEditor.types";
 import { t } from "@ValenceI18n/t";
 import { nameVideoQuality } from "@ValenceScreens/components/AdminArea/nameVideoQuality";
 import { VIDEO_QUALITY_IDS } from "@ValenceContracts/schemas/QualityProfile";

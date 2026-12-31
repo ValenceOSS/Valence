@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { railOpensOf } from "./railOpensOf";
+import { railOpensOf } from "@ValenceClient/library/railOpensOf";
 
 describe("railOpensOf", () => {
   it("leads a genre row to the search page narrowed to that genre", () => {

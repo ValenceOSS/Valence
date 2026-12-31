@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ImageX as ImageXIcon } from "@keyline-icons/react/fill";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { MediaPosterProps } from "./MediaPoster.types";
+import type { MediaPosterProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster.types";
 import { t } from "@ValenceI18n/t";
 
 /**

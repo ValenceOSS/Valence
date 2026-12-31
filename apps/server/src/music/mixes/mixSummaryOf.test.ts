@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mixSummaryOf } from "./mixSummaryOf";
+import { mixSummaryOf } from "@ValenceServer/music/mixes/mixSummaryOf";
 
 describe("mixSummaryOf", () => {
   it("counts the songs a mix holds and those in the library, leaving the songs out", () => {

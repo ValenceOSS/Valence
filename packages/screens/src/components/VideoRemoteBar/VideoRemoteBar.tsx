@@ -4,7 +4,7 @@ import { useVideoRemote } from "@ValenceClient/video/useVideoRemote";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { VideoRemoteBarProps } from "./VideoRemoteBar.types";
+import type { VideoRemoteBarProps } from "@ValenceScreens/components/VideoRemoteBar/VideoRemoteBar.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { PanResponder, StyleSheet, View } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
-import type { ABrightnessProps } from "./ABrightness.types";
+import type { ABrightnessProps } from "@ValenceMobile/components/Watching/components/ABrightness/ABrightness.types";
 import { t } from "@ValenceI18n/t";
 
 const TALL = 130;

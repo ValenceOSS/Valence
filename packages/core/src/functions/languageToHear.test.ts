@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { languageToHear } from "./languageToHear";
+import { languageToHear } from "@ValenceCore/functions/languageToHear";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 
 const STREAMS: AudioStream[] = [

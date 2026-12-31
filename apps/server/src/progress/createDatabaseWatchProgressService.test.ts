@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, user, viewerProfile } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createDatabaseWatchProgressService } from "./createDatabaseWatchProgressService";
+import { createDatabaseWatchProgressService } from "@ValenceServer/progress/createDatabaseWatchProgressService";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

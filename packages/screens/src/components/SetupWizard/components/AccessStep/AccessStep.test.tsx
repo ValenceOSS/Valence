@@ -2,8 +2,8 @@ import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AccessStep } from "./AccessStep";
-import type { AccessStepProps } from "./AccessStep.types";
+import { AccessStep } from "@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep";
+import type { AccessStepProps } from "@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep.types";
 
 const DETECTED = "http://192.168.1.40:8420";
 

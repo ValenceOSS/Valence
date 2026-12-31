@@ -2,7 +2,7 @@ import userEvent from "@testing-library/user-event";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ActivityPanel } from "./ActivityPanel";
+import { ActivityPanel } from "@ValenceScreens/components/AdminArea/components/ActivityPanel/ActivityPanel";
 import type { ActiveSession } from "@ValenceClient/admin/fetchAdmin";
 
 const session = (overrides: Partial<ActiveSession> = {}): ActiveSession => ({

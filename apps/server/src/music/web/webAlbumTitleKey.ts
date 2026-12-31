@@ -1,5 +1,5 @@
 import { nameKey } from "@ValenceServer/music/nameKey";
-import { tidyAlbumTitle } from "./tidyAlbumTitle";
+import { tidyAlbumTitle } from "@ValenceServer/music/web/tidyAlbumTitle";
 
 /**
  * An album title reduced to what two catalogues agree on: no year, edition or EP after it, and no

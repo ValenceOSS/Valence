@@ -2,8 +2,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HOME_FEATURES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES";
-import { STILL_WIDTHS } from "./STILL_WIDTHS";
-import { stillPathOf } from "./stillPathOf";
+import { STILL_WIDTHS } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/FeatureStill/STILL_WIDTHS";
+import { stillPathOf } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/FeatureStill/stillPathOf";
 
 describe("stillPathOf", () => {
   it("names a picture by what it shows, its theme and its width", () => {

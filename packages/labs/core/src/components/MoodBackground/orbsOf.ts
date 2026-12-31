@@ -1,6 +1,9 @@
 import { channelsOf } from "@ValenceCore/functions/channelsOf";
-import { HOUSE_LIGHTS } from "./HOUSE_LIGHTS";
-import type { MoodLight, Orbs } from "./MoodBackground.types";
+import { HOUSE_LIGHTS } from "@ValenceLabs/core/components/MoodBackground/HOUSE_LIGHTS";
+import type {
+  MoodLight,
+  Orbs,
+} from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 
 const ACROSS = 6;
 const DOWN = 4;

@@ -1,6 +1,6 @@
 import { PgDialect } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
-import { logSearchFilter } from "./logSearchFilter";
+import { logSearchFilter } from "@ValenceServer/logging/logSearchFilter";
 
 const dialect = new PgDialect();
 

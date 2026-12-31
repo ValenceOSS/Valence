@@ -4,7 +4,10 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { OtpInput } from "@ValenceLabs/core/components/OtpInput/OtpInput";
 import { verifyBackupCode, verifyTotp } from "@ValenceClient/session/auth";
-import type { ChallengeMode, TwoFactorChallengeProps } from "./TwoFactorChallenge.types";
+import type {
+  ChallengeMode,
+  TwoFactorChallengeProps,
+} from "@ValenceScreens/components/TwoFactorChallenge/TwoFactorChallenge.types";
 import { t } from "@ValenceI18n/t";
 
 const TOTP_LENGTH = 6;

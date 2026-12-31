@@ -5,7 +5,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { setMusicPanel } from "@ValenceScreens/music/musicPanel";
-import { MusicPage } from "./MusicPage";
+import { MusicPage } from "@ValenceScreens/components/MusicPage/MusicPage";
 
 const held = vi.hoisted(() => ({ isKids: false }));
 

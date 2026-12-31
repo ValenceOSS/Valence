@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DownloadStatusSchema } from "./DownloadStatusSchema";
+import { DownloadStatusSchema } from "@ValenceSDK/downloadClients/DownloadStatusSchema";
 
 describe("DownloadStatusSchema", () => {
   it("fills in what a download client did not say", () => {

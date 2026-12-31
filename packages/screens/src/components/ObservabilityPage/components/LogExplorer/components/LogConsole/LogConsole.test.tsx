@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
-import { LogConsole } from "./LogConsole";
+import { LogConsole } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/components/LogConsole/LogConsole";
 
 const aRecord = (change: Partial<LogRecord> = {}): LogRecord => ({
   id: "one",

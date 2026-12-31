@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { pluginQueries } from "./pluginQueries";
+import { pluginQueries } from "@ValenceClient/query/pluginQueries";
 
 vi.mock("@ValenceClient/plugins/fetchInstalledPlugins", () => ({
   fetchInstalledPlugins: () => Promise.resolve(["installed"]),

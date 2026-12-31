@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { SubtitlesCard } from "./SubtitlesCard";
+import { SubtitlesCard } from "@ValenceScreens/components/AdminArea/components/SubtitlesCard/SubtitlesCard";
 import type { SubtitleSetup } from "@ValenceContracts/schemas/SubtitleFinding";
 
 const fetchSubtitleSetup = vi.hoisted(() => vi.fn());

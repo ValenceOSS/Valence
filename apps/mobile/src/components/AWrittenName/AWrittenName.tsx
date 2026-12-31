@@ -3,7 +3,7 @@ import { Animated, StyleSheet, View } from "react-native";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
-import type { AWrittenNameProps } from "./AWrittenName.types";
+import type { AWrittenNameProps } from "@ValenceMobile/components/AWrittenName/AWrittenName.types";
 
 const LETTER_AFTER = 45;
 

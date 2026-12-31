@@ -8,7 +8,7 @@ import { describeEpisode } from "@ValenceClient/podcasts/describeEpisode";
 import { episodeDateOf } from "@ValenceClient/podcasts/episodeDateOf";
 import { MusicArtwork } from "@ValenceScreens/components/MusicArtwork/MusicArtwork";
 import { Equaliser } from "@ValenceScreens/components/Equaliser/Equaliser";
-import type { PodcastEpisodeRowProps } from "./PodcastEpisodeRow.types";
+import type { PodcastEpisodeRowProps } from "@ValenceScreens/components/MusicPage/components/PodcastView/components/PodcastEpisodeRow/PodcastEpisodeRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

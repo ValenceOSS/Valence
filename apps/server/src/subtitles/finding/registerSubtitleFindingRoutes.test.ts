@@ -1,8 +1,8 @@
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it, vi } from "vitest";
-import { NO_SUBTITLE_FINDER } from "./NO_SUBTITLE_FINDER";
-import { registerSubtitleFindingRoutes } from "./registerSubtitleFindingRoutes";
-import type { SubtitleFinder } from "./SubtitleFinder";
+import { NO_SUBTITLE_FINDER } from "@ValenceServer/subtitles/finding/NO_SUBTITLE_FINDER";
+import { registerSubtitleFindingRoutes } from "@ValenceServer/subtitles/finding/registerSubtitleFindingRoutes";
+import type { SubtitleFinder } from "@ValenceServer/subtitles/finding/SubtitleFinder";
 
 const TITLE = "00000000-0000-4000-8000-000000000001";
 

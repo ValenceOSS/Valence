@@ -90,7 +90,7 @@ import type { Place } from "@ValenceTv/navigation/Place";
 import type { Tab } from "@ValenceTv/navigation/Tab";
 import type { MusicItem } from "@ValenceTv/music/MusicItem";
 import type { HWEvent } from "react-native";
-import type { SignedInProps } from "./SignedIn.types";
+import type { SignedInProps } from "@ValenceTv/screens/SignedIn/SignedIn.types";
 import { t } from "@ValenceI18n/t";
 import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
 import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";

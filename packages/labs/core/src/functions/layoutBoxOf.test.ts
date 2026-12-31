@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { layoutBoxOf } from "./layoutBoxOf";
+import { layoutBoxOf } from "@ValenceLabs/core/functions/layoutBoxOf";
 
 /**
  * Gives an element the layout numbers a browser would, which jsdom leaves at nothing.

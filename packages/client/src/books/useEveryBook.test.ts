@@ -5,7 +5,7 @@ import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
 import { fetchBooks } from "@ValenceClient/books/fetchBooks";
-import { useEveryBook } from "./useEveryBook";
+import { useEveryBook } from "@ValenceClient/books/useEveryBook";
 
 vi.mock("@ValenceClient/library/fetchLibrary", () => ({ fetchLibraries: vi.fn() }));
 vi.mock("@ValenceClient/books/fetchBooks", () => ({

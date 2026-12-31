@@ -1,8 +1,8 @@
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
-import type { ChapterEdits } from "./KeptEditsSchema";
-import type { FoundChapters } from "./KeptFoundSchema";
-import { lastsAsLong } from "./lastsAsLong";
-import { stillFits } from "./stillFits";
+import type { ChapterEdits } from "@ValenceServer/chapters/KeptEditsSchema";
+import type { FoundChapters } from "@ValenceServer/chapters/KeptFoundSchema";
+import { lastsAsLong } from "@ValenceServer/chapters/lastsAsLong";
+import { stillFits } from "@ValenceServer/chapters/stillFits";
 
 type VideoChapterSources = {
   lastsSeconds: number;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { castOfValue } from "./castOfValue";
+import { castOfValue } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/castOfValue";
 
 describe("castOfValue", () => {
   it("reads the people of a cast, and nothing from any other value", () => {

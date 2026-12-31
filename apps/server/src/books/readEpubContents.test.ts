@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readEpubContents } from "./readEpubContents";
+import { readEpubContents } from "@ValenceServer/books/readEpubContents";
 
 const A_NAV = `<html><body>
   <nav epub:type="landmarks"><ol><li><a href="text/cover.xhtml">Cover</a></li></ol></nav>

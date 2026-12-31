@@ -1,5 +1,5 @@
-import { isBookKind } from "./isBookKind";
-import { isEpisodicKind } from "./isEpisodicKind";
+import { isBookKind } from "@ValenceContracts/functions/isBookKind";
+import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 /**

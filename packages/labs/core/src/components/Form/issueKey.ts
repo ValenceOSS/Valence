@@ -1,4 +1,4 @@
-import type { SchemaIssue } from "./StandardSchema";
+import type { SchemaIssue } from "@ValenceLabs/core/components/Form/StandardSchema";
 
 /** The name of the field an issue belongs to: the first step of its path. */
 const issueKey = (issue: SchemaIssue) => {

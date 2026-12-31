@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { videoQualityIdOf } from "./videoQualityIdOf";
+import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
 
 describe("videoQualityIdOf", () => {
   it("makes a quality of a source and a resolution", () => {

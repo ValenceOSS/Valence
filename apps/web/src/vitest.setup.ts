@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 import { JSDOM } from "jsdom";
-import { installBrowserPlatform } from "./src/platform/installBrowserPlatform";
+import { installBrowserPlatform } from "@ValenceWeb/platform/installBrowserPlatform";
 
 /**
  * Gives the tests web storage back, on a Node that has taken it away.

@@ -3,8 +3,8 @@ import { useAnimate, useReducedMotionConfig } from "motion/react";
 import { FIELD_TEXT } from "@ValenceUI/tokens/FIELD_TEXT";
 import { cn } from "@ValenceUI/cn";
 import { TextField } from "@ValenceUI/TextField";
-import { PinPad } from "./components/PinPad/PinPad";
-import type { PinFieldProps } from "./PinField.types";
+import { PinPad } from "@ValenceUI/PinPad";
+import type { PinFieldProps } from "@ValenceUI/PinField.types";
 
 const FULL_AFTER = 180;
 

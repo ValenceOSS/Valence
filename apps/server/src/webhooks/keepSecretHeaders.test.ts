@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepSecretHeaders } from "./keepSecretHeaders";
+import { keepSecretHeaders } from "@ValenceServer/webhooks/keepSecretHeaders";
 import type { CustomWebhook } from "@ValenceContracts/schemas/Webhook";
 
 const STORED: CustomWebhook = {

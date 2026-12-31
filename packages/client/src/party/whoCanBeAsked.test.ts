@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whoCanBeAsked } from "./whoCanBeAsked";
+import { whoCanBeAsked } from "@ValenceClient/party/whoCanBeAsked";
 import { aPartyMember } from "@ValenceClient/testing/aPartyMember";
 import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 

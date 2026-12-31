@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
-import { chooseProfile } from "./chooseProfile";
+import { chooseProfile } from "@ValenceRequests/mediaRequests/chooseProfile";
 
 const LIBRARYS = aProfile({ id: "0f8fad5b-d9cb-469f-a165-70867728950e", libraryIds: ["films"] });
 

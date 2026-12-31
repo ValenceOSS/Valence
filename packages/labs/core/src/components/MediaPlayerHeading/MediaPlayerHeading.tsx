@@ -1,7 +1,7 @@
 import { ArrowLeft } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { MediaPlayerHeadingProps } from "./MediaPlayerHeading.types";
+import type { MediaPlayerHeadingProps } from "@ValenceLabs/core/components/MediaPlayerHeading/MediaPlayerHeading.types";
 
 /** What is playing, across the top of a player: a way back, the title and a line under it, a notice such as its age rating, and anything more at the end; it fades while the player rests. */
 const MediaPlayerHeading = ({

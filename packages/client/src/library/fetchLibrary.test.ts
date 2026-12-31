@@ -17,7 +17,7 @@ import {
   rebuildArtefacts,
   setPreviewMoment,
   clearPreviewMoment,
-} from "./fetchLibrary";
+} from "@ValenceClient/library/fetchLibrary";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type FetchLike = (

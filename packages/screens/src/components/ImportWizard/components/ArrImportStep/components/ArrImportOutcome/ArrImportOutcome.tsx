@@ -1,6 +1,6 @@
 import { Callout } from "@ValenceUI/Callout";
 import { ProgressBar } from "@ValenceUI/ProgressBar";
-import type { ArrImportOutcomeProps } from "./ArrImportOutcome.types";
+import type { ArrImportOutcomeProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportOutcome/ArrImportOutcome.types";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 

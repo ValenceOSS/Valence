@@ -1,4 +1,4 @@
-import { i18n } from "./i18n";
+import { i18n } from "@ValenceI18n/i18n";
 
 /**
  * Writes names as one list in the language being spoken, such as "a, b and c".

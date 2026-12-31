@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matteOf } from "./matteOf";
+import { matteOf } from "@ValenceBrand/matteOf";
 
 describe("matteOf", () => {
   it("keeps solid artwork, drops bare background, and halves what is half there", () => {

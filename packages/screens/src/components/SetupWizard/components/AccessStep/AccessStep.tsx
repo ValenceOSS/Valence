@@ -10,7 +10,7 @@ import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/component
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 import { TELEMETRY_DOCS } from "@ValenceScreens/admin/TELEMETRY_DOCS";
 import { OriginList } from "@ValenceScreens/components/OriginList/OriginList";
-import type { AccessStepProps } from "./AccessStep.types";
+import type { AccessStepProps } from "@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep.types";
 
 /**
  * How the server is reached: each address people open Valence on, offered from what this browser

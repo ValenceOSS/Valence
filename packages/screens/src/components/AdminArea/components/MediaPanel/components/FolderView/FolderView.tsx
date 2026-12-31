@@ -31,18 +31,21 @@ import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { LeaveOutDialog } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog";
 import type { LeaveOutTarget } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types";
 import { libraryLookOf } from "@ValenceScreens/components/AdminArea/libraryLookOf";
-import { libraryHolding } from "./libraryHolding";
-import { fileKindOf } from "./fileKindOf";
+import { libraryHolding } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/libraryHolding";
+import { fileKindOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/fileKindOf";
 import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { failureOfThrown } from "@ValenceScreens/admin/failureOf";
-import { FolderSize } from "./components/FolderSize/FolderSize";
+import { FolderSize } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FolderSize/FolderSize";
 import { UploadMediaDialog } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/UploadMediaDialog";
-import { NameEntryDialog } from "./components/NameEntryDialog/NameEntryDialog";
-import { MoveEntryDialog } from "./components/MoveEntryDialog/MoveEntryDialog";
-import { FileDetails } from "./components/FileDetails/FileDetails";
-import { trailInLibrary } from "./trailInLibrary";
+import { NameEntryDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/NameEntryDialog/NameEntryDialog";
+import { MoveEntryDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/MoveEntryDialog/MoveEntryDialog";
+import { FileDetails } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/FileDetails";
+import { trailInLibrary } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/trailInLibrary";
 import type { LibraryEntry } from "@ValenceContracts/schemas/LibraryFiles";
-import type { FolderColumn, FolderViewProps } from "./FolderView.types";
+import type {
+  FolderColumn,
+  FolderViewProps,
+} from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/FolderView.types";
 import { t } from "@ValenceI18n/t";
 
 const NO_COLUMNS: readonly FolderColumn[] = [];

@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { defaultLogView } from "./defaultLogView";
-import { logFacetsQueryFor, logHistogramQueryFor, logQueryFor } from "./logQueryFor";
+import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
+import {
+  logFacetsQueryFor,
+  logHistogramQueryFor,
+  logQueryFor,
+} from "@ValenceClient/admin/logQueryFor";
 
 const NOW = 100_000_000;
 

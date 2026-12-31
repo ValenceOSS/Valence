@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { pluginQueries } from "@ValenceClient/query/pluginQueries";
 import { PluginSurfaceView } from "@ValenceScreens/components/PluginSurfaceView/PluginSurfaceView";
-import type { PluginPanelsProps } from "./PluginPanels.types";
+import type { PluginPanelsProps } from "@ValenceScreens/components/PluginPanels/PluginPanels.types";
 
 /**
  * What the plugins that are on add beside a title, a programme, an album, an artist, a playlist or a

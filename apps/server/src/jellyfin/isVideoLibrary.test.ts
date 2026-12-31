@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isVideoLibrary } from "./isVideoLibrary";
+import { isVideoLibrary } from "@ValenceServer/jellyfin/isVideoLibrary";
 
 describe("isVideoLibrary", () => {
   it("shows films and programmes, and leaves out music and books", () => {

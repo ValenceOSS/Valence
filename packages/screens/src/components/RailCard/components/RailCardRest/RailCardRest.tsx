@@ -10,7 +10,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { RailCardPress } from "@ValenceScreens/components/RailCard/components/RailCardPress/RailCardPress";
 import { t } from "@ValenceI18n/t";
 import { useState } from "react";
-import type { RailCardRestProps } from "./RailCardRest.types";
+import type { RailCardRestProps } from "@ValenceScreens/components/RailCard/components/RailCardRest/RailCardRest.types";
 
 const MOST_MARKS = 3;
 

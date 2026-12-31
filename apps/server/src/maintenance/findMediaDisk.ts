@@ -1,5 +1,5 @@
-import type { DiskUse } from "./DiskUse";
-import { findMountFor } from "./findDisksUnderPressure";
+import type { DiskUse } from "@ValenceServer/maintenance/DiskUse";
+import { findMountFor } from "@ValenceServer/maintenance/findDisksUnderPressure";
 
 /**
  * Picks the one filesystem worth charting for the libraries: of the disks holding any of them, the

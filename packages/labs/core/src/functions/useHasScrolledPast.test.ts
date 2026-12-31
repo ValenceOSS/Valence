@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { useHasScrolledPast } from "./useHasScrolledPast";
+import { useHasScrolledPast } from "@ValenceLabs/core/functions/useHasScrolledPast";
 
 /**
  * Says how far something has been scrolled, which the page this runs in never works out itself.

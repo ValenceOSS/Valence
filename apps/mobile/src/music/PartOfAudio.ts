@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { AudioTile } from "./AudioTile";
+import type { AudioTile } from "@ValenceMobile/music/AudioTile";
 
 type PartOfAudio = {
   above: ReactNode;

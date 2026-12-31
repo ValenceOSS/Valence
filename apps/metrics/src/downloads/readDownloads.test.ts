@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { RELEASES_URL, readDownloads } from "./readDownloads";
+import { RELEASES_URL, readDownloads } from "@ValenceMetrics/downloads/readDownloads";
 
 const aRelease = (tag: string, publishedAt: string, counts: number[], over = {}) => ({
   tag_name: tag,

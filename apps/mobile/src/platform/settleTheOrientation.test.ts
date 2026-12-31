@@ -1,5 +1,5 @@
 import { lockAsync, OrientationLock } from "expo-screen-orientation";
-import { settleTheOrientation } from "./settleTheOrientation";
+import { settleTheOrientation } from "@ValenceMobile/platform/settleTheOrientation";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
 
 beforeEach(() => {

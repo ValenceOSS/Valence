@@ -1,5 +1,5 @@
 import { motion, useReducedMotionConfig } from "motion/react";
-import type { BubbleWordProps } from "./BubbleWord.types";
+import type { BubbleWordProps } from "@ValenceLanding/components/HomePage/components/HomeIntro/components/BubbleWord/BubbleWord.types";
 
 const STAGGER_SECONDS = 0.03;
 

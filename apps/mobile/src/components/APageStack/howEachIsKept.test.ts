@@ -1,4 +1,4 @@
-import { howEachIsKept } from "./howEachIsKept";
+import { howEachIsKept } from "@ValenceMobile/components/APageStack/howEachIsKept";
 
 const aPage = (key: string, isCard = false) => ({ key, page: null, isCard });
 

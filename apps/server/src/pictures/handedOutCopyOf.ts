@@ -1,6 +1,6 @@
-import { cleanPicture } from "./cleanPicture";
-import { cropPicture } from "./cropPicture";
-import type { PictureCrop } from "./PictureCrop";
+import { cleanPicture } from "@ValenceServer/pictures/cleanPicture";
+import { cropPicture } from "@ValenceServer/pictures/cropPicture";
+import type { PictureCrop } from "@ValenceServer/pictures/PictureCrop";
 
 /**
  * The copy of an upload that is handed out in its place: cut to its shape where it is shown in one,

@@ -21,7 +21,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { byMediaId } from "@ValenceClient/playback/watchProgress";
 import { resumeFor } from "@ValenceClient/playback/resumeFor";
 import { AHistoryCard } from "@ValenceMobile/components/TheAccount/components/TheHistory/components/AHistoryCard/AHistoryCard";
-import type { TheHistoryProps } from "./TheHistory.types";
+import type { TheHistoryProps } from "@ValenceMobile/components/TheAccount/components/TheHistory/TheHistory.types";
 import type { BookReading } from "@ValenceContracts/schemas/Book";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";

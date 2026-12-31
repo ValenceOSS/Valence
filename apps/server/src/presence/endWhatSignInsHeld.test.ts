@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { createMemoryPlaybackService } from "@ValenceServer/playback/createMemoryPlaybackService";
 import { createPresenceService } from "@ValenceServer/presence/PresenceService";
-import { endWhatSignInsHeld } from "./endWhatSignInsHeld";
+import { endWhatSignInsHeld } from "@ValenceServer/presence/endWhatSignInsHeld";
 
 /**
  * Somebody with the app open, signed in with the given sign-in.

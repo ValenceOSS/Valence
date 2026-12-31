@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { favouritesFirst } from "./favouritesFirst";
+import { favouritesFirst } from "@ValenceClient/live/favouritesFirst";
 import { aLiveChannel } from "@ValenceClient/testing/aLiveChannel";
 
 const aChannel = (name: string, isFavourite: boolean) =>

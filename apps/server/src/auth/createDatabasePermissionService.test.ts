@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { rolePermission, user, userPermissionOverride } from "#dialect/Schema";
-import { createDatabasePermissionService } from "./createDatabasePermissionService";
+import { createDatabasePermissionService } from "@ValenceServer/auth/createDatabasePermissionService";
 
 const STARTING_POSTGRES_MS = 60_000;
 

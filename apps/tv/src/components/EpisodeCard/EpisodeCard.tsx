@@ -6,7 +6,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { EpisodeCardProps } from "./EpisodeCard.types";
+import type { EpisodeCardProps } from "@ValenceTv/components/EpisodeCard/EpisodeCard.types";
 import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";

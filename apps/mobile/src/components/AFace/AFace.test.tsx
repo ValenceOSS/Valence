@@ -5,7 +5,7 @@ import { forgetPlatform, installPlatform } from "@ValenceClient/platform/install
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { StyleSheet } from "react-native";
 import { z } from "zod";
-import { AFace } from "./AFace";
+import { AFace } from "@ValenceMobile/components/AFace/AFace";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";

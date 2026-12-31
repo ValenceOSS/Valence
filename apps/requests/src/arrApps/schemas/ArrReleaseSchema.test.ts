@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ArrReleaseSchema } from "./ArrReleaseSchema";
+import { ArrReleaseSchema } from "@ValenceRequests/arrApps/schemas/ArrReleaseSchema";
 
 describe("ArrReleaseSchema", () => {
   it("reads a release as Radarr and Sonarr list one, filling in what they leave out", () => {

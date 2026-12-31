@@ -14,7 +14,7 @@ import { LifetimeChoice } from "@ValenceScreens/components/LifetimeChoice/Lifeti
 import { SetupLinkHandover } from "@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover";
 import { ImportReportView } from "@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView";
 import { PanelCard } from "@ValenceUI/PanelCard";
-import type { SetupLinksStepProps } from "./SetupLinksStep.types";
+import type { SetupLinksStepProps } from "@ValenceScreens/components/ImportWizard/components/SetupLinksStep/SetupLinksStep.types";
 
 /**
  * The end of bringing everything across: each person the import added, with the link they sign in

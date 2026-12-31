@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { PluginLogo } from "./PluginLogo";
+import { PluginLogo } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginLogo/PluginLogo";
 
 describe("PluginLogo", () => {
   it("draws a puzzle piece where it has none, or names one from elsewhere", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pathParts } from "./pathParts";
+import { pathParts } from "@ValenceServer/library/placement/pathParts";
 
 describe("pathParts", () => {
   it("splits a path into its folder, name and stem", () => {

@@ -4,13 +4,13 @@ import { useId } from "react";
 import { useRadioLook } from "@ValenceLabs/core/components/RadioGroup/useRadioLook";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import type { RadioProps } from "@ValenceLabs/core/components/RadioGroup/RadioGroup.types";
-import { radioCardStyles } from "./radioCardStyles";
-import { radioCheckStyles } from "./radioCheckStyles";
-import { radioDotStyles } from "./radioDotStyles";
-import { radioItemStyles } from "./radioItemStyles";
-import { radioPictureStyles } from "./radioPictureStyles";
-import { radioStyles } from "./radioStyles";
-import { radioSwatchStyles } from "./radioSwatchStyles";
+import { radioCardStyles } from "@ValenceLabs/core/components/Radio/radioCardStyles";
+import { radioCheckStyles } from "@ValenceLabs/core/components/Radio/radioCheckStyles";
+import { radioDotStyles } from "@ValenceLabs/core/components/Radio/radioDotStyles";
+import { radioItemStyles } from "@ValenceLabs/core/components/Radio/radioItemStyles";
+import { radioPictureStyles } from "@ValenceLabs/core/components/Radio/radioPictureStyles";
+import { radioStyles } from "@ValenceLabs/core/components/Radio/radioStyles";
+import { radioSwatchStyles } from "@ValenceLabs/core/components/Radio/radioSwatchStyles";
 
 /** One option of a RadioGroup, drawn in the group's look. */
 const Radio = ({ value, label, description, aside, picture, colour, disabled }: RadioProps) => {

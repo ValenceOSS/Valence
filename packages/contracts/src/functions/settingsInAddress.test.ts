@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { settingsInAddress } from "./settingsInAddress";
+import { settingsInAddress } from "@ValenceContracts/functions/settingsInAddress";
 
 describe("settingsInAddress", () => {
   it("reads the named settings from the query", () => {

@@ -1,6 +1,6 @@
 import { localDayOf } from "@ValenceCore/functions/localDayOf";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchReleaseCalendar } from "./fetchReleaseCalendar";
+import { fetchReleaseCalendar } from "@ValenceClient/calendar/fetchReleaseCalendar";
 
 afterEach(() => {
   vi.unstubAllGlobals();

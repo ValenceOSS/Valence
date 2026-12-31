@@ -1,8 +1,8 @@
 import type { ToneMappingCheck } from "@ValenceClient/playback/ToneMappingCheck";
-import { PICTURE_SHADER } from "./PICTURE_SHADER";
-import { TONE_MAPPING_PROBES } from "./TONE_MAPPING_PROBES";
-import { bytesOf } from "./hevc/bytesOf";
-import { prepareHdrDecoding } from "./prepareHdrDecoding";
+import { PICTURE_SHADER } from "@ValenceScreens/playback/engine/PICTURE_SHADER";
+import { TONE_MAPPING_PROBES } from "@ValenceScreens/playback/engine/TONE_MAPPING_PROBES";
+import { bytesOf } from "@ValenceScreens/playback/engine/hevc/bytesOf";
+import { prepareHdrDecoding } from "@ValenceScreens/playback/engine/prepareHdrDecoding";
 
 const TOLERANCE = 8;
 

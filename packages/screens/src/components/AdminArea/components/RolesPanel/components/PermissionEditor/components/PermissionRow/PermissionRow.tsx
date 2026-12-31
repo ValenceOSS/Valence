@@ -1,5 +1,5 @@
 import { Switch } from "@ValenceUI/Switch";
-import type { PermissionRowProps } from "./PermissionRow.types";
+import type { PermissionRowProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/PermissionEditor/components/PermissionRow/PermissionRow.types";
 
 /**
  * One permission a role can hold: what it is called, a sentence saying what it lets somebody do,

@@ -6,7 +6,7 @@ import { MENU } from "@ValenceUI/tokens/menu";
 import { MenuItemFace } from "@ValenceUI/MenuItemFace";
 import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
 import { usePortalContainer } from "@ValenceUI/usePortalContainer";
-import type { ContextMenuProps } from "./ContextMenu.types";
+import type { ContextMenuProps } from "@ValenceUI/ContextMenu.types";
 
 /**
  * The menu that opens where somebody right-clicks — or presses and holds on a touch screen — over

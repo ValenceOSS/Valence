@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react-native";
-import { useScanToOpen } from "./useScanToOpen";
+import { useScanToOpen } from "@ValenceTv/plugins/useScanToOpen";
 
 jest.mock("@ValenceTv/platform/theServersOrigin", () => ({
   onTheServer: (path: string) => `http://192.168.1.20:3000${path}`,

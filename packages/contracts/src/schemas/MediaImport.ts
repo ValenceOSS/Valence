@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { LibraryKindSchema } from "./Library";
-import { SetupLinkLifetimeSchema } from "./SetupLink";
+import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
+import { SetupLinkLifetimeSchema } from "@ValenceContracts/schemas/SetupLink";
 
 const MEDIA_IMPORT_KINDS = ["jellyfin", "emby", "plex"] as const;
 

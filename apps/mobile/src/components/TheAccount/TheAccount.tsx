@@ -71,7 +71,7 @@ import { AnAccountPanel } from "@ValenceMobile/components/TheAccount/components/
 import { useAccountPanelHead } from "@ValenceMobile/components/TheAccount/useAccountPanelHead";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
-import type { TheAccountProps } from "./TheAccount.types";
+import type { TheAccountProps } from "@ValenceMobile/components/TheAccount/TheAccount.types";
 import { t } from "@ValenceI18n/t";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";

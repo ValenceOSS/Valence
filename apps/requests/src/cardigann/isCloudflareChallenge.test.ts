@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCloudflareChallenge } from "./isCloudflareChallenge";
+import { isCloudflareChallenge } from "@ValenceRequests/cardigann/isCloudflareChallenge";
 
 describe("isCloudflareChallenge", () => {
   it("knows the browser check when it sees it", () => {

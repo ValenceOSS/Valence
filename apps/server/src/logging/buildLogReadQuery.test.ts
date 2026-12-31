@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createDatabase } from "#dialect/createDatabase";
 import { LogQuerySchema } from "@ValenceContracts/schemas/Log";
-import { buildLogReadQuery } from "./buildLogReadQuery";
+import { buildLogReadQuery } from "@ValenceServer/logging/buildLogReadQuery";
 import type { LogQuery } from "@ValenceContracts/schemas/Log";
 
 const NOWHERE = "postgres://nobody@localhost:1/none";

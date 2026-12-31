@@ -1,5 +1,5 @@
-import { isDrawnAlike } from "./isDrawnAlike";
-import type { AHomeShelfProps } from "./AHomeShelf.types";
+import { isDrawnAlike } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/isDrawnAlike";
+import type { AHomeShelfProps } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf.types";
 import type { Rail } from "@ValenceClient/library/groupIntoRails";
 
 const rail: Rail = { id: "recent", title: "Recently added", items: [] };

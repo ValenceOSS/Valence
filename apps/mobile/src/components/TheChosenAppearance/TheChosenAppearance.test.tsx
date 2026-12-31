@@ -1,7 +1,7 @@
 import { Appearance } from "react-native";
 import { render } from "@testing-library/react-native";
 import { chooseTheme } from "@ValenceClient/shell/theme";
-import { TheChosenAppearance } from "./TheChosenAppearance";
+import { TheChosenAppearance } from "@ValenceMobile/components/TheChosenAppearance/TheChosenAppearance";
 
 afterEach(() => {
   jest.restoreAllMocks();

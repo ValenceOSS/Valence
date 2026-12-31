@@ -4,7 +4,7 @@ import { reduced } from "@ValenceLabs/core/animations/reduced";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { EditableListContext } from "@ValenceLabs/core/components/EditableList/EditableListContext";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { EditableListRowProps } from "./EditableListRow.types";
+import type { EditableListRowProps } from "@ValenceLabs/core/components/EditableListRow/EditableListRow.types";
 
 const FOLDS_MS = 220;
 

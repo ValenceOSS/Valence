@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { artworkAddresses } from "@ValenceClient/library/artworkAddresses";
-import { fetchPluginHomeRows } from "./fetchPluginHomeRows";
+import { fetchPluginHomeRows } from "@ValenceClient/plugins/fetchPluginHomeRows";
 
 const fetchMock = vi.fn();
 

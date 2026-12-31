@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTemplateProblem } from "./describeTemplateProblem";
+import { describeTemplateProblem } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/CustomMessageCard/describeTemplateProblem";
 
 describe("describeTemplateProblem", () => {
   it("says where JSON that cannot be read goes wrong, where that is known", () => {

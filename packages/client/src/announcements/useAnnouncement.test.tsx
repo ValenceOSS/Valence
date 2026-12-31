@@ -3,10 +3,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { fetchAnnouncement } from "./fetchAnnouncement";
-import { useAnnouncement } from "./useAnnouncement";
+import { fetchAnnouncement } from "@ValenceClient/announcements/fetchAnnouncement";
+import { useAnnouncement } from "@ValenceClient/announcements/useAnnouncement";
 
-vi.mock("./fetchAnnouncement", () => ({ fetchAnnouncement: vi.fn() }));
+vi.mock("@ValenceClient/announcements/fetchAnnouncement", () => ({ fetchAnnouncement: vi.fn() }));
 
 const announcement = {
   id: "a",

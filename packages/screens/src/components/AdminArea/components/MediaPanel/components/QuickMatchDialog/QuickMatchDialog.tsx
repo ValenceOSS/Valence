@@ -9,8 +9,11 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { bestMatchOf } from "@ValenceClient/admin/bestMatchOf";
 import { fetchTitleCandidates } from "@ValenceClient/admin/fetchTitleCandidates";
 import { correctMatch } from "@ValenceClient/library/fetchLibrary";
-import { MatchReview } from "./components/MatchReview/MatchReview";
-import type { QuickMatchDialogProps, QuickMatchTitle } from "./QuickMatchDialog.types";
+import { MatchReview } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/components/MatchReview/MatchReview";
+import type {
+  QuickMatchDialogProps,
+  QuickMatchTitle,
+} from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/QuickMatchDialog/QuickMatchDialog.types";
 import { t } from "@ValenceI18n/t";
 
 type Outcome = { kind: "looking" } | { kind: "matched"; to: string } | { kind: "left" };

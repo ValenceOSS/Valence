@@ -7,7 +7,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 import { ComingUpSchema } from "@ValenceContracts/schemas/Show";
-import { AHomeShelf } from "./AHomeShelf";
+import { AHomeShelf } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf";
 
 const LIBRARY = "3fa85f64-5717-4562-b3fc-2c963f66afa7";
 

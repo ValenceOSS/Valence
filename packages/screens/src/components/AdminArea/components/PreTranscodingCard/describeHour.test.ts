@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeHour } from "./describeHour";
+import { describeHour } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/describeHour";
 
 describe("describeHour", () => {
   it("shows an hour on a twenty-four hour clock", () => {

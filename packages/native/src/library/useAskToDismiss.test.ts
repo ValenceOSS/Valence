@@ -6,7 +6,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { dismissInPlace } from "@ValenceClient/library/dismissInPlace";
 import { useServerHas } from "@ValenceClient/about/useServerHas";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
-import { useAskToDismiss } from "./useAskToDismiss";
+import { useAskToDismiss } from "@ValenceNative/library/useAskToDismiss";
 
 jest.mock("@ValenceClient/library/dismissInPlace", () => ({ dismissInPlace: jest.fn() }));
 jest.mock("@ValenceClient/about/useServerHas", () => ({ useServerHas: jest.fn() }));

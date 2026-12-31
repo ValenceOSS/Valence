@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { RequestFailed } from "./RequestFailed";
-import { whySearchFailed } from "./whySearchFailed";
+import { RequestFailed } from "@ValenceClient/query/RequestFailed";
+import { whySearchFailed } from "@ValenceClient/query/whySearchFailed";
 
 describe("whySearchFailed", () => {
   it("says what the server said", () => {

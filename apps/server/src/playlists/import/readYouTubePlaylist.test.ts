@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aWebThatAnswers } from "@ValenceServer/testing/aWebThatAnswers";
-import { readYouTubePlaylist } from "./readYouTubePlaylist";
+import { readYouTubePlaylist } from "@ValenceServer/playlists/import/readYouTubePlaylist";
 
 const LINK = "https://music.youtube.com/playlist?list=PLabc123";
 

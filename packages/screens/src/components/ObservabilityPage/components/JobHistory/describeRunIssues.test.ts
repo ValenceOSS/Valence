@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { describeRunIssues } from "./describeRunIssues";
+import { describeRunIssues } from "@ValenceScreens/components/ObservabilityPage/components/JobHistory/describeRunIssues";
 import type { JobRunIssue } from "@ValenceContracts/schemas/JobRun";
 
 const issue = (path: string, reason: string): JobRunIssue => ({

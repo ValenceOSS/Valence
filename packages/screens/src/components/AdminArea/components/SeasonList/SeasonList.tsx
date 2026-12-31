@@ -14,7 +14,7 @@ import { SearchButtons } from "@ValenceScreens/components/AdminArea/components/T
 import { EpisodeTable } from "@ValenceScreens/components/AdminArea/components/EpisodeTable/EpisodeTable";
 import type { TitleEpisode, TitleSeason } from "@ValenceClient/requests/seasonsOfTitle";
 import type { TitlePart } from "@ValenceClient/requests/TitlePart.types";
-import type { SeasonListProps } from "./SeasonList.types";
+import type { SeasonListProps } from "@ValenceScreens/components/AdminArea/components/SeasonList/SeasonList.types";
 import { t } from "@ValenceI18n/t";
 
 const EPISODES_SPACED_OUT = 60;

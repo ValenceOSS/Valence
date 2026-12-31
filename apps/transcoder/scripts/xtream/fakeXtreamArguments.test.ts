@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fakeXtreamArguments } from "./fakeXtreamArguments";
+import { fakeXtreamArguments } from "@ValenceTranscoder/xtream/fakeXtreamArguments";
 
 describe("fakeXtreamArguments", () => {
   it("serves a small, active, two-stream account unless told otherwise", () => {

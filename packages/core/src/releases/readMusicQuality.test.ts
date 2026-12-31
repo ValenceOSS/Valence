@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readMusicQuality } from "./readMusicQuality";
+import { readMusicQuality } from "@ValenceCore/releases/readMusicQuality";
 
 describe("readMusicQuality", () => {
   it.each([

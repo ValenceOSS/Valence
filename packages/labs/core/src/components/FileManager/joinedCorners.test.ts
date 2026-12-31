@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { joinedCorners } from "./joinedCorners";
+import { joinedCorners } from "@ValenceLabs/core/components/FileManager/joinedCorners";
 
 const entries = ["a", "b", "c", "d"].map((id) => ({ id, name: id, kind: "file" as const }));
 const picked = (ids: string[]) => (entry: { id: string }) => ({ pressed: ids.includes(entry.id) });

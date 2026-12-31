@@ -3,7 +3,7 @@ import { Platform } from "react-native";
 import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { t } from "@ValenceI18n/t";
-import { ATimeRow } from "./ATimeRow";
+import { ATimeRow } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/ATimeRow/ATimeRow";
 
 const STARTS = t("screens.householdProfiles.bedtimeStarts");
 

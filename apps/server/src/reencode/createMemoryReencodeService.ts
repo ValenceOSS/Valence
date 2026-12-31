@@ -5,8 +5,8 @@ import {
   REENCODES_STILL_TO_BE_WRITTEN,
   REENCODES_UNDER_WAY,
 } from "@ValenceContracts/schemas/Reencode";
-import { refuseReencode } from "./refuseReencode";
-import type { ReencodeService } from "./ReencodeService";
+import { refuseReencode } from "@ValenceServer/reencode/refuseReencode";
+import type { ReencodeService } from "@ValenceServer/reencode/ReencodeService";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type { Reencode, ReencodeSettings } from "@ValenceContracts/schemas/Reencode";
 import type { Rendition } from "@ValenceContracts/schemas/Rendition";

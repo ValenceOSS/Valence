@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readServerBrand } from "./readServerBrand";
+import { readServerBrand } from "@ValenceClient/session/readServerBrand";
 
 const answering = (body: object) => () => Promise.resolve(new Response(JSON.stringify(body)));
 

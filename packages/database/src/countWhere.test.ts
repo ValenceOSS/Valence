@@ -2,7 +2,7 @@ import { gt } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
 import { PLAYGROUND } from "#dialect/PLAYGROUND";
 import { aPlayground } from "#dialect/aPlayground";
-import { countWhere } from "./countWhere";
+import { countWhere } from "@ValenceDatabase/countWhere";
 import type { AnyDatabase } from "#dialect/AnyDatabase";
 
 let db: AnyDatabase;

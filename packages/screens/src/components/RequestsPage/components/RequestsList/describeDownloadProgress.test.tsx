@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { describeDownloadProgress } from "./describeDownloadProgress";
+import { describeDownloadProgress } from "@ValenceScreens/components/RequestsPage/components/RequestsList/describeDownloadProgress";
 
 const GOING = {
   downloadId: "3f2504e0-4f89-41d3-9a0c-0305e82c3301",

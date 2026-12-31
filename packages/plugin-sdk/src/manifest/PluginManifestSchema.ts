@@ -1,9 +1,9 @@
 import { z } from "zod";
-import { EVENT_PERMISSIONS } from "./EVENT_PERMISSIONS";
-import { mayHearEvent } from "./mayHearEvent";
-import { ContributionsSchema } from "./ContributionsSchema";
-import { HttpsUrlSchema } from "./HttpsUrlSchema";
-import { PermissionSchema } from "./PermissionSchema";
+import { EVENT_PERMISSIONS } from "@ValenceSDK/manifest/EVENT_PERMISSIONS";
+import { mayHearEvent } from "@ValenceSDK/manifest/mayHearEvent";
+import { ContributionsSchema } from "@ValenceSDK/manifest/ContributionsSchema";
+import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
+import { PermissionSchema } from "@ValenceSDK/manifest/PermissionSchema";
 
 const TOPICS_FROM_1_4 = new Set([
   "playback.paused",

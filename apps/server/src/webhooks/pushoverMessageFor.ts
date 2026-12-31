@@ -1,10 +1,10 @@
-import { pushoverMarkup } from "./pushoverMarkup";
-import { noticeBodyOf } from "./noticeBodyOf";
+import { pushoverMarkup } from "@ValenceServer/webhooks/pushoverMarkup";
+import { noticeBodyOf } from "@ValenceServer/webhooks/noticeBodyOf";
 import { escapeHtml } from "@ValenceServer/text/escapeHtml";
-import { clipText } from "./clipText";
-import { fitEscaped } from "./fitEscaped";
-import type { PosterAttachment } from "./fetchPosterAttachment";
-import type { WebhookNotice } from "./webhookNoticeFor";
+import { clipText } from "@ValenceServer/webhooks/clipText";
+import { fitEscaped } from "@ValenceServer/webhooks/fitEscaped";
+import type { PosterAttachment } from "@ValenceServer/webhooks/fetchPosterAttachment";
+import type { WebhookNotice } from "@ValenceServer/webhooks/webhookNoticeFor";
 
 const MESSAGE_LIMIT = 1024;
 

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
-import { WallField } from "./components/WallField/WallField";
-import type { PosterWallProps } from "./PosterWall.types";
+import { WallField } from "@ValenceScreens/components/PosterWall/components/WallField/WallField";
+import type { PosterWallProps } from "@ValenceScreens/components/PosterWall/PosterWall.types";
 
 /**
  * Everything there is to watch on one screen, as a wall of posters that fades in over the page and

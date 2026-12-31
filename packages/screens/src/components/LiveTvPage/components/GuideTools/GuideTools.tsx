@@ -13,7 +13,7 @@ import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 import { LIVE_SHOWING } from "@ValenceClient/live/LIVE_SHOWING";
 import { t } from "@ValenceI18n/t";
-import type { GuideToolsProps } from "./GuideTools.types";
+import type { GuideToolsProps } from "@ValenceScreens/components/LiveTvPage/components/GuideTools/GuideTools.types";
 
 const { all: ALL, favourites: FAVOURITES, onAir: ON_AIR } = LIVE_SHOWING;
 

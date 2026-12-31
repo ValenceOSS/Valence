@@ -1,9 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { readBuiltOn } from "./readBuiltOn";
-import { readComponentDocs } from "./readComponentDocs";
-import type { UiComponentDoc } from "./uiCatalogue.types";
+import { readBuiltOn } from "@ValenceLanding/uiCatalogue/readBuiltOn";
+import { readComponentDocs } from "@ValenceLanding/uiCatalogue/readComponentDocs";
+import type { UiComponentDoc } from "@ValenceLanding/uiCatalogue/uiCatalogue.types";
 
 const PathsSchema = z.object({
   compilerOptions: z.object({ paths: z.record(z.string(), z.array(z.string())) }),

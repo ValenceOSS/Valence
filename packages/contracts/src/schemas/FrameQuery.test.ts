@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FrameQuerySchema } from "./FrameQuery";
+import { FrameQuerySchema } from "@ValenceContracts/schemas/FrameQuery";
 
 describe("FrameQuerySchema", () => {
   it("reads where a picture sits from an upload’s address", () => {

@@ -13,7 +13,7 @@ import { DeviceLabel } from "@ValenceScreens/components/DeviceLabel/DeviceLabel"
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { t } from "@ValenceI18n/t";
 import { tidyTheCode } from "@ValenceCore/functions/tidyTheCode";
-import type { DeviceApprovalProps } from "./DeviceApproval.types";
+import type { DeviceApprovalProps } from "@ValenceScreens/components/DeviceApproval/DeviceApproval.types";
 
 type Standing = "asking" | "reading" | "unknown" | "allowed" | "refused" | "wrong";
 

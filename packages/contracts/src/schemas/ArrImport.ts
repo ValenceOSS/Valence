@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { FulfilmentSchema, ProwlarrImportSchema } from "./ArrApp";
-import { DownloadClientKindSchema } from "./DownloadClient";
-import { LibraryKindSchema } from "./Library";
-import { MusicBrainzIdSchema } from "./MediaRequest";
-import { ProfileKindSchema } from "./QualityProfile";
+import { FulfilmentSchema, ProwlarrImportSchema } from "@ValenceContracts/schemas/ArrApp";
+import { DownloadClientKindSchema } from "@ValenceContracts/schemas/DownloadClient";
+import { LibraryKindSchema } from "@ValenceContracts/schemas/Library";
+import { MusicBrainzIdSchema } from "@ValenceContracts/schemas/MediaRequest";
+import { ProfileKindSchema } from "@ValenceContracts/schemas/QualityProfile";
 
 const ARR_IMPORT_SOURCE_KINDS = [
   "radarr",

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { DrawnWhenNearProps } from "./DrawnWhenNear.types";
+import type { DrawnWhenNearProps } from "@ValenceLabs/core/components/DrawnWhenNear/DrawnWhenNear.types";
 
 const NEAR = "300% 0px";
 

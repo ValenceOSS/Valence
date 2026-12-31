@@ -1,5 +1,5 @@
 import { placedPicture } from "@ValenceCore/pictures/placedPicture";
-import { framedPlacement } from "./framedPlacement";
+import { framedPlacement } from "@ValenceMobile/pictures/framedPlacement";
 
 const PICTURE = { width: 1600, height: 900 };
 

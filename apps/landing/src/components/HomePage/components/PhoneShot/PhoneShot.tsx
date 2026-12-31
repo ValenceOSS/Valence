@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { PhoneShotProps } from "./PhoneShot.types";
+import type { PhoneShotProps } from "@ValenceLanding/components/HomePage/components/PhoneShot/PhoneShot.types";
 
 const FRAME = "/devices/iphone-silver.png";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { carrySettings } from "./carrySettings";
+import { carrySettings } from "@ValenceServer/plugins/service/carrySettings";
 
 const manifestWith = (settings: { id: string; kind: "text" | "secret" | "toggle" }[]) =>
   PluginManifestSchema.parse({

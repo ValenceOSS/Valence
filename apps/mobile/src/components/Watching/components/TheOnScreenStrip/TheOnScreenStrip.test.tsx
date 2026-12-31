@@ -1,7 +1,7 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { aPersonOnScreen } from "@ValenceClient/testing/aPersonOnScreen";
 import { aSongOnScreen } from "@ValenceClient/testing/aSongOnScreen";
-import { TheOnScreenStrip } from "./TheOnScreenStrip";
+import { TheOnScreenStrip } from "@ValenceMobile/components/Watching/components/TheOnScreenStrip/TheOnScreenStrip";
 
 const FILM = { people: [aPersonOnScreen(7)], songs: [aSongOnScreen()] };
 

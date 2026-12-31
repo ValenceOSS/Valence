@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { profileColourOf } from "@ValenceCore/functions/profileColourOf";
-import { colourOfAFace } from "./colourOfAFace";
+import { colourOfAFace } from "@ValenceServer/pictures/colourOfAFace";
 
 const ACROSS = 32;
 

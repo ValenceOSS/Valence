@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import type { ImportedList, ImportedSong } from "./ImportedSong";
+import type { ImportedList, ImportedSong } from "@ValenceServer/playlists/import/ImportedSong";
 
 const PAGES_READ = 40;
 

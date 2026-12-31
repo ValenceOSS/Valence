@@ -1,7 +1,7 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { describeDownloadHold } from "@ValenceClient/requests/describeDownloadHold";
 import { describeDownloadProgress } from "@ValenceScreens/components/RequestsPage/components/RequestsList/describeDownloadProgress";
-import type { DownloadProgressReadoutProps } from "./DownloadProgressReadout.types";
+import type { DownloadProgressReadoutProps } from "@ValenceScreens/components/DownloadProgressReadout/DownloadProgressReadout.types";
 
 /**
  * How far a download has got, for whoever is waiting on it: the percentage, whether it is paused,

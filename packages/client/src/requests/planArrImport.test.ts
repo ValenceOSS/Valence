@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { planArrImport } from "./planArrImport";
+import { planArrImport } from "@ValenceClient/requests/planArrImport";
 
 const A_PLAN = {
   sources: [],

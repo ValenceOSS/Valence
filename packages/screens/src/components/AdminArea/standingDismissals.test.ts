@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { standingDismissals } from "./standingDismissals";
+import { standingDismissals } from "@ValenceScreens/components/AdminArea/standingDismissals";
 
 describe("standingDismissals", () => {
   it("keeps the dismissals of concerns that still stand, and forgets the rest", () => {

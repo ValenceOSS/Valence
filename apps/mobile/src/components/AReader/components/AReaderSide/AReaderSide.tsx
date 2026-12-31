@@ -16,7 +16,7 @@ import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircl
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AReaderSideProps } from "./AReaderSide.types";
+import type { AReaderSideProps } from "@ValenceMobile/components/AReader/components/AReaderSide/AReaderSide.types";
 import { t } from "@ValenceI18n/t";
 
 const TITLE_THICK = 20;

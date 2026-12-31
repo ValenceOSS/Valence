@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react-native";
 import { holdAWindowOf } from "@ValenceMobile/testing/holdAWindowOf";
-import { useNarrowSide } from "./useNarrowSide";
+import { useNarrowSide } from "@ValenceMobile/components/Screen/useNarrowSide";
 
 afterEach(() => {
   jest.restoreAllMocks();

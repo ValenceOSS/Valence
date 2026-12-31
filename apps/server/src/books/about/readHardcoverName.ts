@@ -1,7 +1,7 @@
 /* oxlint-disable valence/no-hard-coded-strings -- Hardcover's own query language, read by Hardcover rather than by people */
 import { z } from "zod";
 import { askHardcover } from "@ValenceServer/books/discover/askHardcover";
-import type { NamedBook } from "./createBookIdResolver";
+import type { NamedBook } from "@ValenceServer/books/about/createBookIdResolver";
 
 const NameSchema = z.object({
   data: z.object({

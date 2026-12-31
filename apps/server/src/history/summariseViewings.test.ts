@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { summariseViewings } from "./summariseViewings";
+import { summariseViewings } from "@ValenceServer/history/summariseViewings";
 
 const aViewing = (
   seconds: number,

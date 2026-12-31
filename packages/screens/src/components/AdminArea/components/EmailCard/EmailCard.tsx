@@ -24,7 +24,7 @@ import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCar
 import { PanelCard } from "@ValenceUI/PanelCard";
 import { useTicking } from "@ValenceScreens/clock/useTicking";
 import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
-import { RecentEmails } from "./components/RecentEmails/RecentEmails";
+import { RecentEmails } from "@ValenceScreens/components/AdminArea/components/EmailCard/components/RecentEmails/RecentEmails";
 import type { EmailSetup, EmailSetupChange } from "@ValenceContracts/schemas/EmailSetup";
 
 type Draft = Omit<EmailSetupChange, "password"> & { password: string };

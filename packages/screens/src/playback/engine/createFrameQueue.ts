@@ -1,5 +1,5 @@
 import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
-import { faultOf } from "./faultOf";
+import { faultOf } from "@ValenceScreens/playback/engine/faultOf";
 
 const HELD_AHEAD = 4;
 

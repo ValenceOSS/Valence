@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aManifest } from "@ValenceSDK/testing/aManifest";
-import { PluginPackageSchema } from "./PluginPackageSchema";
+import { PluginPackageSchema } from "@ValenceSDK/package/PluginPackageSchema";
 
 describe("PluginPackageSchema", () => {
   it("refuses code without an entry, and an entry without code", () => {

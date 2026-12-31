@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createLiveRelay } from "./createLiveRelay";
+import { createLiveRelay } from "@ValenceServer/live/createLiveRelay";
 
 const ASKING = { userAgent: null, referrer: null };
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMyAsk } from "./isMyAsk";
+import { isMyAsk } from "@ValenceContracts/functions/isMyAsk";
 
 const KID = { profileId: "p-kid", name: "Kid" };
 

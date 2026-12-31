@@ -49,8 +49,8 @@ import { TwoFactorChallenge } from "@ValenceScreens/components/TwoFactorChalleng
 import { isPasskeySupported } from "@ValenceScreens/passkeys/isPasskeySupported";
 import { authenticateWithPasskey, signInWithUsernameOrEmail } from "@ValenceClient/session/auth";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { PasskeyFirst } from "./components/PasskeyFirst/PasskeyFirst";
-import type { ProfileGateProps } from "./ProfileGate.types";
+import { PasskeyFirst } from "@ValenceScreens/components/ProfileGate/components/PasskeyFirst/PasskeyFirst";
+import type { ProfileGateProps } from "@ValenceScreens/components/ProfileGate/ProfileGate.types";
 import { useIsDemoServer } from "@ValenceClient/about/useIsDemoServer";
 import { useCanResetPassword } from "@ValenceClient/about/useCanResetPassword";
 import { t } from "@ValenceI18n/t";

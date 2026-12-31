@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { RoundArtCardProps } from "./RoundArtCard.types";
+import type { RoundArtCardProps } from "@ValenceLabs/core/components/RoundArtCard/RoundArtCard.types";
 
 /**
  * A title as a large round picture with its own logo across the lower part, the way a children's

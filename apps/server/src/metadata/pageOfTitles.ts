@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { readJson } from "@ValenceCore/functions/readJson";
-import { titlesAsked } from "./titlesAsked";
-import { valueOfSort } from "./valueOfSort";
-import { compareSorted } from "./compareSorted";
-import type { ListedTitle } from "./listedTitlesOf";
+import { titlesAsked } from "@ValenceServer/metadata/titlesAsked";
+import { valueOfSort } from "@ValenceServer/metadata/valueOfSort";
+import { compareSorted } from "@ValenceServer/metadata/compareSorted";
+import type { ListedTitle } from "@ValenceServer/metadata/listedTitlesOf";
 import type { TitleListQuery, TitlePage } from "@ValenceContracts/schemas/TitleList";
 
 const CursorSchema = z.tuple([z.union([z.string(), z.number()]), z.string()]);

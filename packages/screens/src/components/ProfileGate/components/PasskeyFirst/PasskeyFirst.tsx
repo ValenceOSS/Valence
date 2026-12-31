@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Key as KeyIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { WayInBackground } from "@ValenceScreens/components/WayInBackground/WayInBackground";
-import type { PasskeyFirstProps } from "./PasskeyFirst.types";
+import type { PasskeyFirstProps } from "@ValenceScreens/components/ProfileGate/components/PasskeyFirst/PasskeyFirst.types";
 import { t } from "@ValenceI18n/t";
 
 /**

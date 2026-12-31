@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react-native";
 import { t } from "@ValenceI18n/t";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { AProfileRow } from "./AProfileRow";
+import { AProfileRow } from "@ValenceMobile/components/TheAccount/components/TheProfiles/components/AProfileRow/AProfileRow";
 
 const SAM = aProfile({
   id: "00000000-0000-4000-8000-000000000003",

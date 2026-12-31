@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { anAdminOverview } from "@ValenceScreens/testing/anAdminOverview";
 import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
-import { SignInCard } from "./SignInCard";
+import { SignInCard } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/SignInCard/SignInCard";
 
 const saved = vi.hoisted(() => ({
   saveShowsProfilesBeforeSignIn: vi.fn(() => Promise.resolve(true)),

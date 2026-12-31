@@ -4,12 +4,12 @@ import {
   groupBySeason,
   groupForCredits,
   mergeDetected,
-} from "./detectLibrarySegments";
-import { createMemorySegmentService } from "./createMemorySegmentService";
-import { createChapterSegmentProvider } from "./createChapterSegmentProvider";
-import type { GroupedCandidate } from "./detectLibrarySegments";
-import type { HeldSegment } from "./HeldSegment";
-import type { SegmentCandidate, SegmentProvider } from "./SegmentProvider";
+} from "@ValenceServer/segments/detectLibrarySegments";
+import { createMemorySegmentService } from "@ValenceServer/segments/createMemorySegmentService";
+import { createChapterSegmentProvider } from "@ValenceServer/segments/createChapterSegmentProvider";
+import type { GroupedCandidate } from "@ValenceServer/segments/detectLibrarySegments";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
+import type { SegmentCandidate, SegmentProvider } from "@ValenceServer/segments/SegmentProvider";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 

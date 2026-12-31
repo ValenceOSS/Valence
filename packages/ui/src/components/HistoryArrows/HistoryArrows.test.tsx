@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { HistoryArrows } from "./HistoryArrows";
+import { HistoryArrows } from "@ValenceUI/HistoryArrows";
 
 const draw = (overrides: Partial<Parameters<typeof HistoryArrows>[0]> = {}) => {
   const props = {

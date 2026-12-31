@@ -1,4 +1,4 @@
-import type { PreviewAudio } from "./PreviewAudio";
+import type { PreviewAudio } from "@ValenceClient/music/PreviewAudio";
 
 type PreviewState = {
   src: string | null;

@@ -1,5 +1,5 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import type { SeeAllButtonProps } from "./SeeAllButton.types";
+import type { SeeAllButtonProps } from "@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton.types";
 import { t } from "@ValenceI18n/t";
 
 /**

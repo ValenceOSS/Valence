@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MUSIC_HOME_SECTIONS } from "@ValenceContracts/schemas/MusicPreferences";
-import { arrangeMusicHome } from "./arrangeMusicHome";
+import { arrangeMusicHome } from "@ValenceClient/music/arrangeMusicHome";
 
 describe("arrangeMusicHome", () => {
   it("lays out every section in the usual order where nothing was chosen", () => {

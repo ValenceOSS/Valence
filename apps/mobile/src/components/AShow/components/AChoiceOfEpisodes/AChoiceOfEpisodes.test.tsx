@@ -1,6 +1,6 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
-import { AChoiceOfEpisodes } from "./AChoiceOfEpisodes";
+import { AChoiceOfEpisodes } from "@ValenceMobile/components/AShow/components/AChoiceOfEpisodes/AChoiceOfEpisodes";
 
 const anEpisode = (n: number) =>
   MediaSummarySchema.parse({

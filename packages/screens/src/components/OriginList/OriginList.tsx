@@ -9,7 +9,7 @@ import { Tooltip } from "@ValenceUI/Tooltip";
 import { revealTransition } from "@ValenceUI/animations/reveal";
 import { readOrigin } from "@ValenceCore/network/readOrigin";
 import { t } from "@ValenceI18n/t";
-import type { OriginListProps } from "./OriginList.types";
+import type { OriginListProps } from "@ValenceScreens/components/OriginList/OriginList.types";
 
 /**
  * The addresses Valence accepts sign-ins from, each removable, with the ones worth adding offered as

@@ -2,9 +2,9 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { CatalogueStep } from "./CatalogueStep";
+import { CatalogueStep } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep";
 import type * as FetchAdmin from "@ValenceClient/admin/fetchAdmin";
-import type { CatalogueStepProps } from "./CatalogueStep.types";
+import type { CatalogueStepProps } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep.types";
 
 const fetchAdminOverview = vi.hoisted(() =>
   vi.fn(() => Promise.resolve({ settings: { hasCatalogueKey: false } })),

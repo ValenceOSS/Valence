@@ -1,5 +1,5 @@
 import type { JobHandler } from "@ValenceServer/jobs/createJobQueue";
-import type { LogScope } from "./createLogScope";
+import type { LogScope } from "@ValenceServer/logging/createLogScope";
 
 /**
  * Wraps every job handler so that whatever it logs says which job it was.

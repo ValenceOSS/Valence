@@ -2,17 +2,17 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { SetupWizard } from "./SetupWizard";
+import { SetupWizard } from "@ValenceScreens/components/SetupWizard/SetupWizard";
 import type * as Auth from "@ValenceClient/session/auth";
 import type { Answer } from "@ValenceClient/admin/sendToServer";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { SetupRequest, SetupResult, SetupStatus } from "@ValenceContracts/schemas/Setup";
-import type { AddLibrariesStepProps } from "./components/AddLibrariesStep/AddLibrariesStep.types";
-import type { CatalogueStepProps } from "./components/CatalogueStep/CatalogueStep.types";
-import type { HouseholdStepProps } from "./components/HouseholdStep/HouseholdStep.types";
-import type { ImportFromStepProps } from "./components/ImportFromStep/ImportFromStep.types";
-import type { ProfileStepProps } from "./components/ProfileStep/ProfileStep.types";
-import type { SetupWizardProps } from "./SetupWizard.types";
+import type { AddLibrariesStepProps } from "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep.types";
+import type { CatalogueStepProps } from "@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep.types";
+import type { HouseholdStepProps } from "@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep.types";
+import type { ImportFromStepProps } from "@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep.types";
+import type { ProfileStepProps } from "@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep.types";
+import type { SetupWizardProps } from "@ValenceScreens/components/SetupWizard/SetupWizard.types";
 
 const status: SetupStatus = {
   isComplete: false,
@@ -65,7 +65,7 @@ vi.mock("@ValenceClient/session/auth", async (importOriginal) => ({
   signInWithUsernameOrEmail,
 }));
 
-vi.mock("./components/ProfileStep/ProfileStep", () => ({
+vi.mock("@ValenceScreens/components/SetupWizard/components/ProfileStep/ProfileStep", () => ({
   ProfileStep: ({ onContinue }: ProfileStepProps) => (
     <section aria-label="Profile step">
       <button type="button" onClick={onContinue}>
@@ -75,7 +75,7 @@ vi.mock("./components/ProfileStep/ProfileStep", () => ({
   ),
 }));
 
-vi.mock("./components/HouseholdStep/HouseholdStep", () => ({
+vi.mock("@ValenceScreens/components/SetupWizard/components/HouseholdStep/HouseholdStep", () => ({
   HouseholdStep: ({ onBack, onContinue }: HouseholdStepProps) => (
     <section aria-label="Household step">
       <button type="button" onClick={onBack}>
@@ -93,7 +93,7 @@ vi.mock("./components/HouseholdStep/HouseholdStep", () => ({
   ),
 }));
 
-vi.mock("./components/CatalogueStep/CatalogueStep", () => ({
+vi.mock("@ValenceScreens/components/SetupWizard/components/CatalogueStep/CatalogueStep", () => ({
   CatalogueStep: ({ onBack, onSaved, onSkip }: CatalogueStepProps) => (
     <section aria-label="Catalogue step">
       <button type="button" onClick={onBack}>
@@ -109,54 +109,57 @@ vi.mock("./components/CatalogueStep/CatalogueStep", () => ({
   ),
 }));
 
-vi.mock("./components/AddLibrariesStep/AddLibrariesStep", () => ({
-  AddLibrariesStep: ({
-    libraries,
-    scans,
-    onRead,
-    onAdded,
-    onBack,
-    onContinue,
-  }: AddLibrariesStepProps) => (
-    <section aria-label="Libraries step">
-      <span>
-        {`${(libraries?.length ?? -1).toString()} held, ${scans.size.toString()} followed`}
-      </span>
-      <button
-        type="button"
-        onClick={() => {
-          onRead([]);
-        }}
-      >
-        Read none
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          onAdded(LIBRARY, "job-1");
-        }}
-      >
-        Add one being read
-      </button>
-      <button
-        type="button"
-        onClick={() => {
-          onAdded({ ...LIBRARY, id: "00000000-0000-4000-8000-000000000002" }, null);
-        }}
-      >
-        Add one not being read
-      </button>
-      <button type="button" onClick={onBack}>
-        Libraries back
-      </button>
-      <button type="button" onClick={onContinue}>
-        Libraries done
-      </button>
-    </section>
-  ),
-}));
+vi.mock(
+  "@ValenceScreens/components/SetupWizard/components/AddLibrariesStep/AddLibrariesStep",
+  () => ({
+    AddLibrariesStep: ({
+      libraries,
+      scans,
+      onRead,
+      onAdded,
+      onBack,
+      onContinue,
+    }: AddLibrariesStepProps) => (
+      <section aria-label="Libraries step">
+        <span>
+          {`${(libraries?.length ?? -1).toString()} held, ${scans.size.toString()} followed`}
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            onRead([]);
+          }}
+        >
+          Read none
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            onAdded(LIBRARY, "job-1");
+          }}
+        >
+          Add one being read
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            onAdded({ ...LIBRARY, id: "00000000-0000-4000-8000-000000000002" }, null);
+          }}
+        >
+          Add one not being read
+        </button>
+        <button type="button" onClick={onBack}>
+          Libraries back
+        </button>
+        <button type="button" onClick={onContinue}>
+          Libraries done
+        </button>
+      </section>
+    ),
+  }),
+);
 
-vi.mock("./components/ImportFromStep/ImportFromStep", () => ({
+vi.mock("@ValenceScreens/components/SetupWizard/components/ImportFromStep/ImportFromStep", () => ({
   ImportFromStep: ({ onBack, onDone }: ImportFromStepProps) => (
     <section aria-label="Import step">
       <button type="button" onClick={onBack}>

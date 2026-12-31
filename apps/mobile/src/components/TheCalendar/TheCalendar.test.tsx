@@ -10,7 +10,7 @@ import { forgetPlatform, installPlatform } from "@ValenceClient/platform/install
 import { aCalendarEntry } from "@ValenceClient/testing/aCalendarEntry";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { TheCalendar } from "./TheCalendar";
+import { TheCalendar } from "@ValenceMobile/components/TheCalendar/TheCalendar";
 import type { APage } from "@ValenceMobile/components/SignedIn/SignedIn.types";
 import type { CalendarEntry } from "@ValenceContracts/schemas/ReleaseCalendar";
 

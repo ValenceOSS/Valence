@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { OtpInput } from "./OtpInput";
+import { OtpInput } from "@ValenceLabs/core/components/OtpInput/OtpInput";
 
 describe("OtpInput", () => {
   it("says when the whole code is in", async () => {

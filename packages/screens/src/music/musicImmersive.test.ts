@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { setMusicImmersive, useMusicImmersive } from "./musicImmersive";
+import { setMusicImmersive, useMusicImmersive } from "@ValenceScreens/music/musicImmersive";
 
 afterEach(() => {
   setMusicImmersive(false);

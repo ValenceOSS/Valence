@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressToSend } from "./addressToSend";
+import { addressToSend } from "@ValenceServer/webhooks/addressToSend";
 
 describe("addressToSend", () => {
   it("takes Pushover’s keys out of the address, since they go in the body", () => {

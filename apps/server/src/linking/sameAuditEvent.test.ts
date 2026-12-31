@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sameAuditEvent } from "./sameAuditEvent";
+import { sameAuditEvent } from "@ValenceServer/linking/sameAuditEvent";
 
 const AN_ENTRY = {
   linkedServerId: "server",

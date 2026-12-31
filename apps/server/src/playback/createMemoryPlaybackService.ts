@@ -4,7 +4,7 @@ import { languageToHear } from "@ValenceCore/functions/languageToHear";
 import { resolveQualityStep } from "@ValenceCore/functions/resolveQualityStep";
 import { describePlaybackMode } from "@ValenceContracts/functions/describePlaybackMode";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
-import type { PlaybackService } from "./PlaybackService";
+import type { PlaybackService } from "@ValenceServer/playback/PlaybackService";
 
 type MemoryPlaybackState = {
   media: Record<string, MediaItem>;

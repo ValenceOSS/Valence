@@ -10,7 +10,7 @@ import { aFakeCar } from "@ValenceMobile/testing/aFakeCar";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { anArtist } from "@ValenceMobile/testing/anArtist";
 import { aPlaylist } from "@ValenceMobile/testing/aPlaylist";
-import { playFromTheCar } from "./playFromTheCar";
+import { playFromTheCar } from "@ValenceMobile/carPlay/playFromTheCar";
 
 const ALBUM = "00000000-0000-4000-8000-00000000a1b1";
 const ARTIST = "00000000-0000-4000-8000-00000000a7a7";

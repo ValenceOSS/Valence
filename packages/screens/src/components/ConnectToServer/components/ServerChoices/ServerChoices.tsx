@@ -1,8 +1,8 @@
 import { motion, useReducedMotionConfig } from "motion/react";
-import { ServerChoice } from "./components/ServerChoice/ServerChoice";
+import { ServerChoice } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/components/ServerChoice/ServerChoice";
 import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
 import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
-import type { ServerChoicesProps } from "./ServerChoices.types";
+import type { ServerChoicesProps } from "@ValenceScreens/components/ConnectToServer/components/ServerChoices/ServerChoices.types";
 
 /**
  * A few servers to press instead of an address to type, under a word saying where they came from.

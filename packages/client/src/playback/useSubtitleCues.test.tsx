@@ -1,8 +1,8 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { useSubtitleCues } from "./useSubtitleCues";
-import type { SubtitleTrack } from "./fetchSubtitles";
+import { useSubtitleCues } from "@ValenceClient/playback/useSubtitleCues";
+import type { SubtitleTrack } from "@ValenceClient/playback/fetchSubtitles";
 
 const MEDIA_ID = "film";
 

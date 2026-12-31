@@ -1,10 +1,10 @@
 import { z } from "zod";
 import type { QualityProfileDraft } from "@ValenceContracts/schemas/QualityProfile";
 import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
-import { sizeOf } from "./sizeOf";
-import { wordsOf } from "./wordsOf";
-import { scoreOf } from "./scoreOf";
-import type { ProfileForm } from "./readProfileForm";
+import { sizeOf } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/sizeOf";
+import { wordsOf } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/wordsOf";
+import { scoreOf } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/scoreOf";
+import type { ProfileForm } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/readProfileForm";
 import { t } from "@ValenceI18n/t";
 
 const profileFormSchema = z

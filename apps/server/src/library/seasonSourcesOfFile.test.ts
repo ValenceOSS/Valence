@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, seasonSource, series } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { seasonSourcesOfFile } from "./seasonSourcesOfFile";
+import { seasonSourcesOfFile } from "@ValenceServer/library/seasonSourcesOfFile";
 
 const STARTING_THE_DATABASE_MS = 60_000;
 

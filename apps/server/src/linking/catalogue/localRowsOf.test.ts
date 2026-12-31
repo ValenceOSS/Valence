@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { localIdOf } from "./localIdOf";
-import { localRowsOf } from "./localRowsOf";
-import { CataloguePageSchema } from "./CataloguePageSchema";
+import { localIdOf } from "@ValenceServer/linking/catalogue/localIdOf";
+import { localRowsOf } from "@ValenceServer/linking/catalogue/localRowsOf";
+import { CataloguePageSchema } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 
 const FILMS = "00000000-0000-4000-8000-0000000000f1";
 

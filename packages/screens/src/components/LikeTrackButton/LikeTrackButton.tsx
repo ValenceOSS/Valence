@@ -2,7 +2,7 @@ import { useFavourites } from "@ValenceClient/library/useFavourites";
 import { useWatchingProfile } from "@ValenceClient/profiles/useWatchingProfile";
 import { BarButton } from "@ValenceScreens/components/BarButton/BarButton";
 import { KeepHeart } from "@ValenceScreens/components/KeepHeart/KeepHeart";
-import type { LikeTrackButtonProps } from "./LikeTrackButton.types";
+import type { LikeTrackButtonProps } from "@ValenceScreens/components/LikeTrackButton/LikeTrackButton.types";
 import { t } from "@ValenceI18n/t";
 
 /**

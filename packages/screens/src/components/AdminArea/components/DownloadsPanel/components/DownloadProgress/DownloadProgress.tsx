@@ -1,7 +1,7 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
-import type { DownloadProgressProps } from "./DownloadProgress.types";
+import type { DownloadProgressProps } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/DownloadProgress/DownloadProgress.types";
 import { t } from "@ValenceI18n/t";
 
 /**

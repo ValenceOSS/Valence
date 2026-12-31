@@ -1,7 +1,7 @@
 import { NO_PROFILE_CONTROLS } from "@ValenceContracts/constants/NO_PROFILE_CONTROLS";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { AccountFace } from "./AccountFace";
+import { AccountFace } from "@ValenceScreens/components/AdminArea/components/AccountFace/AccountFace";
 import type { Account } from "@ValenceContracts/schemas/Account";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";

@@ -19,24 +19,24 @@ import { satisfiesApiRange } from "@ValenceServer/plugins/install/satisfiesApiRa
 import { RESERVED_ACTIONS } from "@ValenceSDK/surface/RESERVED_ACTIONS";
 import { narrowPicture } from "@ValenceServer/images/narrowPicture";
 import { remoteImagesOf } from "@ValenceServer/plugins/surfaces/remoteImagesOf";
-import { createDrawnPictures } from "./createDrawnPictures";
-import { isForThem } from "./isForThem";
+import { createDrawnPictures } from "@ValenceServer/plugins/service/createDrawnPictures";
+import { isForThem } from "@ValenceServer/plugins/service/isForThem";
 import { describeFailure } from "@ValenceServer/logging/describeFailure";
 import { isSignedBy } from "@ValenceSDK/package/isSignedBy";
 import { readSignatureFile } from "@ValenceSDK/package/readSignatureFile";
 import { sealSecret } from "@ValenceServer/plugins/sealSecret";
 import { openSecret } from "@ValenceServer/plugins/openSecret";
-import { changeSettings } from "./changeSettings";
-import { carrySettings } from "./carrySettings";
+import { changeSettings } from "@ValenceServer/plugins/service/changeSettings";
+import { carrySettings } from "@ValenceServer/plugins/service/carrySettings";
 import { compareVersions } from "@ValenceSDK/package/compareVersions";
 import { newestRunnable } from "@ValenceServer/plugins/catalogue/newestRunnable";
-import { describeManifest } from "./describeManifest";
-import { summaryOf } from "./summaryOf";
-import { eventsFrom } from "./eventsFrom";
-import { isAboutViewing } from "./isAboutViewing";
-import { openSettings } from "./openSettings";
-import { permissionsHashOf } from "./permissionsHashOf";
-import { nodesHeldBy } from "./nodesHeldBy";
+import { describeManifest } from "@ValenceServer/plugins/service/describeManifest";
+import { summaryOf } from "@ValenceServer/plugins/service/summaryOf";
+import { eventsFrom } from "@ValenceServer/plugins/service/eventsFrom";
+import { isAboutViewing } from "@ValenceServer/plugins/service/isAboutViewing";
+import { openSettings } from "@ValenceServer/plugins/service/openSettings";
+import { permissionsHashOf } from "@ValenceServer/plugins/service/permissionsHashOf";
+import { nodesHeldBy } from "@ValenceServer/plugins/service/nodesHeldBy";
 import { mayHearEvent } from "@ValenceSDK/manifest/mayHearEvent";
 import type {
   CatalogueListing,
@@ -64,10 +64,10 @@ import type {
   PluginStore,
 } from "@ValenceServer/plugins/store/PluginStore";
 import type { CreatePluginRuntimeOptions } from "@ValenceServer/plugins/runtime/createPluginRuntime";
-import type { PluginViewer } from "./PluginViewer";
+import type { PluginViewer } from "@ValenceServer/plugins/service/PluginViewer";
 import type { TrustedKeys } from "@ValenceServer/plugins/keys/createTrustedKeys";
 import { accountPageAddress } from "@ValenceServer/plugins/service/accountPageAddress";
-import { createContributionCalls } from "./createContributionCalls";
+import { createContributionCalls } from "@ValenceServer/plugins/service/createContributionCalls";
 import { createPluginRoutes } from "@ValenceServer/plugins/routes/createPluginRoutes";
 import { routesTakingAppPasswords } from "@ValenceServer/plugins/routes/routesTakingAppPasswords";
 import { PANEL_PLACES } from "@ValenceSDK/manifest/PANEL_PLACES";
@@ -75,7 +75,7 @@ import { HomeRowAnswerSchema } from "@ValenceSDK/rows/HomeRowAnswerSchema";
 import { HOME_ROW_LIMITS } from "@ValenceSDK/rows/HOME_ROW_LIMITS";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import { homeRowKey } from "./homeRowKey";
+import { homeRowKey } from "@ValenceServer/plugins/service/homeRowKey";
 import { asAChilds } from "@ValenceServer/plugins/children/asAChilds";
 import { mayServeChild } from "@ValenceServer/plugins/children/mayServeChild";
 import { personForPlugin } from "@ValenceServer/plugins/children/personForPlugin";

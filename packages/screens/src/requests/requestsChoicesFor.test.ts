@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { requestsChoicesFor } from "./requestsChoicesFor";
+import { requestsChoicesFor } from "@ValenceScreens/requests/requestsChoicesFor";
 import { MEDIA_REQUEST_KINDS } from "@ValenceContracts/schemas/MediaRequest";
 
 const EVERY_KIND = new Set(MEDIA_REQUEST_KINDS);

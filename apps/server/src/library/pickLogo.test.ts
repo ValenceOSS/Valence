@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { pickLogo, rankLanguage } from "./pickLogo";
-import type { LogoCandidate } from "./pickLogo";
+import { pickLogo, rankLanguage } from "@ValenceServer/library/pickLogo";
+import type { LogoCandidate } from "@ValenceServer/library/pickLogo";
 
 const logo = (overrides: Partial<LogoCandidate> = {}): LogoCandidate => ({
   filePath: "/logo.png",

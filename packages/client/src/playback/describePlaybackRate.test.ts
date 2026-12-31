@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describePlaybackRate } from "./describePlaybackRate";
+import { describePlaybackRate } from "@ValenceClient/playback/describePlaybackRate";
 
 describe("describePlaybackRate", () => {
   it("calls the speed it was made at normal", () => {

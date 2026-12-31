@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { showIdOfEpisode } from "./showIdOfEpisode";
+import { showIdOfEpisode } from "@ValenceServer/jellyfin/showIdOfEpisode";
 
 describe("showIdOfEpisode", () => {
   it("uses the series where the catalogue named one", () => {

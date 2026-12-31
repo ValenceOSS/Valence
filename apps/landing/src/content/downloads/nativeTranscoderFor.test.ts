@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
-import { nativeTranscoderFor } from "./nativeTranscoderFor";
+import { nativeTranscoderFor } from "@ValenceLanding/content/downloads/nativeTranscoderFor";
 
 describe("nativeTranscoderFor", () => {
   it("points a Mac at the page for running the transcoder natively there", () => {

@@ -19,7 +19,7 @@ import type { BookSeries } from "@ValenceClient/books/gatherSeries";
 import type { BookSort } from "@ValenceScreens/books/BOOK_SORTS";
 import { usePlace } from "@ValenceScreens/navigation/usePlace";
 import type { Book } from "@ValenceContracts/schemas/Book";
-import type { BookLibraryProps } from "./BookLibrary.types";
+import type { BookLibraryProps } from "@ValenceScreens/components/BookLibrary/BookLibrary.types";
 import { t } from "@ValenceI18n/t";
 
 const WAITING = 6;

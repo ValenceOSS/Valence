@@ -2,7 +2,7 @@ import type { MetricsDatabase } from "@ValenceMetrics/db/MetricsDatabase";
 import { dailyInstalls, installs } from "@ValenceMetrics/db/Schema";
 import { installRowOf } from "@ValenceMetrics/reports/installRowOf";
 import { A_DAY } from "@ValenceMetrics/stats/A_DAY";
-import { fakeReportOf } from "./fakeReportOf";
+import { fakeReportOf } from "@ValenceMetrics/seed/fakeReportOf";
 
 const HISTORY_DAYS = 120;
 

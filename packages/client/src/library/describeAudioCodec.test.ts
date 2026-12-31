@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAudioCodec } from "./describeAudioCodec";
+import { describeAudioCodec } from "@ValenceClient/library/describeAudioCodec";
 
 describe("describeAudioCodec", () => {
   it("names Dolby’s formats by their brand names", () => {

@@ -1,4 +1,4 @@
-import type { ARailTuning } from "./ARailTuning";
+import type { ARailTuning } from "@ValenceMobile/components/AReader/components/AReaderRail/ARailTuning";
 
 type AReaderRailProps = {
   breadth: number;

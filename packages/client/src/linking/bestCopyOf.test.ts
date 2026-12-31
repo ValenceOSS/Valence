@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestCopyOf } from "./bestCopyOf";
+import { bestCopyOf } from "@ValenceClient/linking/bestCopyOf";
 
 const copy = (id: string, height: number, libraryId = "theirs") => ({ id, height, libraryId });
 

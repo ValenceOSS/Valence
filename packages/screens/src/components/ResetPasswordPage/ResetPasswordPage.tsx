@@ -9,7 +9,7 @@ import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
 import { resetPassword } from "@ValenceClient/session/resetPassword";
 import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
 import { ForgotPassword } from "@ValenceScreens/components/ForgotPassword/ForgotPassword";
-import type { ResetPasswordPageProps } from "./ResetPasswordPage.types";
+import type { ResetPasswordPageProps } from "@ValenceScreens/components/ResetPasswordPage/ResetPasswordPage.types";
 import { t } from "@ValenceI18n/t";
 
 /**

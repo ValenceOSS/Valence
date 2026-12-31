@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AShuffleMark } from "./AShuffleMark";
+import { AShuffleMark } from "@ValenceMobile/components/AShuffleMark/AShuffleMark";
 
 const theIcons = () => theDrawnRoot().queryAll((node) => node.type === "RNSVGSvgView");
 

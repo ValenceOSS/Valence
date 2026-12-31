@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BrowserPlayerStatus } from "./BrowserPlayerStatus";
+import { BrowserPlayerStatus } from "@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/components/BrowserPlayerStatus/BrowserPlayerStatus";
 
 describe("BrowserPlayerStatus", () => {
   it("says it is partly supported here, and why not more", () => {

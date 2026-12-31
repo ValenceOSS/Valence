@@ -1,4 +1,4 @@
-import { theNextWayIn } from "./theNextWayIn";
+import { theNextWayIn } from "@ValenceMobile/components/Watching/theNextWayIn";
 
 describe("theNextWayIn", () => {
   it("zooms a film to fill the screen when the fingers go apart", () => {

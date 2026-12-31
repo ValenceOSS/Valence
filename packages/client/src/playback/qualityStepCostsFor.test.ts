@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityStepCostsFor } from "./qualityStepCostsFor";
+import { qualityStepCostsFor } from "@ValenceClient/playback/qualityStepCostsFor";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 

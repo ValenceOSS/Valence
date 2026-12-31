@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createDatabase } from "#dialect/createDatabase";
-import { asRecord, buildReadQuery } from "./createResourceHistoryStore";
+import { asRecord, buildReadQuery } from "@ValenceServer/logging/createResourceHistoryStore";
 
 const NOWHERE = "postgres://nobody@localhost:1/none";
 

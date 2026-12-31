@@ -2,8 +2,8 @@ import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { OriginList } from "./OriginList";
-import type { OriginListProps } from "./OriginList.types";
+import { OriginList } from "@ValenceScreens/components/OriginList/OriginList";
+import type { OriginListProps } from "@ValenceScreens/components/OriginList/OriginList.types";
 
 const HERE = "http://192.168.1.40:8420";
 

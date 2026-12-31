@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { LyricsPanel } from "./LyricsPanel";
+import { LyricsPanel } from "@ValenceScreens/components/MusicPage/components/LyricsPanel/LyricsPanel";
 
 const seek = vi.fn();
 

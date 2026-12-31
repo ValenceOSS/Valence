@@ -1,5 +1,5 @@
 import { LOG_LEVELS } from "@ValenceContracts/schemas/Log";
-import type { LogView } from "./logView.types";
+import type { LogView } from "@ValenceClient/admin/logView.types";
 
 const LOG_PAGE_SIZE = 200;
 

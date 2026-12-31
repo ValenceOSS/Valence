@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { SourceRow } from "./SourceRow";
+import { SourceRow } from "@ValenceScreens/components/AdminArea/components/SubtitlesCard/components/SourceRow/SourceRow";
 
 const props = {
   title: "SubDL",

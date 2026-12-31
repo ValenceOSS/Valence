@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { describeHiding } from "@ValenceClient/library/describeHiding";
-import type { ConfirmHidingProps } from "./ConfirmHiding.types";
+import type { ConfirmHidingProps } from "@ValenceScreens/components/ConfirmHiding/ConfirmHiding.types";
 import { t } from "@ValenceI18n/t";
 
 /**

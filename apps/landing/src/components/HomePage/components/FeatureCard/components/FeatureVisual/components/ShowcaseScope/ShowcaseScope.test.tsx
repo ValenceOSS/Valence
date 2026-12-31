@@ -7,7 +7,7 @@ import {
   installPlatform,
   platformIfAny,
 } from "@ValenceClient/platform/installPlatform";
-import { ShowcaseScope } from "./ShowcaseScope";
+import { ShowcaseScope } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseScope/ShowcaseScope";
 
 const Reads = () => {
   const said = useQuery({

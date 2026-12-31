@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfItem } from "./nameOfItem";
+import { nameOfItem } from "@ValenceServer/webhooks/nameOfItem";
 
 const anEpisode = {
   title: "The One With The Embargo",

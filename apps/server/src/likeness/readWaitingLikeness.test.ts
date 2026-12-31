@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import type { CatalogueTitle } from "./createDatabaseLikenessStore";
-import type { Likeness } from "./Likeness";
-import { READ_AGAIN_AFTER_MS, readWaitingLikeness } from "./readWaitingLikeness";
-import type { LikenessReading } from "./readWaitingLikeness";
+import type { CatalogueTitle } from "@ValenceServer/likeness/createDatabaseLikenessStore";
+import type { Likeness } from "@ValenceServer/likeness/Likeness";
+import {
+  READ_AGAIN_AFTER_MS,
+  readWaitingLikeness,
+} from "@ValenceServer/likeness/readWaitingLikeness";
+import type { LikenessReading } from "@ValenceServer/likeness/readWaitingLikeness";
 
 const NOW = new Date("2026-10-26T12:00:00.000Z");
 

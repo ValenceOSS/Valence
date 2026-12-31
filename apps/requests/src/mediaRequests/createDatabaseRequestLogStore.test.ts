@@ -2,8 +2,8 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aScratchDatabase } from "#dialect/aScratchDatabase";
-import { createDatabaseMediaRequestStore } from "./createDatabaseMediaRequestStore";
-import { createDatabaseRequestLogStore } from "./createDatabaseRequestLogStore";
+import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore";
+import { createDatabaseRequestLogStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestLogStore";
 
 describe("createDatabaseRequestLogStore", () => {
   it("keeps what a request did, newest first, the last two hundred lines", async () => {

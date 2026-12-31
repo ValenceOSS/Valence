@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import type { DialogKind } from "./DialogKind";
-import type { DialogStep } from "./DialogStep";
+import type { DialogKind } from "@ValenceClient/dialogs/DialogKind";
+import type { DialogStep } from "@ValenceClient/dialogs/DialogStep";
 
 const INITIAL: { order: DialogKind[]; trail: DialogStep[] } = { order: [], trail: [] };
 

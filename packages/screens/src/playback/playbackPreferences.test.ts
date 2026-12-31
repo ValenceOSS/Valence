@@ -5,7 +5,7 @@ import {
   STORAGE_KEY,
   SUBTITLES_OFF,
   DEFAULTS,
-} from "./playbackPreferences";
+} from "@ValenceScreens/playback/playbackPreferences";
 
 beforeEach(() => {
   window.localStorage.clear();

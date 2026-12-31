@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { anAdminOverview } from "@ValenceScreens/testing/anAdminOverview";
 import { renderWithAnswers } from "@ValenceScreens/testing/renderWithAnswers";
-import { RequestPageCard } from "./RequestPageCard";
+import { RequestPageCard } from "@ValenceScreens/components/AdminArea/components/RequestPageCard/RequestPageCard";
 
 const saved = vi.hoisted(() => ({
   savePlaysCatalogueTrailers: vi.fn(() => Promise.resolve(true)),

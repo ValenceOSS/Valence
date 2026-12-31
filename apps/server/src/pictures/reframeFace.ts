@@ -1,10 +1,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { extname, join } from "node:path";
-import { PICTURE_FOLDERS } from "./PICTURE_FOLDERS";
-import { MOVING_FACE_TYPES } from "./MOVING_FACE_TYPES";
-import { cropPicture } from "./cropPicture";
-import { CROPS } from "./CROPS";
-import { framedNameOf } from "./framedNameOf";
+import { PICTURE_FOLDERS } from "@ValenceServer/pictures/PICTURE_FOLDERS";
+import { MOVING_FACE_TYPES } from "@ValenceServer/pictures/MOVING_FACE_TYPES";
+import { cropPicture } from "@ValenceServer/pictures/cropPicture";
+import { CROPS } from "@ValenceServer/pictures/CROPS";
+import { framedNameOf } from "@ValenceServer/pictures/framedNameOf";
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
 

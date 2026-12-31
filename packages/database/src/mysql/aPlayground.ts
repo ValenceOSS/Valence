@@ -1,7 +1,7 @@
 import { drizzle } from "drizzle-orm/mysql2";
 import { createConnection, createPool } from "mysql2/promise";
-import { scratchDatabaseName } from "./scratchDatabaseName";
-import type { AnyDatabase } from "./AnyDatabase";
+import { scratchDatabaseName } from "@ValenceDatabase/mysql/scratchDatabaseName";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 /**
  * A database of its own, on the MySQL or MariaDB that `MYSQL_TEST_URL` names, holding one small

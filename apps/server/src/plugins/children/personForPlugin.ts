@@ -1,4 +1,4 @@
-import { mayServeChild } from "./mayServeChild";
+import { mayServeChild } from "@ValenceServer/plugins/children/mayServeChild";
 import type { PluginHost, PluginPerson } from "@ValenceServer/plugins/broker/PluginHost";
 import type { InstalledRecord, PluginStore } from "@ValenceServer/plugins/store/PluginStore";
 

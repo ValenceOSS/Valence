@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { installPlatform, platformInUse } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { readGetStartedProgress, saveGetStartedProgress } from "./getStartedProgress";
+import {
+  readGetStartedProgress,
+  saveGetStartedProgress,
+} from "@ValenceClient/getStarted/getStartedProgress";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

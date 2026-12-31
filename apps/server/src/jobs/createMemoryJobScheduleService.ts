@@ -1,8 +1,8 @@
-import { createInertJobQueue } from "./createInertJobQueue";
-import { createJobScheduleService } from "./createJobScheduleService";
-import { createMemoryJobTriggerStore } from "./createMemoryJobTriggerStore";
-import type { JobDefinition } from "./jobDefinitions";
-import type { JobScheduleService } from "./JobScheduleService";
+import { createInertJobQueue } from "@ValenceServer/jobs/createInertJobQueue";
+import { createJobScheduleService } from "@ValenceServer/jobs/createJobScheduleService";
+import { createMemoryJobTriggerStore } from "@ValenceServer/jobs/createMemoryJobTriggerStore";
+import type { JobDefinition } from "@ValenceServer/jobs/jobDefinitions";
+import type { JobScheduleService } from "@ValenceServer/jobs/JobScheduleService";
 
 /**
  * Triggers held in memory and a queue that swallows what it is given, so the admin routes can be

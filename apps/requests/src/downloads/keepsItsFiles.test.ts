@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keepsItsFiles } from "./keepsItsFiles";
+import { keepsItsFiles } from "@ValenceRequests/downloads/keepsItsFiles";
 
 describe("keepsItsFiles", () => {
   it("keeps a seeding torrent’s files, and lets a usenet download or a plugin’s copy be moved", () => {

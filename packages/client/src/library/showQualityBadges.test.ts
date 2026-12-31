@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { showQualityBadges } from "./showQualityBadges";
+import { showQualityBadges } from "@ValenceClient/library/showQualityBadges";
 
 const episode = (width: number, height: number, videoRange = "SDR", channels = 2) => ({
   width,

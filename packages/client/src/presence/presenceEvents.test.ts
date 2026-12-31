@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { emitPresenceEvent, onPresenceEvent } from "./presenceEvents";
+import { emitPresenceEvent, onPresenceEvent } from "@ValenceClient/presence/presenceEvents";
 describe("presenceEvents", () => {
   it("tells a listener about an event emitted after it subscribed", () => {
     const listener = vi.fn();

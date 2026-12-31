@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { readRememberedAppearance } from "./readRememberedAppearance";
+import { readRememberedAppearance } from "@ValenceClient/appearance/readRememberedAppearance";
 
 const held = new Map<string, string>();
 

@@ -1,6 +1,6 @@
 import { generateKeyPairSync, sign } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { verifiesSignature } from "./verifiesSignature";
+import { verifiesSignature } from "@ValenceServer/plugins/broker/verifiesSignature";
 
 describe("verifiesSignature", () => {
   it("verifies an Ed25519 signature against a key in hex, as Discord gives it, or as PEM", async () => {

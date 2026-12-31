@@ -1,5 +1,5 @@
 import { theColours } from "@ValenceMobile/theme/theColours";
-import { coloursWithTheme } from "./coloursWithTheme";
+import { coloursWithTheme } from "@ValenceMobile/plugins/coloursWithTheme";
 
 const dark = {
   accent: "#7c9cff",

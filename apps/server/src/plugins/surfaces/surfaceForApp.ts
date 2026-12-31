@@ -1,6 +1,6 @@
 import type { Surface } from "@ValenceSDK/surface/SurfaceSchema";
 import type { SurfaceAbility } from "@ValenceContracts/constants/SURFACE_ABILITIES";
-import { withSaveButtons } from "./withSaveButtons";
+import { withSaveButtons } from "@ValenceServer/plugins/surfaces/withSaveButtons";
 
 /**
  * A surface as the asking app can draw it: whole for an app that names switch actions among what it

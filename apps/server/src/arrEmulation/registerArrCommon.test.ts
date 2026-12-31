@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { OpenAPIHono } from "@hono/zod-openapi";
 import { z } from "zod";
-import { registerArrCommon } from "./registerArrCommon";
-import { anArrEmulation, SEERR_KEY } from "./testing/anArrEmulation";
+import { registerArrCommon } from "@ValenceServer/arrEmulation/registerArrCommon";
+import { anArrEmulation, SEERR_KEY } from "@ValenceServer/arrEmulation/testing/anArrEmulation";
 
 const BASE = "http://valence/arr/test";
 
