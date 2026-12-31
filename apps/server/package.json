@@ -48,6 +48,7 @@
     "@valence/database": "workspace:*",
     "@valence/i18n": "workspace:*",
     "@valence/plugin-sdk": "workspace:*",
+    "ass-compiler": "0.1.16",
     "better-auth": "1.7.23",
     "bonjour-service": "1.4.4",
     "cron-parser": "5.10.1",

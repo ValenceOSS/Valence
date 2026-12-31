@@ -50,7 +50,7 @@ const createMemorySubtitleService = (state: MemoryState = {}): SubtitleService =
     read: (mediaId, id) => {
       const track = state[mediaId]?.find((candidate) => trackId(candidate.path) === id);
 
-      return Promise.resolve(track === undefined ? null : toWebVtt(track.contents, track.format));
+      return track === undefined ? Promise.resolve(null) : toWebVtt(track.contents, track.format);
     },
 
     readScript: (mediaId, id) => {

@@ -1,3 +1,4 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { describeFailure } from "@ValenceServer/logging/describeFailure";
 import { writeFile } from "node:fs/promises";
 import { join, parse } from "node:path";
@@ -85,6 +86,7 @@ const createNfoWriter = (
         and(
           inArray(mediaItem.id, [...mediaIds]),
           eq(library.writesNfo, true),
+          isNotExcluded(),
           isNull(mediaItem.extraKind),
         ),
       );

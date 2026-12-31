@@ -620,6 +620,24 @@ describe("createDatabaseLibraryService", { timeout: STARTING_POSTGRES_MS }, () =
     expect(await service.isSeriesOutOfReach(ADA, "a-show")).toBe(true);
   });
 
+  it("puts an excluded item out of reach of viewers, though not of an administrator's account", async () => {
+    const { db, service } = await aLibrary();
+
+    await db.update(mediaItem).set({ excludedAt: new Date() }).where(eq(mediaItem.id, "arrival"));
+
+    expect(await service.isOutOfReach(ADA, "arrival")).toBe(true);
+    expect(
+      await service.isOutOfReach(
+        { kind: "account", accountId: "boss", isAdministrator: true, profileId: null },
+        "arrival",
+      ),
+    ).toBe(false);
+
+    await db.update(mediaItem).set({ excludedAt: null }).where(eq(mediaItem.id, "arrival"));
+
+    expect(await service.isOutOfReach(ADA, "arrival")).toBe(false);
+  });
+
   it("keeps a series within reach while any one of its episodes is, and out of it only when none is", async () => {
     const { db, service } = await aLibrary();
 

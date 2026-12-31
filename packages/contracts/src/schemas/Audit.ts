@@ -73,6 +73,8 @@ const AUDIT_ACTIONS = [
   "library.scanned",
   "library.fileLeftOut",
   "library.fileBroughtBack",
+  "library.itemExcluded",
+  "library.itemIncluded",
   "request.made",
   "request.cancelled",
   "request.approved",

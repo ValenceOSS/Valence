@@ -482,6 +482,8 @@ const VideoPlayer = ({
   const [cue, setCue] = useState<StageCueProps["cue"]>(null);
   const pointRef = useRef<{ x: number; y: number } | null>(null);
   const hasFinishedRef = useRef(false);
+  const hasMovedOnRef = useRef(false);
+  const attachedForRef = useRef(media.id);
   const [activity, setActivity] = useState(0);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [subtitleTracks, setSubtitleTracks] = useState<SubtitleTrack[]>([]);
@@ -1796,6 +1798,8 @@ const VideoPlayer = ({
         }
 
         if (!isAbandoned() && !hasStopped) {
+          attachedForRef.current = request.mediaId;
+          hasMovedOnRef.current = false;
           setState("playing");
           setPosition(element.currentTime);
 
@@ -3176,7 +3180,7 @@ const VideoPlayer = ({
   }, [isImmersive, isFullscreen, onClose]);
 
   const finish = () => {
-    if (hasFinishedRef.current) {
+    if (attachedForRef.current !== media.id || hasMovedOnRef.current || hasFinishedRef.current) {
       return;
     }
 
@@ -3205,7 +3209,7 @@ const VideoPlayer = ({
       return;
     }
 
-    hasFinishedRef.current = true;
+    hasMovedOnRef.current = true;
     onProgress?.(duration, duration);
     onSelectEpisode(following);
   };
@@ -3288,6 +3292,10 @@ const VideoPlayer = ({
 
   const asItPlays = {
     onTimeUpdate: (seconds: number) => {
+      if (attachedForRef.current !== media.id || hasMovedOnRef.current) {
+        return;
+      }
+
       reachedRef.current = { mediaId: media.id, seconds };
       readyTheNext(seconds);
 

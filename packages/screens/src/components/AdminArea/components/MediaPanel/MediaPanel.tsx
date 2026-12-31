@@ -21,7 +21,9 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import {
   Bin as BinFilledIcon,
   Bookmark as BookmarkIcon,
+  CircleMinus as CircleMinusFilledIcon,
   Copy as CopyFilledIcon,
+  Eye as EyeFilledIcon,
   EyeOff as EyeOffFilledIcon,
   Film as FilmFilledIcon,
   CursorText as CursorTextFilledIcon,
@@ -108,6 +110,9 @@ import { OriginBadge } from "@ValenceScreens/components/AdminArea/components/Med
 import { MediaPoster } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaPoster/MediaPoster";
 import { MediaTitlePage } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/MediaTitlePage";
 import { describeAudio } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeAudio";
+import { exclusionOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/exclusionOf";
+import { excludeTitles } from "@ValenceClient/admin/excludeTitles";
+import { includeTitles } from "@ValenceClient/admin/includeTitles";
 import { describeNumber } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeNumber";
 import { describeTitle } from "@ValenceScreens/components/AdminArea/components/MediaPanel/describeTitle";
 import { filesOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/filesOf";
@@ -172,6 +177,10 @@ const SHOWING: readonly { id: TitleShow; label: (count: number) => string }[] = 
     label: (count) => t("screens.adminArea.mediaPanel.count.unreadable", { count }),
   },
   { id: "edited", label: (count) => t("screens.adminArea.mediaPanel.count.edited", { count }) },
+  {
+    id: "excluded",
+    label: (count) => t("screens.adminArea.mediaPanel.count.excluded", { count }),
+  },
 ];
 
 const EVERYWHERE: ListPlace = {
@@ -215,14 +224,22 @@ const SEARCH_SETTLES_MS = 250;
  */
 const fullTitlesOf = (
   results: readonly UseQueryResult<TitleFiles>[],
-): ReadonlyMap<string, { title: MediaTitle; paths: Readonly<Record<string, string>> }> =>
+): ReadonlyMap<
+  string,
+  { title: MediaTitle; paths: Readonly<Record<string, string>>; excludedIds: readonly string[] }
+> =>
   new Map(
     results.flatMap((result) => {
       const title = result.data === undefined ? undefined : gatherTitles(result.data.files)[0];
 
       return title === undefined || result.data === undefined
         ? []
-        : [[title.id, { title, paths: result.data.paths }] as const];
+        : [
+            [
+              title.id,
+              { title, paths: result.data.paths, excludedIds: result.data.excludedIds },
+            ] as const,
+          ];
     }),
   );
 
@@ -544,6 +561,15 @@ const MediaPanel = ({
   );
   const openTitle = useQuery(adminQueries.titleFiles(openedId));
   const openedPaths = openTitle.data?.paths;
+  const openedExcluded = openTitle.data?.excludedIds;
+  const excludedIds = useMemo(
+    (): ReadonlySet<string> =>
+      new Set([
+        ...[...fullOf.values()].flatMap((full) => full.excludedIds),
+        ...(openedExcluded ?? []),
+      ]),
+    [fullOf, openedExcluded],
+  );
   const paths = useMemo(
     () => ({
       ...givenPaths,
@@ -1123,7 +1149,68 @@ const MediaPanel = ({
     ],
   );
 
-  const actionsFor = useCallback(
+  const setExcluded = useCallback(
+    (files: Promise<MediaSummary[]>, isExcluded: boolean) => {
+      void files
+        .then((chosen) =>
+          (isExcluded ? excludeTitles : includeTitles)(chosen.map((file) => file.id)),
+        )
+        .then(({ changed }) => {
+          void cache.invalidateQueries({ queryKey: adminQueries.key });
+          worked(
+            t(
+              isExcluded
+                ? "screens.adminArea.mediaPanel.count.excludedFiles"
+                : "screens.adminArea.mediaPanel.count.includedFiles",
+              { count: changed },
+            ),
+          );
+        })
+        .catch((error: Error) => {
+          failed(error.message);
+        });
+    },
+    [cache],
+  );
+
+  const exclusionActions = useCallback(
+    (title: MediaTitle): MenuChoice[] => {
+      const { excluded, files } = exclusionOf(title, excludedIds);
+      const change = (isExcluded: boolean) => {
+        setExcluded(withFiles(title).then(filesOf), isExcluded);
+      };
+
+      return [
+        ...(excluded === files
+          ? []
+          : [
+              {
+                id: "exclude",
+                label: t("screens.adminArea.mediaPanel.exclude"),
+                icon: CircleMinusFilledIcon,
+                onChoose: () => {
+                  change(true);
+                },
+              },
+            ]),
+        ...(excluded === 0
+          ? []
+          : [
+              {
+                id: "include",
+                label: t("screens.adminArea.mediaPanel.include"),
+                icon: EyeFilledIcon,
+                onChoose: () => {
+                  change(false);
+                },
+              },
+            ]),
+      ];
+    },
+    [excludedIds, setExcluded, withFiles],
+  );
+
+  const kindActions = useCallback(
     (title: MediaTitle): MenuChoice[][] => {
       switch (title.kind) {
         case "series":
@@ -1185,6 +1272,11 @@ const MediaPanel = ({
       renameAction,
       seriesActions,
     ],
+  );
+
+  const actionsFor = useCallback(
+    (title: MediaTitle): MenuChoice[][] => [...kindActions(title), exclusionActions(title)],
+    [exclusionActions, kindActions],
   );
 
   const visible = new Map<string, MediaTitle>();
@@ -1416,6 +1508,17 @@ const MediaPanel = ({
 
                   {title.year === null ? null : (
                     <span className="text-sm tabular-nums text-muted">{title.year}</span>
+                  )}
+
+                  {exclusionOf(title, excludedIds).excluded === 0 ? null : (
+                    <Badge tone="warning">
+                      {exclusionOf(title, excludedIds).excluded ===
+                      exclusionOf(title, excludedIds).files
+                        ? t("screens.adminArea.folderView.excluded")
+                        : t("screens.adminArea.mediaPanel.count.partlyExcluded", {
+                            count: exclusionOf(title, excludedIds).excluded,
+                          })}
+                    </Badge>
                   )}
 
                   {problems.problems.map((problem) => (
@@ -1725,7 +1828,9 @@ const MediaPanel = ({
               ? t("screens.adminArea.mediaPanel.everyFileHereCouldBeRead")
               : showing === "edited"
                 ? t("screens.adminArea.mediaPanel.noTitleHereHasBeenEdited")
-                : t("common.nothingHereMatchesThat");
+                : showing === "excluded"
+                  ? t("screens.adminArea.mediaPanel.nothingHereIsExcluded")
+                  : t("common.nothingHereMatchesThat");
 
   /**
    * Opens the title a row of the list belongs to: a film or programme on its page, a season on its
@@ -2000,6 +2105,22 @@ const MediaPanel = ({
           void filesOfPicked().then((files) => {
             setRenaming(files.map((file) => file.id));
           });
+        },
+      },
+      {
+        id: "exclude",
+        label: t("screens.adminArea.mediaPanel.exclude"),
+        icon: CircleMinusFilledIcon,
+        onChoose: () => {
+          setExcluded(filesOfPicked(), true);
+        },
+      },
+      {
+        id: "include",
+        label: t("screens.adminArea.mediaPanel.include"),
+        icon: EyeFilledIcon,
+        onChoose: () => {
+          setExcluded(filesOfPicked(), false);
         },
       },
       ...(onMoved === undefined
@@ -2502,6 +2623,7 @@ const MediaPanel = ({
     ) : (
       <MediaTitlePage
         title={opened}
+        excludedIds={excludedIds}
         library={tabs.find((one) => one.id === opened.libraryId) ?? null}
         actionsFor={actionsFor}
         place={opened.kind === "film" || opened.kind === "series" ? placeOf(opened) : null}

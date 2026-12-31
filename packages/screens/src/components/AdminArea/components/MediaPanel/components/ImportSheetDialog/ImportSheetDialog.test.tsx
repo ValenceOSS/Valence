@@ -52,7 +52,7 @@ describe("ImportSheetDialog", () => {
       ],
       next: null,
       total: 1,
-      counts: { all: 1, look: 0, twice: 0, unreadable: 0, edited: 0 },
+      counts: { all: 1, look: 0, twice: 0, unreadable: 0, edited: 0, excluded: 0 },
     });
     editing.mockResolvedValue({ kind: "saved", outcome: {} });
 

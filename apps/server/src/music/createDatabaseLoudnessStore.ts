@@ -1,3 +1,4 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { and, eq, inArray, isNull, notLike } from "drizzle-orm";
 import { library, mediaItem, musicTrack } from "#dialect/Schema";
 import { LINKED_SCHEME } from "@ValenceServer/linking/catalogue/LINKED_SCHEME";
@@ -26,6 +27,7 @@ const createDatabaseLoudnessStore = (db: AnyValenceDatabase): LoudnessStore => (
           isNull(musicTrack.trackGainDb),
           isNull(musicTrack.loudnessTriedAt),
           eq(library.measuresLoudness, true),
+          isNotExcluded(),
           notLike(mediaItem.path, `${LINKED_SCHEME}%`),
         ),
       )
@@ -58,7 +60,11 @@ const createDatabaseLoudnessStore = (db: AnyValenceDatabase): LoudnessStore => (
       .from(musicTrack)
       .innerJoin(mediaItem, eq(mediaItem.id, musicTrack.mediaItemId))
       .where(
-        and(inArray(musicTrack.albumId, lacking), notLike(mediaItem.path, `${LINKED_SCHEME}%`)),
+        and(
+          inArray(musicTrack.albumId, lacking),
+          notLike(mediaItem.path, `${LINKED_SCHEME}%`),
+          isNotExcluded(),
+        ),
       );
     const albums = new Map<string, AlbumToLevel | null>();
 

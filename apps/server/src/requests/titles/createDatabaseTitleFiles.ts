@@ -1,7 +1,7 @@
 import { folderOfSeriesKey } from "@ValenceServer/library/folderOfSeriesKey";
 import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSomethingStillThere";
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
-import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { and, eq, isNull, or } from "drizzle-orm";
 import { book, library, mediaItem, musicAlbum, musicTrack, series } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
@@ -48,7 +48,7 @@ const createDatabaseTitleFiles =
             eq(mediaItem.externalId, catalogueId),
             isNull(mediaItem.seriesId),
             isNull(mediaItem.extraKind),
-            isStillThere(),
+            isFileThere(),
             heldOnThisServer(),
           ),
         );
@@ -67,7 +67,7 @@ const createDatabaseTitleFiles =
             eq(series.externalId, catalogueId),
             isNull(mediaItem.extraKind),
             heldOnThisServer(),
-            isStillThere(),
+            isFileThere(),
           ),
         );
       const folder =
@@ -93,7 +93,7 @@ const createDatabaseTitleFiles =
               eq(musicAlbum.musicbrainzId, catalogueId),
             ),
             heldOnThisServer(),
-            isStillThere(),
+            isFileThere(),
           ),
         );
       const first = rows[0]?.path;

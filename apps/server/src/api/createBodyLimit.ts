@@ -6,7 +6,7 @@ import { isPublicRoute } from "@ValenceServer/auth/isPublicRoute";
 import { SMALL_BODY_BYTES } from "@ValenceServer/api/SMALL_BODY_BYTES";
 import { MOST_FILE_BYTES } from "@ValenceServer/api/MOST_FILE_BYTES";
 
-const STREAMED_TO_DISK = /^\/api\/libraries\/[^/]+\/uploads(\/|$)/u;
+const STREAMED_TO_DISK = /^\/api\/(libraries\/[^/]+\/uploads(\/|$)|admin\/pre-roll\/clips$)/u;
 
 const READ_AS_TEXT = /^\s*(application\/([\w.-]+\+)?(json|x-www-form-urlencoded)|text\/)/iu;
 
@@ -20,7 +20,7 @@ const tooLarge = (context: Context) =>
  * Sign-in and the rest of what answers without a session, and anything sent as JSON, a form or text,
  * get the small limit: those are read whole into memory to be parsed, and nothing honest sends more.
  * Anything else is a file, and is held to the largest file any route takes, which then holds it to
- * its own. A file uploaded into a library is written to disk as it arrives rather than held, so it
+ * its own. A file uploaded into a library or the pre-roll folder is written to disk as it arrives rather than held, so it
  * passes untouched.
  *
  * @returns The middleware.

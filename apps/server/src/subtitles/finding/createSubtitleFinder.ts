@@ -1,4 +1,5 @@
-import { eq } from "drizzle-orm";
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
+import { and, eq } from "drizzle-orm";
 import { reportingTrouble } from "@ValenceServer/sources/reportingTrouble";
 import { library, mediaItem, series } from "#dialect/Schema";
 import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
@@ -117,7 +118,7 @@ const createSubtitleFinder = ({
       .from(mediaItem)
       .innerJoin(library, eq(library.id, mediaItem.libraryId))
       .leftJoin(series, eq(series.id, mediaItem.seriesId))
-      .where(eq(mediaItem.id, mediaId))
+      .where(and(eq(mediaItem.id, mediaId), isNotExcluded()))
       .limit(1);
 
     return row ?? null;

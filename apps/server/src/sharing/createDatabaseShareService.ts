@@ -1,7 +1,8 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { upsert } from "@ValenceDatabase/upsert";
 import { randomUUID } from "node:crypto";
-import { and, count, desc, eq, isNull } from "drizzle-orm";
+import { and, count, desc, eq, isNull, or } from "drizzle-orm";
 import { book, mediaItem, series, share, shareVisit, user, viewerProfile } from "#dialect/Schema";
 import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
 import { isShareLive } from "@ValenceContracts/schemas/Share";
@@ -334,6 +335,7 @@ const createDatabaseShareService = (db: AnyValenceDatabase): ShareService => {
         .where(
           and(
             eq(share.createdBy, createdBy),
+            or(isNull(share.mediaItemId), isNotExcluded()),
             ...(onlyProfileId === null ? [] : [eq(share.createdByProfileId, onlyProfileId)]),
           ),
         )

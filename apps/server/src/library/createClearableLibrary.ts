@@ -1,3 +1,4 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { and, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import {
@@ -44,7 +45,7 @@ const distinct = (held: (string | null)[]): string[] => [
  * @returns The library's parts, as the clearing work reaches them.
  */
 const createClearableLibrary = (db: AnyValenceDatabase): ClearableLibrary => {
-  const inLibrary = (libraryId: string) => eq(mediaItem.libraryId, libraryId);
+  const inLibrary = (libraryId: string) => and(eq(mediaItem.libraryId, libraryId), isNotExcluded());
 
   const itemsIn = (libraryId: string) =>
     db.select({ id: mediaItem.id }).from(mediaItem).where(inLibrary(libraryId));

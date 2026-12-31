@@ -21,6 +21,7 @@ import { readStackPart } from "@ValenceServer/library/naming/readStackPart";
 import type { MediaPart } from "@ValenceServer/transcoder/TranscoderClient";
 import { joinAdvancedSubStation } from "@ValenceServer/subtitles/joinAdvancedSubStation";
 import { joinWebVtt } from "@ValenceServer/subtitles/joinWebVtt";
+import type { TimedPart } from "@ValenceServer/subtitles/joinWebVtt";
 import { describeFailure } from "@ValenceServer/logging/describeFailure";
 
 type MediaPathLookup = {
@@ -294,8 +295,8 @@ const createSidecarSubtitleService = ({
    */
   const readJoined = async (
     track: FoundSubtitle,
-    join: typeof joinWebVtt,
-    convert: (text: string) => string,
+    join: (parts: TimedPart[]) => string | Promise<string>,
+    convert: (text: string) => string | Promise<string>,
   ): Promise<string | null> => {
     const read = await Promise.all(
       track.sources.map(async (source) => {
@@ -303,7 +304,7 @@ const createSidecarSubtitleService = ({
 
         return one === null
           ? []
-          : [{ content: convert(one.text), offsetSeconds: source.offsetSeconds }];
+          : [{ content: await convert(one.text), offsetSeconds: source.offsetSeconds }];
       }),
     );
     const parts = read.flat();

@@ -1,3 +1,4 @@
+import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { and, eq, gte, inArray, isNotNull, isNull, notExists, sql } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
 import { mediaItem, titleLikeness } from "#dialect/Schema";
@@ -40,7 +41,7 @@ const createDatabaseLikenessStore = (db: AnyValenceDatabase) => {
           kind === "film" ? isNull(mediaItem.seriesTitle) : isNotNull(mediaItem.seriesTitle),
           isNull(mediaItem.extraKind),
           isNull(mediaItem.parentId),
-          isNull(mediaItem.missingSince),
+          isStillThere(),
           isNotATrack(db),
           notExists(
             db

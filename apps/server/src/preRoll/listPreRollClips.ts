@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { readdir } from "node:fs/promises";
 import { extname, isAbsolute, join } from "node:path";
+import { PRE_ROLL_EXTENSIONS } from "@ValenceContracts/schemas/PreRoll";
 import type { PreRollClip } from "@ValenceContracts/schemas/PreRoll";
 
-const PLAYABLE_EVERYWHERE = new Set([".mp4", ".m4v", ".mov"]);
+const PLAYABLE_EVERYWHERE = new Set<string>(PRE_ROLL_EXTENSIONS);
 
-type PreRollClipOnDisk = PreRollClip & { path: string };
+type PreRollClipOnDisk = Pick<PreRollClip, "id" | "name"> & { path: string };
 
 /**
  * Reads the clips in the pre-roll folder: the films in it that every Valence player plays as they

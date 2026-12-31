@@ -9,16 +9,20 @@ import { isStillThere } from "@ValenceServer/visibility/isStillThere";
  * credited on, since one whose every track has gone missing is no longer held.
  *
  * @param db - The database the condition is built for.
+ * @param holds - Which items count, where an excluded one should too.
  * @returns The condition, on the artist table.
  */
-const artistHasSomethingStillThere = (db: AnyValenceDatabase): SQL =>
+const artistHasSomethingStillThere = (
+  db: AnyValenceDatabase,
+  holds: () => SQL = isStillThere,
+): SQL =>
   or(
     exists(
       db
         .select({ one: sql`1` })
         .from(musicTrackArtist)
         .innerJoin(mediaItem, eq(mediaItem.id, musicTrackArtist.mediaItemId))
-        .where(and(eq(musicTrackArtist.artistId, musicArtist.id), isStillThere())),
+        .where(and(eq(musicTrackArtist.artistId, musicArtist.id), holds())),
     ),
     exists(
       db
@@ -26,7 +30,7 @@ const artistHasSomethingStillThere = (db: AnyValenceDatabase): SQL =>
         .from(musicAlbum)
         .innerJoin(musicTrack, eq(musicTrack.albumId, musicAlbum.id))
         .innerJoin(mediaItem, eq(mediaItem.id, musicTrack.mediaItemId))
-        .where(and(eq(musicAlbum.artistId, musicArtist.id), isStillThere())),
+        .where(and(eq(musicAlbum.artistId, musicArtist.id), holds())),
     ),
   ) ?? sql`false`;
 

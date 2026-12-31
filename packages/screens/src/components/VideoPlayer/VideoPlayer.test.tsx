@@ -3391,6 +3391,7 @@ describe("VideoPlayer", () => {
     rerender(<VideoPlayer media={next} onClose={vi.fn()} onEnded={onEnded} />);
 
     const element = await screen.findByLabelText("Dune");
+    await settled();
 
     fireEvent.timeUpdate(element, { target: { currentTime: 0 } });
     fireEvent.ended(element);
@@ -3411,7 +3412,10 @@ describe("VideoPlayer", () => {
 
     rerender(<VideoPlayer media={next} onClose={vi.fn()} onEnded={onEnded} />);
 
-    fireEvent.timeUpdate(await screen.findByLabelText("Dune"), {
+    const element = await screen.findByLabelText("Dune");
+    await settled();
+
+    fireEvent.timeUpdate(element, {
       target: { currentTime: 7200 },
     });
 
@@ -4710,6 +4714,7 @@ describe("VideoPlayer, as an episode ends", () => {
 
   const first = anEpisode("episode-1", "First Episode", 1);
   const second = anEpisode("episode-2", "Second Episode", 2);
+  const third = anEpisode("episode-3", "Third Episode", 3);
 
   const rollCredits = () => {
     segmentsMock.mockResolvedValue([
@@ -4745,6 +4750,49 @@ describe("VideoPlayer, as an episode ends", () => {
 
     const theNextWasReadied = () =>
       startMock.mock.calls.filter((call) => call[0] === "episode-2" && call[10] === true);
+
+    it.each([
+      { handOver: "with no gap", willCarryOn: true },
+      { handOver: "after a gap", willCarryOn: false },
+    ])(
+      "moves on only one episode when Play Next is pressed during the outro, $handOver",
+      async ({ willCarryOn }) => {
+        const actor = userEvent.setup({ pointerEventsCheck: 0 });
+        const onSelectEpisode = vi.fn();
+        const onEnded = vi.fn();
+        const onProgress = vi.fn();
+        const theRest = {
+          onClose: vi.fn(),
+          episodes: [first, second, third],
+          onSelectEpisode,
+          onEnded,
+          onProgress,
+          willCarryOn,
+        };
+        startsWithItsOwnSession();
+        rollCredits();
+        const { rerender } = renderInAnAddress(<VideoPlayer media={first} {...theRest} />);
+
+        await reach(1765);
+        await waitFor(() => {
+          expect(theNextWasReadied()).toHaveLength(willCarryOn ? 1 : 0);
+        });
+        await actor.click(await screen.findByRole("button", { name: "Play Next" }));
+
+        const element = screen.getByLabelText("First Episode");
+        Object.defineProperty(element, "currentTime", { configurable: true, value: 1790 });
+        fireEvent.timeUpdate(element);
+        fireEvent.ended(element);
+
+        rerender(<VideoPlayer media={second} {...theRest} />);
+        fireEvent.timeUpdate(element);
+        fireEvent.ended(element);
+
+        expect(onSelectEpisode).toHaveBeenCalledExactlyOnceWith(second);
+        expect(onEnded).not.toHaveBeenCalled();
+        expect(onProgress).toHaveBeenLastCalledWith(1800, 1800);
+      },
+    );
 
     it("makes the next episode ready in the last stretch of this one", async () => {
       startsWithItsOwnSession();

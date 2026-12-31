@@ -13,6 +13,7 @@ import type { Candidates } from "@ValenceServer/metadata/findCandidates";
 import type { CatalogueSearching, CatalogueMatch } from "@ValenceServer/library/MetadataProvider";
 import type { TitleListService } from "@ValenceServer/metadata/createTitleListService";
 import type { BulkTitleEditor } from "@ValenceServer/metadata/createBulkTitleEditor";
+import type { TitleExclusion } from "@ValenceServer/metadata/createTitleExclusion";
 import type { OrphanedEditsService } from "@ValenceServer/metadata/createOrphanedEdits";
 import type { TitleMetadataService } from "@ValenceServer/metadata/createTitleMetadataService";
 import type { StreamService } from "@ValenceServer/streamSources/createStreamService";
@@ -272,6 +273,7 @@ type CreateAppOptions = {
   titleMetadata?: TitleMetadataService;
   titleList?: TitleListService;
   bulkTitles?: BulkTitleEditor;
+  titleExclusion?: TitleExclusion;
   orphanedEdits?: OrphanedEditsService;
   findCandidates?: (asked: CatalogueSearching) => Promise<Candidates>;
   findCataloguePeople?: (name: string) => Promise<CataloguePerson[]>;

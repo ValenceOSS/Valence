@@ -1,3 +1,6 @@
+import { artistHasSomethingStillThere } from "@ValenceServer/visibility/artistHasSomethingStillThere";
+import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { randomUUID } from "node:crypto";
 import { and, eq, inArray, isNotNull, isNull, like, lt, ne, notExists, or, sql } from "drizzle-orm";
 import { truth } from "@ValenceDatabase/truth";
@@ -154,6 +157,7 @@ const createDatabaseMusicStore = (
         modifiedAtMs: mediaItem.modifiedAtMs,
         lyricsModifiedAtMs: musicTrack.lyricsModifiedAtMs,
         missingSince: mediaItem.missingSince,
+        excludedAt: mediaItem.excludedAt,
       })
       .from(mediaItem)
       .innerJoin(musicTrack, eq(musicTrack.mediaItemId, mediaItem.id))
@@ -792,6 +796,7 @@ const createDatabaseMusicStore = (
         and(
           eq(musicAlbum.libraryId, libraryId),
           isNull(musicAlbum.artworkPath),
+          albumHasSomethingStillThere(db),
           isAgain ? undefined : isNull(musicAlbum.lookedUpAt),
         ),
       ),
@@ -813,6 +818,7 @@ const createDatabaseMusicStore = (
       .where(
         and(
           eq(musicArtist.libraryId, libraryId),
+          artistHasSomethingStillThere(db),
           isAgain
             ? undefined
             : or(isNull(musicArtist.lookedUpAt), isNull(musicArtist.bannerLookedUpAt)),
@@ -831,7 +837,7 @@ const createDatabaseMusicStore = (
       .select({ id: mediaItem.id, title: mediaItem.title })
       .from(musicTrackArtist)
       .innerJoin(mediaItem, eq(mediaItem.id, musicTrackArtist.mediaItemId))
-      .where(eq(musicTrackArtist.artistId, artistId)),
+      .where(and(eq(musicTrackArtist.artistId, artistId), isNotExcluded())),
 
   setVideo: async (trackId, videoKey) => {
     await db.update(musicTrack).set({ videoKey }).where(eq(musicTrack.mediaItemId, trackId));
@@ -853,6 +859,7 @@ const createDatabaseMusicStore = (
         and(
           eq(mediaItem.libraryId, libraryId),
           isNull(musicTrack.lyrics),
+          isNotExcluded(),
           isAgain ? undefined : isNull(musicTrack.lyricsLookedUpAt),
         ),
       ),

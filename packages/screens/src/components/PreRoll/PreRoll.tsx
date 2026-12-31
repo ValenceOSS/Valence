@@ -8,16 +8,17 @@ import { t } from "@ValenceI18n/t";
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;
 
 /**
- * The clip played before a film or episode, filling the screen, with a way to skip it. It hands on
- * to the title when it ends, when it is skipped, and when it cannot be played at all — a clip the
+ * A clip played around a film or episode, filling the screen, with a way to skip it unless this
+ * viewer may not. It hands on when it ends, when it is skipped, and when it cannot be played at all — a clip the
  * browser refuses, or one that has not started within a few seconds — so a pre-roll can only ever
  * delay a title, never stop it.
  *
  * @param address - Where the clip is.
  * @param label - What is about to play, read out over the clip.
- * @param onDone - Told once the title should start.
+ * @param isSkippable - Whether a way to skip it is offered.
+ * @param onDone - Told once what follows should start.
  */
-const PreRoll = ({ address, label, onDone }: PreRollProps) => {
+const PreRoll = ({ address, label, isSkippable = true, onDone }: PreRollProps) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const prefersReducedMotion = useReducedMotionConfig();
 
@@ -61,11 +62,13 @@ const PreRoll = ({ address, label, onDone }: PreRollProps) => {
         className="h-full w-full object-contain"
       />
 
-      <div className="absolute end-6 bottom-6">
-        <Button variant="secondary" size="sm" onClick={onDone}>
-          {t("common.skip")}
-        </Button>
-      </div>
+      {isSkippable ? (
+        <div className="absolute end-6 bottom-6">
+          <Button variant="secondary" size="sm" onClick={onDone}>
+            {t("common.skip")}
+          </Button>
+        </div>
+      ) : null}
     </motion.div>
   );
 };

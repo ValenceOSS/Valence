@@ -62,11 +62,14 @@ const WatchingTogether = ({
   const [openedOn] = useState(mediaId);
   const preRoll = usePreRoll(
     mediaId,
-    mediaId === openedOn &&
-      beginning.kind !== "wait" &&
+    beginning.kind !== "wait" &&
       beginning.atSeconds === 0 &&
       invitedTo === null &&
-      partyMediaId === null,
+      partyMediaId === null
+      ? mediaId === openedOn
+        ? "start"
+        : "between"
+      : null,
   );
   const leaveTheParty = () => {
     if (invitedTo !== null || watchParty.party?.kind === "watch") {
@@ -96,7 +99,14 @@ const WatchingTogether = ({
   }
 
   if (preRoll.kind === "clip") {
-    return <APreRoll address={preRoll.address} onDone={preRoll.onDone} />;
+    return (
+      <APreRoll
+        key={preRoll.address}
+        address={preRoll.address}
+        isSkippable={preRoll.isSkippable}
+        onDone={preRoll.onDone}
+      />
+    );
   }
 
   return (

@@ -9,14 +9,15 @@ import { isStillThere } from "@ValenceServer/visibility/isStillThere";
  * missing is kept a while for what viewers have of it but is no longer held.
  *
  * @param db - The database the condition is built for.
+ * @param holds - Which items count, where an excluded one should too.
  * @returns The condition, on the programme table.
  */
-const hasSomethingStillThere = (db: AnyValenceDatabase): SQL =>
+const hasSomethingStillThere = (db: AnyValenceDatabase, holds: () => SQL = isStillThere): SQL =>
   exists(
     db
       .select({ one: sql`1` })
       .from(mediaItem)
-      .where(and(eq(mediaItem.seriesId, series.id), isStillThere())),
+      .where(and(eq(mediaItem.seriesId, series.id), holds())),
   );
 
 export { hasSomethingStillThere };

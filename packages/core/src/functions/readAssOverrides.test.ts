@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { parseAssOverrides } from "@ValenceCore/functions/parseAssOverrides";
+import { readAssOverrides } from "@ValenceCore/functions/readAssOverrides";
+import { readAssScript } from "@ValenceCore/functions/readAssScript";
 
-const read = (block: string) => parseAssOverrides(block);
+const read = (block: string) =>
+  readAssOverrides(
+    readAssScript(`[Events]\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,{${block}}words`)
+      .tree.events.dialogue[0]?.Text.parsed[0]?.tags ?? [],
+  );
 
 describe("reading the overrides a line carries in braces", () => {
   it("reads the switches that turn lettering on and off", () => {

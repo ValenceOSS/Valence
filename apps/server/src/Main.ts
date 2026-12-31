@@ -106,6 +106,9 @@ import { withJoinedInputs } from "@ValenceServer/transcoder/withJoinedInputs";
 import { createPartsOf } from "@ValenceServer/library/createPartsOf";
 import { createPartsOfMany } from "@ValenceServer/library/createPartsOfMany";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { createTitleExclusion } from "@ValenceServer/metadata/createTitleExclusion";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { createFilePictureStore } from "@ValenceServer/pictures/createFilePictureStore";
 import { brandLogoAddress } from "@ValenceServer/brand/brandLogoAddress";
 import { BRAND_LOGO_LIMITS } from "@ValenceServer/brand/BRAND_LOGO_LIMITS";
@@ -1160,7 +1163,7 @@ const readLibraryBytes = async (): Promise<number> => {
     .select({ total: sql<number>`coalesce(sum(${mediaItem.sizeBytes}), 0)` })
     .from(mediaItem)
     .innerJoin(library, eq(library.id, mediaItem.libraryId))
-    .where(and(isStillThere(), heldOnThisServer()));
+    .where(and(isFileThere(), heldOnThisServer()));
 
   return Number(rows[0]?.total ?? 0);
 };
@@ -6964,7 +6967,7 @@ const playbackService = createPlaybackService({
             eq(mediaPreviewOverride.path, mediaItem.path),
           ),
         )
-        .where(eq(mediaItem.id, mediaId))
+        .where(and(eq(mediaItem.id, mediaId), isNotExcluded()))
         .limit(1);
 
       const row = rows[0];
@@ -7030,7 +7033,7 @@ const downloadService = createDownloadService({
         })
         .from(mediaItem)
         .innerJoin(library, eq(library.id, mediaItem.libraryId))
-        .where(and(eq(mediaItem.id, mediaId), eq(library.isStreamed, false)))
+        .where(and(eq(mediaItem.id, mediaId), eq(library.isStreamed, false), isNotExcluded()))
         .limit(1);
 
       const row = rows[0];
@@ -7167,7 +7170,7 @@ const reencodeService = createDatabaseReencodeService({
         })
         .from(mediaItem)
         .innerJoin(library, eq(library.id, mediaItem.libraryId))
-        .where(and(eq(mediaItem.id, mediaId), eq(library.isStreamed, false)))
+        .where(and(eq(mediaItem.id, mediaId), eq(library.isStreamed, false), isNotExcluded()))
         .limit(1);
 
       const row = rows[0];
@@ -7985,6 +7988,7 @@ const app = createApp({
     void jobs.enqueue(FIND_CHAPTERS_JOB, {}, FIND_CHAPTERS_JOB);
   },
   titleList: titleListService,
+  titleExclusion: createTitleExclusion(db),
   orphanedEdits: createOrphanedEdits({
     subjects: titleEdits.subjects,
     titles: titleListService.subjects,
