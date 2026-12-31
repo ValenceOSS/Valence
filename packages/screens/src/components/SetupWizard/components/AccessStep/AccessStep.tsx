@@ -1,10 +1,8 @@
-import { useId } from "react";
-import { Alert as AlertIcon, Lock as LockIcon, Unlock as UnlockIcon } from "@keyline-icons/react";
-import { Button } from "@ValenceUI/Button";
-import { Callout } from "@ValenceUI/Callout";
-import { Icon } from "@ValenceUI/Icon";
-import { Switch } from "@ValenceUI/Switch";
-import { Link } from "@ValenceUI/Link";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { Section } from "@ValenceLabs/core/components/Section/Section";
+import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
 import { t } from "@ValenceI18n/t";
 import { SetupStepFrame } from "@ValenceScreens/components/SetupWizard/components/SetupStepFrame/SetupStepFrame";
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
@@ -46,24 +44,19 @@ const AccessStep = ({
   onBack,
   onCreate,
 }: AccessStepProps) => {
-  const explanationId = useId();
-  const statisticsId = useId();
   const isPlainHere = detectedOrigin.startsWith("http://");
 
   return (
     <SetupStepFrame
       title={t("common.access")}
       lead={t("screens.setupWizard.accessStep.valenceOnlyAcceptsSignInsFrom")}
-      back={
-        <Button variant="ghost" disabled={isCreating} onClick={onBack}>
-          {t("common.back")}
-        </Button>
-      }
+      onBack={onBack}
+      isBackDisabled={isCreating}
       actions={
         <Button
-          variant="confirm"
-          size="lg"
-          isLoading={isCreating}
+          variant="primary"
+          morph={false}
+          loading={isCreating}
           disabled={origins.length === 0}
           onClick={onCreate}
         >
@@ -71,80 +64,55 @@ const AccessStep = ({
         </Button>
       }
     >
-      <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-semibold text-text">
-          {t("screens.setupWizard.trustedOrigins")}
-        </h2>
-
+      <Section title={t("screens.setupWizard.trustedOrigins")}>
         <OriginList
           origins={origins}
           onOriginsChange={onOriginsChange}
           suggestedOrigins={suggestedOrigins}
           browserOrigin={detectedOrigin}
         />
-      </section>
+      </Section>
 
-      <section className="flex flex-col gap-2">
-        <Switch
-          label={t("screens.setupWizard.thisServerIsReachedOverHTTPS")}
-          isOn={cookieSecure}
-          onToggle={() => {
-            onCookieSecureChange(!cookieSecure);
-          }}
-          describedBy={explanationId}
-        />
-
-        <p
-          id={explanationId}
-          className="flex items-start gap-2 text-sm leading-relaxed text-text-muted"
-        >
-          <Icon of={cookieSecure ? LockIcon : UnlockIcon} size={16} className="mt-0.5 shrink-0" />
-          {cookieSecure
+      <Switch
+        label={t("screens.setupWizard.thisServerIsReachedOverHTTPS")}
+        description={
+          cookieSecure
             ? t("screens.setupWizard.secureCookiesWillBeUsedLogin")
-            : t("screens.setupWizard.cookiesWillNotBeMarkedSecure")}
-        </p>
-      </section>
+            : t("screens.setupWizard.cookiesWillNotBeMarkedSecure")
+        }
+        checked={cookieSecure}
+        onCheckedChange={onCookieSecureChange}
+      />
 
-      <section className="flex flex-col gap-2">
-        <Switch
-          label={t("common.shareAnonymousUsageStatistics")}
-          isOn={sharesUsageStatistics && !isTelemetryOffByEnvironment}
-          disabled={isTelemetryOffByEnvironment}
-          onToggle={() => {
-            onSharesUsageStatisticsChange(!sharesUsageStatistics);
-          }}
-          describedBy={statisticsId}
-        />
+      {isTelemetryOffByEnvironment ? null : (
+        <div className="flex flex-col gap-2">
+          <Switch
+            label={t("common.shareAnonymousUsageStatistics")}
+            checked={sharesUsageStatistics}
+            onCheckedChange={onSharesUsageStatisticsChange}
+          />
 
-        <p id={statisticsId} className="text-sm leading-relaxed text-text-muted">
-          {isTelemetryOffByEnvironment ? (
-            t("common.anonymousStatisticsAreTurnedOffByTheEnvironment")
-          ) : (
+          <p className="text-sm text-muted">
             <Sentence
               words="screens.setupWizard.accessStep.onceADayValenceSendsAFewAnonymousCountsLink"
               fillings={{
                 link: <Link href={TELEMETRY_DOCS}>{t("common.whatIsSentAndWhy")}</Link>,
               }}
             />
-          )}
-        </p>
-      </section>
+          </p>
+        </div>
+      )}
 
       {cookieSecure && isPlainHere ? (
-        <Callout
+        <Alert
           tone="warning"
-          icon={AlertIcon}
           title={t("screens.setupWizard.accessStep.thisBrowserReachedItOverPlainHttp")}
         >
           {t("screens.setupWizard.accessStep.signingInHereStopsWorking")}
-        </Callout>
+        </Alert>
       ) : null}
 
-      {problem === null ? null : (
-        <p role="alert" className="text-sm text-danger">
-          {problem}
-        </p>
-      )}
+      {problem === null ? null : <Alert tone="error" title={problem} />}
     </SetupStepFrame>
   );
 };

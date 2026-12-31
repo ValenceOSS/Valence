@@ -129,7 +129,7 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
 
       <div className="flex w-full flex-wrap items-end justify-between gap-x-16 gap-y-10">
         <div className="flex max-w-2xl flex-col items-start gap-6">
-          <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+          <h1 className="text-4xl font-semibold text-text sm:text-5xl">
             {t("common.signInWithYourPhone")}
           </h1>
 
@@ -143,7 +143,7 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
                 {problem}
               </p>
 
-              <Button variant="primary" size="lg" shape="pill" morph={false} onClick={askAgain}>
+              <Button variant="primary" morph={false} onClick={askAgain}>
                 {t("screens.televisionHandoff.askForAnotherCode")}
               </Button>
             </>
@@ -157,7 +157,7 @@ const TelevisionHandoff = ({ name, onSignedIn }: TelevisionHandoffProps) => {
                 )}
               </p>
 
-              <p className="font-mono text-[clamp(3rem,6vw,5rem)] leading-none font-semibold tracking-[0.2em] text-text">
+              <p className="font-mono text-5xl font-semibold tracking-widest text-text">
                 {grant.userCode}
               </p>
 

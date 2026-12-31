@@ -419,7 +419,7 @@ const LibrariesPanel = ({
     <Card
       title={t("common.libraries")}
       padding="none"
-      className="min-h-[calc(100dvh-5.5rem)] [&>.v-card-body]:flex [&>.v-card-body]:flex-col"
+      className="flex-1 [&>.v-card-body]:flex [&>.v-card-body]:flex-col"
       actions={
         <>
           <PanelCardAction

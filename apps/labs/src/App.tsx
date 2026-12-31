@@ -53,6 +53,7 @@ import { EmptyStatePage } from "@ValenceLabsSite/pages/EmptyStatePage";
 import { ErrorStatePage } from "@ValenceLabsSite/pages/ErrorStatePage";
 import { CardPage } from "@ValenceLabsSite/pages/CardPage";
 import { EditableListPage } from "@ValenceLabsSite/pages/EditableListPage";
+import { OnColourPage } from "@ValenceLabsSite/pages/OnColourPage";
 import { AvatarTimelinePage } from "@ValenceLabsSite/pages/AvatarTimelinePage";
 import { MediaPlayerPage } from "@ValenceLabsSite/pages/MediaPlayerPage";
 import { ProgrammeGuidePage } from "@ValenceLabsSite/pages/ProgrammeGuidePage";
@@ -165,6 +166,7 @@ const PAGES: Readonly<Record<string, ComponentType>> = {
   "gradient-tile": GradientTilePage,
   "styled-name": StyledNamePage,
   "editable-list": EditableListPage,
+  "on-colour": OnColourPage,
   section: SectionPage,
   "scroll-area": ScrollAreaPage,
   collapsible: CollapsiblePage,

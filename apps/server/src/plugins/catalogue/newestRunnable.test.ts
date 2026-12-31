@@ -43,6 +43,18 @@ describe("newestRunnable", () => {
     expect(chosen?.name).toBe("Anime Tracker");
   });
 
+  it("puts a release above its prereleases, and orders prereleases part by part", () => {
+    const entry = anEntry(aVersion("1.3.0-beta.10", "^1.0"), [
+      aVersion("1.3.0-beta.2", "^1.0"),
+      aVersion("1.3.0", "^1.0"),
+    ]);
+
+    expect(newestRunnable(entry, "1.3.0")?.version).toBe("1.3.0");
+    expect(
+      newestRunnable(anEntry(aVersion("1.3.0-beta.2", "^1.0"), [entry]), "1.3.0")?.version,
+    ).toBe("1.3.0-beta.10");
+  });
+
   it("finds nothing where no version runs here", () => {
     expect(newestRunnable(anEntry(aVersion("2.0.0", "^2.0"), []), "1.3.0")).toBeNull();
   });

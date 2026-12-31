@@ -65,7 +65,7 @@ const NumberField = ({
         }}
       >
         <BaseNumberField.Group
-          className="flex items-center gap-2 rounded-[999px] bg-wash p-1.5 [corner-shape:round] has-[.v-num-input:focus-visible]:[box-shadow:0_0_0_2px_var(--color-ring)]"
+          className="flex items-center gap-2 rounded-[999px] bg-field p-1.5 [corner-shape:round] has-[.v-num-input:focus-visible]:[box-shadow:0_0_0_2px_var(--color-ring)]"
           aria-label={label}
         >
           <BaseNumberField.Decrement

@@ -1,5 +1,5 @@
-import { Button } from "@ValenceUI/Button";
-import { ProgressBar } from "@ValenceUI/ProgressBar";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import type { RunProgressProps } from "@ValenceScreens/components/ImportWizard/components/RunProgress/RunProgress.types";
@@ -22,11 +22,12 @@ const RunProgress = ({ run, onCancel }: RunProgressProps) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <ProgressBar
+      <Progress
         label={phase}
+        showLabel
         value={fraction === null ? null : Math.round(fraction * 100)}
         max={100}
-        readout={
+        detail={
           progress === null || progress.total === 0
             ? null
             : t("screens.importWizard.runProgress.processedOfTotal", {
@@ -37,7 +38,7 @@ const RunProgress = ({ run, onCancel }: RunProgressProps) => {
       />
 
       <div>
-        <Button variant="secondary" size="sm" onClick={onCancel}>
+        <Button variant="secondary" morph={false} onClick={onCancel}>
           {t("common.stop")}
         </Button>
       </div>

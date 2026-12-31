@@ -19,6 +19,13 @@ const renderDone = (props: Partial<DoneStepProps> = {}) =>
   );
 
 describe("DoneStep", () => {
+  it("says they are all set", () => {
+    renderDone();
+
+    expect(screen.getByText("Welcome to Valence")).toBeInTheDocument();
+    expect(screen.getByText(/You’re all set/)).toBeInTheDocument();
+  });
+
   it("lists everything this visit set up", () => {
     renderDone();
 

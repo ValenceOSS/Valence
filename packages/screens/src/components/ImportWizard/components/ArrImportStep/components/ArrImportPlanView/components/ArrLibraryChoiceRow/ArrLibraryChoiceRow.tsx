@@ -1,8 +1,9 @@
-import { Badge } from "@ValenceUI/Badge";
-import { SegmentedRow } from "@ValenceUI/SegmentedRow";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
 import type { ArrLibraryChoice } from "@ValenceContracts/schemas/ArrImport";
-import type { ArrLibraryChoiceRowProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow.types";
 import { t } from "@ValenceI18n/t";
+import type { ArrLibraryChoiceRowProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrImportPlanView/components/ArrLibraryChoiceRow/ArrLibraryChoiceRow.types";
 
 /**
  * One library an app fills, and who fulfils its requests from now on: the app, which keeps doing
@@ -29,37 +30,39 @@ const ArrLibraryChoiceRow = ({
   ];
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-border p-3">
+    <div className="flex flex-col gap-2 rounded-lg border border-line p-4">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-medium text-text">{library.libraryName}</span>
-        <span className="text-xs text-text-muted">
+        <span className="text-xs text-muted">
           {t("screens.importWizard.arrImportStep.filledByAppFrom", {
             app,
             folders: library.rootFolders.join(", "),
           })}
         </span>
         {library.isGuessed ? (
-          <Badge size="sm" tone="warning">
-            {t("screens.importWizard.arrImportStep.matchedByNameOnly")}
-          </Badge>
+          <Badge tone="warning">{t("screens.importWizard.arrImportStep.matchedByNameOnly")}</Badge>
         ) : null}
       </div>
 
-      <SegmentedRow
+      <ToggleGroup
         label={t("screens.importWizard.arrImportStep.whoFulfilsLibrary", {
           library: library.libraryName,
         })}
-        size="xs"
-        items={items}
         value={choice}
-        onSelect={(id) => {
-          if (!isDisabled) {
-            onChoose(id === "takeOver" || id === "leave" ? id : "handOff");
-          }
+        disabled={isDisabled}
+        className="self-start"
+        onValueChange={(id) => {
+          onChoose(id === "takeOver" || id === "leave" ? id : "handOff");
         }}
-      />
+      >
+        {items.map((item) => (
+          <Toggle key={item.id} value={item.id}>
+            {item.label}
+          </Toggle>
+        ))}
+      </ToggleGroup>
 
-      <p className="text-xs text-text-muted">
+      <p className="text-xs text-muted">
         {choice === "handOff"
           ? t("screens.importWizard.arrImportStep.handOffExplained", { app })
           : choice === "takeOver"

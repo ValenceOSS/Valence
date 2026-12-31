@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
-import { Badge } from "@ValenceUI/Badge";
-import { Button } from "@ValenceUI/Button";
-import { CouldNotRead } from "@ValenceUI/CouldNotRead";
-import { Spinner } from "@ValenceUI/Spinner";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { createImportLibraries } from "@ValenceClient/imports/createImportLibraries";
 import { fetchImportLibraries } from "@ValenceClient/imports/fetchImportLibraries";
 import { linkImportLibrary } from "@ValenceClient/imports/linkImportLibrary";
@@ -17,7 +17,7 @@ import type {
 import { t } from "@ValenceI18n/t";
 import { translateMessage } from "@ValenceI18n/translateMessage";
 import { Choice } from "@ValenceScreens/components/Choice/Choice";
-import { PanelCard } from "@ValenceUI/PanelCard";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { LIBRARY_KIND_NAMES } from "@ValenceScreens/components/AdminArea/LIBRARY_KIND_NAMES";
 import { PathMappings } from "@ValenceScreens/components/ImportWizard/components/LibrariesStep/components/PathMappings/PathMappings";
 import { ScanFollower } from "@ValenceScreens/components/ScanFollower/ScanFollower";
@@ -92,8 +92,10 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
   if (problem !== null) {
     return (
-      <CouldNotRead
-        said={problem}
+      <ErrorState
+        size="section"
+        title={t("error.common.thatCouldNotBeDone")}
+        detail={problem}
         onTryAgain={() => {
           void load();
         }}
@@ -102,13 +104,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
   }
 
   if (read === null) {
-    return (
-      <Spinner
-        isCentered
-        size="sm"
-        label={t("screens.importWizard.librariesStep.readingTheLibraries")}
-      />
-    );
+    return <Spinner label={t("screens.importWizard.librariesStep.readingTheLibraries")} />;
   }
 
   const save = async (mappings: PathMapping[]) => {
@@ -191,7 +187,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
   return (
     <div className="flex flex-col gap-6">
-      <PanelCard title={t("screens.importWizard.librariesStep.whereAreTheFolders")}>
+      <Card title={t("screens.importWizard.librariesStep.whereAreTheFolders")}>
         <PathMappings
           sourceName={source.name}
           mappings={read.mappings}
@@ -200,9 +196,9 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
             void save(mappings);
           }}
         />
-      </PanelCard>
+      </Card>
 
-      <PanelCard title={t("common.libraries")}>
+      <Card title={t("common.libraries")}>
         <ul className="flex flex-col gap-5">
           {read.libraries.map((library) => (
             <li key={library.sourceLibraryId} className="flex flex-col gap-2">
@@ -210,14 +206,12 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
                 <span className="text-sm font-semibold text-text">{library.name}</span>
 
                 {library.kind === null ? null : (
-                  <Badge size="sm" tone="quiet">
-                    {LIBRARY_KIND_NAMES[library.kind].label}
-                  </Badge>
+                  <Badge tone="quiet">{LIBRARY_KIND_NAMES[library.kind].label}</Badge>
                 )}
               </div>
 
               {library.kind === null ? (
-                <p className="text-sm text-text-muted">
+                <p className="text-sm text-muted">
                   {t("screens.importWizard.librariesStep.valenceHasNoLibraryLikeThis")}
                 </p>
               ) : (
@@ -226,7 +220,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
                   return (
                     <div key={key} className="flex flex-col gap-1 ps-2">
-                      <span className="font-mono text-xs text-text-muted">
+                      <span className="font-mono text-xs text-muted">
                         {t("screens.importWizard.librariesStep.sourcePathBecomesValencePath", {
                           sourcePath: location.sourcePath,
                           valencePath: location.valencePath,
@@ -284,7 +278,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
 
                       {location.libraryId === null ? null : (
                         <span>
-                          <Badge size="sm" tone="success">
+                          <Badge tone="success">
                             {t("screens.importWizard.arrImportStep.alreadyInValence")}
                           </Badge>
                         </span>
@@ -300,7 +294,7 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
         <div className="mt-5">
           <Button
             variant="secondary"
-            isLoading={isMaking}
+            loading={isMaking}
             disabled={wanted.length === 0}
             onClick={() => {
               void make();
@@ -309,14 +303,14 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
             {t("screens.importWizard.librariesStep.makeAndScanTheseLibraries")}
           </Button>
         </div>
-      </PanelCard>
+      </Card>
 
       {made.length === 0 ? null : (
-        <PanelCard title={t("screens.adminArea.describeScanKind.scanning")}>
+        <Card title={t("screens.adminArea.describeScanKind.scanning")}>
           <div className="flex flex-col gap-4">
             {made.map(({ created, name }) =>
               created.problem !== null ? (
-                <p key={created.sourcePath} role="alert" className="text-sm text-danger">
+                <p key={created.sourcePath} role="alert" className="text-sm text-error">
                   {translateMessage(created.problem)}
                 </p>
               ) : created.jobId === null ? null : (
@@ -329,21 +323,19 @@ const LibrariesStep = ({ source, onContinue, onBack }: LibrariesStepProps) => {
               ),
             )}
           </div>
-        </PanelCard>
+        </Card>
       )}
 
       {scanning.size === 0 ? null : (
-        <p className="text-sm text-text-muted">
+        <p className="text-sm text-muted">
           {t("screens.importWizard.librariesStep.waitForTheScansToFinish")}
         </p>
       )}
 
       <div className="flex items-center justify-between gap-3">
-        <Button variant="ghost" className="-ms-3" onClick={onBack}>
-          {t("common.back")}
-        </Button>
+        <Button onClick={onBack}>{t("common.back")}</Button>
 
-        <Button variant="confirm" size="lg" disabled={scanning.size > 0} onClick={onContinue}>
+        <Button variant="primary" disabled={scanning.size > 0} onClick={onContinue}>
           {t("common.continue")}
         </Button>
       </div>

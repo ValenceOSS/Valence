@@ -252,6 +252,7 @@ const TabsPage = () => {
               )}
               value={place}
               onNavigate={setPlace}
+              shape="pill"
             />
           </div>
         </Demo>

@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { Button } from "@ValenceUI/Button";
-import { ChoiceList } from "@ValenceUI/ChoiceList";
-import { TextField } from "@ValenceUI/TextField";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { Radio } from "@ValenceLabs/core/components/Radio/Radio";
+import { RadioGroup } from "@ValenceLabs/core/components/RadioGroup/RadioGroup";
 import { connectImportSource } from "@ValenceClient/imports/connectImportSource";
 import { forgetImportSource } from "@ValenceClient/imports/forgetImportSource";
 import { MediaImportKindSchema } from "@ValenceContracts/schemas/MediaImport";
 import type { MediaImportKind } from "@ValenceContracts/schemas/MediaImport";
 import { t } from "@ValenceI18n/t";
-import { PanelCard } from "@ValenceUI/PanelCard";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
 import type { SourceStepProps } from "@ValenceScreens/components/ImportWizard/components/SourceStep/SourceStep.types";
 
 /**
@@ -74,7 +76,7 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
   return (
     <div className="flex flex-col gap-6">
       {sources.length === 0 ? null : (
-        <PanelCard title={t("screens.importWizard.sourceStep.connectedBefore")}>
+        <Card title={t("screens.importWizard.sourceStep.connectedBefore")}>
           <ul className="flex flex-col gap-2">
             {sources.map((source) => (
               <li key={source.id} className="flex items-center justify-between gap-3">
@@ -87,7 +89,6 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
 
                 <span className="flex shrink-0 gap-2">
                   <Button
-                    size="sm"
                     variant="secondary"
                     onClick={() => {
                       void forgetImportSource(source.id).then((answer) => {
@@ -102,7 +103,6 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
 
                   <Button
                     variant="secondary"
-                    size="sm"
                     onClick={() => {
                       onConnected(source);
                     }}
@@ -113,57 +113,67 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
               </li>
             ))}
           </ul>
-        </PanelCard>
+        </Card>
       )}
 
-      <PanelCard title={t("common.server")}>
+      <Card title={t("common.server")}>
         <div className="flex flex-col gap-4">
-          <ChoiceList
+          <RadioGroup
             label={t("screens.importWizard.sourceStep.whereIsEverythingNow")}
+            look="tiles"
             value={kind}
-            onChoose={(chosen) => {
+            onValueChange={(chosen) => {
               const read = MediaImportKindSchema.safeParse(chosen);
 
               if (read.success) {
                 setKind(read.data);
               }
             }}
-            look="tiles"
-            choices={(["jellyfin", "emby", "plex"] as const).map((one) => ({
-              id: one,
-              title: wordsFor(one).title,
-              detail:
-                one === "plex"
-                  ? t("screens.importWizard.sourceStep.signsInWithPlexToken")
-                  : t("screens.importWizard.sourceStep.signsInWithApiKey"),
-            }))}
-          />
+          >
+            {(["jellyfin", "emby", "plex"] as const).map((one) => (
+              <Radio
+                key={one}
+                value={one}
+                label={wordsFor(one).title}
+                description={
+                  one === "plex"
+                    ? t("screens.importWizard.sourceStep.signsInWithPlexToken")
+                    : t("screens.importWizard.sourceStep.signsInWithApiKey")
+                }
+              />
+            ))}
+          </RadioGroup>
 
-          <TextField
+          <Field
             label={t("common.address")}
-            type="url"
-            value={url}
-            onValueChange={setUrl}
-            placeholder={words.address}
-            autoComplete="url"
             description={t("screens.importWizard.sourceStep.theAddressValenceCanReachItOn")}
-          />
+          >
+            <Input
+              type="url"
+              value={url}
+              onValueChange={setUrl}
+              placeholder={words.address}
+              autoComplete="url"
+            />
+          </Field>
 
-          <TextField
+          <Field
             label={words.key}
-            type="password"
-            value={token}
-            onValueChange={setToken}
             description={words.where}
-            autoComplete="new-password"
             {...(problem === null ? {} : { error: problem })}
-          />
+          >
+            <Input
+              type="password"
+              value={token}
+              onValueChange={setToken}
+              autoComplete="new-password"
+            />
+          </Field>
 
           <div className="flex justify-end">
             <Button
-              variant="confirm"
-              size="lg"
-              isLoading={isConnecting}
+              variant="primary"
+              loading={isConnecting}
               disabled={url.trim() === "" || token.trim() === ""}
               onClick={() => {
                 void connect();
@@ -173,7 +183,7 @@ const SourceStep = ({ sources, onConnected, onForgotten }: SourceStepProps) => {
             </Button>
           </div>
         </div>
-      </PanelCard>
+      </Card>
     </div>
   );
 };

@@ -28,7 +28,7 @@ import { sealSecret } from "@ValenceServer/plugins/sealSecret";
 import { openSecret } from "@ValenceServer/plugins/openSecret";
 import { changeSettings } from "@ValenceServer/plugins/service/changeSettings";
 import { carrySettings } from "@ValenceServer/plugins/service/carrySettings";
-import { compareVersions } from "@ValenceSDK/package/compareVersions";
+import { gt, lt } from "semver";
 import { newestRunnable } from "@ValenceServer/plugins/catalogue/newestRunnable";
 import { describeManifest } from "@ValenceServer/plugins/service/describeManifest";
 import { summaryOf } from "@ValenceServer/plugins/service/summaryOf";
@@ -1024,7 +1024,7 @@ const createPluginService = ({
           );
     const warnings = [
       ...extraWarnings,
-      ...(existing !== null && compareVersions(manifest.version, existing.version) < 0
+      ...(existing !== null && lt(manifest.version, existing.version)
         ? [
             t("server.service.pluginService.versionIsOlderThanTheInstalled", {
               version: manifest.version,
@@ -1307,10 +1307,7 @@ const createPluginService = ({
         (await store.list()).map((record) => {
           const newer = latest.get(record.id);
 
-          return summarise(
-            record,
-            newer !== undefined && compareVersions(newer, record.version) > 0 ? newer : null,
-          );
+          return summarise(record, newer !== undefined && gt(newer, record.version) ? newer : null);
         }),
       );
     },

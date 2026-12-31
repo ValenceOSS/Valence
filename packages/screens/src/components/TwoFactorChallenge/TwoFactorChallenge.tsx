@@ -98,7 +98,6 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
         {isTotp ? (
           <OtpInput
             length={TOTP_LENGTH}
-            size="lg"
             autoFocus
             value={code}
             onValueChange={(typed) => {
@@ -112,8 +111,6 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
           />
         ) : (
           <Input
-            size="lg"
-            shape="pill"
             autoFocus
             value={code}
             onValueChange={(typed) => {
@@ -127,7 +124,7 @@ const TwoFactorChallenge = ({ onVerified }: TwoFactorChallengeProps) => {
       </Field>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button type="submit" variant="primary" shape="pill" morph={false} loading={isSubmitting}>
+        <Button type="submit" variant="primary" morph={false} loading={isSubmitting}>
           {t("screens.twoFactorChallenge.verify")}
         </Button>
 

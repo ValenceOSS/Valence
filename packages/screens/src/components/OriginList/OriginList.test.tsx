@@ -35,10 +35,8 @@ describe("OriginList", () => {
   it("lists the addresses, marking the one this browser came in on", () => {
     render(<Held browserOrigin={HERE} />);
 
-    const list = screen.getByRole("list");
-
-    expect(list).toHaveTextContent(HERE);
-    expect(list).toHaveTextContent("This browser");
+    expect(screen.getByDisplayValue(HERE)).toBeInTheDocument();
+    expect(screen.getByText("This browser")).toBeInTheDocument();
   });
 
   it("offers the suggested addresses not already listed, and adds one when chosen", async () => {
@@ -48,7 +46,7 @@ describe("OriginList", () => {
 
     await userEvent.click(screen.getByRole("button", { name: "http://192.168.1.40:5173" }));
 
-    expect(screen.getByRole("list")).toHaveTextContent("http://192.168.1.40:5173");
+    expect(screen.getByDisplayValue("http://192.168.1.40:5173")).toBeInTheDocument();
     expect(screen.queryByText("Suggested:")).not.toBeInTheDocument();
   });
 
@@ -60,24 +58,26 @@ describe("OriginList", () => {
     expect(screen.getByText("Enter at least one origin.")).toBeInTheDocument();
   });
 
+  const typeANewAddress = async (typed: string) => {
+    await userEvent.click(screen.getByRole("button", { name: "Add another address" }));
+    await userEvent.type(screen.getByRole("textbox", { name: "Add another address" }), typed, {
+      delay: null,
+    });
+  };
+
   it("adds a typed address as the origin a browser sends", async () => {
     render(<Held />);
 
-    await userEvent.type(screen.getByLabelText("Add another address"), `${PUBLIC}/home`, {
-      delay: null,
-    });
-    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    await typeANewAddress(`${PUBLIC}/home{Enter}`);
 
-    expect(screen.getByRole("list")).toHaveTextContent(PUBLIC);
-    expect(screen.getByLabelText("Add another address")).toHaveValue("");
+    expect(screen.getByDisplayValue(PUBLIC)).toBeInTheDocument();
+    expect(screen.queryByRole("textbox", { name: "Add another address" })).not.toBeInTheDocument();
   });
 
   it("does not list an address twice", async () => {
     render(<Held />);
 
-    await userEvent.type(screen.getByLabelText("Add another address"), `${HERE}/{Enter}`, {
-      delay: null,
-    });
+    await typeANewAddress(`${HERE}/{Enter}`);
 
     expect(screen.getAllByRole("button", { name: `Remove ${HERE}` })).toHaveLength(1);
   });
@@ -85,32 +85,30 @@ describe("OriginList", () => {
   it("says what is wrong with something that is not an address, until it is changed", async () => {
     render(<Held />);
 
-    const field = screen.getByLabelText("Add another address");
-
-    await userEvent.type(field, "valence.local{Enter}", { delay: null });
+    await typeANewAddress("valence.local{Enter}");
 
     expect(screen.getByText(NOT_AN_ADDRESS)).toBeInTheDocument();
 
-    await userEvent.type(field, "x", { delay: null });
+    await userEvent.type(screen.getByRole("textbox", { name: "Add another address" }), "x", {
+      delay: null,
+    });
 
     expect(screen.queryByText(NOT_AN_ADDRESS)).not.toBeInTheDocument();
-  });
-
-  it("cannot add nothing", () => {
-    render(<Held />);
-
-    expect(screen.getByRole("button", { name: "Add" })).toBeDisabled();
   });
 
   it("lists what the environment names first, and offers no way to remove it", () => {
     render(<Held configuredOrigins={[PUBLIC]} />);
 
-    const rows = screen.getAllByRole("listitem");
+    const named = screen.getByText(PUBLIC);
 
-    expect(rows[0]).toHaveTextContent(PUBLIC);
-    expect(rows[0]).toHaveTextContent(
-      "Set in the server’s environment, so it can’t be removed here",
+    expect(named.compareDocumentPosition(screen.getByDisplayValue(HERE))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
     );
+    expect(
+      screen.getByRole("img", {
+        name: "Set in the server’s environment, so it can’t be removed here",
+      }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: `Remove ${PUBLIC}` })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: `Remove ${HERE}` })).toBeInTheDocument();
   });
@@ -126,10 +124,33 @@ describe("OriginList", () => {
 
     render(<Held configuredOrigins={[PUBLIC]} onOriginsChange={onOriginsChange} />);
 
-    await userEvent.type(screen.getByLabelText("Add another address"), `${PUBLIC}{Enter}`, {
-      delay: null,
-    });
+    await typeANewAddress(`${PUBLIC}{Enter}`);
 
     expect(onOriginsChange).not.toHaveBeenCalled();
+  });
+
+  it("changes an address in place once it is left", async () => {
+    const onOriginsChange = vi.fn();
+
+    render(<Held onOriginsChange={onOriginsChange} />);
+
+    const address = screen.getByDisplayValue(HERE);
+
+    await userEvent.clear(address);
+    await userEvent.type(address, `${PUBLIC}{Enter}`, { delay: null });
+
+    expect(onOriginsChange).toHaveBeenLastCalledWith([PUBLIC]);
+    expect(screen.getByDisplayValue(PUBLIC)).toBeInTheDocument();
+  });
+
+  it("says what is wrong with an address changed into something that is not one", async () => {
+    render(<Held />);
+
+    const address = screen.getByDisplayValue(HERE);
+
+    await userEvent.clear(address);
+    await userEvent.type(address, "valence.local{Enter}", { delay: null });
+
+    expect(screen.getByText(NOT_AN_ADDRESS)).toBeInTheDocument();
   });
 });

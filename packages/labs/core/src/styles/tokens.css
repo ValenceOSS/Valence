@@ -18,7 +18,7 @@
   --color-surface: light-dark(var(--color-mist), var(--color-void));
   --color-border: light-dark(var(--color-fog), var(--color-graphite));
   --color-text: light-dark(var(--color-ink), var(--color-cloud));
-  --color-muted: light-dark(var(--color-stone), var(--color-ash));
+  --color-muted: color-mix(in oklab, var(--color-text) 62%, transparent);
   --color-primary: light-dark(var(--color-ink), var(--color-white));
   --color-accent: light-dark(var(--color-blurple-ink), var(--color-blurple));
   --color-line: light-dark(rgb(215 215 217 / 0.7), rgb(255 255 255 / 0.1));

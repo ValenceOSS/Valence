@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { CouldNotRead } from "@ValenceUI/CouldNotRead";
-import { Spinner } from "@ValenceUI/Spinner";
+import { ErrorState } from "@ValenceLabs/core/components/ErrorState/ErrorState";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { fetchImportLibraries } from "@ValenceClient/imports/fetchImportLibraries";
 import { fetchImportStatus } from "@ValenceClient/imports/fetchImportStatus";
 import type {
@@ -103,8 +103,10 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
 
   if (problem !== null) {
     return (
-      <CouldNotRead
-        said={problem}
+      <ErrorState
+        size="section"
+        title={t("error.common.thatCouldNotBeDone")}
+        detail={problem}
         onTryAgain={() => {
           void read();
         }}
@@ -113,9 +115,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
   }
 
   if (status === null) {
-    return (
-      <Spinner isCentered size="sm" label={t("screens.importWizard.readingWhatIsConnected")} />
-    );
+    return <Spinner center="area" label={t("screens.importWizard.readingWhatIsConnected")} />;
   }
 
   const chooseSource = (chosen: MediaImportSource) => {
@@ -139,7 +139,7 @@ const ImportWizard = ({ onFinished }: ImportWizardProps) => {
       aria-label={t("screens.adminArea.adminSections.import")}
     >
       <header className="flex flex-col gap-1">
-        <span className="text-xs font-medium text-text-muted">
+        <span className="text-xs font-medium text-muted">
           {t("common.stepNumberOfTotal", {
             number: (STEPS.indexOf(step) + 1).toString(),
             total: STEPS.length.toString(),

@@ -28,14 +28,19 @@ beforeEach(() => {
 });
 
 describe("CatalogueStep", () => {
+  it("checks for a key before asking for one", () => {
+    renderStep();
+
+    expect(screen.getByRole("status", { name: "Checking for a key" })).toBeInTheDocument();
+  });
+
   it("asks for a key, and says where a free one comes from", async () => {
     renderStep();
 
     expect(await screen.findByLabelText("Catalogue key")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Get a free key" })).toHaveAttribute(
-      "href",
-      "https://www.themoviedb.org/settings/api",
-    );
+    expect(
+      screen.getByRole("link", { name: "Get a free key(opens in a new tab)" }),
+    ).toHaveAttribute("href", "https://www.themoviedb.org/settings/api");
   });
 
   it("cannot save an empty key", async () => {

@@ -40,8 +40,7 @@ const LABELS = {
   passkey: t("screens.householdOnboarding.passkey"),
 };
 
-const TITLE =
-  "text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text";
+const TITLE = "text-4xl font-semibold text-text sm:text-5xl";
 
 const SAYS = {
   name: t("screens.householdOnboarding.everybodyWhoWatchesHereSharesThis"),
@@ -250,23 +249,10 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                   className="w-full"
                   {...(wrong === null ? {} : { error: wrong })}
                 >
-                  <Input
-                    size="lg"
-                    shape="pill"
-                    autoFocus
-                    value={called}
-                    onValueChange={setCalled}
-                  />
+                  <Input autoFocus value={called} onValueChange={setCalled} />
                 </Field>
 
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  shape="pill"
-                  morph={false}
-                  loading={isSaving}
-                >
+                <Button type="submit" variant="primary" morph={false} loading={isSaving}>
                   {t("common.continue")}
                 </Button>
               </form>
@@ -295,8 +281,6 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
                 <div className="flex flex-wrap items-center gap-2">
                   <Button
                     variant="primary"
-                    size="lg"
-                    shape="pill"
                     morph={false}
                     icon={ImageIcon}
                     loading={isSaving}
@@ -312,8 +296,6 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
 
                   <Button
                     variant="glass"
-                    size="lg"
-                    shape="pill"
                     morph={false}
                     disabled={isSaving}
                     onClick={() => {
@@ -363,7 +345,6 @@ const HouseholdOnboarding = ({ accountId, name, household, onDone }: HouseholdOn
           <Button
             variant="ghost"
             size="sm"
-            shape="pill"
             morph={false}
             onClick={() => {
               goTo(STEPS[at - 1] ?? "name");

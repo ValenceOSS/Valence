@@ -76,7 +76,7 @@ const EditableListRow = ({
       )}
     >
       <div className="min-h-0 overflow-hidden">
-        <div className="flex items-start gap-2 px-3 py-3">
+        <div className="flex items-center gap-2 px-3 py-3">
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">{children}</div>
           <Button variant="ghost" size="xs" icon={XIcon} label={removeLabel} onClick={remove} />
         </div>

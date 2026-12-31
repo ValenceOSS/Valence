@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button } from "@ValenceUI/Button";
-import { Callout } from "@ValenceUI/Callout";
-import { Spinner } from "@ValenceUI/Spinner";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { emailSetupLink } from "@ValenceClient/admin/emailSetupLink";
 import { makeImportSetupLinks } from "@ValenceClient/imports/makeImportSetupLinks";
 import type { ImportedSetupLink, ImportedSetupLinks } from "@ValenceContracts/schemas/MediaImport";
@@ -13,7 +13,7 @@ import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { LifetimeChoice } from "@ValenceScreens/components/LifetimeChoice/LifetimeChoice";
 import { SetupLinkHandover } from "@ValenceScreens/components/SetupLinkHandover/SetupLinkHandover";
 import { ImportReportView } from "@ValenceScreens/components/ImportWizard/components/ImportReportView/ImportReportView";
-import { PanelCard } from "@ValenceUI/PanelCard";
+import { Card } from "@ValenceLabs/core/components/Card/Card";
 import type { SetupLinksStepProps } from "@ValenceScreens/components/ImportWizard/components/SetupLinksStep/SetupLinksStep.types";
 
 /**
@@ -66,26 +66,22 @@ const SetupLinksStep = ({ run, onFinish }: SetupLinksStepProps) => {
 
   return (
     <div className="flex flex-col gap-6">
-      <PanelCard title={t("screens.importWizard.setupLinksStep.signingInTheFirstTime")}>
+      <Card title={t("screens.importWizard.setupLinksStep.signingInTheFirstTime")}>
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-text-muted">
+          <p className="text-sm text-muted">
             {t("screens.importWizard.setupLinksStep.passwordsCannotBeCopied")}
           </p>
 
           <LifetimeChoice value={lifetime} onChoose={setLifetime} />
 
-          {problem === null ? null : <Callout tone="danger" title={problem} />}
+          {problem === null ? null : <Alert tone="error" title={problem} />}
 
           {links === null && problem === null ? (
-            <Spinner
-              isCentered
-              size="sm"
-              label={t("screens.importWizard.setupLinksStep.makingTheLinks")}
-            />
+            <Spinner label={t("screens.importWizard.setupLinksStep.makingTheLinks")} />
           ) : null}
 
           {links !== null && links.links.length === 0 ? (
-            <p className="text-sm text-text-muted">
+            <p className="text-sm text-muted">
               {t("screens.importWizard.setupLinksStep.nobodyNewWasAdded")}
             </p>
           ) : null}
@@ -106,12 +102,12 @@ const SetupLinksStep = ({ run, onFinish }: SetupLinksStepProps) => {
             />
           ))}
         </div>
-      </PanelCard>
+      </Card>
 
       {run.report === null ? null : <ImportReportView report={run.report} />}
 
       <div className="flex justify-end">
-        <Button variant="confirm" size="lg" onClick={onFinish}>
+        <Button variant="primary" onClick={onFinish}>
           {t("common.done")}
         </Button>
       </div>

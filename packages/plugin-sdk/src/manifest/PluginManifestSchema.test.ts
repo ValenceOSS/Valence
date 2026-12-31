@@ -55,6 +55,9 @@ describe("PluginManifestSchema", () => {
     expect(problemsOf(aManifest({ version: "1.2" }))).toContain(
       "A plugin version is a full semver version",
     );
+    expect(problemsOf(aManifest({ version: "01.2.3" }))).toContain(
+      "A plugin version is a full semver version",
+    );
     expect(problemsOf(aManifest({ apiVersion: ">=1 <2" }))).toContain(
       "apiVersion is a semver range such as ^1.0",
     );

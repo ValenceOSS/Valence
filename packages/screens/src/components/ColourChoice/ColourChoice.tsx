@@ -40,10 +40,11 @@ const ColourChoice = ({
   const chosen = clear?.isChosen === true ? CLEAR : (preset ?? null);
 
   return (
-    <div className={cn("flex flex-wrap items-center gap-2.5", className)}>
+    <div className={cn("flex items-center justify-between gap-4", className)}>
       {isCompact ? null : (
         <RadioGroup
           look="swatches"
+          fill
           label={label}
           hideLabel
           value={chosen}

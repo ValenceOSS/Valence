@@ -60,8 +60,6 @@ const PasskeyOffer = ({ onMade, className }: PasskeyOfferProps) => {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       <Button
-        variant="glass"
-        shape="pill"
         icon={KeyIcon}
         morph={false}
         loading={isMaking}

@@ -38,6 +38,16 @@ describe("ImportFromStep", () => {
     expect(onDone).toHaveBeenCalledWith("fresh");
   });
 
+  it("goes back a step", async () => {
+    const onBack = vi.fn();
+
+    render(<ImportFromStep onBack={onBack} onDone={vi.fn()} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Back" }));
+
+    expect(onBack).toHaveBeenCalledOnce();
+  });
+
   it("brings a Jellyfin, Emby or Plex server across, then says so", async () => {
     const onDone = vi.fn();
 

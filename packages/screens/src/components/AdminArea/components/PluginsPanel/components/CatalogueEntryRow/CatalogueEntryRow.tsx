@@ -1,4 +1,4 @@
-import { compareVersions } from "@ValenceSDK/package/compareVersions";
+import { gte } from "semver";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Link } from "@ValenceLabs/core/components/Link/Link";
@@ -16,8 +16,7 @@ import { t } from "@ValenceI18n/t";
  * @param onInstall - Told somebody wants to look at installing it.
  */
 const CatalogueEntryRow = ({ entry, isBusy, onInstall }: CatalogueEntryRowProps) => {
-  const isCurrent =
-    entry.installedVersion !== null && compareVersions(entry.installedVersion, entry.version) >= 0;
+  const isCurrent = entry.installedVersion !== null && gte(entry.installedVersion, entry.version);
 
   return (
     <ListRow

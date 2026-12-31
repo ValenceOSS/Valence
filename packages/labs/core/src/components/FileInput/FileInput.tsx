@@ -179,7 +179,7 @@ const FileInput = ({
           return (
             <li
               key={`${f.name}-${f.size}-${i}`}
-              className="v-file-row relative isolate grid grid-cols-[16px_minmax(0,1fr)_auto_auto] items-center gap-2.5 py-1 pe-1 ps-3 rounded-[calc(36px*var(--round))] bg-wash text-[13.5px] animate-[rise_0.25s_ease-out_both] data-going:bg-wash [&>svg]:size-4 [&>svg]:text-muted"
+              className="v-file-row relative isolate grid grid-cols-[16px_minmax(0,1fr)_auto_auto] items-center gap-2.5 py-1 pe-1 ps-3 rounded-[calc(36px*var(--round))] bg-field text-[13.5px] animate-[rise_0.25s_ease-out_both] data-going:bg-wash [&>svg]:size-4 [&>svg]:text-muted"
               data-done={done || undefined}
               data-going={going || undefined}
             >

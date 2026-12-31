@@ -120,10 +120,9 @@ describe("ArrImportStep", () => {
     renderInAnAddress(<ArrImportStep onSkip={onSkip} />);
 
     expect(await screen.findByText("Requests aren’t enabled")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "How to enable requests" })).toHaveAttribute(
-      "href",
-      "https://docs.getvalence.app/install/requesting#switching-it-on",
-    );
+    expect(
+      screen.getByRole("link", { name: "How to enable requests(opens in a new tab)" }),
+    ).toHaveAttribute("href", "https://docs.getvalence.app/install/requesting#switching-it-on");
 
     await userEvent.click(screen.getByRole("button", { name: "Skip this" }));
 

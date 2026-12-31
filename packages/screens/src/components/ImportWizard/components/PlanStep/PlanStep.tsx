@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button } from "@ValenceUI/Button";
-import { Callout } from "@ValenceUI/Callout";
-import { Spinner } from "@ValenceUI/Spinner";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Alert } from "@ValenceLabs/core/components/Alert/Alert";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { cancelMediaImport } from "@ValenceClient/imports/cancelMediaImport";
 import { planMediaImport } from "@ValenceClient/imports/planMediaImport";
 import { startMediaImport } from "@ValenceClient/imports/startMediaImport";
@@ -63,16 +63,12 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
     onStarted(answer.value);
   };
 
-  const back = (
-    <Button variant="ghost" className="-ms-3" onClick={onBack}>
-      {t("common.back")}
-    </Button>
-  );
+  const back = <Button onClick={onBack}>{t("common.back")}</Button>;
 
   if (problem !== null) {
     return (
       <div className="flex flex-col gap-4">
-        <Callout tone="danger" title={problem} />
+        <Alert tone="error" title={problem} />
         <div className="flex items-center justify-between gap-3">
           {back}
           <Button
@@ -89,15 +85,13 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
   }
 
   if (run === null) {
-    return (
-      <Spinner isCentered size="sm" label={t("screens.importWizard.planStep.startingTheDryRun")} />
-    );
+    return <Spinner center="area" label={t("screens.importWizard.planStep.startingTheDryRun")} />;
   }
 
   if (run.state === "planning") {
     return (
       <div className="flex flex-col gap-4">
-        <p className="text-sm text-text-muted">
+        <p className="text-sm text-muted">
           {t("screens.importWizard.planStep.readingEverythingWritingNothing", {
             source: source.name,
           })}
@@ -119,8 +113,8 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
   if (run.state === "failed" || run.state === "cancelled" || run.report === null) {
     return (
       <div className="flex flex-col gap-4">
-        <Callout
-          tone={run.state === "failed" ? "danger" : "quiet"}
+        <Alert
+          tone={run.state === "failed" ? "error" : "quiet"}
           title={
             run.failure === null
               ? t("screens.importWizard.planStep.theDryRunStopped")
@@ -144,7 +138,7 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
 
   return (
     <div className="flex flex-col gap-6">
-      <p className="text-sm text-text-muted">
+      <p className="text-sm text-muted">
         {t("screens.importWizard.planStep.nothingHasBeenWrittenYet")}
       </p>
 
@@ -164,9 +158,8 @@ const PlanStep = ({ source, choice, onStarted, onBack }: PlanStepProps) => {
           </Button>
 
           <Button
-            variant="confirm"
-            size="lg"
-            isLoading={isStarting}
+            variant="primary"
+            loading={isStarting}
             onClick={() => {
               void bringAcross(run);
             }}

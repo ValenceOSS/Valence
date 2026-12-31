@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { chooseTheme } from "@ValenceClient/shell/theme";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { SetupWizard } from "@ValenceScreens/components/SetupWizard/SetupWizard";
 import type * as Auth from "@ValenceClient/session/auth";
@@ -213,8 +214,11 @@ const createAccount = async (email = "") => {
   await userEvent.click(screen.getByRole("button", { name: "Create my account" }));
 };
 
-const currentStep = () =>
-  screen.getByRole("navigation", { name: "Set up Valence" }).querySelector('[aria-current="step"]');
+const currentStep = () => screen.getByRole("navigation", { name: "Set up Valence" });
+
+afterEach(() => {
+  chooseTheme("system");
+});
 
 beforeEach(() => {
   completeSetup.mockReset().mockResolvedValue({
@@ -227,6 +231,14 @@ beforeEach(() => {
 });
 
 describe("SetupWizard", () => {
+  it("starts on the welcome, and says how many steps there are", () => {
+    renderWizard();
+
+    expect(screen.getByRole("heading", { name: "Set up Valence" })).toBeInTheDocument();
+    expect(currentStep()).toHaveTextContent("Welcome");
+    expect(currentStep()).toHaveTextContent("Step 1 of");
+  });
+
   it("walks from the welcome to the account and back again", async () => {
     renderWizard();
 
@@ -296,6 +308,11 @@ describe("SetupWizard", () => {
 
     await reachAccess("admin@valence.test");
     await userEvent.click(screen.getByRole("button", { name: "Remove http://192.168.1.40:5173" }));
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("button", { name: "Remove http://192.168.1.40:5173" }),
+      ).not.toBeInTheDocument();
+    });
     await userEvent.click(screen.getByRole("switch", { name: "Valence is served over HTTPS" }));
     await userEvent.click(screen.getByRole("button", { name: "Create my account" }));
 
@@ -555,8 +572,8 @@ describe("SetupWizard", () => {
   it("changes the theme from the header", async () => {
     renderWizard();
 
-    await userEvent.click(screen.getByRole("button", { name: "Dark" }));
+    await userEvent.click(screen.getByRole("button", { name: "Theme: System" }));
 
-    expect(screen.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Theme: Light" })).toBeInTheDocument();
   });
 });

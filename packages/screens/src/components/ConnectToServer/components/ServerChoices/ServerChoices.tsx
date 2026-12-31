@@ -32,7 +32,7 @@ const ServerChoices = ({ title, choices, onChoose, isDisabled = false }: ServerC
       transition={revealTransition(prefersReducedMotion)}
       className="flex w-full flex-col gap-2"
     >
-      <p className="px-1 text-sm font-medium text-text/50">{title}</p>
+      <p className="px-1 text-sm font-medium text-muted">{title}</p>
 
       <div className="flex flex-col overflow-hidden rounded-[calc(28px*var(--round))] border border-line bg-wash">
         {choices.map((choice) => (

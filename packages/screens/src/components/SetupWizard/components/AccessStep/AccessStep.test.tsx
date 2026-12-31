@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { AccessStep } from "@ValenceScreens/components/SetupWizard/components/AccessStep/AccessStep";
@@ -48,13 +48,22 @@ const Held = ({
 };
 
 describe("AccessStep", () => {
+  it("lists the trusted addresses, marking the one this browser came in on", () => {
+    render(<Held />);
+
+    expect(screen.getByDisplayValue(DETECTED)).toBeInTheDocument();
+    expect(screen.getByText("This browser")).toBeInTheDocument();
+  });
+
   it("stops trusting an address, and will not make the account with none", async () => {
     render(<Held />);
 
     await userEvent.click(screen.getByRole("button", { name: `Remove ${DETECTED}` }));
 
-    expect(screen.getByText("Enter at least one origin.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Create my account" })).toBeDisabled();
+    expect(await screen.findByText("Enter at least one origin.")).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Create my account" })).toBeDisabled();
+    });
   });
 
   it("explains what secure cookies mean either way", async () => {
@@ -85,27 +94,46 @@ describe("AccessStep", () => {
     expect(screen.queryByText("This browser connected to Valence over plain HTTP")).toBeNull();
   });
 
+  it("makes the account, and goes back, when asked", async () => {
+    const onCreate = vi.fn();
+    const onBack = vi.fn();
+
+    render(<Held onCreate={onCreate} onBack={onBack} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "Create my account" }));
+    await userEvent.click(screen.getByRole("button", { name: "Back" }));
+
+    expect(onCreate).toHaveBeenCalledOnce();
+    expect(onBack).toHaveBeenCalledOnce();
+  });
+
+  it("holds the way back while the account is being made", () => {
+    render(<Held isCreating />);
+
+    expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
+  });
+
   it("shares anonymous usage statistics unless turned off, and links to what is sent", async () => {
     render(<Held />);
 
     const sharing = screen.getByRole("switch", { name: "Share anonymous usage statistics" });
 
     expect(sharing).toBeChecked();
-    expect(screen.getByRole("link", { name: "What is sent, and why" })).toHaveAttribute(
-      "href",
-      "https://docs.getvalence.app/use/telemetry",
-    );
+    expect(
+      screen.getByRole("link", { name: "What is sent, and why(opens in a new tab)" }),
+    ).toHaveAttribute("href", "https://docs.getvalence.app/use/telemetry");
 
     await userEvent.click(sharing);
 
     expect(sharing).not.toBeChecked();
   });
 
-  it("says sharing is turned off by the environment, and offers no choice", () => {
+  it("leaves out the choice to share statistics when the environment has turned it off", () => {
     render(<Held isTelemetryOffByEnvironment />);
 
-    expect(screen.getByRole("switch", { name: "Share anonymous usage statistics" })).toBeDisabled();
-    expect(screen.getByText(/VALENCE_TELEMETRY or DO_NOT_TRACK/u)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("switch", { name: "Share anonymous usage statistics" }),
+    ).not.toBeInTheDocument();
   });
 
   it("says why making the account failed", () => {

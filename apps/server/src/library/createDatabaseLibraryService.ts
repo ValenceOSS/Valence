@@ -136,6 +136,8 @@ import { seasonSourcesOfFile } from "@ValenceServer/library/seasonSourcesOfFile"
 import { folderOfSeriesKey } from "@ValenceServer/library/folderOfSeriesKey";
 import { nextEpisodeOf } from "@ValenceServer/library/nextEpisodeOf";
 import { regeneratePreviews } from "@ValenceServer/library/regeneratePreviews";
+import { forgetWhatTheKindDecided } from "@ValenceServer/library/forgetWhatTheKindDecided";
+import { arrKindOf } from "@ValenceContracts/functions/arrKindOf";
 import { generateTrickplay } from "@ValenceServer/library/generateTrickplay";
 import { rebuildItemArtefacts } from "@ValenceServer/library/rebuildItemArtefacts";
 import { moveMediaFile } from "@ValenceServer/library/moveMediaFile";
@@ -2043,21 +2045,32 @@ const createDatabaseLibraryService = ({
         return null;
       }
 
+      const held = LibraryKindSchema.catch("movies").parse(before.kind);
       const becomes =
         input.kind === undefined ||
-        !mayBecomeKind(LibraryKindSchema.catch("movies").parse(before.kind), input.kind)
+        input.kind === held ||
+        before.linkedServerId !== null ||
+        !mayBecomeKind(held, input.kind)
           ? null
           : input.kind;
+
+      if (becomes !== null) {
+        await jobs.cancelFor(libraryId);
+      }
 
       await db
         .update(library)
         .set({
           ...(becomes === null
-            ? {}
+            ? input.flavour === undefined
+              ? {}
+              : { flavour: input.flavour }
             : {
                 kind: becomes,
-                flavour: null,
-                ...(becomes === "anime" ? { requestFulfilment: null } : {}),
+                flavour: input.flavour ?? null,
+                ...(becomes === "anime" || arrKindOf(becomes) !== arrKindOf(held)
+                  ? { requestFulfilment: null }
+                  : {}),
               }),
           defaultAudioLanguage: input.defaultAudioLanguage,
           ...(input.filesAtOnce === undefined ? {} : { filesAtOnce: input.filesAtOnce }),
@@ -2091,8 +2104,17 @@ const createDatabaseLibraryService = ({
         })
         .where(eq(library.id, libraryId));
 
-      if (becomes !== null && becomes !== before.kind) {
+      if (becomes !== null) {
         await keepKidsFromLibrary(db, libraryId);
+
+        for (const picture of await forgetWhatTheKindDecided(db, libraryId, becomes)) {
+          await images?.forget(picture).catch((error: Error) => {
+            onProblem?.(picture, verbatimMessage(describeFailure(error)));
+          });
+        }
+
+        shapes.clear();
+        await jobs.enqueue(SCAN_LIBRARY_JOB, { libraryId, force: true }, libraryId);
       }
 
       if (!before.looksUpArtwork && input.looksUpArtwork === true) {

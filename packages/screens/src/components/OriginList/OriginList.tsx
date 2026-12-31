@@ -1,19 +1,22 @@
-import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
-import { Bin as BinIcon, Lock as LockIcon, Plus as PlusIcon } from "@keyline-icons/react";
-import { Badge } from "@ValenceUI/Badge";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { TextField } from "@ValenceUI/TextField";
-import { Tooltip } from "@ValenceUI/Tooltip";
-import { revealTransition } from "@ValenceUI/animations/reveal";
+import { useRef, useState } from "react";
+import { Lock as LockIcon, Plus as PlusIcon } from "@keyline-icons/react";
+import { EditableList } from "@ValenceLabs/core/components/EditableList/EditableList";
+import { EditableListRow } from "@ValenceLabs/core/components/EditableListRow/EditableListRow";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { List } from "@ValenceLabs/core/components/List/List";
+import { ListRow } from "@ValenceLabs/core/components/ListRow/ListRow";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
 import { readOrigin } from "@ValenceCore/network/readOrigin";
 import { t } from "@ValenceI18n/t";
 import type { OriginListProps } from "@ValenceScreens/components/OriginList/OriginList.types";
 
 /**
- * The addresses Valence accepts sign-ins from, each removable, with the ones worth adding offered as
- * buttons and a field for typing any other. Addresses the server's environment names are listed
+ * The addresses Valence accepts sign-ins from, each a row that can be taken away, with the ones worth
+ * adding offered as buttons and a new row for typing any other, kept once it reads as an address. Addresses the server's environment names are listed
  * first behind a lock, and cannot be removed here, since removing them would change nothing.
  *
  * @param origins - The addresses that can be changed here.
@@ -31,139 +34,203 @@ const OriginList = ({
   browserOrigin = null,
   isDisabled = false,
 }: OriginListProps) => {
-  const prefersReducedMotion = useReducedMotionConfig();
-  const [typed, setTyped] = useState("");
-  const [typedProblem, setTypedProblem] = useState<string | null>(null);
+  const made = useRef(0);
+  const [drafts, setDrafts] = useState<{ key: number; text: string; problem: string | null }[]>([]);
+  const [edits, setEdits] = useState<Record<string, { text: string; problem: string | null }>>({});
   const changeable = origins.filter((origin) => !configuredOrigins.includes(origin));
   const shown = [...configuredOrigins, ...changeable];
   const unused = suggestedOrigins.filter((origin) => !shown.includes(origin));
 
-  const add = () => {
-    const origin = readOrigin(typed);
+  const keep = (key: number) => {
+    const draft = drafts.find((one) => one.key === key);
+
+    if (draft === undefined || draft.text.trim() === "") {
+      return;
+    }
+
+    const origin = readOrigin(draft.text);
 
     if (origin === null) {
-      setTypedProblem(t("screens.originList.eachOriginMustBeAFull"));
+      setDrafts(
+        drafts.map((one) =>
+          one.key === key
+            ? { ...one, problem: t("screens.originList.eachOriginMustBeAFull") }
+            : one,
+        ),
+      );
 
       return;
     }
 
-    setTypedProblem(null);
-    setTyped("");
+    setDrafts(drafts.filter((one) => one.key !== key));
 
     if (!shown.includes(origin)) {
       onOriginsChange([...origins, origin]);
     }
   };
 
+  const settle = (origin: string) => {
+    const edit = edits[origin];
+    const { [origin]: _settled, ...others } = edits;
+
+    if (edit === undefined || edit.text.trim() === "" || edit.text === origin) {
+      setEdits(others);
+
+      return;
+    }
+
+    const next = readOrigin(edit.text);
+
+    if (next === null) {
+      setEdits({
+        ...edits,
+        [origin]: { ...edit, problem: t("screens.originList.eachOriginMustBeAFull") },
+      });
+
+      return;
+    }
+
+    setEdits(others);
+    onOriginsChange(
+      shown.includes(next) && next !== origin
+        ? origins.filter((held) => held !== origin)
+        : origins.map((held) => (held === origin ? next : held)),
+    );
+  };
+
   return (
-    <div className="flex flex-col gap-3">
-      <ul className="flex flex-col overflow-hidden rounded-xl bg-[var(--surface-hover)]">
-        <AnimatePresence initial={false}>
-          {shown.map((origin) => (
-            <motion.li
-              key={origin}
-              layout="position"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={revealTransition(prefersReducedMotion)}
-              className="border-b border-[var(--surface-line)] last:border-b-0"
-            >
-              <div className="flex min-h-9 items-center gap-3 py-1.5 ps-4 pe-1.5">
-                <span className="min-w-0 flex-1 truncate text-sm tabular-nums text-text">
-                  {origin}
+    <div className="flex flex-col gap-3" inert={isDisabled}>
+      {configuredOrigins.length === 0 ? null : (
+        <List>
+          {configuredOrigins.map((origin) => (
+            <ListRow key={origin} title={origin} inline>
+              {origin === browserOrigin ? (
+                <Badge>{t("screens.originList.thisBrowser")}</Badge>
+              ) : null}
+              <Tooltip label={t("screens.originList.setByTheEnvironment")}>
+                <span className="flex text-muted">
+                  <Icon of={LockIcon} label={t("screens.originList.setByTheEnvironment")} />
                 </span>
-
-                {origin === browserOrigin ? (
-                  <Badge size="sm" tone="quiet">
-                    {t("screens.originList.thisBrowser")}
-                  </Badge>
-                ) : null}
-
-                {configuredOrigins.includes(origin) ? (
-                  <Tooltip label={t("screens.originList.setByTheEnvironment")}>
-                    <span className="flex size-6 shrink-0 items-center justify-center text-text-muted">
-                      <Icon of={LockIcon} size={14} />
-                      <span className="sr-only">{t("screens.originList.setByTheEnvironment")}</span>
-                    </span>
-                  </Tooltip>
-                ) : (
-                  <Button
-                    variant="ghost"
-                    size="xs"
-                    isIconOnly
-                    label={t("screens.originList.stopTrustingOrigin", { origin })}
-                    disabled={isDisabled}
-                    onClick={() => {
-                      onOriginsChange(origins.filter((held) => held !== origin));
-                    }}
-                  >
-                    <Icon of={BinIcon} size={16} />
-                  </Button>
-                )}
-              </div>
-            </motion.li>
+              </Tooltip>
+            </ListRow>
           ))}
-        </AnimatePresence>
+        </List>
+      )}
 
-        {shown.length === 0 ? (
-          <li className="px-4 py-3 text-sm text-text-muted">
-            {t("screens.originList.enterAtLeastOneOrigin")}
-          </li>
-        ) : null}
-      </ul>
+      <EditableList
+        label={t("screens.setupWizard.trustedOrigins")}
+        addLabel={t("screens.originList.addAnotherAddress")}
+        {...(configuredOrigins.length === 0
+          ? { empty: t("screens.originList.enterAtLeastOneOrigin") }
+          : {})}
+        onAdd={() => {
+          if (!isDisabled) {
+            made.current += 1;
+            setDrafts([...drafts, { key: made.current, text: "", problem: null }]);
+          }
+        }}
+      >
+        {changeable.map((origin) => (
+          <EditableListRow
+            key={origin}
+            removeLabel={t("screens.originList.stopTrustingOrigin", { origin })}
+            onRemove={() => {
+              if (!isDisabled) {
+                onOriginsChange(origins.filter((held) => held !== origin));
+              }
+            }}
+          >
+            <div className="flex items-center gap-2">
+              <Field
+                label={t("screens.setupWizard.trustedOrigins")}
+                hideLabel
+                className="min-w-0 flex-1"
+                {...(edits[origin]?.problem ? { error: edits[origin].problem } : {})}
+              >
+                <Input
+                  type="url"
+                  value={edits[origin]?.text ?? origin}
+                  disabled={isDisabled}
+                  onValueChange={(text) => {
+                    setEdits({ ...edits, [origin]: { text, problem: null } });
+                  }}
+                  onBlur={() => {
+                    settle(origin);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") {
+                      event.preventDefault();
+                      settle(origin);
+                    }
+                  }}
+                />
+              </Field>
+              {origin === browserOrigin ? (
+                <Badge>{t("screens.originList.thisBrowser")}</Badge>
+              ) : null}
+            </div>
+          </EditableListRow>
+        ))}
+
+        {drafts.map((draft) => (
+          <EditableListRow
+            key={`draft-${draft.key.toString()}`}
+            removeLabel={t("common.forget")}
+            onRemove={() => {
+              setDrafts(drafts.filter((one) => one.key !== draft.key));
+            }}
+          >
+            <Field
+              label={t("screens.originList.addAnotherAddress")}
+              hideLabel
+              {...(draft.problem === null ? {} : { error: draft.problem })}
+            >
+              <Input
+                type="url"
+                autoFocus
+                value={draft.text}
+                placeholder={t("screens.originList.originExample")}
+                disabled={isDisabled}
+                onValueChange={(text) => {
+                  setDrafts(
+                    drafts.map((one) =>
+                      one.key === draft.key ? { ...one, text, problem: null } : one,
+                    ),
+                  );
+                }}
+                onBlur={() => {
+                  keep(draft.key);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault();
+                    keep(draft.key);
+                  }
+                }}
+              />
+            </Field>
+          </EditableListRow>
+        ))}
+      </EditableList>
 
       {unused.length === 0 ? null : (
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-text-muted">{t("screens.originList.suggested")}</span>
+          <span className="text-sm text-muted">{t("screens.originList.suggested")}</span>
 
           {unused.map((origin) => (
             <Button
               key={origin}
-              variant="secondary"
-              size="xs"
-              isPill
+              icon={PlusIcon}
               disabled={isDisabled}
               onClick={() => {
                 onOriginsChange([...origins, origin]);
               }}
             >
-              <Icon of={PlusIcon} size={14} />
               {origin}
             </Button>
           ))}
         </div>
       )}
-
-      <form
-        noValidate
-        className="flex items-start gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          add();
-        }}
-      >
-        <TextField
-          label={t("screens.originList.addAnotherAddress")}
-          isLabelHidden
-          type="url"
-          value={typed}
-          onValueChange={(value) => {
-            setTyped(value);
-            setTypedProblem(null);
-          }}
-          placeholder={t("screens.originList.originExample")}
-          disabled={isDisabled}
-          className="min-w-0 flex-1"
-          descriptionPlacement="below"
-          {...(typedProblem === null ? {} : { error: typedProblem })}
-        />
-
-        <Button type="submit" variant="secondary" disabled={isDisabled || typed.trim() === ""}>
-          <Icon of={PlusIcon} size={16} />
-          {t("common.add")}
-        </Button>
-      </form>
     </div>
   );
 };

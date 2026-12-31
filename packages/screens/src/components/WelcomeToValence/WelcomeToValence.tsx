@@ -72,7 +72,7 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
       </motion.span>
 
       <motion.div {...rises(0.35)} className="flex max-w-3xl flex-col items-start gap-4">
-        <h1 className="text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+        <h1 className="text-4xl font-semibold text-text sm:text-5xl">
           {t("common.welcomeToName", { name })}
         </h1>
 
@@ -90,8 +90,6 @@ const WelcomeToValence = ({ name, onFinished, children }: WelcomeToValenceProps)
       <motion.div {...rises(children === undefined ? 0.6 : 0.75)}>
         <Button
           variant="primary"
-          size="lg"
-          shape="pill"
           morph={false}
           disabled={isLeaving}
           onClick={() => {

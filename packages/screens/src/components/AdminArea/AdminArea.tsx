@@ -25,6 +25,7 @@ import { WatchHistoryCard } from "@ValenceScreens/components/AdminArea/component
 import { ActivityPanel } from "@ValenceScreens/components/AdminArea/components/ActivityPanel/ActivityPanel";
 import { ObservabilityPage } from "@ValenceScreens/components/ObservabilityPage/ObservabilityPage";
 import { LibrariesPanel } from "@ValenceScreens/components/AdminArea/components/LibrariesPanel/LibrariesPanel";
+import { CalendarCard } from "@ValenceScreens/components/AdminArea/components/CalendarCard/CalendarCard";
 import { EncodingPanel } from "@ValenceScreens/components/AdminArea/components/EncodingPanel/EncodingPanel";
 import { KeptCopiesDialog } from "@ValenceScreens/components/AdminArea/components/KeptCopiesDialog/KeptCopiesDialog";
 import { PreTranscodingCard } from "@ValenceScreens/components/AdminArea/components/PreTranscodingCard/PreTranscodingCard";
@@ -1248,41 +1249,45 @@ const AdminArea = ({
           </TabPanel>
 
           <TabPanel value="libraries">
-            <LibrariesPanel
-              libraries={libraries}
-              isUnreachable={askedLibraries.isLoadingError}
-              isReading={askedLibraries.isPending}
-              profiles={askedProfiles.data ?? []}
-              arrApps={askedArrApps.data ?? []}
-              progress={scanProgress}
-              working={monitor?.queue.jobs ?? []}
-              isScanningAll={isScanningAll}
-              hasCatalogueKey={overview?.settings.hasCatalogueKey === true}
-              isSetupHidden={isSetupHidden}
-              onOpenSettings={() => {
-                showPanel("settings");
-              }}
-              onHideSetup={hideSetup}
-              isResettingAll={isResettingAll}
-              onScan={(libraryId, force) => {
-                void rescan(libraryId, force);
-              }}
-              onScanAll={() => {
-                void rescanAll();
-              }}
-              onResetAll={() => {
-                void resetAll();
-              }}
-              onRegeneratePreviews={(libraryId) => {
-                void regeneratePreviews(libraryId);
-              }}
-              onLibraryCreated={onLibraryCreated}
-              onLibraryUpdated={onLibraryUpdated}
-              onLibraryDeleted={onLibraryDeleted}
-              onOpenFolder={(path) => {
-                onOpenFolder?.(path);
-              }}
-            />
+            <div className="flex min-h-[calc(100dvh-5.5rem)] flex-col gap-4">
+              <CalendarCard overview={overview} />
+
+              <LibrariesPanel
+                libraries={libraries}
+                isUnreachable={askedLibraries.isLoadingError}
+                isReading={askedLibraries.isPending}
+                profiles={askedProfiles.data ?? []}
+                arrApps={askedArrApps.data ?? []}
+                progress={scanProgress}
+                working={monitor?.queue.jobs ?? []}
+                isScanningAll={isScanningAll}
+                hasCatalogueKey={overview?.settings.hasCatalogueKey === true}
+                isSetupHidden={isSetupHidden}
+                onOpenSettings={() => {
+                  showPanel("settings");
+                }}
+                onHideSetup={hideSetup}
+                isResettingAll={isResettingAll}
+                onScan={(libraryId, force) => {
+                  void rescan(libraryId, force);
+                }}
+                onScanAll={() => {
+                  void rescanAll();
+                }}
+                onResetAll={() => {
+                  void resetAll();
+                }}
+                onRegeneratePreviews={(libraryId) => {
+                  void regeneratePreviews(libraryId);
+                }}
+                onLibraryCreated={onLibraryCreated}
+                onLibraryUpdated={onLibraryUpdated}
+                onLibraryDeleted={onLibraryDeleted}
+                onOpenFolder={(path) => {
+                  onOpenFolder?.(path);
+                }}
+              />
+            </div>
           </TabPanel>
 
           <TabPanel value="media">

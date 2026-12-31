@@ -3,6 +3,7 @@ import { CircleCheck as CircleCheckIcon, Copy as CopyIcon } from "@keyline-icons
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
+import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
 import { useCopied } from "@ValenceLabs/core/functions/useCopied";
 import { copyFrom } from "@ValenceScreens/components/CopyableAddress/copyFrom";
 import type { CopyableAddressProps } from "@ValenceScreens/components/CopyableAddress/CopyableAddress.types";
@@ -22,30 +23,24 @@ const CopyableAddress = ({ title, detail, address }: CopyableAddressProps) => {
 
   return (
     <Field label={title} description={detail}>
-      <Input
-        ref={field}
-        readOnly
-        code
-        value={address}
-        end={
-          <Button
-            variant="ghost"
-            size="xs"
-            shape="pill"
-            icon={copied ? CircleCheckIcon : CopyIcon}
-            label={copied ? t("common.copied") : t("common.copy")}
-            onClick={() => {
-              if (field.current !== null) {
-                void copyFrom(field.current).then((isCopied) => {
-                  if (isCopied) {
-                    markCopied();
-                  }
-                });
-              }
-            }}
-          />
-        }
-      />
+      <InputGroup>
+        <Input ref={field} readOnly code value={address} />
+        <Button
+          icon={copied ? CircleCheckIcon : CopyIcon}
+          morph={false}
+          onClick={() => {
+            if (field.current !== null) {
+              void copyFrom(field.current).then((isCopied) => {
+                if (isCopied) {
+                  markCopied();
+                }
+              });
+            }
+          }}
+        >
+          {copied ? t("common.copied") : t("common.copy")}
+        </Button>
+      </InputGroup>
     </Field>
   );
 };

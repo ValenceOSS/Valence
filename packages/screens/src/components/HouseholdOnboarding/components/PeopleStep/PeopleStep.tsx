@@ -59,8 +59,6 @@ const PeopleStep = ({ onDone }: PeopleStepProps) => {
 
       <Button
         variant="primary"
-        size="lg"
-        shape="pill"
         morph={false}
         className="self-start"
         disabled={!list.isSuccess}

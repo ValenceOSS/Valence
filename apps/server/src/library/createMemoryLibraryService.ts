@@ -1,3 +1,4 @@
+import { arrKindOf } from "@ValenceContracts/functions/arrKindOf";
 import { holdsSearch } from "@ValenceCore/functions/holdsSearch";
 import { nearestNames } from "@ValenceCore/functions/nearestNames";
 import { holdsWords } from "@ValenceCore/functions/holdsWords";
@@ -556,10 +557,21 @@ const createMemoryLibraryService = (
 
     found.defaultAudioLanguage = input.defaultAudioLanguage;
 
-    if (input.kind !== undefined && mayBecomeKind(found.kind, input.kind)) {
+    if (
+      input.kind !== undefined &&
+      input.kind !== found.kind &&
+      mayBecomeKind(found.kind, input.kind)
+    ) {
+      found.fulfilment =
+        input.kind === "anime" || arrKindOf(input.kind) !== arrKindOf(found.kind)
+          ? null
+          : found.fulfilment;
       found.kind = input.kind;
       found.flavour = null;
-      found.fulfilment = input.kind === "anime" ? null : found.fulfilment;
+    }
+
+    if (input.flavour !== undefined) {
+      found.flavour = input.flavour;
     }
 
     if (input.takesRequests !== undefined) {

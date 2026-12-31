@@ -34,6 +34,24 @@ describe("versionToBuild", () => {
     ).toBe("1.11.1");
   });
 
+  it("reads a version Apple holds with fewer parts, counting each missing part as nought", () => {
+    expect(
+      versionToBuild(
+        "",
+        [
+          { version: "1.11", state: "READY_FOR_SALE" },
+          { version: "1.9.0", state: "READY_FOR_SALE" },
+        ],
+        "1.10.0",
+      ),
+    ).toBe("1.11.1");
+    expect(() =>
+      versionToBuild("1.12.0-release", [{ version: "1.13", state: "READY_FOR_SALE" }], ""),
+    ).toThrow(
+      "Apple already holds 1.13 (READY_FOR_SALE), so 1.12.0 can take no new builds. Release a higher version.",
+    );
+  });
+
   it("leaves out a version named with anything but numbers, which no build can carry", () => {
     expect(
       versionToBuild(

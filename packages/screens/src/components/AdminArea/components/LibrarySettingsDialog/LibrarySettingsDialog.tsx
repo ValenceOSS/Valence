@@ -1,4 +1,3 @@
-import { mayBecomeKind } from "@ValenceContracts/functions/mayBecomeKind";
 import { isBookKind } from "@ValenceContracts/functions/isBookKind";
 import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
 import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
@@ -45,6 +44,13 @@ import type { LibrarySettingsDialogProps } from "@ValenceScreens/components/Admi
 import { LeftOutList } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LeftOutList/LeftOutList";
 import { LibraryLockRow } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LibraryLockRow/LibraryLockRow";
 import { t } from "@ValenceI18n/t";
+import { AlertDialog } from "@ValenceLabs/core/components/AlertDialog/AlertDialog";
+import { CUSTOM_PRESET } from "@ValenceScreens/components/AddLibraryDialog/CUSTOM_PRESET";
+import { describeItemCount } from "@ValenceScreens/components/AdminArea/components/LibrariesPanel/describeItemCount";
+import { flavourOf } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/flavourOf";
+import { libraryTypeOf } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/libraryTypeOf";
+import { LibraryTypeRows } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LibraryTypeRows/LibraryTypeRows";
+import type { ChosenLibraryType } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LibraryTypeRows/LibraryTypeRows.types";
 
 const HIGHER_PROFILE_ASK_CHOICES: readonly { id: HigherProfileAsks; label: string }[] = [
   { id: "ask", label: t("screens.adminArea.librarySettingsDialog.askMe") },
@@ -128,6 +134,19 @@ const metadataChoiceOf = (library: Library | null): string =>
     : library.metadataLanguage;
 
 /**
+ * The type a library opens on, as the dialog holds it while it is being changed.
+ *
+ * @param library - The library, or nothing.
+ * @returns Its type, what it holds and the name it was given.
+ */
+const chosenTypeOf = (library: Library | null): ChosenLibraryType => {
+  const kind = library?.kind ?? "movies";
+  const type = libraryTypeOf(kind, library?.flavour);
+
+  return { type, kind, typeName: type === CUSTOM_PRESET ? (library?.flavour ?? "") : "" };
+};
+
+/**
  * A library's own settings: what it is called, where it reads from, how many files it converts at
  * once, and which language its previews are made in, set out over three tabs — the library itself,
  * its requests, and its files — a row to a setting, with what each does a press away. Changing the preview language offers to remake
@@ -153,7 +172,8 @@ const LibrarySettingsDialog = ({
   const library = useHeldWhileClosing(requested, isOpen);
   const languageOptions = buildLanguageOptions();
 
-  const [holds, setHolds] = useState(library?.kind ?? null);
+  const [chosenType, setChosenType] = useState(() => chosenTypeOf(library));
+  const [isConfirmingType, setIsConfirmingType] = useState(false);
   const [selected, setSelected] = useState(library?.defaultAudioLanguage ?? NONE_ID);
   const [atOnce, setAtOnce] = useState(library?.filesAtOnce?.toString() ?? SERVER_ID);
   const [takesRequests, setTakesRequests] = useState(library?.takesRequests ?? true);
@@ -181,7 +201,8 @@ const LibrarySettingsDialog = ({
   const prefersReducedMotion = useReducedMotionConfig();
 
   const reset = () => {
-    setHolds(library?.kind ?? null);
+    setChosenType(chosenTypeOf(library));
+    setIsConfirmingType(false);
     setSelected(library?.defaultAudioLanguage ?? NONE_ID);
     setAtOnce(library?.filesAtOnce?.toString() ?? SERVER_ID);
     setTakesRequests(library?.takesRequests ?? true);
@@ -217,16 +238,23 @@ const LibrarySettingsDialog = ({
     onClose();
   };
 
+  const problemOfSaving = (): string | null =>
+    chosenType.type === CUSTOM_PRESET && chosenType.typeName.trim() === ""
+      ? t("screens.addLibraryDialog.validateAddLibraryForm.sayWhatKindOfLibraryThis")
+      : readFulfilmentForm(fulfilment, arrKindOf(chosenType.kind)).problem;
+
   const save = async () => {
     if (library === null) {
       return;
     }
 
-    const kind = holds ?? library.kind;
+    const { kind } = chosenType;
+    const flavour = flavourOf(chosenType);
     const handedTo = readFulfilmentForm(fulfilment, arrKindOf(kind));
+    const problem = problemOfSaving();
 
-    if (handedTo.problem !== null) {
-      setError(handedTo.problem);
+    if (problem !== null) {
+      setError(problem);
 
       return;
     }
@@ -238,11 +266,8 @@ const LibrarySettingsDialog = ({
       const defaultAudioLanguage = selected === NONE_ID ? null : selected;
       const changed = defaultAudioLanguage !== (library.defaultAudioLanguage ?? null);
       const updated = await updateLibrary(library.id, {
-        ...(kind !== library.kind &&
-        mayBecomeKind(library.kind, kind) &&
-        (kind === "shows" || kind === "anime" || kind === "books" || kind === "audiobooks")
-          ? { kind }
-          : {}),
+        ...(kind === library.kind ? {} : { kind }),
+        ...(flavour === (library.flavour ?? null) ? {} : { flavour }),
         defaultAudioLanguage,
         filesAtOnce: atOnce === SERVER_ID ? null : Number.parseInt(atOnce, 10),
         takesRequests,
@@ -253,12 +278,13 @@ const LibrarySettingsDialog = ({
         usesOriginalTitle,
         writesNfo,
         ...(library.kind === "music" ? { looksUpArtwork, splitsArtistsOn, measuresLoudness } : {}),
-        ...((holds ?? library.kind) === "audiobooks" ? { coverShape } : {}),
-        higherProfileAsks,
+        ...(kind === "audiobooks" ? { coverShape } : {}),
+        higherProfileAsks:
+          higherProfileAsks === "both" && kind !== "movies" ? "ask" : higherProfileAsks,
         fulfilment: handedTo.fulfilment,
       });
 
-      if (changed && library.itemCount > 0) {
+      if (changed && kind === library.kind && library.itemCount > 0) {
         const label = languageOptions.find((option) => option.id === selected)?.label ?? selected;
 
         setConfirming({ saved: updated, label });
@@ -275,7 +301,20 @@ const LibrarySettingsDialog = ({
       tellOutcome("", said);
     } finally {
       setIsSaving(false);
+      setIsConfirmingType(false);
     }
+  };
+
+  const askOrSave = () => {
+    const problem = problemOfSaving();
+
+    if (problem === null && chosenType.kind !== library?.kind) {
+      setIsConfirmingType(true);
+
+      return;
+    }
+
+    void save();
   };
 
   const regenerate = () => {
@@ -292,7 +331,8 @@ const LibrarySettingsDialog = ({
   }
 
   const isChanged =
-    (holds ?? library.kind) !== library.kind ||
+    chosenType.kind !== library.kind ||
+    flavourOf(chosenType) !== (library.flavour ?? null) ||
     selected !== (library.defaultAudioLanguage ?? NONE_ID) ||
     atOnce !== (library.filesAtOnce?.toString() ?? SERVER_ID) ||
     takesRequests !== library.takesRequests ||
@@ -308,7 +348,7 @@ const LibrarySettingsDialog = ({
     coverShape !== library.coverShape ||
     higherProfileAsks !== library.higherProfileAsks ||
     JSON.stringify(fulfilment) !== JSON.stringify(fulfilmentFormOf(library));
-  const arrKind = arrKindOf(holds ?? library.kind);
+  const arrKind = arrKindOf(chosenType.kind);
   const canHandOff = arrApps.some((app) => app.kind === arrKind);
   const isHandedOff = arrKind !== null && fulfilment.appId !== VALENCE;
   const metadataOptions = [
@@ -350,8 +390,8 @@ const LibrarySettingsDialog = ({
         >
           <div className="flex items-center gap-3">
             <IconTile
-              of={libraryLookOf(holds ?? library.kind, library.flavour).icon}
-              colour={libraryLookOf(holds ?? library.kind, library.flavour).colour}
+              of={libraryLookOf(chosenType.kind, flavourOf(chosenType)).icon}
+              colour={libraryLookOf(chosenType.kind, flavourOf(chosenType)).colour}
             />
             <div className="flex min-w-0 flex-col">
               <DialogTitle>{library.name}</DialogTitle>
@@ -378,62 +418,27 @@ const LibrarySettingsDialog = ({
                     >
                       {tab === "library" ? (
                         <List>
-                          {isBookKind(library.kind) || isEpisodicKind(library.kind) ? (
-                            <ListRow
-                              title={t("common.holds")}
-                              info={
-                                <SettingInfo
-                                  name={t("common.holds")}
-                                  detail={
-                                    isBookKind(library.kind)
-                                      ? t(
-                                          "screens.adminArea.librarySettingsDialog.audiobookLibrariesAreListenedTo",
-                                        )
-                                      : library.kind === "shows" &&
-                                          library.flavour !== null &&
-                                          library.flavour !== undefined &&
-                                          library.flavour !== ""
-                                        ? `${t("screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation")} ${t("screens.adminArea.librarySettingsDialog.thisLibraryWasAddedAsFlavour", { flavour: library.flavour })}`
-                                        : t(
-                                            "screens.adminArea.librarySettingsDialog.animeLibrariesKeepJapaneseAnimation",
-                                          )
-                                  }
-                                />
-                              }
-                            >
-                              <SettingChoice
-                                label={t("common.holds")}
-                                selectedId={holds ?? library.kind}
-                                onSelect={(chosen) => {
-                                  setHolds(
-                                    isBookKind(library.kind)
-                                      ? chosen === "audiobooks"
-                                        ? "audiobooks"
-                                        : "books"
-                                      : chosen === "anime"
-                                        ? "anime"
-                                        : "shows",
+                          {library.linkedServerId === null ||
+                          library.linkedServerId === undefined ? (
+                            <LibraryTypeRows
+                              held={library.kind}
+                              chosen={chosenType}
+                              onChange={(next) => {
+                                if (arrKindOf(next.kind) !== arrKindOf(chosenType.kind)) {
+                                  setFulfilment(
+                                    arrKindOf(next.kind) === arrKindOf(library.kind)
+                                      ? fulfilmentFormOf(library)
+                                      : fulfilmentFormOf(null),
                                   );
-                                }}
-                                options={
-                                  isBookKind(library.kind)
-                                    ? [
-                                        { id: "books", label: t("common.books") },
-                                        {
-                                          id: "audiobooks",
-                                          label: t("screens.adminArea.cataloguePanel.audiobooks"),
-                                        },
-                                      ]
-                                    : [
-                                        { id: "shows", label: t("common.series") },
-                                        { id: "anime", label: t("common.anime") },
-                                      ]
                                 }
-                              />
-                            </ListRow>
+
+                                setChosenType(next);
+                                setError(null);
+                              }}
+                            />
                           ) : null}
 
-                          {(holds ?? library.kind) === "audiobooks" ? (
+                          {chosenType.kind === "audiobooks" ? (
                             <ListRow
                               title={t("screens.adminArea.librarySettingsDialog.coverShape")}
                               info={
@@ -489,7 +494,7 @@ const LibrarySettingsDialog = ({
                                 />
                               </ListRow>
 
-                              {(holds ?? library.kind) === "shows" ? null : (
+                              {chosenType.kind === "shows" ? null : (
                                 <ListRow
                                   title={t(
                                     "screens.adminArea.librarySettingsDialog.useOriginalTitles",
@@ -500,7 +505,7 @@ const LibrarySettingsDialog = ({
                                         "screens.adminArea.librarySettingsDialog.useOriginalTitles",
                                       )}
                                       detail={
-                                        (holds ?? library.kind) === "anime"
+                                        chosenType.kind === "anime"
                                           ? t(
                                               "screens.adminArea.librarySettingsDialog.namesEachSeriesByItsOriginal",
                                             )
@@ -702,7 +707,8 @@ const LibrarySettingsDialog = ({
                                     }
                                   }}
                                   options={HIGHER_PROFILE_ASK_CHOICES.filter(
-                                    (choice) => choice.id !== "both" || library.kind === "movies",
+                                    (choice) =>
+                                      choice.id !== "both" || chosenType.kind === "movies",
                                   ).map(({ id, label }) => ({ id, label }))}
                                 />
                               </ListRow>
@@ -710,7 +716,7 @@ const LibrarySettingsDialog = ({
 
                             {!takesRequests ||
                             isHandedOff ||
-                            !isEpisodicKind(library.kind) ? null : (
+                            !isEpisodicKind(chosenType.kind) ? null : (
                               <ListRow
                                 title={t(
                                   "screens.adminArea.librarySettingsDialog.keepNewEpisodesWithTheShow",
@@ -861,9 +867,7 @@ const LibrarySettingsDialog = ({
             <DialogFooter
               confirm={{
                 label: t("common.save"),
-                onChoose: () => {
-                  void save();
-                },
+                onChoose: askOrSave,
                 loading: isSaving,
                 disabled: !isChanged,
               }}
@@ -895,6 +899,30 @@ const LibrarySettingsDialog = ({
           </>
         )}
       </Tabs>
+
+      <AlertDialog
+        title={t("screens.adminArea.librarySettingsDialog.changeTheTypeOfName", {
+          name: library.name,
+        })}
+        detail={t("screens.adminArea.librarySettingsDialog.everyTitleIsReadAndMatchedAgain", {
+          name: library.name,
+          items: describeItemCount(library.kind, library.itemCount),
+        })}
+        confirmLabel={t("screens.adminArea.librarySettingsDialog.changeType")}
+        dismissLabel={t("common.cancel")}
+        open={isConfirmingType}
+        busy={isSaving}
+        onOpenChange={setIsConfirmingType}
+        onConfirm={() => {
+          void save();
+        }}
+      >
+        {chosenType.kind === "audiobooks" ? (
+          <p className="text-[13px] text-muted">
+            {t("screens.adminArea.librarySettingsDialog.booksThatCanOnlyBeReadAreLeftOut")}
+          </p>
+        ) : null}
+      </AlertDialog>
     </Dialog>
   );
 };

@@ -296,7 +296,7 @@
   --color-surface-raised: #ffffff;
   --color-border: #d7d7d9;
   --color-text: #1e1e20;
-  --color-text-muted: #848486;
+  --color-text-muted: color-mix(in oklab, var(--color-text) 62%, transparent);
   --color-accent: #315ef1;
   --color-accent-hover: #2a51d6;
   --color-accent-contrast: #ffffff;
@@ -452,7 +452,7 @@
       --color-surface-raised: #1a1a1a;
       --color-border: #272727;
       --color-text: #ebebeb;
-      --color-text-muted: #737373;
+      --color-text-muted: color-mix(in oklab, var(--color-text) 62%, transparent);
       --color-accent: #396bff;
       --color-accent-hover: #2f5fef;
 
@@ -522,7 +522,7 @@
     --color-surface-raised: #1a1a1a;
     --color-border: #272727;
     --color-text: #ebebeb;
-    --color-text-muted: #737373;
+    --color-text-muted: color-mix(in oklab, var(--color-text) 62%, transparent);
     --color-accent: #396bff;
     --color-accent-hover: #2f5fef;
 

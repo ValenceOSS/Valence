@@ -1,16 +1,16 @@
 import { isBookKind } from "@ValenceContracts/functions/isBookKind";
-import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
+import { isVideoKind } from "@ValenceContracts/functions/isVideoKind";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 
 /**
- * Whether a library of one kind can be changed to another without being scanned afresh: series and
- * anime are read the same way, and so are books and audiobooks.
+ * Whether a library of one kind can be changed to another: films, shows and anime read the same
+ * files, and so do books and audiobooks.
  *
  * @param from - What it holds now.
  * @param to - What it would hold.
  * @returns Whether it can be changed.
  */
 const mayBecomeKind = (from: LibraryKind, to: LibraryKind): boolean =>
-  (isEpisodicKind(from) && isEpisodicKind(to)) || (isBookKind(from) && isBookKind(to));
+  from === to || (isVideoKind(from) && isVideoKind(to)) || (isBookKind(from) && isBookKind(to));
 
 export { mayBecomeKind };

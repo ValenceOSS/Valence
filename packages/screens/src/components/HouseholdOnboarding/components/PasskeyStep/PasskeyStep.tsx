@@ -74,8 +74,6 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
           >
             <Input
               type="password"
-              size="lg"
-              shape="pill"
               autoComplete="new-password"
               autoFocus
               value={password}
@@ -86,8 +84,6 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
           <Button
             type="submit"
             variant="secondary"
-            size="lg"
-            shape="pill"
             morph={false}
             className="self-start"
             loading={isKeeping}
@@ -108,7 +104,6 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
         <Button
           variant="ghost"
           size="sm"
-          shape="pill"
           morph={false}
           className="self-start"
           onClick={() => {
@@ -123,8 +118,6 @@ const PasskeyStep = ({ isFinishing, onFinish }: PasskeyStepProps) => {
 
       <Button
         variant="primary"
-        size="lg"
-        shape="pill"
         morph={false}
         className="self-start"
         loading={isFinishing}
