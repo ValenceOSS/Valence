@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PhotoStudio } from "./PhotoStudio";
+import { PhotoStudio } from "@ValenceScreens/components/FaceEditor/components/PhotoStudio/PhotoStudio";
 
 const UNFRAMED = { zoom: 1, x: 0, y: 0 };
 
@@ -52,7 +52,9 @@ describe("PhotoStudio", () => {
     const onFrame = vi.fn();
 
     aStudio({ onFrame });
-    screen.getByRole("slider", { name: "Zoom" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Zoom" }).focus();
+    });
     await userEvent.setup().keyboard("{ArrowRight}");
 
     expect(onFrame).toHaveBeenCalledWith({ zoom: 1.01, x: 0, y: 0 });

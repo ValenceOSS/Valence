@@ -10,8 +10,8 @@ import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { regionName } from "@ValenceScreens/live/regionName";
-import { describeRatingAge } from "./describeRatingAge";
-import type { ContentRatingFieldProps } from "./ContentRatingField.types";
+import { describeRatingAge } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/describeRatingAge";
+import type { ContentRatingFieldProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/ContentRatingField.types";
 import { t } from "@ValenceI18n/t";
 
 const COUNTRY_CODE = /^[a-z]{2}$/iu;
@@ -76,7 +76,7 @@ const ContentRatingField = ({
           <Field
             label={regionName(region)}
             hideLabel
-            {...(ownAge === null ? {} : { description: ownAge, descriptionPlacement: "below" })}
+            {...(ownAge === null ? {} : { description: ownAge })}
           >
             <Input
               value={own}

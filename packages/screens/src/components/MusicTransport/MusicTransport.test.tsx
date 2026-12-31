@@ -1,11 +1,11 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { startQueue } from "@ValenceClient/music/playQueue";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { setListeningParty } from "@ValenceClient/party/listeningParty";
-import { MusicTransport } from "./MusicTransport";
+import { MusicTransport } from "@ValenceScreens/components/MusicTransport/MusicTransport";
 import type { WhatIsPlaying } from "@ValenceClient/music/useWhatIsPlaying";
 
 const TRACK = aTrack(1);
@@ -47,7 +47,9 @@ describe("MusicTransport", () => {
 
     render(<MusicTransport state={player.read()} shown={SHOWN} player={player} />);
 
-    screen.getByRole("slider", { name: "Song position" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Song position" }).focus();
+    });
     await userEvent.keyboard("{ArrowRight}");
 
     expect(player.seek).toHaveBeenCalledTimes(1);

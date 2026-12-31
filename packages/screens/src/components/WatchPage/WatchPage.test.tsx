@@ -297,7 +297,7 @@ describe("WatchPage", () => {
       drawn.player?.onEnded?.();
     });
 
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(window.location.pathname).not.toContain("/watch/");
     });
     expect(window.location.search).toContain(first.id);

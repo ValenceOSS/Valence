@@ -1,10 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ConversionReasons } from "./ConversionReasons";
+import { ConversionReasons } from "@ValenceScreens/components/AdminArea/components/ConversionReasons/ConversionReasons";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 describe("ConversionReasons", () => {
-  it("names why plays were converted", () => {
+  it("names why plays were converted", async () => {
     render(<ConversionReasons reasons={[{ code: "AudioCodecNotSupported", plays: 3 }]} />);
+    await letItSettle();
 
     expect(screen.getByText("The device can’t play the sound format")).toBeInTheDocument();
   });

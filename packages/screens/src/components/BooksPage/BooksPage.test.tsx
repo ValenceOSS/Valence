@@ -2,8 +2,9 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { BooksPage } from "./BooksPage";
+import { BooksPage } from "@ValenceScreens/components/BooksPage/BooksPage";
 import type { BookShelfProps } from "@ValenceScreens/components/BookShelf/BookShelf.types";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 const drawn = vi.hoisted((): { props: BookShelfProps | null } => ({ props: null }));
 
@@ -40,8 +41,9 @@ vi.mock("@ValenceScreens/components/ContinueListening/ContinueListening", () => 
 }));
 
 describe("BooksPage", () => {
-  it("leads with what somebody is partway through reading, then the shelf, leaving hearing to the audio section", () => {
+  it("leads with what somebody is partway through reading, then the shelf, leaving hearing to the audio section", async () => {
     renderInAShell(<BooksPage />);
+    await letItSettle();
 
     const order = [...document.querySelectorAll("p")].map((each) => each.textContent);
 
@@ -58,8 +60,9 @@ describe("BooksPage", () => {
     expect(drawn.props?.onAddLibrary).toBeDefined();
   });
 
-  it("offers that to nobody who could not act on it", () => {
+  it("offers that to nobody who could not act on it", async () => {
     renderInAShell(<BooksPage />);
+    await letItSettle();
 
     expect(drawn.props?.onAddLibrary).toBeUndefined();
   });

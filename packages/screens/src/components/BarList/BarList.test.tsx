@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { BarList } from "./BarList";
+import { BarList } from "@ValenceScreens/components/BarList/BarList";
+import { letItSettle } from "@ValenceScreens/testing/letItSettle";
 
 const items = [
   { id: "a", label: "Alex", value: 10, detail: "4 hours" },
@@ -9,7 +10,7 @@ const items = [
 ];
 
 describe("BarList", () => {
-  it("names each row with its figure and a bar against the biggest", () => {
+  it("names each row with its figure and a bar against the biggest", async () => {
     render(
       <BarList
         items={items}
@@ -19,6 +20,7 @@ describe("BarList", () => {
         emptyMessage="None"
       />,
     );
+    await letItSettle();
 
     expect(screen.getByText("Alex")).toBeInTheDocument();
     expect(screen.getByText("4 hours")).toBeInTheDocument();

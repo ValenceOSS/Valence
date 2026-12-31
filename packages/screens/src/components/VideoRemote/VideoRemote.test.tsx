@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { VideoRemote } from "./VideoRemote";
+import { VideoRemote } from "@ValenceScreens/components/VideoRemote/VideoRemote";
 import type { VideoRemote as Remote } from "@ValenceClient/video/useVideoRemote";
 import type { VideoNowWatching } from "@ValenceContracts/schemas/VideoRemote";
 
@@ -157,7 +157,9 @@ describe("VideoRemote", () => {
     controlling(WATCHING, 120);
     draw();
 
-    screen.getByRole("slider", { name: "Playback position" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Playback position" }).focus();
+    });
     await userEvent.setup().keyboard("{ArrowRight}");
 
     expect(remote.send).toHaveBeenCalledWith({ kind: "seek", positionSeconds: 121 });
