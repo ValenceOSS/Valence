@@ -1,5 +1,5 @@
 import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
-import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
 import { and, inArray } from "drizzle-orm";
 import { mediaItem, musicAlbum, series } from "#dialect/Schema";
@@ -26,16 +26,18 @@ const createDatabaseLibraryHolds =
         ? await db
             .select({ id: mediaItem.id })
             .from(mediaItem)
-            .where(and(inArray(mediaItem.id, wanted), isStillThere()))
+            .where(and(inArray(mediaItem.id, wanted), isFileThere()))
         : kind === "series"
           ? await db
               .select({ id: series.id })
               .from(series)
-              .where(and(inArray(series.id, wanted), hasSomethingStillThere(db)))
+              .where(and(inArray(series.id, wanted), hasSomethingStillThere(db, isFileThere)))
           : await db
               .select({ id: musicAlbum.id })
               .from(musicAlbum)
-              .where(and(inArray(musicAlbum.id, wanted), albumHasSomethingStillThere(db)));
+              .where(
+                and(inArray(musicAlbum.id, wanted), albumHasSomethingStillThere(db, isFileThere)),
+              );
 
     return new Set(rows.map((row) => row.id));
   };

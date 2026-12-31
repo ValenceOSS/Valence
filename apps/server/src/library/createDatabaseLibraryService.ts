@@ -14,6 +14,8 @@ import { createPatternRenames } from "@ValenceServer/rename/createPatternRenames
 import { underAnyOf } from "@ValenceServer/library/underAnyOf";
 import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
+import { seesExcluded } from "@ValenceServer/visibility/seesExcluded";
 import { isEpisodicKind } from "@ValenceContracts/functions/isEpisodicKind";
 import { describeFailure } from "@ValenceServer/logging/describeFailure";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
@@ -567,6 +569,48 @@ const createDatabaseLibraryService = ({
     });
 
   /**
+   * Whether an item has been excluded by an administrator.
+   *
+   * @param mediaId - The item.
+   * @returns Whether it has.
+   */
+  const isExcludedItem = async (mediaId: string): Promise<boolean> => {
+    const rows = await db
+      .select({ excludedAt: mediaItem.excludedAt })
+      .from(mediaItem)
+      .where(eq(mediaItem.id, mediaId))
+      .limit(1);
+
+    return (rows[0]?.excludedAt ?? null) !== null;
+  };
+
+  /**
+   * Whether every file of a programme has been excluded.
+   *
+   * @param seriesId - The programme.
+   * @returns Whether it has files and none of them is in play.
+   */
+  const isExcludedSeries = async (seriesId: string): Promise<boolean> => {
+    const inPlay = await db
+      .select({ id: mediaItem.id })
+      .from(mediaItem)
+      .where(and(eq(mediaItem.seriesId, seriesId), isNotExcluded()))
+      .limit(1);
+
+    if (inPlay.length > 0) {
+      return false;
+    }
+
+    const any = await db
+      .select({ id: mediaItem.id })
+      .from(mediaItem)
+      .where(eq(mediaItem.seriesId, seriesId))
+      .limit(1);
+
+    return any.length > 0;
+  };
+
+  /**
    * Which of some programmes a profile has not yet finished every episode of.
    *
    * Up next looks for the episode after the last one finished, and a programme with every episode
@@ -784,7 +828,7 @@ const createDatabaseLibraryService = ({
           eq(mediaPreviewOverride.path, mediaItem.path),
         ),
       )
-      .where(eq(mediaItem.id, mediaId))
+      .where(and(eq(mediaItem.id, mediaId), isNotExcluded()))
       .limit(1);
 
     const row = rows[0];
@@ -2680,16 +2724,22 @@ const createDatabaseLibraryService = ({
 
     isOutOfReach: async (asThem, mediaId) => {
       const rows = await db
-        .select({ reachable: truth(sql`coalesce(${reachableByViewer(db, asThem)}, true)`) })
+        .select({
+          reachable: truth(sql`coalesce(${reachableByViewer(db, asThem) ?? sql`true`}, true)`),
+        })
         .from(mediaItem)
         .where(eq(mediaItem.id, mediaId))
         .limit(1);
 
-      return rows.length > 0 && rows[0]?.reachable === false;
+      if (rows.length > 0 && rows[0]?.reachable === false) {
+        return true;
+      }
+
+      return !seesExcluded(asThem) && (await isExcludedItem(mediaId));
     },
 
     isSeriesOutOfReach: async (asThem, seriesId) => {
-      const reachable = sql`coalesce(${reachableByViewer(db, asThem)}, true)`;
+      const reachable = sql`coalesce(${reachableByViewer(db, asThem) ?? sql`true`}, true)`;
       const first = await db
         .select({ reachable: truth(reachable) })
         .from(mediaItem)
@@ -2697,7 +2747,11 @@ const createDatabaseLibraryService = ({
         .orderBy(desc(reachable))
         .limit(1);
 
-      return first[0]?.reachable === false;
+      if (first[0]?.reachable === false) {
+        return true;
+      }
+
+      return !seesExcluded(asThem) && (await isExcludedSeries(seriesId));
     },
 
     refusedLibraries: async (accountId) => {
@@ -4041,7 +4095,7 @@ const createDatabaseLibraryService = ({
                 seriesTitle: mediaItem.seriesTitle,
               })
               .from(mediaItem)
-              .where(and(eq(mediaItem.libraryId, id), isNull(mediaItem.logoUrl)));
+              .where(and(eq(mediaItem.libraryId, id), isNull(mediaItem.logoUrl), isNotExcluded()));
 
             return rows.flatMap((row) =>
               row.externalId === null

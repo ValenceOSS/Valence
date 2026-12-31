@@ -37,6 +37,7 @@ describe("titleOfRow", () => {
       },
       problemFiles: { duplicate: [], unreadable: [] },
       isEdited: false,
+      excluded: 0,
     });
 
     expect(title).toMatchObject({

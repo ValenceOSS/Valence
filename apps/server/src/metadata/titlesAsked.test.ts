@@ -78,7 +78,14 @@ describe("titlesAsked", () => {
     const asked = titlesAsked(titles, { ...ASKED, show: "look" }, NOW);
 
     expect(asked.shown.map((one) => one.row.name)).toEqual(["Alien"]);
-    expect(asked.counts).toEqual({ all: 2, look: 1, twice: 0, unreadable: 0, edited: 2 });
+    expect(asked.counts).toEqual({
+      all: 2,
+      look: 1,
+      twice: 0,
+      unreadable: 0,
+      edited: 2,
+      excluded: 0,
+    });
   });
 
   it("ignores a chip it cannot read", () => {

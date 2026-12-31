@@ -9,15 +9,19 @@ import { isStillThere } from "@ValenceServer/visibility/isStillThere";
  * is kept a while for what listeners have of it but is no longer held.
  *
  * @param db - The database the condition is built for.
+ * @param holds - Which items count, where an excluded one should too.
  * @returns The condition, on the album table.
  */
-const albumHasSomethingStillThere = (db: AnyValenceDatabase): SQL =>
+const albumHasSomethingStillThere = (
+  db: AnyValenceDatabase,
+  holds: () => SQL = isStillThere,
+): SQL =>
   exists(
     db
       .select({ one: sql`1` })
       .from(musicTrack)
       .innerJoin(mediaItem, eq(mediaItem.id, musicTrack.mediaItemId))
-      .where(and(eq(musicTrack.albumId, musicAlbum.id), isStillThere())),
+      .where(and(eq(musicTrack.albumId, musicAlbum.id), holds())),
   );
 
 export { albumHasSomethingStillThere };

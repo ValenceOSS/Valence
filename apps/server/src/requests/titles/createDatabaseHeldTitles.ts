@@ -2,7 +2,7 @@ import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSom
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
 import { artistHasSomethingStillThere } from "@ValenceServer/visibility/artistHasSomethingStillThere";
 import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
-import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { and, eq, isNotNull, isNull } from "drizzle-orm";
 import { book, library, mediaItem, musicAlbum, musicArtist, series } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
@@ -52,7 +52,7 @@ const createDatabaseHeldTitles = (db: AnyValenceDatabase) => async (): Promise<H
         and(
           eq(library.kind, "movies"),
           heldOnThisServer(),
-          isStillThere(),
+          isFileThere(),
           isNull(mediaItem.seriesId),
           isNull(mediaItem.parentId),
           isNull(mediaItem.extraKind),
@@ -82,7 +82,7 @@ const createDatabaseHeldTitles = (db: AnyValenceDatabase) => async (): Promise<H
           heldOnThisServer(),
           isNotNull(mediaItem.seriesId),
           isNotNull(mediaItem.episodeNumber),
-          isStillThere(),
+          isFileThere(),
           isNull(mediaItem.extraKind),
           isNull(mediaItem.parentId),
         ),
@@ -97,7 +97,7 @@ const createDatabaseHeldTitles = (db: AnyValenceDatabase) => async (): Promise<H
       })
       .from(musicArtist)
       .innerJoin(library, eq(library.id, musicArtist.libraryId))
-      .where(and(heldOnThisServer(), artistHasSomethingStillThere(db))),
+      .where(and(heldOnThisServer(), artistHasSomethingStillThere(db, isFileThere))),
     db
       .select({
         id: musicAlbum.id,
@@ -112,7 +112,7 @@ const createDatabaseHeldTitles = (db: AnyValenceDatabase) => async (): Promise<H
       .from(musicAlbum)
       .innerJoin(musicArtist, eq(musicArtist.id, musicAlbum.artistId))
       .innerJoin(library, eq(library.id, musicAlbum.libraryId))
-      .where(and(heldOnThisServer(), albumHasSomethingStillThere(db))),
+      .where(and(heldOnThisServer(), albumHasSomethingStillThere(db, isFileThere))),
     db
       .select({
         id: book.id,

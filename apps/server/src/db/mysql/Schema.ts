@@ -1254,6 +1254,7 @@ const mediaItem = mysqlTable(
     addedAt: momentNow("addedAt").notNull(),
     updatedAt: momentNow("updatedAt").notNull(),
     missingSince: moment("missingSince"),
+    excludedAt: moment("excludedAt"),
   },
   (table) => [
     uniqueIndex("media_item_path_idx").on(table.libraryId, table.pathHash),

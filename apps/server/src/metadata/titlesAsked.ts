@@ -32,6 +32,8 @@ const isShown = (title: ListedTitle, show: TitleShow): boolean => {
       return title.isUnreadable;
     case "edited":
       return title.row.isEdited;
+    case "excluded":
+      return title.row.excluded > 0;
   }
 };
 
@@ -170,6 +172,7 @@ const titlesAsked = (
       twice: searched.filter((title) => isShown(title, "twice")).length,
       unreadable: searched.filter((title) => isShown(title, "unreadable")).length,
       edited: searched.filter((title) => isShown(title, "edited")).length,
+      excluded: searched.filter((title) => isShown(title, "excluded")).length,
     },
     shown: ordered(
       searched.filter((title) => isShown(title, query.show)),

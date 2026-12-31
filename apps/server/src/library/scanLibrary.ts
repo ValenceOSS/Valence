@@ -59,6 +59,7 @@ type StoredItem = {
   videoFrameRate: number | null;
   probeVersion: number | null;
   missingSince?: Date | null;
+  excludedAt?: Date | null;
   parts?: readonly StoredPart[];
 };
 
@@ -643,7 +644,10 @@ const scanLibrary = async ({
 
     return parts.length === 0 ? before.length > 0 : !isStillJoined(before, parts, listedByPath);
   });
-  const changed = force
+  const excluded = new Set(
+    stored.filter((item) => (item.excludedAt ?? null) !== null).map((item) => item.path),
+  );
+  const toRead = force
     ? seen.changed
     : [
         ...new Set([
@@ -652,6 +656,7 @@ const scanLibrary = async ({
           ...filesToLookUpAgain(found, stored, seen.changed, seriesFolders, catalogueBySeries),
         ]),
       ];
+  const changed = toRead.filter((file) => !excluded.has(file.path));
   const nfoRead = new Map<string, Promise<ExternalIds | null>>();
 
   /**

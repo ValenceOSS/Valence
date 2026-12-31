@@ -14,7 +14,7 @@ describe("fetchTitlePage", () => {
             titles: [],
             next: null,
             total: 0,
-            counts: { all: 0, look: 0, twice: 0, unreadable: 0, edited: 0 },
+            counts: { all: 0, look: 0, twice: 0, unreadable: 0, edited: 0, excluded: 0 },
           }),
         ),
       ),
