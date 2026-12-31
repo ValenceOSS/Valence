@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sendToLiveTv } from "./sendToLiveTv";
+import { sendToLiveTv } from "@ValenceClient/live/sendToLiveTv";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 
 /**

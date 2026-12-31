@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { DownloadsPanel } from "./DownloadsPanel";
+import { DownloadsPanel } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/DownloadsPanel";
 import type { DownloadClient } from "@ValenceContracts/schemas/DownloadClient";
 import type { DownloadQueue, QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 import type { Library } from "@ValenceContracts/schemas/Library";

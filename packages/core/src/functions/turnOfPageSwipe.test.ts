@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { turnOfPageSwipe } from "./turnOfPageSwipe";
+import { turnOfPageSwipe } from "@ValenceCore/functions/turnOfPageSwipe";
 
 describe("turnOfPageSwipe", () => {
   it("stays put for a short, slow swipe", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
-import { faceOfAskable } from "./faceOfAskable";
+import { faceOfAskable } from "@ValenceClient/party/faceOfAskable";
 
 describe("faceOfAskable", () => {
   it("draws somebody from this server as their profile does", () => {

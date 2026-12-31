@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createEpisodesHeard } from "./createEpisodesHeard";
+import { createEpisodesHeard } from "@ValenceServer/screenTime/createEpisodesHeard";
 
 describe("createEpisodesHeard", () => {
   it("says which episode a profile is listening to while its player keeps saying so", () => {

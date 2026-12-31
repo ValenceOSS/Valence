@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TextField } from "@ValenceUI/TextField";
-import { useKeptText } from "./useKeptText";
+import { useKeptText } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/useKeptText";
 
 const keep = vi.fn<(value: string) => Promise<boolean>>();
 

@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { connection } from "next/server";
 import { someStats } from "@ValenceMetrics/testing/someStats";
-import { StatsPage } from "./StatsPage";
+import { StatsPage } from "@ValenceMetrics/components/StatsPage/StatsPage";
 
 vi.mock("next/server", () => ({ connection: vi.fn(() => Promise.resolve(undefined)) }));
 

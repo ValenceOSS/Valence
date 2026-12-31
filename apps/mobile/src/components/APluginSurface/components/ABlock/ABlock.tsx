@@ -15,7 +15,7 @@ import { glyphFor } from "@ValenceSDK/surface/glyphFor";
 import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ABlockProps } from "./ABlock.types";
+import type { ABlockProps } from "@ValenceMobile/components/APluginSurface/components/ABlock/ABlock.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

@@ -15,7 +15,7 @@ import { HomePreferencesSchema } from "@ValenceContracts/schemas/HomePreferences
 import { HomeShelvesSchema } from "@ValenceContracts/schemas/HomeShelves";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 import { z } from "zod";
-import { createMemoryHomePreferences } from "./createMemoryHomePreferences";
+import { createMemoryHomePreferences } from "@ValenceServer/home/createMemoryHomePreferences";
 import type { Library, MediaDetail } from "@ValenceContracts/schemas/Library";
 
 const BASE = "http://localhost:8420";

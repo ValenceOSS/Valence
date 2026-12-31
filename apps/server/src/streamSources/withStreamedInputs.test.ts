@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { aTranscoder } from "@ValenceServer/testing/aTranscoder";
 import type { SessionSpec } from "@ValenceServer/transcoder/TranscoderClient";
-import { withStreamedInputs } from "./withStreamedInputs";
+import { withStreamedInputs } from "@ValenceServer/streamSources/withStreamedInputs";
 
 const LINK = {
   key: "streamed-abc",

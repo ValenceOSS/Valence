@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { RECOMMENDED_QUALITY_SIZES } from "@ValenceContracts/schemas/QualityProfile";
-import { QualitySizes } from "./QualitySizes";
+import { QualitySizes } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/QualitySizes/QualitySizes";
 
 describe("QualitySizes", () => {
   it("shows the limits of each quality the profile takes, best first", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { bookQueries } from "./bookQueries";
+import { bookQueries } from "@ValenceClient/query/bookQueries";
 
 const books = vi.hoisted(() => ({
   fetchBook: vi.fn(),

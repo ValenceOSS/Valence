@@ -23,7 +23,7 @@ import { tileRowsOf } from "@ValenceMobile/music/tileRowsOf";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { PartOfAudio } from "@ValenceMobile/music/PartOfAudio";
-import type { TheMusicProps } from "./TheMusic.types";
+import type { TheMusicProps } from "@ValenceMobile/components/TheLibrary/components/TheMusic/TheMusic.types";
 import { t } from "@ValenceI18n/t";
 import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
 

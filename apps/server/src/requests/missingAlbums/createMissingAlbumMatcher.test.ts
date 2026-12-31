@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createMissingAlbumMatcher } from "./createMissingAlbumMatcher";
+import { createMissingAlbumMatcher } from "@ValenceServer/requests/missingAlbums/createMissingAlbumMatcher";
 import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
 import type { PlaylistDetail, PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
 

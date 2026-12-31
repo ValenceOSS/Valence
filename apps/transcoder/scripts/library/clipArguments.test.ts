@@ -1,6 +1,6 @@
 import { VIDEO_FILE_EXTENSIONS } from "@ValenceContracts/constants/VIDEO_FILE_EXTENSIONS";
 import { describe, expect, it } from "vitest";
-import { clipArguments } from "./clipArguments";
+import { clipArguments } from "@ValenceTranscoder/library/clipArguments";
 
 const valueAfter = (args: string[], flag: string): string => args[args.indexOf(flag) + 1] ?? "";
 

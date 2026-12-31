@@ -70,7 +70,7 @@ import { ChooseQualityDialog } from "@ValenceScreens/components/AskableDialog/co
 import { SeasonChooser } from "@ValenceScreens/components/SeasonChooser/SeasonChooser";
 import { describeAskableFacts } from "@ValenceClient/requests/describeAskableFacts";
 import { describeStanding } from "@ValenceClient/requests/describeStanding";
-import { readAsking } from "./readAsking";
+import { readAsking } from "@ValenceScreens/components/AskableDialog/readAsking";
 import { progressOfRequest } from "@ValenceClient/requests/progressOfRequest";
 import { catalogueTrailerUrl } from "@ValenceScreens/library/catalogueTrailerUrl";
 import { groupReleases } from "@ValenceClient/requests/groupReleases";
@@ -113,7 +113,7 @@ import { screenOfProfile } from "@ValenceClient/streams/screenOfProfile";
 import { detectFromBrowser } from "@ValenceClient/playback/detectFromBrowser";
 import { ChooseSourceDialog } from "@ValenceScreens/components/ChooseSourceDialog/ChooseSourceDialog";
 import type { DialogConfirmation } from "@ValenceUI/DialogFooter.types";
-import type { AskableDialogProps } from "./AskableDialog.types";
+import type { AskableDialogProps } from "@ValenceScreens/components/AskableDialog/AskableDialog.types";
 import { STATUS_LOOK } from "@ValenceClient/status/STATUS_LOOK";
 import { t } from "@ValenceI18n/t";
 

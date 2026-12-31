@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AudibleBookSchema } from "./AudibleBookSchema";
+import { AudibleBookSchema } from "@ValenceServer/books/discover/AudibleBookSchema";
 
 const BOOK = {
   asin: "B000000001",

@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { useHasScrubPreviews } from "./useHasScrubPreviews";
+import { useHasScrubPreviews } from "@ValenceScreens/playback/useHasScrubPreviews";
 import type { ReactNode } from "react";
 import type * as FetchTrickplay from "@ValenceClient/playback/fetchTrickplay";
 

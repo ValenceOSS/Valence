@@ -9,7 +9,7 @@ import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { DayPickerPanel } from "@ValenceScreens/components/DayPickerPanel/DayPickerPanel";
 import { t } from "@ValenceI18n/t";
-import type { DateFieldProps } from "./DateField.types";
+import type { DateFieldProps } from "@ValenceScreens/components/DateField/DateField.types";
 
 /**
  * A date asked for in a form, drawn as a field like any other and picked from the same month the

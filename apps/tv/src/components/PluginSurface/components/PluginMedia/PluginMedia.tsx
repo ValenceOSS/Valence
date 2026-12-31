@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { summariseDetail } from "@ValenceClient/library/summariseDetail";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { MediaCard } from "@ValenceTv/components/MediaCard/MediaCard";
-import type { PluginMediaProps } from "./PluginMedia.types";
+import type { PluginMediaProps } from "@ValenceTv/components/PluginSurface/components/PluginMedia/PluginMedia.types";
 
 /**
  * A title from the library that a plugin points to, drawn as the television draws any title: from

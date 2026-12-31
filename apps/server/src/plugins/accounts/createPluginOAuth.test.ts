@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import { createMemoryPluginStore } from "@ValenceServer/plugins/store/createMemoryPluginStore";
-import { createPluginOAuth } from "./createPluginOAuth";
+import { createPluginOAuth } from "@ValenceServer/plugins/accounts/createPluginOAuth";
 import type { AccountProvider } from "@ValenceSDK/manifest/AccountProviderSchema";
 
 const PROVIDER: AccountProvider = {

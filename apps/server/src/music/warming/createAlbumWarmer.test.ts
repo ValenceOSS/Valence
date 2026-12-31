@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createAlbumWarmer } from "./createAlbumWarmer";
+import { createAlbumWarmer } from "@ValenceServer/music/warming/createAlbumWarmer";
 
 describe("createAlbumWarmer", () => {
   it("reads each album shown ahead, one at a time and once each", async () => {

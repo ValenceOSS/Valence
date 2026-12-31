@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { gainFor } from "./gainFor";
+import { gainFor } from "@ValenceCore/functions/gainFor";
 
 describe("gainFor", () => {
   it("is silent at the bottom and full at the top", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inVersionOrder } from "./inVersionOrder";
+import { inVersionOrder } from "@ValenceServer/library/placement/inVersionOrder";
 
 describe("inVersionOrder", () => {
   it("puts the highest resolution first, and names without one after, by name", () => {

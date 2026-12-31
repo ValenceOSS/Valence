@@ -1,7 +1,7 @@
 import { createConnection } from "mysql2/promise";
 import { describe, expect, it } from "vitest";
 import { readMysqlAddress } from "@ValenceDatabase/mysql/connection/readMysqlAddress";
-import { readMysqlFlavour } from "./readMysqlFlavour";
+import { readMysqlFlavour } from "@ValenceServer/db/mysql/server/readMysqlFlavour";
 
 describe("readMysqlFlavour", () => {
   it("names the engine the tests run against as it names itself", async () => {

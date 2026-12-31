@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render } from "@testing-library/react-native";
 import { appearanceQueries } from "@ValenceClient/query/appearanceQueries";
 import { AppearanceSchema } from "@ValenceContracts/schemas/Roundness";
-import { TheMark } from "./TheMark";
+import { TheMark } from "@ValenceMobile/components/TheMark/TheMark";
 
 /**
  * A cache that already knows how the server looks, with the brand given.

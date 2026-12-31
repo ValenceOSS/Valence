@@ -5,7 +5,7 @@ import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
 import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
 import { fetchLinkedServerFaces } from "@ValenceClient/linking/fetchLinkedServerFaces";
 import { fetchThisServerFace } from "@ValenceClient/linking/fetchThisServerFace";
-import { ALibrariesByServer } from "./ALibrariesByServer";
+import { ALibrariesByServer } from "@ValenceMobile/components/ALibrariesByServer/ALibrariesByServer";
 
 jest.mock("@ValenceClient/library/fetchLibrary", () => ({
   ...jest.requireActual<object>("@ValenceClient/library/fetchLibrary"),

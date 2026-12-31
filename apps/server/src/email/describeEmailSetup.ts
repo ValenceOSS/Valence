@@ -1,8 +1,8 @@
-import { readEmailConnection } from "./readEmailConnection";
+import { readEmailConnection } from "@ValenceServer/email/readEmailConnection";
 import type { EmailSettings } from "@ValenceContracts/schemas/EmailSettings";
 import type { EmailSend } from "@ValenceContracts/schemas/EmailSend";
 import type { EmailSetup } from "@ValenceContracts/schemas/EmailSetup";
-import type { EmailEnvironment } from "./EmailConnection";
+import type { EmailEnvironment } from "@ValenceServer/email/EmailConnection";
 
 /**
  * What a browser is told about email: the mail server and sender in use, whether a password is set

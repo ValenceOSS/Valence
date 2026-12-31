@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pluginImageUrl } from "./pluginImageUrl";
+import { pluginImageUrl } from "@ValenceClient/plugins/pluginImageUrl";
 
 const MEDIA_ID = "6f1c1c0e-3a2b-4c5d-9e8f-0a1b2c3d4e5f";
 

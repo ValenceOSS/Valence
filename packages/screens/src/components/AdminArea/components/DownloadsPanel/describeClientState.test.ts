@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { describeClientState } from "./describeClientState";
+import { describeClientState } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/describeClientState";
 import type { DownloadClientState } from "@ValenceContracts/schemas/DownloadQueue";
 
 const A_READING: DownloadClientState = {

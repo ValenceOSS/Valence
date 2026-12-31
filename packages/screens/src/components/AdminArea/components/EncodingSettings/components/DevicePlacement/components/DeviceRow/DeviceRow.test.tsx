@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PlacedDevice } from "@ValenceContracts/schemas/TranscodeDevice";
-import { DeviceRow } from "./DeviceRow";
+import { DeviceRow } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/DevicePlacement/components/DeviceRow/DeviceRow";
 
 const CARD: PlacedDevice = {
   id: "pci:0000:01:00.0",

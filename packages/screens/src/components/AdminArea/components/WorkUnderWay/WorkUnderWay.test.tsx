@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Job, JobDefinition } from "@ValenceClient/admin/fetchAdmin";
 import type { ScanEntry } from "@ValenceScreens/components/AdminArea/scanCoordinator";
-import { WorkUnderWay } from "./WorkUnderWay";
+import { WorkUnderWay } from "@ValenceScreens/components/AdminArea/components/WorkUnderWay/WorkUnderWay";
 
 const job = (overrides: Partial<Job> = {}): Job => ({
   id: 1,

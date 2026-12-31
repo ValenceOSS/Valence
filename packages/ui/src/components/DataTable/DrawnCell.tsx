@@ -1,4 +1,4 @@
-import type { DrawnCellProps } from "./DrawnCell.types";
+import type { DrawnCellProps } from "@ValenceUI/DrawnCell.types";
 
 /**
  * Whatever goes in one cell of a table, drawn by a component that stays the same however the

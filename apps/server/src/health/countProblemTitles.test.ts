@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countProblemTitles } from "./countProblemTitles";
+import { countProblemTitles } from "@ValenceServer/health/countProblemTitles";
 
 describe("countProblemTitles", () => {
   it("counts a series once however many of its episodes have problems", () => {

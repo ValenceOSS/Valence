@@ -1,7 +1,7 @@
 import { mkdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
-import type { MusicArtwork } from "./scanMusicLibrary";
+import type { MusicArtwork } from "@ValenceServer/music/scanMusicLibrary";
 
 const EDGE = 1000;
 

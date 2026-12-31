@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { findBooks } from "@ValenceClient/books/fetchBooks";
 import { aBook } from "@ValenceMobile/testing/aBook";
-import { TheBookResults } from "./TheBookResults";
+import { TheBookResults } from "@ValenceMobile/components/TheSearch/components/TheBookResults/TheBookResults";
 
 jest.mock("@ValenceClient/books/fetchBooks", () => ({
   ...jest.requireActual<object>("@ValenceClient/books/fetchBooks"),

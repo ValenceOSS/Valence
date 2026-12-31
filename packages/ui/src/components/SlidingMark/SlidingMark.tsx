@@ -1,7 +1,7 @@
 import { motion, useReducedMotionConfig } from "motion/react";
 import { cn } from "@ValenceUI/cn";
 import { popSpring } from "@ValenceUI/animations/reveal";
-import type { SlidingMarkProps } from "./SlidingMark.types";
+import type { SlidingMarkProps } from "@ValenceUI/SlidingMark.types";
 
 const MARK_MOTION = { type: "spring", stiffness: 480, damping: 38 } as const;
 

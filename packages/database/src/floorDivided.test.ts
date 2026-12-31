@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { PLAYGROUND } from "#dialect/PLAYGROUND";
 import { aPlayground } from "#dialect/aPlayground";
-import { floorDivided } from "./floorDivided";
+import { floorDivided } from "@ValenceDatabase/floorDivided";
 import type { AnyDatabase } from "#dialect/AnyDatabase";
 
 let db: AnyDatabase;

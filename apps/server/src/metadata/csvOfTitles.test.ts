@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TitleRowSchema } from "@ValenceContracts/schemas/TitleList";
-import { csvOfTitles } from "./csvOfTitles";
+import { csvOfTitles } from "@ValenceServer/metadata/csvOfTitles";
 
 const LOOKS = {
   step: null,

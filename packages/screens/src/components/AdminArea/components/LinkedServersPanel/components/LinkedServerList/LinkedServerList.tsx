@@ -36,7 +36,7 @@ import { t } from "@ValenceI18n/t";
 import type { BadgeTone } from "@ValenceUI/Badge.types";
 import type { DataTableColumn } from "@ValenceUI/DataTable.types";
 import type { LinkState, LinkedServer } from "@ValenceContracts/schemas/LinkedServer";
-import type { LinkedServerListProps } from "./LinkedServerList.types";
+import type { LinkedServerListProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerList/LinkedServerList.types";
 
 const STATE_TONES: Readonly<Record<LinkState, BadgeTone>> = {
   awaitingThem: "waiting",

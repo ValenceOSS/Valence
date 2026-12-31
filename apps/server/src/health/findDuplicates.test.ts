@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findDuplicates } from "./findDuplicates";
+import { findDuplicates } from "@ValenceServer/health/findDuplicates";
 
 const anItem = (id: string, rest: Partial<Parameters<typeof findDuplicates>[0][number]> = {}) => ({
   id,

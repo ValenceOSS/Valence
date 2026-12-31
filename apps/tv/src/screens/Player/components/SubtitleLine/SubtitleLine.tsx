@@ -8,7 +8,7 @@ import { tokens } from "@ValenceTv/theme/tokens";
 import type { ArrangedLines, SubtitleRow } from "@ValenceClient/playback/arrangeSubtitleLines";
 import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 import type { CaptionTextStyle } from "@ValenceNative/playback/captionTextStyle";
-import type { SubtitleLineProps } from "./SubtitleLine.types";
+import type { SubtitleLineProps } from "@ValenceTv/screens/Player/components/SubtitleLine/SubtitleLine.types";
 
 const LIFTS_BY = 300;
 

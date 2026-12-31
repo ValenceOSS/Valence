@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { booksAnsweringSearch } from "./booksAnsweringSearch";
+import { booksAnsweringSearch } from "@ValenceServer/books/booksAnsweringSearch";
 
 const BOOKS = [
   {

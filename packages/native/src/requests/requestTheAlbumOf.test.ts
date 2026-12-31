@@ -3,8 +3,8 @@ import { searchAskable } from "@ValenceClient/requests/fetchAskable";
 import { askForMedia } from "@ValenceClient/requests/fetchMediaRequests";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
-import { requestTheAlbumOf } from "./requestTheAlbumOf";
-import type { ChooseOne } from "./ChooseOne";
+import { requestTheAlbumOf } from "@ValenceNative/requests/requestTheAlbumOf";
+import type { ChooseOne } from "@ValenceNative/requests/ChooseOne";
 
 jest.mock("@ValenceClient/requests/fetchAskable");
 jest.mock("@ValenceClient/requests/fetchMediaRequests");

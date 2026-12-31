@@ -9,7 +9,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AComingTrackProps } from "./AComingTrack.types";
+import type { AComingTrackProps } from "@ValenceMobile/components/TheMusicPlayer/components/TheUpNext/components/AComingTrack/AComingTrack.types";
 import { t } from "@ValenceI18n/t";
 
 const ART = 44;

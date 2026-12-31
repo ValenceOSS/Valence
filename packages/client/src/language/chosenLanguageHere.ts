@@ -1,7 +1,7 @@
 import { isLanguage } from "@ValenceI18n/isLanguage";
 import type { Language } from "@ValenceI18n/LANGUAGES";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import { LANGUAGE_CHOICE_KEY } from "./LANGUAGE_CHOICE_KEY";
+import { LANGUAGE_CHOICE_KEY } from "@ValenceClient/language/LANGUAGE_CHOICE_KEY";
 
 /**
  * The language somebody chose for this device, if they chose one rather than following the

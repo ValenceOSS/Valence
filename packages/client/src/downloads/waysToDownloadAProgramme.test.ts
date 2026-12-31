@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
-import { waysToDownloadAProgramme } from "./waysToDownloadAProgramme";
+import { waysToDownloadAProgramme } from "@ValenceClient/downloads/waysToDownloadAProgramme";
 
 const S1E1 = "3fa85f64-5717-4562-b3fc-2c963f66af11";
 

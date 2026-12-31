@@ -21,7 +21,7 @@ import { marksOfDevice } from "@ValenceScreens/devices/marksOfDevice";
 import { episodeOfSession } from "@ValenceScreens/admin/episodeOfSession";
 import { artworkColourOf } from "@ValenceScreens/library/artworkColourOf";
 import { SessionPill } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionPill/SessionPill";
-import type { SessionArtworkProps } from "./SessionArtwork.types";
+import type { SessionArtworkProps } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionArtwork/SessionArtwork.types";
 import { t } from "@ValenceI18n/t";
 
 /**

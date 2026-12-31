@@ -2,7 +2,7 @@ import type { MusicNowPlaying } from "@ValenceContracts/schemas/MusicRemote";
 import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 import type { PresenceService } from "@ValenceServer/presence/PresenceService";
 import type { MusicDevices } from "@ValenceServer/music/createMusicDevices";
-import { APP_CLIENT_PREFIX } from "./APP_CLIENT_PREFIX";
+import { APP_CLIENT_PREFIX } from "@ValenceServer/music/apps/APP_CLIENT_PREFIX";
 
 type App = {
   appPasswordId: string;

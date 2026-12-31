@@ -2,7 +2,7 @@ import { waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import type { StreamLimit } from "@ValenceContracts/schemas/StreamLimit";
-import { useQualityLimit } from "./useQualityLimit";
+import { useQualityLimit } from "@ValenceClient/streams/useQualityLimit";
 
 const fetchMyStreamLimit = vi.fn<() => Promise<StreamLimit>>();
 const { serverHas } = vi.hoisted(() => ({

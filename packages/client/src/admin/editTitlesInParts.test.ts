@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { editTitlesInParts } from "./editTitlesInParts";
+import { editTitlesInParts } from "@ValenceClient/admin/editTitlesInParts";
 import type {
   BulkTitleEditRequest,
   BulkTitleEditOutcome,
@@ -9,7 +9,7 @@ const { sending } = vi.hoisted(() => ({
   sending: vi.fn<(request: BulkTitleEditRequest) => Promise<BulkTitleEditOutcome>>(),
 }));
 
-vi.mock("./editTitlesTogether", () => ({ editTitlesTogether: sending }));
+vi.mock("@ValenceClient/admin/editTitlesTogether", () => ({ editTitlesTogether: sending }));
 
 const targetsOf = (count: number) =>
   Array.from({ length: count }, (_, at) => ({

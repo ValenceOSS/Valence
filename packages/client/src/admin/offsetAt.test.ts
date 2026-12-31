@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { offsetAt } from "./offsetAt";
+import { offsetAt } from "@ValenceClient/admin/offsetAt";
 
 describe("offsetAt", () => {
   it("reads London an hour ahead in summer", () => {

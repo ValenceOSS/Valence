@@ -1,14 +1,14 @@
 import { extname } from "node:path";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { imageTypeFor } from "./imageTypeFor";
-import { COMIC_INFO, readComicInfo } from "./readComicInfo";
-import { inPageOrder } from "./inPageOrder";
+import { imageTypeFor } from "@ValenceServer/books/imageTypeFor";
+import { COMIC_INFO, readComicInfo } from "@ValenceServer/books/readComicInfo";
+import { inPageOrder } from "@ValenceServer/books/inPageOrder";
 import { readZipDirectory } from "@ValenceCore/zip/readZipDirectory";
-import { MOST_XML_BYTES } from "./MOST_XML_BYTES";
-import { readZipEntry } from "./readZipEntry";
+import { MOST_XML_BYTES } from "@ValenceServer/books/MOST_XML_BYTES";
+import { readZipEntry } from "@ValenceServer/books/readZipEntry";
 import type { ZipEntry } from "@ValenceCore/zip/readZipDirectory";
-import type { FixedBook } from "./BookFile";
+import type { FixedBook } from "@ValenceServer/books/BookFile";
 
 /**
  * Opens a comic archive, which is a zip of pictures and not much else.

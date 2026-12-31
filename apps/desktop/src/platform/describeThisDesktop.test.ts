@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeThisDesktop } from "./describeThisDesktop";
+import { describeThisDesktop } from "@ValenceDesktop/platform/describeThisDesktop";
 
 describe("describeThisDesktop", () => {
   it("names the machine rather than the WebView nobody chose", () => {

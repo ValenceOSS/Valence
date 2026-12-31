@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { underTheCeiling } from "./underTheCeiling";
+import { underTheCeiling } from "@ValenceServer/streams/underTheCeiling";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 const PROFILE: DeviceProfile = {

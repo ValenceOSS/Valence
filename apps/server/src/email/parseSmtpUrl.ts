@@ -1,4 +1,4 @@
-import type { SmtpServer } from "./EmailConnection";
+import type { SmtpServer } from "@ValenceServer/email/EmailConnection";
 
 const SMTPS_PORT = 465;
 

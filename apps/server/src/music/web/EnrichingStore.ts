@@ -1,4 +1,4 @@
-import type { SongToFind } from "./findLyrics";
+import type { SongToFind } from "@ValenceServer/music/web/findLyrics";
 
 type AlbumToLookUp = {
   id: string;

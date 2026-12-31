@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seasonPrefixOf } from "./seasonPrefixOf";
+import { seasonPrefixOf } from "@ValenceServer/jellyfin/seasonPrefixOf";
 
 describe("seasonPrefixOf", () => {
   it("is twenty-eight digits, the same for the same programme", () => {

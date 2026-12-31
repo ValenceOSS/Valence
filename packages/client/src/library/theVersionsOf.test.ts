@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theVersionsOf } from "./theVersionsOf";
+import { theVersionsOf } from "@ValenceClient/library/theVersionsOf";
 
 describe("the versions of a title", () => {
   it("offers the title itself first, as the original", () => {

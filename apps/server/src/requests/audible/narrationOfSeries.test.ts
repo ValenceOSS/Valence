@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { narrationOfSeries } from "./narrationOfSeries";
+import { narrationOfSeries } from "@ValenceServer/requests/audible/narrationOfSeries";
 
 const A = { asin: "A", narrators: ["Ann Reader"], runtimeMinutes: 600, series: "A Series" };
 

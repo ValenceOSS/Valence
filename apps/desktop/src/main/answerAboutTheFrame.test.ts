@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
 import type { WindowFrame } from "@ValenceContracts/schemas/WindowFrame";
-import { answerAboutTheFrame } from "./answerAboutTheFrame";
+import { answerAboutTheFrame } from "@ValenceDesktop/main/answerAboutTheFrame";
 import {
   CLOSE_THE_WINDOW,
   FRAME_CHANGED,
   MAXIMISE_THE_WINDOW,
   MINIMISE_THE_WINDOW,
   WHAT_THE_FRAME_IS,
-} from "./windowChannels";
+} from "@ValenceDesktop/main/windowChannels";
 
 type Asking = { returnValue: WindowFrame };
 

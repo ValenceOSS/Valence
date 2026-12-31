@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ScrollRail } from "./ScrollRail";
+import { ScrollRail } from "@ValenceUI/ScrollRail";
 
 const sized = (width: number, scrollWidth: number) => {
   Object.defineProperty(HTMLElement.prototype, "clientWidth", {

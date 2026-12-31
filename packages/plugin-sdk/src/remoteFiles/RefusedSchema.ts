@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { RemoteRefusalSchema } from "./RemoteRefusalSchema";
+import { RemoteRefusalSchema } from "@ValenceSDK/remoteFiles/RemoteRefusalSchema";
 
 const RefusedSchema = z.object({ refused: RemoteRefusalSchema });
 

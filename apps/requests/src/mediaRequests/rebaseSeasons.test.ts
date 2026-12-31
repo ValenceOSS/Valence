@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rebaseSeasons } from "./rebaseSeasons";
+import { rebaseSeasons } from "@ValenceRequests/mediaRequests/rebaseSeasons";
 
 const SIX = [0, 1, 2, 3, 4, 5, 6].map((season) => ({ season }));
 

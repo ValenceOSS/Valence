@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { mediaSummaryOfJellyfinItem } from "./mediaSummaryOfJellyfinItem";
-import { aFakeStore } from "./testing/aFakeStore";
-import { aJellyfinEpisode } from "./testing/aJellyfinEpisode";
-import { aJellyfinFilm } from "./testing/aJellyfinFilm";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { mediaSummaryOfJellyfinItem } from "@ValenceClient/jellyfin/mediaSummaryOfJellyfinItem";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
+import { aJellyfinEpisode } from "@ValenceClient/jellyfin/testing/aJellyfinEpisode";
+import { aJellyfinFilm } from "@ValenceClient/jellyfin/testing/aJellyfinFilm";
 
 const LIBRARY = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
 

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
-import { useWidthMorph } from "./useWidthMorph";
+import { useWidthMorph } from "@ValenceLabs/core/components/Button/useWidthMorph";
 
 const Box = ({ width, outer }: { width: number; outer?: (el: HTMLSpanElement | null) => void }) => {
   const ref = useWidthMorph<HTMLSpanElement>(outer);

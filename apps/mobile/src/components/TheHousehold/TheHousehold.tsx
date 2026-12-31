@@ -13,7 +13,7 @@ import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { TheServerIsAway } from "@ValenceMobile/components/TheServerIsAway/TheServerIsAway";
 import { useTheServer } from "@ValenceMobile/hooks/useTheServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheHouseholdProps } from "./TheHousehold.types";
+import type { TheHouseholdProps } from "@ValenceMobile/components/TheHousehold/TheHousehold.types";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import type { HeldFile } from "@ValenceContracts/schemas/HeldFile";
 import { THE_CARRIED } from "@ValenceMobile/carrying/THE_CARRIED";

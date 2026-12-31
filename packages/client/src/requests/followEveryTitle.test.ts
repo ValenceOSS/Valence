@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
-import { followEveryTitle } from "./followEveryTitle";
+import { followEveryTitle } from "@ValenceClient/requests/followEveryTitle";
 import type { MediaRequestAsk } from "@ValenceContracts/schemas/MediaRequest";
 
 const askForMedia = vi.hoisted(() =>

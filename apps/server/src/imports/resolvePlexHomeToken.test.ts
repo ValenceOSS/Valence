@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import { createPlexTvCaller } from "./createPlexTvCaller";
-import { readFixture } from "./readFixture";
-import { resolvePlexHomeToken } from "./resolvePlexHomeToken";
-import { SourceFailure } from "./SourceFailure";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import { createPlexTvCaller } from "@ValenceServer/imports/createPlexTvCaller";
+import { readFixture } from "@ValenceServer/imports/readFixture";
+import { resolvePlexHomeToken } from "@ValenceServer/imports/resolvePlexHomeToken";
+import { SourceFailure } from "@ValenceServer/imports/SourceFailure";
 
 /**
  * What resolving a token threw, as the code it said.

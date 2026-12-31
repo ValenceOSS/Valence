@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
-import { withSaveButtons } from "./withSaveButtons";
+import { withSaveButtons } from "@ValenceServer/plugins/surfaces/withSaveButtons";
 
 describe("withSaveButtons", () => {
   it("moves a switch’s action onto a Save button after the blocks it sits among", () => {

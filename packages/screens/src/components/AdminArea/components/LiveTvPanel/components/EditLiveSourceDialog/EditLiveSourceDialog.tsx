@@ -23,7 +23,7 @@ import type {
   XtreamStreamFormat,
 } from "@ValenceContracts/schemas/LiveTv";
 import { XtreamUserAgentField } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/XtreamUserAgentField/XtreamUserAgentField";
-import type { EditLiveSourceDialogProps } from "./EditLiveSourceDialog.types";
+import type { EditLiveSourceDialogProps } from "@ValenceScreens/components/AdminArea/components/LiveTvPanel/components/EditLiveSourceDialog/EditLiveSourceDialog.types";
 
 const ADDRESS_LABELS = {
   stream: "screens.adminArea.liveTvPanel.streamAddress",

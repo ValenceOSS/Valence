@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { podcastQueries } from "./podcastQueries";
+import { podcastQueries } from "@ValenceClient/query/podcastQueries";
 
 describe("podcastQueries", () => {
   it("searches only once something is typed", () => {

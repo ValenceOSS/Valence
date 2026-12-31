@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { subjectKeysOf } from "./subjectKeysOf";
+import { subjectKeysOf } from "@ValenceServer/metadata/subjectKeysOf";
 
 const FILE = {
   path: "/films/A film (2001)/A film.mkv",

@@ -1,8 +1,8 @@
 import sharp from "sharp";
 import { readBookDocument } from "@ValenceCore/books/readBookDocument";
 import { typesetBlocksOf } from "@ValenceCore/books/typesetBlocksOf";
-import type { ReflowBook } from "./BookFile";
-import type { BookTextPart } from "./BookTextPart";
+import type { ReflowBook } from "@ValenceServer/books/BookFile";
+import type { BookTextPart } from "@ValenceServer/books/BookTextPart";
 
 /**
  * Reads the parts of a book that reflows as the phone sets them, one at a time and in the order

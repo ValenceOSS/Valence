@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { collectScanRuns } from "./collectScanRuns";
-import type { ScanRunReport } from "./collectScanRuns";
+import { collectScanRuns } from "@ValenceServer/events/collectScanRuns";
+import type { ScanRunReport } from "@ValenceServer/events/collectScanRuns";
 import type { ScannedLibrary } from "@ValenceContracts/schemas/Webhook";
 
 const aLibrary = (overrides: Partial<ScannedLibrary> = {}): ScannedLibrary => ({

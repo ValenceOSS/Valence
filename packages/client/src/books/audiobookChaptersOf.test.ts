@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { BookChapter } from "@ValenceContracts/schemas/Book";
-import { audiobookChaptersOf } from "./audiobookChaptersOf";
+import { audiobookChaptersOf } from "@ValenceClient/books/audiobookChaptersOf";
 
 const aFile = (number: number, extra: Partial<BookChapter> = {}): BookChapter => ({
   id: `00000000-0000-4000-8000-00000000000${number.toString()}`,

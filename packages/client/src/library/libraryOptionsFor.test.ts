@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
-import { libraryOptionsFor } from "./libraryOptionsFor";
+import { libraryOptionsFor } from "@ValenceClient/library/libraryOptionsFor";
 
 const FILMS = aLinkedServerFace();
 

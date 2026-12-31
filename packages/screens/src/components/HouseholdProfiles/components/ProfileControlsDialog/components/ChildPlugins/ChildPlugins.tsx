@@ -9,7 +9,7 @@ import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCar
 import { useServerHas } from "@ValenceClient/about/useServerHas";
 import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
 import { profileQueries } from "@ValenceClient/query/profileQueries";
-import type { ChildPluginsProps } from "./ChildPlugins.types";
+import type { ChildPluginsProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileControlsDialog/components/ChildPlugins/ChildPlugins.types";
 import { t } from "@ValenceI18n/t";
 
 /**

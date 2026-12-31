@@ -1,5 +1,5 @@
 import { t } from "@ValenceI18n/t";
-import type { AdminPanelId } from "./adminSections";
+import type { AdminPanelId } from "@ValenceScreens/components/AdminArea/adminSections";
 
 const ADMIN_COMMANDS = [
   { id: "addLibrary", panel: "libraries", label: t("common.addLibrary") },

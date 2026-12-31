@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { book, library, mediaItem, musicAlbum, musicArtist, musicTrack } from "#dialect/Schema";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { countTelemetryLibrary } from "./countTelemetryLibrary";
+import { countTelemetryLibrary } from "@ValenceServer/telemetry/countTelemetryLibrary";
 
 const STARTING_POSTGRES_MS = 60_000;
 

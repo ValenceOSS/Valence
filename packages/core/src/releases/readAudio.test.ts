@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readAudio } from "./readAudio";
-import { spacedName } from "./spacedName";
+import { readAudio } from "@ValenceCore/releases/readAudio";
+import { spacedName } from "@ValenceCore/releases/spacedName";
 
 /**
  * Reads the audio of a name as the parser does.

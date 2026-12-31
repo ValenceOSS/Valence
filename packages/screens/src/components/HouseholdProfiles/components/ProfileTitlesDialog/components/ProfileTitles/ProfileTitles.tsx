@@ -22,8 +22,8 @@ import type { Hiding } from "@ValenceClient/library/hidingSubjectOf";
 import { useSettled } from "@ValenceClient/timing/useSettled";
 import { collapseToShows } from "@ValenceCore/functions/collapseToShows";
 import { AGE_RATED_LIBRARY_KINDS } from "@ValenceContracts/constants/AGE_RATED_LIBRARY_KINDS";
-import { TitlePoster } from "./components/TitlePoster/TitlePoster";
-import type { ProfileTitlesProps } from "./ProfileTitles.types";
+import { TitlePoster } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/components/ProfileTitles/components/TitlePoster/TitlePoster";
+import type { ProfileTitlesProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/components/ProfileTitles/ProfileTitles.types";
 import { t } from "@ValenceI18n/t";
 
 const SEARCH_SETTLES_MS = 250;

@@ -2,7 +2,7 @@ import { memo } from "react";
 import { StyleSheet, View } from "react-native";
 import { PictureWash } from "@ValenceTv/components/PictureWash/PictureWash";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { CoverGlowProps } from "./CoverGlow.types";
+import type { CoverGlowProps } from "@ValenceTv/components/CoverGlow/CoverGlow.types";
 
 const BLUR = 70;
 

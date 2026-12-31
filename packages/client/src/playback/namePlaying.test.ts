@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namePlaying } from "./namePlaying";
+import { namePlaying } from "@ValenceClient/playback/namePlaying";
 
 describe("namePlaying", () => {
   it("names a film by its title, and dates it by its year", () => {

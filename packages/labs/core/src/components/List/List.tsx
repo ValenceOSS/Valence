@@ -1,4 +1,4 @@
-import type { ListProps } from "./List.types";
+import type { ListProps } from "@ValenceLabs/core/components/List/List.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
 
 /** Stacks rows with a hairline between them and nothing around them, so a panel of settings or facts reads as one continuous thing. */

@@ -1,7 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { chooseMotion, chosenMotion, readMotion, whenMotionChanges } from "./motion";
+import {
+  chooseMotion,
+  chosenMotion,
+  readMotion,
+  whenMotionChanges,
+} from "@ValenceClient/shell/motion";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

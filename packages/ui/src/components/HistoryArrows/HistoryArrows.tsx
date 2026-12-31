@@ -2,7 +2,7 @@ import { MoveLeft as MoveLeftIcon, MoveRight as MoveRightIcon } from "@keyline-i
 import { Button } from "@ValenceUI/Button";
 import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
-import type { HistoryArrowsProps } from "./HistoryArrows.types";
+import type { HistoryArrowsProps } from "@ValenceUI/HistoryArrows.types";
 
 /**
  * Back and forward as one control split down the middle, the way a browser's pair sits at the top

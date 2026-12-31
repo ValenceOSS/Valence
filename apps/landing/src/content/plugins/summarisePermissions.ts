@@ -1,5 +1,5 @@
 import type { Permission } from "@ValenceSDK/manifest/PermissionSchema";
-import type { PermissionSummary } from "./PermissionSummary";
+import type { PermissionSummary } from "@ValenceLanding/content/plugins/PermissionSummary";
 
 /**
  * Condenses a plugin's permissions into the few things a visitor cares about — whose accounts it

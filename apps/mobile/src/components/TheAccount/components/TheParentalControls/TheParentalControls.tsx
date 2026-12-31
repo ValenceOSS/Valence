@@ -21,7 +21,7 @@ import { libraryGlyphOf } from "@ValenceNative/library/libraryGlyphOf";
 import { AnAccountRow } from "@ValenceMobile/components/AnAccountRow/AnAccountRow";
 import { useOwnersPinFirst } from "@ValenceMobile/components/TheAccount/useOwnersPinFirst";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheParentalControlsProps } from "./TheParentalControls.types";
+import type { TheParentalControlsProps } from "@ValenceMobile/components/TheAccount/components/TheParentalControls/TheParentalControls.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

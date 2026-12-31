@@ -3,8 +3,8 @@ import { albumsByTheArtist } from "@ValenceClient/requests/albumsByTheArtist";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { RequestAlbumsDialog } from "@ValenceScreens/components/RequestAlbumsDialog/RequestAlbumsDialog";
 import type { MissingAlbum } from "@ValenceContracts/schemas/MissingAlbums";
-import { closestAlbum } from "./closestAlbum";
-import type { MixAlbumsDialogProps } from "./MixAlbumsDialog.types";
+import { closestAlbum } from "@ValenceScreens/components/MusicPage/components/MixView/components/MixAlbumsDialog/closestAlbum";
+import type { MixAlbumsDialogProps } from "@ValenceScreens/components/MusicPage/components/MixView/components/MixAlbumsDialog/MixAlbumsDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

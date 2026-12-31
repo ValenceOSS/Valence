@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { askYtDlp } from "./askYtDlp";
+import { askYtDlp } from "@ValenceServer/requests/trailers/askYtDlp";
 
 const SETUP = { binary: "yt-dlp", cookies: null, runtime: "/usr/local/bin/node" };
 

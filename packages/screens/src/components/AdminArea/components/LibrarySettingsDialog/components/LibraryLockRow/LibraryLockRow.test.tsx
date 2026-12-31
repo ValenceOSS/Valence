@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { saveLibraryLock } from "@ValenceClient/admin/saveLibraryLock";
-import { LibraryLockRow } from "./LibraryLockRow";
+import { LibraryLockRow } from "@ValenceScreens/components/AdminArea/components/LibrarySettingsDialog/components/LibraryLockRow/LibraryLockRow";
 
 vi.mock("@ValenceClient/admin/saveLibraryLock", () => ({ saveLibraryLock: vi.fn() }));
 

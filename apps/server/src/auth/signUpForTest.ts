@@ -1,5 +1,5 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for somebody in tests */
-import type { ValenceAuth } from "./Auth";
+import type { ValenceAuth } from "@ValenceServer/auth/Auth";
 
 type RequestableApp = {
   request: (input: string | Request, init?: RequestInit) => Response | Promise<Response>;

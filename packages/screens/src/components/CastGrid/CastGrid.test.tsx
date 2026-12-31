@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HrefOf } from "@ValenceScreens/navigation/HrefOf";
-import { CastGrid } from "./CastGrid";
+import { CastGrid } from "@ValenceScreens/components/CastGrid/CastGrid";
 
 const members = Array.from({ length: 14 }, (_, at) => ({
   name: `Player ${(at + 1).toString()}`,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planSearches } from "./planSearches";
+import { planSearches } from "@ValenceRequests/mediaRequests/planSearches";
 
 const IDS = { tmdbId: 95396, tvdbId: 371980, imdbId: "tt11280740" };
 

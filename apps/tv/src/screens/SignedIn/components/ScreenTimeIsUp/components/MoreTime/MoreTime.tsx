@@ -9,7 +9,7 @@ import { PinPad } from "@ValenceTv/components/PinPad/PinPad";
 import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
 import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { MoreTimeProps } from "./MoreTime.types";
+import type { MoreTimeProps } from "@ValenceTv/screens/SignedIn/components/ScreenTimeIsUp/components/MoreTime/MoreTime.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

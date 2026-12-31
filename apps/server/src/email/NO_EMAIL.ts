@@ -1,6 +1,6 @@
 import { EMAIL_DEFAULTS } from "@ValenceContracts/schemas/EmailSettings";
 import type { EmailSetup } from "@ValenceContracts/schemas/EmailSetup";
-import type { EmailService } from "./EmailService";
+import type { EmailService } from "@ValenceServer/email/EmailService";
 
 const UNSET: EmailSetup = {
   isEnabled: false,

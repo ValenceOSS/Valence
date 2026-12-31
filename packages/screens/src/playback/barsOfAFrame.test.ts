@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { barsOfAFrame } from "./barsOfAFrame";
+import { barsOfAFrame } from "@ValenceScreens/playback/barsOfAFrame";
 
 const WIDTH = 10;
 

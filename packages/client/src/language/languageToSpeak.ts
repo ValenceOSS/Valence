@@ -1,8 +1,8 @@
 import { chooseLanguage } from "@ValenceI18n/chooseLanguage";
 import type { Language } from "@ValenceI18n/LANGUAGES";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import { LANGUAGE_CHOICE_KEY } from "./LANGUAGE_CHOICE_KEY";
-import { readLanguagesInUse } from "./readLanguagesInUse";
+import { LANGUAGE_CHOICE_KEY } from "@ValenceClient/language/LANGUAGE_CHOICE_KEY";
+import { readLanguagesInUse } from "@ValenceClient/language/readLanguagesInUse";
 
 /**
  * Which language this device speaks: the one somebody chose on it, or else the one the profile

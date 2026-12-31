@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { PreviewWindowProps } from "./PreviewWindow.types";
+import type { PreviewWindowProps } from "@ValenceScreens/components/ThemePreview/components/PreviewWindow/PreviewWindow.types";
 
 const SHADES = {
   light: {

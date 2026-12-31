@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { askHardcover } from "./askHardcover";
+import { askHardcover } from "@ValenceServer/books/discover/askHardcover";
 
 describe("askHardcover", () => {
   it("posts the question with the key, adding Bearer only where it is missing", async () => {

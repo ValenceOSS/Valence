@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { drawBookCover } from "./drawBookCover";
+import { drawBookCover } from "@ValenceServer/books/drawBookCover";
 
 /**
  * Draws a plain picture of the given size, as a PNG.

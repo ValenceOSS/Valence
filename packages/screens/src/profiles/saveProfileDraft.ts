@@ -2,7 +2,7 @@ import { saveProfile, uploadProfilePhoto } from "@ValenceClient/profiles/fetchPr
 import { t } from "@ValenceI18n/t";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
-import { keepDeviceChoices } from "./keepDeviceChoices";
+import { keepDeviceChoices } from "@ValenceScreens/profiles/keepDeviceChoices";
 import type { ProfileDraft } from "@ValenceScreens/profiles/ProfileDraft";
 
 /**

@@ -4,7 +4,7 @@ import { APlayerPanel } from "@ValenceMobile/components/Watching/components/APla
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { PLAYBACK_RATES } from "@ValenceClient/playback/PLAYBACK_RATES";
 import { describePlaybackRate } from "@ValenceClient/playback/describePlaybackRate";
-import type { TheSpeedProps } from "./TheSpeed.types";
+import type { TheSpeedProps } from "@ValenceMobile/components/Watching/components/TheSpeed/TheSpeed.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

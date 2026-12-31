@@ -1,4 +1,4 @@
-import { UPSTREAM_DOCS } from "./UPSTREAM_DOCS";
+import { UPSTREAM_DOCS } from "@ValenceLanding/uiCatalogue/UPSTREAM_DOCS";
 
 const RADIX = /^@radix-ui\/react-(?<slug>[a-z-]+)$/u;
 

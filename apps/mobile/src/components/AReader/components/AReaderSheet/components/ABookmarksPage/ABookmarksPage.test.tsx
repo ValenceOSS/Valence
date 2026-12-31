@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { ABookmarksPage } from "./ABookmarksPage";
+import { ABookmarksPage } from "@ValenceMobile/components/AReader/components/AReaderSheet/components/ABookmarksPage/ABookmarksPage";
 
 const BOOKMARKS = [
   { id: "a", place: "Page 3", chapter: "Chapter two", excerpt: null, picture: null },

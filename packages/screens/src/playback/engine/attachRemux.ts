@@ -1,11 +1,11 @@
 import { ALL_FORMATS, EncodedPacketSink, Input, UrlSource } from "mediabunny";
-import { soundDecodedHere } from "./soundDecodedHere";
-import { createMediaFeed } from "./createMediaFeed";
-import { createThroughputMeter } from "./createThroughputMeter";
+import { soundDecodedHere } from "@ValenceScreens/playback/engine/soundDecodedHere";
+import { createMediaFeed } from "@ValenceScreens/playback/engine/createMediaFeed";
+import { createThroughputMeter } from "@ValenceScreens/playback/engine/createThroughputMeter";
 import type { DeliveredFormat } from "@ValenceScreens/playback/attachShaka";
-import type { EngineStats } from "./EngineStats";
+import type { EngineStats } from "@ValenceScreens/playback/engine/EngineStats";
 import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
-import { faultOf } from "./faultOf";
+import { faultOf } from "@ValenceScreens/playback/engine/faultOf";
 
 const NEAR_THE_END_SECONDS = 0.25;
 

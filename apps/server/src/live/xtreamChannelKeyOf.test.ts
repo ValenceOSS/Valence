@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xtreamChannelKeyOf } from "./xtreamChannelKeyOf";
+import { xtreamChannelKeyOf } from "@ValenceServer/live/xtreamChannelKeyOf";
 
 describe("xtreamChannelKeyOf", () => {
   it("knows a channel by its id at the provider, not by the account in its address", () => {

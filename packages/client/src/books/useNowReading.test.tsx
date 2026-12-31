@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useNowReading } from "./useNowReading";
+import { useNowReading } from "@ValenceClient/books/useNowReading";
 
 const reported = vi.hoisted(() => ({ reportNowReading: vi.fn(() => Promise.resolve(true)) }));
 

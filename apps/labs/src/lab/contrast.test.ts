@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { contrast } from "./contrast";
+import { contrast } from "@ValenceLabsSite/lab/contrast";
 
 describe("contrast", () => {
   it("is 21 for black on white, either way round", () => {

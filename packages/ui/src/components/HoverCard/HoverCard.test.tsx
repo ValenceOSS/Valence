@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { HoverCard } from "./HoverCard";
+import { HoverCard } from "@ValenceUI/HoverCard";
 
 describe("HoverCard", () => {
   it("says more once a pointer has rested on it", async () => {

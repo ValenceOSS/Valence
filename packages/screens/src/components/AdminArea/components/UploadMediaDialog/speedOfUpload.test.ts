@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { speedOfUpload } from "./speedOfUpload";
+import { speedOfUpload } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/speedOfUpload";
 
 describe("speedOfUpload", () => {
   it("gives nothing before anything has been sent", () => {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EngineFaultSchema } from "./EngineFault";
+import { EngineFaultSchema } from "@ValenceContracts/schemas/EngineFault";
 
 const PlaybackNoteSchema = z.discriminatedUnion("kind", [
   z.object({

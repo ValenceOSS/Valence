@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyRoundness } from "./applyRoundness";
+import { applyRoundness } from "@ValenceScreens/roundness/applyRoundness";
 
 describe("applyRoundness", () => {
   it("writes the scale of the level onto the element", () => {

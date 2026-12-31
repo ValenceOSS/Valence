@@ -3,7 +3,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { ListHeading } from "@ValenceLabs/core/components/ListHeading/ListHeading";
 import { PreviewCard } from "@ValenceLabs/core/components/PreviewCard/PreviewCard";
 import { t } from "@ValenceI18n/t";
-import type { BusyHoursGridProps } from "./BusyHoursGrid.types";
+import type { BusyHoursGridProps } from "@ValenceScreens/components/AdminArea/components/BusyHoursGrid/BusyHoursGrid.types";
 
 const A_MONDAY = Date.UTC(2024, 0, 1, 12);
 

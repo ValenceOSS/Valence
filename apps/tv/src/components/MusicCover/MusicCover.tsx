@@ -13,7 +13,7 @@ import { Heart } from "@keyline-icons/react-native/fill";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { MusicCoverProps } from "./MusicCover.types";
+import type { MusicCoverProps } from "@ValenceTv/components/MusicCover/MusicCover.types";
 
 const LIKED_FROM = "#4f3bd9";
 

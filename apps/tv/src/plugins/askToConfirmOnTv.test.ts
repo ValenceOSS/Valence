@@ -1,5 +1,5 @@
 import { Alert } from "react-native";
-import { askToConfirmOnTv } from "./askToConfirmOnTv";
+import { askToConfirmOnTv } from "@ValenceTv/plugins/askToConfirmOnTv";
 
 describe("askToConfirmOnTv", () => {
   it("goes ahead when somebody continues", async () => {

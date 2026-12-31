@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeOptionLabel } from "./describeOptionLabel";
+import { describeOptionLabel } from "@ValenceScreens/components/AdminArea/components/IndexerDialog/components/DefinitionSettingsFields/describeOptionLabel";
 
 describe("describeOptionLabel", () => {
   it("names a sort direction in words", () => {

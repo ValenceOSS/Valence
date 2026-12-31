@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { z } from "zod";
-import { AddTriggerFormSchema } from "./AddTriggerFormSchema";
+import { AddTriggerFormSchema } from "@ValenceScreens/components/AdminArea/components/AddTriggerDialog/AddTriggerFormSchema";
 
 const FORM: z.input<typeof AddTriggerFormSchema> = {
   type: "daily",

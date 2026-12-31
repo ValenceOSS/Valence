@@ -1,8 +1,8 @@
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import { readRows } from "./readRows";
-import { serverProblem } from "./serverProblem";
-import type { AnyDatabase } from "./AnyDatabase";
+import { readRows } from "@ValenceDatabase/mysql/readRows";
+import { serverProblem } from "@ValenceDatabase/mysql/serverProblem";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 const ServerSchema = z.object({
   version: z.string(),

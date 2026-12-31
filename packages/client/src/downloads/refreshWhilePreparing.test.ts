@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { refreshWhilePreparing } from "./refreshWhilePreparing";
+import { refreshWhilePreparing } from "@ValenceClient/downloads/refreshWhilePreparing";
 import type { Download } from "@ValenceContracts/schemas/Download";
 
 const A_DOWNLOAD: Download = {

@@ -1,6 +1,6 @@
 import { Shuffle } from "@keyline-icons/react-native";
 import { render } from "@testing-library/react-native";
-import { APlayerAction } from "./APlayerAction";
+import { APlayerAction } from "@ValenceMobile/components/Watching/components/APlayerAction/APlayerAction";
 
 describe("APlayerAction", () => {
   it("says it is chosen while what it switches is on", async () => {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Trace } from "./Trace";
+import { Trace } from "@ValenceLabs/core/components/Trace/Trace";
 
 const steps = [
   { id: "probe", label: "Read the file", status: "done" as const },

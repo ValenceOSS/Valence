@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { readFromServerOrAbsent } from "./readFromServerOrAbsent";
+import { readFromServerOrAbsent } from "@ValenceClient/query/readFromServerOrAbsent";
 
 const fetchMock = vi.fn<() => Promise<Response>>();
 

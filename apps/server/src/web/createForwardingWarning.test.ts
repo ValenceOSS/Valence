@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createForwardingWarning } from "./createForwardingWarning";
-import { trustedProxyCheck } from "./trustedProxyCheck";
+import { createForwardingWarning } from "@ValenceServer/web/createForwardingWarning";
+import { trustedProxyCheck } from "@ValenceServer/web/trustedProxyCheck";
 
 const forwarded = new Headers({ "x-forwarded-for": "203.0.113.7" });
 

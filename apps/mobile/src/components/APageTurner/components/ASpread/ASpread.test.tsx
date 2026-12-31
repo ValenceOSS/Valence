@@ -1,8 +1,11 @@
 import { render } from "@testing-library/react-native";
-import { ALeaf } from "./components/ALeaf/ALeaf";
-import { ASpread } from "./ASpread";
+import { ALeaf } from "@ValenceMobile/components/APageTurner/components/ASpread/components/ALeaf/ALeaf";
+import { ASpread } from "@ValenceMobile/components/APageTurner/components/ASpread/ASpread";
 
-jest.mock("./components/ALeaf/ALeaf", () => ({ ALeaf: jest.fn(() => null) }));
+jest.mock(
+  "@ValenceMobile/components/APageTurner/components/ASpread/components/ALeaf/ALeaf",
+  () => ({ ALeaf: jest.fn(() => null) }),
+);
 
 const aSpread = () =>
   render(

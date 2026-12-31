@@ -1,6 +1,6 @@
 import { Gamepad, Globe, Monitor, Smartphone, Tablet, Tv } from "@keyline-icons/react-native";
 import type { DeviceIdentity } from "@ValenceContracts/schemas/DeviceIdentity";
-import { deviceGlyphOf } from "./deviceGlyphOf";
+import { deviceGlyphOf } from "@ValenceMobile/components/TheAccount/deviceGlyphOf";
 
 const A_DEVICE: DeviceIdentity = {
   app: "phone",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fixtureFacts } from "./fixtureFacts";
+import { fixtureFacts } from "@ValenceTranscoder/fixtures/fixtureFacts";
 
 const probe = (video: Record<string, string | number>, audio: Record<string, string | number>) =>
   JSON.stringify({

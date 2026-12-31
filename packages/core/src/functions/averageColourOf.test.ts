@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { averageColourOf } from "./averageColourOf";
+import { averageColourOf } from "@ValenceCore/functions/averageColourOf";
 
 describe("averageColourOf", () => {
   it("averages the red, green and blue of every pixel, leaving how opaque aside", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { driveKeyOf } from "./driveKeyOf";
+import { driveKeyOf } from "@ValenceScreens/components/AdminArea/driveKeyOf";
 
 const at = (mountPoint: string, device: string | null) => ({
   mountPoint,

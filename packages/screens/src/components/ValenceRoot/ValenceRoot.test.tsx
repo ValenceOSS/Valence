@@ -5,7 +5,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import type { Reachability } from "@ValenceClient/platform/Platform.types";
 import type * as ListenedOfflineModule from "@ValenceClient/offline/listenedOffline";
-import { ValenceRoot } from "./ValenceRoot";
+import { ValenceRoot } from "@ValenceScreens/components/ValenceRoot/ValenceRoot";
 
 const sendWatchedOffline = vi.fn<() => Promise<number>>();
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveChapterTitles } from "./saveChapterTitles";
+import { saveChapterTitles } from "@ValenceClient/admin/saveChapterTitles";
 
 const TITLES = { chapters: [], use: "files", isEdited: false, lastsSeconds: 60, foundBy: null };
 

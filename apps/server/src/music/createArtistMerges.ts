@@ -1,7 +1,7 @@
 import { searchMusicCatalogue } from "@ValenceServer/requests/musicBrainz/searchMusicCatalogue";
 import type { MusicCatalogueHit } from "@ValenceContracts/schemas/MediaRequest";
-import type { ArtistMergingStore } from "./ArtistMergingStore";
-import type { MusicWeb } from "./web/createMusicWeb";
+import type { ArtistMergingStore } from "@ValenceServer/music/ArtistMergingStore";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 type ArtistMerges = {
   aliasesOf: (artistId: string) => Promise<string[] | null>;

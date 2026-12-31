@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { homeRows } from "./homeRows";
-import type { HomeRowsInput } from "./homeRows";
+import { homeRows } from "@ValenceClient/library/homeRows";
+import type { HomeRowsInput } from "@ValenceClient/library/homeRows";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const media = (id: string, changes: Partial<MediaSummary> = {}): MediaSummary => ({

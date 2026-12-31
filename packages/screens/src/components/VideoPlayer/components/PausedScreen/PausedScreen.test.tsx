@@ -2,7 +2,7 @@ import { fireEvent, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { PausedScreen } from "./PausedScreen";
+import { PausedScreen } from "@ValenceScreens/components/VideoPlayer/components/PausedScreen/PausedScreen";
 
 const EPISODE = {
   id: "9c858901-8a57-4791-81fe-4c455b099bc9",

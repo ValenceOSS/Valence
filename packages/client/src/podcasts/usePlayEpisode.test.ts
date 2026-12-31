@@ -1,7 +1,7 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { aFakeMusicPlayerWith } from "@ValenceClient/testing/aFakeMusicPlayerWith";
-import { usePlayEpisode } from "./usePlayEpisode";
+import { usePlayEpisode } from "@ValenceClient/podcasts/usePlayEpisode";
 import type { PodcastEpisode } from "@ValenceContracts/schemas/Podcast";
 
 const theMusicPlayer = vi.hoisted(() => vi.fn());

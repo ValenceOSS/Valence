@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { useServerBackdrops } from "./useServerBackdrops";
+import { useServerBackdrops } from "@ValenceClient/session/useServerBackdrops";
 
 describe("useServerBackdrops", () => {
   it("finds each picture where its server keeps it", async () => {

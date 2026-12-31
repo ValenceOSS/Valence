@@ -4,7 +4,7 @@ import { SCREEN_TIME_COLOURS } from "@ValenceMobile/components/TheAccount/compon
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AWeekOfScreenTimeProps } from "./AWeekOfScreenTime.types";
+import type { AWeekOfScreenTimeProps } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AWeekOfScreenTime/AWeekOfScreenTime.types";
 import { t } from "@ValenceI18n/t";
 
 const TALL = 96;

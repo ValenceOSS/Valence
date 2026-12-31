@@ -4,7 +4,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import { AMusicScreen } from "./AMusicScreen";
+import { AMusicScreen } from "@ValenceMobile/components/AMusicScreen/AMusicScreen";
 
 beforeEach(() => {
   installPlatform(aFakePlatform({ serverAddress: () => "http://one.local:8420" }));

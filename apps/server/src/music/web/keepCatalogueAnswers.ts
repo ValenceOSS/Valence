@@ -3,7 +3,7 @@ import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 type CatalogueKeeping = {
   isKept: (url: string) => boolean;

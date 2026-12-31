@@ -1,6 +1,6 @@
 import { render, userEvent, waitFor } from "@testing-library/react-native";
-import { TheChoices } from "./TheChoices";
-import type { ASetOfChoices } from "./TheChoices.types";
+import { TheChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices";
+import type { ASetOfChoices } from "@ValenceMobile/components/Watching/components/TheChoices/TheChoices.types";
 
 const audio: ASetOfChoices = {
   heading: "Audio",

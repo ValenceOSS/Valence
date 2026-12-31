@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { refuseForTrouble } from "./refuseForTrouble";
+import { refuseForTrouble } from "@ValenceServer/sources/refuseForTrouble";
 
 describe("refuseForTrouble", () => {
   it("says which site was rate limiting", () => {

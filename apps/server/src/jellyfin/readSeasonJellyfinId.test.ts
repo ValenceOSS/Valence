@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { readSeasonJellyfinId } from "./readSeasonJellyfinId";
-import { seasonJellyfinId } from "./seasonJellyfinId";
-import { seasonPrefixOf } from "./seasonPrefixOf";
+import { readSeasonJellyfinId } from "@ValenceServer/jellyfin/readSeasonJellyfinId";
+import { seasonJellyfinId } from "@ValenceServer/jellyfin/seasonJellyfinId";
+import { seasonPrefixOf } from "@ValenceServer/jellyfin/seasonPrefixOf";
 
 describe("readSeasonJellyfinId", () => {
   it("reads back the programme’s digits and the season", () => {

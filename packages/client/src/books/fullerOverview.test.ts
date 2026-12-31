@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fullerOverview } from "./fullerOverview";
+import { fullerOverview } from "@ValenceClient/books/fullerOverview";
 
 const WHOLE =
   "<p>After more than two years on the bestseller lists, Khaled Hosseini returns with a novel.</p><p>It is a breathtaking story.</p>";

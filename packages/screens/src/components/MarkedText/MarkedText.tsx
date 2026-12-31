@@ -4,7 +4,7 @@ import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
 import { readMessageLines } from "@ValenceCore/functions/readMessageLines";
 import type { ReactNode } from "react";
 import type { Mark } from "@ValenceCore/functions/readMarks.types";
-import type { MarkedTextProps } from "./MarkedText.types";
+import type { MarkedTextProps } from "@ValenceScreens/components/MarkedText/MarkedText.types";
 import { t } from "@ValenceI18n/t";
 
 const CHIP = "rounded-sm px-1 py-px box-decoration-clone";

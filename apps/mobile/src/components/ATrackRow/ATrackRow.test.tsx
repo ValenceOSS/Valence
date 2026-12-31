@@ -1,8 +1,8 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { pickFromAMenu } from "@ValenceMobile/testing/pickFromAMenu";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { ATrackRow } from "./ATrackRow";
-import type { ATrackRowProps } from "./ATrackRow.types";
+import { ATrackRow } from "@ValenceMobile/components/ATrackRow/ATrackRow";
+import type { ATrackRowProps } from "@ValenceMobile/components/ATrackRow/ATrackRow.types";
 
 /**
  * A row for a test, its third track third in the list.

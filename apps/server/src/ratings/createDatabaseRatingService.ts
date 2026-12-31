@@ -4,7 +4,7 @@ import { and, avg, count, desc, eq, inArray } from "drizzle-orm";
 import { rating } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { HouseholdRating } from "@ValenceContracts/schemas/Rating";
-import type { RatingService, RatingSubject } from "./RatingService";
+import type { RatingService, RatingSubject } from "@ValenceServer/ratings/RatingService";
 
 const LIMIT = 1000;
 

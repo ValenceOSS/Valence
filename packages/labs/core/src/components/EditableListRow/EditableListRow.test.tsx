@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { EditableList } from "@ValenceLabs/core/components/EditableList/EditableList";
-import { EditableListRow } from "./EditableListRow";
+import { EditableListRow } from "@ValenceLabs/core/components/EditableListRow/EditableListRow";
 
 const askFor = (reduce: boolean) => {
   vi.stubGlobal(

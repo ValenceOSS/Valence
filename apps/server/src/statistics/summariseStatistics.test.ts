@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { summariseStatistics } from "./summariseStatistics";
-import type { ViewingRow } from "./StatisticsInputs";
+import { summariseStatistics } from "@ValenceServer/statistics/summariseStatistics";
+import type { ViewingRow } from "@ValenceServer/statistics/StatisticsInputs";
 
 const NOW = new Date("2026-10-17T12:00:00Z");
 

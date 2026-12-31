@@ -1,4 +1,4 @@
-import type { RingSegmentsProps } from "./RingSegments.types";
+import type { RingSegmentsProps } from "@ValenceUI/RingSegments.types";
 
 const GAP_SHARE = 0.38;
 

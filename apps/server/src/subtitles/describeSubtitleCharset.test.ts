@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeSubtitleCharset } from "./describeSubtitleCharset";
+import { describeSubtitleCharset } from "@ValenceServer/subtitles/describeSubtitleCharset";
 
 describe("saying what a subtitle file was read as", () => {
   it("says nothing about a file that carried a mark, since nothing was assumed", () => {

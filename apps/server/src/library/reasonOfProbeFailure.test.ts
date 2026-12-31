@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TranscoderError } from "@ValenceServer/transcoder/TranscoderClient";
-import { reasonOfProbeFailure } from "./reasonOfProbeFailure";
+import { reasonOfProbeFailure } from "@ValenceServer/library/reasonOfProbeFailure";
 
 describe("reasonOfProbeFailure", () => {
   it("says plainly that a file the media service could not probe could not be read", () => {

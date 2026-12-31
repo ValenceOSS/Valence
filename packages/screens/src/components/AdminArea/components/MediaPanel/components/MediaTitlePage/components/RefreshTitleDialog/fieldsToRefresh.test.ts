@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldsToRefresh } from "./fieldsToRefresh";
+import { fieldsToRefresh } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/RefreshTitleDialog/fieldsToRefresh";
 
 describe("fieldsToRefresh", () => {
   it("offers the fields TMDB fills, and none it never does", () => {

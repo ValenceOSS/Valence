@@ -1,6 +1,6 @@
 import { zipSync } from "fflate";
 import { describe, expect, it } from "vitest";
-import { fetchSubdlSubtitle } from "./fetchSubdlSubtitle";
+import { fetchSubdlSubtitle } from "@ValenceServer/subtitles/finding/fetchSubdlSubtitle";
 
 const answeringWith = (zip: Uint8Array) => () => Promise.resolve(new Response(zip));
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { anAddressAPhoneCanReach } from "./anAddressAPhoneCanReach";
+import { anAddressAPhoneCanReach } from "@ValenceClient/session/anAddressAPhoneCanReach";
 
 describe("where to tell a phone to go", () => {
   it("sends it to the address this screen reached Valence on", () => {

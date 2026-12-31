@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whySignInWasRefused } from "./whySignInWasRefused";
+import { whySignInWasRefused } from "@ValenceClient/session/whySignInWasRefused";
 
 const WRONG = "That password didn’t work.";
 

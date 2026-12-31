@@ -1,5 +1,5 @@
 import { t } from "@ValenceI18n/t";
-import { isNewCodeProblem } from "./isNewCodeProblem";
+import { isNewCodeProblem } from "@ValenceScreens/components/PageProblem/isNewCodeProblem";
 
 type ProblemWords = { headline: string; reason: string };
 

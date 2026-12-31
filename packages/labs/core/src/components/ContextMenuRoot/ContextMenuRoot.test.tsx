@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DropdownItem } from "@ValenceLabs/core/components/DropdownItem/DropdownItem";
 import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/DropdownPopup";
 import { ContextMenuTrigger } from "@ValenceLabs/core/components/ContextMenuTrigger/ContextMenuTrigger";
-import { ContextMenuRoot } from "./ContextMenuRoot";
+import { ContextMenuRoot } from "@ValenceLabs/core/components/ContextMenuRoot/ContextMenuRoot";
 
 describe("ContextMenuRoot", () => {
   it("opens where the poster was right-clicked", async () => {

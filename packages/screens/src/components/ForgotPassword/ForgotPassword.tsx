@@ -16,7 +16,7 @@ import {
 } from "@keyline-icons/react/fill";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { askForPasswordReset } from "@ValenceClient/session/askForPasswordReset";
-import type { ForgotPasswordProps } from "./ForgotPassword.types";
+import type { ForgotPasswordProps } from "@ValenceScreens/components/ForgotPassword/ForgotPassword.types";
 import { t } from "@ValenceI18n/t";
 
 const RESET_PAGE = "/reset-password";

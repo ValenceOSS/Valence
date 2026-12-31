@@ -8,7 +8,7 @@ import { Face } from "@ValenceTv/components/Face/Face";
 import { WayInBackdrop } from "@ValenceTv/components/WayInBackdrop/WayInBackdrop";
 import { MoreTime } from "@ValenceTv/screens/SignedIn/components/ScreenTimeIsUp/components/MoreTime/MoreTime";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ScreenTimeIsUpProps } from "./ScreenTimeIsUp.types";
+import type { ScreenTimeIsUpProps } from "@ValenceTv/screens/SignedIn/components/ScreenTimeIsUp/ScreenTimeIsUp.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

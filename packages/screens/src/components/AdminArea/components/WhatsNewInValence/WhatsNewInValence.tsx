@@ -5,7 +5,7 @@ import { NoticeCard } from "@ValenceScreens/components/NoticeCard/NoticeCard";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { readChangelogSeen, saveChangelogSeen } from "@ValenceScreens/admin/changelogSeen";
 import { readReleaseNotes } from "@ValenceScreens/admin/readReleaseNotes";
-import type { WhatsNewInValenceProps } from "./WhatsNewInValence.types";
+import type { WhatsNewInValenceProps } from "@ValenceScreens/components/AdminArea/components/WhatsNewInValence/WhatsNewInValence.types";
 import { t } from "@ValenceI18n/t";
 
 const RELEASED = /^v?\d+\.\d+\.\d+$/u;

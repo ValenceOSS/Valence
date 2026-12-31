@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { latestRelease } from "./latestRelease";
+import { latestRelease } from "@ValenceLanding/content/downloads/latestRelease";
 import type { GithubReleaseJson } from "virtual:changelog";
 
 const release = (

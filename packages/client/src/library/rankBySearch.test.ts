@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
-import { rankBySearch } from "./rankBySearch";
+import { rankBySearch } from "@ValenceClient/library/rankBySearch";
 
 describe("rankBySearch", () => {
   it("puts a show named exactly what was typed before films that only mention it", () => {

@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { LikeThisShelf } from "./LikeThisShelf";
+import { LikeThisShelf } from "@ValenceScreens/components/LikeThisShelf/LikeThisShelf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { RailCardProps } from "@ValenceScreens/components/RailCard/RailCard.types";
 

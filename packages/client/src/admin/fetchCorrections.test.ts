@@ -6,7 +6,7 @@ import {
   forgetBookCorrection,
   searchAlbumMatches,
   searchBookMatches,
-} from "./fetchCorrections";
+} from "@ValenceClient/admin/fetchCorrections";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

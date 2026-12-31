@@ -1,5 +1,5 @@
 import type { SongRule, TitleRule } from "@ValenceContracts/schemas/SmartRules";
-import type { RuleDraft } from "./SmartDraft";
+import type { RuleDraft } from "@ValenceClient/smart/SmartDraft";
 
 /**
  * A number typed into a rule, where one was typed and it is a number, with a decimal comma read

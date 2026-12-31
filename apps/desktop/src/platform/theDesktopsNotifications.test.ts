@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { notifyLocally, setUnreadBadge } from "./theDesktopsNotifications";
+import { notifyLocally, setUnreadBadge } from "@ValenceDesktop/platform/theDesktopsNotifications";
 
 const ShownNotification = vi.fn();
 

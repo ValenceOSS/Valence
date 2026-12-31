@@ -12,7 +12,7 @@ import { theColours } from "@ValenceMobile/theme/theColours";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AGlowProps } from "./AGlow.types";
+import type { AGlowProps } from "@ValenceMobile/components/AGlow/AGlow.types";
 
 const DOTS_HIGH = 320;
 

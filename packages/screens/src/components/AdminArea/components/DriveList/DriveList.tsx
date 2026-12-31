@@ -5,7 +5,7 @@ import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/Format
 import { Sentence } from "@ValenceScreens/components/Sentence/Sentence";
 import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import type { DriveListProps } from "./DriveList.types";
+import type { DriveListProps } from "@ValenceScreens/components/AdminArea/components/DriveList/DriveList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

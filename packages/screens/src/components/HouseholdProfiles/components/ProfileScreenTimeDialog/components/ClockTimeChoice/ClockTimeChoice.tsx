@@ -2,7 +2,7 @@ import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
-import type { ClockTimeChoiceProps } from "./ClockTimeChoice.types";
+import type { ClockTimeChoiceProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/components/ClockTimeChoice/ClockTimeChoice.types";
 
 const STEP = 30;
 

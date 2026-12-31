@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { CaptionSettings } from "./CaptionSettings";
+import { CaptionSettings } from "@ValenceScreens/components/VideoPlayer/components/CaptionSettings/CaptionSettings";
 import { DEFAULT_CAPTION_STYLE } from "@ValenceClient/playback/captionStyle";
-import type { CaptionSettingsProps } from "./CaptionSettings.types";
+import type { CaptionSettingsProps } from "@ValenceScreens/components/VideoPlayer/components/CaptionSettings/CaptionSettings.types";
 
 const draw = (overrides: Partial<CaptionSettingsProps> = {}) => {
   const props: CaptionSettingsProps = {

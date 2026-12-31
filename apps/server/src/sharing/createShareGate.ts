@@ -2,12 +2,12 @@ import { createMiddleware } from "hono/factory";
 import { getCookie, setCookie } from "hono/cookie";
 import { randomUUID } from "node:crypto";
 import { howShareEnded, isShareLive, whyShareEnded } from "@ValenceContracts/schemas/Share";
-import { covers, reachOf } from "./shareReach";
-import type { ShareService } from "./ShareService";
-import type { ShareSessions } from "./createShareSessions";
+import { covers, reachOf } from "@ValenceServer/sharing/shareReach";
+import type { ShareService } from "@ValenceServer/sharing/ShareService";
+import type { ShareSessions } from "@ValenceServer/sharing/createShareSessions";
 import { refuse } from "@ValenceI18n/refuse";
 import { t } from "@ValenceI18n/t";
-import { rememberGuestFor } from "./rememberGuestFor";
+import { rememberGuestFor } from "@ValenceServer/sharing/rememberGuestFor";
 
 const SHARE_COOKIE = "valence_share";
 

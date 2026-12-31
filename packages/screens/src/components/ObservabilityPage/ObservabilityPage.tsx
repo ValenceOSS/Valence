@@ -24,11 +24,11 @@ import { useObservabilitySearch } from "@ValenceScreens/admin/useObservabilitySe
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { JobRunner } from "@ValenceScreens/components/AdminArea/components/JobRunner/JobRunner";
 import { JobSchedulePage } from "@ValenceScreens/components/AdminArea/components/JobSchedulePage/JobSchedulePage";
-import { JobHealth } from "./components/JobHealth/JobHealth";
-import { JobHistory } from "./components/JobHistory/JobHistory";
-import { JobTraceDialog } from "./components/JobTraceDialog/JobTraceDialog";
-import { LogExplorer } from "./components/LogExplorer/LogExplorer";
-import { QUEUE_CONCURRENCY_CHOICES } from "./QUEUE_CONCURRENCY_CHOICES";
+import { JobHealth } from "@ValenceScreens/components/ObservabilityPage/components/JobHealth/JobHealth";
+import { JobHistory } from "@ValenceScreens/components/ObservabilityPage/components/JobHistory/JobHistory";
+import { JobTraceDialog } from "@ValenceScreens/components/ObservabilityPage/components/JobTraceDialog/JobTraceDialog";
+import { LogExplorer } from "@ValenceScreens/components/ObservabilityPage/components/LogExplorer/LogExplorer";
+import { QUEUE_CONCURRENCY_CHOICES } from "@ValenceScreens/components/ObservabilityPage/QUEUE_CONCURRENCY_CHOICES";
 import { ButtonContainer } from "@ValenceLabs/core/components/ButtonContainer/ButtonContainer";
 import { ButtonSplit } from "@ValenceLabs/core/components/ButtonSplit/ButtonSplit";
 import { DropdownRadioGroup } from "@ValenceLabs/core/components/DropdownRadioGroup/DropdownRadioGroup";
@@ -37,7 +37,7 @@ import type {
   ObservabilitySearch,
   ObservabilityView,
 } from "@ValenceClient/admin/ObservabilitySearchSchema";
-import type { ObservabilityPageProps } from "./ObservabilityPage.types";
+import type { ObservabilityPageProps } from "@ValenceScreens/components/ObservabilityPage/ObservabilityPage.types";
 
 /**
  * Whether a string the tab row handed back actually names one of this page's views.

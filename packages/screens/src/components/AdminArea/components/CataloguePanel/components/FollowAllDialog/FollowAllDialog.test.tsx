@@ -5,8 +5,8 @@ import { aCatalogueEntry } from "@ValenceClient/testing/aCatalogueEntry";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
-import { FollowAllDialog } from "./FollowAllDialog";
-import type { FollowAllDialogProps } from "./FollowAllDialog.types";
+import { FollowAllDialog } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/FollowAllDialog/FollowAllDialog";
+import type { FollowAllDialogProps } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/FollowAllDialog/FollowAllDialog.types";
 import type * as Following from "@ValenceClient/requests/followEveryTitle";
 
 const followEveryTitle = vi.hoisted(() => vi.fn<typeof Following.followEveryTitle>());

@@ -2,7 +2,7 @@ import { render } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
-import { AnEpisodeList } from "./AnEpisodeList";
+import { AnEpisodeList } from "@ValenceMobile/components/AShow/components/AnEpisodeList/AnEpisodeList";
 
 /**
  * A season of so many episodes, each its own row.

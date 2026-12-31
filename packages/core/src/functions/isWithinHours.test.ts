@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isWithinHours } from "./isWithinHours";
+import { isWithinHours } from "@ValenceCore/functions/isWithinHours";
 
 describe("isWithinHours", () => {
   it("holds the hours from its start up to its end", () => {

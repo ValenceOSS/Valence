@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { requestsViewShown } from "./requestsViewShown";
+import { requestsViewShown } from "@ValenceScreens/requests/requestsViewShown";
 
 describe("requestsViewShown", () => {
   it("is Discover where the address names no view", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dialogueFontSize } from "./dialogueFontSize";
+import { dialogueFontSize } from "@ValenceScreens/playback/dialogueFontSize";
 
 describe("dialogueFontSize", () => {
   it("sizes dialogue by the picture, never below the page text, scaled as the viewer chose", () => {

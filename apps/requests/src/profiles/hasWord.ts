@@ -1,5 +1,5 @@
 import { MOST_RELEASE_NAME_CHARACTERS } from "@ValenceCore/releases/MOST_RELEASE_NAME_CHARACTERS";
-import { repeatsARepeat } from "./repeatsARepeat";
+import { repeatsARepeat } from "@ValenceRequests/profiles/repeatsARepeat";
 
 /**
  * Whether a release name has a word a profile names: as a whole word, whatever its case, or — for

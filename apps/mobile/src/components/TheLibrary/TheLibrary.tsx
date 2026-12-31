@@ -70,7 +70,7 @@ import type { ALight } from "@ValenceMobile/components/AMoodBackground/AMoodBack
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { Arrangement } from "@ValenceClient/library/browseArrangementPreference";
-import type { TheLibraryProps } from "./TheLibrary.types";
+import type { TheLibraryProps } from "@ValenceMobile/components/TheLibrary/TheLibrary.types";
 import { t } from "@ValenceI18n/t";
 import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
 import { AChoiceMenu } from "@ValenceMobile/components/AChoiceMenu/AChoiceMenu";

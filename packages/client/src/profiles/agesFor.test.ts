@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { KIDS_HIGHEST_AGE } from "@ValenceContracts/constants/KIDS_HIGHEST_AGE";
 import type { ProfileLibrary } from "@ValenceContracts/schemas/ProfileLibraries";
 import { t } from "@ValenceI18n/t";
-import { agesFor } from "./agesFor";
+import { agesFor } from "@ValenceClient/profiles/agesFor";
 
 const shelfOf = (change: Partial<ProfileLibrary> = {}): ProfileLibrary => ({
   id: "00000000-0000-4000-8000-0000000000a1",

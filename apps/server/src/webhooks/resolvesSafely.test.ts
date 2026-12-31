@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolvesSafely } from "./resolvesSafely";
+import { resolvesSafely } from "@ValenceServer/webhooks/resolvesSafely";
 
 const answering =
   (...addresses: string[]) =>

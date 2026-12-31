@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createOrphanedEdits } from "./createOrphanedEdits";
+import { createOrphanedEdits } from "@ValenceServer/metadata/createOrphanedEdits";
 
 const AT = new Date("2026-11-01T00:00:00.000Z");
 

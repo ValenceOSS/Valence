@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { GifPicker } from "./GifPicker";
+import { GifPicker } from "@ValenceLabs/core/components/GifPicker/GifPicker";
 
 const CATEGORIES = [{ name: "hello", query: "hello", preview: "h.gif" }];
 

@@ -10,7 +10,7 @@ import { Separator } from "@ValenceLabs/core/components/Separator/Separator";
 import { describeKeeping, keptFraction } from "@ValenceCore/functions/describeKeeping";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
 import { posterForAFile } from "@ValenceClient/downloads/keepingFiles";
-import type { KeptTileProps } from "./KeptTile.types";
+import type { KeptTileProps } from "@ValenceScreens/components/OfflineShelf/components/KeptTile/KeptTile.types";
 import { t } from "@ValenceI18n/t";
 
 const POSTER_ASPECT = 2 / 3;

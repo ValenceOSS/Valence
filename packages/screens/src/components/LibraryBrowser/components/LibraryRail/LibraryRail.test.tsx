@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 import { aMediaSummary } from "@ValenceClient/testing/aMediaSummary";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { HrefOf } from "@ValenceScreens/navigation/HrefOf";
-import { LibraryRail } from "./LibraryRail";
-import type { LibraryRailProps } from "./LibraryRail.types";
+import { LibraryRail } from "@ValenceScreens/components/LibraryBrowser/components/LibraryRail/LibraryRail";
+import type { LibraryRailProps } from "@ValenceScreens/components/LibraryBrowser/components/LibraryRail/LibraryRail.types";
 
 const ARRIVAL = aMediaSummary();
 

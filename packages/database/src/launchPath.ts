@@ -1,6 +1,6 @@
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { dialectOfUrl } from "./dialectOfUrl";
+import { dialectOfUrl } from "@ValenceDatabase/dialectOfUrl";
 
 /**
  * Works out which build a launcher starts: the entry point it was itself built as, such as

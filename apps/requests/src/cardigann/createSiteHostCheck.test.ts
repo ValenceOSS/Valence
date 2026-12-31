@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSiteHostCheck } from "./createSiteHostCheck";
+import { createSiteHostCheck } from "@ValenceRequests/cardigann/createSiteHostCheck";
 
 describe("createSiteHostCheck", () => {
   it("trusts the configured link, every listed link and the subdomains of the configured domain", () => {

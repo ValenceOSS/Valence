@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchAuditPage } from "./fetchAuditPage";
+import { fetchAuditPage } from "@ValenceClient/admin/fetchAuditPage";
 
 const PAGE = {
   entries: [

@@ -5,7 +5,12 @@ import {
   installPlatform,
   platformInUse,
 } from "@ValenceClient/platform/installPlatform";
-import { STORAGE_KEY, chooseOffline, chosenOffline, followChosenOffline } from "./chosenOffline";
+import {
+  STORAGE_KEY,
+  chooseOffline,
+  chosenOffline,
+  followChosenOffline,
+} from "@ValenceClient/offline/chosenOffline";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

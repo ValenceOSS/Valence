@@ -32,7 +32,7 @@ vi.mock("@ValenceDesktop/main/answerAboutTheFrame", () => ({ answerAboutTheFrame
 
 vi.mock("@ValenceDesktop/main/serveTheApplication", () => ({ ORIGIN: "valence://app" }));
 
-const { openTheWindow } = await import("./openTheWindow");
+const { openTheWindow } = await import("@ValenceDesktop/main/openTheWindow");
 
 beforeEach(() => {
   show.mockClear();

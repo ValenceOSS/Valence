@@ -1,5 +1,5 @@
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
-import type { TitlePosterProps } from "./TitlePoster.types";
+import type { TitlePosterProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileTitlesDialog/components/ProfileTitles/components/TitlePoster/TitlePoster.types";
 
 /**
  * A film's or show's poster, small, beside its name in a list, or an empty card of the same shape

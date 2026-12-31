@@ -1,7 +1,7 @@
 import { readdir } from "node:fs/promises";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { notAllowedTo } from "./notAllowedTo";
+import { notAllowedTo } from "@ValenceServer/library/unreadable/notAllowedTo";
 
 /**
  * Says why a scan could not look inside a folder, trying it once more to find out: this server is

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { stitchTheRest } from "./stitchTheRest";
+import { stitchTheRest } from "@ValenceDesktop/main/stitchTheRest";
 
 const FILE = "abcdefghij";
 

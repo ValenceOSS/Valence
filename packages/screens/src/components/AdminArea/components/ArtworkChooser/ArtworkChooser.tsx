@@ -21,10 +21,10 @@ import { ownArtworkUrl } from "@ValenceClient/library/ownArtworkUrl";
 import { uploadArtwork } from "@ValenceClient/library/uploadArtwork";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { ArtworkTile } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/components/ArtworkTile/ArtworkTile";
-import { ARTWORK_ORDERS } from "./ARTWORK_ORDERS";
-import { orderArtwork } from "./orderArtwork";
+import { ARTWORK_ORDERS } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/ARTWORK_ORDERS";
+import { orderArtwork } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/orderArtwork";
 import type { ArtworkKind } from "@ValenceContracts/schemas/ArtworkChoice";
-import type { ArtworkChooserProps } from "./ArtworkChooser.types";
+import type { ArtworkChooserProps } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/ArtworkChooser.types";
 import { t } from "@ValenceI18n/t";
 import type { StringKey } from "@ValenceI18n/StringKey";
 

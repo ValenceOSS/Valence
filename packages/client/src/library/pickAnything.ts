@@ -3,7 +3,7 @@ import { fetchLibraries, fetchLibraryItems } from "@ValenceClient/library/fetchL
 import { fetchShows } from "@ValenceClient/library/fetchShows";
 import { fetchAlbums } from "@ValenceClient/music/fetchMusic";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
-import type { Surprise } from "./pickAnything.types";
+import type { Surprise } from "@ValenceClient/library/pickAnything.types";
 
 type Shelf = {
   total: number;

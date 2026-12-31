@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ShareChart } from "./ShareChart";
+import { ShareChart } from "@ValenceUI/ShareChart";
 
 const slices = [
   { id: "films", label: "Films", value: 75, shown: "75 GB" },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MusicSourcesSchema } from "./MusicSources";
+import { MusicSourcesSchema } from "@ValenceContracts/schemas/MusicSources";
 
 describe("MusicSourcesSchema", () => {
   it("takes every kind of source once, in any order", () => {

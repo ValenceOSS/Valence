@@ -15,7 +15,7 @@ import { readPartyInvitation } from "@ValenceClient/party/readPartyInvitation";
 import { useWatchingMay } from "@ValenceClient/profiles/useWatchingMay";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
-import type { ANotificationsListProps } from "./ANotificationsList.types";
+import type { ANotificationsListProps } from "@ValenceMobile/components/TheNotifications/components/ANotificationsList/ANotificationsList.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

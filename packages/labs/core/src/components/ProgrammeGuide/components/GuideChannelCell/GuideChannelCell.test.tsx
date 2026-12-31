@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { GuideChannelCell } from "./GuideChannelCell";
+import { GuideChannelCell } from "@ValenceLabs/core/components/ProgrammeGuide/components/GuideChannelCell/GuideChannelCell";
 
 describe("GuideChannelCell", () => {
   it("writes the name where the logo will not load", () => {

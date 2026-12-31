@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { useLikeThis } from "@ValenceClient/library/useLikeThis";
-import { LikeThisShelf } from "./LikeThisShelf";
+import { LikeThisShelf } from "@ValenceTv/components/LikeThisShelf/LikeThisShelf";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
 

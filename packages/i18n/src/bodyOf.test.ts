@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { bodyOf } from "./bodyOf";
-import { refuse } from "./refuse";
+import { bodyOf } from "@ValenceI18n/bodyOf";
+import { refuse } from "@ValenceI18n/refuse";
 
 describe("bodyOf", () => {
   it("keeps only the body of a refusal carried with a status", () => {

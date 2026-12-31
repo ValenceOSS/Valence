@@ -1,5 +1,8 @@
 import { requireNativeView } from "expo";
-import type { AFadedEdgeProps, NativeFadedEdgesProps } from "./AFadedEdge.types";
+import type {
+  AFadedEdgeProps,
+  NativeFadedEdgesProps,
+} from "@ValenceMobile/components/AFadedEdge/AFadedEdge.types";
 
 const TheFade = requireNativeView<NativeFadedEdgesProps>("ValenceFadedEdges");
 

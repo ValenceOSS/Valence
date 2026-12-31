@@ -2,7 +2,7 @@ import { RevealItem } from "@ValenceUI/RevealItem";
 import { UiBuiltOn } from "@ValenceLanding/components/UiLibraryPage/components/UiBuiltOn/UiBuiltOn";
 import { UiPropsTable } from "@ValenceLanding/components/UiLibraryPage/components/UiPropsTable/UiPropsTable";
 import { splitInlineCode } from "@ValenceLanding/components/UiLibraryPage/splitInlineCode";
-import type { UiComponentViewProps } from "./UiComponentView.types";
+import type { UiComponentViewProps } from "@ValenceLanding/components/UiLibraryPage/components/UiComponentView/UiComponentView.types";
 
 const HEADING = "text-2xl font-semibold tracking-[-0.02em] text-text";
 

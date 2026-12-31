@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { findAlbumCover } from "./findAlbumCover";
+import { findAlbumCover } from "@ValenceServer/music/web/findAlbumCover";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import type { MusicWeb } from "./createMusicWeb";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const COVER = new Uint8Array([9, 9, 9]);
 

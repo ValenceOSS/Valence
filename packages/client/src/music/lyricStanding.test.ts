@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lyricStanding } from "./lyricStanding";
+import { lyricStanding } from "@ValenceClient/music/lyricStanding";
 
 describe("lyricStanding", () => {
   it("brings the line being sung up to full size and brightness", () => {

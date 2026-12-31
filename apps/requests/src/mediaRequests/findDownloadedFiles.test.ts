@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { findDownloadedFiles } from "./findDownloadedFiles";
+import { findDownloadedFiles } from "@ValenceRequests/mediaRequests/findDownloadedFiles";
 
 describe("findDownloadedFiles", () => {
   it("finds every file in a folder, however deep, with its size", async () => {

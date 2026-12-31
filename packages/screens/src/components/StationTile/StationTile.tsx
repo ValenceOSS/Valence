@@ -6,8 +6,8 @@ import { MonogramArt } from "@ValenceLabs/core/components/MonogramArt/MonogramAr
 import { MusicTile } from "@ValenceScreens/components/MusicTile/MusicTile";
 import { useFavouriteStation } from "@ValenceScreens/radio/useFavouriteStation";
 import { usePlayStation } from "@ValenceClient/radio/usePlayStation";
-import type { StationTileProps } from "./StationTile.types";
-import { StationIconDialog } from "./components/StationIconDialog/StationIconDialog";
+import type { StationTileProps } from "@ValenceScreens/components/StationTile/StationTile.types";
+import { StationIconDialog } from "@ValenceScreens/components/StationTile/components/StationIconDialog/StationIconDialog";
 import { t } from "@ValenceI18n/t";
 
 const TAGS_SHOWN = 2;

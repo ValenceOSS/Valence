@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { Choice } from "./Choice";
+import { Choice } from "@ValenceScreens/components/Choice/Choice";
 
 const options = [
   { id: "hevc", label: "HEVC", detail: "About half the size of H.264." },

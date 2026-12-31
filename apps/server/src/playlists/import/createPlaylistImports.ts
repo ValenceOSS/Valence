@@ -7,8 +7,8 @@ import type {
 import type { PlaylistImportSource } from "@ValenceContracts/schemas/PlaylistImportSource";
 import type { PlaylistArtwork, PlaylistService } from "@ValenceServer/playlists/PlaylistService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { ImportedList } from "./ImportedSong";
-import type { PlaylistImportStore } from "./PlaylistImportStore";
+import type { ImportedList } from "@ValenceServer/playlists/import/ImportedSong";
+import type { PlaylistImportStore } from "@ValenceServer/playlists/import/PlaylistImportStore";
 
 type PlaylistImports = {
   listenBrainz: (user: string) => Promise<ListenBrainzPlaylists["playlists"]>;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereANotificationLeads } from "./whereANotificationLeads";
+import { whereANotificationLeads } from "@ValenceClient/notifications/whereANotificationLeads";
 
 describe("whereANotificationLeads", () => {
   it("opens the title a notification names", () => {

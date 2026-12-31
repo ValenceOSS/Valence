@@ -9,7 +9,7 @@ import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Button } from "@ValenceTv/components/Button/Button";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { UpNextProps } from "./UpNext.types";
+import type { UpNextProps } from "@ValenceTv/screens/Player/components/UpNext/UpNext.types";
 import { t } from "@ValenceI18n/t";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";

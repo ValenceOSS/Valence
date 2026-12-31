@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { aServerAnswering } from "@ValenceClient/testing/aServerAnswering";
-import { syncLinkedServer } from "./syncLinkedServer";
+import { syncLinkedServer } from "@ValenceClient/admin/syncLinkedServer";
 
 afterEach(() => {
   vi.unstubAllGlobals();

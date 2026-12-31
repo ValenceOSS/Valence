@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { aSongOnScreen } from "@ValenceClient/testing/aSongOnScreen";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { OnScreenSong } from "./OnScreenSong";
+import { OnScreenSong } from "@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong";
 
 vi.mock("@ValenceClient/music/useMyPlaylists", () => ({
   useMyPlaylists: () => ({ mine: [], changed: vi.fn() }),

@@ -3,7 +3,7 @@ import { DEVICE_HEADER } from "@ValenceContracts/constants/DEVICE_HEADER";
 import { readDeviceHints } from "@ValenceContracts/functions/readDeviceHints";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { carryTheDevice } from "./carryTheDevice";
+import { carryTheDevice } from "@ValenceClient/platform/carryTheDevice";
 
 const asked = vi.fn<typeof fetch>();
 

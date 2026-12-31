@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { IndexerFailure } from "./IndexerFailure";
+import { IndexerFailure } from "@ValenceRequests/indexers/IndexerFailure";
 
 describe("IndexerFailure", () => {
   it("carries what kind of problem it is, where it is one there is help for", () => {

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { App } from "./App";
+import { App } from "@ValenceLabsSite/App";
 
 describe("App", () => {
   it("opens the page in the address", async () => {

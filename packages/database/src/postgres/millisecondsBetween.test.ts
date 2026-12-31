@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { millisecondsBetween } from "./millisecondsBetween";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/postgres/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/postgres/aPlayground";
+import { millisecondsBetween } from "@ValenceDatabase/postgres/millisecondsBetween";
+import type { AnyDatabase } from "@ValenceDatabase/postgres/AnyDatabase";
 
 let db: AnyDatabase;
 

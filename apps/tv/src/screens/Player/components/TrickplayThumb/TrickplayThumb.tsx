@@ -5,7 +5,7 @@ import { thumbnailAt } from "@ValenceClient/playback/fetchTrickplay";
 import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
 import { signedHeadersFor } from "@ValenceTv/platform/theSessionToken";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { TrickplayThumbProps } from "./TrickplayThumb.types";
+import type { TrickplayThumbProps } from "@ValenceTv/screens/Player/components/TrickplayThumb/TrickplayThumb.types";
 
 /**
  * The picture at a moment in a title, cut from the sprite sheets the server keeps of it: the sheet

@@ -1,5 +1,5 @@
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { ExplicitMarkProps } from "./ExplicitMark.types";
+import type { ExplicitMarkProps } from "@ValenceScreens/components/ExplicitMark/ExplicitMark.types";
 import { t } from "@ValenceI18n/t";
 
 /**

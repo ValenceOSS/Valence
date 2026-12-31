@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { inSeasonOrder } from "./inSeasonOrder";
+import { inSeasonOrder } from "@ValenceCore/functions/inSeasonOrder";
 
 describe("inSeasonOrder", () => {
   it("puts an earlier season first", () => {

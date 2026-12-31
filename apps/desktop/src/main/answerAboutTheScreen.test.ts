@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { answerAboutTheScreen } from "./answerAboutTheScreen";
-import { KEEP_THE_SCREEN_ON } from "./screenChannels";
+import { answerAboutTheScreen } from "@ValenceDesktop/main/answerAboutTheScreen";
+import { KEEP_THE_SCREEN_ON } from "@ValenceDesktop/main/screenChannels";
 
 const aWindow = () => {
   const asked = new Map<string, (event: object, isOn: boolean | string) => void>();

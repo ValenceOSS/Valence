@@ -2,7 +2,7 @@ import { Dialog } from "@ValenceUI/Dialog";
 import { DialogContent } from "@ValenceUI/DialogContent";
 import { DialogFooter } from "@ValenceUI/DialogFooter";
 import { DialogTitle } from "@ValenceUI/DialogTitle";
-import type { ConfirmDialogProps } from "./ConfirmDialog.types";
+import type { ConfirmDialogProps } from "@ValenceUI/ConfirmDialog.types";
 
 /**
  * Asks before something that cannot be undone, and says plainly what will happen rather than asking

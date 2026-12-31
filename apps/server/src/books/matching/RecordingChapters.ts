@@ -1,4 +1,4 @@
-import type { MatchedChapter } from "./MatchedChapter";
+import type { MatchedChapter } from "@ValenceServer/books/matching/MatchedChapter";
 
 type RecordingChapters = {
   chapters: MatchedChapter[];

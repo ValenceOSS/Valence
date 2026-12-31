@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { reportNowListening, reportNowReading } from "./bookDevices";
+import { reportNowListening, reportNowReading } from "@ValenceClient/books/bookDevices";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<{ ok: boolean }>>();
 

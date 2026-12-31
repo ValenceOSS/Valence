@@ -56,7 +56,7 @@ import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { readerBarLook } from "@ValenceMobile/components/AReader/readerBarLook";
 import type { ComponentRef } from "react";
 import type { TextPreferences } from "@ValenceClient/books/textPreferences";
-import type { ATextReaderProps } from "./ATextReader.types";
+import type { ATextReaderProps } from "@ValenceMobile/components/AReader/components/ATextReader/ATextReader.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

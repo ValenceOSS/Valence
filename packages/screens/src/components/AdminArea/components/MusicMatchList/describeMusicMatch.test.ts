@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeMusicMatch } from "./describeMusicMatch";
+import { describeMusicMatch } from "@ValenceScreens/components/AdminArea/components/MusicMatchList/describeMusicMatch";
 
 const ALBUM = {
   kind: "album" as const,

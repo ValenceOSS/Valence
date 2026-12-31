@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { ASkipByProps } from "./ASkipBy.types";
+import type { ASkipByProps } from "@ValenceMobile/components/TheListeningPlayer/components/ASkipBy/ASkipBy.types";
 
 const SIDE = 38;
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hasFinePointer } from "./hasFinePointer";
+import { hasFinePointer } from "@ValenceLabs/core/functions/hasFinePointer";
 
 const answering = (matches: boolean) =>
   vi.fn(() => ({

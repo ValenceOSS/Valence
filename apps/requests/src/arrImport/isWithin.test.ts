@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isWithin } from "./isWithin";
+import { isWithin } from "@ValenceRequests/arrImport/isWithin";
 
 describe("isWithin", () => {
   it("finds a folder in itself and in the folders above it", () => {

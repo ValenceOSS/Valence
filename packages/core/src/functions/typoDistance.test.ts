@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { typoDistance } from "./typoDistance";
+import { typoDistance } from "@ValenceCore/functions/typoDistance";
 
 describe("typoDistance", () => {
   it("counts nothing between a word and itself", () => {

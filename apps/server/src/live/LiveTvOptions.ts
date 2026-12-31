@@ -1,8 +1,8 @@
-import type { IptvOrgCatalogueReader } from "./createIptvOrgCatalogue";
-import type { LiveRelay } from "./createLiveRelay";
-import type { LiveRoutes } from "./createLiveRoutes";
-import type { LiveTvService } from "./LiveTvService";
-import type { StoredLiveChannel } from "./LiveTvStore";
+import type { IptvOrgCatalogueReader } from "@ValenceServer/live/createIptvOrgCatalogue";
+import type { LiveRelay } from "@ValenceServer/live/createLiveRelay";
+import type { LiveRoutes } from "@ValenceServer/live/createLiveRoutes";
+import type { LiveTvService } from "@ValenceServer/live/LiveTvService";
+import type { StoredLiveChannel } from "@ValenceServer/live/LiveTvStore";
 import type { ServerPictures } from "@ValenceServer/linking/createServerPictures";
 import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
 

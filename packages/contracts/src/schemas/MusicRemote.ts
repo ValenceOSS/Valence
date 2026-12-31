@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { AudioQualitySchema } from "./Music";
-import { ClientKindSchema } from "./ClientKind";
-import { MusicPlayedFromSchema } from "./MusicPlayedFrom";
+import { AudioQualitySchema } from "@ValenceContracts/schemas/Music";
+import { ClientKindSchema } from "@ValenceContracts/schemas/ClientKind";
+import { MusicPlayedFromSchema } from "@ValenceContracts/schemas/MusicPlayedFrom";
 import { nullWhereUnreadable } from "@ValenceContracts/functions/nullWhereUnreadable";
 import { MOST_TRACKS_PLAYED_REMOTELY } from "@ValenceContracts/constants/MOST_TRACKS_PLAYED_REMOTELY";
 import { MOST_TRACKS_QUEUED_REMOTELY } from "@ValenceContracts/constants/MOST_TRACKS_QUEUED_REMOTELY";

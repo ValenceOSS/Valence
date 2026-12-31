@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react-native";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
-import { useLogoGrows } from "./useLogoGrows";
+import { useLogoGrows } from "@ValenceMobile/components/ATitleLogo/useLogoGrows";
 
 jest.mock("@ValenceMobile/hooks/useHowLargeToDraw", () => ({
   useHowLargeToDraw: jest.fn(() => 1),

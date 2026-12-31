@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { StatsGroupProps } from "./StatsGroup.types";
+import type { StatsGroupProps } from "@ValenceTv/screens/Player/components/StreamStats/components/StatsGroup/StatsGroup.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**

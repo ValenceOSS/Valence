@@ -25,7 +25,7 @@ import {
 import { CreatedShareSchema } from "@ValenceContracts/schemas/Share";
 import { FavouriteListSchema } from "@ValenceContracts/schemas/Favourite";
 import { HouseholdRatingSchema } from "@ValenceContracts/schemas/Rating";
-import { createMemoryBookService } from "./createMemoryBookService";
+import { createMemoryBookService } from "@ValenceServer/books/createMemoryBookService";
 import type { Book, BookChapter } from "@ValenceContracts/schemas/Book";
 
 const BASE = "http://localhost:8420";

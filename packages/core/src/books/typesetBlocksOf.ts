@@ -1,4 +1,4 @@
-import type { BookNode } from "./readBookDocument.types";
+import type { BookNode } from "@ValenceCore/books/readBookDocument.types";
 import type { TypesetBlock, TypesetRun } from "@ValenceContracts/schemas/BookText";
 
 const BLOCK_TAGS: ReadonlySet<string> = new Set([

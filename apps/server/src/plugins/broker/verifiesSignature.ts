@@ -1,6 +1,6 @@
 import { createPublicKey, verify } from "node:crypto";
 import type { KeyObject } from "node:crypto";
-import { PluginRefusalError } from "./PluginRefusalError";
+import { PluginRefusalError } from "@ValenceServer/plugins/broker/PluginRefusalError";
 
 const RAW_ECDSA_LENGTHS = new Set([64, 96, 132]);
 

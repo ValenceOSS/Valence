@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { detectArm } from "./detectArm";
+import { detectArm } from "@ValenceLanding/content/downloads/detectArm";
 
 /**
  * Whether the visitor's computer has an ARM processor, false until the browser has answered.

@@ -1,8 +1,8 @@
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 import { LiquidFill } from "@ValenceScreens/components/LiquidFill/LiquidFill";
 import type { LiquidTone } from "@ValenceScreens/components/LiquidFill/LiquidFill.types";
-import { threadsOnEachCore } from "./threadsOnEachCore";
-import type { CoreMapProps } from "./CoreMap.types";
+import { threadsOnEachCore } from "@ValenceScreens/components/AdminArea/components/CoreMap/threadsOnEachCore";
+import type { CoreMapProps } from "@ValenceScreens/components/AdminArea/components/CoreMap/CoreMap.types";
 import { t } from "@ValenceI18n/t";
 
 const BUSY_FROM = 50;

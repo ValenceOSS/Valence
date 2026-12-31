@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
 import { NO_SUBTITLE_FINDER } from "@ValenceServer/subtitles/finding/NO_SUBTITLE_FINDER";
-import { createLinkedSubtitleFinder } from "./createLinkedSubtitleFinder";
+import { createLinkedSubtitleFinder } from "@ValenceServer/linking/content/createLinkedSubtitleFinder";
 import type { SubtitleFinder } from "@ValenceServer/subtitles/finding/SubtitleFinder";
 
 const READY = { state: "ready", sites: ["subdl"], languages: ["en"], server: null };

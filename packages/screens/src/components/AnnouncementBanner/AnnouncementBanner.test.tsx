@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Announcement } from "@ValenceContracts/schemas/Announcement";
-import { AnnouncementBanner } from "./AnnouncementBanner";
+import { AnnouncementBanner } from "@ValenceScreens/components/AnnouncementBanner/AnnouncementBanner";
 
 const dismiss = vi.hoisted(() => vi.fn());
 const shown = vi.hoisted((): { current: Announcement | null } => ({ current: null }));

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PlaybackPlanSchema } from "@ValenceContracts/schemas/PlaybackPlan";
-import { startedSessionOfJellyfin } from "./startedSessionOfJellyfin";
+import { startedSessionOfJellyfin } from "@ValenceClient/jellyfin/startedSessionOfJellyfin";
 
 const CONTEXT = { address: "http://j.test", token: "tok" };
 

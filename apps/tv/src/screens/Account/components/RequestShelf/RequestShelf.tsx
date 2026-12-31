@@ -4,7 +4,7 @@ import { RequestCard } from "@ValenceTv/components/RequestCard/RequestCard";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { RequestShelfProps } from "./RequestShelf.types";
+import type { RequestShelfProps } from "@ValenceTv/screens/Account/components/RequestShelf/RequestShelf.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 /**

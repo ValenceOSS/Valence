@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
-import { whatTheFilesSay } from "./whatTheFilesSay";
+import { whatTheFilesSay } from "@ValenceRequests/profiles/whatTheFilesSay";
 
 const FOUR_K = aProfile({
   name: "4K",

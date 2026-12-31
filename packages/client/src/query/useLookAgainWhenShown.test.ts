@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-quer
 import { renderHook, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useLookAgainWhenShown } from "./useLookAgainWhenShown";
+import { useLookAgainWhenShown } from "@ValenceClient/query/useLookAgainWhenShown";
 import type { QueryKey } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 

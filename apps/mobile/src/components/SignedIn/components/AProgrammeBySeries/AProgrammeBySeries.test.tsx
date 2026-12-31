@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchLibraries } from "@ValenceClient/library/fetchLibrary";
-import { AProgrammeBySeries } from "./AProgrammeBySeries";
+import { AProgrammeBySeries } from "@ValenceMobile/components/SignedIn/components/AProgrammeBySeries/AProgrammeBySeries";
 
 jest.mock("@ValenceClient/library/fetchLibrary", () => ({
   ...jest.requireActual<object>("@ValenceClient/library/fetchLibrary"),

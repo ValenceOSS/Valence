@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { songInRelease } from "./songInRelease";
+import { songInRelease } from "@ValenceRequests/mediaRequests/songInRelease";
 
 const JOGA = {
   title: "Jóga",

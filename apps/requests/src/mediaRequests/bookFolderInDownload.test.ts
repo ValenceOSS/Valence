@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookFolderInDownload } from "./bookFolderInDownload";
+import { bookFolderInDownload } from "@ValenceRequests/mediaRequests/bookFolderInDownload";
 
 describe("bookFolderInDownload", () => {
   it("gives the folder a book’s file is in", () => {

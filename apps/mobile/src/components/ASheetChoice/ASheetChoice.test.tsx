@@ -1,5 +1,5 @@
 import { render } from "@testing-library/react-native";
-import { ASheetChoice } from "./ASheetChoice";
+import { ASheetChoice } from "@ValenceMobile/components/ASheetChoice/ASheetChoice";
 
 describe("ASheetChoice", () => {
   it("is marked where it is the one chosen", async () => {

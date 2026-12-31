@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { allowCrossOriginClients } from "./allowCrossOriginClients";
+import { allowCrossOriginClients } from "@ValenceServer/auth/allowCrossOriginClients";
 
 const TRUSTED = ["https://localhost:5173"];
 

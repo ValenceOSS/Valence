@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { RenameToPatternDialog } from "./RenameToPatternDialog";
+import { RenameToPatternDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/RenameToPatternDialog/RenameToPatternDialog";
 
 const { planning, renaming } = vi.hoisted(() => ({
   planning: vi.fn(() =>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { AuditQuerySchema } from "@ValenceContracts/schemas/Audit";
 import type { AuditEntry } from "@ValenceContracts/schemas/Audit";
-import { auditEntryMatches } from "./auditEntryMatches";
+import { auditEntryMatches } from "@ValenceServer/audit/auditEntryMatches";
 
 const ENTRY: AuditEntry = {
   id: "one",

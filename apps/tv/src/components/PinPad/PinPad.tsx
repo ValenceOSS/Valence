@@ -9,7 +9,7 @@ import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { PinPadProps } from "./PinPad.types";
+import type { PinPadProps } from "@ValenceTv/components/PinPad/PinPad.types";
 
 const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"] as const;
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Animated, StyleSheet } from "react-native";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
-import type { FadeInProps } from "./FadeIn.types";
+import type { FadeInProps } from "@ValenceTv/components/FadeIn/FadeIn.types";
 
 const ARRIVES_MS = 320;
 

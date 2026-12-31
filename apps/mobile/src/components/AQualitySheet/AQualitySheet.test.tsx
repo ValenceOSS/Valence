@@ -3,7 +3,7 @@ import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { AUDIO_QUALITY_LABELS } from "@ValenceContracts/schemas/Music";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
-import { AQualitySheet } from "./AQualitySheet";
+import { AQualitySheet } from "@ValenceMobile/components/AQualitySheet/AQualitySheet";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

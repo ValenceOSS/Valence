@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickOneFaceEach } from "./pickOneFaceEach";
+import { pickOneFaceEach } from "@ValenceServer/profiles/pickOneFaceEach";
 
 const face = (id: string, madeAt: string, isOwner = false) => ({
   id,

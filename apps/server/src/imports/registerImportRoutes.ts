@@ -18,7 +18,7 @@ import {
   readImportRoute,
   startImportRoute,
 } from "@ValenceServer/routes/ImportRoute";
-import type { ImportService } from "./createImportService";
+import type { ImportService } from "@ValenceServer/imports/createImportService";
 
 type ImportRouteOptions = {
   imports: ImportService | undefined;

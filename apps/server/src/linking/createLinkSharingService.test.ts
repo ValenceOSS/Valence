@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { twoLinkingServers } from "@ValenceServer/testing/twoLinkingServers";
-import { createLinkSharingService } from "./createLinkSharingService";
-import { createMemoryLinkSharingStore } from "./createMemoryLinkSharingStore";
-import { createPeerClaims } from "./createPeerClaims";
-import type { PeerClient } from "./createPeerClient";
-import type { LinkSharingService } from "./LinkSharingService";
-import type { PeerItem } from "./PeerItem";
+import { createLinkSharingService } from "@ValenceServer/linking/createLinkSharingService";
+import { createMemoryLinkSharingStore } from "@ValenceServer/linking/createMemoryLinkSharingStore";
+import { createPeerClaims } from "@ValenceServer/linking/createPeerClaims";
+import type { PeerClient } from "@ValenceServer/linking/createPeerClient";
+import type { LinkSharingService } from "@ValenceServer/linking/LinkSharingService";
+import type { PeerItem } from "@ValenceServer/linking/PeerItem";
 
 const FILMS = "00000000-0000-4000-8000-0000000000f1";
 

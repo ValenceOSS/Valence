@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { createJellyfinIds } from "./createJellyfinIds";
-import { personJellyfinId } from "./personJellyfinId";
-import { seasonJellyfinId } from "./seasonJellyfinId";
-import { showJellyfinId } from "./showJellyfinId";
-import { aJellyfinBackend } from "./testing/aJellyfinBackend";
-import { aJellyfinCaller } from "./testing/aJellyfinCaller";
+import { createJellyfinIds } from "@ValenceServer/jellyfin/createJellyfinIds";
+import { personJellyfinId } from "@ValenceServer/jellyfin/personJellyfinId";
+import { seasonJellyfinId } from "@ValenceServer/jellyfin/seasonJellyfinId";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import { aJellyfinBackend } from "@ValenceServer/jellyfin/testing/aJellyfinBackend";
+import { aJellyfinCaller } from "@ValenceServer/jellyfin/testing/aJellyfinCaller";
 
 describe("createJellyfinIds", () => {
   it("reads a library, a film and a person by their own identifiers", async () => {

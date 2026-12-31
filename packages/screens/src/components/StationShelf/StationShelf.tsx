@@ -1,6 +1,6 @@
 import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { StationTile } from "@ValenceScreens/components/StationTile/StationTile";
-import type { StationShelfProps } from "./StationShelf.types";
+import type { StationShelfProps } from "@ValenceScreens/components/StationShelf/StationShelf.types";
 
 /**
  * A row of radio stations, or a grid of them, drawn as the rest of the audio section draws its

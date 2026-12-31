@@ -1,14 +1,15 @@
 import { Plus as PlusIcon } from "@keyline-icons/react";
 import { Bin as BinFilledIcon } from "@keyline-icons/react/fill";
-import { ActionMenu } from "@ValenceUI/ActionMenu";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { SegmentedRow } from "@ValenceUI/SegmentedRow";
-import { TextField } from "@ValenceUI/TextField";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Toggle } from "@ValenceLabs/core/components/Toggle/Toggle";
+import { ToggleGroup } from "@ValenceLabs/core/components/ToggleGroup/ToggleGroup";
+import { Field } from "@ValenceLabs/core/components/Field/Field";
+import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { ARR_IMPORT_SOURCE_NAMES } from "@ValenceContracts/constants/ARR_IMPORT_SOURCE_NAMES";
 import { ARR_IMPORT_SOURCE_KINDS } from "@ValenceContracts/schemas/ArrImport";
-import type { ArrSourcesFormProps } from "./ArrSourcesForm.types";
 import { t } from "@ValenceI18n/t";
+import { GroupedMenu } from "@ValenceScreens/components/GroupedMenu/GroupedMenu";
+import type { ArrSourcesFormProps } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrSourcesForm/ArrSourcesForm.types";
 
 const USUAL_ADDRESSES = {
   radarr: "http://radarr:7878",
@@ -43,75 +44,76 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
       const isExtra = rows.findIndex((other) => other.kind === row.kind) !== index;
 
       return (
-        <div key={row.id} className="flex flex-col gap-2 rounded-lg border border-border p-3">
+        <div key={row.id} className="flex flex-col gap-3 rounded-lg border border-line p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {isSeerr ? (
-              <SegmentedRow
+              <ToggleGroup
                 label={t("screens.importWizard.arrImportStep.whichRequestApp")}
-                size="xs"
-                items={SEERR_KINDS}
                 value={row.kind}
-                onSelect={(kind) => {
+                disabled={isDisabled}
+                onValueChange={(kind) => {
                   onChange(row.id, { kind: kind === "jellyseerr" ? "jellyseerr" : "overseerr" });
                 }}
-              />
+              >
+                {SEERR_KINDS.map((one) => (
+                  <Toggle key={one.id} value={one.id}>
+                    {one.label}
+                  </Toggle>
+                ))}
+              </ToggleGroup>
             ) : (
               <span className="text-sm font-medium text-text">{name}</span>
             )}
 
             {isExtra ? (
               <Button
-                variant="ghost"
-                size="xs"
+                icon={BinFilledIcon}
                 disabled={isDisabled}
                 onClick={() => {
                   onRemove(row.id);
                 }}
               >
-                <Icon of={BinFilledIcon} size={14} />
                 {t("common.forgetName", { name })}
               </Button>
             ) : null}
           </div>
 
           <div className="grid gap-2 sm:grid-cols-2">
-            <TextField
-              label={t("screens.importWizard.arrImportStep.nameAddress", { name })}
-              type="url"
-              autoComplete="url"
-              size="sm"
-              placeholder={USUAL_ADDRESSES[row.kind]}
-              value={row.url}
-              disabled={isDisabled}
-              onValueChange={(url) => {
-                onChange(row.id, { url });
-              }}
-            />
-            <TextField
-              label={t("screens.importWizard.arrImportStep.nameApiKey", { name })}
-              type="password"
-              size="sm"
-              autoComplete="new-password"
-              value={row.apiKey}
-              disabled={isDisabled}
-              onValueChange={(apiKey) => {
-                onChange(row.id, { apiKey });
-              }}
-            />
+            <Field label={t("screens.importWizard.arrImportStep.nameAddress", { name })}>
+              <Input
+                type="url"
+                autoComplete="url"
+                placeholder={USUAL_ADDRESSES[row.kind]}
+                value={row.url}
+                disabled={isDisabled}
+                onValueChange={(url) => {
+                  onChange(row.id, { url });
+                }}
+              />
+            </Field>
+            <Field label={t("screens.importWizard.arrImportStep.nameApiKey", { name })}>
+              <Input
+                type="password"
+                autoComplete="new-password"
+                value={row.apiKey}
+                disabled={isDisabled}
+                onValueChange={(apiKey) => {
+                  onChange(row.id, { apiKey });
+                }}
+              />
+            </Field>
           </div>
         </div>
       );
     })}
 
-    <ActionMenu
+    <GroupedMenu
       label={t("screens.importWizard.arrImportStep.addAnotherApp")}
-      isDisabled={isDisabled}
-      trigger={
-        <span className="flex items-center gap-1.5 text-sm">
-          <Icon of={PlusIcon} size={14} />
-          {t("screens.importWizard.arrImportStep.addAnotherApp")}
-        </span>
-      }
+      icon={PlusIcon}
+      variant="secondary"
+      align="start"
+      disabled={isDisabled}
+      className="self-start"
       groups={[
         {
           items: ARR_IMPORT_SOURCE_KINDS.filter((kind) => kind !== "jellyseerr").map((kind) => ({
@@ -123,7 +125,9 @@ const ArrSourcesForm = ({ rows, isDisabled, onChange, onAdd, onRemove }: ArrSour
           })),
         },
       ]}
-    />
+    >
+      {t("screens.importWizard.arrImportStep.addAnotherApp")}
+    </GroupedMenu>
   </div>
 );
 

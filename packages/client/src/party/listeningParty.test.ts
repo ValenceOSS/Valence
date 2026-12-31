@@ -1,7 +1,11 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readListeningParty, setListeningParty, useListeningParty } from "./listeningParty";
-import type { ListeningParty } from "./listeningParty";
+import {
+  readListeningParty,
+  setListeningParty,
+  useListeningParty,
+} from "@ValenceClient/party/listeningParty";
+import type { ListeningParty } from "@ValenceClient/party/listeningParty";
 
 const PARTY: ListeningParty = {
   party: {

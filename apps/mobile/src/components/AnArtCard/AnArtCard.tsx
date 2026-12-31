@@ -6,7 +6,7 @@ import { HowFar } from "@ValenceMobile/components/HowFar/HowFar";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AnArtCardProps } from "./AnArtCard.types";
+import type { AnArtCardProps } from "@ValenceMobile/components/AnArtCard/AnArtCard.types";
 import { t } from "@ValenceI18n/t";
 
 const RATIO = 9 / 16;

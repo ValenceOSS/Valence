@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAPin } from "./isAPin";
+import { isAPin } from "@ValenceContracts/functions/isAPin";
 
 describe("isAPin", () => {
   it("takes four digits", () => {

@@ -1,7 +1,7 @@
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { SignInATelevision } from "@ValenceMobile/components/TheAccount/components/TheDevices/components/SignInATelevision/SignInATelevision";
 import { t } from "@ValenceI18n/t";
-import type { ATelevisionToSignInProps } from "./ATelevisionToSignIn.types";
+import type { ATelevisionToSignInProps } from "@ValenceMobile/components/ATelevisionToSignIn/ATelevisionToSignIn.types";
 
 /**
  * Signing in the television whose code was scanned with the phone's camera, opened straight from

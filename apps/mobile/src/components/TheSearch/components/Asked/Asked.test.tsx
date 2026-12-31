@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { Asked } from "./Asked";
+import { Asked } from "@ValenceMobile/components/TheSearch/components/Asked/Asked";
 import type { ReactNode } from "react";
 import type { MediaRequest } from "@ValenceContracts/schemas/MediaRequest";
 import { theAddressOf } from "@ValenceMobile/testing/theAddressOf";

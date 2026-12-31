@@ -5,7 +5,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { signInThroughTheBrowser } from "@ValenceMobile/platform/signInThroughTheBrowser";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { whyNoPasskeysAt } from "@ValenceClient/session/whyNoPasskeysAt";
-import type { UseAPasskeyProps } from "./UseAPasskey.types";
+import type { UseAPasskeyProps } from "@ValenceMobile/components/UseAPasskey/UseAPasskey.types";
 import { t } from "@ValenceI18n/t";
 
 /**

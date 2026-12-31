@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { createAnswerKeeper } from "@ValenceServer/sources/createAnswerKeeper";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
-import { createSongPreviews } from "./createSongPreviews";
-import type { SongFound } from "./SongFoundSchema";
+import { createSongPreviews } from "@ValenceServer/music/web/createSongPreviews";
+import type { SongFound } from "@ValenceServer/music/web/SongFoundSchema";
 
 const PREVIEW = "https://cdnt-preview.dzcdn.net/api/1/1/a.mp3?hdnea=exp=1";
 

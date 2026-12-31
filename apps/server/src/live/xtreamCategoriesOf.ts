@@ -1,5 +1,5 @@
 import type { XtreamCategory } from "@ValenceContracts/schemas/LiveTv";
-import type { XtreamLineup } from "./readXtreamLineup";
+import type { XtreamLineup } from "@ValenceServer/live/readXtreamLineup";
 
 /**
  * An Xtream provider's live categories in its order, each with how many of its channels are in it

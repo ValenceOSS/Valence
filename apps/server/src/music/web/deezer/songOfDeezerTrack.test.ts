@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { songOfDeezerTrack } from "./songOfDeezerTrack";
+import { songOfDeezerTrack } from "@ValenceServer/music/web/deezer/songOfDeezerTrack";
 
 describe("songOfDeezerTrack", () => {
   it("reads a song from a Deezer track, with or without its album", () => {

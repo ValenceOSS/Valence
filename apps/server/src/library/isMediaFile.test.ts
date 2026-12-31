@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isMediaFile } from "./isMediaFile";
+import { isMediaFile } from "@ValenceServer/library/isMediaFile";
 
 describe("isMediaFile", () => {
   it("takes a video by its extension, whatever its case", () => {

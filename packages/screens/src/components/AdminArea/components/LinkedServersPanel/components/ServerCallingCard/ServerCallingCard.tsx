@@ -6,7 +6,7 @@ import { PanelCardInfo } from "@ValenceScreens/components/PanelCardInfo/PanelCar
 import { ServerFace } from "@ValenceScreens/components/ServerFace/ServerFace";
 import { groupFingerprint } from "@ValenceClient/linking/groupFingerprint";
 import { t } from "@ValenceI18n/t";
-import type { ServerCallingCardProps } from "./ServerCallingCard.types";
+import type { ServerCallingCardProps } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/ServerCallingCard/ServerCallingCard.types";
 
 /**
  * A server as it introduces itself: its face large on a wash of its colour, its name, where it is

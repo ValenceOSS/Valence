@@ -2,7 +2,7 @@ import { fireEvent, render } from "@testing-library/react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { useArtworkSize } from "@ValenceMobile/hooks/useArtworkSize";
-import { ATitleLogo } from "./ATitleLogo";
+import { ATitleLogo } from "@ValenceMobile/components/ATitleLogo/ATitleLogo";
 
 jest.mock("@ValenceMobile/hooks/useArtworkSize", () => ({
   useArtworkSize: jest.fn(() => "medium"),

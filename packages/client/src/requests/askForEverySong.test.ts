@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
-import { askForEverySong } from "./askForEverySong";
+import { askForEverySong } from "@ValenceClient/requests/askForEverySong";
 import type { SongAsked } from "@ValenceClient/requests/askForSong";
 import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
 

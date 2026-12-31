@@ -38,7 +38,7 @@ import type { NativeScrollEvent, NativeSyntheticEvent } from "react-native";
 import type { ComingUp } from "@ValenceContracts/schemas/Show";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { AShelfOf } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf.types";
-import type { TheHomeProps } from "./TheHome.types";
+import type { TheHomeProps } from "@ValenceMobile/components/TheLibrary/components/TheHome/TheHome.types";
 import { t } from "@ValenceI18n/t";
 import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";

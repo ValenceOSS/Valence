@@ -4,7 +4,7 @@ const isSupported = vi.fn(() => true);
 
 vi.mock("electron", () => ({ Notification: { isSupported } }));
 
-const { askToNotify } = await import("./askToNotify");
+const { askToNotify } = await import("@ValenceDesktop/main/askToNotify");
 
 const REAL_PLATFORM = process.platform;
 

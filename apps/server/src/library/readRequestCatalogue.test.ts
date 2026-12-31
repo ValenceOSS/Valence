@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readRequestCatalogue } from "./readRequestCatalogue";
+import { readRequestCatalogue } from "@ValenceServer/library/readRequestCatalogue";
 
 /**
  * A poster's address, as the catalogue would serve it.

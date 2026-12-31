@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { openDatabase } from "@ValenceMetrics/db/openDatabase";
-import { serveHealth } from "./serveHealth";
+import { serveHealth } from "@ValenceMetrics/health/serveHealth";
 
 vi.mock("@ValenceMetrics/db/openDatabase", () => ({
   openDatabase: vi.fn(() => ({ execute: vi.fn(() => Promise.resolve([])) })),

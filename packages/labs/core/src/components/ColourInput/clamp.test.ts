@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clamp } from "./clamp";
+import { clamp } from "@ValenceLabs/core/components/ColourInput/clamp";
 
 describe("clamp", () => {
   it("holds a number between 0 and 1 by default", () => {

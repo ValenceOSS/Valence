@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { backdropAddressOf } from "./backdropAddressOf";
+import { backdropAddressOf } from "@ValenceClient/session/backdropAddressOf";
 
 describe("backdropAddressOf", () => {
   it("names the picture behind a server’s sign-in screen", () => {

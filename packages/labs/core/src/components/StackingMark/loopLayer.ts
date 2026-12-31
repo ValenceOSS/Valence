@@ -1,4 +1,4 @@
-import type { LayerAnimation } from "./LayerAnimation";
+import type { LayerAnimation } from "@ValenceLabs/core/components/StackingMark/LayerAnimation";
 
 /**
  * Sets a layer that was brought to rest looping again, carrying on from where it stands. One still

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { HeightGrip } from "./HeightGrip";
+import { HeightGrip } from "@ValenceUI/HeightGrip";
 
 const Harness = ({ standing = 200 }: { standing?: number }) => {
   const [height, setHeight] = useState<number | null>(null);

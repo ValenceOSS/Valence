@@ -1,6 +1,6 @@
-import type { ImportedList, ImportedSong } from "./ImportedSong";
-import { secondsOf } from "./secondsOf";
-import { seconds } from "./seconds";
+import type { ImportedList, ImportedSong } from "@ValenceServer/playlists/import/ImportedSong";
+import { secondsOf } from "@ValenceServer/playlists/import/secondsOf";
+import { seconds } from "@ValenceServer/playlists/import/seconds";
 
 const BY = /\s+[-–—]\s+/u;
 

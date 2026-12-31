@@ -4,7 +4,7 @@ import { Animated, StyleSheet, Text, View } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
-import type { TheLeapProps } from "./TheLeap.types";
+import type { TheLeapProps } from "@ValenceMobile/components/Watching/components/TheLeap/TheLeap.types";
 import { t } from "@ValenceI18n/t";
 
 const OVER_THE_PICTURE = "#ffffff";

@@ -22,7 +22,7 @@ import type { PreRollKids, PreRollRule } from "@ValenceContracts/schemas/PreRoll
 import type { ComboboxOption } from "@ValenceLabs/core/components/Combobox/Combobox.types";
 import { t } from "@ValenceI18n/t";
 import { currentLanguage } from "@ValenceI18n/currentLanguage";
-import type { PreRollClipDialogProps } from "./PreRollClipDialog.types";
+import type { PreRollClipDialogProps } from "@ValenceScreens/components/AdminArea/components/PreRollCard/components/PreRollClipDialog/PreRollClipDialog.types";
 
 const WATCHABLE = new Set(["movies", "shows", "anime"]);
 

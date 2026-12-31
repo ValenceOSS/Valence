@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { MediaRequestDraftSchema } from "@ValenceContracts/schemas/MediaRequest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
-import { profileChangeOf } from "./profileChangeOf";
+import { profileChangeOf } from "@ValenceRequests/mediaRequests/profileChangeOf";
 import type { HigherProfileAsks } from "@ValenceContracts/schemas/HigherProfileAsks";
 
 const UHD = aProfile({ id: "3fa85f64-5717-4562-b3fc-2c963f66afa6", name: "UHD 4K", position: 0 });

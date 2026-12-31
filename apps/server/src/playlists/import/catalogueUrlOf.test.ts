@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueUrlOf } from "./catalogueUrlOf";
+import { catalogueUrlOf } from "@ValenceServer/playlists/import/catalogueUrlOf";
 
 describe("catalogueUrlOf", () => {
   it("reads the address of an Apple Music or Deezer playlist followed", () => {

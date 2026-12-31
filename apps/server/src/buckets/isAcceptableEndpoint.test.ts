@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAcceptableEndpoint } from "./isAcceptableEndpoint";
+import { isAcceptableEndpoint } from "@ValenceServer/buckets/isAcceptableEndpoint";
 
 const resolvesTo =
   (...addresses: string[]) =>

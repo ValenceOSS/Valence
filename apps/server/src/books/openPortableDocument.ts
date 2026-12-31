@@ -3,11 +3,11 @@ import { toMessage } from "@ValenceI18n/toMessage";
 import { t } from "@ValenceI18n/t";
 import { readFile } from "node:fs/promises";
 import { ColorSpace, Document, Matrix } from "mupdf";
-import { pdfPartsOf } from "./pdfPartsOf";
-import { readPdfPageText } from "./readPdfPageText";
-import { reflowPdfText } from "./reflowPdfText";
-import { renderScaleFor } from "./renderScaleFor";
-import type { FixedBook, ReflowBook } from "./BookFile";
+import { pdfPartsOf } from "@ValenceServer/books/pdfPartsOf";
+import { readPdfPageText } from "@ValenceServer/books/readPdfPageText";
+import { reflowPdfText } from "@ValenceServer/books/reflowPdfText";
+import { renderScaleFor } from "@ValenceServer/books/renderScaleFor";
+import type { FixedBook, ReflowBook } from "@ValenceServer/books/BookFile";
 
 type OutlineItem = NonNullable<ReturnType<Document["loadOutline"]>>[number];
 

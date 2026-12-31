@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { placedPicture } from "./placedPicture";
+import { placedPicture } from "@ValenceCore/pictures/placedPicture";
 
 describe("placedPicture", () => {
   it("draws a wide picture twice the box’s width, slid to show the part chosen", () => {

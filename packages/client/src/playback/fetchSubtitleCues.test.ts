@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchSubtitleCues, subtitleCuesUrl } from "./fetchSubtitleCues";
+import { fetchSubtitleCues, subtitleCuesUrl } from "@ValenceClient/playback/fetchSubtitleCues";
 import { RequestFailed } from "@ValenceClient/query/RequestFailed";
 
 const A_CUE = {

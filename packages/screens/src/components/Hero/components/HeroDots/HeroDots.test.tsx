@@ -1,7 +1,7 @@
 import { act, render } from "@testing-library/react";
 import { motionValue } from "motion/react";
 import { describe, expect, it, vi } from "vitest";
-import { HeroDots } from "./HeroDots";
+import { HeroDots } from "@ValenceScreens/components/Hero/components/HeroDots/HeroDots";
 
 const NAMES = ["Arrival", "Dune", "Heat"];
 

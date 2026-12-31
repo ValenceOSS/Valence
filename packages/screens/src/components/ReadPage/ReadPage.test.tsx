@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { installATestClient } from "@ValenceScreens/testing/installATestClient";
 import { forgetPlatform } from "@ValenceClient/platform/installPlatform";
-import { ReadPage } from "./ReadPage";
+import { ReadPage } from "@ValenceScreens/components/ReadPage/ReadPage";
 import type { Book, BookChapter, Bookmark } from "@ValenceContracts/schemas/Book";
 import type * as Router from "@tanstack/react-router";
 

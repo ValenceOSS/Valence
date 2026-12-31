@@ -1,6 +1,6 @@
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { IAudioMetadata } from "music-metadata";
-import { SoundlessFileError } from "./SoundlessFileError";
+import { SoundlessFileError } from "@ValenceServer/library/unreadable/SoundlessFileError";
 
 /**
  * Checks that a file's audio can be listened to, saying plainly what is missing where it cannot:

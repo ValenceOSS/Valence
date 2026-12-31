@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ThemeToggle } from "./components/ThemeToggle/ThemeToggle";
+import { ThemeToggle } from "@ValenceUI/ThemeToggle";
 import type { FocusEvent } from "react";
 import type { Variants } from "motion/react";
 import {
@@ -30,7 +30,7 @@ import { whereTo } from "@ValenceUI/SiteNav/whereTo";
 import { StackingMark } from "@ValenceUI/StackingMark";
 import { usePageScroll } from "@ValenceUI/usePageScroll";
 import { useSlidingHighlight } from "@ValenceUI/useSlidingHighlight";
-import type { NavTarget, SiteNavProps } from "./SiteNav.types";
+import type { NavTarget, SiteNavProps } from "@ValenceUI/SiteNav.types";
 
 const HOME = { site: "landing", path: "/" } as const satisfies NavTarget;
 

@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { IconNameSchema } from "@ValenceSDK/surface/IconNameSchema";
 import { PluginThemeSchema } from "@ValenceSDK/theme/PluginThemeSchema";
-import { EVENT_TOPICS } from "./EVENT_TOPICS";
-import { LocalIdSchema } from "./LocalIdSchema";
-import { RouteSignInSchema } from "./RouteSignInSchema";
-import { PANEL_PLACES } from "./PANEL_PLACES";
+import { EVENT_TOPICS } from "@ValenceSDK/manifest/EVENT_TOPICS";
+import { LocalIdSchema } from "@ValenceSDK/manifest/LocalIdSchema";
+import { RouteSignInSchema } from "@ValenceSDK/manifest/RouteSignInSchema";
+import { PANEL_PLACES } from "@ValenceSDK/manifest/PANEL_PLACES";
 
 const ContributionsSchema = z.object({
   pages: z

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { theBrowsersReach } from "./theBrowsersReach";
+import { theBrowsersReach } from "@ValenceWeb/platform/theBrowsersReach";
 
 const pretendOnline = (isOnline: boolean): void => {
   vi.spyOn(navigator, "onLine", "get").mockReturnValue(isOnline);

@@ -3,7 +3,7 @@ import { MusicNote } from "@keyline-icons/react-native";
 import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
 import { CastPortrait } from "@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait";
 import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
-import type { OnScreenPanelProps } from "./OnScreenPanel.types";
+import type { OnScreenPanelProps } from "@ValenceTv/screens/Player/components/OnScreenPanel/OnScreenPanel.types";
 import { t } from "@ValenceI18n/t";
 
 const FACE = { width: 64, height: 96 };

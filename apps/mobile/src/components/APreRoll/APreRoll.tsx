@@ -9,7 +9,7 @@ import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { theCookiesThisPhoneHolds } from "@ValenceMobile/platform/theCookiesThisPhoneHolds";
 import { turnThisPhoneSideways } from "@ValenceMobile/platform/turnThisPhoneSideways";
 import type { VideoSource } from "expo-video";
-import type { APreRollProps } from "./APreRoll.types";
+import type { APreRollProps } from "@ValenceMobile/components/APreRoll/APreRoll.types";
 import { t } from "@ValenceI18n/t";
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;

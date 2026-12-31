@@ -4,7 +4,7 @@ import {
   ImportCursorSchema,
   ImportRunOptionsSchema,
   ImportSourceDetailsSchema,
-} from "./ImportRecords";
+} from "@ValenceServer/imports/ImportRecords";
 
 describe("ImportRecords", () => {
   it("fills a source’s details in from nothing, as an older row holds", () => {

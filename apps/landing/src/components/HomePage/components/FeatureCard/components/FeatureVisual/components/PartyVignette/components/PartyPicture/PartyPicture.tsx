@@ -5,7 +5,7 @@ import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { TOGETHER_WITHIN_SECONDS } from "@ValenceCore/functions/whoIsHoldingUp";
 import { t } from "@ValenceI18n/t";
 import { ShowcaseFace } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/ShowcaseFace/ShowcaseFace";
-import type { PartyPictureProps } from "./PartyPicture.types";
+import type { PartyPictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PartyVignette/components/PartyPicture/PartyPicture.types";
 
 const RUNS_FOR = 8080;
 

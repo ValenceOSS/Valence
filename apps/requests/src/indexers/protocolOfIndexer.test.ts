@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { protocolOfIndexer } from "./protocolOfIndexer";
+import { protocolOfIndexer } from "@ValenceRequests/indexers/protocolOfIndexer";
 
 describe("protocolOfIndexer", () => {
   it("fetches torrents from torrent indexers, NZBs from Newznab and files from book catalogues", () => {

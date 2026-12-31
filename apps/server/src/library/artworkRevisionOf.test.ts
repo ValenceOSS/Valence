@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { artworkRevisionOf } from "./artworkRevisionOf";
+import { artworkRevisionOf } from "@ValenceServer/library/artworkRevisionOf";
 
 describe("artworkRevisionOf", () => {
   it("sends when the pictures last changed", () => {

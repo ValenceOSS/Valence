@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ProfileGate } from "./ProfileGate";
+import { ProfileGate } from "@ValenceScreens/components/ProfileGate/ProfileGate";
 import { authenticateWithPasskey, signInWithUsernameOrEmail } from "@ValenceClient/session/auth";
 import { isPasskeySupported } from "@ValenceScreens/passkeys/isPasskeySupported";
 import { chosenTheme } from "@ValenceClient/shell/theme";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createDiskUsage } from "./createDiskUsage";
+import { createDiskUsage } from "@ValenceServer/maintenance/createDiskUsage";
 
 const counting = (bytes: number) => () => Promise.resolve({ count: 1, bytes });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { curlArcAt } from "./curlArcAt";
+import { curlArcAt } from "@ValenceCore/functions/curlArcAt";
 
 describe("curlArcAt", () => {
   const from = { x: 100, y: 0 };

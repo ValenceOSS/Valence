@@ -3,7 +3,7 @@ import { Text as mockText } from "react-native";
 import { render, userEvent } from "@testing-library/react-native";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
 import { useRequestableKinds } from "@ValenceClient/requests/useRequestableKinds";
-import { APersonTimeline } from "./APersonTimeline";
+import { APersonTimeline } from "@ValenceMobile/components/APerson/components/APersonTimeline/APersonTimeline";
 import type { PersonCredit } from "@ValenceContracts/schemas/CatalogueTitle";
 
 jest.mock("@ValenceClient/requests/useRequestableKinds");

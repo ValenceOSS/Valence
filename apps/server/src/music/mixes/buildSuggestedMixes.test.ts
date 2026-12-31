@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { artistPictureUrl } from "@ValenceServer/requests/musicBrainz/artistPictureUrl";
-import { buildSuggestedMixes } from "./buildSuggestedMixes";
-import type { SongSources } from "./buildSuggestedMixes";
+import { buildSuggestedMixes } from "@ValenceServer/music/mixes/buildSuggestedMixes";
+import type { SongSources } from "@ValenceServer/music/mixes/buildSuggestedMixes";
 import type { CatalogueSong } from "@ValenceServer/music/MusicService";
 import type { DeezerSong } from "@ValenceServer/music/web/deezer/DeezerSong";
 

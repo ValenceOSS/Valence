@@ -2,16 +2,20 @@ import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 import { agreeRange } from "@ValenceCore/functions/findSharedAudio";
-import { blackEnough, findCreditsInFrames, findTheCut } from "./findCreditsInFrames";
-import { creditsFromChapters } from "./creditsFromChapters";
-import { referencesIn } from "./createFingerprintSegmentProvider";
-import { printsInOrder } from "./printsInOrder";
-import { CREDITS_BOUNDS } from "./SegmentProvider";
-import type { SegmentCandidate, SegmentProvider } from "./SegmentProvider";
+import {
+  blackEnough,
+  findCreditsInFrames,
+  findTheCut,
+} from "@ValenceServer/segments/findCreditsInFrames";
+import { creditsFromChapters } from "@ValenceServer/segments/creditsFromChapters";
+import { referencesIn } from "@ValenceServer/segments/createFingerprintSegmentProvider";
+import { printsInOrder } from "@ValenceServer/segments/printsInOrder";
+import { CREDITS_BOUNDS } from "@ValenceServer/segments/SegmentProvider";
+import type { SegmentCandidate, SegmentProvider } from "@ValenceServer/segments/SegmentProvider";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 import type { Range } from "@ValenceCore/functions/findSharedAudio";
 import type { Transcoder } from "@ValenceServer/transcoder/TranscoderClient";
-import type { AudioMatcher } from "./AudioMatcher";
+import type { AudioMatcher } from "@ValenceServer/segments/AudioMatcher";
 import { reasonOfMediaServiceFailure } from "@ValenceServer/transcoder/reasonOfMediaServiceFailure";
 
 type Stretch = { startSeconds: number; endSeconds: number; isChapter: boolean };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { standingOf } from "./standingOf";
+import { standingOf } from "@ValenceRequests/solver/standingOf";
 
 describe("standingOf", () => {
   it("lets an ordinary page through", () => {

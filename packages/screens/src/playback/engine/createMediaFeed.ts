@@ -8,11 +8,11 @@ import {
   Quality,
   StreamTarget,
 } from "mediabunny";
-import { chooseSoundRoute } from "./chooseSoundRoute";
-import { downmixToStereo } from "./downmixToStereo";
-import { readAacChannelOrder } from "./readAacChannelOrder";
-import { registerCodecExtensions } from "./registerCodecExtensions";
-import { loadBrowserDecoders } from "./loadBrowserDecoders";
+import { chooseSoundRoute } from "@ValenceScreens/playback/engine/chooseSoundRoute";
+import { downmixToStereo } from "@ValenceScreens/playback/engine/downmixToStereo";
+import { readAacChannelOrder } from "@ValenceScreens/playback/engine/readAacChannelOrder";
+import { registerCodecExtensions } from "@ValenceScreens/playback/engine/registerCodecExtensions";
+import { loadBrowserDecoders } from "@ValenceScreens/playback/engine/loadBrowserDecoders";
 import type {
   EncodedPacketSink,
   Input,
@@ -20,9 +20,9 @@ import type {
   InputVideoTrack,
   StreamTargetChunk,
 } from "mediabunny";
-import type { SoundRoute } from "./chooseSoundRoute";
+import type { SoundRoute } from "@ValenceScreens/playback/engine/chooseSoundRoute";
 import type { EngineFault } from "@ValenceContracts/schemas/EngineFault";
-import { faultOf } from "./faultOf";
+import { faultOf } from "@ValenceScreens/playback/engine/faultOf";
 
 const HELD_AHEAD_SECONDS = 30;
 

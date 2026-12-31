@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LOOK_COLOURS } from "@ValenceClient/profiles/LOOK_COLOURS";
 import { PROFILE_GRADIENTS } from "@ValenceClient/profiles/PROFILE_GRADIENTS";
-import { themeEndFor } from "./themeEndFor";
+import { themeEndFor } from "@ValenceClient/profiles/themeEndFor";
 
 describe("themeEndFor", () => {
   it("ends where the gradient the colour begins ends", () => {

@@ -1,7 +1,7 @@
 import { TITLE_FILTER_KINDS } from "@ValenceContracts/schemas/TitleList";
-import { compareSorted } from "./compareSorted";
-import { valueOfSort } from "./valueOfSort";
-import type { ListedTitle } from "./listedTitlesOf";
+import { compareSorted } from "@ValenceServer/metadata/compareSorted";
+import { valueOfSort } from "@ValenceServer/metadata/valueOfSort";
+import type { ListedTitle } from "@ValenceServer/metadata/listedTitlesOf";
 import type {
   TitleCounts,
   TitleFilterKind,

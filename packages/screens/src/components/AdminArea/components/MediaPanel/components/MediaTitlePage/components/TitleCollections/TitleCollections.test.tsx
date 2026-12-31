@@ -2,7 +2,7 @@ import { render as renderBare, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { TitleCollections } from "./TitleCollections";
+import { TitleCollections } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleCollections/TitleCollections";
 import type { ReactElement } from "react";
 
 const { listing, reading, dropping } = vi.hoisted(() => ({

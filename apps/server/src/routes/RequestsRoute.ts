@@ -2,7 +2,7 @@ import { CountryCodeSchema } from "@ValenceContracts/schemas/MusicPreferences";
 import { MusicReleasesSchema } from "@ValenceContracts/schemas/MusicReleases";
 import { BookAboutSchema } from "@ValenceContracts/schemas/BookAbout";
 import { createRoute, z } from "@hono/zod-openapi";
-import { SOURCE_TROUBLE_RESPONSE } from "./SOURCE_TROUBLE_RESPONSE";
+import { SOURCE_TROUBLE_RESPONSE } from "@ValenceServer/routes/SOURCE_TROUBLE_RESPONSE";
 import { AnimeAnswerSchema } from "@ValenceContracts/schemas/Anime";
 import {
   CatalogueListingSchema,

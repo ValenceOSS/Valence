@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueTrailerStreamUrl } from "./catalogueTrailerStreamUrl";
+import { catalogueTrailerStreamUrl } from "@ValenceClient/requests/catalogueTrailerStreamUrl";
 
 describe("catalogueTrailerStreamUrl", () => {
   it("names the stream of a film or series trailer by its catalogue id", () => {

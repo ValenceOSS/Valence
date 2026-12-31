@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
 import { playlist, playlistFolder } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { createDatabasePlaylistFolders } from "./createDatabasePlaylistFolders";
+import { createDatabasePlaylistFolders } from "@ValenceServer/playlists/folders/createDatabasePlaylistFolders";
 
 const STARTING_POSTGRES_MS = 60_000;
 

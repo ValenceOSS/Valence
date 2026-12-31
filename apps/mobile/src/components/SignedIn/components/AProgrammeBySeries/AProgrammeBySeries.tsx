@@ -1,7 +1,7 @@
 import { AShow } from "@ValenceMobile/components/AShow/AShow";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
 import { useTheProgrammeOf } from "@ValenceMobile/components/SignedIn/useTheProgrammeOf";
-import type { AProgrammeBySeriesProps } from "./AProgrammeBySeries.types";
+import type { AProgrammeBySeriesProps } from "@ValenceMobile/components/SignedIn/components/AProgrammeBySeries/AProgrammeBySeries.types";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 
 /**

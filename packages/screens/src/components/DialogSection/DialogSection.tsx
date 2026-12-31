@@ -5,7 +5,7 @@ import { AreSectionsOpen } from "@ValenceScreens/components/DialogSections/AreSe
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import { Section } from "@ValenceLabs/core/components/Section/Section";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { DialogSectionProps } from "./DialogSection.types";
+import type { DialogSectionProps } from "@ValenceScreens/components/DialogSection/DialogSection.types";
 
 const RISING = {
   hidden: { opacity: 0, y: 18 },

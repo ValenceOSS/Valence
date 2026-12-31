@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createAnimeDescriber } from "./createAnimeDescriber";
+import { createAnimeDescriber } from "@ValenceServer/requests/anime/createAnimeDescriber";
 import type { QueryWeb } from "@ValenceServer/music/web/createMusicWeb";
 import type { RequestCatalogue } from "@ValenceContracts/schemas/MediaRequest";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { UPLOAD_ADDRESS } from "./UPLOAD_ADDRESS";
-import { uploadPictureAddress } from "./uploadPictureAddress";
+import { UPLOAD_ADDRESS } from "@ValenceServer/library/UPLOAD_ADDRESS";
+import { uploadPictureAddress } from "@ValenceServer/library/uploadPictureAddress";
 
 describe("uploadPictureAddress", () => {
   it("names an upload by its id", () => {

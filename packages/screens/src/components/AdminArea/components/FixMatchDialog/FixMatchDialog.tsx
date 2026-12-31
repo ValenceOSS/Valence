@@ -27,11 +27,11 @@ import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { CatalogueMatchList } from "@ValenceScreens/components/AdminArea/components/CatalogueMatchList/CatalogueMatchList";
-import { MatchCompare } from "./components/MatchCompare/MatchCompare";
+import { MatchCompare } from "@ValenceScreens/components/AdminArea/components/FixMatchDialog/components/MatchCompare/MatchCompare";
 import type { CatalogueMatch } from "@ValenceClient/admin/fetchAdmin";
 import type { TitleField } from "@ValenceContracts/schemas/TitleEdit";
 import type { TitleCandidates } from "@ValenceContracts/schemas/TitleList";
-import type { FixMatchDialogProps } from "./FixMatchDialog.types";
+import type { FixMatchDialogProps } from "@ValenceScreens/components/AdminArea/components/FixMatchDialog/FixMatchDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const YEAR = /\b(?:19|20)\d{2}\b/gu;

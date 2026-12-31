@@ -219,16 +219,32 @@ binaries. Same principle, same enforcement.
 
 ## 3. Imports
 
-**Relative parent imports are banned.** `../`, `../../`, and deeper never appear
-in an import specifier.
+**Relative imports are banned.** No import specifier starts with `./` or `../`, not even for a
+file in the same folder: every module is named by its alias. That covers `import` and
+`export … from`, `import()`, `vi.mock`, `jest.mock`, `require` and `tsImport`, and it covers a
+component's own stylesheet. oxlint's `valence/no-relative-imports` enforces it.
 
 ```ts
-import Button from "@ValenceUI/Button"; // correct
-import Button from "../../ui/Button/Button"; // banned
+import { Button } from "@ValenceUI/Button"; // correct
+import type { ButtonProps } from "@ValenceUI/Button.types"; // correct
+import type { ButtonProps } from "./Button.types"; // banned
+import "@ValenceLabsSite/styles/demo.css"; // correct
 ```
 
-Same-directory relative imports (`./Button.types`) are permitted, because a
-component importing its own co-located types is not crossing a boundary.
+**Stylesheets are the exception.** Inside a `.css` file, `@import`, `@source` and `url()` are
+paths the CSS tools resolve for themselves, without the aliases, so they stay relative.
+
+Two places are read by Node itself, which knows nothing of the aliases:
+
+- A plugin sandbox runs `apps/server/src/plugins/sandbox/runPluginSandbox.ts` as it is written, so
+  that folder names its own files through `#sandbox/*`, a subpath import in the server's
+  `package.json`.
+- A config file is loaded before its tool has read the aliases. It loads our own modules with
+  `tsImport` from `tsx/esm/api`, or, for an Expo `app.config.ts`, imports `tsx/cjs` first. A
+  Vitest config that needs the Vite config's plugins reads them with Vite's `loadConfigFromFile`.
+
+A file outside a package's `src` only has its aliases resolved by Vite where the package's
+`tsconfig.json` includes it, which is why a `vitest.setup.ts` lives in `src`.
 
 ### Alias map
 
@@ -244,6 +260,10 @@ component importing its own co-located types is not crossing a boundary.
 | `@ValenceLabs/graphs/*`  | `packages/labs/graphs/src/*`                   |
 | `@ValenceLabs/screens/*` | `packages/labs/screens/src/*`                  |
 | `@ValenceLabsSite/*`     | `apps/labs/src/*`                              |
+
+`tsconfig.paths.json` is the full list: every package and app has one, including the folders beside
+a `src` (`@ValenceLabsScripts/*`, `@ValenceMobilePlugins/*`, `@ValenceTvPlugins/*`,
+`@ValenceTvModules/*` and `@ValenceTranscoder/*`).
 
 ### How `@ValenceUI/Button` resolves without index files
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemsWithEnglish } from "./problemsWithEnglish";
+import { problemsWithEnglish } from "@ValenceI18n/problemsWithEnglish";
 
 /**
  * A note for every key, so a test can be about the words alone.

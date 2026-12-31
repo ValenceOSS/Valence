@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { RemoteRefusalSchema } from "@ValenceSDK/remoteFiles/RemoteRefusalSchema";
-import { DownloadIdSchema } from "./DownloadIdSchema";
+import { DownloadIdSchema } from "@ValenceSDK/downloadClients/DownloadIdSchema";
 
 const CountSchema = z.number().int().nonnegative().nullable().default(null);
 

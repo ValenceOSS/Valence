@@ -1,6 +1,6 @@
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import { theVeilFor } from "./theVeilFor";
+import { theVeilFor } from "@ValenceMobile/components/TheLibrary/theVeilFor";
 
 describe("theVeilFor", () => {
   it("dims the lights in the dark", () => {

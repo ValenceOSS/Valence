@@ -1,5 +1,5 @@
-import { parseSeriesPath } from "./parseSeriesPath";
-import { spaceOutName } from "./spaceOutName";
+import { parseSeriesPath } from "@ValenceServer/library/naming/parseSeriesPath";
+import { spaceOutName } from "@ValenceServer/library/naming/spaceOutName";
 
 const TITLE_WITH_YEAR = /(?<title>.+?)\s*\((?<year>[0-9]{4})\)/u;
 

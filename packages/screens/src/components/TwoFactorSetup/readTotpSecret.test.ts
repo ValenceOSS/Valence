@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { readTotpSecret, formatTotpSecret } from "./readTotpSecret";
+import {
+  readTotpSecret,
+  formatTotpSecret,
+} from "@ValenceScreens/components/TwoFactorSetup/readTotpSecret";
 
 describe("readTotpSecret", () => {
   it("extracts the secret from an otpauth uri", () => {

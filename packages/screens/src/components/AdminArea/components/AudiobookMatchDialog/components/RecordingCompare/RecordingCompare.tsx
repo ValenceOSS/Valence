@@ -7,7 +7,7 @@ import { AUDIOBOOK_SOURCE_NAMES } from "@ValenceScreens/components/AdminArea/com
 import { CoverCarousel } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/CoverCarousel/CoverCarousel";
 import type { DataTableColumn } from "@ValenceLabs/core/components/DataTable/DataTable.types";
 import type { AudiobookField, AudiobookMatchRow } from "@ValenceContracts/schemas/AudiobookMatch";
-import type { RecordingCompareProps } from "./RecordingCompare.types";
+import type { RecordingCompareProps } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingCompare/RecordingCompare.types";
 import { t } from "@ValenceI18n/t";
 
 const LABELS: Readonly<Record<AudiobookField, () => string>> = {

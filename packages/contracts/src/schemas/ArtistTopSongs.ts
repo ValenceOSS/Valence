@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MusicTrackSchema } from "./Music";
+import { MusicTrackSchema } from "@ValenceContracts/schemas/Music";
 
 const ArtistTopSongSchema = z.object({
   title: z.string(),

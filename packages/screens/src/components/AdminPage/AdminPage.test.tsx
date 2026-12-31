@@ -2,7 +2,7 @@ import { cleanup, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { AdminPage } from "./AdminPage";
+import { AdminPage } from "@ValenceScreens/components/AdminPage/AdminPage";
 import type * as Router from "@tanstack/react-router";
 import type { AdminAreaProps } from "@ValenceScreens/components/AdminArea/AdminArea.types";
 

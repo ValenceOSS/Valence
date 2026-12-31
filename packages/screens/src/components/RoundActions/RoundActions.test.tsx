@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { Share } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
-import { RoundActions } from "./RoundActions";
-import type { RoundAction } from "./RoundActions.types";
+import { RoundActions } from "@ValenceScreens/components/RoundActions/RoundActions";
+import type { RoundAction } from "@ValenceScreens/components/RoundActions/RoundActions.types";
 
 const actionsOf = (count: number, onChoose = vi.fn()): RoundAction[] =>
   Array.from({ length: count }, (_, at) => ({

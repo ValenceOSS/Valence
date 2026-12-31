@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { TryItButton } from "./TryItButton";
+import { TryItButton } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton";
 
 describe("TryItButton", () => {
   it("spins while trying, and cannot be pressed again", () => {

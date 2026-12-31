@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { nfoOf } from "./nfoOf";
-import type { NfoTitle } from "./NfoTitle.types";
+import { nfoOf } from "@ValenceServer/nfo/nfoOf";
+import type { NfoTitle } from "@ValenceServer/nfo/NfoTitle.types";
 
 const FILM: NfoTitle = {
   kind: "movie",

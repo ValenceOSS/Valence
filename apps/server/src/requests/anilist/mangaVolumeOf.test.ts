@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mangaVolumeOf } from "./mangaVolumeOf";
+import { mangaVolumeOf } from "@ValenceServer/requests/anilist/mangaVolumeOf";
 
 describe("mangaVolumeOf", () => {
   it("reads the series and volume of a title in Japanese", () => {

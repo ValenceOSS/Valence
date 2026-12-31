@@ -1,5 +1,5 @@
 import { render, waitFor } from "@testing-library/react-native";
-import { ASplash } from "./ASplash";
+import { ASplash } from "@ValenceMobile/components/ASplash/ASplash";
 
 describe("ASplash", () => {
   it("says it has gone once everything has arrived and it has left, after the screen is ready", async () => {

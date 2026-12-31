@@ -10,7 +10,7 @@ import { Watching } from "@ValenceMobile/components/Watching/Watching";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { WatchingTogetherProps } from "./WatchingTogether.types";
+import type { WatchingTogetherProps } from "@ValenceMobile/components/SignedIn/components/WatchingTogether/WatchingTogether.types";
 import { t } from "@ValenceI18n/t";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 

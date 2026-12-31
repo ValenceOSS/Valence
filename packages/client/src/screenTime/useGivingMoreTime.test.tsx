@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { askForMoreTime } from "@ValenceClient/screenTime/askForMoreTime";
-import { useGivingMoreTime } from "./useGivingMoreTime";
+import { useGivingMoreTime } from "@ValenceClient/screenTime/useGivingMoreTime";
 
 vi.mock("@ValenceClient/screenTime/askForMoreTime", () => ({ askForMoreTime: vi.fn() }));
 

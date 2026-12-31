@@ -8,7 +8,7 @@ import { aShell } from "@ValenceClient/testing/aShell";
 import { useQueryClient } from "@tanstack/react-query";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
-import { LibraryBrowser } from "./LibraryBrowser";
+import { LibraryBrowser } from "@ValenceScreens/components/LibraryBrowser/LibraryBrowser";
 import { useEffect } from "react";
 import type { ReactElement } from "react";
 import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";

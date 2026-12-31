@@ -1,4 +1,4 @@
-import type { ValenceSite } from "./ValenceSite";
+import type { ValenceSite } from "@ValenceCore/project/ValenceSite";
 
 const SITE_ADDRESSES: Readonly<Record<ValenceSite, string>> = {
   landing: "https://getvalence.app",

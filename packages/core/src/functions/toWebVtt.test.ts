@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { toWebVtt, fromSubRip, fromAdvancedSubStation, formatTimestamp } from "./toWebVtt";
+import {
+  toWebVtt,
+  fromSubRip,
+  fromAdvancedSubStation,
+  formatTimestamp,
+} from "@ValenceCore/functions/toWebVtt";
 
 const subRip = ["1", "00:00:01,000 --> 00:00:03,500", "Line one", "", "2"].join("\n");
 

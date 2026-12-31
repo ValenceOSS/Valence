@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS } from "@ValenceContracts/schemas/Permission";
-import { describePermission } from "./describePermission";
+import { describePermission } from "@ValenceClient/admin/describePermission";
 
 describe("describePermission", () => {
   it("never answers with the identifier it was given", () => {

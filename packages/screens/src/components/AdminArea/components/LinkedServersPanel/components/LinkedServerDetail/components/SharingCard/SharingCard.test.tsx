@@ -5,7 +5,7 @@ import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { aLinkSharing } from "@ValenceClient/testing/aLinkSharing";
 import { aLinkedServer } from "@ValenceClient/testing/aLinkedServer";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { SharingCard } from "./SharingCard";
+import { SharingCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/LinkedServerDetail/components/SharingCard/SharingCard";
 import type { Sent } from "@ValenceClient/requests/sendToRequests";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { LinkSharing, LinkSharingChange } from "@ValenceContracts/schemas/LinkSharing";

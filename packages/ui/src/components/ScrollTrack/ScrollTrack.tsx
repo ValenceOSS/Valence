@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@ValenceUI/cn";
 import type { PointerEvent } from "react";
-import type { ScrollTrackProps } from "./ScrollTrack.types";
+import type { ScrollTrackProps } from "@ValenceUI/ScrollTrack.types";
 
 /**
  * Valence's own sideways scrollbar for a box that scrolls sideways, drawn the same everywhere and

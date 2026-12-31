@@ -1,5 +1,5 @@
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import type { ProfileChange } from "./ProfileChange";
+import type { ProfileChange } from "@ValenceClient/profiles/ProfileChange";
 
 /**
  * Keeps a change to the profile watching, sending its name and colour beside it as the server asks.

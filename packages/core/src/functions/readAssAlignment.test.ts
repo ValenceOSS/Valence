@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAssAlignment } from "./readAssAlignment";
+import { readAssAlignment } from "@ValenceCore/functions/readAssAlignment";
 
 describe("reading where on the picture a line sits", () => {
   it("takes a keypad position as it is written", () => {

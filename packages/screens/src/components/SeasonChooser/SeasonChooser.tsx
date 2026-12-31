@@ -13,7 +13,7 @@ import { isSeasonHeld } from "@ValenceClient/requests/isSeasonHeld";
 import { theSeasonsTicked } from "@ValenceClient/requests/theSeasonsTicked";
 import { tickASeason } from "@ValenceClient/requests/tickASeason";
 import { tickEverySeason } from "@ValenceClient/requests/tickEverySeason";
-import type { SeasonChooserProps } from "./SeasonChooser.types";
+import type { SeasonChooserProps } from "@ValenceScreens/components/SeasonChooser/SeasonChooser.types";
 import { t } from "@ValenceI18n/t";
 
 const COVER =

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { localTime } from "./localTime";
+import { localTime } from "@ValenceServer/statistics/localTime";
 
 describe("localTime", () => {
   it("reads a moment on the clock of a zone", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { placeAt } from "@ValenceLabs/core/testing/placeAt";
-import { growFrames } from "./growFrames";
+import { growFrames } from "@ValenceLabs/core/animations/growFrames";
 
 const pair = () => {
   const el = document.createElement("div");

@@ -1,5 +1,5 @@
-import { memberActivity } from "./memberActivity";
-import type { PartyWords } from "./PARTY_WORDS";
+import { memberActivity } from "@ValenceClient/party/memberActivity";
+import type { PartyWords } from "@ValenceClient/party/PARTY_WORDS";
 import type { PartyMember, WatchParty } from "@ValenceContracts/schemas/WatchParty";
 
 /**

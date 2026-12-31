@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { readKeptBookmarks } from "./readKeptBookmarks";
+import { readKeptBookmarks } from "@ValenceClient/books/readKeptBookmarks";
 import type { Bookmark } from "@ValenceContracts/schemas/Book";
 
 const held = new Map<string, string>();

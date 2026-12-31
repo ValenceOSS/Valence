@@ -2,8 +2,11 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Photo } from "@ValenceLabs/core/components/PhotoTile/PhotoTile.types";
-import { PhotoGrid } from "./PhotoGrid";
-import type { PhotoGridProps, PhotoGroup } from "./PhotoGrid.types";
+import { PhotoGrid } from "@ValenceLabs/core/components/PhotoGrid/PhotoGrid";
+import type {
+  PhotoGridProps,
+  PhotoGroup,
+} from "@ValenceLabs/core/components/PhotoGrid/PhotoGrid.types";
 
 const photosOf = (prefix: string, count: number): Photo[] =>
   Array.from({ length: count }, (_, n) => ({

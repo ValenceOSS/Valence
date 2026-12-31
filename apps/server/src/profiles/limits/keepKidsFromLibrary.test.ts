@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, libraryBlock, user, viewerProfile } from "#dialect/Schema";
-import { createDatabaseProfileLimits } from "./createDatabaseProfileLimits";
-import { keepKidsFromLibrary } from "./keepKidsFromLibrary";
+import { createDatabaseProfileLimits } from "@ValenceServer/profiles/limits/createDatabaseProfileLimits";
+import { keepKidsFromLibrary } from "@ValenceServer/profiles/limits/keepKidsFromLibrary";
 
 const STARTING_POSTGRES_MS = 60_000;
 

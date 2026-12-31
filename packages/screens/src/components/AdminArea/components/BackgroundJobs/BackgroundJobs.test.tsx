@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BackgroundJobs } from "./BackgroundJobs";
+import { BackgroundJobs } from "@ValenceScreens/components/AdminArea/components/BackgroundJobs/BackgroundJobs";
 import type { Job, Monitor } from "@ValenceClient/admin/fetchAdmin";
 
 const job = (overrides: Partial<Job> = {}): Job => ({

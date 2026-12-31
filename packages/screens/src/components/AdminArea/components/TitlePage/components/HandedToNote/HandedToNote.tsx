@@ -1,5 +1,5 @@
 import { Link } from "@ValenceLabs/core/components/Link/Link";
-import type { HandedToNoteProps } from "./HandedToNote.types";
+import type { HandedToNoteProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/HandedToNote/HandedToNote.types";
 import { t } from "@ValenceI18n/t";
 
 /**

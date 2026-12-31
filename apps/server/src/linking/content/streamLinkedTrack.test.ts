@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
-import { streamLinkedTrack } from "./streamLinkedTrack";
+import { streamLinkedTrack } from "@ValenceServer/linking/content/streamLinkedTrack";
 
 const FILMS = "00000000-0000-4000-8000-0000000000f1";
 

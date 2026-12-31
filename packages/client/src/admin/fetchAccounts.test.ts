@@ -9,7 +9,7 @@ import {
   resetAccountPassword,
   setAccountPhoto,
   setAccountAvatar,
-} from "./fetchAccounts";
+} from "@ValenceClient/admin/fetchAccounts";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

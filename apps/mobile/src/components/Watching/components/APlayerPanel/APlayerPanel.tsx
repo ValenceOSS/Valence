@@ -9,7 +9,7 @@ import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
 import { CARD_RUN } from "@ValenceMobile/components/Watching/components/APlayerPanel/CARD_RUN";
-import type { APlayerPanelProps } from "./APlayerPanel.types";
+import type { APlayerPanelProps } from "@ValenceMobile/components/Watching/components/APlayerPanel/APlayerPanel.types";
 
 const CARD_WIDEST = 620;
 

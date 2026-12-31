@@ -1,7 +1,7 @@
 import { accountHandleOf } from "@ValenceClient/accounts/accountHandleOf";
 import { Switch } from "@ValenceUI/Switch";
 import { HouseholdFace } from "@ValenceScreens/components/HouseholdFace/HouseholdFace";
-import type { MemberRowProps } from "./MemberRow.types";
+import type { MemberRowProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleMembers/components/MemberRow/MemberRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

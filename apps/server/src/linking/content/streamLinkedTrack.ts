@@ -2,7 +2,7 @@ import { AUDIO_QUALITY_KBPS } from "@ValenceContracts/schemas/Music";
 import type { AudioQuality } from "@ValenceContracts/schemas/Music";
 import type { Rendition } from "@ValenceServer/music/renditionFor";
 import type { TranscoderStreamedFile } from "@ValenceServer/transcoder/TranscoderClient";
-import type { LinkedAsker } from "./createLinkedAsker";
+import type { LinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";
 
 const TITLE_ROUTE = /^\/api\/media\/([0-9a-fA-F-]{36})$/u;
 

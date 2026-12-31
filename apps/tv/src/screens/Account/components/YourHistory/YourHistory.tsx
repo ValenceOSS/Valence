@@ -7,7 +7,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { YourHistoryProps } from "./YourHistory.types";
+import type { YourHistoryProps } from "@ValenceTv/screens/Account/components/YourHistory/YourHistory.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 
 const AT_MOST = 10;

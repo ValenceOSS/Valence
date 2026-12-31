@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickArrLibrary } from "./pickArrLibrary";
+import { pickArrLibrary } from "@ValenceServer/arrEmulation/pickArrLibrary";
 
 const FILMS = { id: "f", name: "Films", path: "/media/Films", freeBytes: 0, totalBytes: 0 };
 

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkFollowedSeries } from "./checkFollowedSeries";
-import type { AudibleBook } from "./AudibleBook";
-import type { AudiobookPreferenceStore } from "./AudiobookPreferenceStore";
+import { checkFollowedSeries } from "@ValenceServer/books/discover/checkFollowedSeries";
+import type { AudibleBook } from "@ValenceServer/books/discover/AudibleBook";
+import type { AudiobookPreferenceStore } from "@ValenceServer/books/discover/AudiobookPreferenceStore";
 
 const aBook = (asin: string, releaseDate: string | null): AudibleBook => ({
   asin,

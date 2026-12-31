@@ -1,7 +1,7 @@
 import { motion, useReducedMotionConfig } from "motion/react";
 import { OnScreenPerson } from "@ValenceScreens/components/VideoPlayer/components/OnScreenPerson/OnScreenPerson";
 import { OnScreenSong } from "@ValenceScreens/components/VideoPlayer/components/OnScreenSong/OnScreenSong";
-import type { OnScreenStripProps } from "./OnScreenStrip.types";
+import type { OnScreenStripProps } from "@ValenceScreens/components/VideoPlayer/components/OnScreenStrip/OnScreenStrip.types";
 import { t } from "@ValenceI18n/t";
 
 const AT_MOST = 6;

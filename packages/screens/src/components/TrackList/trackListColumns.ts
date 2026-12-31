@@ -1,6 +1,6 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { MusicTrack } from "@ValenceContracts/schemas/Music";
-import type { trackListFeatures } from "./trackListFeatures";
+import type { trackListFeatures } from "@ValenceScreens/components/TrackList/trackListFeatures";
 
 type TrackListRow = { index: number; track: MusicTrack };
 

@@ -8,7 +8,7 @@ import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
 import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
-import type { MusicArtworkProps } from "./MusicArtwork.types";
+import type { MusicArtworkProps } from "@ValenceScreens/components/MusicArtwork/MusicArtwork.types";
 
 const CORNERS = { square: "rounded-tile", round: "rounded-full", row: "rounded-thumb" } as const;
 

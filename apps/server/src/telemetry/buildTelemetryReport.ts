@@ -4,11 +4,11 @@ import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport
 import type { ClientKind } from "@ValenceContracts/schemas/ClientKind";
 import type { TelemetryReport } from "@ValenceContracts/schemas/TelemetryReport";
 import type { TranscodeDevice } from "@ValenceContracts/schemas/TranscodeDevice";
-import { bucketClients } from "./bucketClients";
-import { readTelemetryCpu } from "./readTelemetryCpu";
-import { readTelemetryGraphics } from "./readTelemetryGraphics";
-import { readTelemetryOs } from "./readTelemetryOs";
-import type { LibraryCounts } from "./countTelemetryLibrary";
+import { bucketClients } from "@ValenceServer/telemetry/bucketClients";
+import { readTelemetryCpu } from "@ValenceServer/telemetry/readTelemetryCpu";
+import { readTelemetryGraphics } from "@ValenceServer/telemetry/readTelemetryGraphics";
+import { readTelemetryOs } from "@ValenceServer/telemetry/readTelemetryOs";
+import type { LibraryCounts } from "@ValenceServer/telemetry/countTelemetryLibrary";
 
 const VERSION_LENGTH = 40;
 

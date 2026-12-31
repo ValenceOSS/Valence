@@ -1,6 +1,6 @@
 import { get } from "node:http";
 import { describe, expect, it } from "vitest";
-import { listenForTheHandBack } from "./listenForTheHandBack";
+import { listenForTheHandBack } from "@ValenceDesktop/main/listenForTheHandBack";
 
 /**
  * Asks the loopback port for a path, as the browser would once the page sends it there.

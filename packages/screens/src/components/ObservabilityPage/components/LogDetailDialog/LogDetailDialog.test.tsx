@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { LogDetailDialog } from "./LogDetailDialog";
+import { LogDetailDialog } from "@ValenceScreens/components/ObservabilityPage/components/LogDetailDialog/LogDetailDialog";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
 
 const RECORD: LogRecord = {

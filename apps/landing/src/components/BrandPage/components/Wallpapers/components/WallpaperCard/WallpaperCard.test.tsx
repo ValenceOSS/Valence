@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { WALLPAPER_SET } from "@ValenceLanding/components/BrandPage/components/Wallpapers/WALLPAPER_SET";
-import { WallpaperCard } from "./WallpaperCard";
+import { WallpaperCard } from "@ValenceLanding/components/BrandPage/components/Wallpapers/components/WallpaperCard/WallpaperCard";
 
 const TIDE = WALLPAPER_SET[0];
 

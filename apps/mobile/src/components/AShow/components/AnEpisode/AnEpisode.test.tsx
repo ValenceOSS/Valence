@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
-import { AnEpisode } from "./AnEpisode";
-import type { AnEpisodeProps } from "./AnEpisode.types";
+import { AnEpisode } from "@ValenceMobile/components/AShow/components/AnEpisode/AnEpisode";
+import type { AnEpisodeProps } from "@ValenceMobile/components/AShow/components/AnEpisode/AnEpisode.types";
 
 const THE_PILOT = MediaSummarySchema.parse({
   id: "3fa85f64-5717-4562-b3fc-2c963f66afa6",

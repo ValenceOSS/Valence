@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { namesInTitle } from "./namesInTitle";
+import { namesInTitle } from "@ValenceRequests/mediaRequests/namesInTitle";
 
 describe("namesInTitle", () => {
   it("gives each name of a title written in several languages", () => {

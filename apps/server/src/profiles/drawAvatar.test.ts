@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawAvatar, isAvatarStyle, AVATAR_STYLES } from "./drawAvatar";
+import { drawAvatar, isAvatarStyle, AVATAR_STYLES } from "@ValenceServer/profiles/drawAvatar";
 
 describe("isAvatarStyle", () => {
   it("does not recognise a style nothing can draw", () => {

@@ -18,7 +18,7 @@ import { renameToPattern } from "@ValenceClient/admin/renameToPattern";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { differingTailsOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/differingTailsOf";
 import type { PatternRenameState } from "@ValenceContracts/schemas/PatternRename";
-import type { RenameToPatternDialogProps } from "./RenameToPatternDialog.types";
+import type { RenameToPatternDialogProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/RenameToPatternDialog/RenameToPatternDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const LEFT_NOTES = [

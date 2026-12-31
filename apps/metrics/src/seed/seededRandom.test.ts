@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seededRandom } from "./seededRandom";
+import { seededRandom } from "@ValenceMetrics/seed/seededRandom";
 
 describe("seededRandom", () => {
   it("gives the same numbers for the same seed, each from 0 up to 1", () => {

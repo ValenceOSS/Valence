@@ -1,8 +1,8 @@
 import { Editor } from "@tiptap/core";
 import { afterEach, describe, expect, it } from "vitest";
-import { fromEditorDocument } from "./fromEditorDocument";
-import { messageExtensions } from "./messageExtensions";
-import { toEditorContent } from "./toEditorContent";
+import { fromEditorDocument } from "@ValenceLabs/core/components/RichTextInput/fromEditorDocument";
+import { messageExtensions } from "@ValenceLabs/core/components/RichTextInput/messageExtensions";
+import { toEditorContent } from "@ValenceLabs/core/components/RichTextInput/toEditorContent";
 
 let editor: Editor | null = null;
 

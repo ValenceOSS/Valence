@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isHostAllowed } from "./isHostAllowed";
+import { isHostAllowed } from "@ValenceCore/network/isHostAllowed";
 
 describe("whether a host is one of those listed", () => {
   it("lets in a host written out in full, whatever its case", () => {

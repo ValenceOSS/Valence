@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aCatalogueTitle } from "@ValenceClient/testing/aCatalogueTitle";
-import { heroSlidesOf } from "./heroSlidesOf";
+import { heroSlidesOf } from "@ValenceScreens/components/MusicPage/components/MusicHome/heroSlidesOf";
 import type { MusicAlbum } from "@ValenceContracts/schemas/Music";
 
 const anAlbum = (id: string, title: string): MusicAlbum => ({

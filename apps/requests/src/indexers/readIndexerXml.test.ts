@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readIndexerXml } from "./readIndexerXml";
+import { readIndexerXml } from "@ValenceRequests/indexers/readIndexerXml";
 
 describe("readIndexerXml", () => {
   it("reads a document, dropping the namespace from its tags", () => {

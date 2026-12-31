@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { labelOfVersion } from "./labelOfVersion";
+import { labelOfVersion } from "@ValenceServer/library/placement/labelOfVersion";
 
 describe("labelOfVersion", () => {
   it("names a version by what follows the shared name", () => {

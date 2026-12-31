@@ -13,7 +13,7 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { useFullscreen } from "@ValenceScreens/reading/useFullscreen";
-import type { ReaderChromeProps } from "./ReaderChrome.types";
+import type { ReaderChromeProps } from "@ValenceScreens/components/ReaderChrome/ReaderChrome.types";
 import { t } from "@ValenceI18n/t";
 
 const BAR_MOTION =

@@ -1,6 +1,6 @@
 import { render, userEvent } from "@testing-library/react-native";
 import { readBookDocument } from "@ValenceCore/books/readBookDocument";
-import { TheBookText } from "./TheBookText";
+import { TheBookText } from "@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/TheBookText";
 
 const aPart = (html: string, onLink = jest.fn(), onAnchors = jest.fn()) => (
   <TheBookText

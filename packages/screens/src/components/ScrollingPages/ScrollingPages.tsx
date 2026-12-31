@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { VirtualStrip } from "@ValenceScreens/components/ScrollingPages/components/VirtualStrip/VirtualStrip";
 import { usePageWarming } from "@ValenceScreens/reading/usePageWarming";
-import type { ScrollingPagesProps } from "./ScrollingPages.types";
+import type { ScrollingPagesProps } from "@ValenceScreens/components/ScrollingPages/ScrollingPages.types";
 import { t } from "@ValenceI18n/t";
 
 const ACROSS = 1200;

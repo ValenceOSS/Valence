@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { columnsIn } from "./columnsIn";
+import { columnsIn } from "@ValenceLabs/core/components/VirtualGrid/columnsIn";
 
 describe("columnsIn", () => {
   it("fits as many whole cards across as the room allows", () => {

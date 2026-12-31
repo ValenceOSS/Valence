@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AccountAvatarPicker } from "./AccountAvatarPicker";
+import { AccountAvatarPicker } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountAvatarPicker/AccountAvatarPicker";
 import type { Household } from "@ValenceContracts/schemas/Household";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

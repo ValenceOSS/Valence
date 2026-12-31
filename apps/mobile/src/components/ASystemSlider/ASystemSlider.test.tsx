@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ASystemSlider } from "./ASystemSlider";
+import { ASystemSlider } from "@ValenceMobile/components/ASystemSlider/ASystemSlider";
 
 const theSlider = () => {
   const [slider] = theDrawnRoot().queryAll((node) => node.props.step === 1);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dotOf } from "./dotOf";
+import { dotOf } from "@ValenceServer/taste/dotOf";
 
 describe("dotOf", () => {
   it("adds the products of the features both vectors have", () => {

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { AnimeSettingsCard } from "./AnimeSettingsCard";
+import { AnimeSettingsCard } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/AnimeSettingsCard/AnimeSettingsCard";
 import type { AnimeFacts } from "@ValenceContracts/schemas/Anime";
 
 const ANIME: AnimeFacts = {

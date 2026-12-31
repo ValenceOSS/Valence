@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { IconProps } from "./Icon.types";
+import type { IconProps } from "@ValenceMobile/components/Icon/Icon.types";
 
 /**
  * Every glyph on a phone, drawn through one component.

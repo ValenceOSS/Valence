@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sandboxEntryPath } from "./sandboxEntryPath";
+import { sandboxEntryPath } from "@ValenceServer/plugins/sandbox/sandboxEntryPath";
 
 describe("where a plugin sandbox runs from", () => {
   it("names the sandbox entry and only what it needs to read", () => {

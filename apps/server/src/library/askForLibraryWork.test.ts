@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { askForLibraryWork } from "./askForLibraryWork";
+import { askForLibraryWork } from "@ValenceServer/library/askForLibraryWork";
 
 const SHEETS = "library.regenerateTrickplay";
 

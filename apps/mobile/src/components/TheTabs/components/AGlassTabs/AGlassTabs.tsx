@@ -8,7 +8,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
 import { TABS_AT_MOST } from "@ValenceMobile/components/TheTabs/TABS_AT_MOST";
-import type { AGlassTabsProps } from "./AGlassTabs.types";
+import type { AGlassTabsProps } from "@ValenceMobile/components/TheTabs/components/AGlassTabs/AGlassTabs.types";
 
 const EXPANDED_NEAR_THE_TOP = 24;
 

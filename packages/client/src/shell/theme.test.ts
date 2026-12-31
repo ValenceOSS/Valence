@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
-import { chooseTheme, chosenTheme, readTheme, whenThemeChanges } from "./theme";
+import { chooseTheme, chosenTheme, readTheme, whenThemeChanges } from "@ValenceClient/shell/theme";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

@@ -1,5 +1,5 @@
 import { Animated, StyleSheet } from "react-native";
-import type { StretchPillProps } from "./StretchPill.types";
+import type { StretchPillProps } from "@ValenceTv/components/StretchPill/StretchPill.types";
 
 const MIDDLE = 100;
 

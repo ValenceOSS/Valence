@@ -7,7 +7,7 @@ import {
   AutoMatchOutcomeSchema,
 } from "@ValenceContracts/schemas/AudiobookMatch";
 import { RefusalSchema } from "@ValenceContracts/schemas/Refusal";
-import { SOURCE_TROUBLE_RESPONSE } from "./SOURCE_TROUBLE_RESPONSE";
+import { SOURCE_TROUBLE_RESPONSE } from "@ValenceServer/routes/SOURCE_TROUBLE_RESPONSE";
 
 const MatchError = RefusalSchema.openapi("AudiobookMatchError");
 

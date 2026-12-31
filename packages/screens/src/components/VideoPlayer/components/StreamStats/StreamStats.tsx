@@ -15,9 +15,9 @@ import { StatsSeconds } from "@ValenceScreens/components/StatsSeconds/StatsSecon
 import { PlanAxis } from "@ValenceScreens/components/PlanAxis/PlanAxis";
 import { useToneMappingCheck } from "@ValenceScreens/playback/useToneMappingCheck";
 import { describeSize } from "@ValenceScreens/playback/describeSize";
-import { describeToneMappingCheck } from "./describeToneMappingCheck";
-import { StreamTrends } from "./components/StreamTrends/StreamTrends";
-import type { StreamStatsProps } from "./StreamStats.types";
+import { describeToneMappingCheck } from "@ValenceScreens/components/VideoPlayer/components/StreamStats/describeToneMappingCheck";
+import { StreamTrends } from "@ValenceScreens/components/VideoPlayer/components/StreamStats/components/StreamTrends/StreamTrends";
+import type { StreamStatsProps } from "@ValenceScreens/components/VideoPlayer/components/StreamStats/StreamStats.types";
 
 /**
  * Everything Valence knows about what is on screen and how it got there: what the file is, what the

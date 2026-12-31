@@ -9,7 +9,7 @@ import {
   fetchHoldings,
   forgetDownload,
   setHolding,
-} from "./fetchDownloads";
+} from "@ValenceClient/downloads/fetchDownloads";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 
 const PROFILE: DeviceProfile = {

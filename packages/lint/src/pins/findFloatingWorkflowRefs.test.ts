@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { findFloatingWorkflowRefs } from "./findFloatingWorkflowRefs";
+import { findFloatingWorkflowRefs } from "@ValenceLint/pins/findFloatingWorkflowRefs";
 
 const WORKFLOWS = join(import.meta.dirname, "..", "..", "..", "..", ".github", "workflows");
 

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { PasskeyFirst } from "./PasskeyFirst";
+import { PasskeyFirst } from "@ValenceScreens/components/ProfileGate/components/PasskeyFirst/PasskeyFirst";
 
 const drawIt = (overrides: Partial<Parameters<typeof PasskeyFirst>[0]> = {}) => {
   const onPasskey = vi.fn();

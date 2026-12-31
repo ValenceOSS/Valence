@@ -6,7 +6,7 @@ import { UsernameSchema } from "@ValenceContracts/schemas/SetupLink";
 import { MAXIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MAXIMUM_USERNAME_LENGTH";
 import { MINIMUM_USERNAME_LENGTH } from "@ValenceContracts/constants/MINIMUM_USERNAME_LENGTH";
 import { t } from "@ValenceI18n/t";
-import type { UsernameFieldProps } from "./UsernameField.types";
+import type { UsernameFieldProps } from "@ValenceScreens/components/UsernameField/UsernameField.types";
 
 type Checked = { username: string; isAvailable: boolean | null };
 

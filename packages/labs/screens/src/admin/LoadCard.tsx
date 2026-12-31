@@ -5,7 +5,7 @@ import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
 import { CardSparkline } from "@ValenceLabs/graphs/components/CardSparkline/CardSparkline";
 import type { AdminScreenProps } from "@ValenceLabs/screens/admin/AdminScreen.types";
-import "./admin.css";
+import "@ValenceLabs/screens/admin/admin.css";
 
 const LoadCard = ({ load }: Pick<AdminScreenProps, "load">) => {
   const [range, setRange] = useState<string | null>("week");

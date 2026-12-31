@@ -3,8 +3,8 @@ import {
   decideViewing,
   SAME_VIEWING_MILLISECONDS,
   WORTH_REMEMBERING_SECONDS,
-} from "./decideViewing";
-import type { OpenViewing } from "./decideViewing";
+} from "@ValenceServer/history/decideViewing";
+import type { OpenViewing } from "@ValenceServer/history/decideViewing";
 
 const at = (millisecondsFromStart = 0) => new Date(1_700_000_000_000 + millisecondsFromStart);
 

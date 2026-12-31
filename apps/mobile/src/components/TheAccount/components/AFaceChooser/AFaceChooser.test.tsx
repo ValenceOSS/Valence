@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { saveProfile } from "@ValenceClient/profiles/fetchProfiles";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
-import { AFaceChooser } from "./AFaceChooser";
+import { AFaceChooser } from "@ValenceMobile/components/TheAccount/components/AFaceChooser/AFaceChooser";
 
 jest.mock("@ValenceClient/profiles/fetchProfiles", () => ({
   ...jest.requireActual<object>("@ValenceClient/profiles/fetchProfiles"),

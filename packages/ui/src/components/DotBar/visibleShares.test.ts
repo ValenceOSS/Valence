@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { visibleShares } from "./visibleShares";
+import { visibleShares } from "@ValenceUI/visibleShares";
 
 describe("visibleShares", () => {
   it("leaves parts alone where every one is wide enough to see", () => {

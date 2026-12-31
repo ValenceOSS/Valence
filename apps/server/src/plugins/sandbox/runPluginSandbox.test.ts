@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { runPluginSandbox } from "./runPluginSandbox";
-import { FromSandboxSchema } from "./SandboxProtocol";
-import type { FromSandbox, ToSandbox } from "./SandboxProtocol";
+import { runPluginSandbox } from "@ValenceServer/plugins/sandbox/runPluginSandbox";
+import { FromSandboxSchema } from "@ValenceServer/plugins/sandbox/SandboxProtocol";
+import type { FromSandbox, ToSandbox } from "@ValenceServer/plugins/sandbox/SandboxProtocol";
 
 type Harness = {
   tell: (message: ToSandbox) => void;

@@ -3,8 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
-import { Form } from "./Form";
-import type { StandardSchema } from "./StandardSchema";
+import { Form } from "@ValenceLabs/core/components/Form/Form";
+import type { StandardSchema } from "@ValenceLabs/core/components/Form/StandardSchema";
 
 const named: StandardSchema<
   Parameters<NonNullable<Parameters<typeof Form>[0]["onFormSubmit"]>>[0]

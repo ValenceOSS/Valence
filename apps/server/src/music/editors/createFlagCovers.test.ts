@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
-import { createFlagCovers } from "./createFlagCovers";
+import { createFlagCovers } from "@ValenceServer/music/editors/createFlagCovers";
 
 const aFlag = async () =>
   new Uint8Array(

@@ -1,7 +1,7 @@
 import { FormattedBytes } from "@ValenceScreens/components/FormattedBytes/FormattedBytes";
 import { FormattedNumber } from "@ValenceLabs/core/components/FormattedNumber/FormattedNumber";
 import { sizeOfBytes } from "@ValenceCore/functions/sizeOfBytes";
-import type { Stat } from "./StatStrip.types";
+import type { Stat } from "@ValenceScreens/components/AdminArea/components/StatStrip/StatStrip.types";
 
 /**
  * A network figure for the stat strip: what is coming in, told large with its unit beside it, and

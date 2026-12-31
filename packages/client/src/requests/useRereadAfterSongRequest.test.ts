@@ -4,7 +4,7 @@ import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
-import { useRereadAfterSongRequest } from "./useRereadAfterSongRequest";
+import { useRereadAfterSongRequest } from "@ValenceClient/requests/useRereadAfterSongRequest";
 import type { ReactNode } from "react";
 
 describe("useRereadAfterSongRequest", () => {

@@ -17,7 +17,7 @@ import { PLUGIN_ICONS } from "@ValenceScreens/components/PluginSurface/PLUGIN_IC
 import { PluginMedia } from "@ValenceScreens/components/PluginSurface/components/PluginMedia/PluginMedia";
 import { PluginBlockList } from "@ValenceScreens/components/PluginSurface/components/PluginBlockList/PluginBlockList";
 import { PluginRow } from "@ValenceScreens/components/PluginSurface/components/PluginRow/PluginRow";
-import type { PluginBlockProps } from "./PluginBlock.types";
+import type { PluginBlockProps } from "@ValenceScreens/components/PluginSurface/components/PluginBlock/PluginBlock.types";
 import { t } from "@ValenceI18n/t";
 
 const TEXT_TONES = {

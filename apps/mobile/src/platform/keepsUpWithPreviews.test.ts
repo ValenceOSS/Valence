@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import { keepsUpWithPreviews } from "./keepsUpWithPreviews";
+import { keepsUpWithPreviews } from "@ValenceMobile/platform/keepsUpWithPreviews";
 
 const mockDevice: { totalMemory: number | null } = { totalMemory: null };
 

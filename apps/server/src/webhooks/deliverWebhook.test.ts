@@ -1,12 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
-import { VALENCE_BRAND } from "./VALENCE_BRAND";
+import { VALENCE_BRAND } from "@ValenceServer/webhooks/VALENCE_BRAND";
 import { WEBHOOK_PAYLOAD_VERSION } from "@ValenceContracts/schemas/Webhook";
-import { deliverWebhook } from "./deliverWebhook";
-import { createPinnedWebhookFetcher } from "./createPinnedWebhookFetcher";
+import { deliverWebhook } from "@ValenceServer/webhooks/deliverWebhook";
+import { createPinnedWebhookFetcher } from "@ValenceServer/webhooks/createPinnedWebhookFetcher";
 import { t } from "@ValenceI18n/t";
-import { signWebhookPayload, WEBHOOK_SIGNATURE_HEADER } from "./signWebhookPayload";
+import {
+  signWebhookPayload,
+  WEBHOOK_SIGNATURE_HEADER,
+} from "@ValenceServer/webhooks/signWebhookPayload";
 import type { WebhookPayload } from "@ValenceContracts/schemas/Webhook";
-import type { WebhookDestination, WebhookFetcher } from "./deliverWebhook";
+import type { WebhookDestination, WebhookFetcher } from "@ValenceServer/webhooks/deliverWebhook";
 import type { Mock } from "vitest";
 
 const aPayload: WebhookPayload = {

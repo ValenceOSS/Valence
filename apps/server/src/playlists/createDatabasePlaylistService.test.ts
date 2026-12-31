@@ -9,7 +9,7 @@ import { createDatabaseMusicService } from "@ValenceServer/music/createDatabaseM
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
-import { createDatabasePlaylistService } from "./createDatabasePlaylistService";
+import { createDatabasePlaylistService } from "@ValenceServer/playlists/createDatabasePlaylistService";
 
 const STARTING_POSTGRES_MS = 60_000;
 

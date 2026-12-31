@@ -1,4 +1,4 @@
-import type { InfoNoteProps } from "./InfoNote.types";
+import type { InfoNoteProps } from "@ValenceUI/InfoNote.types";
 
 /**
  * A sentence in an information card that qualifies what the rows above it say, set off by a rule

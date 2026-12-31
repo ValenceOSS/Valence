@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { runPreTranscodingNow } from "./runPreTranscodingNow";
+import { runPreTranscodingNow } from "@ValenceClient/admin/runPreTranscodingNow";
 
 afterEach(() => {
   vi.unstubAllGlobals();

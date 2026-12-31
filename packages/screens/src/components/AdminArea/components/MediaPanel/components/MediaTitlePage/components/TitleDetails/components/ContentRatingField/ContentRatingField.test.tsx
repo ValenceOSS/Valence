@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ContentRatingField } from "./ContentRatingField";
+import { ContentRatingField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/components/ContentRatingField/ContentRatingField";
 
 describe("ContentRatingField", () => {
   it("picks the server’s own country’s rating from those it knows, with the age each is for", async () => {

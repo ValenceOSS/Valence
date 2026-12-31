@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { anActiveSession } from "@ValenceScreens/testing/anActiveSession";
 import { aSessionPlayback } from "@ValenceScreens/testing/aSessionPlayback";
-import { SessionArtwork } from "./SessionArtwork";
+import { SessionArtwork } from "@ValenceScreens/components/AdminArea/components/SessionCard/components/SessionArtwork/SessionArtwork";
 
 describe("SessionArtwork", () => {
   it("draws a film over its backdrop, named by its title logo", () => {

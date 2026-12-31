@@ -13,7 +13,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { thePhonesAudiobookPlayer } from "@ValenceMobile/books/thePhonesAudiobookPlayer";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AKeptListeningRowProps } from "./AKeptListeningRow.types";
+import type { AKeptListeningRowProps } from "@ValenceMobile/components/TheDownloads/components/AKeptListeningRow/AKeptListeningRow.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

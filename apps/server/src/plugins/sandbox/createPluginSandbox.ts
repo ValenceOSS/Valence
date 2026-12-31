@@ -6,9 +6,13 @@ import type { Message } from "@ValenceI18n/MessageSchema";
 import { t } from "@ValenceI18n/t";
 import { fork } from "node:child_process";
 import type { ChildProcess } from "node:child_process";
-import { FromSandboxSchema } from "./SandboxProtocol";
-import { sandboxEntryPath } from "./sandboxEntryPath";
-import type { FromSandbox, SandboxHandler, ToSandbox } from "./SandboxProtocol";
+import { FromSandboxSchema } from "@ValenceServer/plugins/sandbox/SandboxProtocol";
+import { sandboxEntryPath } from "@ValenceServer/plugins/sandbox/sandboxEntryPath";
+import type {
+  FromSandbox,
+  SandboxHandler,
+  ToSandbox,
+} from "@ValenceServer/plugins/sandbox/SandboxProtocol";
 
 type SandboxLimits = {
   memoryBytes: number;

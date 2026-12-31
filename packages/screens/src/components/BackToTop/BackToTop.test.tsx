@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BackToTop } from "./BackToTop";
+import { BackToTop } from "@ValenceScreens/components/BackToTop/BackToTop";
 
 /**
  * jsdom lays nothing out, so every element reports a top of zero and nothing has ever gone past the

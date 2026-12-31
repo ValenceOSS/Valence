@@ -4,10 +4,10 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { t } from "@ValenceI18n/t";
-import { APinKey } from "./components/APinKey/APinKey";
-import { PIN_KEY_SIDE } from "./components/APinKey/PIN_KEY_SIDE";
+import { APinKey } from "@ValenceMobile/components/APinEntry/components/APinPad/components/APinKey/APinKey";
+import { PIN_KEY_SIDE } from "@ValenceMobile/components/APinEntry/components/APinPad/components/APinKey/PIN_KEY_SIDE";
 import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
-import type { APinPadProps } from "./APinPad.types";
+import type { APinPadProps } from "@ValenceMobile/components/APinEntry/components/APinPad/APinPad.types";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
 
 const SHORT_KEY_SIDE = 56;

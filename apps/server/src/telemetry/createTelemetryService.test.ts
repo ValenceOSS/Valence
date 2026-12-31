@@ -3,9 +3,9 @@ import { ServerSettingsSchema } from "@ValenceServer/settings/ServerSettings";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
 import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport";
 import { TranscodeDeviceSchema } from "@ValenceContracts/schemas/TranscodeDevice";
-import { createTelemetryService } from "./createTelemetryService";
-import { createPlaybackTally } from "./createPlaybackTally";
-import type { sendTelemetryReport } from "./sendTelemetryReport";
+import { createTelemetryService } from "@ValenceServer/telemetry/createTelemetryService";
+import { createPlaybackTally } from "@ValenceServer/telemetry/createPlaybackTally";
+import type { sendTelemetryReport } from "@ValenceServer/telemetry/sendTelemetryReport";
 
 const ID = "7c1f6a2e-4b1d-4c39-9a57-0e2f5b8d9c41";
 

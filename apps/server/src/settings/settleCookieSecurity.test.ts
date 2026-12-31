@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { settleCookieSecurity } from "./settleCookieSecurity";
+import { settleCookieSecurity } from "@ValenceServer/settings/settleCookieSecurity";
 
 /**
  * Makes a settings store holding one cookie setting, which records what is written to it.

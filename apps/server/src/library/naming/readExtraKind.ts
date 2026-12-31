@@ -1,4 +1,4 @@
-import { EXTRA_FOLDERS } from "./EXTRA_FOLDERS";
+import { EXTRA_FOLDERS } from "@ValenceServer/library/naming/EXTRA_FOLDERS";
 import type { ExtraKind } from "@ValenceContracts/schemas/Library";
 
 const BY_NAME = new Map<string, ExtraKind>([

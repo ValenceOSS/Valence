@@ -5,7 +5,7 @@ import { choosePluginTheme } from "@ValenceClient/plugins/pluginThemeChoice";
 import { chooseMotion } from "@ValenceClient/shell/motion";
 import { chooseTheme } from "@ValenceClient/shell/theme";
 import { writePlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
-import { readDeviceChoices } from "./readDeviceChoices";
+import { readDeviceChoices } from "@ValenceScreens/profiles/readDeviceChoices";
 
 afterEach(() => {
   window.localStorage.clear();

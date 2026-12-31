@@ -1,4 +1,4 @@
-import { NEW_WORDS } from "./NEW_WORDS";
+import { NEW_WORDS } from "@ValenceClient/language/NEW_WORDS";
 
 /**
  * Tells whatever draws the app that it is speaking new words, so it can draw itself again in them.

@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useSettlingColour } from "./useSettlingColour";
+import { useSettlingColour } from "@ValenceScreens/profiles/useSettlingColour";
 
 const AMBER = "#e8a33a";
 

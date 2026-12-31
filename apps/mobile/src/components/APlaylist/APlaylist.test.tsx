@@ -5,7 +5,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchPlaylist } from "@ValenceClient/music/fetchPlaylists";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { aPlaylist } from "@ValenceMobile/testing/aPlaylist";
-import { APlaylist } from "./APlaylist";
+import { APlaylist } from "@ValenceMobile/components/APlaylist/APlaylist";
 
 jest.mock("@ValenceClient/music/fetchPlaylists");
 

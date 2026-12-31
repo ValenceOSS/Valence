@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lightsOfAFrame } from "./lightsOfAFrame";
+import { lightsOfAFrame } from "@ValenceScreens/playback/lightsOfAFrame";
 
 const frame = (colours: [number, number, number][]): Uint8ClampedArray => {
   const pixels = new Uint8ClampedArray(colours.length * 4);

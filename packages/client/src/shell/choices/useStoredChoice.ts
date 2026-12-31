@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
-import { chosenOf } from "./chosenOf";
-import { whenChosen } from "./whenChosen";
-import type { StoredChoice } from "./StoredChoice";
+import { chosenOf } from "@ValenceClient/shell/choices/chosenOf";
+import { whenChosen } from "@ValenceClient/shell/choices/whenChosen";
+import type { StoredChoice } from "@ValenceClient/shell/choices/StoredChoice";
 
 /**
  * What this device has chosen for one of its choices, drawn again whenever it is answered anew.

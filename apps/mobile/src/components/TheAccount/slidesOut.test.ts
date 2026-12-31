@@ -1,5 +1,5 @@
 import type { ExitAnimationsValues } from "react-native-reanimated";
-import { slidesOut } from "./slidesOut";
+import { slidesOut } from "@ValenceMobile/components/TheAccount/slidesOut";
 
 const LEAVING: ExitAnimationsValues = {
   currentOriginX: 0,

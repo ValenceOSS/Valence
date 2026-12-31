@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { PluginNoticeProps } from "./PluginNotice.types";
+import type { PluginNoticeProps } from "@ValenceTv/components/PluginSurface/components/PluginNotice/PluginNotice.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const styles = StyleSheet.create({

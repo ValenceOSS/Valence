@@ -1,7 +1,7 @@
 import { requireOptionalNativeModule } from "expo";
 import { forgetThisPhone } from "@ValenceClient/notifications/forgetThisPhone";
-import { thisPhonesPushAddress } from "./thisPhonesPushAddress";
-import type { NativeNotificationService } from "./NativeNotificationService.types";
+import { thisPhonesPushAddress } from "@ValenceMobile/push/thisPhonesPushAddress";
+import type { NativeNotificationService } from "@ValenceMobile/push/NativeNotificationService.types";
 
 /**
  * Stops this phone being woken: the server forgets it, and the notification service extension

@@ -2,7 +2,7 @@ import { Check, Minus } from "@keyline-icons/react-native";
 import { StyleSheet, View } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { APickProps } from "./APick.types";
+import type { APickProps } from "@ValenceMobile/components/AShow/components/AChoiceOfEpisodes/components/APick/APick.types";
 
 const styles = StyleSheet.create({
   mark: {

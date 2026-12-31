@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { someRecentlyPlayed } from "@ValenceScreens/testing/someRecentlyPlayed";
-import { recentlyPlayedEntryOf } from "./recentlyPlayedEntryOf";
+import { recentlyPlayedEntryOf } from "@ValenceScreens/music/recentlyPlayedEntryOf";
 
 describe("recentlyPlayedEntryOf", () => {
   it("names each place, says what it is, and opens it where it lives", () => {

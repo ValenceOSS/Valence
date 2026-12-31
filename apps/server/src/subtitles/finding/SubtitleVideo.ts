@@ -1,4 +1,4 @@
-import type { ReleaseParts } from "./ReleaseParts";
+import type { ReleaseParts } from "@ValenceServer/subtitles/finding/ReleaseParts";
 
 type SubtitleVideo = {
   kind: "movie" | "episode";

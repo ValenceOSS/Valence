@@ -1,6 +1,6 @@
 import { cn } from "@ValenceUI/cn";
 import { FormattedNumber } from "@ValenceUI/FormattedNumber";
-import type { SidebarCountProps } from "./SidebarCount.types";
+import type { SidebarCountProps } from "@ValenceUI/SidebarCount.types";
 
 const MOST_SHOWN = 99;
 

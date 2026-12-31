@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { useDiscordSamples } from "./useDiscordSamples";
+import { useDiscordSamples } from "@ValenceScreens/components/DiscordSettings/components/DiscordPreview/useDiscordSamples";
 import type { ReactNode } from "react";
 
 const fetchLibraries = vi.hoisted(() => vi.fn());

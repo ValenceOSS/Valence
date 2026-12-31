@@ -3,7 +3,7 @@ import type { AudiobookCatalogue } from "@ValenceServer/books/matching/Audiobook
 import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";
 import type { BookMatchSubject } from "@ValenceServer/books/matching/BookMatchSubject";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import { findOnlineChapters } from "./findOnlineChapters";
+import { findOnlineChapters } from "@ValenceServer/chapters/findOnlineChapters";
 
 const FOUND: AudiobookFound = {
   source: "audible",

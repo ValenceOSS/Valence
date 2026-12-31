@@ -4,7 +4,7 @@ import { MediaTile } from "@ValenceLabs/core/components/MediaTile/MediaTile";
 import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
 import { describeAirDate } from "@ValenceCore/functions/describeAirDate";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
-import type { ComingUpProps } from "./ComingUp.types";
+import type { ComingUpProps } from "@ValenceScreens/components/ComingUp/ComingUp.types";
 import { t } from "@ValenceI18n/t";
 
 /**

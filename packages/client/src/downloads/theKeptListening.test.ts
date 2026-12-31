@@ -4,7 +4,10 @@ import { aFakeListeningFiles } from "@ValenceClient/testing/aFakeListeningFiles"
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aKeptListening } from "@ValenceClient/testing/aKeptListening";
 import { aTrack } from "@ValenceClient/testing/aTrack";
-import { forgetTheKeptListening, theKeptListening } from "./theKeptListening";
+import {
+  forgetTheKeptListening,
+  theKeptListening,
+} from "@ValenceClient/downloads/theKeptListening";
 
 afterEach(() => {
   forgetTheKeptListening();

@@ -5,7 +5,7 @@ import { AMusicArt } from "@ValenceMobile/components/AMusicArt/AMusicArt";
 import { ACornerWord } from "@ValenceMobile/components/ACornerWord/ACornerWord";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AMusicTileProps } from "./AMusicTile.types";
+import type { AMusicTileProps } from "@ValenceMobile/components/AMusicTile/AMusicTile.types";
 
 const SIDE = 148;
 

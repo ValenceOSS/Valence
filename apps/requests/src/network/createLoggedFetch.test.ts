@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createFailureLog } from "./createFailureLog";
-import { createLoggedFetch } from "./createLoggedFetch";
+import { createFailureLog } from "@ValenceRequests/network/createFailureLog";
+import { createLoggedFetch } from "@ValenceRequests/network/createLoggedFetch";
 
 /**
  * A failure log that keeps its lines.

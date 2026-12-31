@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { Film, Tag } from "@keyline-icons/react";
 import { describe, expect, it, vi } from "vitest";
 import { InputGroup } from "@ValenceLabs/core/components/InputGroup/InputGroup";
-import { Combobox } from "./Combobox";
+import { Combobox } from "@ValenceLabs/core/components/Combobox/Combobox";
 
 const options = [
   { value: "drama", label: "Drama" },

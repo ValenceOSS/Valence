@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBlends } from "./buildBlends";
+import { buildBlends } from "@ValenceServer/music/mixes/buildBlends";
 import type { CatalogueSong } from "@ValenceServer/music/MusicService";
 
 const aSong = (at: number): CatalogueSong => ({

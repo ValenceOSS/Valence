@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readDiscoverSearch } from "./readDiscoverSearch";
+import { readDiscoverSearch } from "@ValenceScreens/requests/readDiscoverSearch";
 
 describe("readDiscoverSearch", () => {
   it("reads the words Discover is searching for, colons and all", () => {

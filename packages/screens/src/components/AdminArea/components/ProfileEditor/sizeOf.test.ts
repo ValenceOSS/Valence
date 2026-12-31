@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sizeOf } from "./sizeOf";
+import { sizeOf } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/sizeOf";
 
 describe("sizeOf", () => {
   it("reads a size, trimmed", () => {

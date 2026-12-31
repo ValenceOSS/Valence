@@ -1,4 +1,4 @@
-import type { ShareService } from "./ShareService";
+import type { ShareService } from "@ValenceServer/sharing/ShareService";
 
 type GuestAtTheDoor = {
   shareId: string;

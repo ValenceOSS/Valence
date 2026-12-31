@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BrandLogo } from "./BrandLogo";
+import { BrandLogo } from "@ValenceScreens/components/BrandLogo/BrandLogo";
 
 describe("BrandLogo", () => {
   it("draws the logo an administrator gave the server", () => {

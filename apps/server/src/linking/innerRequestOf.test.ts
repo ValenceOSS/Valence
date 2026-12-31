@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { innerRequestOf } from "./innerRequestOf";
+import { innerRequestOf } from "@ValenceServer/linking/innerRequestOf";
 
 describe("innerRequestOf", () => {
   it("says how long a body is, so it is never rebuilt to be measured", async () => {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceClient/testing/aRequestItem";
-import { mayBeInTheLibrary } from "./mayBeInTheLibrary";
+import { mayBeInTheLibrary } from "@ValenceClient/requests/mayBeInTheLibrary";
 
 describe("mayBeInTheLibrary", () => {
   it("says no while nothing of it has arrived", () => {

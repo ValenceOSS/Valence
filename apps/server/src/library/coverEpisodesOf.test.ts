@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { library, mediaItem, series } from "#dialect/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { coverEpisodesOf } from "./coverEpisodesOf";
+import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
 
 const STARTING_POSTGRES_MS = 60_000;
 

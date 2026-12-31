@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchJobStats } from "./fetchJobStats";
+import { fetchJobStats } from "@ValenceClient/admin/fetchJobStats";
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -25,10 +25,10 @@ import { saveKlipyKey } from "@ValenceClient/admin/saveKlipyKey";
 import { ServiceKeyRow } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/ServiceKeyRow/ServiceKeyRow";
 import { MusicBrainzServerRows } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/MusicBrainzServerRows/MusicBrainzServerRows";
 import { MUSICBRAINZ_SERVER_DEFAULTS } from "@ValenceContracts/schemas/MusicBrainzServer";
-import { TelemetryPreviewDialog } from "./components/TelemetryPreviewDialog/TelemetryPreviewDialog";
+import { TelemetryPreviewDialog } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/OnlineServicesCard/components/TelemetryPreviewDialog/TelemetryPreviewDialog";
 import { t } from "@ValenceI18n/t";
 import type { ReactNode } from "react";
-import type { OnlineServicesCardProps } from "./OnlineServicesCard.types";
+import type { OnlineServicesCardProps } from "@ValenceScreens/components/AdminArea/components/SettingsPanel/components/OnlineServicesCard/OnlineServicesCard.types";
 
 const OMDB_FREE_KEY = "https://www.omdbapi.com/apikey.aspx";
 

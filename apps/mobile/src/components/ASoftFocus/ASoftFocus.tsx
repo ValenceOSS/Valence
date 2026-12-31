@@ -1,5 +1,5 @@
 import { requireNativeView } from "expo";
-import type { ASoftFocusProps } from "./ASoftFocus.types";
+import type { ASoftFocusProps } from "@ValenceMobile/components/ASoftFocus/ASoftFocus.types";
 
 const TheFocus = requireNativeView<ASoftFocusProps>("ValenceSoftFocus");
 

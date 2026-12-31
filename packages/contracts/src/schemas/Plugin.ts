@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import { PermissionSchema as PluginPermissionSchema } from "@ValenceSDK/manifest/PermissionSchema";
-import { PluginNodeSchema } from "./Permission";
-import { ReleaseProtocolSchema } from "./Indexer";
+import { PluginNodeSchema } from "@ValenceContracts/schemas/Permission";
+import { ReleaseProtocolSchema } from "@ValenceContracts/schemas/Indexer";
 import { IconNameSchema } from "@ValenceSDK/surface/IconNameSchema";
 import { PluginThemeSchema } from "@ValenceSDK/theme/PluginThemeSchema";
 import { SurfaceSchema } from "@ValenceSDK/surface/SurfaceSchema";
-import { MediaSummarySchema } from "./Library";
+import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
 
 const PluginTrustSchema = z.enum(["official", "trusted", "unsigned"]);
 

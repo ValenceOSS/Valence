@@ -45,7 +45,7 @@ import {
   extensionFor,
   whatIsWrongWithThePicture,
 } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import { subjectKeyOf } from "./subjectKeyOf";
+import { subjectKeyOf } from "@ValenceServer/collections/subjectKeyOf";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type {
   Collection,
@@ -57,7 +57,7 @@ import type { TitleRules } from "@ValenceContracts/schemas/SmartRules";
 import type { SmartTitle } from "@ValenceServer/smart/titlesMatching";
 import type { LibraryService } from "@ValenceServer/library/LibraryService";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
-import type { CollectionService } from "./CollectionService";
+import type { CollectionService } from "@ValenceServer/collections/CollectionService";
 
 const COVER_TILES = 4;
 

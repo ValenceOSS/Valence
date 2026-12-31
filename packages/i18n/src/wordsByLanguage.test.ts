@@ -1,8 +1,8 @@
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { LOCALES } from "./LOCALES";
-import { wordsByLanguage } from "./wordsByLanguage";
-import type { Words } from "./Words";
+import { LOCALES } from "@ValenceI18n/LOCALES";
+import { wordsByLanguage } from "@ValenceI18n/wordsByLanguage";
+import type { Words } from "@ValenceI18n/Words";
 
 /**
  * A stand-in for the dev server's client environment, recording what it is told.

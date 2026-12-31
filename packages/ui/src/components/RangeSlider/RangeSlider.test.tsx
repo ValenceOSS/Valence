@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RangeSlider } from "./RangeSlider";
+import { RangeSlider } from "@ValenceUI/RangeSlider";
 
 describe("RangeSlider", () => {
   it("names each handle, and says where they are as one moves", async () => {

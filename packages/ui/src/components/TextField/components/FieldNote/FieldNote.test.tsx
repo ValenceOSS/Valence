@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FieldNote } from "./FieldNote";
+import { FieldNote } from "@ValenceUI/FieldNote";
 
 let resized: (() => void) | null = null;
 let disconnected = false;

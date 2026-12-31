@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { useBrowserPlayer } from "./useBrowserPlayer";
+import { useBrowserPlayer } from "@ValenceScreens/playback/useBrowserPlayer";
 
 const asked = vi.hoisted(() => ({ readBrowserPlayer: vi.fn() }));
 

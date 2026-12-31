@@ -1,4 +1,4 @@
-import type { TelemetryService } from "./TelemetryService";
+import type { TelemetryService } from "@ValenceServer/telemetry/TelemetryService";
 
 const NO_TELEMETRY: TelemetryService = {
   isHeldOffByEnvironment: false,

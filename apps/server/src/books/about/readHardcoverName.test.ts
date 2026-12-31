@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readHardcoverName } from "./readHardcoverName";
+import { readHardcoverName } from "@ValenceServer/books/about/readHardcoverName";
 
 describe("readHardcoverName", () => {
   it("names a book by its title and the author who wrote it, not its narrator", async () => {

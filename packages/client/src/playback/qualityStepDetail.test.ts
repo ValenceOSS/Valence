@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { qualityStepDetail } from "./qualityStepDetail";
+import { qualityStepDetail } from "@ValenceClient/playback/qualityStepDetail";
 
 describe("qualityStepDetail", () => {
   it("says what a step would cost", () => {

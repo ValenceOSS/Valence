@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ChosenDownloadsBar } from "./ChosenDownloadsBar";
+import { ChosenDownloadsBar } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ChosenDownloadsBar/ChosenDownloadsBar";
 import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
-import type { ChosenDownloadsBarProps } from "./ChosenDownloadsBar.types";
+import type { ChosenDownloadsBarProps } from "@ValenceScreens/components/AdminArea/components/DownloadsPanel/components/ChosenDownloadsBar/ChosenDownloadsBar.types";
 
 const aDownload = (id: string, state: QueuedDownload["state"]): QueuedDownload => ({
   id,

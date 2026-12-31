@@ -4,7 +4,7 @@ import {
   VIDEO_QUALITIES,
   QualityProfileChangeSchema,
   QualityProfileDraftSchema,
-} from "./QualityProfile";
+} from "@ValenceContracts/schemas/QualityProfile";
 
 describe("QualityProfileDraftSchema", () => {
   it("fills in a sensible profile from a name and a kind", () => {

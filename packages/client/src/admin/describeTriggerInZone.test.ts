@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTriggerInZone } from "./describeTriggerInZone";
+import { describeTriggerInZone } from "@ValenceClient/admin/describeTriggerInZone";
 
 const SUMMER = new Date("2026-08-17T12:00:00Z");
 

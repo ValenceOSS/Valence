@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { holdsSearch } from "./holdsSearch";
+import { holdsSearch } from "@ValenceCore/functions/holdsSearch";
 
 describe("holdsSearch", () => {
   it("finds a name whatever its case, accents and punctuation", () => {

@@ -9,7 +9,7 @@ import { QUALITY_NAMES } from "@ValenceScreens/components/AdminArea/QUALITY_NAME
 import { videoQualityIdOf } from "@ValenceContracts/functions/videoQualityIdOf";
 import { SizeField } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/SizeField/SizeField";
 import type { QualitySize } from "@ValenceContracts/schemas/QualityProfile";
-import type { QualitySizesProps } from "./QualitySizes.types";
+import type { QualitySizesProps } from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/QualitySizes/QualitySizes.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -187,7 +187,7 @@ import {
 } from "drizzle-orm";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
-import { createApp } from "./App";
+import { createApp } from "@ValenceServer/App";
 import { announceOnTheNetwork } from "@ValenceServer/discovery/announceOnTheNetwork";
 import { stopAnnouncingOnExit } from "@ValenceServer/discovery/stopAnnouncingOnExit";
 import { createRealtimeRegistry } from "@ValenceServer/realtime/createRealtimeRegistry";

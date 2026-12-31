@@ -1,4 +1,4 @@
-import { art } from "./art";
+import { art } from "@ValenceLabsSite/pages/media/art";
 import type { Film } from "@ValenceLabs/screens/media/Film.types";
 
 const FILMS: readonly Film[] = [

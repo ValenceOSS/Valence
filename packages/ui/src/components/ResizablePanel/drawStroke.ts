@@ -1,4 +1,4 @@
-import type { StrokeShape } from "./StrokeShape";
+import type { StrokeShape } from "@ValenceUI/StrokeShape";
 
 type StrokePen = Pick<
   CanvasRenderingContext2D,

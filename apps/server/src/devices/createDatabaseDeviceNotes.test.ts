@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { session, user } from "#dialect/Schema";
 import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
-import { createDatabaseDeviceNotes } from "./createDatabaseDeviceNotes";
+import { createDatabaseDeviceNotes } from "@ValenceServer/devices/createDatabaseDeviceNotes";
 
 const STARTING_POSTGRES_MS = 60_000;
 

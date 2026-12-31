@@ -1,9 +1,9 @@
 import { z } from "zod";
 import type { Ask } from "@ValenceServer/sources/reportingTrouble";
 import type { FoundSubtitle } from "@ValenceContracts/schemas/SubtitleFinding";
-import type { SubtitleLookup } from "./SubtitleLookup";
-import { OPEN_SUBTITLES_AGENT } from "./OPEN_SUBTITLES_AGENT";
-import { OPEN_SUBTITLES_API } from "./OPEN_SUBTITLES_API";
+import type { SubtitleLookup } from "@ValenceServer/subtitles/finding/SubtitleLookup";
+import { OPEN_SUBTITLES_AGENT } from "@ValenceServer/subtitles/finding/OPEN_SUBTITLES_AGENT";
+import { OPEN_SUBTITLES_API } from "@ValenceServer/subtitles/finding/OPEN_SUBTITLES_API";
 
 const SearchSchema = z.object({
   data: z

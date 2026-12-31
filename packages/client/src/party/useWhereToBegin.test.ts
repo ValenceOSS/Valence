@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useWhereToBegin } from "./useWhereToBegin";
-import type { Arriving } from "./useWhereToBegin";
+import { useWhereToBegin } from "@ValenceClient/party/useWhereToBegin";
+import type { Arriving } from "@ValenceClient/party/useWhereToBegin";
 import { aWatchParty } from "@ValenceClient/testing/aWatchParty";
 import { aWatchPartyState } from "@ValenceClient/testing/aWatchPartyState";
 import { WAIT_FOR_THE_ROOM_MS } from "@ValenceClient/party/whereToBegin";

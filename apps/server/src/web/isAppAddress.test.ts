@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAppAddress } from "./isAppAddress";
+import { isAppAddress } from "@ValenceServer/web/isAppAddress";
 
 describe("isAppAddress", () => {
   it("gives the application the address it was opened at", () => {

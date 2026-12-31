@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinUserDataOf } from "./jellyfinUserDataOf";
+import { jellyfinUserDataOf } from "@ValenceServer/jellyfin/jellyfinUserDataOf";
 
 const ID = "0f8fad5b-d9cb-469f-a165-70867728950e";
 

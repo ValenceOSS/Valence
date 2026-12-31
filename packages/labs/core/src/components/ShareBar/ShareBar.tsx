@@ -2,7 +2,7 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { useState, type ReactNode } from "react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import type { Glyph } from "@ValenceLabs/core/components/Glyph/Glyph";
-import type { ShareBarProps } from "./ShareBar.types";
+import type { ShareBarProps } from "@ValenceLabs/core/components/ShareBar/ShareBar.types";
 
 const PERCENT = new Intl.NumberFormat(undefined, {
   style: "percent",

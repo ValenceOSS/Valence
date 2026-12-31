@@ -2,7 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { CollectionDialog } from "./CollectionDialog";
+import { CollectionDialog } from "@ValenceScreens/components/CollectionDialog/CollectionDialog";
 import type { CollectionEntry } from "@ValenceContracts/schemas/Collection";
 
 const held = vi.hoisted(() => ({ mayEdit: false }));

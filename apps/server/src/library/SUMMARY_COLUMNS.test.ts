@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaArtworkChoice, mediaItem } from "#dialect/Schema";
-import { SUMMARY_COLUMNS } from "./SUMMARY_COLUMNS";
+import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
 
 const STARTING_POSTGRES_MS = 60_000;
 

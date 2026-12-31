@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { colourOf } from "./colourOf";
+import { colourOf } from "@ValenceTranscoder/library/colourOf";
 
 describe("colourOf", () => {
   it("gives different names different colours", () => {

@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { AnAgeRating } from "./AnAgeRating";
+import { AnAgeRating } from "@ValenceMobile/components/TheBadges/components/AnAgeRating/AnAgeRating";
 
 describe("AnAgeRating", () => {
   it("shows the board’s own mark, and says what it is", async () => {

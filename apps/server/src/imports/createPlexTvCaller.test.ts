@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import { createPlexTvCaller } from "./createPlexTvCaller";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import { createPlexTvCaller } from "@ValenceServer/imports/createPlexTvCaller";
 
 describe("createPlexTvCaller", () => {
   it("reads plex.tv as the owner", async () => {

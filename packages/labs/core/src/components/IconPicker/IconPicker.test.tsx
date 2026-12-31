@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { IconPicker } from "./IconPicker";
+import { IconPicker } from "@ValenceLabs/core/components/IconPicker/IconPicker";
 
 describe("IconPicker", () => {
   it("opens on the icons, with emoji a tab away", async () => {

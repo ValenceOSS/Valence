@@ -15,7 +15,7 @@ import type { ResolveAsk } from "@ValenceSDK/sources/ResolveAskSchema";
 import type { StreamsAnswerSchema } from "@ValenceSDK/sources/StreamsAnswerSchema";
 import type { StreamsAsk } from "@ValenceSDK/sources/StreamsAskSchema";
 import type { RouteAnswerSchema } from "@ValenceSDK/routes/RouteAnswerSchema";
-import type { Stored, ValenceHost } from "./ValenceHost";
+import type { Stored, ValenceHost } from "@ValenceSDK/host/ValenceHost";
 import type { PanelPlace } from "@ValenceSDK/manifest/PanelPlace";
 import type { HomeRowAnswerSchema } from "@ValenceSDK/rows/HomeRowAnswerSchema";
 

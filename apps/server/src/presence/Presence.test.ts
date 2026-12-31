@@ -10,7 +10,7 @@ import { createMemorySubtitleService } from "@ValenceServer/subtitles/createMemo
 import { createMemoryWatchProgressService } from "@ValenceServer/progress/createMemoryWatchProgressService";
 import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMemoryFavouriteService";
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
-import { createPresenceService } from "./PresenceService";
+import { createPresenceService } from "@ValenceServer/presence/PresenceService";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const BASE = "http://localhost:8420";

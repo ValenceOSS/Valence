@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ResetPasswordPage } from "./ResetPasswordPage";
+import { ResetPasswordPage } from "@ValenceScreens/components/ResetPasswordPage/ResetPasswordPage";
 
 const useSearch = vi.hoisted(() => vi.fn());
 const resetPassword = vi.hoisted(() => vi.fn());

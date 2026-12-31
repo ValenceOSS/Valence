@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toggledIn } from "./toggledIn";
+import { toggledIn } from "@ValenceClient/requests/toggledIn";
 
 describe("toggledIn", () => {
   it("puts a key in that was out, and takes one out that was in, leaving the set given alone", () => {

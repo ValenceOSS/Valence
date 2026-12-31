@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { BucketDialog } from "./BucketDialog";
+import { BucketDialog } from "@ValenceScreens/components/AdminArea/components/StoragePanel/components/BucketDialog/BucketDialog";
 
 const addBucket = vi.hoisted(() => vi.fn());
 const changeBucket = vi.hoisted(() => vi.fn());

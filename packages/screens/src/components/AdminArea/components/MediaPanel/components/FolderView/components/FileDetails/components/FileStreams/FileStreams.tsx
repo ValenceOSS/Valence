@@ -9,7 +9,7 @@ import { describeAudioCodec } from "@ValenceClient/library/describeAudioCodec";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 import { bitrateOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/bitrateOf";
-import type { FileStreamsProps } from "./FileStreams.types";
+import type { FileStreamsProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/components/FileDetails/components/FileStreams/FileStreams.types";
 import { t } from "@ValenceI18n/t";
 
 /**

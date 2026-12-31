@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { thisDevicesId } from "./thisDevicesId";
+import { thisDevicesId } from "@ValenceClient/platform/thisDevicesId";
 
 afterEach(() => {
   forgetPlatform();

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { ARR_APP_NAMES } from "@ValenceScreens/components/AdminArea/ARR_APP_NAMES";
-import { arrAppFormFor } from "./readArrAppForm";
-import type { ArrAppForm } from "./readArrAppForm";
-import { arrAppFormSchema } from "./arrAppFormSchema";
+import { arrAppFormFor } from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/readArrAppForm";
+import type { ArrAppForm } from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/readArrAppForm";
+import { arrAppFormSchema } from "@ValenceScreens/components/AdminArea/components/ArrAppDialog/arrAppFormSchema";
 
 const read = (form: ArrAppForm, hasKey: boolean) => {
   const parsed = arrAppFormSchema(hasKey).safeParse(form);

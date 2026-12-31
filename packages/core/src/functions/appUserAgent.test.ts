@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appUserAgent } from "./appUserAgent";
+import { appUserAgent } from "@ValenceCore/functions/appUserAgent";
 
 describe("appUserAgent", () => {
   it("names the device the app is on", () => {

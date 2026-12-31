@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { t } from "@ValenceI18n/t";
-import { readRefusal } from "./readRefusal";
+import { readRefusal } from "@ValenceClient/admin/readRefusal";
 
 describe("readRefusal", () => {
   it("says nothing was refused when the server agreed", async () => {

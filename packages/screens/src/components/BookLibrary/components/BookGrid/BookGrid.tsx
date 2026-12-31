@@ -7,7 +7,7 @@ import { useAudiobookCoverShape } from "@ValenceClient/books/useAudiobookCoverSh
 import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
 import { BOOK_CARD_SIZES } from "@ValenceScreens/components/BookLibrary/BOOK_CARD_SIZES";
 import { bookGridRowHeight } from "@ValenceScreens/components/BookLibrary/bookGridRowHeight";
-import type { BookGridProps } from "./BookGrid.types";
+import type { BookGridProps } from "@ValenceScreens/components/BookLibrary/components/BookGrid/BookGrid.types";
 
 /**
  * Every book given, as a grid of covers that fills the width of the page, each under its year with

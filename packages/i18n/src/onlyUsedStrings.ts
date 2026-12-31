@@ -1,7 +1,7 @@
 import { join } from "node:path";
-import { keysNamedIn } from "./keysNamedIn";
-import { LOCALES } from "./LOCALES";
-import { readWords } from "./readWords";
+import { keysNamedIn } from "@ValenceI18n/keysNamedIn";
+import { LOCALES } from "@ValenceI18n/LOCALES";
+import { readWords } from "@ValenceI18n/readWords";
 
 const PLACEHOLDER = "__VALENCE_STRINGS_USED__";
 

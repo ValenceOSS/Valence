@@ -1,5 +1,5 @@
 import ts from "typescript6";
-import type { UiComponentDoc, UiPropDoc } from "./uiCatalogue.types";
+import type { UiComponentDoc, UiPropDoc } from "@ValenceLanding/uiCatalogue/uiCatalogue.types";
 
 type Member = { name: string; type: ts.TypeNode | undefined; isOptional: boolean };
 

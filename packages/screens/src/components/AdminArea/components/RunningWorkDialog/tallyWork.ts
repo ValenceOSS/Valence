@@ -1,5 +1,5 @@
 import type { Job } from "@ValenceClient/admin/fetchAdmin";
-import type { RunningProgress } from "./RunningWorkDialog.types";
+import type { RunningProgress } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog.types";
 
 type WorkTally = { running: number; waiting: number; notYetQueued: number };
 

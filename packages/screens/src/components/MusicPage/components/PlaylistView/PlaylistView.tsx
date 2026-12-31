@@ -41,7 +41,7 @@ import {
   unlinkPlaylistEntry,
   updatePlaylist,
 } from "@ValenceClient/music/fetchPlaylists";
-import { FindInLibraryDialog } from "./components/FindInLibraryDialog/FindInLibraryDialog";
+import { FindInLibraryDialog } from "@ValenceScreens/components/MusicPage/components/PlaylistView/components/FindInLibraryDialog/FindInLibraryDialog";
 import { albumArtworkUrl } from "@ValenceClient/music/fetchMusic";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { followPlaylist } from "@ValenceClient/music/followPlaylist";
@@ -71,7 +71,7 @@ import { useMusicPlayer } from "@ValenceClient/music/useMusicPlayer";
 import { whereAnEntryLands } from "@ValenceClient/music/whereAnEntryLands";
 import type { MusicTrack } from "@ValenceContracts/schemas/Music";
 import type { PlaylistMissingSong } from "@ValenceContracts/schemas/Playlist";
-import type { PlaylistViewProps } from "./PlaylistView.types";
+import type { PlaylistViewProps } from "@ValenceScreens/components/MusicPage/components/PlaylistView/PlaylistView.types";
 import { t } from "@ValenceI18n/t";
 
 /**

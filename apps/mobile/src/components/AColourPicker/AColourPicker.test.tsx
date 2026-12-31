@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { AColourPicker } from "./AColourPicker";
+import { AColourPicker } from "@ValenceMobile/components/AColourPicker/AColourPicker";
 
 describe("AColourPicker", () => {
   it("writes out the colour it is given, and takes one typed in", async () => {

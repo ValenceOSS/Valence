@@ -2,7 +2,7 @@ import { eq, isNull } from "drizzle-orm";
 import { mediaItem, musicAlbum, musicArtist, musicTrack, series } from "#dialect/Schema";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import { nameKey } from "@ValenceServer/music/nameKey";
-import { titleKey } from "./titleKey";
+import { titleKey } from "@ValenceServer/imports/titleKey";
 
 type ValenceIndex = {
   filmsByTmdb: Map<string, string[]>;

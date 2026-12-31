@@ -19,7 +19,10 @@ import type {
   FormatConditionKind,
 } from "@ValenceContracts/schemas/QualityProfile";
 import type { HdrFormat, VideoCodec } from "@ValenceContracts/schemas/ParsedRelease";
-import type { CustomFormatsProps, FormatDraft } from "./CustomFormats.types";
+import type {
+  CustomFormatsProps,
+  FormatDraft,
+} from "@ValenceScreens/components/AdminArea/components/ProfileEditor/components/CustomFormats/CustomFormats.types";
 import { t } from "@ValenceI18n/t";
 
 const KIND_NAMES: Readonly<Record<FormatConditionKind, string>> = {

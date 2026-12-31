@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { PartyChat } from "./PartyChat";
+import { PartyChat } from "@ValenceScreens/components/PartyChat/PartyChat";
 
 const LINES = [
   { id: "a", byName: "Dan", byConnectionId: "dan", text: "popcorn?", atMs: 1 },

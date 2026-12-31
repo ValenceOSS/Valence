@@ -2,7 +2,7 @@ import { StyleSheet, View } from "react-native";
 import { ListFilter } from "@keyline-icons/react-native";
 import { AMenu } from "@ValenceMobile/components/AMenu/AMenu";
 import { Button } from "@ValenceMobile/components/Button/Button";
-import type { AWhoAskedMenuProps } from "./AWhoAskedMenu.types";
+import type { AWhoAskedMenuProps } from "@ValenceMobile/components/TheRequests/components/AWhoAskedMenu/AWhoAskedMenu.types";
 import { t } from "@ValenceI18n/t";
 
 const EVERYONE = "everyone";

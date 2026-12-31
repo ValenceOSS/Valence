@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { effectiveSegmentsOf } from "./effectiveSegmentsOf";
-import type { HeldSegment } from "./HeldSegment";
+import { effectiveSegmentsOf } from "@ValenceServer/segments/effectiveSegmentsOf";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
 
 const held = (
   kind: HeldSegment["kind"],

@@ -1,7 +1,7 @@
-import type { CountedKey } from "./CountedKey";
-import { i18n } from "./i18n";
-import type { StringKey } from "./StringKey";
-import type { TOptions } from "./TOptions";
+import type { CountedKey } from "@ValenceI18n/CountedKey";
+import { i18n } from "@ValenceI18n/i18n";
+import type { StringKey } from "@ValenceI18n/StringKey";
+import type { TOptions } from "@ValenceI18n/TOptions";
 
 /**
  * Translates a string into the language being spoken, filling its gaps from the options. A `count`

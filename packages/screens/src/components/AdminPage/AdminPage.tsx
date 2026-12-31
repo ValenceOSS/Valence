@@ -35,7 +35,7 @@ import { adminQueries } from "@ValenceClient/query/adminQueries";
 import { sessionQueries } from "@ValenceClient/query/sessionQueries";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
 import { AdminArea } from "@ValenceScreens/components/AdminArea/AdminArea";
-import { searchOfList } from "./searchOfList";
+import { searchOfList } from "@ValenceScreens/components/AdminPage/searchOfList";
 import { visibleAdminSections } from "@ValenceScreens/components/AdminArea/visibleAdminSections";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { describeAcceleration } from "@ValenceScreens/components/AdminArea/describeAcceleration";
@@ -60,11 +60,11 @@ import {
   readPinnedPanels,
   savePinnedPanels,
 } from "@ValenceScreens/navigation/pinnedPanelsPreference";
-import { AdminStatusFooter } from "./components/AdminStatusFooter/AdminStatusFooter";
+import { AdminStatusFooter } from "@ValenceScreens/components/AdminPage/components/AdminStatusFooter/AdminStatusFooter";
 import { isTheDesktopClient } from "@ValenceScreens/desktop/theDesktopShell";
-import { AdminSearch } from "./components/AdminSearch/AdminSearch";
-import { WaitingOnYou } from "./components/WaitingOnYou/WaitingOnYou";
-import { BarButtonGroup } from "./components/BarButtonGroup/BarButtonGroup";
+import { AdminSearch } from "@ValenceScreens/components/AdminPage/components/AdminSearch/AdminSearch";
+import { WaitingOnYou } from "@ValenceScreens/components/AdminPage/components/WaitingOnYou/WaitingOnYou";
+import { BarButtonGroup } from "@ValenceScreens/components/AdminPage/components/BarButtonGroup/BarButtonGroup";
 
 const MARKS_PLACE = "valence-admin-mark";
 

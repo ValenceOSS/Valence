@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { linesAt } from "./linesAt";
+import { linesAt } from "@ValenceScreens/playback/linesAt";
 import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
 const cueOf = (from: number, to: number, isSign = false): SubtitleCue => ({

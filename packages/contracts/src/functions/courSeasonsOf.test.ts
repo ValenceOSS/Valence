@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { courSeasonsOf } from "./courSeasonsOf";
+import { courSeasonsOf } from "@ValenceContracts/functions/courSeasonsOf";
 import type { AnimeFacts } from "@ValenceContracts/schemas/Anime";
 
 const episodes = Array.from({ length: 4 }, (_unused, at) => ({

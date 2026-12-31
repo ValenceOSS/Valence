@@ -15,7 +15,7 @@ import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { scanACode } from "@ValenceMobile/platform/scanACode";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
-import type { SignInATelevisionProps } from "./SignInATelevision.types";
+import type { SignInATelevisionProps } from "@ValenceMobile/components/TheAccount/components/TheDevices/components/SignInATelevision/SignInATelevision.types";
 
 type Standing = "asking" | "reading" | "waiting" | "allowed" | "refused" | "wrong";
 

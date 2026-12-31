@@ -1,11 +1,29 @@
 import { configDefaults, defineConfig } from "vitest/config";
+import { loadConfigFromFile } from "vite";
 import react from "@vitejs/plugin-react";
-import {
-  changelogContent,
-  githubStarsContent,
-  pluginCatalogueContent,
-  uiCatalogueContent,
-} from "./vite.config.ts";
+
+const SITE_PLUGINS = new Set([
+  "valence-changelog-content",
+  "valence-github-stars-content",
+  "valence-plugin-catalogue-content",
+  "valence-ui-catalogue-content",
+]);
+
+const site = await loadConfigFromFile(
+  { command: "serve", mode: "test" },
+  `${import.meta.dirname}/vite.config.ts`,
+  import.meta.dirname,
+);
+
+const sitePlugins = (site?.config.plugins ?? [])
+  .flat()
+  .filter(
+    (plugin) =>
+      typeof plugin === "object" &&
+      plugin !== null &&
+      "name" in plugin &&
+      SITE_PLUGINS.has(plugin.name),
+  );
 
 const ON_THE_REAL_GLOBALS = [
   "src/components/DownloadsPage/components/DownloadSection/DownloadSection.test.tsx",
@@ -16,18 +34,12 @@ const ON_THE_REAL_GLOBALS = [
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [
-    react(),
-    changelogContent(),
-    githubStarsContent(),
-    pluginCatalogueContent(),
-    uiCatalogueContent(),
-  ],
+  plugins: [react(), ...sitePlugins],
   test: {
     vmMemoryLimit: "512MB",
     environment: "jsdom",
     globals: true,
-    setupFiles: ["./vitest.setup.ts"],
+    setupFiles: ["./src/vitest.setup.ts"],
     sequence: { hooks: "list" },
     testTimeout: 20_000,
     projects: [

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { jellyfinItemOfMedia } from "./jellyfinItemOfMedia";
-import { personJellyfinId } from "./personJellyfinId";
-import { seasonJellyfinId } from "./seasonJellyfinId";
-import { showJellyfinId } from "./showJellyfinId";
-import { aJellyfinDetail } from "./testing/aJellyfinDetail";
-import { aJellyfinEpisode } from "./testing/aJellyfinEpisode";
-import { aJellyfinFilm } from "./testing/aJellyfinFilm";
+import { jellyfinItemOfMedia } from "@ValenceServer/jellyfin/jellyfinItemOfMedia";
+import { personJellyfinId } from "@ValenceServer/jellyfin/personJellyfinId";
+import { seasonJellyfinId } from "@ValenceServer/jellyfin/seasonJellyfinId";
+import { showJellyfinId } from "@ValenceServer/jellyfin/showJellyfinId";
+import { aJellyfinDetail } from "@ValenceServer/jellyfin/testing/aJellyfinDetail";
+import { aJellyfinEpisode } from "@ValenceServer/jellyfin/testing/aJellyfinEpisode";
+import { aJellyfinFilm } from "@ValenceServer/jellyfin/testing/aJellyfinFilm";
 
 const viewing = { serverId: "server", progress: new Map(), favourites: new Set<string>() };
 

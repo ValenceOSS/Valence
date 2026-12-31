@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { mayServeChild } from "./mayServeChild";
+import { mayServeChild } from "@ValenceServer/plugins/children/mayServeChild";
 
 const SUITABLE = PluginManifestSchema.parse({
   manifestVersion: 2,

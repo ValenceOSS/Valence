@@ -31,9 +31,9 @@ import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
 import { SCREEN_TIME_ENDINGS } from "@ValenceContracts/schemas/ScreenTime";
 import type { MoreTime, ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
 import { hoursInWords } from "@ValenceCore/functions/hoursInWords";
-import { AllowanceChoice } from "./components/AllowanceChoice/AllowanceChoice";
-import { ClockTimeChoice } from "./components/ClockTimeChoice/ClockTimeChoice";
-import type { ProfileScreenTimeDialogProps } from "./ProfileScreenTimeDialog.types";
+import { AllowanceChoice } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/components/AllowanceChoice/AllowanceChoice";
+import { ClockTimeChoice } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/components/ClockTimeChoice/ClockTimeChoice";
+import type { ProfileScreenTimeDialogProps } from "@ValenceScreens/components/HouseholdProfiles/components/ProfileScreenTimeDialog/ProfileScreenTimeDialog.types";
 import { t } from "@ValenceI18n/t";
 import { clockTimeOf } from "@ValenceClient/screenTime/clockTimeOf";
 

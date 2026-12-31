@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NO_WORK, SOLVER_NOT_USED } from "@ValenceContracts/schemas/Requests";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RequestsPanel } from "./RequestsPanel";
+import { RequestsPanel } from "@ValenceScreens/components/AdminArea/components/RequestsPanel/RequestsPanel";
 import type { RequestsOverview } from "@ValenceContracts/schemas/Requests";
 
 const fetchRequestsOverview = vi.fn<() => Promise<RequestsOverview>>();

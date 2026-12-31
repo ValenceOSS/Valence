@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { snapToOwnChapters } from "./snapToOwnChapters";
+import { snapToOwnChapters } from "@ValenceServer/books/matching/snapToOwnChapters";
 
 const chapter = (title: string, startSeconds: number, endSeconds: number) => ({
   title,

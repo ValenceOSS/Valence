@@ -1,6 +1,6 @@
 import type { ColumnDef, RowData } from "@tanstack/react-table";
 import type { ReactNode } from "react";
-import type { dataTableFeatures } from "./dataTableFeatures";
+import type { dataTableFeatures } from "@ValenceUI/dataTableFeatures";
 
 type DataTableSorting = {
   id: string;

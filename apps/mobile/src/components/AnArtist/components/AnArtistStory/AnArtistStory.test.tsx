@@ -6,7 +6,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { fetchArtistStory } from "@ValenceClient/music/fetchMusic";
 import { askForMedia } from "@ValenceClient/requests/fetchMediaRequests";
 import { useMayRequest } from "@ValenceClient/requests/useMayRequest";
-import { AnArtistStory } from "./AnArtistStory";
+import { AnArtistStory } from "@ValenceMobile/components/AnArtist/components/AnArtistStory/AnArtistStory";
 import type { ReactNode } from "react";
 import type { ArtistStory } from "@ValenceContracts/schemas/ArtistStory";
 

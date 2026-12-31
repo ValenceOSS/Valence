@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { FindReplace } from "./FindReplace";
+import { FindReplace } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/BulkEditDialog/components/FindReplace/FindReplace";
 
 describe("FindReplace", () => {
   it("asks for what was typed, and for nothing once the words to find are emptied", async () => {

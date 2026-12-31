@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CollectionSchema } from "@ValenceContracts/schemas/Collection";
-import { collectionsHolding } from "./collectionsHolding";
+import { collectionsHolding } from "@ValenceClient/collections/collectionsHolding";
 import type { CollectionEntryKind } from "@ValenceContracts/schemas/Collection";
 
 /**

@@ -2,7 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { AccountsPanel } from "./AccountsPanel";
+import { AccountsPanel } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/AccountsPanel";
 import type { Account } from "@ValenceClient/admin/fetchAccounts";
 import type { AccountEditorProps } from "@ValenceScreens/components/AdminArea/components/AccountsPanel/components/AccountEditor/AccountEditor.types";
 

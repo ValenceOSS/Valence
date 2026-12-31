@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 import { and, asc, eq } from "drizzle-orm";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { jobTrigger } from "#dialect/Schema";
-import { ScheduleTriggerSchema } from "./scheduleTrigger";
+import { ScheduleTriggerSchema } from "@ValenceServer/jobs/scheduleTrigger";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { JobTriggerStore } from "./JobTriggerStore";
+import type { JobTriggerStore } from "@ValenceServer/jobs/JobTriggerStore";
 
 /**
  * Keeps job triggers in the database, so what an operator scheduled survives a restart rather than

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { aSourceToImport } from "./aSourceToImport";
-import { readSourceCatalogue } from "./readSourceCatalogue";
-import type { ValenceIndex } from "./readValenceIndex";
+import { aSourceToImport } from "@ValenceServer/imports/aSourceToImport";
+import { readSourceCatalogue } from "@ValenceServer/imports/readSourceCatalogue";
+import type { ValenceIndex } from "@ValenceServer/imports/readValenceIndex";
 
 const INDEX: ValenceIndex = {
   filmsByTmdb: new Map([["949", ["valence-heat"]]]),

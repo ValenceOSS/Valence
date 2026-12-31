@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { HttpsUrlSchema } from "@ValenceSDK/manifest/HttpsUrlSchema";
 import { PermissionSchema } from "@ValenceSDK/manifest/PermissionSchema";
+import { PluginVersionSchema } from "@ValenceSDK/manifest/PluginVersionSchema";
 
 /**
  * Keeps what a schema can read and leaves out the rest, so a plugin or a version written for a newer
@@ -18,7 +19,7 @@ const readable = <T>(each: readonly object[], schema: z.ZodType<T>): T[] =>
   });
 
 const CatalogueVersionSchema = z.object({
-  version: z.string().regex(/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/),
+  version: PluginVersionSchema,
   apiVersion: z.string().max(20),
   permissions: z.array(PermissionSchema),
   packageUrl: HttpsUrlSchema,

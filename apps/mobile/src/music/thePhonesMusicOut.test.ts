@@ -1,4 +1,4 @@
-import { thePhonesMusicOut } from "./thePhonesMusicOut";
+import { thePhonesMusicOut } from "@ValenceMobile/music/thePhonesMusicOut";
 
 describe("thePhonesMusicOut", () => {
   it("says so in a build that cannot play music", () => {

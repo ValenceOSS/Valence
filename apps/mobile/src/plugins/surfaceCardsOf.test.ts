@@ -1,4 +1,4 @@
-import { surfaceCardsOf } from "./surfaceCardsOf";
+import { surfaceCardsOf } from "@ValenceMobile/plugins/surfaceCardsOf";
 
 describe("surfaceCardsOf", () => {
   it("leaves words and notices with no card open above the cards", () => {

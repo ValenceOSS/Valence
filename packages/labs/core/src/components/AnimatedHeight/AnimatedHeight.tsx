@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { AnimatedHeightProps } from "./AnimatedHeight.types";
+import type { AnimatedHeightProps } from "@ValenceLabs/core/components/AnimatedHeight/AnimatedHeight.types";
 
 /**
  * Grows and shrinks to what it holds, smoothly rather than at once, so a dialog whose steps differ in

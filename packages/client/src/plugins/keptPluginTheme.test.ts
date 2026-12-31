@@ -2,9 +2,9 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { installPlatform, platformInUse } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { aPluginTheme } from "@ValenceClient/testing/aPluginTheme";
-import { KEPT_PLUGIN_THEME_KEY } from "./KEPT_PLUGIN_THEME_KEY";
-import { keepPluginTheme } from "./keepPluginTheme";
-import { keptPluginTheme } from "./keptPluginTheme";
+import { KEPT_PLUGIN_THEME_KEY } from "@ValenceClient/plugins/KEPT_PLUGIN_THEME_KEY";
+import { keepPluginTheme } from "@ValenceClient/plugins/keepPluginTheme";
+import { keptPluginTheme } from "@ValenceClient/plugins/keptPluginTheme";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

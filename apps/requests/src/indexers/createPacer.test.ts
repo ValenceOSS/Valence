@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createPacer } from "./createPacer";
+import { createPacer } from "@ValenceRequests/indexers/createPacer";
 
 afterEach(() => {
   vi.useRealTimers();

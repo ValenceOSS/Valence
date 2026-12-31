@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mayJoinRequest } from "./mayJoinRequest";
+import { mayJoinRequest } from "@ValenceClient/requests/mayJoinRequest";
 import type { CatalogueStanding } from "@ValenceContracts/schemas/CatalogueTitle";
 
 const REQUESTED: CatalogueStanding = {

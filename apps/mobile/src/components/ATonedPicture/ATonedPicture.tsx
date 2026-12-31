@@ -7,7 +7,7 @@ import { ARemotePicture } from "@ValenceMobile/components/ARemotePicture/ARemote
 import { readSkiaPicture } from "@ValenceMobile/pictures/readSkiaPicture";
 import { useSayingWhenDrawn } from "@ValenceMobile/carrying/useSayingWhenDrawn";
 import type { PictureTone } from "@ValenceCore/pictures/PictureTone";
-import type { ATonedPictureProps } from "./ATonedPicture.types";
+import type { ATonedPictureProps } from "@ValenceMobile/components/ATonedPicture/ATonedPicture.types";
 
 const BLENDS = {
   "soft-light": "softLight",

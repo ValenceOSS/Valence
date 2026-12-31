@@ -2,15 +2,15 @@ import { isSameBook } from "@ValenceServer/books/isSameBook";
 import type { ChapterFinder } from "@ValenceContracts/schemas/ChapterTitles";
 import type { ChapterSettings } from "@ValenceContracts/schemas/ChapterSettings";
 import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
-import { areChaptersNamed } from "./areChaptersNamed";
-import type { AudiobookToName, EbookBeside } from "./ChapterFindingStore";
-import { chaptersAcross } from "./chaptersAcross";
-import { isUnnamedChapter } from "./isUnnamedChapter";
-import type { FoundChapters } from "./KeptFoundSchema";
-import { lastsAsLong } from "./lastsAsLong";
-import { secondsOfFiles } from "./secondsOfFiles";
-import { titleHeardIn } from "./titleHeardIn";
-import { titlesFromContents } from "./titlesFromContents";
+import { areChaptersNamed } from "@ValenceServer/chapters/areChaptersNamed";
+import type { AudiobookToName, EbookBeside } from "@ValenceServer/chapters/ChapterFindingStore";
+import { chaptersAcross } from "@ValenceServer/chapters/chaptersAcross";
+import { isUnnamedChapter } from "@ValenceServer/chapters/isUnnamedChapter";
+import type { FoundChapters } from "@ValenceServer/chapters/KeptFoundSchema";
+import { lastsAsLong } from "@ValenceServer/chapters/lastsAsLong";
+import { secondsOfFiles } from "@ValenceServer/chapters/secondsOfFiles";
+import { titleHeardIn } from "@ValenceServer/chapters/titleHeardIn";
+import { titlesFromContents } from "@ValenceServer/chapters/titlesFromContents";
 
 const LOOKED_FOR_AGAIN_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
 

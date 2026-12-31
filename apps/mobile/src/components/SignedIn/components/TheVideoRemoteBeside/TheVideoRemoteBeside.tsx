@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { AVideoRemoteBar } from "@ValenceMobile/components/AVideoRemoteBar/AVideoRemoteBar";
-import type { TheVideoRemoteBesideProps } from "./TheVideoRemoteBeside.types";
+import type { TheVideoRemoteBesideProps } from "@ValenceMobile/components/SignedIn/components/TheVideoRemoteBeside/TheVideoRemoteBeside.types";
 
 const styles = StyleSheet.create({
   place: { position: "absolute" },

@@ -14,7 +14,7 @@ import { FONTS } from "@ValenceNative/theme/FONTS";
 import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
 import { liveChannelLogoUrl } from "@ValenceClient/live/liveChannelLogoUrl";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
-import type { AChannelRowProps } from "./AChannelRow.types";
+import type { AChannelRowProps } from "@ValenceMobile/components/TheLiveTv/components/AChannelRow/AChannelRow.types";
 import { t } from "@ValenceI18n/t";
 
 const LOGO = 56;

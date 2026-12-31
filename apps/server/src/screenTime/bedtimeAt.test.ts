@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bedtimeAt } from "./bedtimeAt";
+import { bedtimeAt } from "@ValenceServer/screenTime/bedtimeAt";
 
 const NIGHT = { from: 19 * 60 + 30, until: 7 * 60 };
 const AFTERNOON = { from: 13 * 60, until: 15 * 60 };

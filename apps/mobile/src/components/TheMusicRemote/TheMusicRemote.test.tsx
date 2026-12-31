@@ -4,7 +4,7 @@ import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { emitPresenceEvent } from "@ValenceClient/presence/presenceEvents";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
-import { TheMusicRemote } from "./TheMusicRemote";
+import { TheMusicRemote } from "@ValenceMobile/components/TheMusicRemote/TheMusicRemote";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

@@ -7,7 +7,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AProfileRowProps } from "./AProfileRow.types";
+import type { AProfileRowProps } from "@ValenceMobile/components/TheAccount/components/TheProfiles/components/AProfileRow/AProfileRow.types";
 import { t } from "@ValenceI18n/t";
 
 const FACE = 52;

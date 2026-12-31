@@ -4,7 +4,7 @@ import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { SettingsMenuProps } from "./SettingsMenu.types";
+import type { SettingsMenuProps } from "@ValenceTv/screens/Player/components/SettingsMenu/SettingsMenu.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

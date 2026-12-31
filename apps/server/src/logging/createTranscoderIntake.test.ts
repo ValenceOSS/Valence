@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createTranscoderIntake } from "./createTranscoderIntake";
-import type { Logger } from "./Logger";
+import { createTranscoderIntake } from "@ValenceServer/logging/createTranscoderIntake";
+import type { Logger } from "@ValenceServer/logging/Logger";
 import type { LogContext, LogLevel, LogSource } from "@ValenceContracts/schemas/Log";
 
 const createSpy = () => {

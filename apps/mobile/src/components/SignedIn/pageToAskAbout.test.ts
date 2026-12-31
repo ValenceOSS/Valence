@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { requestsQueries } from "@ValenceClient/query/requestsQueries";
 import { aCatalogueTitleDetail } from "@ValenceClient/testing/aCatalogueTitleDetail";
-import { pageToAskAbout } from "./pageToAskAbout";
+import { pageToAskAbout } from "@ValenceMobile/components/SignedIn/pageToAskAbout";
 
 describe("pageToAskAbout", () => {
   it("asks about what nobody has read yet, rather than waiting to find out", () => {

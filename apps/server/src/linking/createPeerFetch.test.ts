@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { describe, expect, it, vi } from "vitest";
-import { createPeerFetch } from "./createPeerFetch";
+import { createPeerFetch } from "@ValenceServer/linking/createPeerFetch";
 
 const answered = (status: number, headers: Record<string, string> = {}) =>
   vi.fn<typeof fetch>(() => Promise.resolve(new Response(null, { status, headers })));

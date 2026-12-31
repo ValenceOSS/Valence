@@ -8,7 +8,7 @@ import { ANIME_AUDIO_POLICIES } from "@ValenceContracts/schemas/AnimeAudioPolicy
 import { ANIME_AUDIO_NAMES } from "@ValenceClient/requests/ANIME_AUDIO_NAMES";
 import { Card } from "@ValenceLabs/core/components/Card/Card";
 import type { CourOrder } from "@ValenceContracts/schemas/Anime";
-import type { AnimeSettingsCardProps } from "./AnimeSettingsCard.types";
+import type { AnimeSettingsCardProps } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/AnimeSettingsCard/AnimeSettingsCard.types";
 import { t } from "@ValenceI18n/t";
 
 const LIKE_THE_PROFILE = "profile";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { isNewlyAllHere } from "./isNewlyAllHere";
+import { isNewlyAllHere } from "@ValenceServer/requests/arrivals/isNewlyAllHere";
 import type { RequestItem } from "@ValenceContracts/schemas/MediaRequest";
 
 /**

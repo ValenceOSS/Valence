@@ -11,8 +11,8 @@ import type { DevicePlacementChange } from "@ValenceClient/admin/saveDevicePlace
 import { failureOfAnswer } from "@ValenceScreens/admin/failureOf";
 import { tellOutcome } from "@ValenceScreens/admin/tellOutcome";
 import { t } from "@ValenceI18n/t";
-import { DeviceRow } from "./components/DeviceRow/DeviceRow";
-import type { DevicePlacementProps } from "./DevicePlacement.types";
+import { DeviceRow } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/DevicePlacement/components/DeviceRow/DeviceRow";
+import type { DevicePlacementProps } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/DevicePlacement/DevicePlacement.types";
 
 const WHEN_FULL_CHOICES = [
   {

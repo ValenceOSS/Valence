@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Animated } from "react-native";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import { SPRINGS } from "@ValenceMobile/theme/SPRINGS";
-import type { ACardArrivalProps } from "./ACardArrival.types";
+import type { ACardArrivalProps } from "@ValenceMobile/components/ACardArrival/ACardArrival.types";
 
 const RISE = 18;
 

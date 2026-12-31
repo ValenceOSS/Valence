@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCalendarDate } from "./formatCalendarDate";
+import { formatCalendarDate } from "@ValenceCore/functions/formatCalendarDate";
 
 describe("formatCalendarDate", () => {
   it("says a day in words", () => {

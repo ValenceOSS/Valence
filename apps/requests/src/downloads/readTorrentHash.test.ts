@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readTorrentHash } from "./readTorrentHash";
+import { readTorrentHash } from "@ValenceRequests/downloads/readTorrentHash";
 
 /**
  * A torrent file as bytes, from its bencoded text.

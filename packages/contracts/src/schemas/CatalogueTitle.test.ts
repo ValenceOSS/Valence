@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { RequestProgressSchema } from "./CatalogueTitle";
+import { RequestProgressSchema } from "@ValenceContracts/schemas/CatalogueTitle";
 
 describe("RequestProgressSchema", () => {
   it("keeps progress between nothing and all of it", () => {

@@ -1,4 +1,4 @@
-import { whatAPhoneAsksFor } from "./whatAPhoneAsksFor";
+import { whatAPhoneAsksFor } from "@ValenceMobile/components/TheSearch/whatAPhoneAsksFor";
 
 describe("whatAPhoneAsksFor", () => {
   it("asks for films and programmes", () => {

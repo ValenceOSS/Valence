@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitsInWindow } from "./fitsInWindow";
+import { fitsInWindow } from "@ValenceServer/plugins/routes/fitsInWindow";
 
 describe("fitsInWindow", () => {
   it("lets in as many as the limit within the window, and more once it has passed", () => {

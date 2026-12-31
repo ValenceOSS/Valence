@@ -1,8 +1,8 @@
 /* oxlint-disable valence/no-hard-coded-strings -- a MusicBrainz search query */
 import { z } from "zod";
-import { quotedForMusicBrainz } from "./quotedForMusicBrainz";
-import { tidyAlbumTitle } from "./tidyAlbumTitle";
-import type { MusicWeb } from "./createMusicWeb";
+import { quotedForMusicBrainz } from "@ValenceServer/music/web/quotedForMusicBrainz";
+import { tidyAlbumTitle } from "@ValenceServer/music/web/tidyAlbumTitle";
+import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 
 const SURE_ENOUGH = 90;
 

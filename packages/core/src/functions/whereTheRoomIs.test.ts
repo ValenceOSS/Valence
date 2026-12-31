@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereTheRoomIs, STOPPED_REPORTING_AFTER_MS } from "./whereTheRoomIs";
+import { whereTheRoomIs, STOPPED_REPORTING_AFTER_MS } from "@ValenceCore/functions/whereTheRoomIs";
 
 const reading = (over?: Partial<Parameters<typeof whereTheRoomIs>[0]>) => ({
   positionSeconds: 100,

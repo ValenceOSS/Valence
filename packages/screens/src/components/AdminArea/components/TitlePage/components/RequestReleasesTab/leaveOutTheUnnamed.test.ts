@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseReleaseName } from "@ValenceCore/releases/parseReleaseName";
 import { aRelease } from "@ValenceClient/testing/aRelease";
-import { leaveOutTheUnnamed } from "./leaveOutTheUnnamed";
+import { leaveOutTheUnnamed } from "@ValenceScreens/components/AdminArea/components/TitlePage/components/RequestReleasesTab/leaveOutTheUnnamed";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 import type { Judgement } from "@ValenceContracts/schemas/QualityProfile";
 

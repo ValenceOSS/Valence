@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SelectorMiss } from "./SelectorMiss";
+import { SelectorMiss } from "@ValenceRequests/cardigann/SelectorMiss";
 
 describe("SelectorMiss", () => {
   it("says what did not match", () => {

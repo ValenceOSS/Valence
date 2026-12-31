@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { createAudiobookDiscovery } from "./createAudiobookDiscovery";
+import { createAudiobookDiscovery } from "@ValenceServer/books/discover/createAudiobookDiscovery";
 import type { Book, BookListening } from "@ValenceContracts/schemas/Book";
 import type { AudiobookPreferences } from "@ValenceContracts/schemas/AudiobookPreferences";
-import type { AudibleBook } from "./AudibleBook";
+import type { AudibleBook } from "@ValenceServer/books/discover/AudibleBook";
 
 const NOW = Date.parse("2026-12-04T12:00:00.000Z");
 

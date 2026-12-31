@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeHiding } from "./describeHiding";
+import { describeHiding } from "@ValenceClient/library/describeHiding";
 
 describe("describeHiding", () => {
   it("asks about the thing by name", () => {

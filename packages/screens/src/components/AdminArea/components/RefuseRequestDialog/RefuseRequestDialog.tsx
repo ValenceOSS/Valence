@@ -2,7 +2,7 @@ import { nameOfAskerFor } from "@ValenceClient/requests/nameOfAskerFor";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { useZodForm } from "@ValenceClient/forms/useZodForm";
 import { Form } from "@ValenceLabs/core/components/Form/Form";
-import { RefuseFormSchema } from "./RefuseFormSchema";
+import { RefuseFormSchema } from "@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseFormSchema";
 import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import { DialogContent } from "@ValenceLabs/core/components/DialogContent/DialogContent";
 import { DialogFooter } from "@ValenceLabs/core/components/DialogFooter/DialogFooter";
@@ -12,7 +12,7 @@ import { DialogTitle } from "@ValenceLabs/core/components/DialogTitle/DialogTitl
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { refuseMediaRequest } from "@ValenceClient/requests/fetchMediaRequests";
-import type { RefuseRequestDialogProps } from "./RefuseRequestDialog.types";
+import type { RefuseRequestDialogProps } from "@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseRequestDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { multipartOf } from "./multipartOf";
+import { multipartOf } from "@ValenceServer/plugins/broker/multipartOf";
 
 describe("building a multipart form for a plugin", () => {
   it("sends text fields and a file, divided where the content type says", async () => {

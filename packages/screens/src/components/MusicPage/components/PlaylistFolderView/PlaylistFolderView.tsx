@@ -11,7 +11,7 @@ import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
 import { useMusicNavigation } from "@ValenceScreens/music/useMusicNavigation";
 import { usePlaylistFolderEditing } from "@ValenceScreens/music/usePlaylistFolderEditing";
 import type { PlaylistFolder } from "@ValenceContracts/schemas/PlaylistFolder";
-import type { PlaylistFolderViewProps } from "./PlaylistFolderView.types";
+import type { PlaylistFolderViewProps } from "@ValenceScreens/components/MusicPage/components/PlaylistFolderView/PlaylistFolderView.types";
 import { t } from "@ValenceI18n/t";
 
 /**

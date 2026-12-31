@@ -4,7 +4,7 @@ import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { grownCards } from "@ValenceTv/focus/grownCards";
 import { HoldersAround } from "@ValenceTv/focus/HoldersAround";
 import { HearsTheRemote } from "@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/components/HearsTheRemote/HearsTheRemote";
-import type { GrowsWhenLeftAloneProps } from "./GrowsWhenLeftAlone.types";
+import type { GrowsWhenLeftAloneProps } from "@ValenceTv/components/MediaCard/components/GrowsWhenLeftAlone/GrowsWhenLeftAlone.types";
 
 const LEFT_ALONE_MS = 5000;
 

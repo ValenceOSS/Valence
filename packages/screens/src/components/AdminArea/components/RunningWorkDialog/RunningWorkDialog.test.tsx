@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { runQueuedJobNow } from "@ValenceClient/admin/fetchAdmin";
-import { RunningWorkDialog } from "./RunningWorkDialog";
+import { RunningWorkDialog } from "@ValenceScreens/components/AdminArea/components/RunningWorkDialog/RunningWorkDialog";
 import type { Job } from "@ValenceClient/admin/fetchAdmin";
 
 vi.mock("@ValenceClient/admin/fetchAdmin", () => ({

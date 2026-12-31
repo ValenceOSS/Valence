@@ -1,8 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { PLAYGROUND } from "#dialect/PLAYGROUND";
 import { aPlayground } from "#dialect/aPlayground";
-import { containsInsensitively } from "./containsInsensitively";
-import { likeLiterally } from "./likeLiterally";
+import { containsInsensitively } from "@ValenceDatabase/containsInsensitively";
+import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 import type { AnyDatabase } from "#dialect/AnyDatabase";
 
 let db: AnyDatabase;

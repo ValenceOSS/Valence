@@ -5,7 +5,7 @@ import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { aFakeAudiobookPlayer } from "@ValenceMobile/testing/aFakeAudiobookPlayer";
 import type { ListeningProgress } from "@ValenceContracts/schemas/Book";
 import { t } from "@ValenceI18n/t";
-import { TheChaptersToHear } from "./TheChaptersToHear";
+import { TheChaptersToHear } from "@ValenceMobile/components/ABook/components/TheChaptersToHear/TheChaptersToHear";
 
 jest.mock("@ValenceClient/books/startAtChapter", () => ({ startAtChapter: jest.fn() }));
 

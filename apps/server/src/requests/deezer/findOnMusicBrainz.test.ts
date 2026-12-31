@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { findOnMusicBrainz } from "./findOnMusicBrainz";
+import { findOnMusicBrainz } from "@ValenceServer/requests/deezer/findOnMusicBrainz";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type { MusicWeb } from "@ValenceServer/music/web/createMusicWeb";
 

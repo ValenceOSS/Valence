@@ -7,14 +7,14 @@ import { parseName } from "@ValenceServer/library/naming/parseName";
 import { spaceOutName } from "@ValenceServer/library/naming/spaceOutName";
 import { readAttribute } from "@ValenceServer/library/naming/readAttribute";
 import { readExtraKind } from "@ValenceServer/library/naming/readExtraKind";
-import { NOT_AN_EPISODE } from "./NOT_AN_EPISODE";
-import { NO_IDS } from "./NO_IDS";
-import { inVersionOrder } from "./inVersionOrder";
-import { isOrdinaryPath } from "./isOrdinaryPath";
-import { labelOfVersion } from "./labelOfVersion";
-import { pathParts } from "./pathParts";
-import { stacksIn } from "./stacksIn";
-import type { Placement } from "./Placement.types";
+import { NOT_AN_EPISODE } from "@ValenceServer/library/placement/NOT_AN_EPISODE";
+import { NO_IDS } from "@ValenceServer/library/placement/NO_IDS";
+import { inVersionOrder } from "@ValenceServer/library/placement/inVersionOrder";
+import { isOrdinaryPath } from "@ValenceServer/library/placement/isOrdinaryPath";
+import { labelOfVersion } from "@ValenceServer/library/placement/labelOfVersion";
+import { pathParts } from "@ValenceServer/library/placement/pathParts";
+import { stacksIn } from "@ValenceServer/library/placement/stacksIn";
+import type { Placement } from "@ValenceServer/library/placement/Placement.types";
 
 const SAMPLE = /[-._]sample\d*\.[^.]+$/iu;
 

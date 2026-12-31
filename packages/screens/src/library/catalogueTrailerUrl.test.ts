@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { catalogueTrailerUrl } from "./catalogueTrailerUrl";
+import { catalogueTrailerUrl } from "@ValenceScreens/library/catalogueTrailerUrl";
 
 describe("catalogueTrailerUrl", () => {
   it("frames the trailer from the host that does not set cookies", () => {

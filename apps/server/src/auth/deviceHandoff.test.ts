@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { createMemoryAuth } from "./createMemoryAuth";
+import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
 
 const BASE_URL = "http://localhost:8420";
 

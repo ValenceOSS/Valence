@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FilterBar } from "./FilterBar";
+import { FilterBar } from "@ValenceUI/FilterBar";
 
 const GROUPS = [
   { name: "Genre", options: [{ id: "genre:Drama", label: "Drama" }] },

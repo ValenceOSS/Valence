@@ -1,4 +1,4 @@
-import type { OrbGl } from "./MoodBackground.types";
+import type { OrbGl } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 
 /** Compiles one shader, or gives nothing back when it will not compile. */
 const compileShader = (

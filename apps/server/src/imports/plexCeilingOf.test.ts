@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plexCeilingOf } from "./plexCeilingOf";
+import { plexCeilingOf } from "@ValenceServer/imports/plexCeilingOf";
 
 const NONE = { filterMovies: null, filterTelevision: null, restrictionProfile: null };
 

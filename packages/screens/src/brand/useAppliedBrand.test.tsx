@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useAppliedBrand } from "./useAppliedBrand";
+import { useAppliedBrand } from "@ValenceScreens/brand/useAppliedBrand";
 
 vi.mock("@ValenceClient/appearance/fetchAppearance", () => ({
   fetchAppearance: () =>

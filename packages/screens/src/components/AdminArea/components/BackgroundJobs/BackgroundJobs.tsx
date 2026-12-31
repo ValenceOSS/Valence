@@ -5,7 +5,7 @@ import { describeElapsed } from "@ValenceScreens/components/AdminArea/describeEl
 import { describeQueueKind } from "@ValenceScreens/components/AdminArea/describeQueueKind";
 import type { DataTableColumn } from "@ValenceUI/DataTable.types";
 import type { Job } from "@ValenceClient/admin/fetchAdmin";
-import type { BackgroundJobsProps } from "./BackgroundJobs.types";
+import type { BackgroundJobsProps } from "@ValenceScreens/components/AdminArea/components/BackgroundJobs/BackgroundJobs.types";
 import { describeJobStatus } from "@ValenceScreens/status/describeJobStatus";
 import { t } from "@ValenceI18n/t";
 

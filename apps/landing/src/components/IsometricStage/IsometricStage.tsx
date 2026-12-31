@@ -1,4 +1,4 @@
-import type { IsometricStageProps } from "./IsometricStage.types";
+import type { IsometricStageProps } from "@ValenceLanding/components/IsometricStage/IsometricStage.types";
 
 /**
  * Sets a piece of the product at a gentle angle, turned slightly away and leaning back, with a thin

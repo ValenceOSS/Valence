@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readComicInfo } from "./readComicInfo";
+import { readComicInfo } from "@ValenceServer/books/readComicInfo";
 
 describe("readComicInfo", () => {
   it("reads what a comic says about itself", () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readDeviceHints } from "./readDeviceHints";
-import { writeDeviceHints } from "./writeDeviceHints";
+import { readDeviceHints } from "@ValenceContracts/functions/readDeviceHints";
+import { writeDeviceHints } from "@ValenceContracts/functions/writeDeviceHints";
 
 describe("readDeviceHints", () => {
   it("reads back what a client wrote, a name with a curly apostrophe included", () => {

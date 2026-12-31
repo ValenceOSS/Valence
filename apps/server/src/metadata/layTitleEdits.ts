@@ -1,7 +1,7 @@
-import { overlayTitleEdits } from "./overlayTitleEdits";
-import type { EditableColumns, EditScope } from "./EditableColumns";
-import type { SubjectKeys } from "./subjectKeysOf";
-import type { TitleEditStore } from "./createTitleEditStore";
+import { overlayTitleEdits } from "@ValenceServer/metadata/overlayTitleEdits";
+import type { EditableColumns, EditScope } from "@ValenceServer/metadata/EditableColumns";
+import type { SubjectKeys } from "@ValenceServer/metadata/subjectKeysOf";
+import type { TitleEditStore } from "@ValenceServer/metadata/createTitleEditStore";
 
 /**
  * Lays the edits kept for a file's titles over what a scan is about to store for it, and hands back

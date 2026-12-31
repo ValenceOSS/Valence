@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { isAVideoHost, nameValenceToTheVideoHost } from "./nameValenceToTheVideoHost";
+import {
+  isAVideoHost,
+  nameValenceToTheVideoHost,
+} from "@ValenceDesktop/main/nameValenceToTheVideoHost";
 
 describe("knowing a request is going to the video host", () => {
   it("knows the host a trailer is framed from, with or without the www", () => {

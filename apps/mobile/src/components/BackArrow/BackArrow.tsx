@@ -7,7 +7,7 @@ import { CARD_GOES_BACK } from "@ValenceMobile/components/APageStack/CARD_GOES_B
 import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
 import { CLOCK_LINE } from "@ValenceMobile/platform/CLOCK_LINE";
 import { CLOCK_ROW_HIGH } from "@ValenceMobile/platform/CLOCK_ROW_HIGH";
-import type { BackArrowProps } from "./BackArrow.types";
+import type { BackArrowProps } from "@ValenceMobile/components/BackArrow/BackArrow.types";
 import { t } from "@ValenceI18n/t";
 
 const ON_A_CARD = 14;

@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { Thumbnail } from "@remotion/player";
 import { describe, expect, it } from "vitest";
-import { WebhooksScene } from "./WebhooksScene";
+import { WebhooksScene } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/WebhooksVignette/components/WebhooksScene/WebhooksScene";
 
 /**
  * Draws the scene at one frame of it.

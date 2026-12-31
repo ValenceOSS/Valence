@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { mapClientPath } from "./mapClientPath";
+import { mapClientPath } from "@ValenceRequests/mediaRequests/mapClientPath";
 
 const MAPPED = { remotePath: "/downloads", localPath: "/Users/marques/Downloads/Valence" };
 

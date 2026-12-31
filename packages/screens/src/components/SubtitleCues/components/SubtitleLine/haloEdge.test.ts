@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { haloEdge } from "./haloEdge";
+import { haloEdge } from "@ValenceScreens/components/SubtitleCues/components/SubtitleLine/haloEdge";
 
 const OUTLINE = "0.025em 0em 0 rgba(0, 0, 0, 1.00), 0 0 0.05em rgba(0, 0, 0, 0.90)";
 

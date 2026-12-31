@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { segmentAt } from "./segmentAt";
+import { segmentAt } from "@ValenceClient/playback/segmentAt";
 import type { MediaSegment } from "@ValenceContracts/schemas/MediaSegment";
 
 const SEGMENTS: MediaSegment[] = [

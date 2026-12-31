@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aPlugin } from "@ValenceClient/testing/aPlugin";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RemovePluginDialog } from "./RemovePluginDialog";
+import { RemovePluginDialog } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/RemovePluginDialog/RemovePluginDialog";
 
 const fetchPluginRemoval = vi.hoisted(() => vi.fn());
 

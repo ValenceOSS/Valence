@@ -1,7 +1,7 @@
 import { MediaPreview } from "@ValenceScreens/components/MediaPreview/MediaPreview";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { useEffect, useRef } from "react";
-import type { RailCardPreviewProps } from "./RailCardPreview.types";
+import type { RailCardPreviewProps } from "@ValenceScreens/components/RailCard/components/RailCardPreview/RailCardPreview.types";
 
 const STILL_FADES_MS = 700;
 

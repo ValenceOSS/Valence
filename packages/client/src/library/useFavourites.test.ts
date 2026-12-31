@@ -3,7 +3,7 @@ import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useQuery } from "@tanstack/react-query";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
-import { useFavourites } from "./useFavourites";
+import { useFavourites } from "@ValenceClient/library/useFavourites";
 import type * as FetchMusic from "@ValenceClient/music/fetchMusic";
 
 const fetchFavourites = vi.fn<() => Promise<string[]>>();

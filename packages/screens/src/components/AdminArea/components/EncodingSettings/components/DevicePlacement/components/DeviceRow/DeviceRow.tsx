@@ -7,8 +7,8 @@ import { Switch } from "@ValenceLabs/core/components/Switch/Switch";
 import { MOST_STREAMS_PER_DEVICE } from "@ValenceContracts/schemas/DevicePlacement";
 import { nameOfAccel } from "@ValenceScreens/admin/nameOfAccel";
 import { t } from "@ValenceI18n/t";
-import { readMostStreams } from "./readMostStreams";
-import type { DeviceRowProps } from "./DeviceRow.types";
+import { readMostStreams } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/DevicePlacement/components/DeviceRow/readMostStreams";
+import type { DeviceRowProps } from "@ValenceScreens/components/AdminArea/components/EncodingSettings/components/DevicePlacement/components/DeviceRow/DeviceRow.types";
 
 const SAVES_AFTER_MS = 800;
 

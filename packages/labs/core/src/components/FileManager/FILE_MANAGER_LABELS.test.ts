@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FILE_MANAGER_LABELS } from "./FILE_MANAGER_LABELS";
+import { FILE_MANAGER_LABELS } from "@ValenceLabs/core/components/FileManager/FILE_MANAGER_LABELS";
 
 describe("FILE_MANAGER_LABELS", () => {
   it("counts a selection in words", () => {

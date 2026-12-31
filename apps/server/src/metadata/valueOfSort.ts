@@ -1,4 +1,4 @@
-import type { ListedTitle } from "./listedTitlesOf";
+import type { ListedTitle } from "@ValenceServer/metadata/listedTitlesOf";
 import type { TitleSort } from "@ValenceContracts/schemas/TitleList";
 
 /**

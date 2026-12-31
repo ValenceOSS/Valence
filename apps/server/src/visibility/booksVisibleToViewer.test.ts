@@ -4,7 +4,7 @@ import { createDatabase } from "#dialect/createDatabase";
 import { NOWHERE } from "#dialect/NOWHERE";
 import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
 import { book } from "#dialect/Schema";
-import { booksVisibleToViewer } from "./booksVisibleToViewer";
+import { booksVisibleToViewer } from "@ValenceServer/visibility/booksVisibleToViewer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 const WATCHER: Viewer = {

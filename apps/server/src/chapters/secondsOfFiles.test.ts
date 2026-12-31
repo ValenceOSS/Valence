@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { secondsOfFiles } from "./secondsOfFiles";
+import { secondsOfFiles } from "@ValenceServer/chapters/secondsOfFiles";
 
 describe("secondsOfFiles", () => {
   it("adds up the lengths that are known", () => {

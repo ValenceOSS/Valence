@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryKindOf } from "./libraryKindOf";
+import { libraryKindOf } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/libraryKindOf";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 /**

@@ -12,9 +12,9 @@ import { Icon } from "@ValenceUI/Icon";
 import { cn } from "@ValenceUI/cn";
 import { ADMINISTRATOR } from "@ValenceContracts/schemas/Permission";
 import type { Role } from "@ValenceContracts/schemas/Permission";
-import { RoleFace } from "./components/RoleFace/RoleFace";
-import { MovableRole } from "./components/MovableRole/MovableRole";
-import type { RoleListProps } from "./RoleList.types";
+import { RoleFace } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/components/RoleFace/RoleFace";
+import { MovableRole } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/components/MovableRole/MovableRole";
+import type { RoleListProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/RoleList.types";
 import { t } from "@ValenceI18n/t";
 
 /**

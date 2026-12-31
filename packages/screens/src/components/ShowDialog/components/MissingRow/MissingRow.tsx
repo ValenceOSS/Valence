@@ -5,8 +5,8 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { describeMissingEpisode } from "@ValenceClient/library/describeMissingEpisode";
 import { nameEpisodeOnTheWay } from "@ValenceClient/requests/nameEpisodeOnTheWay";
 import { STATUS_BADGE_TONES } from "@ValenceScreens/requests/STATUS_BADGE_TONES";
-import { MissingEpisodeDialog } from "./components/MissingEpisodeDialog/MissingEpisodeDialog";
-import type { MissingRowProps } from "./MissingRow.types";
+import { MissingEpisodeDialog } from "@ValenceScreens/components/ShowDialog/components/MissingRow/components/MissingEpisodeDialog/MissingEpisodeDialog";
+import type { MissingRowProps } from "@ValenceScreens/components/ShowDialog/components/MissingRow/MissingRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

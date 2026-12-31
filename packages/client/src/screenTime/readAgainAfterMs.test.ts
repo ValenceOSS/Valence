@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
-import { readAgainAfterMs } from "./readAgainAfterMs";
+import { readAgainAfterMs } from "@ValenceClient/screenTime/readAgainAfterMs";
 
 const after = (secondsUntilChange: number | null): ScreenTimeStanding => ({
   state: "counting",

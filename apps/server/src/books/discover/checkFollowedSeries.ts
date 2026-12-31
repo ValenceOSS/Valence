@@ -1,6 +1,6 @@
-import type { AudibleBook } from "./AudibleBook";
-import type { AudiobookPreferenceStore } from "./AudiobookPreferenceStore";
-import type { SeriesNews } from "./SeriesNews";
+import type { AudibleBook } from "@ValenceServer/books/discover/AudibleBook";
+import type { AudiobookPreferenceStore } from "@ValenceServer/books/discover/AudiobookPreferenceStore";
+import type { SeriesNews } from "@ValenceServer/books/discover/SeriesNews";
 
 type CheckFollowedSeriesOptions = {
   store: AudiobookPreferenceStore;

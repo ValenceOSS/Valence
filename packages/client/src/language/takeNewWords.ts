@@ -1,6 +1,6 @@
 import { addWords } from "@ValenceI18n/addWords";
-import { NewWordsSchema } from "./NewWordsSchema";
-import { tellOfNewWords } from "./tellOfNewWords";
+import { NewWordsSchema } from "@ValenceClient/language/NewWordsSchema";
+import { tellOfNewWords } from "@ValenceClient/language/tellOfNewWords";
 
 /**
  * Takes a strings file edited while developing, so the open page changes its words without

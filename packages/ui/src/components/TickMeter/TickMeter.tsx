@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { cn } from "@ValenceUI/cn";
-import type { TickMeterProps, TickMeterTone } from "./TickMeter.types";
+import type { TickMeterProps, TickMeterTone } from "@ValenceUI/TickMeter.types";
 
 const INKS: Record<TickMeterTone, string> = {
   primary: "var(--color-primary)",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { frameWindow } from "./frameWindow";
-import { zoomedFrame } from "./zoomedFrame";
+import { frameWindow } from "@ValenceCore/pictures/frameWindow";
+import { zoomedFrame } from "@ValenceCore/pictures/zoomedFrame";
 
 const WIDE = { width: 2000, height: 1000 };
 

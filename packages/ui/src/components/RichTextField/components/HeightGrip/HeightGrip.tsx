@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { cn } from "@ValenceUI/cn";
-import type { HeightGripProps } from "./HeightGrip.types";
+import type { HeightGripProps } from "@ValenceUI/HeightGrip.types";
 
 const STEP = 16;
 

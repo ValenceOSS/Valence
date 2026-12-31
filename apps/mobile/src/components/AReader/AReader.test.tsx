@@ -9,7 +9,7 @@ import { aBookmark } from "@ValenceMobile/testing/aBookmark";
 import { aChapter } from "@ValenceMobile/testing/aChapter";
 import { APageReader } from "@ValenceMobile/components/AReader/components/APageReader/APageReader";
 import { ATextReader } from "@ValenceMobile/components/AReader/components/ATextReader/ATextReader";
-import { AReader } from "./AReader";
+import { AReader } from "@ValenceMobile/components/AReader/AReader";
 
 jest.mock("@ValenceClient/books/fetchBooks", () => ({
   ...jest.requireActual<object>("@ValenceClient/books/fetchBooks"),

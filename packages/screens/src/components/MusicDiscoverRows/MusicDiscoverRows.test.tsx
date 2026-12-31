@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { fetchMusicChart } from "@ValenceClient/requests/fetchMusicChart";
 import { fetchMusicReleases } from "@ValenceClient/requests/fetchMusicReleases";
-import { MusicDiscoverRows } from "./MusicDiscoverRows";
+import { MusicDiscoverRows } from "@ValenceScreens/components/MusicDiscoverRows/MusicDiscoverRows";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 
 vi.mock("@ValenceClient/requests/fetchMusicChart", () => ({ fetchMusicChart: vi.fn() }));

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { checkMusicBrainzServer } from "./checkMusicBrainzServer";
+import { checkMusicBrainzServer } from "@ValenceServer/music/web/checkMusicBrainzServer";
 
 const addressOf = (input: string | URL | Request): string =>
   typeof input === "string" ? input : input instanceof URL ? input.href : input.url;

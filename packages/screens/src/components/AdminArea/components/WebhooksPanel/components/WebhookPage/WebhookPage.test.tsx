@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DEFAULT_CUSTOM_WEBHOOK } from "@ValenceContracts/constants/DEFAULT_CUSTOM_WEBHOOK";
-import { WebhookPage } from "./WebhookPage";
+import { WebhookPage } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/components/WebhookPage/WebhookPage";
 import type { WebhookDelivery, WebhookSubscription } from "@ValenceContracts/schemas/Webhook";
 import { aWebhook as aWebhookFixture } from "@ValenceScreens/testing/aWebhook";
 

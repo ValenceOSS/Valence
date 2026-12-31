@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import { setHomeLights, useHomeLights } from "@ValenceScreens/library/homeLights";
-import { HomePage } from "./HomePage";
+import { HomePage } from "@ValenceScreens/components/HomePage/HomePage";
 import type { LibraryBrowserProps } from "@ValenceScreens/components/LibraryBrowser/LibraryBrowser.types";
 
 const drawn = vi.hoisted((): { props: LibraryBrowserProps | null } => ({ props: null }));

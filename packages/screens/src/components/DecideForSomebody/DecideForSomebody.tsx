@@ -9,7 +9,7 @@ import { clearException, setException } from "@ValenceClient/admin/fetchLibraryA
 import { hidingSubjectOf } from "@ValenceClient/library/hidingSubjectOf";
 import { useShell } from "@ValenceClient/shell/useShell";
 import { HouseholdFace } from "@ValenceScreens/components/HouseholdFace/HouseholdFace";
-import type { DecideForSomebodyProps } from "./DecideForSomebody.types";
+import type { DecideForSomebodyProps } from "@ValenceScreens/components/DecideForSomebody/DecideForSomebody.types";
 import { t } from "@ValenceI18n/t";
 
 const CHOICES = [

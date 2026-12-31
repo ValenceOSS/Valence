@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lastDeliveryOf } from "./lastDeliveryOf";
+import { lastDeliveryOf } from "@ValenceScreens/components/AdminArea/components/WebhooksPanel/lastDeliveryOf";
 import { aWebhook } from "@ValenceScreens/testing/aWebhook";
 
 const WEBHOOK = aWebhook();

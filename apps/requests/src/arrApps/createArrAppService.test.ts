@@ -4,10 +4,10 @@ import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
 import { aFakeArr } from "@ValenceRequests/arrApps/testing/aFakeArr";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { ArrAppFailure } from "./ArrAppFailure";
-import type { ArrAppRecord } from "./ArrAppRecord";
-import { createArrAppService } from "./createArrAppService";
-import type { ProwlarrSync } from "./createProwlarrSync";
+import { ArrAppFailure } from "@ValenceRequests/arrApps/ArrAppFailure";
+import type { ArrAppRecord } from "@ValenceRequests/arrApps/ArrAppRecord";
+import { createArrAppService } from "@ValenceRequests/arrApps/createArrAppService";
+import type { ProwlarrSync } from "@ValenceRequests/arrApps/createProwlarrSync";
 
 const NOW = new Date("2026-10-01T00:00:00.000Z");
 

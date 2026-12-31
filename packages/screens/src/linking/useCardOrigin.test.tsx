@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { aLibrary } from "@ValenceClient/testing/aLibrary";
 import { aLinkedServerFace } from "@ValenceClient/testing/aLinkedServerFace";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
-import { useCardOrigin } from "./useCardOrigin";
+import { useCardOrigin } from "@ValenceScreens/linking/useCardOrigin";
 
 const LIGHT = aLinkedServerFace({ name: "films", colour: "#f5e663" });
 const DARK = aLinkedServerFace({ id: "00000000-0000-4000-8000-000000000002", colour: "#1a2b6d" });

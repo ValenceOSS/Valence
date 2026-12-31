@@ -8,7 +8,7 @@ import { FONTS } from "@ValenceNative/theme/FONTS";
 import type { BookNode } from "@ValenceCore/books/readBookDocument.types";
 import type { ReactNode } from "react";
 import type { TextStyle } from "react-native";
-import type { TheBookTextProps } from "./TheBookText.types";
+import type { TheBookTextProps } from "@ValenceMobile/components/AReader/components/ATextReader/components/TheBookText/TheBookText.types";
 import { t } from "@ValenceI18n/t";
 
 const BLOCKS: ReadonlySet<string> = new Set([

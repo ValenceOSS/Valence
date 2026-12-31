@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PreRollRuleSchema } from "./PreRollRule";
+import { PreRollRuleSchema } from "@ValenceContracts/schemas/PreRollRule";
 
 const PRE_ROLL_PLAYS_BEFORE = ["films", "episodes", "both"] as const;
 

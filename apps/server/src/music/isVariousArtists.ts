@@ -1,4 +1,4 @@
-import { nameKey } from "./nameKey";
+import { nameKey } from "@ValenceServer/music/nameKey";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- stored as an artist's name and matched against file tags
 const VARIOUS_ARTISTS = "Various Artists";

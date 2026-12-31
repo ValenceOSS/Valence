@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
-import { useHomePreferences } from "./useHomePreferences";
+import { useHomePreferences } from "@ValenceClient/home/useHomePreferences";
 
 const CHOSEN = { leftOutLibraryIds: [], leftOutGenres: [], leftOutSections: [] };
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { limitsAnything } from "./limitsAnything";
+import { limitsAnything } from "@ValenceServer/screenTime/limitsAnything";
 
 const NOTHING = {
   weekdayMinutes: null,

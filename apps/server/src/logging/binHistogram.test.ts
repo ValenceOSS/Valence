@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { binHistogram } from "./binHistogram";
+import { binHistogram } from "@ValenceServer/logging/binHistogram";
 
 const WINDOW = { fromMs: 1000, untilMs: 5000, bucketMs: 1000 };
 

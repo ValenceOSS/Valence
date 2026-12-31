@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemWith } from "./problemWith";
+import { problemWith } from "@ValenceServer/plugins/service/problemWith";
 
 const setting = (
   kind: "text" | "secret" | "toggle" | "select" | "number" | "address",

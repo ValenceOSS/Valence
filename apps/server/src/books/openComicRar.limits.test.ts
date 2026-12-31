@@ -35,7 +35,7 @@ describe("openComicRar limits", () => {
         }),
     }));
 
-    const { openComicRar } = await import("./openComicRar");
+    const { openComicRar } = await import("@ValenceServer/books/openComicRar");
     const book = await openComicRar("/books/a.cbr");
 
     expect(book?.layout === "fixed" ? book.pageCount : null).toBe(1);
@@ -49,7 +49,7 @@ describe("openComicRar limits", () => {
       readFile: () => Promise.reject(new Error("read it all")),
     }));
 
-    const { openComicRar } = await import("./openComicRar");
+    const { openComicRar } = await import("@ValenceServer/books/openComicRar");
 
     const problems: (string | null)[] = [];
 

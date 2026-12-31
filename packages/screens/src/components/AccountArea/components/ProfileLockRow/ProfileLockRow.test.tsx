@@ -7,7 +7,7 @@ import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
 import { changeProfiles } from "@ValenceClient/profiles/changeProfiles";
 import type { ProfilePinDialogProps } from "@ValenceScreens/components/ProfilePinDialog/ProfilePinDialog.types";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import { ProfileLockRow } from "./ProfileLockRow";
+import { ProfileLockRow } from "@ValenceScreens/components/AccountArea/components/ProfileLockRow/ProfileLockRow";
 
 const notify = vi.hoisted(() => ({ failed: vi.fn() }));
 

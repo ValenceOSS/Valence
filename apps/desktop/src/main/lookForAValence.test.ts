@@ -5,7 +5,7 @@ import {
   WHERE_ONE_USUALLY_IS,
   keepLookingForAValence,
   lookForAValence,
-} from "./lookForAValence";
+} from "@ValenceDesktop/main/lookForAValence";
 
 afterEach(() => {
   vi.useRealTimers();

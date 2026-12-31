@@ -15,10 +15,10 @@ import { findCataloguePeople } from "@ValenceClient/admin/findCataloguePeople";
 import { useSettled } from "@ValenceClient/timing/useSettled";
 import { SourcedField } from "@ValenceScreens/components/AdminArea/components/SourcedField/SourcedField";
 import { useTitleChange } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/useTitleChange";
-import { CastRow } from "./components/CastRow/CastRow";
-import { castOfValue } from "./castOfValue";
+import { CastRow } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/components/CastRow/CastRow";
+import { castOfValue } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/castOfValue";
 import type { CastEntry, TitleEditRequest } from "@ValenceContracts/schemas/TitleEdit";
-import type { TitlePeopleProps } from "./TitlePeople.types";
+import type { TitlePeopleProps } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitlePeople/TitlePeople.types";
 import { t } from "@ValenceI18n/t";
 
 const TYPING_SETTLES_MS = 400;

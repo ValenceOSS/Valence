@@ -5,7 +5,7 @@ import { NOTIFICATION_EVENTS } from "@ValenceContracts/schemas/Notification";
 import { renderInAShell } from "@ValenceScreens/testing/renderInAShell";
 import type * as Notifications from "@ValenceClient/notifications/fetchNotifications";
 import { areDeviceNoticesOn } from "@ValenceClient/notifications/deviceNotices";
-import { DesktopNotificationsPanel } from "./DesktopNotificationsPanel";
+import { DesktopNotificationsPanel } from "@ValenceScreens/components/AccountArea/components/DesktopNotificationsPanel/DesktopNotificationsPanel";
 
 const { settingsMock } = vi.hoisted(() => ({ settingsMock: vi.fn() }));
 

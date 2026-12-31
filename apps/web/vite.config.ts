@@ -47,6 +47,7 @@ const pushWorker = (): Plugin => ({
 
       void build({
         configFile: false,
+        resolve: { tsconfigPaths: true },
         logLevel: "error",
         build: {
           write: false,
@@ -65,6 +66,7 @@ const pushWorker = (): Plugin => ({
   closeBundle: async () => {
     await build({
       configFile: false,
+      resolve: { tsconfigPaths: true },
       logLevel: "error",
       build: {
         emptyOutDir: false,

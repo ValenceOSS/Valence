@@ -7,7 +7,7 @@ import {
   DownloadClientPluginSchema,
 } from "@ValenceContracts/schemas/DownloadClient";
 import { ClientGiveUpRulesSchema } from "@ValenceContracts/schemas/GiveUpRules";
-import { giveUpRulesOf } from "./giveUpRulesOf";
+import { giveUpRulesOf } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/giveUpRulesOf";
 import type { DownloadClientDraft } from "@ValenceContracts/schemas/DownloadClient";
 import { t } from "@ValenceI18n/t";
 

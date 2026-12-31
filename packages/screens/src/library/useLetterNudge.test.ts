@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useLetterNudge } from "./useLetterNudge";
+import { useLetterNudge } from "@ValenceScreens/library/useLetterNudge";
 
 describe("useLetterNudge", () => {
   it("moves nothing where the letter cannot be measured", () => {

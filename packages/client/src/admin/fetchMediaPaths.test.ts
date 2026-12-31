@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchMediaPaths } from "./fetchMediaPaths";
+import { fetchMediaPaths } from "@ValenceClient/admin/fetchMediaPaths";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 type Answer = { ok: boolean; status: number; json: () => Promise<JsonValue> };

@@ -12,7 +12,7 @@ import { musicMenuFor } from "@ValenceScreens/music/musicMenuFor";
 import { MusicShelf } from "@ValenceScreens/components/MusicShelf/MusicShelf";
 import { isPlayingFrom } from "@ValenceScreens/music/isPlayingFrom";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
-import type { PlaylistShelfProps } from "./PlaylistShelf.types";
+import type { PlaylistShelfProps } from "@ValenceScreens/components/PlaylistShelf/PlaylistShelf.types";
 import { t } from "@ValenceI18n/t";
 
 /**

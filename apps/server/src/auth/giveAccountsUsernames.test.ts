@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { giveAccountsUsernames } from "./giveAccountsUsernames";
-import type { UnnamedAccount } from "./giveAccountsUsernames";
+import { giveAccountsUsernames } from "@ValenceServer/auth/giveAccountsUsernames";
+import type { UnnamedAccount } from "@ValenceServer/auth/giveAccountsUsernames";
 
 /**
  * Accounts held in memory, recording each username given back onto the account it was given to.

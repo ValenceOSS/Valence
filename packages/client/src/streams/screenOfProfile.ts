@@ -1,6 +1,6 @@
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 import type { StreamOffer } from "@ValenceContracts/schemas/StreamOffer";
-import type { Screen } from "./pickStreamOffer";
+import type { Screen } from "@ValenceClient/streams/pickStreamOffer";
 
 const CODECS: Readonly<Record<NonNullable<StreamOffer["codec"]>, string | null>> = {
   h264: "h264",

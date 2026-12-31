@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { AvatarBorderKind } from "./AvatarBorder.types";
+import type { AvatarBorderKind } from "@ValenceLabs/core/components/AvatarBorder/AvatarBorder.types";
 
 /**
  * How a border of a kind is painted around a round picture, in the colours chosen: a solid ring, a

@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import { describe, expect, it } from "vitest";
 import { t } from "@ValenceI18n/t";
-import { createPinnedWebhookFetcher } from "./createPinnedWebhookFetcher";
+import { createPinnedWebhookFetcher } from "@ValenceServer/webhooks/createPinnedWebhookFetcher";
 
 const LOCAL_NETWORK = t("error.webhook.valenceWillNotSendToTheLocalNetwork");
 const NEVER = t("error.common.valenceWillNotSendDeliveriesTo");

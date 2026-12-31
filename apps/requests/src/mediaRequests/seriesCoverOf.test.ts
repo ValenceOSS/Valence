@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { seriesCoverOf } from "./seriesCoverOf";
+import { seriesCoverOf } from "@ValenceRequests/mediaRequests/seriesCoverOf";
 
 describe("seriesCoverOf", () => {
   it("takes the first book in reading order, passing over a prequel and a companion", () => {

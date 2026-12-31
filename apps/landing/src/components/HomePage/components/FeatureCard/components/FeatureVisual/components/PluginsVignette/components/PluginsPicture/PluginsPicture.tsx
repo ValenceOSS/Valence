@@ -3,7 +3,7 @@ import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import type { InstallPreview } from "@ValenceContracts/schemas/Plugin";
 import { InstallReview } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/InstallReviewDialog/components/InstallReview/InstallReview";
 import { nothing } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/nothing";
-import type { PluginsPictureProps } from "./PluginsPicture.types";
+import type { PluginsPictureProps } from "@ValenceLanding/components/HomePage/components/FeatureCard/components/FeatureVisual/components/PluginsVignette/components/PluginsPicture/PluginsPicture.types";
 
 const PREVIEW: InstallPreview = {
   token: "lyrics",

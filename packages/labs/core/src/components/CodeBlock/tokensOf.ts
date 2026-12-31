@@ -1,4 +1,4 @@
-import type { CodeToken } from "./CodeBlock.types";
+import type { CodeToken } from "@ValenceLabs/core/components/CodeBlock/CodeBlock.types";
 
 const RULES: readonly (readonly [CodeToken["kind"] | "name", RegExp])[] = [
   ["comment", /\{\/\*[\s\S]*?\*\/\}|\/\*[\s\S]*?\*\/|\/\/[^\n]*/y],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cookieOf } from "./cookieOf";
+import { cookieOf } from "@ValenceServer/locks/cookieOf";
 
 describe("cookieOf", () => {
   it("reads the cookie named, out of all the request carries", () => {

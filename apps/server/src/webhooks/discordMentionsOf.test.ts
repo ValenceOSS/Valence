@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { WEBHOOK_PAYLOAD_VERSION } from "@ValenceContracts/schemas/Webhook";
-import { discordMentionsOf } from "./discordMentionsOf";
+import { discordMentionsOf } from "@ValenceServer/webhooks/discordMentionsOf";
 import type { WebhookPayload, WebhookRequest } from "@ValenceContracts/schemas/Webhook";
 
 const anEnvelope = {

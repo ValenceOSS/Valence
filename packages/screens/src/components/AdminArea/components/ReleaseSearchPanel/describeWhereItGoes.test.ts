@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeWhereItGoes } from "./describeWhereItGoes";
+import { describeWhereItGoes } from "@ValenceScreens/components/AdminArea/components/ReleaseSearchPanel/describeWhereItGoes";
 
 const LIBRARIES = [
   { kind: "music" as const, name: "Albums" },

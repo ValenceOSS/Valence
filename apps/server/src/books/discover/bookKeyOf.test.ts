@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookKeyOf } from "./bookKeyOf";
+import { bookKeyOf } from "@ValenceServer/books/discover/bookKeyOf";
 
 describe("bookKeyOf", () => {
   it("keys a book by its title before any subtitle and its author’s surname", () => {

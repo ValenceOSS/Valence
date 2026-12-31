@@ -15,7 +15,7 @@ import { nameBookStatus } from "@ValenceScreens/books/nameBookStatus";
 import { BOOK_SORTS } from "@ValenceScreens/books/BOOK_SORTS";
 import { BOOK_STATUSES } from "@ValenceScreens/books/BOOK_STATUSES";
 import { saveGridSize } from "@ValenceScreens/library/gridSizePreference";
-import type { BookArrangeBarProps } from "./BookArrangeBar.types";
+import type { BookArrangeBarProps } from "@ValenceScreens/components/BookSection/components/BookArrangeBar/BookArrangeBar.types";
 import { t } from "@ValenceI18n/t";
 
 const EVERY_STATUS = "every";

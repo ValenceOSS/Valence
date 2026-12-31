@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeOutOfOrderMigrations } from "./describeOutOfOrderMigrations";
+import { describeOutOfOrderMigrations } from "@ValenceDatabase/drizzle/describeOutOfOrderMigrations";
 
 describe("describeOutOfOrderMigrations", () => {
   it("says nothing where nothing was out of order", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toneFilter } from "./toneFilter";
+import { toneFilter } from "@ValenceCore/pictures/toneFilter";
 
 describe("toneFilter", () => {
   it("draws a tone’s adjustments in one fixed order", () => {

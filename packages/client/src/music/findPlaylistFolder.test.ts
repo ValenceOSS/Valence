@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findPlaylistFolder } from "./findPlaylistFolder";
+import { findPlaylistFolder } from "@ValenceClient/music/findPlaylistFolder";
 
 const INNER = {
   folder: { id: "inner", parentId: "outer", name: "Inner" },

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { giveFirstPassword } from "./giveFirstPassword";
+import { giveFirstPassword } from "@ValenceClient/setup/giveFirstPassword";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

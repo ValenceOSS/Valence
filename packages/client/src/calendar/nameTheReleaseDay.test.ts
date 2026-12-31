@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameTheReleaseDay } from "./nameTheReleaseDay";
+import { nameTheReleaseDay } from "@ValenceClient/calendar/nameTheReleaseDay";
 
 describe("nameTheReleaseDay", () => {
   it("says the whole day, the month, or the year, as far as it is known", () => {

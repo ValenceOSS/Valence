@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { labelOfField } from "./labelOfField";
+import { labelOfField } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/TitleDetails/labelOfField";
 
 describe("labelOfField", () => {
   it("names a field for the kind of title it belongs to", () => {

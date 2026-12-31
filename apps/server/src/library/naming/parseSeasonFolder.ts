@@ -1,4 +1,4 @@
-import { readWholeNumber } from "./readWholeNumber";
+import { readWholeNumber } from "@ValenceServer/library/naming/readWholeNumber";
 
 const KEYWORDS =
   "시즌|シーズン|сезон|season|sæson|saison|staffel|series|stagione|säsong|seizoen|seasong|sezon|sezona|sezóna|sezonul|série|séria|serie|seria|temporada|kausi";

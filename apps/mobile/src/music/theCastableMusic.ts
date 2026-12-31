@@ -7,7 +7,7 @@ import { castableAudio } from "@ValenceMobile/music/castableAudio";
 import { t } from "@ValenceI18n/t";
 import type { CastSession } from "react-native-google-cast";
 import type { NativeMusic } from "@ValenceMobile/music/NativeMusic.types";
-import type { CastableMusic } from "./theCastableMusic.types";
+import type { CastableMusic } from "@ValenceMobile/music/theCastableMusic.types";
 
 let made: CastableMusic | null = null;
 

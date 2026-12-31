@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
-import { createJellyfinIdBook } from "./createJellyfinIdBook";
-import { sessionOfJellyfinUser } from "./sessionOfJellyfinUser";
-import { aFakeStore } from "./testing/aFakeStore";
+import { createJellyfinIdBook } from "@ValenceClient/jellyfin/createJellyfinIdBook";
+import { sessionOfJellyfinUser } from "@ValenceClient/jellyfin/sessionOfJellyfinUser";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
 
 describe("sessionOfJellyfinUser", () => {
   it("signs the Jellyfin user in by their name, with no email Valence would show", () => {

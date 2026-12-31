@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tidyName } from "./tidyName";
+import { tidyName } from "@ValenceServer/library/naming/tidyName";
 
 describe("tidyName", () => {
   it("turns separators and brackets into single spaces", () => {

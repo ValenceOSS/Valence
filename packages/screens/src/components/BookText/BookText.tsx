@@ -1,7 +1,7 @@
 import { createElement, useMemo } from "react";
 import { BOOK_DOCUMENT_TAGS, bookPlaceIn } from "@ValenceContracts/schemas/Book";
 import type { ReactNode } from "react";
-import type { BookTextProps } from "./BookText.types";
+import type { BookTextProps } from "@ValenceScreens/components/BookText/BookText.types";
 
 const ALLOWED: ReadonlySet<string> = new Set(BOOK_DOCUMENT_TAGS);
 

@@ -20,7 +20,7 @@ import { StatsCard } from "@ValenceScreens/components/StatsCard/StatsCard";
 import { StatsFact } from "@ValenceScreens/components/StatsFact/StatsFact";
 import { StatsSeconds } from "@ValenceScreens/components/StatsSeconds/StatsSeconds";
 import { PlanAxis } from "@ValenceScreens/components/PlanAxis/PlanAxis";
-import type { SessionStatsDialogProps } from "./SessionStatsDialog.types";
+import type { SessionStatsDialogProps } from "@ValenceScreens/components/AdminArea/components/SessionStatsDialog/SessionStatsDialog.types";
 
 /**
  * Everything the server knows about one session's stream, laid out as the player's own stats for

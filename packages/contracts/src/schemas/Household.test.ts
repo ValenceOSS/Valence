@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { HouseholdRequestSchema, HouseholdSchema, householdAvatarUrl } from "./Household";
+import {
+  HouseholdRequestSchema,
+  HouseholdSchema,
+  householdAvatarUrl,
+} from "@ValenceContracts/schemas/Household";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 
 const A_HOUSEHOLD = {

@@ -9,13 +9,13 @@ import { Icon } from "@ValenceUI/Icon";
 import { Tooltip } from "@ValenceUI/Tooltip";
 import { OriginMark } from "@ValenceUI/OriginMark";
 import { CountMark } from "@ValenceUI/CountMark";
-import { CardStatus } from "./components/CardStatus/CardStatus";
+import { CardStatus } from "@ValenceUI/CardStatus";
 import { MonogramArt } from "@ValenceUI/MonogramArt";
 import { revealTransition } from "@ValenceUI/animations/reveal";
 import { CARD_HOVER, CARD_PRESS } from "@ValenceUI/animations/motion";
 import { WatchedBar } from "@ValenceUI/WatchedBar";
 import { Link } from "@ValenceUI/Link";
-import type { MediaCardProps, MediaCardShape } from "./MediaCard.types";
+import type { MediaCardProps, MediaCardShape } from "@ValenceUI/MediaCard.types";
 import { t } from "@ValenceI18n/t";
 
 const METER_TONES = {

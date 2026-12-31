@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readRelativeTime } from "./readRelativeTime";
+import { readRelativeTime } from "@ValenceRequests/cardigann/readRelativeTime";
 
 const NOW = Date.parse("2026-09-19T12:00:00.000Z");
 

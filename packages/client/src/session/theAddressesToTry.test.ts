@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { theAddressesToTry } from "./theAddressesToTry";
+import { theAddressesToTry } from "@ValenceClient/session/theAddressesToTry";
 
 describe("theAddressesToTry", () => {
   it("takes an address with a scheme at its word", () => {

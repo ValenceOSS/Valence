@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CROPS } from "@ValenceServer/pictures/CROPS";
-import { uploadAddressOf } from "./uploadAddressOf";
+import { uploadAddressOf } from "@ValenceServer/library/uploadAddressOf";
 
 const ID = "3f0b8c2e-1d4a-4b6f-9c8e-2a7d5e1f0b3c";
 

@@ -5,8 +5,8 @@ import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import { serverSetting } from "#dialect/Schema";
-import { ServerSettingsSchema, SETTINGS_KEY } from "./ServerSettings";
-import { createDatabaseSettingsStore } from "./createDatabaseSettingsStore";
+import { ServerSettingsSchema, SETTINGS_KEY } from "@ValenceServer/settings/ServerSettings";
+import { createDatabaseSettingsStore } from "@ValenceServer/settings/createDatabaseSettingsStore";
 
 const STARTING_POSTGRES_MS = 60_000;
 

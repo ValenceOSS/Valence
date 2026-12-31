@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ArrQueuePageSchema } from "./ArrQueuePageSchema";
+import { ArrQueuePageSchema } from "@ValenceRequests/arrApps/schemas/ArrQueuePageSchema";
 
 describe("ArrQueuePageSchema", () => {
   it("reads a Sonarr queue page, with which episode each download is for", () => {

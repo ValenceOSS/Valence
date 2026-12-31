@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { RecordingList } from "./RecordingList";
+import { RecordingList } from "@ValenceScreens/components/AdminArea/components/AudiobookMatchDialog/components/RecordingList/RecordingList";
 import type { AudiobookMatch } from "@ValenceContracts/schemas/AudiobookMatch";
 
 const MATCH: AudiobookMatch = {

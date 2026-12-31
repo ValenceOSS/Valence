@@ -4,7 +4,7 @@ import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
 import { aRelease } from "@ValenceRequests/testing/aRelease";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
-import { judgeForRequest } from "./judgeForRequest";
+import { judgeForRequest } from "@ValenceRequests/mediaRequests/judgeForRequest";
 import type { RequestItemRecord } from "@ValenceRequests/mediaRequests/RequestItemRecord";
 
 const WEB = "Dune.2021.1080p.WEB-DL.x264-GRP";

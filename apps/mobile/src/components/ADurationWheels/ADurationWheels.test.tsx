@@ -4,7 +4,7 @@ import { chooseFromTheMenu } from "@ValenceMobile/testing/chooseFromTheMenu";
 import { theMenu } from "@ValenceMobile/testing/theMenu";
 import { theMenuChoices } from "@ValenceMobile/testing/theMenuChoices";
 import { t } from "@ValenceI18n/t";
-import { ADurationWheels } from "./ADurationWheels";
+import { ADurationWheels } from "@ValenceMobile/components/ADurationWheels/ADurationWheels";
 
 const HOURS = t("screens.adminArea.addTriggerDialog.hours");
 

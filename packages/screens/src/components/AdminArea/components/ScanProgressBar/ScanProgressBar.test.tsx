@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ScanProgressBar } from "./ScanProgressBar";
+import { ScanProgressBar } from "@ValenceScreens/components/AdminArea/components/ScanProgressBar/ScanProgressBar";
 
 describe("ScanProgressBar", () => {
   it("says it is stopping instead of the phase it was in once it has been asked to", () => {

@@ -1,5 +1,5 @@
 import { requireNativeView } from "expo";
-import type { FocusFenceProps } from "./FocusFence.types";
+import type { FocusFenceProps } from "@ValenceTv/components/FocusFence/FocusFence.types";
 
 const NativeFence = requireNativeView<FocusFenceProps>("ValenceFocusFence");
 

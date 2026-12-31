@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { readWholeLibrary } from "./readWholeLibrary";
+import { readWholeLibrary } from "@ValenceClient/library/readWholeLibrary";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 
 const fetchLibraryItemsMock = vi.hoisted(() => vi.fn());

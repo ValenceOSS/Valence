@@ -2,8 +2,8 @@ import { DEVICE_HEADER } from "@ValenceContracts/constants/DEVICE_HEADER";
 import { readDeviceHints } from "@ValenceContracts/functions/readDeviceHints";
 import { forgetPlatform, platformInUse } from "@ValenceClient/platform/installPlatform";
 import { theKeptListening } from "@ValenceClient/downloads/theKeptListening";
-import { installPhonePlatform } from "./installPhonePlatform";
-import { THE_SERVER_ADDRESS } from "./THE_SERVER_ADDRESS";
+import { installPhonePlatform } from "@ValenceMobile/platform/installPhonePlatform";
+import { THE_SERVER_ADDRESS } from "@ValenceMobile/platform/THE_SERVER_ADDRESS";
 
 jest.mock("@ValenceClient/downloads/theKeptListening", () => ({
   theKeptListening: jest.fn(),

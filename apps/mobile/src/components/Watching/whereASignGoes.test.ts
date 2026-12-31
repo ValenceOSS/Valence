@@ -1,4 +1,4 @@
-import { whereASignGoes } from "./whereASignGoes";
+import { whereASignGoes } from "@ValenceMobile/components/Watching/whereASignGoes";
 
 const SCREEN = { width: 800, height: 400 };
 

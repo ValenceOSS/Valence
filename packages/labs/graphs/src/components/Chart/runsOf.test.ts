@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { runsOf } from "./runsOf";
+import { runsOf } from "@ValenceLabs/graphs/components/Chart/runsOf";
 
 describe("runsOf", () => {
   it("breaks a series where readings are missing", () => {

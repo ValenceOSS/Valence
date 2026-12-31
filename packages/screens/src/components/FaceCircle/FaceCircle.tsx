@@ -12,7 +12,7 @@ import { LETTER_FONT_LOOKS } from "@ValenceScreens/library/LETTER_FONT_LOOKS";
 import { FaceLetter } from "@ValenceScreens/components/FaceLetter/FaceLetter";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import { facePaint } from "@ValenceClient/profiles/facePaint";
-import type { FaceCircleProps } from "./FaceCircle.types";
+import type { FaceCircleProps } from "@ValenceScreens/components/FaceCircle/FaceCircle.types";
 
 const RETRIES = 2;
 

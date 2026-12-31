@@ -1,5 +1,5 @@
-import type { FakeXtreamStream } from "./fakeXtreamLineup";
-import { fakeProgrammeAt } from "./fakeProgrammeAt";
+import type { FakeXtreamStream } from "@ValenceTranscoder/xtream/fakeXtreamLineup";
+import { fakeProgrammeAt } from "@ValenceTranscoder/xtream/fakeProgrammeAt";
 
 const HOUR_MS = 60 * 60 * 1000;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { originIsAllowed } from "./originIsAllowed";
+import { originIsAllowed } from "@ValenceServer/auth/originIsAllowed";
 
 const CONFIGURED = ["https://valence.example.com", "https://localhost:5173"];
 

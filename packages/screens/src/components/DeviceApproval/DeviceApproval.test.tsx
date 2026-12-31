@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
-import { DeviceApproval } from "./DeviceApproval";
+import { DeviceApproval } from "@ValenceScreens/components/DeviceApproval/DeviceApproval";
 
 const readDeviceRequest = vi.hoisted(() => vi.fn());
 const answerDeviceRequest = vi.hoisted(() => vi.fn());

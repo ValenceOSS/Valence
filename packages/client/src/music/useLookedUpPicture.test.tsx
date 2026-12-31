@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
-import { useLookedUpPicture } from "./useLookedUpPicture";
+import { useLookedUpPicture } from "@ValenceClient/music/useLookedUpPicture";
 
 afterEach(() => {
   vi.unstubAllGlobals();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sessionCookies } from "./sessionCookies";
+import { sessionCookies } from "@ValenceClient/platform/sessionCookies";
 
 /**
  * A cookie jar that behaves as a document's: writing one cookie sets or removes only that one.

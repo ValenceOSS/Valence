@@ -1,4 +1,4 @@
-import type { MoodLight } from "./MoodBackground.types";
+import type { MoodLight } from "@ValenceLabs/core/components/MoodBackground/MoodBackground.types";
 
 const HOUSE_LIGHTS: readonly MoodLight[] = [
   "rgb(56 68 150)",

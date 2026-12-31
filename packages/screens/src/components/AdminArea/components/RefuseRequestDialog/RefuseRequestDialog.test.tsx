@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { aMediaRequest } from "@ValenceClient/testing/aMediaRequest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { RefuseRequestDialog } from "./RefuseRequestDialog";
+import { RefuseRequestDialog } from "@ValenceScreens/components/AdminArea/components/RefuseRequestDialog/RefuseRequestDialog";
 import type * as Requests from "@ValenceClient/requests/fetchMediaRequests";
 
 const refuseMediaRequest = vi.fn<typeof Requests.refuseMediaRequest>();

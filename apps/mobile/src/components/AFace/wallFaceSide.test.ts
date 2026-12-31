@@ -1,5 +1,5 @@
 import { FACE_SIDE } from "@ValenceMobile/components/AFace/FACE_SIDE";
-import { wallFaceSide } from "./wallFaceSide";
+import { wallFaceSide } from "@ValenceMobile/components/AFace/wallFaceSide";
 
 describe("wallFaceSide", () => {
   it("draws a face on a phone at the usual size", () => {

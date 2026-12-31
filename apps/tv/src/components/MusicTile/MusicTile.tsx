@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { MusicTileProps } from "./MusicTile.types";
+import type { MusicTileProps } from "@ValenceTv/components/MusicTile/MusicTile.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const SIZE = 260;

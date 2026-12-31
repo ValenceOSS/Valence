@@ -1,8 +1,8 @@
 import { getQuickJS } from "quickjs-emscripten";
 import type { QuickJSContext, QuickJSDeferredPromise, QuickJSHandle } from "quickjs-emscripten";
-import { ToSandboxSchema } from "./SandboxProtocol.ts";
-import { SANDBOX_HELPERS } from "./SANDBOX_HELPERS.ts";
-import type { FromSandbox, SandboxWords, ToSandbox } from "./SandboxProtocol.ts";
+import { ToSandboxSchema } from "#sandbox/SandboxProtocol";
+import { SANDBOX_HELPERS } from "#sandbox/SANDBOX_HELPERS";
+import type { FromSandbox, SandboxWords, ToSandbox } from "#sandbox/SandboxProtocol";
 
 type SandboxChannel = {
   send: (message: FromSandbox) => void;

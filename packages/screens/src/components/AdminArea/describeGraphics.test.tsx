@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { describeGraphics } from "./describeGraphics";
+import { describeGraphics } from "@ValenceScreens/components/AdminArea/describeGraphics";
 
 describe("describeGraphics", () => {
   it("says there is nothing to read when no card answered", () => {

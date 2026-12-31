@@ -11,7 +11,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { t } from "@ValenceI18n/t";
-import type { AChooseSourceSheetProps } from "./AChooseSourceSheet.types";
+import type { AChooseSourceSheetProps } from "@ValenceMobile/components/AChooseSourceSheet/AChooseSourceSheet.types";
 
 const MOST_PER_GROUP = 8;
 

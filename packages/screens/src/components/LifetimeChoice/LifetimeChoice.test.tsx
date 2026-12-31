@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { LifetimeChoice } from "./LifetimeChoice";
+import { LifetimeChoice } from "@ValenceScreens/components/LifetimeChoice/LifetimeChoice";
 
 describe("LifetimeChoice", () => {
   it("offers a day, a week and a month, and says which was chosen", async () => {

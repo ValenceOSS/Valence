@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aStreamOffer } from "@ValenceClient/testing/aStreamOffer";
-import { describeStreamOffer } from "./describeStreamOffer";
+import { describeStreamOffer } from "@ValenceClient/streams/describeStreamOffer";
 
 describe("describeStreamOffer", () => {
   it("says a stream’s picture, range, sound, size and whether it starts straight away", () => {

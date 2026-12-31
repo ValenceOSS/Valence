@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { viewingQueries } from "./viewingQueries";
+import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 
 const fetchWatchProgress = vi.hoisted(() => vi.fn());
 const fetchFavourites = vi.hoisted(() => vi.fn());

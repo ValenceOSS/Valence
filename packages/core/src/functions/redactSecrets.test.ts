@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { redactSecrets } from "./redactSecrets";
+import { redactSecrets } from "@ValenceCore/functions/redactSecrets";
 
 describe("redactSecrets", () => {
   it("hides the catalogue key from a request URL", () => {

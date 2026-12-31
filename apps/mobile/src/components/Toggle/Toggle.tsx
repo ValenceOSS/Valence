@@ -1,5 +1,5 @@
 import { Switch, View } from "react-native";
-import type { ToggleProps } from "./Toggle.types";
+import type { ToggleProps } from "@ValenceMobile/components/Toggle/Toggle.types";
 
 /**
  * A switch, and the only place one is drawn, in the system's own colours, sitting where the row

@@ -1,9 +1,9 @@
 import type { HistoryService } from "@ValenceServer/history/HistoryService";
-import { RANGE_DAYS } from "./RANGE_DAYS";
-import { SAME_PLAY_MS } from "./SAME_PLAY_MS";
-import { summariseStatistics } from "./summariseStatistics";
-import type { PlayRow } from "./StatisticsInputs";
-import type { PlayToRecord, StatisticsService } from "./StatisticsService";
+import { RANGE_DAYS } from "@ValenceServer/statistics/RANGE_DAYS";
+import { SAME_PLAY_MS } from "@ValenceServer/statistics/SAME_PLAY_MS";
+import { summariseStatistics } from "@ValenceServer/statistics/summariseStatistics";
+import type { PlayRow } from "@ValenceServer/statistics/StatisticsInputs";
+import type { PlayToRecord, StatisticsService } from "@ValenceServer/statistics/StatisticsService";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

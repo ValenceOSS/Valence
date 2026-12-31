@@ -16,7 +16,7 @@ import { whereIs } from "@ValenceMobile/carrying/whereIs";
 import { CARRIED_SCALE } from "@ValenceMobile/carrying/CARRIED_SCALE";
 import { SWEEPING } from "@ValenceMobile/carrying/SWEEPING";
 import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
-import type { ACarriedCopyProps } from "./ACarriedCopy.types";
+import type { ACarriedCopyProps } from "@ValenceMobile/components/TheCarrying/components/ACarriedCopy/ACarriedCopy.types";
 
 const LIFTS_BY = 18;
 

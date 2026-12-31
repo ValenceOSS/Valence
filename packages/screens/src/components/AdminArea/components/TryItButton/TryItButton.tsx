@@ -1,7 +1,7 @@
 import { Check as CheckIcon, X as XIcon } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
-import type { TryItButtonProps } from "./TryItButton.types";
+import type { TryItButtonProps } from "@ValenceScreens/components/AdminArea/components/TryItButton/TryItButton.types";
 import { t } from "@ValenceI18n/t";
 
 /**

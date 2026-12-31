@@ -3,10 +3,10 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { loopLayer } from "./loopLayer";
-import { settleLayer } from "./settleLayer";
-import type { StackingMarkProps } from "./StackingMark.types";
-import "./stackingMark.css";
+import { loopLayer } from "@ValenceLabs/core/components/StackingMark/loopLayer";
+import { settleLayer } from "@ValenceLabs/core/components/StackingMark/settleLayer";
+import type { StackingMarkProps } from "@ValenceLabs/core/components/StackingMark/StackingMark.types";
+import "@ValenceLabs/core/components/StackingMark/stackingMark.css";
 
 const BANDS = [
   {

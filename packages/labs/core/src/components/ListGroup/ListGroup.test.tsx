@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ListGroup } from "./ListGroup";
+import { ListGroup } from "@ValenceLabs/core/components/ListGroup/ListGroup";
 
 describe("ListGroup", () => {
   it("names its fields as one group", () => {

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { View } from "react-native";
 import { TheNowPlaying } from "@ValenceMobile/components/ATrackList/components/TheNowPlaying/TheNowPlaying";
 import { useTrackRows } from "@ValenceMobile/components/ATrackList/useTrackRows";
-import type { ATrackListProps } from "./ATrackList.types";
+import type { ATrackListProps } from "@ValenceMobile/components/ATrackList/ATrackList.types";
 
 /**
  * A list of tracks, any of which plays the list from there, as the web's track lists do: an

@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Reorder, useDragControls } from "motion/react";
-import type { MovableRoleProps } from "./MovableRole.types";
+import type { MovableRoleProps } from "@ValenceScreens/components/AdminArea/components/RolesPanel/components/RoleList/components/MovableRole/MovableRole.types";
 
 // oxlint-disable-next-line valence/no-hard-coded-strings -- a CSS selector, not words anyone reads
 const MENU = "[data-role-menu]";

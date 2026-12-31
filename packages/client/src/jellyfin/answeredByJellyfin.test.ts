@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { answeredByJellyfin } from "./answeredByJellyfin";
-import { recogniseJellyfinAt } from "./recogniseJellyfinAt";
-import { aFakeJellyfin } from "./testing/aFakeJellyfin";
-import { aFakeStore } from "./testing/aFakeStore";
+import { answeredByJellyfin } from "@ValenceClient/jellyfin/answeredByJellyfin";
+import { recogniseJellyfinAt } from "@ValenceClient/jellyfin/recogniseJellyfinAt";
+import { aFakeJellyfin } from "@ValenceClient/jellyfin/testing/aFakeJellyfin";
+import { aFakeStore } from "@ValenceClient/jellyfin/testing/aFakeStore";
 
 describe("answeredByJellyfin", () => {
   beforeEach(() => {

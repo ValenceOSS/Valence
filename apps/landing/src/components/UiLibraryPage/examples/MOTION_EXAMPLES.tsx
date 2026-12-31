@@ -18,7 +18,7 @@ import { HoverHighlightDemo } from "@ValenceLanding/components/UiLibraryPage/exa
 import { MenuPagesDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/MenuPagesDemo";
 import { MoodBackgroundDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/MoodBackgroundDemo";
 import { SlidingMarkDemo } from "@ValenceLanding/components/UiLibraryPage/examples/demos/SlidingMarkDemo";
-import type { UiExample } from "./UiExample.types";
+import type { UiExample } from "@ValenceLanding/components/UiLibraryPage/examples/UiExample.types";
 
 const MOTION_EXAMPLES: Readonly<Record<string, readonly UiExample[]>> = {
   AnimatedIcon: [

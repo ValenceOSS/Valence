@@ -18,9 +18,9 @@ import { rowsOf } from "@ValenceTv/screens/MusicCollection/rowsOf";
 import { firstOfTheMix } from "@ValenceClient/music/firstOfTheMix";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { tokens } from "@ValenceTv/theme/tokens";
-import { useCollection } from "./useCollection";
+import { useCollection } from "@ValenceTv/screens/MusicCollection/useCollection";
 import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
-import type { MusicCollectionProps } from "./MusicCollection.types";
+import type { MusicCollectionProps } from "@ValenceTv/screens/MusicCollection/MusicCollection.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { xtreamStreamAddressOf } from "./xtreamStreamAddressOf";
+import { xtreamStreamAddressOf } from "@ValenceServer/live/xtreamStreamAddressOf";
 
 describe("xtreamStreamAddressOf", () => {
   it("plays a channel as MPEG-TS under the account", () => {

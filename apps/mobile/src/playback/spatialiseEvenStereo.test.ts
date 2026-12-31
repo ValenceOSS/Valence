@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from "expo";
-import { spatialiseEvenStereo } from "./spatialiseEvenStereo";
+import { spatialiseEvenStereo } from "@ValenceMobile/playback/spatialiseEvenStereo";
 import type { VideoPlayer } from "expo-video";
 
 jest.mock("expo", () => ({

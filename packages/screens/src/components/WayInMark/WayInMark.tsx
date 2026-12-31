@@ -3,7 +3,7 @@ import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { liquidSpring } from "@ValenceLabs/core/animations/liquidSpring";
 import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
-import type { WayInMarkProps } from "./WayInMark.types";
+import type { WayInMarkProps } from "@ValenceScreens/components/WayInMark/WayInMark.types";
 
 const OURS = "valence";
 

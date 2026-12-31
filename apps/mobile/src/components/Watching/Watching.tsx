@@ -108,7 +108,7 @@ import { presenceHealthOfExpo } from "@ValenceNative/playback/presenceHealthOfEx
 import { useFollowTheRoom } from "@ValenceClient/party/useFollowTheRoom";
 import { usePartyPlayback } from "@ValenceClient/party/usePartyPlayback";
 import { useAskableAlong } from "@ValenceClient/party/useAskableAlong";
-import type { StoppedBy, WatchingProps } from "./Watching.types";
+import type { StoppedBy, WatchingProps } from "@ValenceMobile/components/Watching/Watching.types";
 import type { VideoPlayer, VideoSource, VideoView as VideoViewRef } from "expo-video";
 import type { QualityPreference } from "@ValenceClient/playback/qualityPreference";
 import type { MediaSegment } from "@ValenceClient/playback/fetchSegments";
@@ -117,7 +117,7 @@ import type { VideoChapter } from "@ValenceContracts/schemas/VideoChapter";
 import type { StartedSession } from "@ValenceClient/playback/startPlaybackSession";
 import type { StreamReading } from "@ValenceClient/playback/describeStreamStats";
 import { t } from "@ValenceI18n/t";
-import { ThePlaybackProblem } from "./components/ThePlaybackProblem/ThePlaybackProblem";
+import { ThePlaybackProblem } from "@ValenceMobile/components/Watching/components/ThePlaybackProblem/ThePlaybackProblem";
 import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybackProblem";
 import { describeProblemDetails } from "@ValenceClient/playback/describeProblemDetails";
 import { reportWhatStopped } from "@ValenceClient/playback/reportWhatStopped";

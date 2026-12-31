@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isSnapshotName } from "@ValenceServer/db/isSnapshotName";
-import { nameBackup } from "./nameBackup";
+import { nameBackup } from "@ValenceServer/backups/nameBackup";
 
 const AT = new Date("2026-10-17T03:04:05.678Z");
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cataloguePicturePath } from "./cataloguePicturePath";
+import { cataloguePicturePath } from "@ValenceServer/images/cataloguePicturePath";
 
 describe("cataloguePicturePath", () => {
   it("serves a catalogue picture from this server, keeping its size and file", () => {

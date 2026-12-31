@@ -5,7 +5,7 @@ import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { StretchPill } from "@ValenceTv/components/StretchPill/StretchPill";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { TabBarProps } from "./TabBar.types";
+import type { TabBarProps } from "@ValenceTv/components/TabBar/TabBar.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

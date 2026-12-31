@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Answer } from "@ValenceClient/admin/sendToServer";
 import type { MediaImportRun } from "@ValenceContracts/schemas/MediaImport";
 import { aMediaImportRun } from "@ValenceScreens/components/ImportWizard/aMediaImportRun";
-import { ImportStep } from "./ImportStep";
+import { ImportStep } from "@ValenceScreens/components/ImportWizard/components/ImportStep/ImportStep";
 
 const fetchImportRun = vi.fn<(runId: string) => Promise<Answer<MediaImportRun>>>();
 const startMediaImport = vi.fn<(runId: string) => Promise<Answer<MediaImportRun>>>();

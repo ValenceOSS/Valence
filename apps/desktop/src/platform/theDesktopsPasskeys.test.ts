@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { forgetPlatform, installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
-import { theDesktopsPasskeys } from "./theDesktopsPasskeys";
+import { theDesktopsPasskeys } from "@ValenceDesktop/platform/theDesktopsPasskeys";
 import type { DesktopPasskeys } from "@ValenceDesktop/TheWindow.types";
 
 const { swapTheHandBack } = vi.hoisted(() => ({

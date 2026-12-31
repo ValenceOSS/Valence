@@ -6,7 +6,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
 import { aBookArrangement } from "@ValenceScreens/testing/aBookArrangement";
 import type { BookArrangement } from "@ValenceScreens/books/BookArrangement";
-import { BookLibrary } from "./BookLibrary";
+import { BookLibrary } from "@ValenceScreens/components/BookLibrary/BookLibrary";
 import type { Book } from "@ValenceContracts/schemas/Book";
 import type * as FetchBooks from "@ValenceClient/books/fetchBooks";
 

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ArtworkTile } from "./ArtworkTile";
+import { ArtworkTile } from "@ValenceScreens/components/AdminArea/components/ArtworkPicker/components/ArtworkTile/ArtworkTile";
 
 describe("ArtworkTile", () => {
   it("draws the picture, noting its language, and says when it is chosen", () => {

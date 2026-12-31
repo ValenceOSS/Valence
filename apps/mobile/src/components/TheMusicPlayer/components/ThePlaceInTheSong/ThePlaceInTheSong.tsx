@@ -6,7 +6,7 @@ import { asAClock } from "@ValenceMobile/components/Watching/asAClock";
 import { useTheMusic } from "@ValenceMobile/hooks/useTheMusic";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ThePlaceInTheSongProps } from "./ThePlaceInTheSong.types";
+import type { ThePlaceInTheSongProps } from "@ValenceMobile/components/TheMusicPlayer/components/ThePlaceInTheSong/ThePlaceInTheSong.types";
 import { t } from "@ValenceI18n/t";
 
 const styles = StyleSheet.create({

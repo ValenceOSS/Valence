@@ -3,7 +3,7 @@ import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
-import { ThisServerCard } from "./ThisServerCard";
+import { ThisServerCard } from "@ValenceScreens/components/AdminArea/components/LinkedServersPanel/components/ThisServerCard/ThisServerCard";
 import type { LinkIdentity, LinkIdentityChange } from "@ValenceContracts/schemas/LinkedServer";
 
 Object.defineProperty(URL, "createObjectURL", {

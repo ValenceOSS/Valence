@@ -7,7 +7,7 @@ import { Icon } from "@ValenceTv/components/Icon/Icon";
 import * as Keyline from "@keyline-icons/react-native/fill";
 import { glyphFor } from "@ValenceSDK/surface/glyphFor";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PluginRowProps } from "./PluginRow.types";
+import type { PluginRowProps } from "@ValenceTv/components/PluginSurface/components/PluginRow/PluginRow.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const PICTURE = 72;

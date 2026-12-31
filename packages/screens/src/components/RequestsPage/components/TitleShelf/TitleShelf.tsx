@@ -1,7 +1,7 @@
 import { Rail } from "@ValenceLabs/core/components/Rail/Rail";
 import { CatalogueTile } from "@ValenceScreens/components/RequestsPage/components/CatalogueTile/CatalogueTile";
 import { SeeAllButton } from "@ValenceScreens/components/RequestsPage/components/SeeAllButton/SeeAllButton";
-import type { TitleShelfProps } from "./TitleShelf.types";
+import type { TitleShelfProps } from "@ValenceScreens/components/RequestsPage/components/TitleShelf/TitleShelf.types";
 
 /**
  * One shelf of films or series to ask for, with a way to see the whole list it was taken from

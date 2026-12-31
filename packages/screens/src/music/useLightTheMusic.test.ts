@@ -1,11 +1,11 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { setMusicLights, useMusicLights } from "./musicLights";
-import { useLightTheMusic } from "./useLightTheMusic";
+import { setMusicLights, useMusicLights } from "@ValenceScreens/music/musicLights";
+import { useLightTheMusic } from "@ValenceScreens/music/useLightTheMusic";
 
 const cast = vi.hoisted(() => ({ lights: [{ color: "rgb(9 9 9)" }] }));
 
-vi.mock("./useArtworkLights", () => ({ useArtworkLights: () => cast.lights }));
+vi.mock("@ValenceScreens/music/useArtworkLights", () => ({ useArtworkLights: () => cast.lights }));
 
 afterEach(() => {
   setMusicLights([]);

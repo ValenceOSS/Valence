@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { ACornerWordProps } from "./ACornerWord.types";
+import type { ACornerWordProps } from "@ValenceMobile/components/ACornerWord/ACornerWord.types";
 
 const styles = StyleSheet.create({
   pill: {

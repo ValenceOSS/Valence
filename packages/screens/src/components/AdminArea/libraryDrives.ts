@@ -1,7 +1,7 @@
-import { driveKeyOf } from "./driveKeyOf";
-import { libraryDisks } from "./libraryDisks";
-import { wholeDriveOf } from "./wholeDriveOf";
-import type { DiskUse } from "./libraryDisks";
+import { driveKeyOf } from "@ValenceScreens/components/AdminArea/driveKeyOf";
+import { libraryDisks } from "@ValenceScreens/components/AdminArea/libraryDisks";
+import { wholeDriveOf } from "@ValenceScreens/components/AdminArea/wholeDriveOf";
+import type { DiskUse } from "@ValenceScreens/components/AdminArea/libraryDisks";
 
 /**
  * Finds every drive a set of libraries lives on, each once, the one with the least room left first,

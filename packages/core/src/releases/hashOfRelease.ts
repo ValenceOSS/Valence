@@ -1,4 +1,4 @@
-import { readMagnetHash } from "./readMagnetHash";
+import { readMagnetHash } from "@ValenceCore/releases/readMagnetHash";
 import type { Release } from "@ValenceContracts/schemas/Indexer";
 
 /**

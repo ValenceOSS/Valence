@@ -3,7 +3,7 @@ import { Button } from "@ValenceTv/components/Button/Button";
 import { QrCode } from "@ValenceTv/components/QrCode/QrCode";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ScanToConnectProps } from "./ScanToConnect.types";
+import type { ScanToConnectProps } from "@ValenceTv/components/ScanToConnect/ScanToConnect.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

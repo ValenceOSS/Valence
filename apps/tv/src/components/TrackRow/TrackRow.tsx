@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { NumberedRow } from "@ValenceTv/components/NumberedRow/NumberedRow";
-import type { TrackRowProps } from "./TrackRow.types";
+import type { TrackRowProps } from "@ValenceTv/components/TrackRow/TrackRow.types";
 import { t } from "@ValenceI18n/t";
 
 /**

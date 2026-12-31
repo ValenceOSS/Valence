@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fillValue } from "./fillValue";
-import { STOP_MARK } from "./STOP_MARK";
+import { fillValue } from "@ValenceI18n/fillValue";
+import { STOP_MARK } from "@ValenceI18n/STOP_MARK";
 
 describe("fillValue", () => {
   it("writes a count the language’s way, and any other number as it is", () => {

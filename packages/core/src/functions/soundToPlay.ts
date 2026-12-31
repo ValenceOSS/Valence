@@ -1,7 +1,11 @@
-import { describeLanguage, readLanguage, selectAudioStream } from "./describeTrack";
-import { languageInEnglish } from "./languageInEnglish";
-import { whySoundIsRefused } from "./whySoundIsRefused";
-import { wordsBesideTheFormat } from "./wordsBesideTheFormat";
+import {
+  describeLanguage,
+  readLanguage,
+  selectAudioStream,
+} from "@ValenceCore/functions/describeTrack";
+import { languageInEnglish } from "@ValenceCore/functions/languageInEnglish";
+import { whySoundIsRefused } from "@ValenceCore/functions/whySoundIsRefused";
+import { wordsBesideTheFormat } from "@ValenceCore/functions/wordsBesideTheFormat";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";
 import type { DeviceProfile } from "@ValenceContracts/schemas/DeviceProfile";
 

@@ -1,6 +1,6 @@
 import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import { CARD_ORIGINS } from "@ValenceMobile/components/ACardOrigins/CARD_ORIGINS";
-import type { AnOriginHereProps } from "./AnOriginHere.types";
+import type { AnOriginHereProps } from "@ValenceMobile/components/ACard/components/AnOriginHere/AnOriginHere.types";
 
 /**
  * Works out where a card standing on its own comes from, for a card drawn with no shelf or grid

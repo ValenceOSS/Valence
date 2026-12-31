@@ -5,7 +5,7 @@ import { renderInAnAddress } from "@ValenceScreens/testing/renderInAnAddress";
 import { aFakeMusicPlayer } from "@ValenceClient/testing/aFakeMusicPlayer";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { answerMusicRequests } from "@ValenceScreens/testing/answerMusicRequests";
-import { MixView } from "./MixView";
+import { MixView } from "@ValenceScreens/components/MusicPage/components/MixView/MixView";
 
 vi.mock("@ValenceClient/requests/useMayRequestMusic", () => ({ useMayRequestMusic: () => true }));
 

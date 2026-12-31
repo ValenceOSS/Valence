@@ -1,7 +1,7 @@
 import { PROFILE_COLOURS } from "@ValenceContracts/schemas/ViewerProfile";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
-import type { Askable } from "./whoCanBeAsked";
+import type { Askable } from "@ValenceClient/party/whoCanBeAsked";
 
 type AskableFace = Pick<ViewerProfile, "id" | "name" | "colour" | "avatar" | "updatedAt"> & {
   pictureUrl?: string | undefined;

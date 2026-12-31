@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { chainRunsHere } from "./chainRunsHere";
-import type { VerifiedChain } from "./chainRunsHere";
+import { chainRunsHere } from "@ValenceCore/functions/chainRunsHere";
+import type { VerifiedChain } from "@ValenceCore/functions/chainRunsHere";
 
 const chainOf = (over: Partial<VerifiedChain> = {}): VerifiedChain => ({
   accel: "vaapi",

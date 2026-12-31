@@ -1,10 +1,10 @@
-import type { SpinnerProps } from "./Spinner.types";
+import type { SpinnerProps } from "@ValenceLabs/core/components/Spinner/Spinner.types";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import "./spinner.css";
-import { spinnerArcStyles } from "./spinnerArcStyles";
-import { spinnerGlyphStyles } from "./spinnerGlyphStyles";
-import { spinnerStyles } from "./spinnerStyles";
-import { spinnerTurnStyles } from "./spinnerTurnStyles";
+import "@ValenceLabs/core/components/Spinner/spinner.css";
+import { spinnerArcStyles } from "@ValenceLabs/core/components/Spinner/spinnerArcStyles";
+import { spinnerGlyphStyles } from "@ValenceLabs/core/components/Spinner/spinnerGlyphStyles";
+import { spinnerStyles } from "@ValenceLabs/core/components/Spinner/spinnerStyles";
+import { spinnerTurnStyles } from "@ValenceLabs/core/components/Spinner/spinnerTurnStyles";
 
 const CHECK = "M7.5 12.25 10.5 15.25 16.75 8.75";
 const CROSS = "M8.5 8.5 15.5 15.5M15.5 8.5 8.5 15.5";

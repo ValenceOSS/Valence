@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeToneMappingCheck } from "./describeToneMappingCheck";
+import { describeToneMappingCheck } from "@ValenceScreens/components/VideoPlayer/components/StreamStats/describeToneMappingCheck";
 
 describe("describeToneMappingCheck", () => {
   it("says the check passed", () => {

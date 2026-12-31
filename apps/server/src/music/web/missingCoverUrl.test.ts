@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { missingCoverUrl } from "./missingCoverUrl";
+import { missingCoverUrl } from "@ValenceServer/music/web/missingCoverUrl";
 
 describe("missingCoverUrl", () => {
   it("asks for the release’s own cover where the song names its release, falling back on its name", () => {

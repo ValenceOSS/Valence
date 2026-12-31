@@ -24,7 +24,7 @@ import { ATodaysScreenTime } from "@ValenceMobile/components/TheAccount/componen
 import { AWeekOfScreenTime } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/components/AWeekOfScreenTime/AWeekOfScreenTime";
 import { useOwnersPinFirst } from "@ValenceMobile/components/TheAccount/useOwnersPinFirst";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { TheScreenTimeProps } from "./TheScreenTime.types";
+import type { TheScreenTimeProps } from "@ValenceMobile/components/TheAccount/components/TheScreenTime/TheScreenTime.types";
 import { t } from "@ValenceI18n/t";
 
 const FIRST_RULES: ScreenTimeRules = {

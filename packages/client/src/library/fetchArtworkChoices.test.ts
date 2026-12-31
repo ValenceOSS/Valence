@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchArtworkChoices } from "./fetchArtworkChoices";
+import { fetchArtworkChoices } from "@ValenceClient/library/fetchArtworkChoices";
 
 const CHOICES = {
   kind: "movie",

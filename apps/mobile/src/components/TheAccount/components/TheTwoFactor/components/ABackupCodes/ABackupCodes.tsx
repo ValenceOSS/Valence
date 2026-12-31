@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { MONOSPACE } from "@ValenceMobile/theme/MONOSPACE";
-import type { ABackupCodesProps } from "./ABackupCodes.types";
+import type { ABackupCodesProps } from "@ValenceMobile/components/TheAccount/components/TheTwoFactor/components/ABackupCodes/ABackupCodes.types";
 
 const styles = StyleSheet.create({
   code: { fontFamily: MONOSPACE, fontSize: 16 },

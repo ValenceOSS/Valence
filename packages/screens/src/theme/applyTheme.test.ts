@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyTheme } from "./applyTheme";
+import { applyTheme } from "@ValenceScreens/theme/applyTheme";
 
 describe("applyTheme", () => {
   it("marks the document with a chosen theme", () => {

@@ -1,6 +1,6 @@
-import { CatalogueSchema } from "./CatalogueSchema";
-import { catalogueSignedBy } from "./catalogueSignedBy";
-import type { Catalogue } from "./CatalogueSchema";
+import { CatalogueSchema } from "@ValenceSDK/package/CatalogueSchema";
+import { catalogueSignedBy } from "@ValenceSDK/package/catalogueSignedBy";
+import type { Catalogue } from "@ValenceSDK/package/CatalogueSchema";
 
 /**
  * Reads a plugin catalogue only once its signature holds against one of the given keys, and only

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { readTitlesTogether } from "./readTitlesTogether";
+import { readTitlesTogether } from "@ValenceClient/admin/readTitlesTogether";
 
 const TARGET = { mediaId: "00000000-0000-4000-8000-000000000001", scope: "title" as const };
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { QualityStepIdSchema } from "./QualityStep";
+import { QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
 
 const REENCODE_MODES = ["replace", "keep", "audioOnly"] as const;
 

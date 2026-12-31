@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { heldAgainst } from "./heldAgainst";
+import { heldAgainst } from "@ValenceServer/segments/heldAgainst";
 
 const printsOf = (...ids: string[]) => ids.map((mediaId) => ({ mediaId }));
 

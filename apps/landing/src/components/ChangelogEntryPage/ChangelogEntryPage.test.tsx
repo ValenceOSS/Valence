@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { renderWithRoutes } from "@ValenceLanding/testing/renderWithRoutes";
 import { CHANGELOG } from "@ValenceLanding/content/changelog/CHANGELOG";
-import { ChangelogEntryPage } from "./ChangelogEntryPage";
+import { ChangelogEntryPage } from "@ValenceLanding/components/ChangelogEntryPage/ChangelogEntryPage";
 
 describe("ChangelogEntryPage", () => {
   it("draws the release the address names, section by section", async () => {

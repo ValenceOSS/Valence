@@ -4,7 +4,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Field } from "@ValenceLabs/core/components/Field/Field";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { confirmItIsYou } from "@ValenceClient/session/auth";
-import type { ConfirmItIsYouProps } from "./ConfirmItIsYou.types";
+import type { ConfirmItIsYouProps } from "@ValenceScreens/components/PasskeySetup/components/ConfirmItIsYou/ConfirmItIsYou.types";
 import { t } from "@ValenceI18n/t";
 
 /**

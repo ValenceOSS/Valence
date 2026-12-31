@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { someLinkSettings } from "@ValenceServer/testing/someLinkSettings";
 import { twoLinkingServers } from "@ValenceServer/testing/twoLinkingServers";
-import { createLinkService } from "./createLinkService";
+import { createLinkService } from "@ValenceServer/linking/createLinkService";
 
 describe("createLinkService", () => {
   it("makes a key once, and is known by a fingerprint of it", async () => {

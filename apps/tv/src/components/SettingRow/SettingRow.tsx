@@ -6,7 +6,7 @@ import { lineFor } from "@ValenceTv/theme/lineFor";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
-import type { SettingRowProps } from "./SettingRow.types";
+import type { SettingRowProps } from "@ValenceTv/components/SettingRow/SettingRow.types";
 
 const ICON = 32;
 

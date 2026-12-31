@@ -2,7 +2,7 @@ import { useLayoutEffect } from "react";
 import { SvgXml } from "react-native-svg";
 import { useSayingWhenDrawn } from "@ValenceMobile/carrying/useSayingWhenDrawn";
 import { useDrawing } from "@ValenceClient/profiles/useDrawing";
-import type { ADrawingProps } from "./ADrawing.types";
+import type { ADrawingProps } from "@ValenceMobile/components/APicture/components/ADrawing/ADrawing.types";
 
 /**
  * A face the server draws as a vector, filling whatever holds it.

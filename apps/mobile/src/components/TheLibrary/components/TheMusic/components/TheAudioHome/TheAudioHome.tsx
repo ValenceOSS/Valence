@@ -39,7 +39,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import type { DiscoveredAudiobook } from "@ValenceContracts/schemas/AudiobookDiscovery";
 import type { MusicMixSummary } from "@ValenceContracts/schemas/MusicMix";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
-import type { TheAudioHomeProps } from "./TheAudioHome.types";
+import type { TheAudioHomeProps } from "@ValenceMobile/components/TheLibrary/components/TheMusic/components/TheAudioHome/TheAudioHome.types";
 import { t } from "@ValenceI18n/t";
 
 const RECENT = 18;

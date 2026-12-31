@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it, vi } from "vitest";
 import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
-import { createPresenceService } from "./PresenceService";
+import { createPresenceService } from "@ValenceServer/presence/PresenceService";
 import type { PlaybackPlan, Reason } from "@ValenceContracts/schemas/PlaybackPlan";
 
 const reason: Reason = {

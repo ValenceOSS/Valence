@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAskers } from "./describeAskers";
+import { describeAskers } from "@ValenceClient/requests/describeAskers";
 
 const PRIYA = { id: "p", name: "Priya" };
 const SAM = { id: "s", name: "Sam" };

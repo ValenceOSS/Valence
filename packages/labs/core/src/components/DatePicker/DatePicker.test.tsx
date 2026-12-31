@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { DatePicker } from "./DatePicker";
+import { DatePicker } from "@ValenceLabs/core/components/DatePicker/DatePicker";
 
 describe("DatePicker", () => {
   it("picks a day from its calendar", async () => {

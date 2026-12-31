@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SHOWCASE_TUNING } from "@ValenceLanding/components/HomePage/components/HomeFeatures/showcase/SHOWCASE_TUNING";
-import { LiveFeature } from "./LiveFeature";
+import { LiveFeature } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeaturePages/components/LiveFeature/LiveFeature";
 
 const heard = vi.hoisted(() => vi.fn());
 

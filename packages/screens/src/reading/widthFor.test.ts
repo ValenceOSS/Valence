@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { WIDEST, widthFor } from "./widthFor";
+import { WIDEST, widthFor } from "@ValenceScreens/reading/widthFor";
 
 afterEach(() => {
   vi.unstubAllGlobals();

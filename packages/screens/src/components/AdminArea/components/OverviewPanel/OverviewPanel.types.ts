@@ -1,5 +1,5 @@
 import type { ActiveSession, AdminOverview, Monitor } from "@ValenceClient/admin/fetchAdmin";
-import type { OverviewReading } from "./OverviewReading.types";
+import type { OverviewReading } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/OverviewReading.types";
 import type { Library } from "@ValenceContracts/schemas/Library";
 import type { LoadReading } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/LoadChart.types";
 

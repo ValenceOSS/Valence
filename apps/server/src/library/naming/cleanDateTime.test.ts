@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanDateTime } from "./cleanDateTime";
+import { cleanDateTime } from "@ValenceServer/library/naming/cleanDateTime";
 
 const CASES: [string, string, number | null][] = [
   ["The Wolf of Wall Street (2013).mkv", "The Wolf of Wall Street", 2013],

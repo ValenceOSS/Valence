@@ -1,6 +1,6 @@
 import { crc32 } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { storedZip } from "./storedZip";
+import { storedZip } from "@ValenceTranscoder/library/storedZip";
 
 /**
  * Reads the entries back out of an archive by its central directory, as a reader would.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MediaRequestAskSchema } from "@ValenceContracts/schemas/MediaRequest";
-import { whatAPeerMayAsk } from "./whatAPeerMayAsk";
+import { whatAPeerMayAsk } from "@ValenceServer/linking/whatAPeerMayAsk";
 
 describe("whatAPeerMayAsk", () => {
   it("keeps the title and its seasons, asked for plainly", () => {

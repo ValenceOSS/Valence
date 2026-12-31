@@ -7,7 +7,7 @@ import { chosenTheme } from "@ValenceClient/shell/theme";
 import { readPlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
 import { chooseLanguageHere } from "@ValenceClient/language/chooseLanguageHere";
 import { chosenLanguageHere } from "@ValenceClient/language/chosenLanguageHere";
-import { saveProfileDraft } from "./saveProfileDraft";
+import { saveProfileDraft } from "@ValenceScreens/profiles/saveProfileDraft";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 

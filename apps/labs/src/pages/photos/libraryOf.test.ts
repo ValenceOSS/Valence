@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryOf } from "./libraryOf";
+import { libraryOf } from "@ValenceLabsSite/pages/photos/libraryOf";
 
 describe("libraryOf", () => {
   it("makes a library of the size asked for, newest day first", () => {

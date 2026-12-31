@@ -7,7 +7,7 @@ import {
   keptArtworkName,
   keptChapterPrefix,
   keptTrackPrefix,
-} from "./filesOfKeptListening";
+} from "@ValenceClient/downloads/filesOfKeptListening";
 
 const PLAYS_ANYTHING = () => true;
 

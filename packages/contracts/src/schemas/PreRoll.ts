@@ -3,8 +3,8 @@ import {
   MOST_PRE_ROLL_CLIPS,
   PreRollOrderSchema,
   PreRollPlaysBeforeSchema,
-} from "./PreRollSettings";
-import { PreRollRuleSchema } from "./PreRollRule";
+} from "@ValenceContracts/schemas/PreRollSettings";
+import { PreRollRuleSchema } from "@ValenceContracts/schemas/PreRollRule";
 
 const PRE_ROLL_EXTENSIONS = [".mp4", ".m4v", ".mov"] as const;
 

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ResizablePanel } from "./ResizablePanel";
+import { ResizablePanel } from "@ValenceUI/ResizablePanel";
 import type * as MotionReact from "motion/react";
 
 const motion = vi.hoisted(() => ({ isReduced: true }));

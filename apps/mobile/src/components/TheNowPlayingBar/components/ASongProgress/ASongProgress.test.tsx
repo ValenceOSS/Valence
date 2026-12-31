@@ -5,7 +5,7 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { aTrack } from "@ValenceClient/testing/aTrack";
 import { thePhonesMusicPlayer } from "@ValenceMobile/music/thePhonesMusicPlayer";
 import { theDrawnRoot } from "@ValenceMobile/testing/theDrawnRoot";
-import { ASongProgress } from "./ASongProgress";
+import { ASongProgress } from "@ValenceMobile/components/TheNowPlayingBar/components/ASongProgress/ASongProgress";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

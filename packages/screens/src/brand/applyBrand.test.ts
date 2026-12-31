@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { applyBrand } from "./applyBrand";
+import { applyBrand } from "@ValenceScreens/brand/applyBrand";
 
 const VALENCE = { name: null, accent: null, description: null, logo: null };
 

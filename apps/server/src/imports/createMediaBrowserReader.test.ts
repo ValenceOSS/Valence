@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import type { FakeAnswer, FakeAsked } from "./aFakeSourceFetch";
-import { createSourceReader } from "./createSourceReader";
-import { readFixture } from "./readFixture";
-import { NO_IDS } from "./NO_IDS";
-import { SourceFailure } from "./SourceFailure";
-import type { SourceItem, SourceUser } from "./SourceReader";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import type { FakeAnswer, FakeAsked } from "@ValenceServer/imports/aFakeSourceFetch";
+import { createSourceReader } from "@ValenceServer/imports/createSourceReader";
+import { readFixture } from "@ValenceServer/imports/readFixture";
+import { NO_IDS } from "@ValenceServer/imports/NO_IDS";
+import { SourceFailure } from "@ValenceServer/imports/SourceFailure";
+import type { SourceItem, SourceUser } from "@ValenceServer/imports/SourceReader";
 
 const PAT = "6d2b1a3e-0000-4000-8000-000000000001";
 

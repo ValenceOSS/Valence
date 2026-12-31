@@ -1,7 +1,7 @@
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
-import type { AlbumCardProps } from "./AlbumCard.types";
-import { albumCardStyles } from "./albumCardStyles";
+import type { AlbumCardProps } from "@ValenceLabs/core/components/AlbumCard/AlbumCard.types";
+import { albumCardStyles } from "@ValenceLabs/core/components/AlbumCard/albumCardStyles";
 
 const LAYERS = [
   "z-3",

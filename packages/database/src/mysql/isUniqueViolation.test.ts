@@ -1,9 +1,9 @@
 import { sql } from "drizzle-orm";
 import { beforeAll, describe, expect, it } from "vitest";
-import { PLAYGROUND } from "./PLAYGROUND";
-import { aPlayground } from "./aPlayground";
-import { isUniqueViolation } from "./isUniqueViolation";
-import type { AnyDatabase } from "./AnyDatabase";
+import { PLAYGROUND } from "@ValenceDatabase/mysql/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/mysql/aPlayground";
+import { isUniqueViolation } from "@ValenceDatabase/mysql/isUniqueViolation";
+import type { AnyDatabase } from "@ValenceDatabase/mysql/AnyDatabase";
 
 let db: AnyDatabase;
 

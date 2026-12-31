@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isSameBook } from "./isSameBook";
+import { isSameBook } from "@ValenceServer/books/discover/isSameBook";
 
 describe("isSameBook", () => {
   it("matches a whole title to a part of the other either side of a colon", () => {

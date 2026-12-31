@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MediaSummarySchema } from "@ValenceContracts/schemas/Library";
-import { whereItFalls } from "./whereItFalls";
+import { whereItFalls } from "@ValenceClient/library/whereItFalls";
 
 const anEpisode = (numbers: { seasonNumber?: number; episodeNumber?: number }) =>
   MediaSummarySchema.parse({

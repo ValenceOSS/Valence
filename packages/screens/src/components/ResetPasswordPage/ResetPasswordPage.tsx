@@ -9,7 +9,7 @@ import { WayInMark } from "@ValenceScreens/components/WayInMark/WayInMark";
 import { resetPassword } from "@ValenceClient/session/resetPassword";
 import { MINIMUM_PASSWORD_LENGTH } from "@ValenceContracts/constants/MINIMUM_PASSWORD_LENGTH";
 import { ForgotPassword } from "@ValenceScreens/components/ForgotPassword/ForgotPassword";
-import type { ResetPasswordPageProps } from "./ResetPasswordPage.types";
+import type { ResetPasswordPageProps } from "@ValenceScreens/components/ResetPasswordPage/ResetPasswordPage.types";
 import { t } from "@ValenceI18n/t";
 
 /**
@@ -66,7 +66,7 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
       </header>
 
       <div className="mt-auto flex w-full max-w-md flex-col items-start gap-6 pt-16">
-        <h1 className="text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-text">
+        <h1 className="text-4xl font-semibold text-text sm:text-5xl">
           {t("screens.forgotPassword.resetYourPassword")}
         </h1>
 
@@ -102,8 +102,6 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
             >
               <Input
                 type="password"
-                size="lg"
-                shape="pill"
                 autoComplete="new-password"
                 autoFocus
                 value={password}
@@ -122,8 +120,6 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
             >
               <Input
                 type="password"
-                size="lg"
-                shape="pill"
                 autoComplete="new-password"
                 value={again}
                 onValueChange={setAgain}
@@ -133,8 +129,6 @@ const ResetPasswordPage = ({ name }: ResetPasswordPageProps) => {
             <Button
               type="submit"
               variant="primary"
-              size="lg"
-              shape="pill"
               morph={false}
               loading={isSaving}
               disabled={!isLongEnough || !isMatched}

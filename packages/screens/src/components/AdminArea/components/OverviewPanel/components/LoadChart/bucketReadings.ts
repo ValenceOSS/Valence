@@ -1,4 +1,4 @@
-import type { LoadReading } from "./LoadChart.types";
+import type { LoadReading } from "@ValenceScreens/components/AdminArea/components/OverviewPanel/components/LoadChart/LoadChart.types";
 
 /**
  * Thins a long run of readings to about as many as a chart can draw, by averaging each stretch of

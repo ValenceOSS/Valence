@@ -1,6 +1,6 @@
 import { whatIsWrongWithThePicture } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 import type { PictureLimits } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import type { Picture, PictureStore } from "./PictureStore";
+import type { Picture, PictureStore } from "@ValenceServer/pictures/PictureStore";
 
 /**
  * A picture the server keeps one of, held in memory, so the routes can be exercised without a disk.

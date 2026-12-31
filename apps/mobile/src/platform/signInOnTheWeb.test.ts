@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 import { requireOptionalNativeModule } from "expo";
 import { signInInATab } from "@ValenceMobile/platform/signInInATab";
-import { signInOnTheWeb } from "./signInOnTheWeb";
+import { signInOnTheWeb } from "@ValenceMobile/platform/signInOnTheWeb";
 
 jest.mock("@ValenceMobile/platform/signInInATab", () => ({ signInInATab: jest.fn() }));
 

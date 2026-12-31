@@ -1,7 +1,7 @@
 import { SQL } from "drizzle-orm";
 import { MySqlDialect, getTableConfig, mysqlTable, varchar } from "drizzle-orm/mysql-core";
 import { describe, expect, it } from "vitest";
-import { hashOf } from "./hashOf";
+import { hashOf } from "@ValenceDatabase/mysql/columns/hashOf";
 
 describe("hashOf", () => {
   it("stores the SHA-256 of the column it names, so a key can hold text too long to index", () => {

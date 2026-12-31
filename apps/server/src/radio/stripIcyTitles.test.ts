@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { stripIcyTitles } from "./stripIcyTitles";
+import { stripIcyTitles } from "@ValenceServer/radio/stripIcyTitles";
 
 const metadata = (said: string): number[] => {
   const bytes = [...new TextEncoder().encode(said)];

@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { useSurprise } from "./useSurprise";
+import { useSurprise } from "@ValenceScreens/library/useSurprise";
 import type { Surprise } from "@ValenceClient/library/pickAnything.types";
 
 const A_SHOW: Surprise = { kind: "show", showId: "show-1" };

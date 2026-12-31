@@ -8,7 +8,7 @@ import { ChoiceTile } from "@ValenceLabs/core/components/ChoiceTile/ChoiceTile";
 import { EmptyState } from "@ValenceLabs/core/components/EmptyState/EmptyState";
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { Skeleton } from "@ValenceLabs/core/components/Skeleton/Skeleton";
-import type { GifPickerProps } from "./GifPicker.types";
+import type { GifPickerProps } from "@ValenceLabs/core/components/GifPicker/GifPicker.types";
 
 const LOADING = ["a", "b", "c", "d", "e", "f"] as const;
 

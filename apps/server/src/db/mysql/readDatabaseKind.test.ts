@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { readDatabaseKind } from "./readDatabaseKind";
+import { readDatabaseKind } from "@ValenceServer/db/mysql/readDatabaseKind";
 
 const readMysqlFlavour = vi.hoisted(() => vi.fn(() => Promise.resolve("mariadb")));
 

@@ -1,7 +1,7 @@
 import { waitFor } from "@testing-library/react";
 import { renderHookInACache } from "@ValenceClient/testing/renderHookInACache";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useLikeThis } from "./useLikeThis";
+import { useLikeThis } from "@ValenceClient/library/useLikeThis";
 
 const { fetchLikeThis, serverHas } = vi.hoisted(() => ({
   fetchLikeThis: vi.fn(),

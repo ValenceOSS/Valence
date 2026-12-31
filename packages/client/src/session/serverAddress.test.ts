@@ -14,7 +14,7 @@ import {
   recentServerAddresses,
   rememberServerAddress,
   serverAddress,
-} from "./serverAddress";
+} from "@ValenceClient/session/serverAddress";
 
 let platform: Platform;
 

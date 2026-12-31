@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nameOfSegment } from "./nameOfSegment";
+import { nameOfSegment } from "@ValenceClient/playback/nameOfSegment";
 
 describe("nameOfSegment", () => {
   it("names each kind of marked stretch", () => {

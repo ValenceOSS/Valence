@@ -1,5 +1,5 @@
-import { aRuleTester } from "./aRuleTester";
-import { noAnchoredNames } from "./noAnchoredNames";
+import { aRuleTester } from "@ValenceLint/oxlint/aRuleTester";
+import { noAnchoredNames } from "@ValenceLint/oxlint/noAnchoredNames";
 
 const ruleTester = aRuleTester();
 const errors = [{ messageId: "anchored" }];

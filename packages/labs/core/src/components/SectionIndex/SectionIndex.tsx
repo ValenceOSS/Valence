@@ -3,7 +3,7 @@ import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { reduced } from "@ValenceLabs/core/animations/reduced";
 import { useSectionInView } from "@ValenceLabs/core/functions/useSectionInView";
-import type { SectionIndexProps } from "./SectionIndex.types";
+import type { SectionIndexProps } from "@ValenceLabs/core/components/SectionIndex/SectionIndex.types";
 
 /** A long page's sections listed down its side, marking the one being read and taking the page to any of them when pressed, keeping it marked until the page is scrolled by hand. */
 const SectionIndex = ({ label, sections, className }: SectionIndexProps) => {

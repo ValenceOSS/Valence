@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appleGenreOf } from "./appleGenreOf";
+import { appleGenreOf } from "@ValenceServer/requests/apple/appleGenreOf";
 
 describe("appleGenreOf", () => {
   it("finds Apple’s genre for the genre a music file names", () => {

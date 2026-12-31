@@ -4,7 +4,7 @@ import { EditorsArtwork } from "@ValenceScreens/components/EditorsArtwork/Editor
 import { PlaylistCover } from "@ValenceScreens/components/PlaylistCover/PlaylistCover";
 import { CoverLanding } from "@ValenceScreens/components/CoverLanding/CoverLanding";
 import { useEditorsPlaylistOf } from "@ValenceScreens/music/useEditorsPlaylistOf";
-import type { PlaylistArtProps } from "./PlaylistArt.types";
+import type { PlaylistArtProps } from "@ValenceScreens/components/PlaylistArt/PlaylistArt.types";
 
 /**
  * A playlist's picture, the same wherever it is drawn: one that follows an editors' playlist still

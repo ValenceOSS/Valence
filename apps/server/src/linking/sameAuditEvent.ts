@@ -1,4 +1,4 @@
-import type { AuditEntry } from "./LinkSharingStore";
+import type { AuditEntry } from "@ValenceServer/linking/LinkSharingStore";
 
 /**
  * What makes two entries of the audit the same thing happening again: the same server, the same

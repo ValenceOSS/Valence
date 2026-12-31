@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { createMemoryLinkStore } from "./createMemoryLinkStore";
-import { withLinkingNews } from "./withLinkingNews";
+import { createMemoryLinkStore } from "@ValenceServer/linking/createMemoryLinkStore";
+import { withLinkingNews } from "@ValenceServer/linking/withLinkingNews";
 
 const A_KEY = { kty: "OKP", crv: "Ed25519", x: "AAAA" } as const;
 

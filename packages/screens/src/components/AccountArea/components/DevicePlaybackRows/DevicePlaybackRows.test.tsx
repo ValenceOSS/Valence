@@ -2,7 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readPlaybackPreferences } from "@ValenceScreens/playback/playbackPreferences";
-import { DevicePlaybackRows } from "./DevicePlaybackRows";
+import { DevicePlaybackRows } from "@ValenceScreens/components/AccountArea/components/DevicePlaybackRows/DevicePlaybackRows";
 
 const asked = vi.hoisted(() => ({ readBrowserPlayer: vi.fn() }));
 

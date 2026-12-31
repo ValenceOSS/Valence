@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { trimMessage } from "./trimMessage";
+import { trimMessage } from "@ValenceCore/functions/trimMessage";
 
 describe("trimMessage", () => {
   it("drops empty lines, list items and quotes at either end", () => {

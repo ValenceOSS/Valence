@@ -1,8 +1,8 @@
 import { Editor } from "@tiptap/core";
 import { describe, expect, it } from "vitest";
-import { fromEditorDocument } from "./fromEditorDocument";
-import { messageExtensions } from "./messageExtensions";
-import { toEditorContent } from "./toEditorContent";
+import { fromEditorDocument } from "@ValenceLabs/core/components/RichTextInput/fromEditorDocument";
+import { messageExtensions } from "@ValenceLabs/core/components/RichTextInput/messageExtensions";
+import { toEditorContent } from "@ValenceLabs/core/components/RichTextInput/toEditorContent";
 
 describe("fromEditorDocument", () => {
   it("writes each paragraph as a line, keeping empty ones", () => {

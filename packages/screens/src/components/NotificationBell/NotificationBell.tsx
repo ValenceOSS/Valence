@@ -2,7 +2,7 @@ import { Inbox } from "@keyline-icons/react/fill";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Popover } from "@ValenceLabs/core/components/Popover/Popover";
 import { NotificationList } from "@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList";
-import type { NotificationBellProps } from "./NotificationBell.types";
+import type { NotificationBellProps } from "@ValenceScreens/components/NotificationBell/NotificationBell.types";
 import { t } from "@ValenceI18n/t";
 
 const COUNTED_UP_TO = 9;

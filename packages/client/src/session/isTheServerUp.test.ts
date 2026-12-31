@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isTheServerUp } from "./isTheServerUp";
+import { isTheServerUp } from "@ValenceClient/session/isTheServerUp";
 
 afterEach(() => {
   vi.unstubAllGlobals();

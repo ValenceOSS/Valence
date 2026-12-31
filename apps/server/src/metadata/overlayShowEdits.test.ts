@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { overlayShowEdits } from "./overlayShowEdits";
-import type { StoredTitleEdit } from "./createTitleEditStore";
+import { overlayShowEdits } from "@ValenceServer/metadata/overlayShowEdits";
+import type { StoredTitleEdit } from "@ValenceServer/metadata/createTitleEditStore";
 import type { TitleField, TitleValue } from "@ValenceContracts/schemas/TitleEdit";
 
 const SHAPE = {

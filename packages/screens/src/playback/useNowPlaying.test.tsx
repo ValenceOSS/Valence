@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
-import { useNowPlaying } from "./useNowPlaying";
-import type { NowPlaying } from "./useNowPlaying";
-import { claimTheSystemsControls } from "./claimTheSystemsControls";
+import { useNowPlaying } from "@ValenceScreens/playback/useNowPlaying";
+import type { NowPlaying } from "@ValenceScreens/playback/useNowPlaying";
+import { claimTheSystemsControls } from "@ValenceScreens/playback/claimTheSystemsControls";
 
 type Handler = ((details: { seekTime?: number; seekOffset?: number }) => void) | null;
 

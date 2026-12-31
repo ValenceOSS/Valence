@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSettings";
-import { createChapterFinder } from "./createChapterFinder";
-import type { ChapterFindingStore } from "./ChapterFindingStore";
+import { createChapterFinder } from "@ValenceServer/chapters/createChapterFinder";
+import type { ChapterFindingStore } from "@ValenceServer/chapters/ChapterFindingStore";
 
 const aStore = () => ({
   audiobookIds: vi.fn<ChapterFindingStore["audiobookIds"]>(() => Promise.resolve(["book"])),

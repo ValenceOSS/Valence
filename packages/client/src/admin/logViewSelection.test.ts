@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { defaultLogView } from "./defaultLogView";
-import { logFilterId, logViewSelection } from "./logViewSelection";
-import { logViewFromSelection } from "./logViewFromSelection";
+import { defaultLogView } from "@ValenceClient/admin/defaultLogView";
+import { logFilterId, logViewSelection } from "@ValenceClient/admin/logViewSelection";
+import { logViewFromSelection } from "@ValenceClient/admin/logViewFromSelection";
 
 describe("logFilterId", () => {
   it("names a filter the way the search box does", () => {

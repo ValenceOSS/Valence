@@ -4,7 +4,7 @@ import { serverPictureUrl } from "@ValenceClient/linking/serverPictureUrl";
 import { Face } from "@ValenceTv/components/Face/Face";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { ServerHeadingProps } from "./ServerHeading.types";
+import type { ServerHeadingProps } from "@ValenceTv/components/ServerHeading/ServerHeading.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 
 const FACE = 40;

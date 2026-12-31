@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { KeptListeningStanding } from "@ValenceClient/downloads/standingOfKeptListening";
-import { describeKeptListening } from "./describeKeptListening";
+import { describeKeptListening } from "@ValenceClient/downloads/describeKeptListening";
 
 /**
  * Something three songs in of twelve.

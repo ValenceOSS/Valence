@@ -1,7 +1,7 @@
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import { signInOnTheWeb } from "@ValenceMobile/platform/signInOnTheWeb";
-import { openOnThePhone } from "./openOnThePhone";
+import { openOnThePhone } from "@ValenceMobile/plugins/openOnThePhone";
 
 jest.mock("@ValenceMobile/platform/signInOnTheWeb", () => ({ signInOnTheWeb: jest.fn() }));
 

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { account, accountSetupLink, user } from "#dialect/Schema";
-import { createDatabaseSetupLinkService } from "./createDatabaseSetupLinkService";
-import { hashSetupToken } from "./hashSetupToken";
+import { createDatabaseSetupLinkService } from "@ValenceServer/accounts/setupLinks/createDatabaseSetupLinkService";
+import { hashSetupToken } from "@ValenceServer/accounts/setupLinks/hashSetupToken";
 
 const STARTING_POSTGRES_MS = 60_000;
 

@@ -5,7 +5,7 @@ import { describeCeiling } from "@ValenceContracts/schemas/LibraryAccess";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
 import type { LibraryReach } from "@ValenceContracts/schemas/LibraryAccess";
 import { t } from "@ValenceI18n/t";
-import { LibraryReachList } from "./LibraryReachList";
+import { LibraryReachList } from "@ValenceScreens/components/LibraryReachList/LibraryReachList";
 
 const SHELF: LibraryReach = {
   id: "2b6f0cc9-04f0-4f26-9f1a-1d5b2ea92d9f",

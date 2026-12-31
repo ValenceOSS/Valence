@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EMAIL_DEFAULTS } from "@ValenceContracts/schemas/EmailSettings";
-import { readEmailConnection } from "./readEmailConnection";
+import { readEmailConnection } from "@ValenceServer/email/readEmailConnection";
 
 const SAVED = {
   ...EMAIL_DEFAULTS,

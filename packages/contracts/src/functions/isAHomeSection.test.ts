@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isAHomeSection } from "./isAHomeSection";
+import { isAHomeSection } from "@ValenceContracts/functions/isAHomeSection";
 
 describe("isAHomeSection", () => {
   it("knows music and audiobooks, and nothing else", () => {

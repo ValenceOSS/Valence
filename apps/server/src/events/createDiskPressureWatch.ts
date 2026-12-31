@@ -1,4 +1,4 @@
-import { createReachabilityWatch } from "./createReachabilityWatch";
+import { createReachabilityWatch } from "@ValenceServer/events/createReachabilityWatch";
 import type { DiskUse } from "@ValenceServer/maintenance/DiskUse";
 
 type CreateDiskPressureWatchOptions = {

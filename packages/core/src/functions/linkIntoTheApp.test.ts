@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { linkIntoTheApp } from "./linkIntoTheApp";
-import { readALinkIntoTheApp } from "./readALinkIntoTheApp";
+import { linkIntoTheApp } from "@ValenceCore/functions/linkIntoTheApp";
+import { readALinkIntoTheApp } from "@ValenceCore/functions/readALinkIntoTheApp";
 
 const SERVER = "https://valence.example:8420";
 

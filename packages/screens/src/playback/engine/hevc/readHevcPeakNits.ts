@@ -1,4 +1,4 @@
-import { unescapeNal } from "./unescapeNal";
+import { unescapeNal } from "@ValenceScreens/playback/engine/hevc/unescapeNal";
 
 const PREFIX_SEI = 39;
 

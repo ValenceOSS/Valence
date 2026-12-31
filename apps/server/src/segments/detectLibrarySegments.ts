@@ -1,9 +1,9 @@
 import { addToGroup } from "@ValenceCore/functions/addToGroup";
 import type { Message } from "@ValenceI18n/MessageSchema";
-import { resolveSegments } from "./SegmentProvider";
-import type { SegmentCandidate, SegmentProvider } from "./SegmentProvider";
-import type { SegmentService } from "./SegmentService";
-import type { HeldSegment } from "./HeldSegment";
+import { resolveSegments } from "@ValenceServer/segments/SegmentProvider";
+import type { SegmentCandidate, SegmentProvider } from "@ValenceServer/segments/SegmentProvider";
+import type { SegmentService } from "@ValenceServer/segments/SegmentService";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
 import type { SegmentOrigin } from "@ValenceContracts/schemas/SegmentMarker";
 
 type Phase = {

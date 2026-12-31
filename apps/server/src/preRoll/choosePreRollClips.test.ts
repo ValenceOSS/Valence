@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { PreRollRuleSchema } from "@ValenceContracts/schemas/PreRollRule";
 import { PreRollSettingsSchema } from "@ValenceContracts/schemas/PreRollSettings";
-import { choosePreRollClips } from "./choosePreRollClips";
+import { choosePreRollClips } from "@ValenceServer/preRoll/choosePreRollClips";
 import type { PreRollMoment } from "@ValenceContracts/schemas/PreRoll";
-import type { PreRollTitle, PreRollWatcher } from "./choosePreRollClips";
+import type { PreRollTitle, PreRollWatcher } from "@ValenceServer/preRoll/choosePreRollClips";
 
 const CLIPS = [{ id: "one" }, { id: "two" }];
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { failuresWithin } from "./failuresWithin";
+import { failuresWithin } from "@ValenceServer/logging/failuresWithin";
 
 describe("failuresWithin", () => {
   it("lists a failure with nothing beneath it alone", () => {

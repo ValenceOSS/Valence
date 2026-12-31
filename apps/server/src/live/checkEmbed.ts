@@ -1,4 +1,4 @@
-import { headersFor } from "./headersFor";
+import { headersFor } from "@ValenceServer/live/headersFor";
 import type { LiveHealth } from "@ValenceContracts/schemas/LiveTv";
 
 const WAITS_MS = 12_000;

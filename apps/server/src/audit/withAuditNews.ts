@@ -1,4 +1,4 @@
-import type { AuditService } from "./AuditService";
+import type { AuditService } from "@ValenceServer/audit/AuditService";
 
 /**
  * Wraps the audit log so every entry it records is told to whoever is watching it, and an open audit

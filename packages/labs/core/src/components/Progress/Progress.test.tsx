@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Progress } from "./Progress";
+import { Progress } from "@ValenceLabs/core/components/Progress/Progress";
 
 describe("Progress", () => {
   it("says how far along it is", () => {

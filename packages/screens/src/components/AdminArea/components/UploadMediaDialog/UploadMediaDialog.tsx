@@ -31,11 +31,15 @@ import {
   subscribe as subscribeToScans,
 } from "@ValenceScreens/components/AdminArea/scanCoordinator";
 import { readingOf } from "@ValenceScreens/components/AdminArea/readingOf";
-import { queueUploads } from "./queueUploads";
-import { speedOfUpload } from "./speedOfUpload";
-import type { UploadSample } from "./speedOfUpload";
+import { queueUploads } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/queueUploads";
+import { speedOfUpload } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/speedOfUpload";
+import type { UploadSample } from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/speedOfUpload";
 import type { BadgeTone } from "@ValenceLabs/core/components/Badge/Badge.types";
-import type { QueuedUpload, UploadMediaDialogProps, UploadStatus } from "./UploadMediaDialog.types";
+import type {
+  QueuedUpload,
+  UploadMediaDialogProps,
+  UploadStatus,
+} from "@ValenceScreens/components/AdminArea/components/UploadMediaDialog/UploadMediaDialog.types";
 import { t } from "@ValenceI18n/t";
 
 const MOST_SKIPPED_NAMED = 12;

@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
-import { createTrustedKeys } from "./createTrustedKeys";
+import { createTrustedKeys } from "@ValenceServer/plugins/keys/createTrustedKeys";
 import type { TrustedKey } from "@ValenceContracts/schemas/Plugin";
 
 const aKey = () =>

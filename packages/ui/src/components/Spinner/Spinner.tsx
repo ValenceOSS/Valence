@@ -1,6 +1,6 @@
 import { StatusRing } from "@ValenceUI/StatusRing";
 import { cn } from "@ValenceUI/cn";
-import type { SpinnerProps, SpinnerSize } from "./Spinner.types";
+import type { SpinnerProps, SpinnerSize } from "@ValenceUI/Spinner.types";
 
 const SIZE_PIXELS: Record<SpinnerSize, number> = {
   xs: 12,

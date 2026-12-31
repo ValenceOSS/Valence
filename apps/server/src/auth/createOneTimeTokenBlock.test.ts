@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { describe, expect, it } from "vitest";
-import { createOneTimeTokenBlock } from "./createOneTimeTokenBlock";
+import { createOneTimeTokenBlock } from "@ValenceServer/auth/createOneTimeTokenBlock";
 
 const anApp = () => {
   const app = new Hono();

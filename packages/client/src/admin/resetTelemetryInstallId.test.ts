@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { resetTelemetryInstallId } from "./resetTelemetryInstallId";
+import { resetTelemetryInstallId } from "@ValenceClient/admin/resetTelemetryInstallId";
 
 const ID = "7c1f6a2e-4b1d-4c39-9a57-0e2f5b8d9c41";
 

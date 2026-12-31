@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readAirDate } from "./readAirDate";
+import { readAirDate } from "@ValenceServer/library/naming/readAirDate";
 
 describe("readAirDate", () => {
   it("reads a date written year first or day first", () => {

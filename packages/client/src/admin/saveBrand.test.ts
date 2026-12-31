@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { saveBrand } from "./saveBrand";
+import { saveBrand } from "@ValenceClient/admin/saveBrand";
 
 afterEach(() => {
   vi.unstubAllGlobals();

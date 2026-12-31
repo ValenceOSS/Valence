@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ExtraChoiceDialog } from "./ExtraChoiceDialog";
+import { ExtraChoiceDialog } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/MediaTitlePage/components/ExtraChoiceDialog/ExtraChoiceDialog";
 
 const { choosing } = vi.hoisted(() => ({
   choosing: vi.fn(() => Promise.resolve({ kind: "reached", count: 1, jobId: "job" })),

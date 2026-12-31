@@ -1,5 +1,5 @@
 import { cn } from "@ValenceUI/cn";
-import type { DialogTitleProps } from "./DialogTitle.types";
+import type { DialogTitleProps } from "@ValenceUI/DialogTitle.types";
 
 /**
  * The head of a dialog: what it is, optionally a face or a mark before it, a line explaining it,

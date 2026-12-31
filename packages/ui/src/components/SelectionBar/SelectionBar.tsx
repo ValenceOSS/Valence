@@ -1,6 +1,6 @@
 import { Button } from "@ValenceUI/Button";
 import { cn } from "@ValenceUI/cn";
-import type { SelectionBarProps } from "./SelectionBar.types";
+import type { SelectionBarProps } from "@ValenceUI/SelectionBar.types";
 import { t } from "@ValenceI18n/t";
 
 /**

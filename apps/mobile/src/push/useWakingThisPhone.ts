@@ -4,12 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import { notificationQueries } from "@ValenceClient/query/notificationQueries";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { registerThisPhone } from "@ValenceClient/notifications/registerThisPhone";
-import { askToNotifyThisPhone } from "./askToNotifyThisPhone";
-import { makeTheNotificationChannel } from "./makeTheNotificationChannel";
-import { shareTheSignIn } from "./shareTheSignIn";
-import { stopWakingThisPhone } from "./stopWakingThisPhone";
-import { thisPhonesPushAddress } from "./thisPhonesPushAddress";
-import { WAKES_THIS_PHONE } from "./WAKES_THIS_PHONE";
+import { askToNotifyThisPhone } from "@ValenceMobile/push/askToNotifyThisPhone";
+import { makeTheNotificationChannel } from "@ValenceMobile/push/makeTheNotificationChannel";
+import { shareTheSignIn } from "@ValenceMobile/push/shareTheSignIn";
+import { stopWakingThisPhone } from "@ValenceMobile/push/stopWakingThisPhone";
+import { thisPhonesPushAddress } from "@ValenceMobile/push/thisPhonesPushAddress";
+import { WAKES_THIS_PHONE } from "@ValenceMobile/push/WAKES_THIS_PHONE";
 
 /**
  * Registers this phone to be woken for notifications, where the server offers it and notifications

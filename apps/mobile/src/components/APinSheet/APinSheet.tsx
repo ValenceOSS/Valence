@@ -4,7 +4,7 @@ import { useChoosingAPin } from "@ValenceClient/profiles/useChoosingAPin";
 import { ABottomSheet } from "@ValenceMobile/components/ABottomSheet/ABottomSheet";
 import { APinEntry } from "@ValenceMobile/components/APinEntry/APinEntry";
 import { Words } from "@ValenceMobile/components/Words/Words";
-import type { APinSheetProps } from "./APinSheet.types";
+import type { APinSheetProps } from "@ValenceMobile/components/APinSheet/APinSheet.types";
 import { t } from "@ValenceI18n/t";
 
 const KEPT_FOR = 420;

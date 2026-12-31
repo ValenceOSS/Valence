@@ -1,6 +1,6 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useSettledValue } from "./useSettledValue";
+import { useSettledValue } from "@ValenceClient/profiles/useSettledValue";
 
 beforeEach(() => {
   vi.useFakeTimers();

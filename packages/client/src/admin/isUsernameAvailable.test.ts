@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { isUsernameAvailable } from "./isUsernameAvailable";
+import { isUsernameAvailable } from "@ValenceClient/admin/isUsernameAvailable";
 
 const fetchMock = vi.fn<(input: string, init?: RequestInit) => Promise<Response>>();
 

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderHook } from "@testing-library/react";
 import { useScreenTime } from "@ValenceClient/screenTime/useScreenTime";
 import type { ScreenTimeStanding } from "@ValenceContracts/schemas/ScreenTime";
-import { useScreenTimeNote } from "./useScreenTimeNote";
+import { useScreenTimeNote } from "@ValenceClient/screenTime/useScreenTimeNote";
 
 vi.mock("@ValenceClient/screenTime/useScreenTime", () => ({ useScreenTime: vi.fn() }));
 

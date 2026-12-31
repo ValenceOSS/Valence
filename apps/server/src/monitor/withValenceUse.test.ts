@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
-import { withValenceUse } from "./withValenceUse";
+import { withValenceUse } from "@ValenceServer/monitor/withValenceUse";
 
 const ReadingSchema = z.object({
   resources: z.object({

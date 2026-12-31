@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { Button } from "@ValenceMobile/components/Button/Button";
-import type { AReaderControlProps } from "./AReaderControl.types";
+import type { AReaderControlProps } from "@ValenceMobile/components/AReader/components/AReaderChrome/components/AReaderControl/AReaderControl.types";
 
 const REACH = 44;
 

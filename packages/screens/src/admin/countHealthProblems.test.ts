@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countHealthProblems } from "./countHealthProblems";
+import { countHealthProblems } from "@ValenceScreens/admin/countHealthProblems";
 
 const NOTHING = { total: 0, items: [] };
 

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { HeldVersion } from "./HeldVersion";
+import type { HeldVersion } from "@ValenceCore/apple/HeldVersion";
 
 const API = "https://api.appstoreconnect.apple.com/v1/";
 

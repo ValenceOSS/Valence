@@ -1,6 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { useHeldWhileLeaving } from "./useHeldWhileLeaving";
+import { useHeldWhileLeaving } from "@ValenceClient/shell/useHeldWhileLeaving";
 
 type Shown = { value: string | null; isPresent: boolean };
 

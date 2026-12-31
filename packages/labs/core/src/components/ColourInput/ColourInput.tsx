@@ -13,10 +13,13 @@ import { Slider } from "@ValenceLabs/core/components/Slider/Slider";
 import { ColourArea } from "@ValenceLabs/core/components/ColourInput/components/ColourArea/ColourArea";
 import { hexOfHsv } from "@ValenceCore/functions/hexOfHsv";
 import { hsvOf } from "@ValenceCore/functions/hsvOf";
-import { parseHex } from "./parseHex";
-import type { Hsv, ColourInputProps } from "./ColourInput.types";
-import { BLACK } from "./BLACK";
-import { STARTING_COLOUR } from "./STARTING_COLOUR";
+import { parseHex } from "@ValenceLabs/core/components/ColourInput/parseHex";
+import type {
+  Hsv,
+  ColourInputProps,
+} from "@ValenceLabs/core/components/ColourInput/ColourInput.types";
+import { BLACK } from "@ValenceLabs/core/components/ColourInput/BLACK";
+import { STARTING_COLOUR } from "@ValenceLabs/core/components/ColourInput/STARTING_COLOUR";
 import "@ValenceLabs/core/components/Input/input.css";
 import "@ValenceLabs/core/components/Dropdown/dropdown.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
@@ -129,7 +132,7 @@ const ColourInput = ({
         data-readonly={readOnly || undefined}
       >
         <Popover.Trigger
-          className="min-w-auto m-0 p-0 border-0 bg-transparent appearance-none box-border [corner-shape:round] [outline:none] [font:inherit] [text-align:inherit] text-inherit flex-none size-[calc(var(--h)*0.62)] rounded-[calc(var(--h)*0.62*var(--round))] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_18%,transparent)] [.v-colour-swatch>&]:size-(--h) [.v-colour-swatch>&]:rounded-[calc(var(--h)*0.34*var(--round))] [.v-colour-swatch>&]:[box-shadow:0_0_0_max(2px,calc(var(--h)*0.07))_var(--color-mist),0_2px_10px_color-mix(in_srgb,var(--color-void)_40%,transparent)] cursor-pointer transition-[transform,background-color] duration-[var(--bounce-dur),0.15s] ease-[var(--bounce-ease),ease] [.v-colour[data-shape=pill]_&]:rounded-[999px] focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-2 active:[transform:scale(0.88)] active:[transition-duration:0.12s,0.15s] pointer-fine:hover:not-disabled:[transform:scale(1.08)] [&&:disabled]:cursor-default [&&:disabled]:[transform:none] [.v-colour.v-colour[data-readonly]_&]:cursor-default [.v-colour.v-colour[data-readonly]_&]:[transform:none]"
+          className="min-w-auto m-0 p-0 border-0 bg-transparent appearance-none box-border [corner-shape:round] [outline:none] [font:inherit] [text-align:inherit] text-inherit flex-none size-[calc(var(--h)*0.62)] rounded-[calc(6px*var(--round))] [box-shadow:inset_0_0_0_1px_color-mix(in_srgb,var(--color-text)_18%,transparent)] [.v-colour-swatch>&]:size-(--h) [.v-colour-swatch>&]:rounded-[calc(var(--h)*0.34*var(--round))] [.v-colour-swatch>&]:[box-shadow:0_0_0_max(2px,calc(var(--h)*0.07))_var(--color-mist),0_2px_10px_color-mix(in_srgb,var(--color-void)_40%,transparent)] cursor-pointer transition-[transform,background-color] duration-[var(--bounce-dur),0.15s] ease-[var(--bounce-ease),ease] [.v-colour[data-shape=pill]_&]:rounded-[999px] focus-visible:[outline:var(--focus-ring)] focus-visible:outline-offset-2 active:[transform:scale(0.88)] active:[transition-duration:0.12s,0.15s] pointer-fine:hover:not-disabled:[transform:scale(1.08)] [&&:disabled]:cursor-default [&&:disabled]:[transform:none] [.v-colour.v-colour[data-readonly]_&]:cursor-default [.v-colour.v-colour[data-readonly]_&]:[transform:none]"
           disabled={disabled}
           aria-label={
             look === "swatch" && ariaLabel !== undefined

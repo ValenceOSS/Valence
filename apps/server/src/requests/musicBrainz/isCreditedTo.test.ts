@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCreditedTo } from "./isCreditedTo";
+import { isCreditedTo } from "@ValenceServer/requests/musicBrainz/isCreditedTo";
 
 describe("isCreditedTo", () => {
   it("finds an artist among those a credit names, however it is spelled", () => {

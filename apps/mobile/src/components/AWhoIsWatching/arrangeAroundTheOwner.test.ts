@@ -1,4 +1,4 @@
-import { arrangeAroundTheOwner } from "./arrangeAroundTheOwner";
+import { arrangeAroundTheOwner } from "@ValenceMobile/components/AWhoIsWatching/arrangeAroundTheOwner";
 
 const aProfile = (name: string, isOwner = false) => ({ name, isOwner });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { indexLikeness } from "./indexLikeness";
+import { indexLikeness } from "@ValenceServer/likeness/indexLikeness";
 
 const NOTHING_ALIKE = { genres: [], keywords: [], cast: [], crew: [], recommendations: [] };
 

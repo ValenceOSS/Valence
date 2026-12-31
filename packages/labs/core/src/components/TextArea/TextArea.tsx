@@ -1,6 +1,6 @@
 import { Field } from "@base-ui/react/field";
 import { useState, type ChangeEvent } from "react";
-import type { TextAreaProps } from "./TextArea.types";
+import type { TextAreaProps } from "@ValenceLabs/core/components/TextArea/TextArea.types";
 import "@ValenceLabs/core/components/Input/input.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { inputStyles } from "@ValenceLabs/core/components/Input/inputStyles";

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { A_NEW_CLIENT } from "./readDownloadClientForm";
-import { tabWithProblem } from "./tabWithProblem";
+import { A_NEW_CLIENT } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/readDownloadClientForm";
+import { tabWithProblem } from "@ValenceScreens/components/AdminArea/components/DownloadClientDialog/tabWithProblem";
 
 describe("tabWithProblem", () => {
   it("is none where nothing is wrong", () => {

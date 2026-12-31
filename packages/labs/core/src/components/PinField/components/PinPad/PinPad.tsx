@@ -1,7 +1,7 @@
 import type { PointerEvent } from "react";
 import { Delete } from "@keyline-icons/react";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
-import type { PinPadProps } from "./PinPad.types";
+import type { PinPadProps } from "@ValenceLabs/core/components/PinField/components/PinPad/PinPad.types";
 
 const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 

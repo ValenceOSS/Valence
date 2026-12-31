@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { createIndexerClient } from "./createIndexerClient";
-import { createPacer } from "./createPacer";
-import { CaptchaNeeded } from "./CaptchaNeeded";
+import { createIndexerClient } from "@ValenceRequests/indexers/createIndexerClient";
+import { createPacer } from "@ValenceRequests/indexers/createPacer";
+import { CaptchaNeeded } from "@ValenceRequests/indexers/CaptchaNeeded";
 import { readDefinition } from "@ValenceRequests/cardigann/readDefinition";
 import { createSiteClient } from "@ValenceRequests/cardigann/createSiteClient";
 import type { SiteFetch } from "@ValenceRequests/cardigann/createSiteClient";
-import type { IndexerConnection } from "./createIndexerClient";
+import type { IndexerConnection } from "@ValenceRequests/indexers/createIndexerClient";
 
 const JACKETT: IndexerConnection = {
   id: "0f8fad5b-d9cb-469f-a165-70867728950e",

@@ -3,7 +3,7 @@ import { Film, Inbox } from "@keyline-icons/react-native";
 import { render, userEvent } from "@testing-library/react-native";
 import { setMinimized } from "expo-glass-tabs/build/minimize-context";
 import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
-import { AGlassTabs } from "./AGlassTabs";
+import { AGlassTabs } from "@ValenceMobile/components/TheTabs/components/AGlassTabs/AGlassTabs";
 
 const TABS = [
   { id: "library", label: "Library", icon: Film, symbol: "film.stack" },

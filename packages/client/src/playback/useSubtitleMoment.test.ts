@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useSubtitleMoment } from "./useSubtitleMoment";
-import type { SubtitleCue } from "./fetchSubtitleCues";
+import { useSubtitleMoment } from "@ValenceClient/playback/useSubtitleMoment";
+import type { SubtitleCue } from "@ValenceClient/playback/fetchSubtitleCues";
 
 const aCue = (from: number, to: number): SubtitleCue => ({
   from,

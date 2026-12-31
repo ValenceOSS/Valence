@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import { PLAYER_LOOK } from "@ValenceMobile/components/Watching/PLAYER_LOOK";
-import type { APlayerCapsuleProps } from "./APlayerCapsule.types";
+import type { APlayerCapsuleProps } from "@ValenceMobile/components/Watching/components/APlayerCapsule/APlayerCapsule.types";
 
 const styles = StyleSheet.create({
   capsule: {

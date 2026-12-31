@@ -14,7 +14,7 @@ import { EPISODE_STILL } from "@ValenceMobile/components/AShow/components/EPISOD
 import { onThisServer } from "@ValenceMobile/platform/onThisServer";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
-import type { AnEpisodeProps } from "./AnEpisode.types";
+import type { AnEpisodeProps } from "@ValenceMobile/components/AShow/components/AnEpisode/AnEpisode.types";
 import { t } from "@ValenceI18n/t";
 import { numberedEpisodeTitle } from "@ValenceCore/functions/numberedEpisodeTitle";
 

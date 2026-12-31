@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mysqlTlsArguments } from "./mysqlTlsArguments";
+import { mysqlTlsArguments } from "@ValenceServer/db/mysql/server/mysqlTlsArguments";
 
 describe("mysqlTlsArguments", () => {
   it("adds nothing where TLS is off", () => {

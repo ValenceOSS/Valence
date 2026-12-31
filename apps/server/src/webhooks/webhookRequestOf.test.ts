@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { aShownRequest } from "@ValenceServer/testing/aShownRequest";
-import { webhookRequestOf } from "./webhookRequestOf";
+import { webhookRequestOf } from "@ValenceServer/webhooks/webhookRequestOf";
 
 describe("webhookRequestOf", () => {
   it("carries what was asked for, by whom, and where it has got to", () => {

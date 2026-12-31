@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createJellyfinPlays } from "./createJellyfinPlays";
+import { createJellyfinPlays } from "@ValenceServer/jellyfin/createJellyfinPlays";
 
 const play = {
   sessionId: "session",

@@ -5,7 +5,7 @@ import { DropdownPopup } from "@ValenceLabs/core/components/DropdownPopup/Dropdo
 import { DropdownRoot } from "@ValenceLabs/core/components/DropdownRoot/DropdownRoot";
 import { DropdownTrigger } from "@ValenceLabs/core/components/DropdownTrigger/DropdownTrigger";
 import { DropdownTiles } from "@ValenceLabs/core/components/DropdownTiles/DropdownTiles";
-import { DropdownTile } from "./DropdownTile";
+import { DropdownTile } from "@ValenceLabs/core/components/DropdownTile/DropdownTile";
 
 describe("DropdownTile", () => {
   it("reads out the one in force and tells when one is chosen", async () => {

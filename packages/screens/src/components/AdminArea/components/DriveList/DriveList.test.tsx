@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { Hardware } from "@ValenceContracts/schemas/Hardware";
-import { DriveList } from "./DriveList";
+import { DriveList } from "@ValenceScreens/components/AdminArea/components/DriveList/DriveList";
 
 const machine = (change: Partial<Hardware> = {}): Hardware => ({
   surroundings: "host",

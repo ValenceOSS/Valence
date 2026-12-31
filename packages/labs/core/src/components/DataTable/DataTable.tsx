@@ -31,13 +31,16 @@ import { DropdownRadioItem } from "@ValenceLabs/core/components/DropdownRadioIte
 import { Input } from "@ValenceLabs/core/components/Input/Input";
 import { Pagination } from "@ValenceLabs/core/components/Pagination/Pagination";
 import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
-import type { DataTableColumn, DataTableProps } from "./DataTable.types";
-import { dataTableFeatures } from "./dataTableFeatures";
-import { drawnCell } from "./drawnCell";
+import type {
+  DataTableColumn,
+  DataTableProps,
+} from "@ValenceLabs/core/components/DataTable/DataTable.types";
+import { dataTableFeatures } from "@ValenceLabs/core/components/DataTable/dataTableFeatures";
+import { drawnCell } from "@ValenceLabs/core/components/DataTable/drawnCell";
 import { ReorderGrip } from "@ValenceLabs/core/components/DataTable/components/ReorderGrip/ReorderGrip";
 import { RowOpener } from "@ValenceLabs/core/components/DataTable/components/RowOpener/RowOpener";
 import { SelectionBar } from "@ValenceLabs/core/components/DataTable/components/SelectionBar/SelectionBar";
-import "./data-table.css";
+import "@ValenceLabs/core/components/DataTable/data-table.css";
 import { cn } from "@ValenceLabs/core/functions/cn";
 import { reduced } from "@ValenceLabs/core/animations/reduced";
 

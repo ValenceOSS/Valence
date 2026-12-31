@@ -12,9 +12,10 @@ const { handle } = vi.hoisted(() => ({
 
 vi.mock("electron", () => ({ ipcMain: { handle } }));
 
-const { answerAboutListeningFiles } = await import("./answerAboutListeningFiles");
+const { answerAboutListeningFiles } =
+  await import("@ValenceDesktop/main/answerAboutListeningFiles");
 const { DROP_LISTENING, FETCH_LISTENING, HAS_LISTENING, LISTENING_PROGRESS, STOP_LISTENING } =
-  await import("./listeningChannels");
+  await import("@ValenceDesktop/main/listeningChannels");
 
 const NAME = "track-one-high.m4a";
 

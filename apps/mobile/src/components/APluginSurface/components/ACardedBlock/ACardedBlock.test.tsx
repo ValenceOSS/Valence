@@ -3,7 +3,7 @@ import { Linking } from "react-native";
 import { installPlatform } from "@ValenceClient/platform/installPlatform";
 import { aFakePlatform } from "@ValenceClient/testing/aFakePlatform";
 import type { SurfaceBlock } from "@ValenceSDK/surface/SurfaceBlockSchema";
-import { ACardedBlock } from "./ACardedBlock";
+import { ACardedBlock } from "@ValenceMobile/components/APluginSurface/components/ACardedBlock/ACardedBlock";
 
 const SYNC = { id: "sync" };
 

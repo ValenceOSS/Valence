@@ -1,10 +1,10 @@
 /* oxlint-disable valence/no-hard-coded-strings -- debugging protocol methods and page scripts sent to the app, and a report for whoever runs the sweep, never shown in Valence */
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { judgeSweep } from "./judgeSweep";
-import { IDLE_ROUTES } from "./IDLE_ROUTES";
-import { planSweepRoutes } from "./planSweepRoutes";
-import type { SweepSample } from "./SweepSample";
+import { judgeSweep } from "@ValenceDesktop/build/judgeSweep";
+import { IDLE_ROUTES } from "@ValenceDesktop/build/IDLE_ROUTES";
+import { planSweepRoutes } from "@ValenceDesktop/build/planSweepRoutes";
+import type { SweepSample } from "@ValenceDesktop/build/SweepSample";
 
 const TargetsSchema = z.array(
   z.object({ type: z.string(), url: z.string(), webSocketDebuggerUrl: z.string().optional() }),

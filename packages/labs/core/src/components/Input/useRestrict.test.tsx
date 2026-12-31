@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
-import { useRestrict } from "./useRestrict";
+import { useRestrict } from "@ValenceLabs/core/components/Input/useRestrict";
 
 const Field = ({
   allow,

@@ -2,18 +2,18 @@ import { OpenAPIHono } from "@hono/zod-openapi";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
-import { aLibraryToImportInto } from "./aLibraryToImportInto";
-import { aSourceToImport } from "./aSourceToImport";
-import { createImportService } from "./createImportService";
-import { registerImportRoutes } from "./registerImportRoutes";
-import { someImportServices } from "./someImportServices";
-import { aFakeSourceFetch } from "./aFakeSourceFetch";
-import type { FakeAnswer, FakeAsked } from "./aFakeSourceFetch";
-import { readFixture } from "./readFixture";
-import { SourceFailure } from "./SourceFailure";
+import { aLibraryToImportInto } from "@ValenceServer/imports/aLibraryToImportInto";
+import { aSourceToImport } from "@ValenceServer/imports/aSourceToImport";
+import { createImportService } from "@ValenceServer/imports/createImportService";
+import { registerImportRoutes } from "@ValenceServer/imports/registerImportRoutes";
+import { someImportServices } from "@ValenceServer/imports/someImportServices";
+import { aFakeSourceFetch } from "@ValenceServer/imports/aFakeSourceFetch";
+import type { FakeAnswer, FakeAsked } from "@ValenceServer/imports/aFakeSourceFetch";
+import { readFixture } from "@ValenceServer/imports/readFixture";
+import { SourceFailure } from "@ValenceServer/imports/SourceFailure";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { MediaImportLibrariesSchema } from "@ValenceContracts/schemas/MediaImport";
-import type { SourceReader } from "./SourceReader";
+import type { SourceReader } from "@ValenceServer/imports/SourceReader";
 
 const ADMIN = { "x-admin": "yes", "content-type": "application/json" };
 

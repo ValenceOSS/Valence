@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tlsOptions } from "./tlsOptions";
+import { tlsOptions } from "@ValenceDatabase/tlsOptions";
 
 const READ = (path: string): string => `certificate from ${path}`;
 

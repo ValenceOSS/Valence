@@ -11,7 +11,7 @@ import { fetchProfileList } from "@ValenceClient/profiles/fetchProfileList";
 import { aProfile } from "@ValenceMobile/testing/aProfile";
 import { fetchMyPermissions } from "@ValenceClient/session/fetchMyPermissions";
 import { useServerHas } from "@ValenceClient/about/useServerHas";
-import { TheAccount } from "./TheAccount";
+import { TheAccount } from "@ValenceMobile/components/TheAccount/TheAccount";
 
 jest.mock("@ValenceClient/session/auth", () => ({
   ...jest.requireActual<object>("@ValenceClient/session/auth"),

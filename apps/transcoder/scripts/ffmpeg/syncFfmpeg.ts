@@ -1,9 +1,9 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { envFileWithFfmpeg } from "./envFileWithFfmpeg";
-import { pinnedFfmpegVersion } from "./pinnedFfmpegVersion";
-import { planFfmpegDownload } from "./planFfmpegDownload";
+import { envFileWithFfmpeg } from "@ValenceTranscoder/ffmpeg/envFileWithFfmpeg";
+import { pinnedFfmpegVersion } from "@ValenceTranscoder/ffmpeg/pinnedFfmpegVersion";
+import { planFfmpegDownload } from "@ValenceTranscoder/ffmpeg/planFfmpegDownload";
 
 const ROOT = join(import.meta.dirname, "..", "..", "..", "..");
 

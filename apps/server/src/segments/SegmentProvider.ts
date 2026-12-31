@@ -2,7 +2,7 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
 import type { SegmentKind } from "@ValenceContracts/schemas/MediaSegment";
-import type { HeldSegment } from "./HeldSegment";
+import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";
 import type { MediaProbe } from "@ValenceServer/transcoder/TranscoderClient";
 import { describeFailure } from "@ValenceServer/logging/describeFailure";
 

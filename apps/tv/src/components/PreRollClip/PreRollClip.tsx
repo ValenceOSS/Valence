@@ -7,7 +7,7 @@ import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
 import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { PreRollClipProps } from "./PreRollClip.types";
+import type { PreRollClipProps } from "@ValenceTv/components/PreRollClip/PreRollClip.types";
 import { t } from "@ValenceI18n/t";
 
 const GIVES_UP_AFTER_MILLISECONDS = 6_000;

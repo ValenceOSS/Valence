@@ -11,7 +11,7 @@ import {
   readCaptionStyle,
   saveCaptionStyle,
   withOpacity,
-} from "./captionStyle";
+} from "@ValenceClient/playback/captionStyle";
 
 beforeEach(() => {
   installPlatform(aFakePlatform());

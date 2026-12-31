@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { cropLogo } from "./cropLogo";
+import { cropLogo } from "@ValenceLabs/core/components/ProgrammeGuide/cropLogo";
 
 const sized = (width: number, height: number) => {
   const image = new Image();

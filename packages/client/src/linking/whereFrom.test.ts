@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { whereFrom } from "./whereFrom";
+import { whereFrom } from "@ValenceClient/linking/whereFrom";
 
 describe("whereFrom", () => {
   it("says nothing about something of this server’s own", () => {

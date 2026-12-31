@@ -1,7 +1,7 @@
 import { useElementWidth } from "@ValenceLabs/core/functions/useElementWidth";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { thumbnailAt } from "@ValenceClient/playback/fetchTrickplay";
-import type { TrickplayFrameProps } from "./TrickplayFrame.types";
+import type { TrickplayFrameProps } from "@ValenceScreens/components/VideoPlayer/components/TrickplayFrame/TrickplayFrame.types";
 import { t } from "@ValenceI18n/t";
 
 const PLACEHOLDER = { width: 320, height: 180 };

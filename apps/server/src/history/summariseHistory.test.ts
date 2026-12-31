@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
-import { createMemoryHistoryService } from "./createMemoryHistoryService";
-import { summariseHistory } from "./summariseHistory";
+import { createMemoryHistoryService } from "@ValenceServer/history/createMemoryHistoryService";
+import { summariseHistory } from "@ValenceServer/history/summariseHistory";
 
 const NOTHING_HEARD = { secondsListened: 0, plays: 0 };
 

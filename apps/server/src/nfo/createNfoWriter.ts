@@ -5,9 +5,9 @@ import { z } from "zod";
 import { and, eq, inArray, isNull } from "drizzle-orm";
 import { library, mediaItem } from "#dialect/Schema";
 import { titleFolderOf } from "@ValenceCore/functions/titleFolderOf";
-import { nfoOf } from "./nfoOf";
+import { nfoOf } from "@ValenceServer/nfo/nfoOf";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import type { NfoTitle } from "./NfoTitle.types";
+import type { NfoTitle } from "@ValenceServer/nfo/NfoTitle.types";
 
 const WordsSchema = z.array(z.string()).catch([]);
 

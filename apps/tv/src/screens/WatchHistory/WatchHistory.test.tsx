@@ -3,11 +3,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Alert } from "react-native";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { aViewing } from "@ValenceClient/testing/aViewing";
-import { WatchHistory } from "./WatchHistory";
+import { WatchHistory } from "@ValenceTv/screens/WatchHistory/WatchHistory";
 import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
 import type { Viewing } from "@ValenceContracts/schemas/Viewing";
 import type { WatchProgress } from "@ValenceContracts/schemas/WatchProgress";
-import type { WatchHistoryProps } from "./WatchHistory.types";
+import type { WatchHistoryProps } from "@ValenceTv/screens/WatchHistory/WatchHistory.types";
 import { layOutTheRoom } from "@ValenceTv/testing/layOutTheRoom";
 
 const mockForget = jest.fn<Promise<boolean>, [QueryClient, WatchedTitle, boolean]>();

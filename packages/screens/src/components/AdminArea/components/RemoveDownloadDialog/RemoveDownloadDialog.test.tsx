@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { RemoveDownloadDialog } from "./RemoveDownloadDialog";
+import { RemoveDownloadDialog } from "@ValenceScreens/components/AdminArea/components/RemoveDownloadDialog/RemoveDownloadDialog";
 import type { QueuedDownload } from "@ValenceContracts/schemas/DownloadQueue";
 
 const DUNE: QueuedDownload = {

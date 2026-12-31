@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchLogs, watchLogs } from "./fetchLogs";
+import { fetchLogs, watchLogs } from "@ValenceClient/admin/fetchLogs";
 import type { LogRecord } from "@ValenceContracts/schemas/Log";
 import type { RealtimeEvent } from "@ValenceContracts/schemas/Realtime";
 

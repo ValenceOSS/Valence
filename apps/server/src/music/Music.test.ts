@@ -9,7 +9,7 @@ import { ArtistTopSongsSchema } from "@ValenceContracts/schemas/ArtistTopSongs";
 import { MusicMixSchema } from "@ValenceContracts/schemas/MusicMix";
 import { createApp } from "@ValenceServer/App";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
-import { registerMusicRoutes } from "./registerMusicRoutes";
+import { registerMusicRoutes } from "@ValenceServer/music/registerMusicRoutes";
 import { signUpForTest } from "@ValenceServer/auth/signUpForTest";
 import { createMemoryAuth } from "@ValenceServer/auth/createMemoryAuth";
 import { createMemoryLibraryService } from "@ValenceServer/library/createMemoryLibraryService";
@@ -23,10 +23,10 @@ import { createMemoryFavouriteService } from "@ValenceServer/favourites/createMe
 import { createMemoryRatingService } from "@ValenceServer/ratings/createMemoryRatingService";
 import type { MusicAlbum, MusicTrack } from "@ValenceContracts/schemas/Music";
 import type { PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
-import type { MusicService } from "./MusicService";
-import type { MusicServices } from "./MusicServices";
+import type { MusicService } from "@ValenceServer/music/MusicService";
+import type { MusicServices } from "@ValenceServer/music/MusicServices";
 import type { PlaylistService } from "@ValenceServer/playlists/PlaylistService";
-import type { Mix } from "./mixes/Mix";
+import type { Mix } from "@ValenceServer/music/mixes/Mix";
 import type { CataloguePictures } from "@ValenceServer/music/web/createCataloguePictures";
 
 const BASE = "http://localhost:8420";

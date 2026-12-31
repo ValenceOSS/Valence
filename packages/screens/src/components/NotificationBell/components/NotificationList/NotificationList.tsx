@@ -20,7 +20,7 @@ import { NotificationPicture } from "@ValenceScreens/components/NotificationBell
 import { describeSince } from "@ValenceScreens/components/AdminArea/describeSince";
 import { useTicking } from "@ValenceScreens/clock/useTicking";
 import { A_CAPTION_AGES_EVERY } from "@ValenceScreens/clock/A_CAPTION_AGES_EVERY";
-import type { NotificationListProps } from "./NotificationList.types";
+import type { NotificationListProps } from "@ValenceScreens/components/NotificationBell/components/NotificationList/NotificationList.types";
 
 const DAY_NAMES: Record<NotificationDay, string> = {
   today: t("common.today"),

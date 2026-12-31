@@ -1,5 +1,5 @@
-import { aRuleTester } from "./aRuleTester";
-import { logicalSides } from "./logicalSides";
+import { aRuleTester } from "@ValenceLint/oxlint/aRuleTester";
+import { logicalSides } from "@ValenceLint/oxlint/logicalSides";
 
 const ruleTester = aRuleTester();
 

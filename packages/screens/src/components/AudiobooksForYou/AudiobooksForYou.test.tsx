@@ -7,7 +7,7 @@ import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { aListening } from "@ValenceClient/testing/aListening";
 import { useEveryBook } from "@ValenceClient/books/useEveryBook";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
-import { AudiobooksForYou } from "./AudiobooksForYou";
+import { AudiobooksForYou } from "@ValenceScreens/components/AudiobooksForYou/AudiobooksForYou";
 
 vi.mock("@ValenceClient/books/useEveryBook", () => ({ useEveryBook: vi.fn() }));
 

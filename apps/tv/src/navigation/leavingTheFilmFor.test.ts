@@ -1,4 +1,4 @@
-import { leavingTheFilmFor } from "./leavingTheFilmFor";
+import { leavingTheFilmFor } from "@ValenceTv/navigation/leavingTheFilmFor";
 
 const PERSON = { kind: "person", personId: 7, mood: null } as const;
 

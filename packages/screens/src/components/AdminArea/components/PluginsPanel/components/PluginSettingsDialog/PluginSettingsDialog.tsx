@@ -15,7 +15,7 @@ import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
 import { changePlugin } from "@ValenceClient/plugins/changePlugin";
 import { CopyableAddress } from "@ValenceScreens/components/CopyableAddress/CopyableAddress";
-import type { PluginSettingsDialogProps } from "./PluginSettingsDialog.types";
+import type { PluginSettingsDialogProps } from "@ValenceScreens/components/AdminArea/components/PluginsPanel/components/PluginSettingsDialog/PluginSettingsDialog.types";
 import { t } from "@ValenceI18n/t";
 
 /**

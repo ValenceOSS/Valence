@@ -15,10 +15,10 @@ import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
 import type { RatingService } from "@ValenceServer/ratings/RatingService";
 import type { SegmentService } from "@ValenceServer/segments/SegmentService";
 import type { RequestsReach } from "@ValenceContracts/schemas/MediaImport";
-import type { ImportStore } from "./createDatabaseImportStore";
-import type { SourceFetch } from "./createSourceCaller";
-import type { SourceReader } from "./SourceReader";
-import type { StoredImportSource } from "./ImportRecords";
+import type { ImportStore } from "@ValenceServer/imports/createDatabaseImportStore";
+import type { SourceFetch } from "@ValenceServer/imports/createSourceCaller";
+import type { SourceReader } from "@ValenceServer/imports/SourceReader";
+import type { StoredImportSource } from "@ValenceServer/imports/ImportRecords";
 
 type ImportServices = {
   db: AnyValenceDatabase;

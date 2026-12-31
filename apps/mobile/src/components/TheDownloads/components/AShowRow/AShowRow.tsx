@@ -5,7 +5,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { AShowRowProps } from "./AShowRow.types";
+import type { AShowRowProps } from "@ValenceMobile/components/TheDownloads/components/AShowRow/AShowRow.types";
 
 const POSTER_WIDE = 48;
 

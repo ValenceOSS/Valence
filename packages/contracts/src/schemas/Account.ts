@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { HouseholdSchema } from "./Household";
-import { SetupStateSchema } from "./SetupLink";
-import { ViewerProfileSchema } from "./ViewerProfile";
+import { HouseholdSchema } from "@ValenceContracts/schemas/Household";
+import { SetupStateSchema } from "@ValenceContracts/schemas/SetupLink";
+import { ViewerProfileSchema } from "@ValenceContracts/schemas/ViewerProfile";
 
 const AccountSetupSchema = z.object({
   state: SetupStateSchema,

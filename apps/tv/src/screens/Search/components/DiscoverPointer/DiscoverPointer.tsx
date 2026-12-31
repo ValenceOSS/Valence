@@ -2,7 +2,7 @@ import { Search } from "@keyline-icons/react-native";
 import { StyleSheet, Text, View } from "react-native";
 import { Button } from "@ValenceTv/components/Button/Button";
 import { tokens } from "@ValenceTv/theme/tokens";
-import type { DiscoverPointerProps } from "./DiscoverPointer.types";
+import type { DiscoverPointerProps } from "@ValenceTv/screens/Search/components/DiscoverPointer/DiscoverPointer.types";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 

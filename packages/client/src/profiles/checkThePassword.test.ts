@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_DISCORD_PRESENCE } from "@ValenceContracts/schemas/DiscordPresence";
 import { PLUS_JAKARTA_SANS_AS_STORED } from "@ValenceContracts/schemas/LetterFont";
 import type { ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
-import { checkThePassword } from "./checkThePassword";
+import { checkThePassword } from "@ValenceClient/profiles/checkThePassword";
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 

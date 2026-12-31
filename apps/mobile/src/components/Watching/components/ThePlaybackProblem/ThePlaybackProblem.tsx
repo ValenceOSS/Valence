@@ -16,7 +16,7 @@ import type { AGlyph } from "@ValenceMobile/components/Icon/Icon.types";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
 import type { PlaybackProblemGroup } from "@ValenceContracts/schemas/PlaybackProblem";
-import type { ThePlaybackProblemProps } from "./ThePlaybackProblem.types";
+import type { ThePlaybackProblemProps } from "@ValenceMobile/components/Watching/components/ThePlaybackProblem/ThePlaybackProblem.types";
 import { t } from "@ValenceI18n/t";
 
 const OVER_THE_PICTURE = "#ffffff";

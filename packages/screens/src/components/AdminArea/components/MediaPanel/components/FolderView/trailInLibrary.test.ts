@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { trailInLibrary } from "./trailInLibrary";
+import { trailInLibrary } from "@ValenceScreens/components/AdminArea/components/MediaPanel/components/FolderView/trailInLibrary";
 
 describe("trailInLibrary", () => {
   it("starts at the library, named for it, and walks down to the folder", () => {

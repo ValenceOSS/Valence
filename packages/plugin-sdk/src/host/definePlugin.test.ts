@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { definePlugin } from "./definePlugin";
+import { definePlugin } from "@ValenceSDK/host/definePlugin";
 
 describe("definePlugin", () => {
   afterEach(() => {

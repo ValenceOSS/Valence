@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { readIndexerXml } from "./readIndexerXml";
-import { readCapabilities } from "./readCapabilities";
+import { readIndexerXml } from "@ValenceRequests/indexers/readIndexerXml";
+import { readCapabilities } from "@ValenceRequests/indexers/readCapabilities";
 
 const JACKETT = `<?xml version="1.0" encoding="UTF-8"?>
 <caps>

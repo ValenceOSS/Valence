@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react-native";
 import { Platform } from "react-native";
-import { TheSystemVolume } from "./TheSystemVolume";
+import { TheSystemVolume } from "@ValenceMobile/components/TheSystemVolume/TheSystemVolume";
 
 describe("TheSystemVolume", () => {
   it("draws nothing at all where the phone is not an iPhone", async () => {

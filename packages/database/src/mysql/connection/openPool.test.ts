@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { createScratchDatabase } from "@ValenceDatabase/mysql/createScratchDatabase";
-import { openPool } from "./openPool";
+import { openPool } from "@ValenceDatabase/mysql/connection/openPool";
 
 const SessionSchema = z.tuple([
   z.array(z.object({ zone: z.string(), mode: z.string(), document: z.string() })),

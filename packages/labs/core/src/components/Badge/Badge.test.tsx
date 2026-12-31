@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { Star } from "@keyline-icons/react";
 import { describe, expect, it } from "vitest";
-import { Badge } from "./Badge";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 
 describe("Badge", () => {
   it("is read by its label when it has only a mark", () => {

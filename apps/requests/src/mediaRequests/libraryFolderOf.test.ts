@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { libraryFolderOf } from "./libraryFolderOf";
+import { libraryFolderOf } from "@ValenceRequests/mediaRequests/libraryFolderOf";
 
 describe("libraryFolderOf", () => {
   it("names the folder by title and year, inside the library", () => {

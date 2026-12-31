@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describePlaybackProblem } from "@ValenceClient/playback/describePlaybackProblem";
-import { ProblemScreen } from "./ProblemScreen";
+import { ProblemScreen } from "@ValenceScreens/components/VideoPlayer/components/ProblemScreen/ProblemScreen";
 
 describe("ProblemScreen", () => {
   it("says what is wrong in a few words, and who to tell", () => {

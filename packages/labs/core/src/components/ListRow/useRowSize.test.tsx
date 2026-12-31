@@ -1,8 +1,8 @@
 import { renderHook } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-import { ListRowAnswerContext } from "./ListRowAnswerContext";
-import { useRowSize } from "./useRowSize";
+import { ListRowAnswerContext } from "@ValenceLabs/core/components/ListRow/ListRowAnswerContext";
+import { useRowSize } from "@ValenceLabs/core/components/ListRow/useRowSize";
 
 const inARow = ({ children }: { children: ReactNode }) => (
   <ListRowAnswerContext value>{children}</ListRowAnswerContext>

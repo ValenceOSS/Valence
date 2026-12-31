@@ -47,7 +47,7 @@ import { useAudiobookRemote } from "@ValenceClient/books/useAudiobookRemote";
 import { useListenAlong } from "@ValenceClient/party/useListenAlong";
 import { whereThePartyTakes } from "@ValenceClient/party/whereThePartyTakes";
 import { signedInOnThisPage } from "@ValenceScreens/phone/signedInOnThisPage";
-import type { SignedInProps } from "./SignedIn.types";
+import type { SignedInProps } from "@ValenceScreens/components/SignedIn/SignedIn.types";
 import { t } from "@ValenceI18n/t";
 import { say as labsSay } from "@ValenceLabs/core/components/Toast/say";
 import { useScreenTime } from "@ValenceClient/screenTime/useScreenTime";

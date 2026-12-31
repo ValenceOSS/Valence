@@ -1,5 +1,5 @@
-import { isImageSubtitle } from "./isImageSubtitle";
-import { readLanguage } from "./describeTrack";
+import { isImageSubtitle } from "@ValenceCore/functions/isImageSubtitle";
+import { readLanguage } from "@ValenceCore/functions/describeTrack";
 
 type ForcedCandidate = {
   format: string;

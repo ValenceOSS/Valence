@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { BookFormatChooser } from "./BookFormatChooser";
+import { BookFormatChooser } from "@ValenceScreens/components/BookFormatChooser/BookFormatChooser";
 
 describe("BookFormatChooser", () => {
   it("ticks the formats given, and adds or takes one away", async () => {

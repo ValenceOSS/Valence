@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, userEvent } from "@testing-library/react-native";
-import { AReaderRail } from "./AReaderRail";
-import type { AReaderRailProps } from "./AReaderRail.types";
+import { AReaderRail } from "@ValenceMobile/components/AReader/components/AReaderRail/AReaderRail";
+import type { AReaderRailProps } from "@ValenceMobile/components/AReader/components/AReaderRail/AReaderRail.types";
 
 const PICTURES = ["/pages/0", "/pages/1", "/pages/2", "/pages/3"];
 

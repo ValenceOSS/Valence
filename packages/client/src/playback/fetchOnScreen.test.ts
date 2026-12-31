@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchOnScreen } from "./fetchOnScreen";
+import { fetchOnScreen } from "@ValenceClient/playback/fetchOnScreen";
 
 afterEach(() => {
   vi.unstubAllGlobals();

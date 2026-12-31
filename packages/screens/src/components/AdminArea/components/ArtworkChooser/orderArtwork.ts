@@ -1,5 +1,5 @@
 import type { ArtworkOption } from "@ValenceContracts/schemas/ArtworkChoice";
-import type { ARTWORK_ORDERS } from "./ARTWORK_ORDERS";
+import type { ARTWORK_ORDERS } from "@ValenceScreens/components/AdminArea/components/ArtworkChooser/ARTWORK_ORDERS";
 
 /**
  * Puts the catalogue's pictures in the order an administrator asked for: the catalogue's own, most

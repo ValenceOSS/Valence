@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { watchPermissionChanges } from "./watchPermissionChanges";
+import { watchPermissionChanges } from "@ValenceServer/realtime/watchPermissionChanges";
 import type { PermissionService } from "@ValenceServer/auth/PermissionService";
 import type { Permission } from "@ValenceContracts/schemas/Permission";
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
-import { JsonValueSchema } from "./JsonValue";
+import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 
 const PLUGIN_CALL_METHODS = ["test", "add", "status", "files", "remove", "search"] as const;
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRateAverage } from "./createRateAverage";
+import { createRateAverage } from "@ValenceServer/monitor/createRateAverage";
 
 describe("createRateAverage", () => {
   it("averages every rate heard since it was last taken from", () => {

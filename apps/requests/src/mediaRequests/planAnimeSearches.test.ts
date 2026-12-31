@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { anAnimeShow } from "@ValenceRequests/testing/anAnimeShow";
-import { planAnimeSearches } from "./planAnimeSearches";
+import { planAnimeSearches } from "@ValenceRequests/mediaRequests/planAnimeSearches";
 
 const { anime, items } = anAnimeShow();
 

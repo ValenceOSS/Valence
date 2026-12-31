@@ -33,7 +33,13 @@ Everything here happens in the admin area, under **Content** then **Libraries**,
 
 The type decides how files are read. Manga and Custom only change the label. Under the hood every library is one of `movies`, `shows`, `anime`, `music` or `books`.
 
-Anime is a kind of its own, so it can be treated as anime. Its shows are read, matched and shown like Shows, and appear under Shows on every app. Its films sit beside them, each in a folder of its own named with its year (`Film (2022)/Film (2022).mkv`), and appear among your films. Requests for anime are worked out by cour, and its shows are looked up on AniList; see [Anime](/use/requests#anime). Anime libraries don't hand requests to Sonarr. A Shows library added with the Anime type before anime was a kind of its own says so in its settings, where **Holds** turns it into an anime library, or back.
+Anime is a kind of its own, so it can be treated as anime. Its shows are read, matched and shown like Shows, and appear under Shows on every app. Its films sit beside them, each in a folder of its own named with its year (`Film (2022)/Film (2022).mkv`), and appear among your films. Requests for anime are worked out by cour, and its shows are looked up on AniList; see [Anime](/use/requests#anime). Anime libraries don't hand requests to Sonarr. A Shows library added with the Anime type before anime was a kind of its own can be turned into an anime library with [Changing a library's type](#changing-a-librarys-type).
+
+### Changing a library's type
+
+**Type** in a library's settings changes what it was added as, without removing it. Only types that read the same files are offered: Movies, Shows and Anime among themselves, and Books, Manga and Audiobooks among themselves. A Music library can only be relabelled. Custom takes a name of your own.
+
+Moving to a type that reads differently asks first. Every title is then read and matched again, existing matches, artwork and metadata may be replaced, and previews, chapter pictures and covers are made again, which can take a while on a large library. The work shows in the Libraries table like a scan. Watch history and progress are kept for files that stay where they are. An audiobooks library leaves out books that can only be read. Changing only the label, such as Books to Manga, reads nothing again.
 
 ### Choosing the path
 
@@ -232,7 +238,7 @@ Deleting removes the library and everything Valence knows about its contents: wa
 
 | Setting                         | Default                              | What it does                                                                                                                                                                                                                                              |
 | ------------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Holds                           | What it was added as                 | Shows and Anime libraries only: whether it holds series or anime. Turning a library into an anime one stops it handing requests to Sonarr.                                                                                                                |
+| Type                            | What it was added as                 | What the library was added as. See [Changing a library's type](#changing-a-librarys-type). Turning a library into an anime one stops it handing requests to Sonarr.                                                                                       |
 | Cover shape                     | Square                               | Audiobook libraries only: the shape the library's covers are drawn in, in its grid and rows. Choose Book where most covers are a printed book's tall cover. A cover of the other shape is shown whole, over a blurred copy of itself.                     |
 | Metadata language               | TMDB's default, English              | Films, shows and anime only: the language TMDB is asked for titles, overviews and logos in, from the next scan or refresh. A title TMDB hasn't translated stays in English.                                                                               |
 | Use original titles             | Off                                  | Films and anime only: names each film or series by the title it was released under, such as a Japanese film by its Japanese name, from the next scan or refresh.                                                                                          |

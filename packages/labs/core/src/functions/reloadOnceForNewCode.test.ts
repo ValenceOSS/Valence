@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { reloadOnceForNewCode } from "./reloadOnceForNewCode";
+import { reloadOnceForNewCode } from "@ValenceLabs/core/functions/reloadOnceForNewCode";
 
 const aWindow = (isOnline = true) => {
   const storage = new Map<string, string>();

@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { loadRootEnvironment } from "./loadRootEnvironment";
+import { loadRootEnvironment } from "@ValenceDatabase/drizzle/loadRootEnvironment";
 
 describe("loadRootEnvironment", () => {
   afterEach(() => {

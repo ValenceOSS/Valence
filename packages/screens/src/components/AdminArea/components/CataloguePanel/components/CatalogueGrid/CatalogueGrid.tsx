@@ -5,9 +5,9 @@ import { VirtualGrid } from "@ValenceLabs/core/components/VirtualGrid/VirtualGri
 import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
 import { catalogueArtUrl } from "@ValenceClient/requests/catalogueArtUrl";
 import { TITLE_STATUS_TONES } from "@ValenceScreens/requests/TITLE_STATUS_TONES";
-import { meterOf } from "./meterOf";
+import { meterOf } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/CatalogueGrid/meterOf";
 import type { MediaGridSize } from "@ValenceScreens/components/MediaGrid/MediaGrid.types";
-import type { CatalogueGridProps } from "./CatalogueGrid.types";
+import type { CatalogueGridProps } from "@ValenceScreens/components/AdminArea/components/CataloguePanel/components/CatalogueGrid/CatalogueGrid.types";
 import { t } from "@ValenceI18n/t";
 
 const CARD_WIDTHS: Readonly<Record<MediaGridSize, number>> = {

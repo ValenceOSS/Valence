@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
 import { library, mediaItem, mediaPart } from "#dialect/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
-import { createPartsOf } from "./createPartsOf";
+import { createPartsOf } from "@ValenceServer/library/createPartsOf";
 
 const STARTING_POSTGRES_MS = 60_000;
 

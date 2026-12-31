@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TelemetryReportSchema } from "./TelemetryReport";
+import { TelemetryReportSchema } from "@ValenceContracts/schemas/TelemetryReport";
 
 const A_REPORT = {
   schemaVersion: 1,

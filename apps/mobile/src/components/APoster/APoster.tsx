@@ -12,7 +12,7 @@ import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
-import type { APosterProps } from "./APoster.types";
+import type { APosterProps } from "@ValenceMobile/components/APoster/APoster.types";
 import { t } from "@ValenceI18n/t";
 
 const RATIO = 3 / 2;

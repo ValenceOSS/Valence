@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Select } from "@ValenceLabs/core/components/Select/Select";
 import { SelectItem } from "@ValenceLabs/core/components/SelectItem/SelectItem";
-import { CustomWait } from "./components/CustomWait/CustomWait";
-import type { WaitChoiceProps } from "./WaitChoice.types";
+import { CustomWait } from "@ValenceScreens/components/AdminArea/components/WaitChoice/components/CustomWait/CustomWait";
+import type { WaitChoiceProps } from "@ValenceScreens/components/AdminArea/components/WaitChoice/WaitChoice.types";
 import { t } from "@ValenceI18n/t";
 
 const CUSTOM = "custom";

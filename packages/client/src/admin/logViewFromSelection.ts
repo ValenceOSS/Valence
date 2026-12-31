@@ -1,5 +1,5 @@
-import { parseLogSearch } from "./parseLogSearch";
-import type { LogView } from "./logView.types";
+import { parseLogSearch } from "@ValenceClient/admin/parseLogSearch";
+import type { LogView } from "@ValenceClient/admin/logView.types";
 
 /**
  * A view with its filters replaced by the ones named, as a menu or a row of chips hands them back.

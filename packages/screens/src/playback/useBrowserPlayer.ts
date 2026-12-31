@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { readBrowserPlayer } from "@ValenceScreens/playback/readBrowserPlayer";
-import type { BrowserPlayer } from "./BrowserPlayer";
+import type { BrowserPlayer } from "@ValenceScreens/playback/BrowserPlayer";
 
 const NOT_ANSWERED: BrowserPlayer = { state: "missing", gap: "codecs" };
 

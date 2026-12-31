@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { PointerEvent } from "react";
 import { cn } from "@ValenceUI/cn";
 import { InfoHeading } from "@ValenceUI/InfoHeading";
-import type { TimeBarsProps } from "./TimeBars.types";
+import type { TimeBarsProps } from "@ValenceUI/TimeBars.types";
 import { t } from "@ValenceI18n/t";
 
 const TICKS = 5;

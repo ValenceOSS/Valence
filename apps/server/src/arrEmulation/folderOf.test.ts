@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { folderOf } from "./folderOf";
+import { folderOf } from "@ValenceServer/arrEmulation/folderOf";
 
 describe("folderOf", () => {
   it("names the folder after the title and its year", () => {

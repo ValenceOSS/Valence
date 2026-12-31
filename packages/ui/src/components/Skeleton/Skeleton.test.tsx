@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Skeleton } from "./Skeleton";
+import { Skeleton } from "@ValenceUI/Skeleton";
 
 describe("Skeleton", () => {
   it("says nothing to a screen reader by default", () => {

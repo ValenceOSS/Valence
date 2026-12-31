@@ -1,13 +1,13 @@
 import { createMiddleware } from "hono/factory";
 import { refuse } from "@ValenceI18n/refuse";
 import { isPublicRoute } from "@ValenceServer/auth/isPublicRoute";
-import { AUTH_FOR_EVERY_PROFILE } from "./AUTH_FOR_EVERY_PROFILE";
-import { FOR_THE_OWNER } from "./FOR_THE_OWNER";
-import { KEPT_FROM_KIDS } from "./KEPT_FROM_KIDS";
-import { FOR_THOSE_WHO_MAY_CHANGE_SETTINGS } from "./FOR_THOSE_WHO_MAY_CHANGE_SETTINGS";
-import { KEPT_FROM_KEYS } from "./KEPT_FROM_KEYS";
-import { WITHOUT_A_PROFILE } from "./WITHOUT_A_PROFILE";
-import type { Acting } from "./Acting";
+import { AUTH_FOR_EVERY_PROFILE } from "@ValenceServer/profiles/acting/AUTH_FOR_EVERY_PROFILE";
+import { FOR_THE_OWNER } from "@ValenceServer/profiles/acting/FOR_THE_OWNER";
+import { KEPT_FROM_KIDS } from "@ValenceServer/profiles/acting/KEPT_FROM_KIDS";
+import { FOR_THOSE_WHO_MAY_CHANGE_SETTINGS } from "@ValenceServer/profiles/acting/FOR_THOSE_WHO_MAY_CHANGE_SETTINGS";
+import { KEPT_FROM_KEYS } from "@ValenceServer/profiles/acting/KEPT_FROM_KEYS";
+import { WITHOUT_A_PROFILE } from "@ValenceServer/profiles/acting/WITHOUT_A_PROFILE";
+import type { Acting } from "@ValenceServer/profiles/acting/Acting";
 
 /**
  * Whether a request matches one of a list of method and path patterns.

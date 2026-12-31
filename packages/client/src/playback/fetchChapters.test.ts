@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { fetchChapters } from "./fetchChapters";
+import { fetchChapters } from "@ValenceClient/playback/fetchChapters";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 
 const respondWith = (answer: { ok: boolean; body: JsonValue }) => {

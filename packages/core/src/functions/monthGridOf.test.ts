@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { monthGridOf } from "./monthGridOf";
+import { monthGridOf } from "@ValenceCore/functions/monthGridOf";
 
 describe("monthGridOf", () => {
   it("draws six whole weeks from the Monday on or before the first", () => {
