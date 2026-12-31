@@ -382,12 +382,11 @@ describe("App routing", () => {
 
   it("puts a person\u2019s own name at the top of their account page", async () => {
     serverState({ setup: setupComplete, session: { user } });
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderTheApp("Living Room");
 
     await arrive();
-    await actor.click(await screen.findByRole("button", { name: "Account" }));
-    await actor.click(await screen.findByRole("menuitem", { name: "My account" }));
+    await press(await screen.findByRole("button", { name: "Account" }));
+    await press(await screen.findByRole("menuitem", { name: "My account" }));
 
     const dialog = await screen.findByRole("dialog", { name: "Your account" });
 
@@ -416,12 +415,11 @@ describe("App routing", () => {
 
   it("signs out and returns to the wall of faces", async () => {
     serverState({ setup: setupComplete, session: { user } });
-    const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     renderTheApp();
 
     await arrive();
-    await actor.click(await screen.findByRole("button", { name: "Account" }));
-    await actor.click(await screen.findByRole("menuitem", { name: "My account" }));
+    await press(await screen.findByRole("button", { name: "Account" }));
+    await press(await screen.findByRole("menuitem", { name: "My account" }));
     const account = await screen.findByRole("dialog", { name: "Your account" });
 
     serverState({ setup: setupComplete, session: null });

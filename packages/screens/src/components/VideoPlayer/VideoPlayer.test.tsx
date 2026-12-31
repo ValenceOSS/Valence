@@ -3044,8 +3044,10 @@ describe("VideoPlayer", () => {
 
     fireEvent.pointerDown(element, tap);
     fireEvent.pointerUp(element, tap);
-    await new Promise((resolve) => {
-      setTimeout(resolve, 400);
+    await act(async () => {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 400);
+      });
     });
 
     expect(play).not.toHaveBeenCalled();
@@ -3087,8 +3089,10 @@ describe("VideoPlayer", () => {
       const pause = vi.spyOn(HTMLMediaElement.prototype, "pause").mockReturnValue(undefined);
 
       await actor.click(element);
-      await new Promise((resolve) => {
-        setTimeout(resolve, 400);
+      await act(async () => {
+        await new Promise((resolve) => {
+          setTimeout(resolve, 400);
+        });
       });
 
       expect(play).not.toHaveBeenCalled();
@@ -3236,7 +3240,6 @@ describe("VideoPlayer", () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
 
     try {
-      const actor = userEvent.setup({ advanceTimers: (ms) => vi.advanceTimersByTime(ms) });
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
 
       await playable();
@@ -3247,7 +3250,7 @@ describe("VideoPlayer", () => {
 
       stage.getBoundingClientRect = () => new DOMRect(0, 0, 1000, 500);
       fireEvent.play(element);
-      await actor.click(screen.getByRole("button", { name: "Settings" }));
+      fireEvent.click(screen.getByRole("button", { name: "Settings" }));
       await screen.findByRole("menu");
 
       await act(async () => {
@@ -3626,8 +3629,6 @@ describe("VideoPlayer", () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
 
     try {
-      const actor = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
-
       vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
 
       renderInAnAddress(<VideoPlayer media={media} onClose={vi.fn()} isImmersive />);
@@ -3636,7 +3637,7 @@ describe("VideoPlayer", () => {
 
       const element = screen.getByLabelText("Arrival");
       fireEvent.play(element);
-      await actor.click(screen.getByRole("button", { name: "Settings" }));
+      fireEvent.click(screen.getByRole("button", { name: "Settings" }));
 
       await act(async () => {
         await vi.advanceTimersByTimeAsync(6000);
@@ -4791,6 +4792,7 @@ describe("VideoPlayer, as an episode ends", () => {
         expect(onSelectEpisode).toHaveBeenCalledExactlyOnceWith(second);
         expect(onEnded).not.toHaveBeenCalled();
         expect(onProgress).toHaveBeenLastCalledWith(1800, 1800);
+        await sideReadsArrived(second.id);
       },
     );
 

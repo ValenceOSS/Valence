@@ -196,6 +196,8 @@ answerAnimationFrames();
 
 MotionGlobalConfig.skipAnimations = true;
 
+Reflect.set(globalThis, "BASE_UI_ANIMATIONS_DISABLED", true);
+
 /**
  * Gives a screen longer to arrive than a second.
  *
