@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { reduceMotion } from "@ValenceLabs/core/testing/reduceMotion";
@@ -22,7 +22,9 @@ describe("Slider", () => {
     render(
       <Slider aria-label="Volume" max={100} defaultValue={50} onValueChange={onValueChange} />,
     );
-    screen.getByRole("slider", { name: "Volume" }).focus();
+    act(() => {
+      screen.getByRole("slider", { name: "Volume" }).focus();
+    });
     await userEvent.keyboard("{ArrowRight}");
     expect(onValueChange).toHaveBeenLastCalledWith(51);
   });
@@ -123,7 +125,9 @@ describe("Slider", () => {
     fireEvent.keyDown(handle, { key: "ArrowLeft" });
     expect(screen.getByText("6 of 10")).toBeInTheDocument();
     expect(onValueCommit).toHaveBeenLastCalledWith(6);
-    vi.advanceTimersByTime(200);
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
     vi.useRealTimers();
   });
 

@@ -1,18 +1,20 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ScrollArea } from "./ScrollArea";
 
 describe("ScrollArea", () => {
-  it("is a named region when it has a label", () => {
+  it("is a named region when it has a label", async () => {
     render(<ScrollArea label="Episodes">Pilot</ScrollArea>);
+    await act(async () => {});
     expect(screen.getByRole("region", { name: "Episodes" })).toHaveTextContent("Pilot");
   });
-  it("turns a mouse wheel into sideways scrolling when it runs sideways", () => {
+  it("turns a mouse wheel into sideways scrolling when it runs sideways", async () => {
     const { rerender } = render(
       <ScrollArea label="Cast" direction="horizontal" maxHeight="20rem" fade={0}>
         Cast
       </ScrollArea>,
     );
+    await act(async () => {});
     const box = screen.getByRole("region", { name: "Cast" });
     Object.defineProperty(box, "scrollWidth", { value: 900, configurable: true });
     Object.defineProperty(box, "clientWidth", { value: 300, configurable: true });
