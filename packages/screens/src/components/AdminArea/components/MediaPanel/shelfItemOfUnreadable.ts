@@ -35,7 +35,6 @@ const shelfItemOfUnreadable = (
   place: { shown: pathInLibrary(file.path, libraryPath), folder: folderOfUnreadable(file) },
   unreadable: file,
   readAgain: [file.path],
-  ...(file.isFolder ? {} : { leaveOut: { path: file.path, isFolder: false } }),
 });
 
 export { shelfItemOfUnreadable };

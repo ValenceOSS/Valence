@@ -44,7 +44,7 @@ const shelfItemsOfUnreadable = (
     }
 
     const folder = folderOfUnreadable(first);
-    const { leaveOut: _, ...group } = shelfItemOfUnreadable(first, libraryPath, isSquare);
+    const group = shelfItemOfUnreadable(first, libraryPath, isSquare);
 
     return [
       {

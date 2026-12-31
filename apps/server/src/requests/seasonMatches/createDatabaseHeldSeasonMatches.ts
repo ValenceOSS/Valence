@@ -1,7 +1,7 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { library, mediaItem, seasonSource, series } from "#dialect/Schema";
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
-import { isStillThere } from "@ValenceServer/visibility/isStillThere";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { HeldSeasonMatch } from "@ValenceServer/requests/seasonMatches/HeldSeasonMatch";
 
@@ -33,7 +33,7 @@ const createDatabaseHeldSeasonMatches =
           eq(mediaItem.seasonNumber, seasonSource.seasonNumber),
         ),
       )
-      .where(and(heldOnThisServer(), isNull(mediaItem.extraKind), isStillThere()));
+      .where(and(heldOnThisServer(), isNull(mediaItem.extraKind), isFileThere()));
     const matches = new Map<string, HeldSeasonMatch>();
 
     for (const { seriesId, showId, season, setAt, ...file } of rows) {

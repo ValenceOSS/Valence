@@ -34,6 +34,7 @@ type ScannedFile = {
 type StoredTrack = ScannedFile & {
   lyricsModifiedAtMs: number | null;
   missingSince?: Date | null;
+  excludedAt?: Date | null;
 };
 
 type ArtworkSource = { picture: TrackPicture } | { path: string } | { bytes: Uint8Array };
@@ -227,6 +228,10 @@ const scanMusicLibrary = async (options: ScanMusicLibraryOptions): Promise<ScanR
 
   const changed = found.filter((file) => {
     const already = stored.get(file.path);
+
+    if ((already?.excludedAt ?? null) !== null) {
+      return false;
+    }
 
     return (
       force ||

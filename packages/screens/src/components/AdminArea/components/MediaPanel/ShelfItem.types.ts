@@ -13,7 +13,6 @@ type ShelfItem = {
   onEditChapters?: () => void;
   place: { shown: string; folder: string } | null;
   unreadable?: UnreadableFile;
-  leaveOut?: { path: string; isFolder: boolean };
   readAgain?: readonly string[];
   children?: ShelfItem[];
   childrenAre?: "files" | "tracks";

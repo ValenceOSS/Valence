@@ -1,3 +1,4 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { and, asc, eq, gt, inArray } from "drizzle-orm";
 import {
   book,
@@ -108,6 +109,7 @@ const createCatalogueReader =
         and(
           eq(mediaItem.libraryId, libraryId),
           after === null ? undefined : gt(mediaItem.id, after),
+          isNotExcluded(),
         ),
       )
       .orderBy(asc(mediaItem.id))

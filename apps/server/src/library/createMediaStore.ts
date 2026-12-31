@@ -330,6 +330,7 @@ const createMediaStore = (
           videoPixelAspect: mediaItem.videoPixelAspect,
           videoRotationDegrees: mediaItem.videoRotationDegrees,
           missingSince: mediaItem.missingSince,
+          excludedAt: mediaItem.excludedAt,
         })
         .from(mediaItem)
         .where(eq(mediaItem.libraryId, libraryId));

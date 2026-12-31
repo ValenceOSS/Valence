@@ -1,6 +1,8 @@
 import { TitleListQuerySchema } from "@ValenceContracts/schemas/TitleList";
 import { csvOfTitles } from "@ValenceServer/metadata/csvOfTitles";
 import {
+  excludeTitlesRoute,
+  includeTitlesRoute,
   listOrphanedEditsRoute,
   attachOrphanedEditsRoute,
   forgetOrphanedEditsRoute,
@@ -46,6 +48,7 @@ const serveMetadata = (app: OpenAPIHono, context: AppContext): void => {
     titleMetadata,
     titleList,
     bulkTitles,
+    titleExclusion,
     orphanedEdits,
     findCandidates,
     findCataloguePeople,
@@ -206,6 +209,34 @@ const serveMetadata = (app: OpenAPIHono, context: AppContext): void => {
     });
 
     return context.json(undone, 200);
+  });
+
+  app.openapi(excludeTitlesRoute, async (context) => {
+    if (titleExclusion === undefined || !(await mayManageEveryTitle(context.req.raw.headers))) {
+      return context.json(NOT_FOR_YOU, 404);
+    }
+
+    const excluded = await titleExclusion.exclude(context.req.valid("json").mediaIds);
+
+    for (const mediaId of excluded) {
+      await recordAudit(context, "library.itemExcluded", mediaId);
+    }
+
+    return context.json({ changed: excluded.length }, 200);
+  });
+
+  app.openapi(includeTitlesRoute, async (context) => {
+    if (titleExclusion === undefined || !(await mayManageEveryTitle(context.req.raw.headers))) {
+      return context.json(NOT_FOR_YOU, 404);
+    }
+
+    const included = await titleExclusion.include(context.req.valid("json").mediaIds);
+
+    for (const mediaId of included) {
+      await recordAudit(context, "library.itemIncluded", mediaId);
+    }
+
+    return context.json({ changed: included.length }, 200);
   });
 
   app.openapi(listTitlesRoute, async (context) => {

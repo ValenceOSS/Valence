@@ -60,7 +60,7 @@ const build = () => {
         titles: [],
         next: null,
         total: 0,
-        counts: { all: 0, look: 0, twice: 0, unreadable: 0, edited: 0 },
+        counts: { all: 0, look: 0, twice: 0, unreadable: 0, edited: 0, excluded: 0 },
       }),
     ),
     keys: vi.fn<TitleListService["keys"]>(() => Promise.resolve({ titles: [] })),

@@ -1,3 +1,4 @@
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { t } from "@ValenceI18n/t";
@@ -710,7 +711,7 @@ const createDownloadService = ({
       const [stillHere] = await db
         .select({ id: mediaItem.id })
         .from(mediaItem)
-        .where(eq(mediaItem.id, mediaId))
+        .where(and(eq(mediaItem.id, mediaId), isNotExcluded()))
         .limit(1);
 
       if (stillHere === undefined) {

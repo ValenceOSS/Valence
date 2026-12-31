@@ -1,3 +1,4 @@
+import { exclusionOf } from "@ValenceScreens/components/AdminArea/components/MediaPanel/exclusionOf";
 import { ExtraChoiceDialog } from "./components/ExtraChoiceDialog/ExtraChoiceDialog";
 import { failed } from "@ValenceLabs/core/components/Toast/failed";
 import { worked } from "@ValenceLabs/core/components/Toast/worked";
@@ -145,6 +146,8 @@ const describeMatch = (title: MediaTitle): string | null => {
   return /^\d+$/u.test(id) ? [t("screens.adminArea.sourcedField.tmdb"), id].join(" ") : id;
 };
 
+const NO_EXCLUDED: ReadonlySet<string> = new Set();
+
 /**
  * One title opened from Media: its poster, the facts of it and its match, what can be done to it,
  * its files with their quality and sound, and any re-encodes asked of them.
@@ -171,6 +174,7 @@ const MediaTitlePage = ({
   title,
   library,
   actionsFor,
+  excludedIds = NO_EXCLUDED,
   place,
   paths,
   onOpenFolder,
@@ -1065,6 +1069,16 @@ const MediaTitlePage = ({
                 {title.isMatched ? null : (
                   <Badge size="sm" tone="warning">
                     {t("screens.adminArea.mediaPanel.unmatched")}
+                  </Badge>
+                )}
+                {exclusionOf(title, excludedIds).excluded === 0 ? null : (
+                  <Badge tone="warning">
+                    {exclusionOf(title, excludedIds).excluded ===
+                    exclusionOf(title, excludedIds).files
+                      ? t("screens.adminArea.folderView.excluded")
+                      : t("screens.adminArea.mediaPanel.count.partlyExcluded", {
+                          count: exclusionOf(title, excludedIds).excluded,
+                        })}
                   </Badge>
                 )}
                 {isRefreshing ? (

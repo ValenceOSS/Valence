@@ -1,14 +1,14 @@
-import { isNull } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
+import { isFileThere } from "@ValenceServer/visibility/isFileThere";
+import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 
 /**
- * Whether a library item's file is still where the library found it, rather than gone missing and
- * kept a while for what viewers have of it, which leaves it out of everything but the scan's own
- * reckoning.
+ * Whether a library item is one viewers and jobs see: its file has not gone missing and it has not
+ * been excluded.
  *
  * @returns The condition, on the item table.
  */
-const isStillThere = (): SQL => isNull(mediaItem.missingSince);
+const isStillThere = (): SQL => sql`(${isFileThere()} and ${isNotExcluded()})`;
 
 export { isStillThere };

@@ -6,6 +6,8 @@ import {
   LibraryProblemsSchema,
   TitleChoicesSchema,
   TitleFilesSchema,
+  TitleExclusionRequestSchema,
+  TitleExclusionOutcomeSchema,
   TitleKeysSchema,
   TitleListQuerySchema,
   TitlePageSchema,
@@ -439,6 +441,66 @@ const undoTitlesTogetherRoute = createRoute({
   },
 });
 
+const excludeTitlesRoute = createRoute({
+  method: "post",
+  path: "/api/admin/titles/exclude",
+  tags: ["Library"],
+  summary: "Exclude files, so no job reads them and only the admin sees them",
+  request: {
+    body: {
+      content: {
+        "application/json": {
+          schema: TitleExclusionRequestSchema.openapi("TitleExclusionRequest"),
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: "How many were excluded",
+      content: {
+        "application/json": {
+          schema: TitleExclusionOutcomeSchema.openapi("TitleExclusionOutcome"),
+        },
+      },
+    },
+    404: {
+      description: "Not for this account",
+      content: { "application/json": { schema: Refusal } },
+    },
+  },
+});
+
+const includeTitlesRoute = createRoute({
+  method: "post",
+  path: "/api/admin/titles/include",
+  tags: ["Library"],
+  summary: "Include excluded files again",
+  request: {
+    body: {
+      content: {
+        "application/json": {
+          schema: TitleExclusionRequestSchema.openapi("TitleExclusionRequest"),
+        },
+      },
+    },
+  },
+  responses: {
+    200: {
+      description: "How many were included",
+      content: {
+        "application/json": {
+          schema: TitleExclusionOutcomeSchema.openapi("TitleExclusionOutcome"),
+        },
+      },
+    },
+    404: {
+      description: "Not for this account",
+      content: { "application/json": { schema: Refusal } },
+    },
+  },
+});
+
 const listOrphanedEditsRoute = createRoute({
   method: "get",
   path: "/api/admin/titles/orphans",
@@ -512,6 +574,8 @@ export {
   readTitlesTogetherRoute,
   editTitlesTogetherRoute,
   undoTitlesTogetherRoute,
+  excludeTitlesRoute,
+  includeTitlesRoute,
   listTitlesRoute,
   listTitleKeysRoute,
   listTitleChoicesRoute,

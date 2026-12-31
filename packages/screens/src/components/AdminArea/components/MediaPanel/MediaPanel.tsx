@@ -21,7 +21,9 @@ import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import {
   Bin as BinFilledIcon,
   Bookmark as BookmarkIcon,
+  CircleMinus as CircleMinusFilledIcon,
   Copy as CopyFilledIcon,
+  Eye as EyeFilledIcon,
   EyeOff as EyeOffFilledIcon,
   Film as FilmFilledIcon,
   CursorText as CursorTextFilledIcon,
@@ -43,10 +45,8 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSettled } from "@ValenceClient/timing/useSettled";
 import { adminQueries } from "@ValenceClient/query/adminQueries";
-import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { librariesByPlace } from "@ValenceClient/library/librariesByPlace";
 import { linkingQueries } from "@ValenceClient/query/linkingQueries";
-import { LeftOutEntries } from "@ValenceScreens/components/AdminArea/components/LeftOutEntries/LeftOutEntries";
 import { LeaveOutDialog } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog";
 import type { LeaveOutTarget } from "@ValenceScreens/components/AdminArea/components/LeaveOutDialog/LeaveOutDialog.types";
 import { FindSubtitlesDialog } from "@ValenceScreens/components/FindSubtitlesDialog/FindSubtitlesDialog";
@@ -110,6 +110,9 @@ import { OriginBadge } from "@ValenceScreens/components/AdminArea/components/Med
 import { MediaPoster } from "./components/MediaPoster/MediaPoster";
 import { MediaTitlePage } from "./components/MediaTitlePage/MediaTitlePage";
 import { describeAudio } from "./describeAudio";
+import { exclusionOf } from "./exclusionOf";
+import { excludeTitles } from "@ValenceClient/admin/excludeTitles";
+import { includeTitles } from "@ValenceClient/admin/includeTitles";
 import { describeNumber } from "./describeNumber";
 import { describeTitle } from "./describeTitle";
 import { filesOf } from "./filesOf";
@@ -169,6 +172,10 @@ const SHOWING: readonly { id: TitleShow; label: (count: number) => string }[] = 
     label: (count) => t("screens.adminArea.mediaPanel.count.unreadable", { count }),
   },
   { id: "edited", label: (count) => t("screens.adminArea.mediaPanel.count.edited", { count }) },
+  {
+    id: "excluded",
+    label: (count) => t("screens.adminArea.mediaPanel.count.excluded", { count }),
+  },
 ];
 
 const EVERYWHERE: ListPlace = {
@@ -212,14 +219,22 @@ const SEARCH_SETTLES_MS = 250;
  */
 const fullTitlesOf = (
   results: readonly UseQueryResult<TitleFiles>[],
-): ReadonlyMap<string, { title: MediaTitle; paths: Readonly<Record<string, string>> }> =>
+): ReadonlyMap<
+  string,
+  { title: MediaTitle; paths: Readonly<Record<string, string>>; excludedIds: readonly string[] }
+> =>
   new Map(
     results.flatMap((result) => {
       const title = result.data === undefined ? undefined : gatherTitles(result.data.files)[0];
 
       return title === undefined || result.data === undefined
         ? []
-        : [[title.id, { title, paths: result.data.paths }] as const];
+        : [
+            [
+              title.id,
+              { title, paths: result.data.paths, excludedIds: result.data.excludedIds },
+            ] as const,
+          ];
     }),
   );
 
@@ -541,6 +556,15 @@ const MediaPanel = ({
   );
   const openTitle = useQuery(adminQueries.titleFiles(openedId));
   const openedPaths = openTitle.data?.paths;
+  const openedExcluded = openTitle.data?.excludedIds;
+  const excludedIds = useMemo(
+    (): ReadonlySet<string> =>
+      new Set([
+        ...[...fullOf.values()].flatMap((full) => full.excludedIds),
+        ...(openedExcluded ?? []),
+      ]),
+    [fullOf, openedExcluded],
+  );
   const paths = useMemo(
     () => ({
       ...givenPaths,
@@ -686,8 +710,6 @@ const MediaPanel = ({
 
   const [openAlbums, setOpenAlbums] = useState<ReadonlySet<string>>(() => new Set());
   const [matchShown, setMatchShown] = useState<"all" | "matched" | "review" | "unmatched">("all");
-  const [isShowingExcluded, setIsShowingExcluded] = useState(false);
-  const excluded = useQuery({ ...libraryQueries.leftOut(libraryId), enabled: libraryId !== "" });
   const [autoMatching, setAutoMatching] = useState<readonly Book[] | null>(null);
   const tracksOf = useQueries({
     queries: [...openAlbums].map((albumId) => musicQueries.album(albumId)),
@@ -726,16 +748,6 @@ const MediaPanel = ({
                     onCorrectAlbum(album);
                   },
             place: folder === null ? null : { shown: pathInLibrary(folder, libraryPath), folder },
-            ...(folder === null ||
-            folder === libraryPath ||
-            albums.some(
-              (other) =>
-                other.id !== album.id &&
-                (paths[other.id]?.startsWith(`${folder}/`) === true ||
-                  paths[other.id]?.startsWith(`${folder}\\`) === true),
-            )
-              ? {}
-              : { leaveOut: { path: folder, isFolder: true } }),
             ...(album.trackCount === 0
               ? {}
               : {
@@ -786,14 +798,6 @@ const MediaPanel = ({
                 },
               }
             : {}),
-          ...(paths[book.id] === undefined
-            ? {}
-            : {
-                leaveOut: {
-                  path: paths[book.id] ?? "",
-                  isFolder: bookFolderOf(paths[book.id] ?? "") === paths[book.id],
-                },
-              }),
           place:
             paths[book.id] === undefined
               ? null
@@ -1140,7 +1144,68 @@ const MediaPanel = ({
     ],
   );
 
-  const actionsFor = useCallback(
+  const setExcluded = useCallback(
+    (files: Promise<MediaSummary[]>, isExcluded: boolean) => {
+      void files
+        .then((chosen) =>
+          (isExcluded ? excludeTitles : includeTitles)(chosen.map((file) => file.id)),
+        )
+        .then(({ changed }) => {
+          void cache.invalidateQueries({ queryKey: adminQueries.key });
+          worked(
+            t(
+              isExcluded
+                ? "screens.adminArea.mediaPanel.count.excludedFiles"
+                : "screens.adminArea.mediaPanel.count.includedFiles",
+              { count: changed },
+            ),
+          );
+        })
+        .catch((error: Error) => {
+          failed(error.message);
+        });
+    },
+    [cache],
+  );
+
+  const exclusionActions = useCallback(
+    (title: MediaTitle): MenuChoice[] => {
+      const { excluded, files } = exclusionOf(title, excludedIds);
+      const change = (isExcluded: boolean) => {
+        setExcluded(withFiles(title).then(filesOf), isExcluded);
+      };
+
+      return [
+        ...(excluded === files
+          ? []
+          : [
+              {
+                id: "exclude",
+                label: t("screens.adminArea.mediaPanel.exclude"),
+                icon: CircleMinusFilledIcon,
+                onChoose: () => {
+                  change(true);
+                },
+              },
+            ]),
+        ...(excluded === 0
+          ? []
+          : [
+              {
+                id: "include",
+                label: t("screens.adminArea.mediaPanel.include"),
+                icon: EyeFilledIcon,
+                onChoose: () => {
+                  change(false);
+                },
+              },
+            ]),
+      ];
+    },
+    [excludedIds, setExcluded, withFiles],
+  );
+
+  const kindActions = useCallback(
     (title: MediaTitle): MenuChoice[][] => {
       switch (title.kind) {
         case "series":
@@ -1202,6 +1267,11 @@ const MediaPanel = ({
       renameAction,
       seriesActions,
     ],
+  );
+
+  const actionsFor = useCallback(
+    (title: MediaTitle): MenuChoice[][] => [...kindActions(title), exclusionActions(title)],
+    [exclusionActions, kindActions],
   );
 
   const visible = new Map<string, MediaTitle>();
@@ -1433,6 +1503,17 @@ const MediaPanel = ({
 
                   {title.year === null ? null : (
                     <span className="text-sm tabular-nums text-muted">{title.year}</span>
+                  )}
+
+                  {exclusionOf(title, excludedIds).excluded === 0 ? null : (
+                    <Badge tone="warning">
+                      {exclusionOf(title, excludedIds).excluded ===
+                      exclusionOf(title, excludedIds).files
+                        ? t("screens.adminArea.folderView.excluded")
+                        : t("screens.adminArea.mediaPanel.count.partlyExcluded", {
+                            count: exclusionOf(title, excludedIds).excluded,
+                          })}
+                    </Badge>
                   )}
 
                   {problems.problems.map((problem) => (
@@ -1672,29 +1753,28 @@ const MediaPanel = ({
           const file = title.unreadable;
           const groups =
             file !== undefined
-              ? [
-                  onOpenFolder === undefined
-                    ? []
-                    : [
-                        {
-                          id: "show-in-files",
-                          label: t("screens.adminArea.mediaPanel.showInFiles"),
-                          icon: FolderOpenIcon,
-                          onChoose: () => {
-                            onOpenFolder(folderOfUnreadable(file));
-                          },
+              ? onOpenFolder === undefined
+                ? []
+                : [
+                    [
+                      {
+                        id: "show-in-files",
+                        label: t("screens.adminArea.mediaPanel.showInFiles"),
+                        icon: FolderOpenIcon,
+                        onChoose: () => {
+                          onOpenFolder(folderOfUnreadable(file));
                         },
-                        {
-                          id: "read-again",
-                          label: t("common.readAgain"),
-                          icon: RefreshCwFilledIcon,
-                          onChoose: () => {
-                            readFilesAgain([file.path]);
-                          },
+                      },
+                      {
+                        id: "read-again",
+                        label: t("common.readAgain"),
+                        icon: RefreshCwFilledIcon,
+                        onChoose: () => {
+                          readFilesAgain([file.path]);
                         },
-                      ],
-                  file.isFolder ? [] : leaveOutItems(file.path, title.name, false),
-                ].filter((group) => group.length > 0)
+                      },
+                    ],
+                  ]
               : row.depth === 0
                 ? [
                     [
@@ -1743,7 +1823,9 @@ const MediaPanel = ({
               ? t("screens.adminArea.mediaPanel.everyFileHereCouldBeRead")
               : showing === "edited"
                 ? t("screens.adminArea.mediaPanel.noTitleHereHasBeenEdited")
-                : t("common.nothingHereMatchesThat");
+                : showing === "excluded"
+                  ? t("screens.adminArea.mediaPanel.nothingHereIsExcluded")
+                  : t("common.nothingHereMatchesThat");
 
   /**
    * Opens the title a row of the list belongs to: a film or programme on its page, a season on its
@@ -2018,6 +2100,22 @@ const MediaPanel = ({
           void filesOfPicked().then((files) => {
             setRenaming(files.map((file) => file.id));
           });
+        },
+      },
+      {
+        id: "exclude",
+        label: t("screens.adminArea.mediaPanel.exclude"),
+        icon: CircleMinusFilledIcon,
+        onChoose: () => {
+          setExcluded(filesOfPicked(), true);
+        },
+      },
+      {
+        id: "include",
+        label: t("screens.adminArea.mediaPanel.include"),
+        icon: EyeFilledIcon,
+        onChoose: () => {
+          setExcluded(filesOfPicked(), false);
         },
       },
       ...(onMoved === undefined
@@ -2520,6 +2618,7 @@ const MediaPanel = ({
     ) : (
       <MediaTitlePage
         title={opened}
+        excludedIds={excludedIds}
         library={tabs.find((one) => one.id === opened.libraryId) ?? null}
         actionsFor={actionsFor}
         place={opened.kind === "film" || opened.kind === "series" ? placeOf(opened) : null}
@@ -2599,31 +2698,11 @@ const MediaPanel = ({
             (item.id === "unreadable" ? (toFixFiles.get(libraryId) ?? 0) : 0),
         ),
       }));
-  const excludedCount = excluded.data?.length ?? 0;
-  const shownFilterChoices = [
-    ...filterChoices,
-    ...(excludedCount === 0 && !isShowingExcluded
-      ? []
-      : [
-          {
-            id: "excluded",
-            label: t("screens.adminArea.mediaPanel.count.excluded", { count: excludedCount }),
-          },
-        ]),
-  ];
-  const filterShown = isShowingExcluded
-    ? "excluded"
-    : isShelf && matchShownHere !== "all"
-      ? matchShownHere
-      : showing;
+  const filterShown = isShelf && matchShownHere !== "all" ? matchShownHere : showing;
   const chooseFilter = (id: string) => {
     const found = SHOWING.find((item) => item.id === id);
 
-    setIsShowingExcluded(id === "excluded");
-
-    if (id === "excluded") {
-      setPicked(new Set());
-    } else if (id === "matched" || id === "review" || id === "unmatched") {
+    if (id === "matched" || id === "review" || id === "unmatched") {
       setMatchShown(id);
       setShowing("all");
     } else if (found !== undefined) {
@@ -2853,11 +2932,11 @@ const MediaPanel = ({
                             className="shrink-0 gap-1.5"
                           >
                             <span className="max-w-48 truncate">
-                              {shownFilterChoices.find((item) => item.id === filterShown)?.label}
+                              {filterChoices.find((item) => item.id === filterShown)?.label}
                             </span>
                             <Icon of={ChevronDownFilledIcon} size={12} tone="muted" />
                             <ButtonMenu align="start">
-                              {shownFilterChoices.map((item) => (
+                              {filterChoices.map((item) => (
                                 <DropdownItem
                                   key={item.id}
                                   current={item.id === filterShown}
@@ -2872,7 +2951,7 @@ const MediaPanel = ({
                           </Button>
                         )}
                         <div className="ms-auto flex flex-wrap items-center gap-2">
-                          {view === "titles" && !isShowingExcluded ? (
+                          {view === "titles" ? (
                             <div className="hidden w-52 shrink-0 @lg:block @4xl:w-60">
                               <Input
                                 size="sm"
@@ -2886,9 +2965,7 @@ const MediaPanel = ({
                               />
                             </div>
                           ) : null}
-                          {isShowingExcluded ||
-                          picked.size > 0 ||
-                          unreadableHere.length === 0 ? null : (
+                          {picked.size > 0 || unreadableHere.length === 0 ? null : (
                             <Button
                               variant="secondary"
                               size="sm"
@@ -2900,7 +2977,7 @@ const MediaPanel = ({
                               <Icon of={RefreshCwFilledIcon} size={15} />
                             </Button>
                           )}
-                          {isShowingExcluded || shelfAudiobooks.length === 0 ? null : (
+                          {shelfAudiobooks.length === 0 ? null : (
                             <Button
                               variant="secondary"
                               size="sm"
@@ -2917,11 +2994,11 @@ const MediaPanel = ({
                               <Icon of={SearchFilledIcon} size={15} />
                             </Button>
                           )}
-                          {isShowingExcluded || picked.size > 0 || isShelf ? null : listTools}
+                          {picked.size > 0 || isShelf ? null : listTools}
                           {moreMenu}
                         </div>
                       </div>
-                      {isShowingExcluded || isShelf || chosenFilters.size === 0 ? null : (
+                      {isShelf || chosenFilters.size === 0 ? null : (
                         <div className="border-b border-border px-3 py-2">
                           <AppliedFilters
                             groups={filterGroups}
@@ -2941,32 +3018,13 @@ const MediaPanel = ({
                           value={library.id}
                           className="flex min-h-0 flex-1 flex-col"
                         >
-                          {isShowingExcluded ? (
-                            <div className="min-h-0 flex-1 overflow-y-auto px-3">
-                              {excluded.isError ? (
-                                <p role="alert" className="py-3 text-sm text-error">
-                                  {t("screens.adminArea.leftOutList.whatIsLeftOutCouldNot")}
-                                </p>
-                              ) : excluded.data === undefined ||
-                                library.id !== libraryId ? null : excluded.data.length === 0 ? (
-                                <p className="py-3 text-sm text-muted">
-                                  {t("screens.adminArea.leftOutList.nothingIsLeftOut")}
-                                </p>
-                              ) : (
-                                <LeftOutEntries
-                                  libraryId={library.id}
-                                  libraryPath={library.path}
-                                  entries={excluded.data}
-                                />
-                              )}
-                            </div>
-                          ) : (
-                              library.kind === "music"
-                                ? stillReading.albums
-                                : isBookKind(library.kind)
-                                  ? stillReading.books
-                                  : stillReading.files
-                            ) ? (
+                          {(
+                            library.kind === "music"
+                              ? stillReading.albums
+                              : isBookKind(library.kind)
+                                ? stillReading.books
+                                : stillReading.files
+                          ) ? (
                             <Spinner
                               center="area"
                               label={t("common.readingTheLibraries")}
@@ -2981,16 +3039,6 @@ const MediaPanel = ({
                               emptyMessage={emptyMessage}
                               {...(onOpenFolder === undefined ? {} : { onOpenFolder })}
                               onReadAgain={readFilesAgain}
-                              onLeaveOut={(item) => {
-                                if (item.leaveOut !== undefined && libraryPath !== null) {
-                                  setLeaving({
-                                    libraryId,
-                                    libraryPath,
-                                    name: item.name,
-                                    ...item.leaveOut,
-                                  });
-                                }
-                              }}
                               onOpen={(item) => {
                                 if (item.childrenAre === "tracks") {
                                   setOpenAlbums((was) => new Set(was).add(item.id));

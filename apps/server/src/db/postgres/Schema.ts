@@ -1269,6 +1269,7 @@ const mediaItem = pgTable(
     addedAt: timestamp("addedAt").notNull().defaultNow(),
     updatedAt: timestamp("updatedAt").notNull().defaultNow(),
     missingSince: timestamp("missingSince"),
+    excludedAt: timestamp("excludedAt"),
   },
   (table) => [
     uniqueIndex("media_item_path_idx").on(table.libraryId, table.path),

@@ -33,8 +33,8 @@ const server = vi.hoisted(() => ({
   choices: vi.fn(),
   files: vi.fn(),
   health: vi.fn(),
-  leftOut: vi.fn(),
-  bringBack: vi.fn(),
+  exclude: vi.fn(),
+  include: vi.fn(),
 }));
 
 vi.mock("@ValenceClient/admin/fetchTitlePage", () => ({ fetchTitlePage: server.page }));
@@ -44,9 +44,9 @@ vi.mock("@ValenceClient/admin/fetchLibraryProblems", () => ({
 }));
 vi.mock("@ValenceClient/admin/fetchTitleChoices", () => ({ fetchTitleChoices: server.choices }));
 vi.mock("@ValenceClient/admin/fetchTitleFiles", () => ({ fetchTitleFiles: server.files }));
+vi.mock("@ValenceClient/admin/excludeTitles", () => ({ excludeTitles: server.exclude }));
+vi.mock("@ValenceClient/admin/includeTitles", () => ({ includeTitles: server.include }));
 vi.mock("@ValenceClient/admin/fetchLibraryHealth", () => ({ fetchLibraryHealth: server.health }));
-vi.mock("@ValenceClient/library/fetchLeftOut", () => ({ fetchLeftOut: server.leftOut }));
-vi.mock("@ValenceClient/library/bringBack", () => ({ bringBack: server.bringBack }));
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -54,14 +54,15 @@ afterEach(() => {
 
 beforeEach(() => {
   served([]);
-  server.leftOut.mockReset().mockResolvedValue([]);
-  server.bringBack.mockReset();
+  server.exclude.mockReset().mockResolvedValue({ changed: 1 });
+  server.include.mockReset().mockResolvedValue({ changed: 1 });
 });
 
 type Served = {
   paths?: Readonly<Record<string, string>>;
   duplicate?: readonly { id: string; path: string; group: string | null }[];
   unreadable?: UnreadableFile[];
+  excluded?: readonly string[];
 };
 
 const BROKEN_FILE: UnreadableFile = {
@@ -144,6 +145,7 @@ const rowOf = (title: MediaTitle, served: Served): TitleRow => {
       unreadable: [],
     },
     isEdited: false,
+    excluded: files.filter((file) => served.excluded?.includes(file.id)).length,
   };
 };
 
@@ -160,6 +162,8 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
   const needsALook = (title: MediaTitle) =>
     !title.isMatched || (title.kind === "film" && title.posterFrom === null);
 
+  const isExcluded = (title: MediaTitle) => rowOf(title, given).excluded > 0;
+
   const listed = (asked: TitleListAsk) => {
     const words = asked.search.toLowerCase();
     const searched = titles.filter(
@@ -169,6 +173,7 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
       asked.sort === "size" ? String(title.sizeBytes ?? 0).padStart(15, "0") : title.order;
     const shown = searched
       .filter((title) => asked.show !== "look" || needsALook(title))
+      .filter((title) => asked.show !== "excluded" || isExcluded(title))
       .sort(
         (left, right) =>
           valueOf(left).localeCompare(valueOf(right)) * (asked.isDescending ? -1 : 1),
@@ -190,6 +195,7 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
         twice: 0,
         unreadable: 0,
         edited: 0,
+        excluded: searched.filter(isExcluded).length,
       },
     });
   });
@@ -239,6 +245,7 @@ const served = (media: readonly MediaSummary[], given: Served = {}) => {
               : file.id === title.lead.id || file.parentId === title.lead.id,
           ),
           paths: given.paths ?? {},
+          excludedIds: [...(given.excluded ?? [])],
         });
   });
 };
@@ -343,6 +350,72 @@ const loaded = async () => {
 const NOWHERE = { tab: "details", season: null, episode: null, isSeasonPage: false };
 
 describe("MediaPanel", () => {
+  it("excludes a title from its actions", async () => {
+    const user = userEvent.setup({ delay: null });
+
+    served([item()]);
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+
+    await user.click(screen.getByRole("button", { name: "Actions for Parasite" }));
+
+    expect(screen.queryByRole("menuitem", { name: "Include" })).not.toBeInTheDocument();
+
+    await user.click(await screen.findByRole("menuitem", { name: "Exclude" }));
+
+    await waitFor(() => {
+      expect(server.exclude).toHaveBeenCalledWith(["item-1"]);
+    });
+    expect(server.include).not.toHaveBeenCalled();
+  });
+
+  it("lists what is excluded, and includes it again", async () => {
+    const user = userEvent.setup({ delay: null });
+
+    served([item(), item({ id: "item-2", title: "Heat" })], { excluded: ["item-2"] });
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+    await chooseTitles(user, "Excluded 1");
+    await waitFor(() => {
+      expect(screen.queryByText("Parasite")).not.toBeInTheDocument();
+    });
+
+    expect(screen.getByText("Excluded")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Actions for Heat" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Include" }));
+
+    await waitFor(() => {
+      expect(server.include).toHaveBeenCalledWith(["item-2"]);
+    });
+  });
+
+  it("excludes every episode of a programme, and says where only some are", async () => {
+    const user = userEvent.setup({ delay: null });
+
+    served([episode("one", 1, 1, "Pilot"), episode("two", 1, 2, "Second")], {
+      excluded: ["two"],
+    });
+
+    render(<MediaPanel {...props} />);
+
+    await loaded();
+    await chooseLibrary(user, "Shows");
+
+    expect(await screen.findByText("1 excluded")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Actions for From" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Exclude" }));
+
+    await waitFor(() => {
+      expect(server.exclude).toHaveBeenCalledWith(["one", "two"]);
+    });
+  });
+
   it("switches to its folders, which the address keeps where it is asked to", async () => {
     const user = userEvent.setup({ delay: null });
     const onView = vi.fn();
@@ -1170,92 +1243,6 @@ describe("MediaPanel", () => {
     expect(onOpenFolder).toHaveBeenCalledWith("/media/books");
     expect(screen.getByText("Dune.epub")).toBeInTheDocument();
     expect(screen.getByText(formatBytes(5_000_000))).toBeInTheDocument();
-  });
-
-  it("lists what is excluded from the library, and includes one again", async () => {
-    const user = userEvent.setup({ delay: null });
-    const excluded = {
-      id: "left-1",
-      libraryId: "library-1",
-      path: "/media/films/Broken (2019)/Broken.mkv",
-      isFolder: false,
-      note: null,
-      createdAt: "2026-10-03T12:00:00.000Z",
-      createdBy: null,
-    };
-
-    served([item()]);
-    server.leftOut.mockResolvedValueOnce([excluded]).mockResolvedValue([]);
-    server.bringBack.mockResolvedValue({ leftOut: excluded, jobId: null });
-
-    render(<MediaPanel {...props} />);
-
-    await loaded();
-    await chooseTitles(user, "Excluded 1");
-
-    expect(screen.queryByText("Parasite")).not.toBeInTheDocument();
-
-    await user.click(
-      screen.getByRole("button", { name: "Include Broken (2019)/Broken.mkv again" }),
-    );
-
-    expect(server.bringBack).toHaveBeenCalledWith("library-1", "left-1");
-    expect(
-      await screen.findByText("Nothing is excluded. Exclude a title, file or folder from Media."),
-    ).toBeInTheDocument();
-  });
-
-  it("excludes a video a scan could not read", async () => {
-    const user = userEvent.setup({ delay: null });
-
-    served([], { unreadable: [BROKEN_FILE] });
-
-    render(<MediaPanel {...props} />);
-
-    await loaded();
-    await user.click(await screen.findByRole("button", { name: "Actions for Broken (2026)" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Exclude from library" }));
-
-    expect(await screen.findByText("Exclude Broken (2026)?")).toBeInTheDocument();
-    expect(screen.getByText("Broken (2026)/Broken (2026).mkv")).toBeInTheDocument();
-  });
-
-  it("excludes a book by its own file, not the folder it shares", async () => {
-    const user = userEvent.setup({ delay: null });
-
-    render(
-      <MediaPanel
-        {...props}
-        libraries={[library(), BOOKS]}
-        books={[
-          {
-            id: "0f8fad5b-d9cb-469f-a165-70867728950e",
-            libraryId: BOOKS.id,
-            title: "Dune",
-            layout: "reflow",
-            direction: "leftToRight",
-            year: 1965,
-            overview: null,
-            genres: null,
-            authors: null,
-            rating: null,
-            hasCover: true,
-            chapterCount: 48,
-            addedAt: "2026-09-21T00:00:00.000Z",
-            updatedAt: "2026-09-21T00:00:00.000Z",
-          },
-        ]}
-        paths={{ "0f8fad5b-d9cb-469f-a165-70867728950e": "/media/books/Herbert/Dune.epub" }}
-      />,
-    );
-
-    await loaded();
-    await chooseLibrary(user, "Books");
-    await user.click(await screen.findByRole("button", { name: "Actions for Dune" }));
-    await user.click(await screen.findByRole("menuitem", { name: "Exclude from library" }));
-
-    expect(await screen.findByText("Herbert/Dune.epub")).toBeInTheDocument();
-    expect(screen.getByText(/Scans will skip this file/)).toBeInTheDocument();
   });
 
   it("sorts a book library’s audiobooks by whether they are matched to a recording, and offers to match the rest", async () => {

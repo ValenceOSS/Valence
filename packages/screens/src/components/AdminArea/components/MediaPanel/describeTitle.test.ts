@@ -60,6 +60,7 @@ describe("describeTitle", () => {
               },
               problemFiles: { duplicate: [], unreadable: [] },
               isEdited: false,
+              excluded: 0,
             },
           }),
     ).toBe("1 season · 2 of TMDB’s 10 episodes");
