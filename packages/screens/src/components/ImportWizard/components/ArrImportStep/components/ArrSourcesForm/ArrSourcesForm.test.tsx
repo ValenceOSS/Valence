@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ArrSourcesForm } from "./ArrSourcesForm";
+import { ArrSourcesForm } from "@ValenceScreens/components/ImportWizard/components/ArrImportStep/components/ArrSourcesForm/ArrSourcesForm";
 
 const ROWS = [
   { id: 1, kind: "overseerr" as const, url: "", apiKey: "" },

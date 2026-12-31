@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { BubbleWord } from "@ValenceLanding/components/HomePage/components/HomeIntro/components/BubbleWord/BubbleWord";
+import { BubbleWord } from "@ValenceLabs/core/components/BubbleWord/BubbleWord";
 
 describe("BubbleWord", () => {
   it("draws each letter of the word on its own, hidden from assistive technology", () => {
@@ -10,5 +10,9 @@ describe("BubbleWord", () => {
     expect(word).toHaveAttribute("aria-hidden", "true");
     expect(word?.children).toHaveLength(4);
     expect(word).toHaveTextContent("own.");
+  });
+
+  it("sets a display name so devtools can identify it", () => {
+    expect(BubbleWord.displayName).toBe("BubbleWord");
   });
 });

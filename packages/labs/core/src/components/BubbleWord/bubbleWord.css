@@ -1,0 +1,12 @@
+@keyframes v-letter-bubble {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em) scale(0.5);
+  }
+}
+
+@keyframes v-letter-fade {
+  from {
+    opacity: 0;
+  }
+}

@@ -2,12 +2,11 @@ import type { ReactNode } from "react";
 
 type SetupStepFrameProps = {
   title: string;
-  lead: ReactNode;
+  lead?: ReactNode;
   children?: ReactNode;
-  back?: ReactNode;
+  onBack?: (() => void) | undefined;
+  isBackDisabled?: boolean | undefined;
   actions?: ReactNode;
-  aside?: ReactNode;
-  isWide?: boolean;
 };
 
 export type { SetupStepFrameProps };

@@ -1,11 +1,6 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { PLAIN_LOOK } from "@ValenceContracts/schemas/ProfileLook";
-import { failed } from "@ValenceLabs/core/components/Toast/failed";
-import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
 import { ProfileStudio } from "@ValenceScreens/components/ProfileStudio/ProfileStudio";
-import { useKeepFace } from "@ValenceScreens/profiles/useKeepFace";
-import type { ProfileDraft } from "@ValenceScreens/components/ProfileStudio/ProfileStudio.types";
+import { useProfileStudio } from "@ValenceScreens/profiles/useProfileStudio";
 import { LogOut as LogOutIcon } from "@keyline-icons/react";
 import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
 import { Button } from "@ValenceLabs/core/components/Button/Button";
@@ -115,44 +110,14 @@ const AccountDialog = ({ panel, onPanel, onClose }: AccountDialogProps) => {
     void refresh();
   };
 
-  const [draft, setDraft] = useState<ProfileDraft | null>(null);
-  const [isSaving, setIsSaving] = useState(false);
-  const keepFace = useKeepFace();
-  const change = useProfileChange();
-  const kept = profile?.look ?? PLAIN_LOOK;
-  const isChanged =
-    draft !== null && (draft.face !== null || JSON.stringify(draft.look) !== JSON.stringify(kept));
+  const { draft, setDraft, kept, isChanged, isSaving, customise, save } = useProfileStudio(
+    profile,
+    readAgain,
+  );
 
   if (!isOpen && draft !== null) {
     setDraft(null);
   }
-
-  const customise = () => {
-    setDraft({ look: kept, face: null });
-  };
-
-  const save = async () => {
-    if (profile === null || draft === null) {
-      return;
-    }
-
-    setIsSaving(true);
-
-    const refused = draft.face === null ? null : await keepFace(profile.id, draft.face);
-    const isKept = refused === null && (await change({ look: draft.look }));
-
-    setIsSaving(false);
-
-    if (!isKept) {
-      failed(refused ?? t("common.thoseChangesWereNotSaved"));
-
-      return;
-    }
-
-    toast(t("screens.profileStudio.saved"));
-    setDraft({ look: draft.look, face: null });
-    readAgain();
-  };
 
   return (
     <AccountWindow

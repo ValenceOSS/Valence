@@ -22,9 +22,6 @@ const ForgetProfileButton = ({ profile, onForgotten }: ForgetProfileButtonProps)
 
   return (
     <Button
-      variant="ghost"
-      size="xs"
-      shape="pill"
       icon={BinIcon}
       loading={isForgetting}
       label={t("common.forgetName", { name: profile.name })}

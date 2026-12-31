@@ -6,11 +6,11 @@ const badgeStyles = cva(
     variants: {
       tone: {
         quiet:
-          "[--on:var(--color-text)] [--tone:var(--color-muted)] bg-[color-mix(in_oklab,var(--color-text)_9%,transparent)] text-muted",
+          "[--on:var(--color-text)] [--tone:var(--color-muted)] bg-[var(--ghost,color-mix(in_oklab,var(--color-text)_9%,transparent))] text-muted",
         ended:
-          "[--on:var(--color-text)] [--tone:var(--color-muted)] bg-[color-mix(in_oklab,var(--color-text)_9%,transparent)] text-muted",
+          "[--on:var(--color-text)] [--tone:var(--color-muted)] bg-[var(--ghost,color-mix(in_oklab,var(--color-text)_9%,transparent))] text-muted",
         accent:
-          "[--on:var(--color-on-primary)] [--tone:var(--color-primary)] bg-(--tone) text-(--on)",
+          "[--on:var(--ghost-mark-on,light-dark(var(--color-on-primary),var(--color-text)))] [--tone:var(--ghost-mark,light-dark(var(--color-primary),var(--color-field)))] bg-(--tone) text-(--on)",
         success:
           "[--ink:var(--color-success-ink)] [--on:var(--color-success-on)] [--tone:var(--color-success)] bg-(--tone) text-(--on)",
         warning:

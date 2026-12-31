@@ -61,7 +61,6 @@ const IdentityRows = ({ onKept, onCustomise }: IdentityRowsProps) => {
         media={
           <Button
             variant="plain"
-            shape="pill"
             morph={false}
             label={t(
               onCustomise === undefined ? "common.changePicture" : "phone.theAccount.editProfile",
