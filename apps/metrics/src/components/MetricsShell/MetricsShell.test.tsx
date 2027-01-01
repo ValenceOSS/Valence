@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { usePathname } from "next/navigation";
 import { describe, expect, it, vi } from "vitest";
 import { MetricsShell } from "@ValenceMetrics/components/MetricsShell/MetricsShell";
@@ -55,5 +55,18 @@ describe("MetricsShell", () => {
     );
 
     expect(screen.getByRole("heading", { name: "How Valence is run" })).toBeInTheDocument();
+  });
+
+  it("says so where the address is no page of the site, with the way back to the figures", () => {
+    vi.mocked(usePathname).mockReturnValue("/nowhere");
+    render(<MetricsShell starCount={null}>{null}</MetricsShell>);
+
+    expect(screen.getByRole("heading", { name: "That page is not here" })).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "The figures as JSON" })).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole("navigation", { name: "Pages" })).getByRole("link", {
+        name: "Statistics",
+      }),
+    ).toHaveAttribute("href", "/");
   });
 });

@@ -361,7 +361,11 @@ export default defineConfig({
       },
     },
     {
-      files: ["apps/metrics/src/app/**/page.tsx", "apps/metrics/src/app/**/layout.tsx"],
+      files: [
+        "apps/metrics/src/app/**/page.tsx",
+        "apps/metrics/src/app/**/layout.tsx",
+        "apps/metrics/src/app/not-found.tsx",
+      ],
       rules: { "import/no-default-export": "off" },
     },
     {
