@@ -15,6 +15,7 @@ import {
   Animated,
   DeviceEventEmitter,
   Keyboard,
+  Platform,
   StyleSheet,
   TextInput,
   View,
@@ -34,6 +35,8 @@ import { BackArrow } from "@ValenceMobile/components/BackArrow/BackArrow";
 import { CARD_SCROLL } from "@ValenceMobile/components/APageStack/CARD_SCROLL";
 import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
 import { TABS_FOLLOW_SCROLLING } from "@ValenceMobile/components/TheTabs/TABS_FOLLOW_SCROLLING";
+import { INSIDE_GAP } from "@ValenceMobile/components/Screen/INSIDE_GAP";
+import { RoomForTheKeyboard } from "@ValenceMobile/components/Screen/components/RoomForTheKeyboard/RoomForTheKeyboard";
 import { TheTopBar } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar";
 import { useNarrowSide } from "@ValenceMobile/components/Screen/useNarrowSide";
 import type { ScreenProps } from "@ValenceMobile/components/Screen/Screen.types";
@@ -70,7 +73,7 @@ const styles = StyleSheet.create({
   centredScrolling: { flexGrow: 1, justifyContent: "center" },
   corner: { position: "absolute", right: 12 },
   foot: { alignItems: "center", left: SCREEN_EDGE, position: "absolute", right: SCREEN_EDGE },
-  inside: { gap: 20, paddingHorizontal: SCREEN_EDGE },
+  inside: { gap: INSIDE_GAP, paddingHorizontal: SCREEN_EDGE },
   row: { paddingHorizontal: SCREEN_EDGE },
   whole: { flex: 1 },
 });
@@ -89,7 +92,9 @@ const styles = StyleSheet.create({
  *
  * A page that scrolls makes room for the keyboard and, as it opens or as another field is chosen
  * while it is open, scrolls the field being typed in clear of it with room to spare beneath, so the
- * button that follows a field is not left under the keys. Anything on it may ask to be scrolled to
+ * button that follows a field is not left under the keys. An iPhone makes that room itself; Android
+ * draws the page on behind the keyboard, so there the page is given as much at its foot as the
+ * keyboard covers. Anything on it may ask to be scrolled to
  * the middle of the screen, as a programme's page does for the episode somebody was on.
  *
  * @param children - What is on it.
@@ -175,6 +180,8 @@ const Screen = ({
   const [scrolled] = useState(() => new Animated.Value(0));
   const [headTall, setHeadTall] = useState(0);
   const [isPast, setIsPast] = useState(false);
+  const [keyboardCovers, setKeyboardCovers] = useState(0);
+  const clearsTheField = useRef<() => void>(() => undefined);
   const hasBar = scrolls && onBack !== undefined && (head !== undefined || title !== undefined);
   const barFrom =
     head === undefined ? PAST_THE_TITLE : Math.max(headTall - room.top - BAR_REACH, 0);
@@ -437,19 +444,46 @@ const Screen = ({
 
     const shown = Keyboard.addListener("keyboardDidShow", ({ endCoordinates }) => {
       keyboardTop = endCoordinates.screenY;
+
+      if (Platform.OS === "android") {
+        const list = scroller.current ?? lister.current?.getNativeScrollRef() ?? null;
+
+        list?.measureInWindow((_left, listTop, _width, tall) => {
+          setKeyboardCovers(Math.max(listTop + tall - endCoordinates.screenY, 0));
+        });
+      }
+
       clearTheField();
     });
     const hidden = Keyboard.addListener("keyboardDidHide", () => {
       keyboardTop = null;
+      setKeyboardCovers(0);
     });
     const focused = DeviceEventEmitter.addListener(FIELD_FOCUSED, clearTheField);
 
+    clearsTheField.current = clearTheField;
+
     return () => {
+      clearsTheField.current = () => undefined;
       shown.remove();
       hidden.remove();
       focused.remove();
     };
   }, [scrolls]);
+
+  const onRoomMade = useCallback(() => {
+    clearsTheField.current();
+  }, []);
+
+  const overTheKeyboard =
+    Platform.OS === "android" ? (
+      <RoomForTheKeyboard
+        tall={keyboardCovers}
+        isEasedIn={centres}
+        isAfterAGap={head === undefined && rows === undefined}
+        onMade={onRoomMade}
+      />
+    ) : null;
 
   const atTheFoot =
     foot === undefined ? null : (
@@ -560,6 +594,7 @@ const Screen = ({
                 {afterRows}
               </View>
             )}
+            {overTheKeyboard}
             {atTheFoot}
           </>
         }
@@ -583,6 +618,7 @@ const Screen = ({
               <View style={[styles.inside, sides]}>{children}</View>
             </>
           )}
+          {overTheKeyboard}
           {atTheFoot}
         </Animated.ScrollView>
       </BRINGS_INTO_VIEW.Provider>
