@@ -4,8 +4,7 @@ import type { Column, SQL, Table } from "drizzle-orm";
 
 /**
  * What to change on a row already there when the same row is written again: every column but its
- * key, to what was just written. A column the database works out for itself, such as the hash of a
- * long path MySQL keys a table on, is left to it.
+ * key, to what was just written. A column the database works out for itself, is left to it.
  *
  * @param table - The table.
  * @param keys - The columns that make up its key, which are left as they are.

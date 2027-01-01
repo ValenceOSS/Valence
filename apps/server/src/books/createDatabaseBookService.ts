@@ -44,7 +44,7 @@ import {
   readingBookmark,
   readingProgress,
   share,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { z } from "zod";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { countWhere } from "@ValenceDatabase/countWhere";
@@ -64,7 +64,7 @@ import { drawBookCover } from "@ValenceServer/books/drawBookCover";
 import { isSameBook } from "@ValenceServer/books/isSameBook";
 import { readFolderArt } from "@ValenceServer/books/readFolderArt";
 import { openBookFile } from "@ValenceServer/books/openBookFile";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { ChapterShelf, ComicChapters } from "@ValenceServer/books/createChapterNamer";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
 import type {

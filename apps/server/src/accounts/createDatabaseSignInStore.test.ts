@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { user } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { user } from "@ValenceServer/db/Schema";
 import { createDatabaseSignInStore } from "@ValenceServer/accounts/createDatabaseSignInStore";
 
 const STARTING_POSTGRES_MS = 60_000;

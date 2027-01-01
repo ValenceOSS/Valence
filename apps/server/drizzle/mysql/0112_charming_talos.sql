@@ -1,1 +1,0 @@
-ALTER TABLE `media_item` ADD `excludedAt` datetime(3);

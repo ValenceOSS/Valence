@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mediaItem, series } from "#dialect/Schema";
+import { mediaItem, series } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createDatabaseHeldEpisodes } from "@ValenceServer/requests/arrivals/createDatabaseHeldEpisodes";
 

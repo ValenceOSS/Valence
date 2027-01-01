@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { watchProgress } from "#dialect/Schema";
+import { watchProgress } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { writeImportedProgress } from "@ValenceServer/imports/writeImportedProgress";
 

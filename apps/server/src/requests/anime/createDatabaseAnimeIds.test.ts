@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { library, series } from "#dialect/Schema";
+import { library, series } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createDatabaseAnimeIds } from "@ValenceServer/requests/anime/createDatabaseAnimeIds";
 

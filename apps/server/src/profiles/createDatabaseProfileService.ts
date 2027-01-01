@@ -24,7 +24,7 @@ import {
 import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 import { MOVING_FACE_TYPES } from "@ValenceServer/pictures/MOVING_FACE_TYPES";
 import { pickOneFaceEach } from "@ValenceServer/profiles/pickOneFaceEach";
-import { profileScreenTime, viewerProfile, user } from "#dialect/Schema";
+import { profileScreenTime, viewerProfile, user } from "@ValenceServer/db/Schema";
 import { dropPrivatePlaylistsOf } from "@ValenceServer/playlists/dropPrivatePlaylistsOf";
 import {
   STILL_WATCHING_DEFAULT,
@@ -35,7 +35,7 @@ import {
   ProfileColourSchema,
   PROFILE_COLOURS,
 } from "@ValenceContracts/schemas/ViewerProfile";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { ProfileService } from "@ValenceServer/profiles/ProfileService";
 import type { ProfileColour, ViewerProfile } from "@ValenceContracts/schemas/ViewerProfile";
 import {

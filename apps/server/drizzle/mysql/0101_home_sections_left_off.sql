@@ -1,1 +1,0 @@
-ALTER TABLE `home_preference` ADD `leftOutSections` json;

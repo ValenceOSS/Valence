@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore";
 import { createDatabaseRequestLogStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestLogStore";
 

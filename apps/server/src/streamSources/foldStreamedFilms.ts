@@ -1,6 +1,6 @@
 import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
-import { library, mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { library, mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { carryOverViewing } from "@ValenceServer/library/carryOverViewing";
 
 /**

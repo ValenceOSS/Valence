@@ -8,7 +8,7 @@ ruleTester.run("no-relative-imports", noRelativeImports, {
   valid: [
     { code: 'import { cn } from "@ValenceLabs/core/lib/cn";' },
     { code: 'import { z } from "zod";' },
-    { code: 'import { Schema } from "#dialect/Schema";' },
+    { code: 'import { Schema } from "#sandbox/Schema";' },
     { code: 'const page = new URL("./page.html", import.meta.url);' },
     { code: 'remove("../elsewhere");' },
   ],

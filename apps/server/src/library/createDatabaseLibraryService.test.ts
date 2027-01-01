@@ -4,7 +4,7 @@ import { access, mkdir, mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { asc, eq, inArray } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import { createDatabaseProfileLimits } from "@ValenceServer/profiles/limits/createDatabaseProfileLimits";
 import {
   book,
@@ -22,7 +22,7 @@ import {
   viewerProfile,
   watchProgress,
   musicArtist,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { createDatabaseLibraryService } from "@ValenceServer/library/createDatabaseLibraryService";
 import type { DiskAnswers } from "@ValenceServer/sources/createDiskAnswers";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";

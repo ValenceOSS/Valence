@@ -58,7 +58,7 @@ Extraction must not create a dependency cycle. If it would, the shared thing bel
 import { Button } from "@ValenceUI/Button";
 ```
 
-Relative imports are banned in any form, `./Button.types` in the same folder included. The package aliases are `@ValenceUI/*`, `@ValenceScreens/*`, `@ValenceClient/*`, `@ValenceContracts/*`, `@ValenceCore/*`, `@ValenceSDK/*`, `@ValenceDatabase/*`, `@ValenceI18n/*` and `@ValenceNative/*`; the asset aliases are `@ValenceBrands/*`, `@ValenceRatings/*`, `@ValenceDoodles/*` and `@ValenceDiscordArt/*`; and each app has its own, listed in [Repository layout](/develop/repository-layout). The other forms are `#sandbox/*`, for the plugin sandbox's own files, and `#dialect/*` inside `apps/server`, `apps/requests` and `packages/database`: a package subpath import that resolves to the Postgres folder, or the MySQL one under the `mysql` condition. Inside a `.css` file, `@import`, `@source` and `url()` stay relative. The `valence/no-relative-imports` rule enforces the ban.
+Relative imports are banned in any form, `./Button.types` in the same folder included. The package aliases are `@ValenceUI/*`, `@ValenceScreens/*`, `@ValenceClient/*`, `@ValenceContracts/*`, `@ValenceCore/*`, `@ValenceSDK/*`, `@ValenceDatabase/*`, `@ValenceI18n/*` and `@ValenceNative/*`; the asset aliases are `@ValenceBrands/*`, `@ValenceRatings/*`, `@ValenceDoodles/*` and `@ValenceDiscordArt/*`; and each app has its own, listed in [Repository layout](/develop/repository-layout). The one other form is `#sandbox/*`, for the plugin sandbox's own files. Inside a `.css` file, `@import`, `@source` and `url()` stay relative. The `valence/no-relative-imports` rule enforces the ban.
 
 ### No index files
 
@@ -85,7 +85,7 @@ export { Button };
 
 The reasoning: React Fast Refresh tracks a named component but not one buried in an object literal, so the old default-object form remounted whole subtrees on every edit and lost local state. `React.lazy` also works directly with a named export.
 
-The one tooling note worth knowing is that `apps/server/src/db/postgres/Schema.ts` exports each table by name because drizzle-kit discovers tables by scanning a module's named exports. Anything else generates an empty migration silently.
+The one tooling note worth knowing is that `apps/server/src/db/Schema.ts` exports each table by name because drizzle-kit discovers tables by scanning a module's named exports. Anything else generates an empty migration silently.
 
 ## Comments
 

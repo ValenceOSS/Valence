@@ -1,8 +1,8 @@
 import { and, eq, inArray, isNotNull, or, sql } from "drizzle-orm";
-import { profileScreenTime, screenTimeDay } from "#dialect/Schema";
+import { profileScreenTime, screenTimeDay } from "@ValenceServer/db/Schema";
 import { upsert } from "@ValenceDatabase/upsert";
 import { incoming } from "@ValenceDatabase/incoming";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { ScreenTimeKind } from "@ValenceContracts/schemas/ScreenTime";
 import { emptyDay } from "@ValenceServer/screenTime/emptyDay";
 import { SECONDS_COLUMN_OF } from "@ValenceServer/screenTime/SECONDS_COLUMN_OF";

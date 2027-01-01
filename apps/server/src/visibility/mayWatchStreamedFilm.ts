@@ -1,7 +1,12 @@
 import { and, eq, lt } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { ageCeiling, libraryBlock, profileAgeCeiling, profileLibraryBlock } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import {
+  ageCeiling,
+  libraryBlock,
+  profileAgeCeiling,
+  profileLibraryBlock,
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**

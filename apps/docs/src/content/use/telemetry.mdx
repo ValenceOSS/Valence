@@ -10,7 +10,7 @@ It is **off unless you turn it on**, in setup or in Settings, and the environmen
 
 ## Why it exists
 
-Valence has no accounts with us and no service of ours your server depends on, so without this we know nothing about how it is used. These counts answer the questions that decide what gets worked on: which releases are still running, which systems and graphics cards to test on, which databases people choose, whether the television and phone apps are used, and how big a library has to be before something gets slow. Nothing else is asked, and nothing in it is used to tell one household from another.
+Valence has no accounts with us and no service of ours your server depends on, so without this we know nothing about how it is used. These counts answer the questions that decide what gets worked on: which releases are still running, which systems and graphics cards to test on, whether the television and phone apps are used, and how big a library has to be before something gets slow. Nothing else is asked, and nothing in it is used to tell one household from another.
 
 ## Seeing what is sent
 
@@ -34,7 +34,7 @@ Every report has these fields and no others. The server checks the report agains
 | `memoryGb`         | `32-64`                                                 | The machine's memory, as a band of gigabytes: `<4`, `4-8`, `8-16`, `16-32`, `32-64`, `64-128` or `128+`.                                                                                      |
 | `gpus`             | `[{ "vendor": "nvidia", "model": "GeForce RTX 5080" }]` | Each graphics device the media service found: who made it and its model name. Empty when there is none, or the media service could not be reached.                                            |
 | `accels`           | `["nvenc", "vaapi"]`                                    | The hardware encoders the media service proved work on this machine.                                                                                                                          |
-| `database`         | `postgres`                                              | `postgres`, `mysql` or `mariadb`.                                                                                                                                                             |
+| `database`         | `postgres`                                              | The database the server keeps its data in, always `postgres`.                                                                                                                                 |
 | `library.films`    | `100-999`                                               | How many films the server's own libraries hold, as a band.                                                                                                                                    |
 | `library.episodes` | `1000-9999`                                             | How many episodes, as a band.                                                                                                                                                                 |
 | `library.tracks`   | `0`                                                     | How many songs, as a band.                                                                                                                                                                    |

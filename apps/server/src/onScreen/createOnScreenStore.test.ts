@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library, mediaItem, mediaOnScreen } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library, mediaItem, mediaOnScreen } from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createOnScreenStore } from "@ValenceServer/onScreen/createOnScreenStore";
 

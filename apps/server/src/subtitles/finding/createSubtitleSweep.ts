@@ -1,5 +1,5 @@
 import { newestTitles } from "@ValenceServer/subtitles/newestTitles";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { FetchedSubtitleStore } from "@ValenceServer/subtitles/finding/createFetchedSubtitleStore";
 import type { SubtitleFinder } from "@ValenceServer/subtitles/finding/SubtitleFinder";
 

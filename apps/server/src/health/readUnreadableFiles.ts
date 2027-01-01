@@ -8,8 +8,8 @@ import { isAudioFile } from "@ValenceServer/music/isAudioFile";
 import { bookFormatOf } from "@ValenceServer/books/openBookFile";
 import { isAudiobookFormat } from "@ValenceContracts/schemas/Book";
 import type { BookFormat } from "@ValenceContracts/schemas/Book";
-import { bookChapter, jobRunIssue, library, mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { bookChapter, jobRunIssue, library, mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { UnreadableFile } from "@ValenceContracts/schemas/LibraryHealth";
 
 type Found = { isFolder: boolean; sizeBytes: number | null } | null;

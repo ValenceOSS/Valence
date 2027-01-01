@@ -1,7 +1,7 @@
 import { eq, sql } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
-import { accountActivity } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { accountActivity } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { SignInStore } from "@ValenceServer/accounts/recordSignIn";
 
 /**

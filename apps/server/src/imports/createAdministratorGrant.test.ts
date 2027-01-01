@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it, vi } from "vitest";
 import { ADMINISTRATOR_ROLE_NAME } from "@ValenceCore/functions/defaultRoles";
-import { user } from "#dialect/Schema";
+import { user } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createAdministratorGrant } from "@ValenceServer/imports/createAdministratorGrant";
 

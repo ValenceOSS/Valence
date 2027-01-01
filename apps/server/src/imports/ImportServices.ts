@@ -1,5 +1,5 @@
 import type { Message } from "@ValenceI18n/MessageSchema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   AccountWithoutPasswordOutcome,
   AccountWithoutPasswordRequest,

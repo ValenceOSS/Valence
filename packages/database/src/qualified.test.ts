@@ -1,9 +1,9 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { sql } from "drizzle-orm";
-import { PLAYGROUND } from "#dialect/PLAYGROUND";
-import { aPlayground } from "#dialect/aPlayground";
+import { PLAYGROUND } from "@ValenceDatabase/PLAYGROUND";
+import { aPlayground } from "@ValenceDatabase/aPlayground";
 import { qualified } from "@ValenceDatabase/qualified";
-import type { AnyDatabase } from "#dialect/AnyDatabase";
+import type { AnyDatabase } from "@ValenceDatabase/AnyDatabase";
 
 let db: AnyDatabase;
 

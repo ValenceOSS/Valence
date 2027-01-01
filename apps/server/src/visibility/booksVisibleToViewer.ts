@@ -1,9 +1,9 @@
 import { and, inArray, notInArray } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { book, library } from "#dialect/Schema";
+import { book, library } from "@ValenceServer/db/Schema";
 import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSomethingStillThere";
 import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**

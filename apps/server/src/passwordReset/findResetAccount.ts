@@ -1,7 +1,7 @@
 import { eq, or } from "drizzle-orm";
 import type { PasswordResetAsk } from "@ValenceContracts/schemas/PasswordResetRequest";
-import { user, viewerProfile } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { user, viewerProfile } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { ResetAccount } from "@ValenceServer/passwordReset/createPasswordResetRequests";
 
 /**

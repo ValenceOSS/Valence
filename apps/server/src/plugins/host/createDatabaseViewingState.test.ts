@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   favourite,
   favouriteArtist,
@@ -14,7 +14,7 @@ import {
   user,
   viewerProfile,
   watchHistory,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { createDatabaseViewingState } from "@ValenceServer/plugins/host/createDatabaseViewingState";
 
 const FILM_KEPT_AT = "2026-09-30T08:00:00.000Z";

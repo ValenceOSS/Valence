@@ -9,7 +9,7 @@ import {
   musicAlbum,
   musicArtist,
   musicTrack,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
 import {
   DETECT_SEGMENTS_JOB,
@@ -19,7 +19,7 @@ import {
   REGENERATE_TRICKPLAY_JOB,
 } from "@ValenceServer/jobs/JobQueue";
 import { clearJobCompletions } from "@ValenceServer/library/createMediaStore";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { ClearableLibrary } from "@ValenceServer/library/clearLibraryParts";
 
 /**

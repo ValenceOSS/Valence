@@ -2,8 +2,8 @@ import { sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
 
 /**
- * Counts the rows of a group for which a condition holds — Postgres's `count(*) filter (where …)`,
- * written so every database runs it. A group with none counts 0 rather than NULL.
+ * Counts the rows of a group for which a condition holds. A group with none counts 0
+ * rather than NULL.
  *
  * @param condition - Which rows to count.
  * @returns The count.

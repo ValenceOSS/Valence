@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { book, bookChapter, library, linkedServer, mediaItem, series } from "#dialect/Schema";
+import {
+  book,
+  bookChapter,
+  library,
+  linkedServer,
+  mediaItem,
+  series,
+} from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";

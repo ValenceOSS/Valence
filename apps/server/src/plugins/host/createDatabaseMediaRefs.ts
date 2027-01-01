@@ -26,11 +26,11 @@ import {
   musicTrack,
   musicTrackArtist,
   series,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { AUDIOBOOK_FORMATS } from "@ValenceContracts/schemas/Book";
 import { isTheTrackNamed } from "@ValenceServer/music/isTheTrackNamed";
 import type { MediaDetails, MediaRef } from "@ValenceSDK/host/ValenceHost";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { PluginHost } from "@ValenceServer/plugins/broker/PluginHost";
 
 const MOST_FOUND = 25;

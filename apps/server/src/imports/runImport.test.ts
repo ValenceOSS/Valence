@@ -9,8 +9,8 @@ import {
   viewerProfile,
   watchHistory,
   watchProgress,
-} from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aLibraryToImportInto } from "@ValenceServer/imports/aLibraryToImportInto";
 import { aSourceToImport } from "@ValenceServer/imports/aSourceToImport";

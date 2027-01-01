@@ -1,8 +1,14 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import { PluginManifestSchema } from "@ValenceSDK/manifest/PluginManifestSchema";
-import { pluginHook, pluginPrevious, pluginProfile, user, viewerProfile } from "#dialect/Schema";
+import {
+  pluginHook,
+  pluginPrevious,
+  pluginProfile,
+  user,
+  viewerProfile,
+} from "@ValenceServer/db/Schema";
 import { createDatabasePluginStore } from "@ValenceServer/plugins/store/createDatabasePluginStore";
 
 const STARTING_POSTGRES_MS = 60_000;

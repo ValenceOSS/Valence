@@ -2,10 +2,10 @@ import { eq } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
 import { JsonObjectSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { serverSetting } from "#dialect/Schema";
+import { serverSetting } from "@ValenceServer/db/Schema";
 import { ServerSettingsSchema, SETTINGS_KEY } from "@ValenceServer/settings/ServerSettings";
 import type { ServerSettings, SettingsStore } from "@ValenceServer/settings/ServerSettings";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 type CreateDatabaseSettingsStoreOptions = {
   db: AnyValenceDatabase;

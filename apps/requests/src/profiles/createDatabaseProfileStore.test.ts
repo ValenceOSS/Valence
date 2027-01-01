@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { QualityProfileDraftSchema } from "@ValenceContracts/schemas/QualityProfile";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseProfileStore } from "@ValenceRequests/profiles/createDatabaseProfileStore";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 

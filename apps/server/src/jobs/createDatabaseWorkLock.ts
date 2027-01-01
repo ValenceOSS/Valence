@@ -29,8 +29,8 @@ type CreateDatabaseWorkLockOptions = {
  *
  * A lock held by a database session is the answer that needs no new infrastructure: the queue is
  * already in this database, the lock is a name rather than a table, and the database drops it by
- * itself when the connection holding it dies — Postgres's advisory locks and MySQL's named locks
- * both, which `#dialect/openLockSession` speaks to. That last part is what a lease table gets wrong
+ * itself when the connection holding it dies. It is one of Postgres's advisory locks,
+ * which `@ValenceServer/db/openLockSession` speaks to. That last part is what a lease table gets wrong
  * — it has to guess an expiry, and guessing short cuts off a live job while guessing long blocks the
  * library after a crash.
  *

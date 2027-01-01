@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { NOTHING_SHARED } from "@ValenceContracts/constants/NOTHING_SHARED";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library } from "@ValenceServer/db/Schema";
 import { createDatabaseLinkStore } from "@ValenceServer/linking/createDatabaseLinkStore";
 import { createDatabaseLinkSharingStore } from "@ValenceServer/linking/createDatabaseLinkSharingStore";
 

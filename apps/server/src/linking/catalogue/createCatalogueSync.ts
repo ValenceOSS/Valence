@@ -9,7 +9,7 @@ import {
   musicTrack,
   musicTrackArtist,
   series,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { upsert } from "@ValenceDatabase/upsert";
 import { localIdOf } from "@ValenceServer/linking/catalogue/localIdOf";
 import { keepKidsFromLibrary } from "@ValenceServer/profiles/limits/keepKidsFromLibrary";
@@ -19,7 +19,7 @@ import { setEverythingFrom } from "@ValenceServer/linking/catalogue/setEverythin
 import { foldCopiesHere } from "@ValenceServer/linking/catalogue/foldCopiesHere";
 import { fingerprintOf } from "@ValenceServer/linking/fingerprintOf";
 import { linkedPictureKey } from "@ValenceServer/linking/linkedPictureKey";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { SharedLibrary } from "@ValenceContracts/schemas/LinkSharing";
 import type { LinkService } from "@ValenceServer/linking/LinkService";
 import type { LinkStore } from "@ValenceServer/linking/LinkStore";
@@ -140,7 +140,6 @@ const createCatalogueSync = ({
         values: rows.series,
         target: series.id,
         set: setEverythingFrom(series, ["id"]),
-        sameRowOn: [[series.libraryId, series.key]],
       });
     }
 
@@ -149,7 +148,6 @@ const createCatalogueSync = ({
         values: rows.artists,
         target: musicArtist.id,
         set: setEverythingFrom(musicArtist, ["id"]),
-        sameRowOn: [[musicArtist.libraryId, musicArtist.nameKey]],
       });
     }
 
@@ -158,7 +156,6 @@ const createCatalogueSync = ({
         values: rows.albums,
         target: musicAlbum.id,
         set: setEverythingFrom(musicAlbum, ["id"]),
-        sameRowOn: [[musicAlbum.libraryId, musicAlbum.artistId, musicAlbum.titleKey]],
       });
     }
 
@@ -189,7 +186,6 @@ const createCatalogueSync = ({
           values: batch,
           target: mediaItem.id,
           set: setEverythingFrom(mediaItem, ["id", "addedAt"]),
-          sameRowOn: [[mediaItem.libraryId, mediaItem.path]],
         });
       }
     }
@@ -217,7 +213,6 @@ const createCatalogueSync = ({
         values: rows.books,
         target: book.id,
         set: setEverythingFrom(book, ["id", "addedAt"]),
-        sameRowOn: [[book.libraryId, book.path]],
       });
     }
 
@@ -226,7 +221,6 @@ const createCatalogueSync = ({
         values: rows.chapters,
         target: bookChapter.id,
         set: setEverythingFrom(bookChapter, ["id", "addedAt"]),
-        sameRowOn: [[bookChapter.bookId, bookChapter.path]],
       });
     }
 

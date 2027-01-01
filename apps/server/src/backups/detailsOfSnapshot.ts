@@ -1,5 +1,5 @@
 import type { BackupKind } from "@ValenceContracts/schemas/Backup";
-import { SNAPSHOT_SUFFIX } from "#dialect/SNAPSHOT_SUFFIX";
+import { SNAPSHOT_SUFFIX } from "@ValenceServer/db/SNAPSHOT_SUFFIX";
 
 type SnapshotDetails = {
   kind: BackupKind;

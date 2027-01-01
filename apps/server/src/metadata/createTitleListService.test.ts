@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library, linkedServer, mediaItem, series } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library, linkedServer, mediaItem, series } from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createTitleListService } from "@ValenceServer/metadata/createTitleListService";
 import type { TitleListQuery } from "@ValenceContracts/schemas/TitleList";

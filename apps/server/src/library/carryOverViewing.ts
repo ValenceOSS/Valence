@@ -6,8 +6,8 @@ import {
   rating,
   watchHistory,
   watchProgress,
-} from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Succession } from "@ValenceServer/library/successorsOf";
 
 /**

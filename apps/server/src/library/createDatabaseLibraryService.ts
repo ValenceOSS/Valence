@@ -1,4 +1,4 @@
-import { searchCopyOf } from "#dialect/searchCopyOf";
+import { searchCopyOf } from "@ValenceServer/db/searchCopyOf";
 import { searchFormsOf } from "@ValenceCore/functions/searchFormsOf";
 import { SEARCH_PUNCTUATION } from "@ValenceCore/functions/SEARCH_PUNCTUATION";
 import { copyHoldsEveryWord } from "@ValenceServer/library/copyHoldsEveryWord";
@@ -92,7 +92,7 @@ import {
   extraChoice,
   jobRunIssue,
   musicArtist,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import {
   LibraryKindSchema,
   MediaDetailSchema,
@@ -158,7 +158,7 @@ import {
   TRICKPLAY_COLUMNS,
   TRICKPLAY_ROWS,
 } from "@ValenceServer/playback/PlaybackService";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   Library,
   MediaDetail,

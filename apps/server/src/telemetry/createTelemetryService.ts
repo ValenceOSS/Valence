@@ -30,7 +30,6 @@ type CreateTelemetryServiceOptions = {
   host: TelemetryHost;
   listDevices: () => Promise<readonly TranscodeDevice[]>;
   provedAccels: () => Promise<readonly string[]>;
-  database: () => Promise<TelemetryReport["database"]>;
   library: () => Promise<LibraryCounts>;
   tally?: PlaybackTally;
   send?: typeof sendTelemetryReport;
@@ -58,7 +57,6 @@ const createTelemetryService = ({
   host,
   listDevices,
   provedAccels,
-  database,
   library,
   tally = createPlaybackTally(),
   send = sendTelemetryReport,
@@ -104,11 +102,10 @@ const createTelemetryService = ({
   };
 
   const build = async (): Promise<TelemetryReport> => {
-    const [id, devices, accels, kind, counts] = await Promise.all([
+    const [id, devices, accels, counts] = await Promise.all([
       installId(),
       answerInTime(listDevices(), [], MEDIA_SERVICE_PATIENCE_MS),
       answerInTime(provedAccels(), [], MEDIA_SERVICE_PATIENCE_MS),
-      database(),
       library().catch(() => NO_LIBRARY),
     ]);
 
@@ -121,7 +118,6 @@ const createTelemetryService = ({
       totalMemoryBytes: host.totalMemoryBytes(),
       devices,
       accels,
-      database: kind,
       library: counts,
       clients: tally.read(),
     });

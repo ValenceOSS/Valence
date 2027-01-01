@@ -1,6 +1,6 @@
 import { and, desc, eq, gte, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
-import { favourite, mediaItem, rating, watchHistory } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { favourite, mediaItem, rating, watchHistory } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";

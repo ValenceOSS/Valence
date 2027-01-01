@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { book, bookChapter, library, mediaItem } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { book, bookChapter, library, mediaItem } from "@ValenceServer/db/Schema";
 import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSettings";
 import { createDatabaseBookService } from "@ValenceServer/books/createDatabaseBookService";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";

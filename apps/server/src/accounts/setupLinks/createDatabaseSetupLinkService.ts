@@ -1,8 +1,8 @@
 import { randomBytes, randomUUID } from "node:crypto";
 import { and, desc, eq, gt, inArray, isNotNull, isNull, ne } from "drizzle-orm";
 import { countAffected } from "@ValenceDatabase/countAffected";
-import { account, accountSetupLink, user } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { account, accountSetupLink, user } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { realEmailOf } from "@ValenceContracts/functions/realEmailOf";
 import { deriveUsername } from "@ValenceServer/auth/deriveUsername";
 import { hashSetupToken } from "@ValenceServer/accounts/setupLinks/hashSetupToken";

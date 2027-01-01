@@ -6,7 +6,7 @@ import {
   series,
   watchHistory,
   watchTally,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createDatabaseHistoryService } from "@ValenceServer/history/createDatabaseHistoryService";

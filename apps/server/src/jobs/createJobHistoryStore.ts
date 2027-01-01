@@ -27,7 +27,7 @@ import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 import { millisecondsBetween } from "@ValenceDatabase/millisecondsBetween";
 import { nullsLast } from "@ValenceDatabase/nullsLast";
 import { upsert } from "@ValenceDatabase/upsert";
-import { jobRun, jobRunIssue } from "#dialect/Schema";
+import { jobRun, jobRunIssue } from "@ValenceServer/db/Schema";
 import {
   JOB_RUN_KEPT_FOR_DAYS,
   JOB_RUN_NO_SUBJECT,
@@ -35,7 +35,7 @@ import {
   JobRunStatusSchema,
 } from "@ValenceContracts/schemas/JobRun";
 import type { SQL } from "drizzle-orm";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   JobKindStats,
   JobRunIssue,
@@ -256,8 +256,7 @@ const buildStatsQuery = (db: AnyValenceDatabase, sinceMs: number) =>
 
 /**
  * Builds the query that reads how long each finished run since a moment took, without running it,
- * for the typical run of each kind to be worked out from — a median, which not every database can
- * take for itself.
+ * for the typical run of each kind to be worked out from, as a median.
  *
  * @param db - The database to query.
  * @param sinceMs - The earliest a counted run was created.

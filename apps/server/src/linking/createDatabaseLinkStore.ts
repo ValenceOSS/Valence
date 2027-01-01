@@ -2,9 +2,9 @@ import { randomUUID } from "node:crypto";
 import { and, asc, eq, gt, isNull } from "drizzle-orm";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { toIso } from "@ValenceCore/functions/toIso";
-import { linkDecline, linkInvite, linkedServer } from "#dialect/Schema";
+import { linkDecline, linkInvite, linkedServer } from "@ValenceServer/db/Schema";
 import { LinkStateSchema, PublicServerKeySchema } from "@ValenceContracts/schemas/LinkedServer";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { LinkStore, StoredLinkedServer } from "@ValenceServer/linking/LinkStore";
 
 /**

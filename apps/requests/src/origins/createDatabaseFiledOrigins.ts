@@ -1,8 +1,14 @@
 import { eq, inArray } from "drizzle-orm";
-import { arrApp, downloadClient, mediaRequest, requestItem, sentDownload } from "#dialect/Schema";
+import {
+  arrApp,
+  downloadClient,
+  mediaRequest,
+  requestItem,
+  sentDownload,
+} from "@ValenceRequests/db/Schema";
 import { foldersAbove } from "@ValenceRequests/origins/foldersAbove";
 import type { FiledOrigin } from "@ValenceContracts/schemas/MediaOrigin";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 
 /**
  * Reads which library files this service filed and how: from the download client a download was

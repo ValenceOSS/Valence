@@ -1,8 +1,8 @@
 import { and, eq, sql } from "drizzle-orm";
-import { library, mediaItem, mediaOverride } from "#dialect/Schema";
+import { library, mediaItem, mediaOverride } from "@ValenceServer/db/Schema";
 import { createClearableLibrary } from "@ValenceServer/library/createClearableLibrary";
 import type { LibraryKind } from "@ValenceContracts/schemas/Library";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 const PARTS_TO_EMPTY = ["artwork", "logos", "intros"] as const;
 

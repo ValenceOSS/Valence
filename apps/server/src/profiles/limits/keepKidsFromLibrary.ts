@@ -8,8 +8,8 @@ import {
   profileAgeCeiling,
   profileLibraryBlock,
   viewerProfile,
-} from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 /**
  * Holds every child profile that can reach a library, just made, just opened to its account or just

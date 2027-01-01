@@ -4,7 +4,7 @@ import { z } from "zod";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { upsert } from "@ValenceDatabase/upsert";
 import { toIso } from "@ValenceCore/functions/toIso";
-import { webhookDelivery, webhookSubscription } from "#dialect/Schema";
+import { webhookDelivery, webhookSubscription } from "@ValenceServer/db/Schema";
 import {
   CustomWebhookSchema,
   DEFAULT_WEBHOOK_FILTERS,
@@ -15,7 +15,7 @@ import {
 import { blankSecretHeaders } from "@ValenceServer/webhooks/blankSecretHeaders";
 import { keepSecretHeaders } from "@ValenceServer/webhooks/keepSecretHeaders";
 import { subscriptionWants } from "@ValenceServer/webhooks/subscriptionWants";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { CustomWebhook, WebhookSubscription } from "@ValenceContracts/schemas/Webhook";
 import type { WebhookStore } from "@ValenceServer/webhooks/WebhookStore";
 

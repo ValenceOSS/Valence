@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { and, eq } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
-import { playlistFiling, playlistFolder } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { playlistFiling, playlistFolder } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { PlaylistFolder } from "@ValenceContracts/schemas/PlaylistFolder";
 import type { PlaylistFolderStore } from "@ValenceServer/playlists/folders/PlaylistFolderStore";
 

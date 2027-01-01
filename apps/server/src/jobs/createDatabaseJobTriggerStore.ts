@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { and, asc, eq } from "drizzle-orm";
 import { countAffected } from "@ValenceDatabase/countAffected";
-import { jobTrigger } from "#dialect/Schema";
+import { jobTrigger } from "@ValenceServer/db/Schema";
 import { ScheduleTriggerSchema } from "@ValenceServer/jobs/scheduleTrigger";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { JobTriggerStore } from "@ValenceServer/jobs/JobTriggerStore";
 
 /**

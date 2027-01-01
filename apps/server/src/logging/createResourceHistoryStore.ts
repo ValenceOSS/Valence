@@ -1,10 +1,10 @@
 import { asc, gte, lt } from "drizzle-orm";
-import { resourceSample } from "#dialect/Schema";
+import { resourceSample } from "@ValenceServer/db/Schema";
 import {
   RESOURCE_SAMPLE_KEPT_FOR_DAYS,
   sinceMsForRange,
 } from "@ValenceContracts/schemas/ResourceSample";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   ResourceSampleRange,
   ResourceSampleRecord,

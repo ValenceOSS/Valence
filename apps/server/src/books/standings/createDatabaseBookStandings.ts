@@ -1,9 +1,9 @@
 import { and, desc, eq } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
-import { bookStanding } from "#dialect/Schema";
+import { bookStanding } from "@ValenceServer/db/Schema";
 import { BookStandingStatusSchema } from "@ValenceContracts/schemas/BookStanding";
 import type { BookStanding } from "@ValenceContracts/schemas/BookStanding";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { BookStandingStore } from "@ValenceServer/books/standings/BookStandingStore";
 
 /**

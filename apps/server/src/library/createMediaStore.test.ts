@@ -1,6 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   collection,
   collectionEntry,
@@ -15,7 +15,7 @@ import {
   viewerProfile,
   watchHistory,
   watchProgress,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import {
   createMediaStore,
   listOutstandingFor,

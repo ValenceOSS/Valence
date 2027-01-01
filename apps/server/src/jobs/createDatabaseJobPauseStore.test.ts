@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import { createDatabaseJobPauseStore } from "@ValenceServer/jobs/createDatabaseJobPauseStore";
 
 const STARTING_POSTGRES_MS = 60_000;

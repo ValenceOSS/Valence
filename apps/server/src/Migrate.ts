@@ -1,9 +1,7 @@
 import { checkServerVersion } from "@ValenceDatabase/checkServerVersion";
 import { databaseConnectionOf } from "@ValenceDatabase/databaseConnectionOf";
-import { checkDialect } from "@ValenceDatabase/checkDialect";
 import { join } from "node:path";
-import { createDatabase } from "#dialect/createDatabase";
-import { DIALECT } from "#dialect/DIALECT";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
 import { migrateDatabase } from "@ValenceServer/db/migrateDatabase";
 import { readEnv } from "@ValenceServer/env/Env";
 
@@ -21,8 +19,6 @@ import { readEnv } from "@ValenceServer/env/Env";
 const run = async (): Promise<void> => {
   const env = readEnv(process.env);
 
-  checkDialect(env.DATABASE_URL, DIALECT);
-
   const connection = databaseConnectionOf(env);
   const { db, pool } = createDatabase(env.DATABASE_URL, connection);
 
@@ -32,7 +28,7 @@ const run = async (): Promise<void> => {
       db,
       databaseUrl: env.DATABASE_URL,
       tls: connection.tls,
-      migrations: join(import.meta.dirname, "..", "drizzle", DIALECT),
+      migrations: join(import.meta.dirname, "..", "drizzle", "postgres"),
       backups: {
         folder: env.BACKUP_DIR,
         keep: env.BACKUPS_KEPT,

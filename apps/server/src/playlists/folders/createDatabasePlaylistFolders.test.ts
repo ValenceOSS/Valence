@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { playlist, playlistFolder } from "#dialect/Schema";
+import { playlist, playlistFolder } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createDatabasePlaylistFolders } from "@ValenceServer/playlists/folders/createDatabasePlaylistFolders";
 

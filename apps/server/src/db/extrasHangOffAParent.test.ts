@@ -1,6 +1,6 @@
 import { getTableConfig } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
-import { mediaItem } from "@ValenceServer/db/postgres/Schema";
+import { mediaItem } from "@ValenceServer/db/Schema";
 
 describe("what holds an extra against the thing it belongs to", () => {
   it("takes an extra with the thing it hangs off, rather than leaving it orphaned", () => {

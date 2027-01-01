@@ -116,9 +116,6 @@ household and your libraries, and offers to import everything from Jellyfin, Emb
 - **Your media:** edit the mount in `compose.yaml`. It is mounted read only, deliberately.
 - **Requests:** start the stack with `docker compose --profile requests up -d` to run the requests
   service beside it.
-- **Database:** Postgres by default. MySQL 8.0.21+ and MariaDB 10.6+ work too: lay
-  `compose.mysql.yaml` or `compose.mariadb.yaml`, attached to every release, over `compose.yaml`.
-  See [Choosing a database](https://docs.getvalence.app/install/docker-compose#choosing-a-database).
 
 [`DEPLOYMENT.md`](DEPLOYMENT.md) covers settings, a reverse proxy, hardware transcoding and
 upgrades. The full documentation, with install guides, a guide to every screen, developer
@@ -189,7 +186,7 @@ apps/
 packages/
   contracts/         Zod schemas to OpenAPI. The source of truth.
   core/              Shared logic, playback negotiation
-  database/          Postgres, MySQL and MariaDB, one schema in each dialect
+  database/          What the server and the requests service share about Postgres
   client/            What Valence is: readers, queries, realtime, sessions
   screens/           What Valence looks like: every web screen and its route
   native/            What the phone and the television share

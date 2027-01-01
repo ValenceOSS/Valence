@@ -1,7 +1,7 @@
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { eq } from "drizzle-orm";
-import { sentDownload } from "#dialect/Schema";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import { sentDownload } from "@ValenceRequests/db/Schema";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type {
   SentDownloadRecord,
   SentDownloadStore,

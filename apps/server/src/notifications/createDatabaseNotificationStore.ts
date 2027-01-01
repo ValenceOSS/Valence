@@ -14,9 +14,9 @@ import {
   pushSubscription,
   user,
   viewerProfile,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { toIso } from "@ValenceCore/functions/toIso";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Notification } from "@ValenceContracts/schemas/Notification";
 import { keptSince } from "@ValenceServer/notifications/keptSince";
 import type {

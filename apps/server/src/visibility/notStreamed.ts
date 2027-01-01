@@ -1,7 +1,7 @@
 import { eq, not } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { library } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { library } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { isStreamedItem } from "@ValenceServer/visibility/isStreamedItem";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createDatabase } from "#dialect/createDatabase";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
 import { buildLogHistogramQuery } from "@ValenceServer/logging/buildLogHistogramQuery";
 import type { LogFilters } from "@ValenceServer/logging/logFilterFor";
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   book,
   bookChapter,
@@ -8,7 +8,7 @@ import {
   musicAlbum,
   musicArtist,
   musicTrack,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createPeerSubjectReader } from "@ValenceServer/linking/createPeerSubjectReader";
 

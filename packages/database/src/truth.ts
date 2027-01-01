@@ -3,7 +3,7 @@ import type { SQL } from "drizzle-orm";
 import { readTruth } from "@ValenceDatabase/readTruth";
 
 /**
- * Reads a condition written by hand as a yes-or-no, the same whichever database answered it.
+ * Reads a condition written by hand as a yes-or-no.
  *
  * @param condition - The condition.
  * @returns It, read as a boolean.

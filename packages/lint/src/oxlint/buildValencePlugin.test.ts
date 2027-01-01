@@ -27,7 +27,6 @@ describe("buildValencePlugin", () => {
         "banned-syntax",
         "display-name",
         "logical-sides",
-        "neutral-queries",
         "no-anchored-names",
         "no-comments",
         "no-hard-coded-strings",

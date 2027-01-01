@@ -10,7 +10,7 @@ import { mapWithLimit } from "@ValenceCore/functions/mapWithLimit";
 import { MOVING_FACE_TYPES } from "@ValenceServer/pictures/MOVING_FACE_TYPES";
 import { extname } from "node:path";
 import { and, eq, lt } from "drizzle-orm";
-import { userProfile } from "#dialect/Schema";
+import { userProfile } from "@ValenceServer/db/Schema";
 import { drawAvatar, isAvatarStyle } from "@ValenceServer/profiles/drawAvatar";
 import {
   extensionFor,
@@ -18,7 +18,7 @@ import {
 } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 import { PhotoFrameSchema, ProfileColourSchema } from "@ValenceContracts/schemas/ViewerProfile";
 import { HOUSEHOLD_LIMITS, householdPhotoName } from "@ValenceServer/household/HouseholdPicture";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { HouseholdRequest } from "@ValenceContracts/schemas/Household";
 import type { Avatar, PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 import type { HouseholdService } from "@ValenceServer/household/HouseholdService";

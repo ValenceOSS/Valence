@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { and, desc, eq, inArray, lte } from "drizzle-orm";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
-import { recentSearch } from "#dialect/Schema";
+import { recentSearch } from "@ValenceServer/db/Schema";
 import { RECENT_SEARCHES_KEPT } from "@ValenceContracts/constants/RECENT_SEARCHES_KEPT";
 import { recentSearchKey } from "@ValenceCore/functions/recentSearchKey";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { RecentSearchStore } from "@ValenceServer/recentSearches/RecentSearchStore";
 
 const KEY_LONGEST = 255;

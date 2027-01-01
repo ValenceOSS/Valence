@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { book } from "#dialect/Schema";
+import { book } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createDatabaseBookStandings } from "@ValenceServer/books/standings/createDatabaseBookStandings";
 

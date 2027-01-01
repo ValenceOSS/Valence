@@ -7,7 +7,7 @@ import type { CollectionSubject } from "@ValenceContracts/schemas/Collection";
 import type { MediaImportCounts, MediaImportReport } from "@ValenceContracts/schemas/MediaImport";
 import { toMessage } from "@ValenceI18n/toMessage";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
-import { collection, favouriteArtist } from "#dialect/Schema";
+import { collection, favouriteArtist } from "@ValenceServer/db/Schema";
 import { nameKey } from "@ValenceServer/music/nameKey";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";

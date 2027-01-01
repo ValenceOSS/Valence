@@ -13,14 +13,14 @@ import {
   mediaPart,
   mediaPreviewOverride,
   versionChoice,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { moveFile } from "@ValenceServer/files/moveFile";
 import { isSidecarOf } from "@ValenceServer/library/isSidecarOf";
 import { removeEmptyFoldersUpTo } from "@ValenceServer/library/removeEmptyFoldersUpTo";
 import { idTagOf } from "@ValenceServer/rename/idTagOf";
 import { patternPathOf } from "@ValenceServer/rename/patternPathOf";
 import { tailAfterYearOf } from "@ValenceServer/rename/tailAfterYearOf";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   PatternRenamePlan,
   PatternRenameResult,

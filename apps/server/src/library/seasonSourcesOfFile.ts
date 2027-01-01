@@ -1,6 +1,6 @@
 import { and, eq } from "drizzle-orm";
-import { mediaItem, seasonSource, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, seasonSource, series } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { folderOfSeriesKey } from "@ValenceServer/library/folderOfSeriesKey";
 import { isSeasonHeld } from "@ValenceServer/library/isSeasonHeld";
 import type { SeasonSourceRow } from "@ValenceServer/library/SeasonSourceRow.types";

@@ -21,7 +21,6 @@ type TelemetryReading = {
   totalMemoryBytes: number;
   devices: readonly TranscodeDevice[];
   accels: readonly string[];
-  database: TelemetryReport["database"];
   library: LibraryCounts;
   clients: Record<ClientKind, number>;
 };
@@ -44,7 +43,7 @@ const buildTelemetryReport = (reading: TelemetryReading): TelemetryReport =>
     cpu: readTelemetryCpu(reading.cores),
     memoryGb: bucketMemoryGb(reading.totalMemoryBytes),
     ...readTelemetryGraphics({ devices: reading.devices, accels: reading.accels }),
-    database: reading.database,
+    database: "postgres",
     library: {
       films: bucketCount(reading.library.films),
       episodes: bucketCount(reading.library.episodes),

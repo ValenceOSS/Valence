@@ -1,8 +1,8 @@
 import { dirname } from "node:path";
 import { and, eq, inArray, isNull, ne } from "drizzle-orm";
-import { mediaItem, versionChoice } from "#dialect/Schema";
+import { mediaItem, versionChoice } from "@ValenceServer/db/Schema";
 import { labelOfVersion } from "@ValenceServer/library/placement/labelOfVersion";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 type VersionChoice = { label?: string | null; isStanding?: boolean };
 

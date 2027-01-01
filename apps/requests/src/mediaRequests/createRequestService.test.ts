@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { createMemoryRecordStore } from "@ValenceRequests/stores/createMemoryRecordStore";
 import { aProfile } from "@ValenceRequests/testing/aProfile";
 import { anAnimeShow } from "@ValenceRequests/testing/anAnimeShow";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore";
 import { createDatabaseRequestItemStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestItemStore";
 import { createRequestService } from "@ValenceRequests/mediaRequests/createRequestService";

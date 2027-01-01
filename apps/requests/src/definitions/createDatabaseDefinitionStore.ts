@@ -3,8 +3,8 @@ import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import { eq, inArray } from "drizzle-orm";
 import { z } from "zod";
-import { indexerDefinition, setting } from "#dialect/Schema";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import { indexerDefinition, setting } from "@ValenceRequests/db/Schema";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type { DefinitionStore } from "@ValenceRequests/definitions/DefinitionRecord";
 
 const STATE_KEY = "definitions";

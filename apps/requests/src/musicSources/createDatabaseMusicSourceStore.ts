@@ -3,9 +3,9 @@ import {
   MUSIC_SOURCES_DEFAULTS,
   MusicSourceOrderSchema,
 } from "@ValenceContracts/schemas/MusicSources";
-import { musicSources } from "#dialect/Schema";
+import { musicSources } from "@ValenceRequests/db/Schema";
 import type { MusicSources } from "@ValenceContracts/schemas/MusicSources";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 
 type MusicSourceStore = {
   read: () => Promise<MusicSources>;

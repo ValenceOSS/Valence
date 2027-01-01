@@ -4,11 +4,7 @@
   "private": true,
   "type": "module",
   "imports": {
-    "#sandbox/*": "./src/plugins/sandbox/*.ts",
-    "#dialect/*": {
-      "mysql": "./src/db/mysql/*.ts",
-      "default": "./src/db/postgres/*.ts"
-    }
+    "#sandbox/*": "./src/plugins/sandbox/*.ts"
   },
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../../.env src/Main.ts",
@@ -17,23 +13,14 @@
     "setup-code": "tsx --env-file-if-exists=../../.env src/SetupCode.ts",
     "test": "vitest run",
     "test:shard": "vitest run --shard=$VITEST_SHARD",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.mysql.json",
-    "db:generate": "drizzle-kit generate --config drizzle.postgres.config.ts && drizzle-kit generate --config drizzle.mysql.config.ts",
-    "db:generate:postgres": "drizzle-kit generate --config drizzle.postgres.config.ts",
-    "db:generate:mysql": "drizzle-kit generate --config drizzle.mysql.config.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate --config drizzle.postgres.config.ts",
     "db:migrate": "drizzle-kit migrate --config drizzle.postgres.config.ts",
-    "db:migrate:postgres": "drizzle-kit migrate --config drizzle.postgres.config.ts",
-    "db:migrate:mysql": "drizzle-kit migrate --config drizzle.mysql.config.ts",
     "db:push": "drizzle-kit push --config drizzle.postgres.config.ts",
-    "db:push:postgres": "drizzle-kit push --config drizzle.postgres.config.ts",
-    "db:push:mysql": "drizzle-kit push --config drizzle.mysql.config.ts",
-    "bundle": "pnpm bundle:postgres && pnpm bundle:mysql && pnpm bundle:launch && pnpm bundle:setup-code && pnpm bundle:threads",
-    "bundle:postgres": "esbuild --bundle --platform=node --format=esm --target=node22 --packages=external src/Main.ts src/Migrate.ts src/Rollback.ts --outdir=dist --entry-names=[name].postgres",
-    "bundle:mysql": "esbuild --bundle --platform=node --format=esm --target=node22 --packages=external --conditions=mysql src/Main.ts src/Migrate.ts src/Rollback.ts --outdir=dist --entry-names=[name].mysql",
-    "bundle:launch": "esbuild --bundle --platform=node --format=esm --target=node22 --packages=external src/Launch.ts --outfile=dist/Main.js && esbuild --bundle --platform=node --format=esm --target=node22 --packages=external src/Launch.ts --outfile=dist/Migrate.js && esbuild --bundle --platform=node --format=esm --target=node22 --packages=external src/Launch.ts --outfile=dist/Rollback.js",
+    "bundle": "pnpm bundle:server && pnpm bundle:setup-code && pnpm bundle:threads",
+    "bundle:server": "esbuild --bundle --platform=node --format=esm --target=node22 --packages=external src/Main.ts src/Migrate.ts src/Rollback.ts --outdir=dist",
     "bundle:setup-code": "esbuild --bundle --platform=node --format=esm --target=node22 --packages=external --banner:js='#!/usr/bin/env node' src/SetupCode.ts --outfile=dist/SetupCode.js",
-    "bundle:threads": "esbuild --bundle --platform=node --format=esm --target=node22 --packages=external src/segments/audioMatchingThread.ts --outfile=dist/audioMatchingThread.js",
-    "dev:mysql": "tsx watch --conditions=mysql --env-file-if-exists=../../.env src/Main.ts"
+    "bundle:threads": "esbuild --bundle --platform=node --format=esm --target=node22 --packages=external src/segments/audioMatchingThread.ts --outfile=dist/audioMatchingThread.js"
   },
   "dependencies": {
     "@better-auth/api-key": "1.7.23",
@@ -60,7 +47,6 @@
     "jose": "6.2.8",
     "mupdf": "1.28.1",
     "music-metadata": "13.2.2",
-    "mysql2": "3.24.5",
     "node-unrar-js": "2.0.2",
     "nodemailer": "10.5.0",
     "pg": "8.23.0",

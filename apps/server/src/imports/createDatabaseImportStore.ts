@@ -9,8 +9,8 @@ import {
   MediaImportRunStateSchema,
 } from "@ValenceContracts/schemas/MediaImport";
 import type { MediaImportKind } from "@ValenceContracts/schemas/MediaImport";
-import { importLink, importRun, importSource } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { importLink, importRun, importSource } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import {
   ImportCursorSchema,
   ImportRunOptionsSchema,

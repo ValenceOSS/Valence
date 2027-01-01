@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { library } from "#dialect/Schema";
+import { library } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { hasMusicLibrary } from "@ValenceServer/music/hasMusicLibrary";
 

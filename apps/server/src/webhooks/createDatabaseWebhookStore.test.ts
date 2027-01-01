@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import { createDatabaseWebhookStore } from "@ValenceServer/webhooks/createDatabaseWebhookStore";
 import type { CustomWebhook } from "@ValenceContracts/schemas/Webhook";
 

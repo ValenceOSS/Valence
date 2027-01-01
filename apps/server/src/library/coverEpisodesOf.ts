@@ -1,8 +1,8 @@
 import { and, asc, inArray } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
+import { mediaItem } from "@ValenceServer/db/Schema";
 import { nullsLast } from "@ValenceDatabase/nullsLast";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 /**
  * Finds an episode to stand for each programme's poster: the first, in broadcast order with any

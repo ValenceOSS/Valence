@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library, mediaItem, series } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library, mediaItem, series } from "@ValenceServer/db/Schema";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import { readSummaries } from "@ValenceServer/library/readSummaries";

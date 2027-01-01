@@ -1,10 +1,10 @@
 import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { and, eq, isNotNull } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
+import { mediaItem } from "@ValenceServer/db/Schema";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import { certificationAgeOf } from "@ValenceServer/library/certificationAgeOf";
 import { readStoredCertifications } from "@ValenceServer/library/readStoredCertifications";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 /**
  * Works out again what every stored certificate means, in whichever region the server now reads

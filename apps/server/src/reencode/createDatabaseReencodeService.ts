@@ -11,7 +11,7 @@ import { estimateReencodeBytes } from "@ValenceCore/functions/estimateReencodeBy
 import { planReencodeSpec } from "@ValenceCore/functions/planReencodeSpec";
 import { renditionLabel } from "@ValenceCore/functions/renditionLabel";
 import { MonitorDisksSchema } from "@ValenceServer/maintenance/DiskUse";
-import { mediaItem, mediaRendition, reencodeRequest } from "#dialect/Schema";
+import { mediaItem, mediaRendition, reencodeRequest } from "@ValenceServer/db/Schema";
 import { RenditionSchema } from "@ValenceContracts/schemas/Rendition";
 import {
   REENCODES_STILL_TO_BE_WRITTEN,
@@ -30,7 +30,7 @@ import { restoreOriginal } from "@ValenceServer/reencode/restoreOriginal";
 import { swapIntoPlace } from "@ValenceServer/reencode/swapIntoPlace";
 import type { MediaFacts } from "@ValenceServer/reencode/MediaFacts";
 import type { ReencodeService } from "@ValenceServer/reencode/ReencodeService";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MediaItem } from "@ValenceContracts/schemas/MediaItem";
 import type {
   Reencode,

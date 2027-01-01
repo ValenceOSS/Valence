@@ -8,8 +8,8 @@ import {
   profileAgeCeiling,
   profileTitleException,
   viewerProfile,
-} from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";
 import { isStreamedItem } from "@ValenceServer/visibility/isStreamedItem";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";

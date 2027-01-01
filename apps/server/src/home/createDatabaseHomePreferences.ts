@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
-import { homePreference } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { homePreference } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { HomePreferenceStore } from "@ValenceServer/home/HomePreferenceStore";
 
 /**

@@ -1,12 +1,11 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { createDatabase } from "#dialect/createDatabase";
-import { DIALECT } from "#dialect/DIALECT";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
 import { migrateDatabase } from "@ValenceServer/db/migrateDatabase";
 
 const NOWHERE = "postgres://nobody:nothing@127.0.0.1:1/nowhere";
 
-const MIGRATIONS = join(import.meta.dirname, "..", "..", "drizzle", DIALECT);
+const MIGRATIONS = join(import.meta.dirname, "..", "..", "drizzle", "postgres");
 
 describe("migrateDatabase", () => {
   it("reads the migrations this release carries and refuses them where it may not apply them", async () => {

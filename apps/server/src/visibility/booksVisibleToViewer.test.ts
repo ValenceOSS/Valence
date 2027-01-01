@@ -1,9 +1,8 @@
 import { and } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { createDatabase } from "#dialect/createDatabase";
-import { NOWHERE } from "#dialect/NOWHERE";
-import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
-import { book } from "#dialect/Schema";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
+import { NOWHERE } from "@ValenceServer/db/NOWHERE";
+import { book } from "@ValenceServer/db/Schema";
 import { booksVisibleToViewer } from "@ValenceServer/visibility/booksVisibleToViewer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
@@ -17,13 +16,11 @@ const WATCHER: Viewer = {
 const asked = (viewer: Viewer): string => {
   const { db } = createDatabase(NOWHERE);
 
-  return sqlAsPostgresQuotes(
-    db
-      .select({ id: book.id })
-      .from(book)
-      .where(and(booksVisibleToViewer(db, viewer)))
-      .toSQL().sql,
-  );
+  return db
+    .select({ id: book.id })
+    .from(book)
+    .where(and(booksVisibleToViewer(db, viewer)))
+    .toSQL().sql;
 };
 
 describe("which books a viewer can see", () => {

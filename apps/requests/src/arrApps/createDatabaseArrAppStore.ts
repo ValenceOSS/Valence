@@ -1,7 +1,7 @@
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { eq } from "drizzle-orm";
-import { arrApp } from "#dialect/Schema";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import { arrApp } from "@ValenceRequests/db/Schema";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type { ArrAppRecord, ArrAppStore } from "@ValenceRequests/arrApps/ArrAppRecord";
 
 type ArrAppRow = typeof arrApp.$inferSelect;

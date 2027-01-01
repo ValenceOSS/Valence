@@ -1,6 +1,6 @@
 import { asc } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { mediaItem, titleLikeness } from "#dialect/Schema";
+import { mediaItem, titleLikeness } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { isForAnOccasion } from "@ValenceServer/library/isForAnOccasion";

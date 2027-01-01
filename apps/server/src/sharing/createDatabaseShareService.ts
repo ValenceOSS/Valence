@@ -3,11 +3,19 @@ import { countAffected } from "@ValenceDatabase/countAffected";
 import { upsert } from "@ValenceDatabase/upsert";
 import { randomUUID } from "node:crypto";
 import { and, count, desc, eq, isNull, or } from "drizzle-orm";
-import { book, mediaItem, series, share, shareVisit, user, viewerProfile } from "#dialect/Schema";
+import {
+  book,
+  mediaItem,
+  series,
+  share,
+  shareVisit,
+  user,
+  viewerProfile,
+} from "@ValenceServer/db/Schema";
 import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
 import { isShareLive } from "@ValenceContracts/schemas/Share";
 import { hashShareToken, makeShareToken } from "@ValenceServer/sharing/shareToken";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { AdminShare, Share, ShareKind } from "@ValenceContracts/schemas/Share";
 import type { ResolvedShare, ShareService } from "@ValenceServer/sharing/ShareService";
 import { t } from "@ValenceI18n/t";

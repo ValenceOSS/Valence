@@ -3,9 +3,9 @@ import { CastMemberSchema } from "@ValenceContracts/schemas/Library";
 import { upsert } from "@ValenceDatabase/upsert";
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
-import { library, mediaItem, mediaOnScreen } from "#dialect/Schema";
+import { library, mediaItem, mediaOnScreen } from "@ValenceServer/db/Schema";
 import { HeldAppearancesSchema, HeldSongsSchema } from "@ValenceServer/onScreen/HeldOnScreen";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { CastMember } from "@ValenceContracts/schemas/Library";
 import type { HeldAppearances, HeldSongs } from "@ValenceServer/onScreen/HeldOnScreen";
 

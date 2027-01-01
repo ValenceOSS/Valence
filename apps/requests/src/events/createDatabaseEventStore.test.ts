@@ -1,7 +1,7 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { serviceEvent } from "#dialect/Schema";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { serviceEvent } from "@ValenceRequests/db/Schema";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseEventStore } from "@ValenceRequests/events/createDatabaseEventStore";
 
 describe("createDatabaseEventStore", () => {

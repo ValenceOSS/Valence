@@ -36,7 +36,7 @@ import {
   musicTrack,
   musicTrackArtist,
   rating,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { jsonTextElements } from "@ValenceDatabase/jsonTextElements";
@@ -50,7 +50,7 @@ import { isLikedBy } from "@ValenceServer/music/isLikedBy";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
 import { hasRealWords } from "@ValenceServer/music/hasRealWords";
 import { parseLyrics } from "@ValenceServer/music/parseLyrics";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MusicAlbum, MusicArtist, MusicTrack } from "@ValenceContracts/schemas/Music";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import type { MusicSongsQuery } from "@ValenceContracts/schemas/MusicSongs";

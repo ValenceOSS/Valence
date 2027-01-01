@@ -29,7 +29,7 @@ import {
   mediaItem,
   series,
   viewerProfile,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { COLLECTION_ENTRY_KINDS } from "@ValenceContracts/schemas/Collection";
 import { TitleRulesSchema } from "@ValenceContracts/schemas/SmartRules";
 import { rememberFor } from "@ValenceServer/smart/rememberFor";
@@ -46,7 +46,7 @@ import {
   whatIsWrongWithThePicture,
 } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
 import { subjectKeyOf } from "@ValenceServer/collections/subjectKeyOf";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   Collection,
   CollectionEntry,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { user, viewerProfile } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { user, viewerProfile } from "@ValenceServer/db/Schema";
 import type { ScreenTimeRules } from "@ValenceContracts/schemas/ScreenTime";
 import { createDatabaseScreenTimeStore } from "@ValenceServer/screenTime/createDatabaseScreenTimeStore";
 

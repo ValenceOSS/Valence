@@ -3,8 +3,8 @@ import { artistHasSomethingStillThere } from "@ValenceServer/visibility/artistHa
 import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { and, eq } from "drizzle-orm";
-import { book, mediaItem, musicAlbum, musicArtist, musicTrack } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { book, mediaItem, musicAlbum, musicArtist, musicTrack } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { PeerSubject } from "@ValenceServer/linking/FederationReach";
 import type { PeerItem } from "@ValenceServer/linking/PeerItem";
 

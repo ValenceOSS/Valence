@@ -1,10 +1,10 @@
 import { count, eq, inArray } from "drizzle-orm";
 import { incoming } from "@ValenceDatabase/incoming";
 import { upsert } from "@ValenceDatabase/upsert";
-import { annasBook } from "#dialect/Schema";
-import { annasBookMatches } from "#dialect/annasBookMatches";
+import { annasBook } from "@ValenceRequests/db/Schema";
+import { annasBookMatches } from "@ValenceRequests/db/annasBookMatches";
 import { searchWordsOf } from "@ValenceRequests/annas/searchWordsOf";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type { AnnasBookRecord } from "@ValenceRequests/annas/AnnasBookRecord";
 
 const MOST_WORDS = 12;

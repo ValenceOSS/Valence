@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import { PlaylistImportSourceSchema } from "@ValenceContracts/schemas/PlaylistImportSource";
 import { upsert } from "@ValenceDatabase/upsert";
-import { playlistImport } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { playlistImport } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { PlaylistImportStore } from "@ValenceServer/playlists/import/PlaylistImportStore";
 
 /**

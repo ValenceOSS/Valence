@@ -4,7 +4,7 @@ import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/
 import { createDatabaseRequestItemStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestItemStore";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
 import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 
 describe("createDatabaseRequestItemStore", () => {
   it("keeps, finds, changes and removes what a request waits for", async () => {

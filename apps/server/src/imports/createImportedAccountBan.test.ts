@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { user } from "#dialect/Schema";
+import { user } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createImportedAccountBan } from "@ValenceServer/imports/createImportedAccountBan";
 

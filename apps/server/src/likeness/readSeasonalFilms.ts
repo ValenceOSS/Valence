@@ -1,6 +1,6 @@
 import { and, asc, eq, inArray, isNull } from "drizzle-orm";
-import { mediaItem, viewerProfile } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, viewerProfile } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Season } from "@ValenceContracts/constants/SEASONS";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import { nullsLast } from "@ValenceDatabase/nullsLast";

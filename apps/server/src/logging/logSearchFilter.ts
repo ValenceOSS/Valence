@@ -1,5 +1,5 @@
 import { or } from "drizzle-orm";
-import { logRecord } from "#dialect/Schema";
+import { logRecord } from "@ValenceServer/db/Schema";
 import { containsInsensitively } from "@ValenceDatabase/containsInsensitively";
 import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 import type { SQL } from "drizzle-orm";

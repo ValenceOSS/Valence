@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { desc, eq } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
-import { emailSend } from "#dialect/Schema";
+import { emailSend } from "@ValenceServer/db/Schema";
 import { MessageSchema } from "@ValenceI18n/MessageSchema";
 import { EmailKindSchema, EmailSendStateSchema } from "@ValenceContracts/schemas/EmailSend";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { EmailSend } from "@ValenceContracts/schemas/EmailSend";
 import type { EmailSendStore } from "@ValenceServer/email/EmailSendStore";
 

@@ -1,7 +1,7 @@
 import { and, eq, exists, isNull, or, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { mediaItem, titleLikeness } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, titleLikeness } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Occasion } from "@ValenceContracts/constants/OCCASIONS";
 import { jsonContains } from "@ValenceDatabase/jsonContains";
 import { OCCASION_KEYWORDS } from "@ValenceServer/library/OCCASION_KEYWORDS";

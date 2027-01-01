@@ -1,13 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   library,
   mediaItem,
   mediaRendition,
   preTranscodeRefusal,
   reencodeRequest,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { toMessage } from "@ValenceI18n/toMessage";
 import {
   DEFAULT_PRE_TRANSCODE_TARGET,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getTableColumns, SQL } from "drizzle-orm";
-import { series } from "#dialect/Schema";
+import { series } from "@ValenceServer/db/Schema";
 import { setEverythingFrom } from "@ValenceServer/linking/catalogue/setEverythingFrom";
 
 describe("setEverythingFrom", () => {

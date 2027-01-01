@@ -68,7 +68,6 @@ const build = (
           TranscodeDeviceSchema.parse({ id: "gpu0", name: "GeForce RTX 5080", vendor: "nvidia" }),
         ])),
     provedAccels: () => Promise.resolve(["nvenc"]),
-    database: () => Promise.resolve("postgres"),
     library: () => Promise.resolve({ films: 12, episodes: 0, tracks: 0, books: 0 }),
     tally,
     send,

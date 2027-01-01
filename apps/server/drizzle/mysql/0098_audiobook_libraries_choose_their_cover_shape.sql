@@ -1,1 +1,0 @@
-ALTER TABLE `library` ADD `coverShape` varchar(8) DEFAULT 'square' NOT NULL;

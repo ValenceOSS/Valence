@@ -1,6 +1,6 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseIndexerStore } from "@ValenceRequests/indexers/createDatabaseIndexerStore";
 import type { IndexerRecord } from "@ValenceRequests/indexers/IndexerRecord";
 

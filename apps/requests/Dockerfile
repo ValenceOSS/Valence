@@ -98,7 +98,6 @@ RUN node -e "const { createRequire } = require('node:module'); const camoucat = 
  && chmod -R a+rX "$CAMOUCAT_FPGEN_DATA"
 
 COPY apps/requests/drizzle/postgres ./apps/requests/drizzle/postgres
-COPY apps/requests/drizzle/mysql ./apps/requests/drizzle/mysql
 COPY --from=build /build/apps/requests/dist ./apps/requests/dist
 
 # Declared just before it is used: a build argument is part of the cache key of every RUN after it,

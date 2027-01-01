@@ -1,6 +1,6 @@
 import { and, eq, inArray, isNull, or } from "drizzle-orm";
 import { z } from "zod";
-import { library, mediaItem, series, titleEdit } from "#dialect/Schema";
+import { library, mediaItem, series, titleEdit } from "@ValenceServer/db/Schema";
 import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
 import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";
 import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
@@ -13,7 +13,7 @@ import { QUALITY_STEPS } from "@ValenceContracts/schemas/QualityStep";
 import { listedTitlesOf } from "@ValenceServer/metadata/listedTitlesOf";
 import { pageOfTitles } from "@ValenceServer/metadata/pageOfTitles";
 import { titlesAsked } from "@ValenceServer/metadata/titlesAsked";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type {
   LibraryProblems,

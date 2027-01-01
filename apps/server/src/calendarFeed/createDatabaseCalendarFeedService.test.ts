@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { calendarFeed, user, viewerProfile } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { calendarFeed, user, viewerProfile } from "@ValenceServer/db/Schema";
 import { sealingKeyFrom } from "@ValenceServer/plugins/sealingKeyFrom";
 import { createDatabaseCalendarFeedService } from "@ValenceServer/calendarFeed/createDatabaseCalendarFeedService";
 

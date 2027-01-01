@@ -1,6 +1,6 @@
 import { asc } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   continueWatchingDismissal,
   hidden,
@@ -9,7 +9,7 @@ import {
   rating,
   user,
   viewerProfile,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { carryOverViewing } from "@ValenceServer/library/carryOverViewing";
 
 const STARTING_POSTGRES_MS = 60_000;

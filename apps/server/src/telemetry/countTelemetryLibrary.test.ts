@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { book, library, mediaItem, musicAlbum, musicArtist, musicTrack } from "#dialect/Schema";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import {
+  book,
+  library,
+  mediaItem,
+  musicAlbum,
+  musicArtist,
+  musicTrack,
+} from "@ValenceServer/db/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { countTelemetryLibrary } from "@ValenceServer/telemetry/countTelemetryLibrary";
 

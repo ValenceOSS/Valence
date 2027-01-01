@@ -6,8 +6,8 @@ import {
   musicArtistAlias,
   musicTrack,
   musicTrackArtist,
-} from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { partsOfCredit } from "@ValenceCore/functions/partsOfCredit";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import { createDatabaseJobTriggerStore } from "@ValenceServer/jobs/createDatabaseJobTriggerStore";
 
 const STARTING_POSTGRES_MS = 60_000;

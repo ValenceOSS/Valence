@@ -1,11 +1,10 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { createDatabase } from "#dialect/createDatabase";
-import { NOWHERE } from "#dialect/NOWHERE";
-import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
-import { jobRun } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
+import { NOWHERE } from "@ValenceServer/db/NOWHERE";
+import { jobRun } from "@ValenceServer/db/Schema";
 import {
   asIssue,
   asMilliseconds,
@@ -23,7 +22,7 @@ import {
 const sqlFor = (query: Parameters<typeof buildReadQuery>[1]): string => {
   const { db } = createDatabase(NOWHERE);
 
-  return sqlAsPostgresQuotes(buildReadQuery(db, query).toSQL().sql);
+  return buildReadQuery(db, query).toSQL().sql;
 };
 
 const NO_FILTERS = {
@@ -220,7 +219,7 @@ describe("buildStatsQuery", () => {
   const statsSql = (): string => {
     const { db } = createDatabase(NOWHERE);
 
-    return sqlAsPostgresQuotes(buildStatsQuery(db, 1000).toSQL().sql);
+    return buildStatsQuery(db, 1000).toSQL().sql;
   };
 
   it("summarises each kind of job on its own", () => {
@@ -263,7 +262,7 @@ describe("buildInterruptQuery", () => {
 
     const { sql, params } = buildInterruptQuery(db, verbatimMessage(reason)).toSQL();
 
-    return { sql: sqlAsPostgresQuotes(sql), params };
+    return { sql, params };
   };
 
   it("stops every run still marked as running or waiting, and no other", () => {

@@ -90,7 +90,7 @@ Keep secrets in an `.env` file that is not committed, or in your stack manager's
 
 ## Encrypting the database connection
 
-In the compose files the database is on the stack's own network and publishes no port, so its connection never leaves the host. When the database is somewhere else, such as a managed Postgres, MySQL or MariaDB, set `DATABASE_SSL`:
+In the compose files the database is on the stack's own network and publishes no port, so its connection never leaves the host. When the database is somewhere else, such as a managed Postgres, set `DATABASE_SSL`:
 
 | Value         | What it does                                                                                                                                               |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |

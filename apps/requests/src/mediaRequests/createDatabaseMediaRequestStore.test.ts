@@ -2,7 +2,7 @@ import { aRequestItem } from "@ValenceRequests/testing/aRequestItem";
 import { createDatabaseRequestItemStore } from "@ValenceRequests/mediaRequests/createDatabaseRequestItemStore";
 import { describe, expect, it } from "vitest";
 import { aMediaRequest } from "@ValenceRequests/testing/aMediaRequest";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore";
 
 describe("createDatabaseMediaRequestStore", () => {

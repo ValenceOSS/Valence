@@ -18,14 +18,14 @@ import {
   musicTrack,
   seasonSource,
   series,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { qualityOfTracks } from "@ValenceServer/requests/catalogue/qualityOfTracks";
 import { songKeyOf } from "@ValenceServer/requests/catalogue/songKeyOf";
 import { z } from "zod";
 import { nameKey } from "@ValenceServer/music/nameKey";
 import { createDatabaseHeldTitles } from "@ValenceServer/requests/titles/createDatabaseHeldTitles";
 import { createDatabaseTitleFiles } from "@ValenceServer/requests/titles/createDatabaseTitleFiles";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { CatalogueLookup, NamedBook } from "@ValenceServer/requests/catalogue/CatalogueLookup";
 
 /**

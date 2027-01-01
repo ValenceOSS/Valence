@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { episodePin, library, mediaItem, series, versionChoice } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { episodePin, library, mediaItem, series, versionChoice } from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createPatternRenames } from "@ValenceServer/rename/createPatternRenames";
 

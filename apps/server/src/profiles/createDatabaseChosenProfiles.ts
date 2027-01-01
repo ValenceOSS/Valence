@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
-import { apiKeyProfile, sessionProfile } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { apiKeyProfile, sessionProfile } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { ChosenProfiles } from "@ValenceServer/profiles/ChosenProfiles";
 
 /**

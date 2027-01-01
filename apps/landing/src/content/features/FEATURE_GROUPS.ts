@@ -427,12 +427,6 @@ const FEATURE_GROUPS: readonly FeatureGroup[] = [
         isOnByDefault: true,
       },
       {
-        title: "Postgres, MySQL or MariaDB",
-        description:
-          "Run on Postgres, or point Valence at a MySQL or MariaDB server you already have.",
-        isOnByDefault: true,
-      },
-      {
         title: "Appearance",
         description:
           "Choose how rounded every corner is, a picture behind the sign in screen, and light, dark or system themes.",

@@ -1,5 +1,5 @@
 import { count, eq, lt, min, sql } from "drizzle-orm";
-import { logRecord } from "#dialect/Schema";
+import { logRecord } from "@ValenceServer/db/Schema";
 import { binHistogram } from "@ValenceServer/logging/binHistogram";
 import { buildLogFacetQuery } from "@ValenceServer/logging/buildLogFacetQuery";
 import { buildLogHistogramQuery } from "@ValenceServer/logging/buildLogHistogramQuery";
@@ -8,7 +8,7 @@ import { histogramWindow } from "@ValenceServer/logging/histogramWindow";
 import { logFilterFor } from "@ValenceServer/logging/logFilterFor";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { LogLevelSchema, LogSourceSchema } from "@ValenceContracts/schemas/Log";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { LogQuery, LogRecord } from "@ValenceContracts/schemas/Log";
 import type { LogStore, StoredLog } from "@ValenceServer/logging/Logger";
 

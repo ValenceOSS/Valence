@@ -11,8 +11,8 @@ import type {
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { upsert } from "@ValenceDatabase/upsert";
-import { role, rolePermission, userPermissionOverride, userRole } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { role, rolePermission, userPermissionOverride, userRole } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { readPermission } from "@ValenceServer/auth/readPermission";
 import { retiredSuccessorOf } from "@ValenceServer/auth/retiredSuccessorOf";
 import { readGrantedPermission } from "@ValenceServer/auth/readGrantedPermission";

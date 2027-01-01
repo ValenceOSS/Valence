@@ -1,1 +1,0 @@
-ALTER TABLE `requests_download_client` ADD `give_up_rules` json DEFAULT ('{}') NOT NULL;
