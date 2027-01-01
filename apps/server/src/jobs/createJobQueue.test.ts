@@ -966,4 +966,88 @@ describe("createJobQueue", () => {
     expect(claims).not.toHaveBeenCalled();
     claims.mockRestore();
   });
+
+  it("stops a failed job that is asked to stop while how it ended is still being saved", async () => {
+    let isDown = false;
+    const handler = vi.fn(() => {
+      isDown = true;
+
+      return Promise.reject(new Error("the disk is gone"));
+    });
+    const onProblem = vi.fn();
+    const reallyUpdate = db.update.bind(db);
+    const update = vi.spyOn(db, "update").mockImplementation((table) => {
+      if (isDown) {
+        throw new Error("the connection was lost");
+      }
+
+      return reallyUpdate(table);
+    });
+    const queue = aQueue({ handlers: { [CHECK_DISK]: handler }, givesUpAfterMs: 10, onProblem });
+
+    await queue.startWorking();
+
+    const id = (await queue.enqueue(CHECK_DISK, {})) ?? "";
+
+    await vi.waitFor(() => {
+      expect(onProblem).toHaveBeenCalledWith("the connection was lost");
+    });
+    await expect(queue.cancel(id)).resolves.toBe(true);
+    await new Promise((resolve) => {
+      setTimeout(resolve, 30);
+    });
+
+    isDown = false;
+
+    await vi.waitFor(async () => {
+      expect(await rowOf(id)).toMatchObject({ state: "cancelled" });
+    });
+    await vi.waitFor(() => {
+      expect(queue.isCancelled(id)).toBe(false);
+    });
+    update.mockRestore();
+
+    expect(handler).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["before", "after"])(
+    "gives back a job whose claim lands %s the server stops waiting, though it is never tried twice",
+    async (when) => {
+      const gate = aGate();
+      const handler = vi.fn(() => Promise.resolve());
+      const reallyClaim = db.transaction.bind(db);
+      const queue = aQueue({
+        handlers: { [CHECK_DISK]: handler },
+        perKind: { [CHECK_DISK]: { retries: 0 } },
+      });
+
+      await queue.startWorking();
+
+      const claim = vi.spyOn(db, "transaction").mockImplementation(async (work) => {
+        const claimed = await reallyClaim(work);
+
+        await gate.passed;
+
+        return claimed;
+      });
+      const id = await queue.enqueue(CHECK_DISK, {});
+
+      await vi.waitFor(async () => {
+        expect(await rowOf(id)).toMatchObject({ state: "running" });
+      });
+
+      const stopped = queue.stop();
+
+      if (when === "before") {
+        gate.open();
+      }
+
+      await stopped;
+      gate.open();
+      claim.mockRestore();
+
+      expect(await rowOf(id)).toMatchObject({ state: "queued", attempts: 0 });
+      expect(handler).not.toHaveBeenCalled();
+    },
+  );
 });

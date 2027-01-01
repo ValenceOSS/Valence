@@ -166,6 +166,7 @@ const createJobQueue = ({
   const running = new Map<string, { kind: string; subject: string | null }>();
   const cancelled = new Set<string>();
   const leftBehind = new Set<string>();
+  const begun = new Set<string>();
   const waysOut = new Map<string, () => void>();
   const givingUp = new Map<string, NodeJS.Timeout>();
   const paused = new Set<string>();
@@ -197,6 +198,7 @@ const createJobQueue = ({
   let isStopping = false;
   let isPolling = false;
   let pollsAgain = false;
+  let looking: Promise<void> = Promise.resolve();
 
   /**
    * Says what went wrong in the queue itself, as opposed to in a job.
@@ -227,18 +229,19 @@ const createJobQueue = ({
    * over and must be neither run again nor left marked as running.
    *
    * @param save - The write.
+   * @returns Whether it was saved, which it is not where the server stops first.
    */
-  const keepSaving = async (save: () => Promise<void>): Promise<void> => {
+  const keepSaving = async (save: () => Promise<void>): Promise<boolean> => {
     for (let wait = FIRST_SAVE_RETRY_MS; ; wait = Math.min(wait * 2, LONGEST_SAVE_RETRY_MS)) {
       try {
         await save();
 
-        return;
+        return true;
       } catch (error) {
         complain(error instanceof Error ? error : String(error));
 
         if (isStopping) {
-          return;
+          return false;
         }
       }
 
@@ -353,9 +356,21 @@ const createJobQueue = ({
   };
 
   /**
+   * Stops a job that is waiting to be tried.
+   *
+   * @param jobId - The job.
+   */
+  const dropWaiting = async (jobId: string): Promise<void> => {
+    await db
+      .update(queuedJob)
+      .set({ state: "cancelled", finishedAt: new Date() })
+      .where(and(eq(queuedJob.id, jobId), eq(queuedJob.state, "queued")));
+  };
+
+  /**
    * Gives back every job this queue is still running, for the next server to take up. The try is not
    * counted, since nothing was wrong with the job. One that was asked to stop is stopped, and one
-   * whose kind is never tried again is failed.
+   * that had begun and whose kind is never tried again is failed.
    *
    * @param jobId - The one job to give back, or every one where none is named.
    */
@@ -373,15 +388,17 @@ const createJobQueue = ({
         .where(and(mine, inArray(queuedJob.id, [...cancelled])));
     }
 
-    await db
-      .update(queuedJob)
-      .set({
-        state: "failed",
-        finishedAt: new Date(),
-        // oxlint-disable-next-line valence/no-hard-coded-strings -- kept in the queue's own table for whoever reads it, never shown
-        lastError: "The server stopped.",
-      })
-      .where(and(mine, eq(queuedJob.retryLimit, 0)));
+    if (begun.size > 0) {
+      await db
+        .update(queuedJob)
+        .set({
+          state: "failed",
+          finishedAt: new Date(),
+          // oxlint-disable-next-line valence/no-hard-coded-strings -- kept in the queue's own table for whoever reads it, never shown
+          lastError: "The server stopped.",
+        })
+        .where(and(mine, eq(queuedJob.retryLimit, 0), inArray(queuedJob.id, [...begun])));
+    }
 
     await db
       .update(queuedJob)
@@ -514,6 +531,9 @@ const createJobQueue = ({
 
     try {
       const { failure, wasLeft } = await outcomeOf(kind, job);
+
+      waysOut.delete(job.id);
+
       const wasStopped = cancelled.has(job.id);
 
       if (wasLeft) {
@@ -533,13 +553,21 @@ const createJobQueue = ({
         wasStopped,
       });
 
-      await keepSaving(() =>
-        wasStopped && (failure !== null || wasLeft)
+      const isSaved = await keepSaving(() =>
+        cancelled.has(job.id) && (failure !== null || wasLeft)
           ? settle(job.id, "cancelled", null)
           : failure === null
             ? settle(job.id, "completed", null)
             : retryOrFail(job, failure.message),
       );
+
+      if (failure !== null && cancelled.has(job.id)) {
+        await keepSaving(() => dropWaiting(job.id));
+      }
+
+      if (isSaved) {
+        begun.delete(job.id);
+      }
     } finally {
       running.delete(job.id);
       progressByJobId.delete(job.id);
@@ -568,6 +596,7 @@ const createJobQueue = ({
   const begin = (kind: string, job: QueuedJobRow): void => {
     busy.set(kind, (busy.get(kind) ?? 0) + 1);
     running.set(job.id, { kind, subject: job.subject });
+    begun.add(job.id);
 
     const settled = troubleWatch
       .outside(() => run(kind, job))
@@ -651,7 +680,8 @@ const createJobQueue = ({
     isPolling = true;
 
     try {
-      await claimWhatFits();
+      looking = claimWhatFits();
+      await looking;
     } catch (error) {
       complain(error instanceof Error ? error : String(error));
     } finally {
@@ -1025,7 +1055,7 @@ const createJobQueue = ({
       }
 
       await Promise.race([
-        Promise.allSettled(inFlight),
+        Promise.allSettled([...inFlight, looking]),
         new Promise((resolve) => {
           setTimeout(resolve, STOPPING_WAITS_MS).unref();
         }),
