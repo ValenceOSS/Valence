@@ -8,13 +8,13 @@ import {
   X as XIcon,
 } from "@keyline-icons/react";
 import { FileCheck as FileCheckIcon } from "@keyline-icons/react/fill";
-import { Badge } from "@ValenceUI/Badge";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { Tooltip } from "@ValenceUI/Tooltip";
-import { TooltipScope } from "@ValenceUI/TooltipScope";
-import { BrandGlyph } from "@ValenceUI/BrandGlyph";
-import { cn } from "@ValenceUI/cn";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Tooltip } from "@ValenceLabs/core/components/Tooltip/Tooltip";
+import { TooltipScope } from "@ValenceLabs/core/components/TooltipScope/TooltipScope";
+import { BrandGlyph } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import { latestRelease } from "@ValenceLanding/content/downloads/latestRelease";
 import { COMPARE_GROUPS } from "@ValenceLanding/components/HomePage/components/HomeCompare/COMPARE_GROUPS";
 import rawReleases from "virtual:changelog";
@@ -41,20 +41,20 @@ const MARKS = {
   p: {
     icon: CircleDashedHalfIcon,
     said: "Partly, paid or through a plugin",
-    tone: "text-text-muted",
+    tone: "text-muted",
     ours: "text-accent/70",
   },
   n: {
     icon: XIcon,
     said: "Not implemented",
-    tone: "text-text-muted/75",
-    ours: "text-text-muted/75",
+    tone: "text-muted/75",
+    ours: "text-muted/75",
   },
   u: {
     icon: CircleQuestionIcon,
     said: "Not documented",
-    tone: "text-text-muted/75",
-    ours: "text-text-muted/75",
+    tone: "text-muted/75",
+    ours: "text-muted/75",
   },
 } as const;
 
@@ -93,7 +93,7 @@ const HomeCompare = () => {
           >
             How Valence compares
           </h2>
-          <p className="max-w-2xl text-pretty text-[0.9375rem] text-text-muted">
+          <p className="max-w-2xl text-pretty text-[0.9375rem] text-muted">
             Against the other servers you might run at home, feature by feature.
           </p>
         </div>
@@ -112,7 +112,7 @@ const HomeCompare = () => {
                       scope="col"
                       className={cn(
                         "px-0.5 py-3 text-center font-semibold md:w-[12%] md:px-4 md:py-4 md:text-start",
-                        index === 0 ? "rounded-t-lg bg-accent/15 text-accent" : "text-text-muted",
+                        index === 0 ? "rounded-t-xl bg-accent/15 text-accent" : "text-muted",
                       )}
                     >
                       <span className="flex flex-col items-center gap-1 text-[0.5625rem] min-[22.5rem]:text-[0.6875rem] md:flex-row md:gap-2 md:text-lg">
@@ -136,8 +136,6 @@ const HomeCompare = () => {
                       <th scope="rowgroup" className="py-2 pe-2 text-start font-normal md:pe-4">
                         <Button
                           variant="subtle"
-                          size="lg"
-                          hasTooltip={false}
                           aria-expanded={isOpen}
                           className="-ms-3.5 gap-2 text-base font-medium max-md:h-auto max-md:min-h-11 max-md:w-[calc(100%+0.875rem)] max-md:justify-start max-md:pe-0 max-md:text-start max-md:text-sm max-md:leading-snug max-md:whitespace-normal md:-me-3.5"
                           onClick={() => {
@@ -146,7 +144,7 @@ const HomeCompare = () => {
                         >
                           <Icon
                             of={ChevronDownIcon}
-                            size={14}
+                            size={18}
                             className={cn(
                               "shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
                               isOpen ? "" : "-rotate-90",
@@ -171,7 +169,7 @@ const HomeCompare = () => {
                             isOpen ? "border-border/50" : "border-transparent",
                           )}
                         >
-                          <th scope="row" className="p-0 text-start font-normal text-text-muted">
+                          <th scope="row" className="p-0 text-start font-normal text-muted">
                             <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
                               <div className="min-h-0 overflow-hidden">
                                 <div className="py-3.5 pe-2 text-sm md:pe-4 md:ps-6 md:text-base">
@@ -180,12 +178,10 @@ const HomeCompare = () => {
                                     <Button
                                       variant="subtle"
                                       size="xs"
-                                      isIconOnly
+                                      icon={InfoIcon}
                                       label={row.note}
                                       className="ms-1 align-middle max-md:-my-3"
-                                    >
-                                      <Icon of={InfoIcon} size={14} />
-                                    </Button>
+                                    />
                                   ) : null}
                                 </div>
                               </div>
@@ -202,7 +198,7 @@ const HomeCompare = () => {
                                 className={cn(
                                   "p-0 text-start",
                                   index === 0 ? "bg-accent/15" : "",
-                                  index === 0 && isLast ? "rounded-b-lg" : "",
+                                  index === 0 && isLast ? "rounded-b-xl" : "",
                                 )}
                               >
                                 <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
@@ -224,7 +220,9 @@ const HomeCompare = () => {
                                       </Tooltip>
                                       {"asides" in row && row.asides[index] ? (
                                         <Badge
-                                          tone={index === 0 ? "accent" : "quiet"}
+                                          {...(index === 0
+                                            ? { colour: "var(--color-accent)" }
+                                            : {})}
                                           size="sm"
                                           icon={FileCheckIcon}
                                           className="max-md:h-auto max-md:bg-transparent max-md:p-0 max-md:text-[0.625rem] max-md:[&_svg]:hidden"
@@ -248,7 +246,7 @@ const HomeCompare = () => {
           </TooltipScope>
         </div>
 
-        <ul className="flex flex-col gap-2 text-sm text-text-muted md:hidden">
+        <ul className="flex flex-col gap-2 text-sm text-muted md:hidden">
           {Object.values(MARKS).map((mark) => (
             <li key={mark.said} className="flex items-center gap-2">
               <span className={cn("inline-flex", mark.tone)}>
@@ -259,20 +257,16 @@ const HomeCompare = () => {
           ))}
         </ul>
 
-        <div className="flex flex-wrap items-center gap-1 text-sm text-text-muted">
+        <div className="flex flex-wrap items-center gap-1 text-sm text-muted">
           {Object.values(MARKS).map((mark) => (
             <Button
               key={mark.said}
               variant="subtle"
               size="sm"
-              isIconOnly
+              icon={mark.icon}
               label={mark.said}
-              className="max-md:hidden"
-            >
-              <span className={cn("inline-flex", mark.tone)}>
-                <Icon of={mark.icon} size={14} />
-              </span>
-            </Button>
+              className={cn("max-md:hidden", mark.tone)}
+            />
           ))}
           <span className="md:ms-3">From each server’s own docs, December 2026.</span>
         </div>

@@ -8,6 +8,5 @@ describe("pageFor", () => {
     expect(pageFor("/")).toBe(HomePage);
     expect(pageFor("/nowhere")).toBe(PageProblem);
     expect(pageFor("/changelog/one").displayName).toBe("ChangelogEntryPage");
-    expect(pageFor("/ui/button")).toBe(pageFor("/ui"));
   });
 });

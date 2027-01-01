@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
+import type { InSiteLinkProps } from "@ValenceLabs/screens/site/SiteFooter.types";
 
 /**
  * Links the shared bar, closing call and footer to one of the documentation's own pages without reloading it.

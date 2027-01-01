@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Check as CheckIcon, ChevronDown as ChevronDownIcon } from "@keyline-icons/react";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { cn } from "@ValenceUI/cn";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import { FEATURE_GROUPS } from "@ValenceLanding/content/features/FEATURE_GROUPS";
 
 const FOLD =
@@ -10,12 +10,17 @@ const FOLD =
 
 const OPEN = "grid-rows-[1fr] opacity-100";
 
+const ROW = "max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto]";
+
+const LINE = "border-t border-border/50";
+
 const SHUT = "grid-rows-[0fr] opacity-0";
 
 /**
  * Every feature in one compact table under area headings that open and close, the first open to
  * begin with, giving each feature's name, what it does, and a tick when it is on from the start or
- * a muted No with where to turn it on.
+ * a muted No with where to turn it on. On a phone each feature stacks, its name and tick on one line
+ * with what it does running the full width beneath.
  */
 const FeaturesTable = () => {
   const [openIds, setOpenIds] = useState<ReadonlySet<string>>(
@@ -37,102 +42,106 @@ const FeaturesTable = () => {
   };
 
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[40rem] border-collapse text-base">
-        <thead>
-          <tr className="text-sm text-text-muted">
-            <th scope="col" className="w-1/4 py-3 pe-4 text-start font-medium">
-              Feature
-            </th>
-            <th scope="col" className="py-3 pe-4 text-start font-medium">
-              Description
-            </th>
-            <th scope="col" className="w-1/5 py-3 text-start font-medium">
-              Enabled by default
-            </th>
-          </tr>
-        </thead>
-        {FEATURE_GROUPS.map((group) => {
-          const isOpen = openIds.has(group.id);
+    <table className="w-full border-collapse text-base max-sm:block">
+      <thead className="max-sm:block">
+        <tr className={cn(ROW, "text-sm text-muted")}>
+          <th scope="col" className="py-3 pe-4 text-start sm:w-1/4 font-medium">
+            Feature
+          </th>
+          <th scope="col" className="py-3 pe-4 text-start font-medium max-sm:sr-only">
+            Description
+          </th>
+          <th scope="col" className="py-3 text-start font-medium sm:w-1/5">
+            Enabled by default
+          </th>
+        </tr>
+      </thead>
+      {FEATURE_GROUPS.map((group) => {
+        const isOpen = openIds.has(group.id);
 
-          return (
-            <tbody key={group.id}>
-              <tr className="border-t border-border">
-                <th scope="rowgroup" colSpan={3} className="py-2 text-start font-normal">
-                  <Button
-                    variant="subtle"
-                    size="lg"
-                    hasTooltip={false}
-                    aria-expanded={isOpen}
-                    className="-mx-3.5 gap-2 text-base font-medium"
-                    onClick={() => {
-                      toggle(group.id);
-                    }}
-                  >
-                    <Icon
-                      of={ChevronDownIcon}
-                      size={14}
-                      className={cn(
-                        "transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-                        isOpen ? "" : "-rotate-90",
-                      )}
-                    />
-                    {group.title}
-                    <span className="font-normal text-text-muted">
-                      {group.features.length.toString()}
-                    </span>
-                  </Button>
-                </th>
-              </tr>
-              {group.features.map((feature) => (
-                <tr
-                  key={feature.title}
-                  inert={!isOpen}
-                  aria-hidden={!isOpen}
-                  className={cn(
-                    "border-t transition-colors duration-300 motion-reduce:transition-none",
-                    isOpen ? "border-border/50" : "border-transparent",
-                  )}
+        return (
+          <tbody key={group.id} className="max-sm:block">
+            <tr className="border-t border-border max-sm:block">
+              <th
+                scope="rowgroup"
+                colSpan={3}
+                className="py-2 text-start font-normal max-sm:block max-sm:py-1"
+              >
+                <Button
+                  variant="subtle"
+                  aria-expanded={isOpen}
+                  className="-mx-3.5 gap-2 text-base font-medium max-sm:h-12 max-sm:w-[calc(100%+1.75rem)] max-sm:justify-start"
+                  onClick={() => {
+                    toggle(group.id);
+                  }}
                 >
-                  <th scope="row" className="p-0 text-start align-top font-medium text-text">
-                    <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
-                      <div className="min-h-0 overflow-hidden">
-                        <div className="py-3.5 pe-4 ps-6">{feature.title}</div>
+                  <Icon
+                    of={ChevronDownIcon}
+                    size={18}
+                    className={cn(
+                      "transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+                      isOpen ? "" : "-rotate-90",
+                    )}
+                  />
+                  {group.title}
+                  <span className="font-normal text-muted">{group.features.length.toString()}</span>
+                </Button>
+              </th>
+            </tr>
+            {group.features.map((feature) => (
+              <tr key={feature.title} inert={!isOpen} aria-hidden={!isOpen} className={ROW}>
+                <th scope="row" className="p-0 text-start align-top font-medium text-text">
+                  <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
+                    <div className="min-h-0 overflow-hidden">
+                      <div className={cn(LINE, "pb-1 pe-4 pt-3.5 sm:pb-3.5 sm:ps-6")}>
+                        {feature.title}
                       </div>
                     </div>
-                  </th>
-                  <td className="p-0 align-top text-text-muted">
-                    <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
-                      <div className="min-h-0 overflow-hidden">
-                        <div className="text-pretty py-3.5 pe-4">{feature.description}</div>
+                  </div>
+                </th>
+                <td className="p-0 align-top text-muted max-sm:col-span-2 max-sm:row-start-2">
+                  <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="text-pretty pb-4 sm:border-t sm:border-border/50 sm:pb-3.5 sm:pe-4 sm:pt-3.5 max-sm:text-[0.9375rem] max-sm:leading-normal">
+                        {feature.description}
+                        {feature.turnOn === undefined ? null : (
+                          <span className="mt-1.5 block text-sm text-text sm:hidden">
+                            To turn it on: {feature.turnOn}
+                          </span>
+                        )}
                       </div>
                     </div>
-                  </td>
-                  <td className="p-0 align-top">
-                    <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
-                      <div className="min-h-0 overflow-hidden">
-                        <div className="flex flex-col items-start gap-1 py-3.5">
-                          {feature.isOnByDefault ? (
-                            <span className="inline-flex text-accent">
-                              <Icon of={CheckIcon} size={20} label="Yes" />
-                            </span>
-                          ) : (
-                            <span className="text-text-muted">No</span>
-                          )}
-                          {feature.turnOn === undefined ? null : (
-                            <span className="text-xs text-text-muted">{feature.turnOn}</span>
-                          )}
-                        </div>
+                  </div>
+                </td>
+                <td className="p-0 align-top">
+                  <div className={cn(FOLD, isOpen ? OPEN : SHUT)}>
+                    <div className="min-h-0 overflow-hidden">
+                      <div
+                        className={cn(
+                          LINE,
+                          "flex flex-col items-end gap-1 pt-3.5 sm:items-start sm:pb-3.5",
+                        )}
+                      >
+                        {feature.isOnByDefault ? (
+                          <span className="inline-flex text-accent">
+                            <Icon of={CheckIcon} size={20} label="Yes" />
+                          </span>
+                        ) : (
+                          <span className="text-muted">No</span>
+                        )}
+                        {feature.turnOn === undefined ? null : (
+                          <span className="text-xs text-muted max-sm:hidden">{feature.turnOn}</span>
+                        )}
                       </div>
                     </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          );
-        })}
-      </table>
-    </div>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        );
+      })}
+    </table>
   );
 };
 

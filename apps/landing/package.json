@@ -25,6 +25,7 @@
     "@valence/core": "workspace:*",
     "@valence/i18n": "workspace:*",
     "@valence/labs-core": "workspace:*",
+    "@valence/labs-screens": "workspace:*",
     "@valence/screens": "workspace:*",
     "@valence/ui": "workspace:*",
     "motion": "14.14.0",
@@ -50,7 +51,6 @@
     "jsdom": "30.0.1",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.13",
-    "typescript6": "npm:@typescript/typescript6@6.0.2",
     "vite": "8.3.0",
     "vitest": "5.1.2"
   }

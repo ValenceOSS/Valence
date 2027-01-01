@@ -1,15 +1,16 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
-import { IconArrowUpRight, IconChevronDownFilled } from "@tabler/icons-react";
-import { Button } from "@ValenceUI/Button";
-import { Link } from "@ValenceUI/Link";
-import { cn } from "@ValenceUI/cn";
-import { openSpring, stillTransition } from "@ValenceUI/animations/reveal";
+import { IconChevronDownFilled } from "@tabler/icons-react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { spring } from "@ValenceLabs/core/animations/spring";
+import { stillTransition } from "@ValenceLabs/core/animations/stillTransition";
 import { describePermission } from "@ValenceLanding/content/plugins/describePermission";
 import type { PluginDetailsProps } from "@ValenceLanding/components/PluginsPage/components/PluginDetails/PluginDetails.types";
 
 const QUIET_LINK =
-  "inline-flex items-center gap-1 text-sm font-semibold text-text-muted no-underline hover:text-text";
+  "inline-flex items-center gap-1 text-sm font-semibold text-muted no-underline hover:text-text";
 
 /**
  * Everything about a plugin that most visitors can skip, folded away beneath its card: exactly
@@ -23,7 +24,7 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
   const prefersReducedMotion = useReducedMotionConfig();
-  const transition = prefersReducedMotion === true ? stillTransition : openSpring;
+  const transition = prefersReducedMotion === true ? stillTransition : spring;
 
   return (
     <div className="flex flex-col">
@@ -32,8 +33,7 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
         size="sm"
         aria-expanded={isOpen}
         aria-controls={panelId}
-        hasTooltip={false}
-        className="-ml-1 gap-1.5 self-start px-1"
+        className="gap-1.5 max-sm:h-11 max-sm:-mx-2.5 max-sm:w-[calc(100%+1.25rem)] max-sm:px-2.5 max-sm:[&>.v-btn-text]:flex-1 max-sm:[&>.v-btn-text]:justify-between sm:-ml-1 sm:self-start sm:px-1"
         onClick={() => {
           setIsOpen((was) => !was);
         }}
@@ -43,7 +43,7 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
           size={14}
           aria-hidden
           className={cn(
-            "transition-transform duration-[var(--duration-fast)] motion-reduce:transition-none",
+            "transition-transform duration-150 motion-reduce:transition-none",
             isOpen ? "rotate-180" : "",
           )}
         />
@@ -60,9 +60,9 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
             transition={transition}
             className="overflow-hidden"
           >
-            <div className="flex flex-col gap-4 pt-3">
+            <div className="flex flex-col gap-4 pt-1 max-sm:pb-4 sm:pt-3">
               {plugin.permissions.length === 0 ? (
-                <p className="text-sm text-text-muted">Asks for no permissions.</p>
+                <p className="text-sm text-muted">Asks for no permissions.</p>
               ) : (
                 <ul
                   aria-label={`Everything ${plugin.name} may do`}
@@ -71,7 +71,7 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
                   {plugin.permissions.map((permission) => (
                     <li
                       key={permission.kind}
-                      className="py-2.5 text-sm leading-relaxed text-text-muted first:pt-0"
+                      className="py-2.5 text-sm leading-relaxed text-muted first:pt-0"
                     >
                       {describePermission(permission)}
                     </li>
@@ -81,7 +81,6 @@ const PluginDetails = ({ plugin }: PluginDetailsProps) => {
 
               <Link href={plugin.sourceUrl} className={QUIET_LINK}>
                 Read the source
-                <IconArrowUpRight size={14} aria-hidden />
               </Link>
             </div>
           </motion.div>

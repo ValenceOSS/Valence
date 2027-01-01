@@ -2,12 +2,12 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { useRef } from "react";
 import { ArrowRight as ArrowRightIcon } from "@keyline-icons/react/fill";
-import { groupVariants, revealItemVariants } from "@ValenceUI/animations/reveal";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { useReached } from "@ValenceUI/useReached";
-import { DitherGradient } from "@ValenceUI/DitherGradient";
-import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { groupVariants } from "@ValenceLabs/core/animations/groupVariants";
+import { revealItemVariants } from "@ValenceLabs/core/animations/revealItemVariants";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { useReached } from "@ValenceLabs/core/functions/useReached";
+import { DocsHero } from "@ValenceDocs/components/DocsHero/DocsHero";
 import { NAVIGATION } from "@ValenceDocs/content/NAVIGATION";
 import type { NavSection } from "@ValenceDocs/content/DocPage.types";
 
@@ -23,8 +23,6 @@ const BLURBS: Readonly<Record<string, string>> = {
 };
 
 const LISTED = 4;
-
-const HERO_STOPS = DITHER_STOPS.toReversed();
 
 type DocsHomeProps = {
   sections?: readonly NavSection[];
@@ -43,23 +41,17 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-surface-raised [--color-text:var(--color-on-scrim)]">
-        <DitherGradient isShown isFromTop stops={HERO_STOPS} className="absolute inset-0 -z-10" />
-
-        <div className="flex w-full flex-col items-center gap-5 px-6 pb-14 pt-[clamp(9.5rem,11vw,11rem)] text-center sm:px-8 sm:pb-20">
-          <h1 className="max-w-[20ch] text-balance text-[clamp(2.5rem,4.4vw,4.25rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text">
+      <DocsHero
+        title={
+          <>
             Run it, use it, and <span className="text-text/60">build on it</span>
-          </h1>
-
-          <p className="max-w-[38rem] text-pretty text-lg leading-relaxed text-text/75">
-            Everything about running, using and building on Valence, the self-hosted streaming
-            platform for the library you already own.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-3 pt-3">
+          </>
+        }
+        description="Everything about running, using and building on Valence, the self-hosted streaming platform for the library you already own."
+        actions={
+          <>
             <Button
-              variant="confirm"
-              size="lg"
+              variant="primary"
               onClick={() => {
                 void navigate({ to: "/$", params: { _splat: "start/quick-start" } });
               }}
@@ -67,21 +59,20 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
               Read the quick start
             </Button>
             <Button
-              variant="overlay"
-              size="lg"
+              variant="secondary"
               onClick={() => {
                 void navigate({ to: "/api" });
               }}
             >
               Browse the API
             </Button>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       <section
         aria-label="Every part of the documentation"
-        className="flex w-full flex-col gap-8 p-6 sm:p-8"
+        className="flex w-full flex-col gap-6 p-6 sm:gap-8 sm:p-8"
       >
         <div className="flex flex-col gap-2">
           <h2 className="text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl">
@@ -118,12 +109,12 @@ const DocsHome = ({ sections = NAVIGATION }: DocsHomeProps) => {
                   <p className="text-[0.9375rem] leading-relaxed text-text-muted">
                     {BLURBS[section.id] ?? ""}
                   </p>
-                  <ul className="mt-auto flex flex-col gap-1.5 pt-2">
+                  <ul className="mt-auto flex flex-col pt-2 sm:gap-1.5">
                     {section.items.slice(0, LISTED).map((item) => (
                       <li key={item.path}>
                         <Link
                           to={item.path}
-                          className="group inline-flex items-center gap-1.5 text-sm text-text hover:text-[var(--color-docs-text-accent)]"
+                          className="group inline-flex items-center gap-1.5 py-2 text-[0.9375rem] sm:py-0 sm:text-sm text-text hover:text-[var(--color-docs-text-accent)]"
                         >
                           <span className="inline-flex text-text-muted transition-transform duration-[var(--duration-fast)] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0.5 group-hover:text-accent">
                             <Icon of={ArrowRightIcon} size={13} />

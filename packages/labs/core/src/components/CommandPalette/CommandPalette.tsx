@@ -1,6 +1,7 @@
 import { Autocomplete } from "@base-ui/react/autocomplete";
-import { Search } from "@keyline-icons/react";
+import { Search, X } from "@keyline-icons/react";
 import { useRef, useState } from "react";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { Dialog } from "@ValenceLabs/core/components/Dialog/Dialog";
 import { useHighlightPill } from "@ValenceLabs/core/components/Dropdown/useHighlightPill";
 import { Kbd } from "@ValenceLabs/core/components/Kbd/Kbd";
@@ -18,7 +19,7 @@ import { dropdownHighlightStyles } from "@ValenceLabs/core/components/Dropdown/d
 import { dropdownItemStyles } from "@ValenceLabs/core/components/Dropdown/dropdownItemStyles";
 import { dropdownPopupStyles } from "@ValenceLabs/core/components/Dropdown/dropdownPopupStyles";
 
-/** A search box over places to go and things to do, in a Dialog that opens at once and is driven from the keyboard, where arrows move through the results, Enter chooses one and Escape closes it. */
+/** A search box over places to go and things to do, in a Dialog that opens at once unless told to fade in, and is driven from the keyboard, where arrows move through the results, Enter chooses one and Escape closes it. A narrow screen is filled by it and has a button to close it in place of the hints about keys. */
 const CommandPalette = ({
   label,
   open,
@@ -30,8 +31,10 @@ const CommandPalette = ({
   placeholder = "Search",
   emptyLabel = "Nothing matches that",
   closeKey = "Esc",
+  closeLabel = "Close",
   moveLabel = "Move",
   chooseLabel = "Open",
+  instant = true,
 }: CommandPaletteProps) => {
   const [el, setEl] = useState<HTMLDivElement | null>(null);
   const pill = useRef<HTMLSpanElement | null>(null);
@@ -45,10 +48,10 @@ const CommandPalette = ({
     <Dialog
       open={open}
       onOpenChange={onOpenChange}
-      instant
+      instant={instant}
       focusFirst
       label={label}
-      className="v-palette [&&]:w-[min(40rem,92vw)] [&&]:max-h-[min(40rem,76vh)] [@media(max-width:639px)]:[&&]:max-h-dvh"
+      className="v-palette [&&]:w-[min(40rem,92vw)] [&&]:max-h-[min(40rem,76vh)] max-sm:[&&]:max-h-dvh max-sm:[&&]:w-full"
     >
       <Autocomplete.Root
         open
@@ -72,7 +75,17 @@ const CommandPalette = ({
             placeholder={placeholder}
             aria-label={label}
           />
-          <Kbd keys={[closeKey]} size="sm" />
+          <span className="flex max-sm:hidden">
+            <Kbd keys={[closeKey]} size="sm" />
+          </span>
+          <Button
+            variant="ghost"
+            size="sm"
+            icon={X}
+            label={closeLabel}
+            className="sm:hidden"
+            onClick={() => onOpenChange(false)}
+          />
         </div>
         <div
           ref={setEl}
@@ -125,7 +138,7 @@ const CommandPalette = ({
         <div
           className={cn(
             dialogFootStyles(),
-            "[&&]:min-h-11 [&&]:justify-start [&&]:gap-5 [&&]:[padding:0_24px] [&&]:text-[12px] [&&]:text-muted [&>span]:inline-flex [&>span]:items-center [&>span]:gap-2 [@media(max-width:639px)]:[&&]:flex-row",
+            "[&&]:min-h-11 [&&]:justify-start [&&]:gap-5 [&&]:[padding:0_24px] [&&]:text-[12px] [&&]:text-muted [&>span]:inline-flex [&>span]:items-center [&>span]:gap-2 max-sm:[&&]:hidden",
           )}
           aria-hidden="true"
         >

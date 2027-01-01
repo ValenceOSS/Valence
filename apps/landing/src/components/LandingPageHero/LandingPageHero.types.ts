@@ -1,5 +1,13 @@
-import type { PageHeroProps } from "@ValenceUI/PageHero.types";
+import type { ReactNode } from "react";
 
-type LandingPageHeroProps = Omit<PageHeroProps, "ground" | "isFlat">;
+type LandingPageHeroProps = {
+  eyebrow?: ReactNode;
+  lead: string;
+  accent?: string;
+  trail?: string;
+  description?: ReactNode;
+  actions?: ReactNode;
+  aside?: ReactNode;
+};
 
 export type { LandingPageHeroProps };

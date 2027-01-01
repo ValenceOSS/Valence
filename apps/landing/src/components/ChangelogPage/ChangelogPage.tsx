@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { groupVariants } from "@ValenceUI/animations/reveal";
+import { groupVariants } from "@ValenceLabs/core/animations/groupVariants";
 import { ChangelogSummary } from "@ValenceLanding/components/ChangelogPage/components/ChangelogSummary/ChangelogSummary";
 import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
 import { PageBody } from "@ValenceLanding/components/PageBody/PageBody";

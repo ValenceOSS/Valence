@@ -1,4 +1,4 @@
-import { Link } from "@ValenceUI/Link";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { VALENCE_REPOSITORY_URL } from "@ValenceCore/project/VALENCE_REPOSITORY_URL";
 import { ProsePage } from "@ValenceLanding/components/ProsePage/ProsePage";
 

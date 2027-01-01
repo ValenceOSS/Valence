@@ -1,6 +1,6 @@
 import { Outlet } from "@tanstack/react-router";
-import { SiteFooter } from "@ValenceUI/SiteFooter";
-import { SiteStart } from "@ValenceUI/SiteStart";
+import { SiteFooter } from "@ValenceLabs/screens/site/SiteFooter";
+import { SiteStart } from "@ValenceLabs/screens/site/SiteStart";
 import { DocsLink } from "@ValenceDocs/components/DocsLink/DocsLink";
 import { DocsTopBar } from "@ValenceDocs/components/DocsTopBar/DocsTopBar";
 

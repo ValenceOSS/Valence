@@ -1,4 +1,4 @@
-import type { CommandPaletteGroup } from "@ValenceUI/CommandPalette.types";
+import type { CommandPaletteGroup } from "@ValenceLabs/core/components/CommandPalette/CommandPalette.types";
 
 type ResultToGroup = {
   path: string;

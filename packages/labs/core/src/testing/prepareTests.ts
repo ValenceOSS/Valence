@@ -9,8 +9,10 @@ import { StillAnimation } from "@ValenceLabs/core/testing/StillAnimation";
 /**
  * Gives jsdom the browser parts the components reach for and it lacks, clears the page after each
  * test, and fails any test that writes to `console.error` or `console.warn`.
+ *
+ * @param expected - Patterns for lines a package knows it prints and cannot stop.
  */
-const prepareTests = (): void => {
+const prepareTests = (expected: readonly RegExp[] = []): void => {
   if (!("ResizeObserver" in globalThis)) globalThis.ResizeObserver = NothingResizes;
   if (!("IntersectionObserver" in globalThis)) globalThis.IntersectionObserver = NothingIntersects;
   if (typeof HTMLImageElement.prototype.decode !== "function")
@@ -50,7 +52,7 @@ const prepareTests = (): void => {
     value: () => undefined,
   });
   afterEach(cleanup);
-  failOnConsole({ beforeEach, afterEach }, console);
+  failOnConsole({ beforeEach, afterEach }, console, expected);
 };
 
 export { prepareTests };

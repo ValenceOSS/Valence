@@ -7,14 +7,15 @@ import { stillPathOf } from "@ValenceLanding/components/HomePage/components/Home
 
 describe("stillPathOf", () => {
   it("names a picture by what it shows, its theme and its width", () => {
-    expect(stillPathOf("music", "dark", 960)).toBe("/features/music-dark-960.webp");
+    expect(stillPathOf("music", "dark", 960)).toBe("/features/music-dark-960.avif");
   });
 
   it("has a picture drawn for every kind, theme and width", () => {
     const missing = HOME_FEATURES.flatMap(({ id }) =>
-      (["light", "dark"] as const).flatMap((theme) =>
-        STILL_WIDTHS.map((width) => stillPathOf(id, theme, width)),
-      ),
+      (["light", "dark"] as const).flatMap((theme) => [
+        ...STILL_WIDTHS.map((width) => stillPathOf(id, theme, width)),
+        stillPathOf(id, theme, 960, "webp"),
+      ]),
     ).filter((path) => !existsSync(join("public", path)));
 
     expect(missing).toEqual([]);

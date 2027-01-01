@@ -1,7 +1,7 @@
 import { Suspense, useEffect, useState } from "react";
-import { Spinner } from "@ValenceUI/Spinner";
-import { Badge } from "@ValenceUI/Badge";
-import { Reveal } from "@ValenceUI/Reveal";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
+import { Badge } from "@ValenceLabs/core/components/Badge/Badge";
+import { Rise } from "@ValenceLabs/core/components/Rise/Rise";
 import { NAVIGATION } from "@ValenceDocs/content/NAVIGATION";
 import { DocsPageFrame } from "@ValenceDocs/components/DocsPageFrame/DocsPageFrame";
 import { findNeighbours } from "@ValenceDocs/content/findNeighbours";
@@ -39,22 +39,24 @@ const DocPageView = ({ page }: DocPageViewProps) => {
   }, [page]);
 
   return (
-    <DocsPageFrame>
+    <DocsPageFrame place={{ sectionTitle: page.sectionTitle, title: page.title, headings }}>
       <div className="grid gap-12 xl:grid-cols-[minmax(0,46rem)_13rem] xl:justify-between">
         <article className="min-w-0 max-w-[46rem] text-base">
-          <Reveal key={`${page.path}-header`}>
-            <Badge tone="quiet">{page.sectionTitle}</Badge>
+          <Rise key={`${page.path}-header`}>
+            <span className="hidden lg:inline">
+              <Badge tone="quiet">{page.sectionTitle}</Badge>
+            </span>
 
-            <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-text sm:text-5xl">
+            <h1 className="text-balance text-[2rem] sm:text-5xl lg:mt-4 font-semibold leading-[1.05] tracking-[-0.035em] text-text">
               {page.title}
             </h1>
 
-            <p className="mt-4 max-w-2xl text-pretty text-base leading-7 text-text-muted sm:text-lg">
+            <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed sm:mt-4 sm:leading-7 text-text-muted sm:text-lg">
               {page.description}
             </p>
-          </Reveal>
+          </Rise>
 
-          <Reveal key={`${page.path}-body`} delay={0.1}>
+          <Rise key={`${page.path}-body`} step={1}>
             <Suspense
               fallback={
                 <div className="flex justify-center py-24">
@@ -66,7 +68,7 @@ const DocPageView = ({ page }: DocPageViewProps) => {
             </Suspense>
 
             <PageNeighbours {...findNeighbours(NAVIGATION, page.path)} />
-          </Reveal>
+          </Rise>
         </article>
 
         <OnThisPage headings={headings} />

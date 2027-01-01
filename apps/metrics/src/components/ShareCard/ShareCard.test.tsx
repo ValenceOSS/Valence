@@ -74,4 +74,18 @@ describe("ShareCard", () => {
 
     expect(screen.getByText("Not enough servers to show yet.")).toBeInTheDocument();
   });
+
+  it("opens every answer from the card on a phone, and folds them away again", () => {
+    render(<ShareCard title="Operating system" rows={ROWS} />);
+
+    const more = screen.getByRole("button", { name: "Operating system: every answer" });
+
+    expect(more).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(more);
+    expect(more).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(more);
+    expect(more).toHaveAttribute("aria-expanded", "false");
+  });
 });

@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { useInView, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { useMatchesMedia } from "@ValenceUI/useMatchesMedia";
-import { Button } from "@ValenceUI/Button";
-import { cn } from "@ValenceUI/cn";
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import { ON_GREY } from "@ValenceLanding/tokens/ON_GREY";
 import { FeatureBar } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureBar/FeatureBar";
 import { FeatureStage } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/FeatureStage";
@@ -53,13 +53,17 @@ const HomeFeatures = () => {
 
   return (
     <section aria-label={TITLE} className="relative bg-[var(--home-features)]">
-      <div className="flex flex-col gap-10 p-6 sm:p-8 lg:hidden">
-        <h2 className={cn(ON_GREY, HEADING)}>{TITLE}</h2>
+      <div className="flex flex-col gap-14 px-6 py-12 sm:px-8 lg:hidden">
+        <h2 className={cn(ON_GREY, HEADING, "-mb-4 text-wrap")}>
+          Everything you own, <span className="inline-block">in one place</span>
+        </h2>
         {HOME_FEATURES.map((feature) => (
-          <div key={feature.id} className="flex flex-col gap-4">
-            <div className={cn(ON_GREY, "flex flex-col gap-2")}>
-              <h3 className="text-xl font-medium tracking-[-0.01em] text-text">{feature.title}</h3>
-              <p className="text-pretty text-[0.9375rem] leading-relaxed text-text-muted">
+          <div key={feature.id} className="flex flex-col gap-5">
+            <div className={cn(ON_GREY, "flex flex-col gap-1.5")}>
+              <h3 className="text-xl font-semibold leading-tight tracking-[-0.015em] text-text">
+                {feature.title}
+              </h3>
+              <p className="text-pretty text-[0.9375rem] leading-normal text-muted">
                 {feature.description}
               </p>
             </div>
@@ -79,7 +83,7 @@ const HomeFeatures = () => {
           )}
         >
           <h2 className={HEADING}>{TITLE}</h2>
-          <ul className="flex flex-col gap-1 [--surface-active:transparent] [--surface-hover:transparent]">
+          <ul className="flex flex-col gap-1">
             {HOME_FEATURES.map((feature, index) => {
               const isChosen = index === atIndex;
 
@@ -87,12 +91,10 @@ const HomeFeatures = () => {
                 <li key={feature.id} className="flex flex-col">
                   <Button
                     variant="subtle"
-                    size="lg"
-                    hasTooltip={false}
                     {...(isChosen ? { "aria-current": true } : {})}
                     className={cn(
-                      "-mx-3.5 w-fit text-xl font-medium tracking-[-0.01em] hover:text-text",
-                      isChosen ? "text-text" : "text-text-muted",
+                      "-mx-3.5 w-fit bg-transparent! text-xl tracking-[-0.01em]",
+                      isChosen ? "text-text" : undefined,
                     )}
                     onClick={() => {
                       scrollToFeature(index);
@@ -107,7 +109,7 @@ const HomeFeatures = () => {
                     )}
                   >
                     <div className="overflow-hidden">
-                      <p className="text-pretty text-[0.9375rem] leading-relaxed text-text-muted">
+                      <p className="text-pretty text-[0.9375rem] leading-relaxed text-muted">
                         {feature.description}
                       </p>
                       <FeatureBar progress={scrollYProgress} index={index} count={COUNT} />

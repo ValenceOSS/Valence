@@ -7,7 +7,9 @@ import type { TableHTMLAttributes } from "react";
  */
 const DocTable = ({ children }: TableHTMLAttributes<HTMLTableElement>) => (
   <div className="my-6 overflow-x-auto rounded-xl border border-border">
-    <table className="w-full border-collapse text-left text-sm">{children}</table>
+    <table className="w-full border-collapse text-left text-[0.8125rem] sm:text-sm max-sm:[&_:is(td,th)]:px-3">
+      {children}
+    </table>
   </div>
 );
 

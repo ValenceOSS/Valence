@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Button } from "@ValenceUI/Button";
-import { PageHero } from "@ValenceUI/PageHero";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { DocsHero } from "@ValenceDocs/components/DocsHero/DocsHero";
 
 /**
  * What an address that is not a page shows: the opening card saying where it landed, and the way
@@ -10,14 +10,13 @@ const DocsNotFound = () => {
   const navigate = useNavigate();
 
   return (
-    <PageHero
+    <DocsHero
       eyebrow="Not found"
-      lead="That page is not here"
+      title="That page is not here"
       description="It may have moved, or the address may be mistyped. Search for it above, or start from the beginning."
       actions={
         <Button
-          variant="confirm"
-          size="lg"
+          variant="primary"
           onClick={() => {
             void navigate({ to: "/" });
           }}

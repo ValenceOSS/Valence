@@ -1,7 +1,7 @@
 import { motion, useReducedMotionConfig } from "motion/react";
-import { groupVariants } from "@ValenceUI/animations/reveal";
-import { RevealItem } from "@ValenceUI/RevealItem";
-import { cn } from "@ValenceUI/cn";
+import { groupVariants } from "@ValenceLabs/core/animations/groupVariants";
+import { revealItemVariants } from "@ValenceLabs/core/animations/revealItemVariants";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import { useActiveHeading } from "@ValenceDocs/components/DocPageView/components/OnThisPage/useActiveHeading";
 import type { PageHeading } from "@ValenceDocs/components/DocPageView/components/DocContent/readHeadings";
 
@@ -33,7 +33,12 @@ const OnThisPage = ({ headings }: OnThisPageProps) => {
         className="flex flex-col gap-1 border-l border-border/50"
       >
         {headings.map((heading, index) => (
-          <RevealItem key={heading.id} index={index} className="relative list-none">
+          <motion.li
+            key={heading.id}
+            custom={index}
+            variants={revealItemVariants(prefersReducedMotion)}
+            className="relative list-none"
+          >
             <a
               href={`#${heading.id}`}
               aria-current={heading.id === active ? "location" : undefined}
@@ -58,7 +63,7 @@ const OnThisPage = ({ headings }: OnThisPageProps) => {
                 className="absolute inset-y-0 -left-px w-0.5 rounded-full bg-accent"
               />
             ) : null}
-          </RevealItem>
+          </motion.li>
         ))}
       </motion.ul>
     </nav>

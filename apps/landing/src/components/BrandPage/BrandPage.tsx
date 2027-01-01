@@ -3,24 +3,24 @@ import {
   CircleX as CircleXIcon,
   Download as DownloadIcon,
 } from "@keyline-icons/react/fill";
-import { buttonStyles } from "@ValenceUI/Button/buttonStyles";
-import { Icon } from "@ValenceUI/Icon";
-import { Link } from "@ValenceUI/Link";
+import { buttonStyles } from "@ValenceLabs/core/components/Button/buttonStyles";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Link } from "@ValenceLabs/core/components/Link/Link";
 import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
-import { cn } from "@ValenceUI/cn";
-import { Logo } from "@ValenceUI/Logo";
-import { StackingMark } from "@ValenceUI/StackingMark";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
+import { StackingMark } from "@ValenceLabs/core/components/StackingMark/StackingMark";
 import { BrandSection } from "@ValenceLanding/components/BrandPage/components/BrandSection/BrandSection";
 import { Lockup } from "@ValenceLanding/components/BrandPage/components/Lockup/Lockup";
 import { MarkLayers } from "@ValenceLanding/components/BrandPage/components/MarkLayers/MarkLayers";
 import { Wallpapers } from "@ValenceLanding/components/BrandPage/components/Wallpapers/Wallpapers";
 import { BRAND_COLOURS } from "@ValenceLanding/tokens/BRAND_COLOURS";
 
-const SAVE = cn(buttonStyles({ variant: "confirm", size: "lg" }), "gap-2 no-underline");
+const SAVE = cn(buttonStyles({ variant: "primary" }), "no-underline");
 
-const TILE = "rounded-xl bg-[var(--brand-tile)]";
+const TILE = "rounded-panel bg-[var(--brand-tile)]";
 
-const TRAY = "grid gap-4";
+const TRAY = "grid gap-3 sm:gap-4";
 
 const { blue, ink, black, paper, white } = BRAND_COLOURS;
 
@@ -28,17 +28,17 @@ const LAYERS = [
   {
     lit: "top",
     name: "The request system",
-    text: "The top layer is Valence’s request system: ask for a film, a show or an album, and it arrives at the top of the stack.",
+    text: "The top layer. Ask for a film, a show or an album, and Valence finds it for you.",
   },
   {
     lit: "middle",
     name: "Your media",
-    text: "The middle layer is your media: films, shows, music and books, fetched and ready to play. Its V points down, towards home.",
+    text: "The middle layer. Your films, shows, music and books, ready to play.",
   },
   {
     lit: "base",
     name: "Your own hardware",
-    text: "The base is the hardware it all runs on, in your own home: the heaviest shape, flat underneath, with everything else resting on it.",
+    text: "The bottom layer. The server everything else runs on.",
   },
 ] as const;
 
@@ -96,7 +96,7 @@ const ICONS = [
   { ground: ink.hex, mark: paper.hex, name: "Ink" },
 ] as const;
 
-const SAVE_QUIET = cn(buttonStyles({ variant: "secondary", size: "lg" }), "gap-2 no-underline");
+const SAVE_QUIET = cn(buttonStyles({ variant: "secondary" }), "no-underline");
 
 const DO = [
   "Use the mark in one colour: white, ink, blue or black",
@@ -123,25 +123,25 @@ const TYPEFACES = [
     note: "The name beside the mark, at weight 800 with the letters drawn 4.5% closer. Never used for anything else.",
   },
   {
+    name: "Outfit",
+    role: "This site and signing in",
+    sample: "Stream everything you own",
+    face: "font-sans font-semibold tracking-[-0.03em]",
+    note: "Headlines and text on this site and Valence Labs, and on the web and desktop screens where you sign in or choose a profile.",
+  },
+  {
     name: "Satoshi",
-    role: "Headlines, interface and body",
+    role: "Interface and text",
     sample: "Your films and shows",
-    face: "font-sans font-[800] tracking-[-0.015em]",
-    note: "Extra bold for headlines, medium for buttons and labels, regular for paragraphs: in the apps, on phones and televisions, and on this site.",
+    face: "[font-family:Satoshi,sans-serif] font-[800] tracking-[-0.015em]",
+    note: "Buttons, labels and paragraphs inside the apps, on phones and televisions, and in the documentation.",
   },
   {
     name: "Clash Grotesk",
-    role: "Display",
+    role: "Headings",
     sample: "Every screen",
-    face: "font-display font-semibold tracking-[-0.02em]",
-    note: "Section headings and large display words, set semibold.",
-  },
-  {
-    name: "Instrument Serif Italic",
-    role: "Accent words",
-    sample: "every screen",
-    face: "font-accent italic",
-    note: "One word or short phrase in a heading, never a full line.",
+    face: "[font-family:'Clash_Grotesk',sans-serif] font-semibold tracking-[-0.02em]",
+    note: "Page headings in the web and desktop apps and the documentation, set semibold.",
   },
 ] as const;
 
@@ -163,7 +163,7 @@ const BrandPage = () => (
         <>
           <Link
             href="/brand/valence-brand-kit.zip"
-            downloadAs="Valence Brand Kit.zip"
+            download="Valence Brand Kit.zip"
             look="bare"
             className={SAVE}
           >
@@ -172,7 +172,7 @@ const BrandPage = () => (
           </Link>
           <Link
             href="/valence-logo.svg"
-            downloadAs="Valence Mark.svg"
+            download="Valence Mark.svg"
             look="bare"
             className={SAVE_QUIET}
           >
@@ -184,18 +184,18 @@ const BrandPage = () => (
 
     <BrandSection
       title="The mark"
-      text="A library that grows one layer at a time. Valence takes what you ask for, brings it home and keeps it, and the mark draws that journey as three layers settling into one stack. Every layer is cut with a V, so the stack reads as the letter and as a direction: things flow in, towards home. The corners are soft because this is software people run in their own homes."
+      text="Three stacked layers, each cut with a V for Valence. Each layer stands for a part of it."
     >
       <ul className={cn(TRAY, "md:grid-cols-3")}>
         {LAYERS.map((layer, at) => (
-          <li key={layer.lit} className={cn(TILE, "flex flex-col overflow-hidden")}>
-            <div className="flex aspect-[16/10] items-center justify-center text-text">
-              <MarkLayers lit={layer.lit} className="h-24" />
+          <li key={layer.lit} className={cn(TILE, "flex overflow-hidden md:flex-col")}>
+            <div className="flex w-28 shrink-0 items-center justify-center text-text sm:w-40 md:aspect-[16/10] md:w-auto">
+              <MarkLayers lit={layer.lit} className="h-14 sm:h-20 md:h-24" />
             </div>
-            <div className="flex flex-col gap-1.5 p-5">
-              <p className="font-mono text-xs text-text-muted">{`0${(at + 1).toString()}`}</p>
+            <div className="flex min-w-0 flex-col gap-1.5 py-5 pe-5 md:p-5">
+              <p className="font-mono text-xs text-muted">{`0${(at + 1).toString()}`}</p>
               <h3 className="text-lg font-semibold text-text">{layer.name}</h3>
-              <p className="text-sm leading-relaxed text-text-muted">{layer.text}</p>
+              <p className="text-sm leading-relaxed text-muted">{layer.text}</p>
             </div>
           </li>
         ))}
@@ -207,22 +207,24 @@ const BrandPage = () => (
       title="Logo"
       text="The mark beside the name in Plus Jakarta Sans ExtraBold, in one of four pairings. The mark is never taller than the V it stands beside."
     >
-      <ul className={cn(TRAY, "sm:grid-cols-2")}>
+      <ul className={cn(TRAY, "grid-cols-2")}>
         {LOCKUPS.map((lockup) => (
           <li key={lockup.name} className={cn(TILE, "flex flex-col overflow-hidden")}>
             <div
-              className="flex aspect-[16/9] items-center justify-center p-10"
+              className="flex aspect-[3/2] items-center justify-center sm:aspect-[16/9] sm:p-10"
               style={{ background: lockup.ground }}
             >
               <Lockup
                 markColour={lockup.mark}
                 wordColour={lockup.word}
-                className="text-5xl sm:text-6xl"
+                className="text-[min(6vw,1.75rem)] sm:text-[min(6vw,3.75rem)]"
               />
             </div>
-            <div className="flex flex-col gap-1 p-5">
-              <h3 className="text-base font-semibold text-text">{lockup.name}</h3>
-              <p className="text-sm text-text-muted">{lockup.use}</p>
+            <div className="flex flex-col gap-1 p-3.5 sm:p-5">
+              <h3 className="text-pretty text-sm leading-snug sm:text-base font-semibold text-text">
+                {lockup.name}
+              </h3>
+              <p className="text-[0.8125rem] leading-snug text-muted sm:text-sm">{lockup.use}</p>
             </div>
           </li>
         ))}
@@ -232,7 +234,7 @@ const BrandPage = () => (
         {RULES.map((rule) => (
           <li key={rule.name} className="flex flex-col gap-2 border-t border-border/50 pt-4">
             <h3 className="text-base font-semibold text-text">{rule.name}</h3>
-            <p className="text-sm leading-relaxed text-text-muted">{rule.rule}</p>
+            <p className="text-sm leading-relaxed text-muted">{rule.rule}</p>
           </li>
         ))}
       </ul>
@@ -251,14 +253,17 @@ const BrandPage = () => (
             isLooping
             isCurrentColour
             label="The Valence mark, stacking"
-            className="h-28"
+            className="h-24 sm:h-28"
           />
         </li>
         <li
-          className={cn(TILE, "flex aspect-[16/9] items-center justify-center")}
+          className={cn(
+            TILE,
+            "flex aspect-[16/9] items-center justify-center shadow-[inset_0_0_0_1px_var(--color-line)]",
+          )}
           style={{ background: black.hex, color: blue.hex }}
         >
-          <span className="flex items-baseline gap-[0.24em] text-6xl font-wordmark font-[800] leading-none tracking-[-0.045em]">
+          <span className="flex items-baseline gap-[0.24em] text-[min(13vw,3.75rem)] font-wordmark sm:text-[min(6vw,3.75rem)] font-[800] leading-none tracking-[-0.045em]">
             <StackingMark isLooping isCurrentColour className="h-[1cap]" />
             <span style={{ color: white.hex }}>Valence</span>
           </span>
@@ -271,16 +276,22 @@ const BrandPage = () => (
       title="App icon"
       text="The mark alone, centred on a rounded square, in five colourways. Blue is the default; black with a blue mark is for dark home screens."
     >
-      <ul className={cn(TRAY, "grid-cols-2 sm:grid-cols-5")}>
+      <ul className={cn(TRAY, "grid-cols-5")}>
         {ICONS.map((icon) => (
-          <li key={icon.name} className={cn(TILE, "flex flex-col items-center gap-4 p-6")}>
+          <li
+            key={icon.name}
+            className={cn(
+              TILE,
+              "flex flex-col items-center gap-2.5 max-sm:bg-transparent sm:gap-4 sm:p-4 lg:p-6",
+            )}
+          >
             <span
-              className="grid aspect-square w-full max-w-28 place-items-center rounded-[23%] shadow-[var(--shadow-lifted)]"
+              className="grid aspect-square w-full max-w-28 place-items-center rounded-[23%] [box-shadow:var(--shadow-raise)] supports-[corner-shape:squircle]:rounded-[32%] supports-[corner-shape:squircle]:[corner-shape:squircle]"
               style={{ background: icon.ground, color: icon.mark }}
             >
               <Logo isCurrentColour className="w-[46%]" />
             </span>
-            <h3 className="text-sm font-semibold text-text">{icon.name}</h3>
+            <h3 className="text-xs font-semibold text-text sm:text-sm">{icon.name}</h3>
           </li>
         ))}
       </ul>
@@ -300,15 +311,15 @@ const BrandPage = () => (
     >
       <div className={cn(TRAY, "md:grid-cols-2")}>
         {[
-          { heading: "Do", items: DO, mark: CircleCheckIcon, tone: "success" as const },
-          { heading: "Don’t", items: DO_NOT, mark: CircleXIcon, tone: "danger" as const },
+          { heading: "Do", items: DO, mark: CircleCheckIcon, ink: "text-success-mark" },
+          { heading: "Don’t", items: DO_NOT, mark: CircleXIcon, ink: "text-error" },
         ].map((list) => (
           <div key={list.heading} className={cn(TILE, "flex flex-col gap-4 p-6 sm:p-7")}>
             <h3 className="text-lg font-semibold text-text">{list.heading}</h3>
             <ul className="flex flex-col gap-3">
               {list.items.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-text-muted">
-                  <Icon of={list.mark} size={18} tone={list.tone} className="mt-px shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-muted">
+                  <Icon of={list.mark} size={18} className={cn("mt-px shrink-0", list.ink)} />
                   {item}
                 </li>
               ))}
@@ -327,14 +338,19 @@ const BrandPage = () => (
         {TYPEFACES.map((typeface) => (
           <li
             key={typeface.name}
-            className="grid gap-4 border-t border-border/50 py-6 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-center"
+            className="grid gap-3 border-t border-border/50 py-6 md:gap-4 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-center"
           >
             <div className="flex flex-col gap-1">
               <h3 className="text-base font-semibold text-text">{typeface.name}</h3>
               <p className="text-sm font-medium text-text">{typeface.role}</p>
-              <p className="text-sm text-text-muted">{typeface.note}</p>
+              <p className="text-sm text-muted">{typeface.note}</p>
             </div>
-            <p className={cn("truncate text-3xl text-text sm:text-4xl", typeface.face)}>
+            <p
+              className={cn(
+                "truncate text-[min(7.4vw,1.875rem)] text-text max-md:order-first sm:text-4xl",
+                typeface.face,
+              )}
+            >
               {typeface.sample}
             </p>
           </li>
@@ -346,11 +362,11 @@ const BrandPage = () => (
       title="Colour"
       text="Blue leads and the neutrals carry it. Orange marks a development server, so one can never be mistaken for the real thing, and it never appears in the brand."
     >
-      <ul className="grid grid-cols-2 gap-4 md:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
         {COLOURS.map((colour) => (
           <li key={colour.name} className={"group flex flex-col gap-3"}>
             <div
-              className="flex aspect-[4/3] items-center justify-center rounded-xl shadow-[inset_0_0_0_1px_var(--surface-line)]"
+              className="flex aspect-[2/1] items-center sm:aspect-[4/3] justify-center rounded-panel shadow-[inset_0_0_0_1px_var(--color-line)]"
               style={{ background: colour.hex, color: colour.mark }}
             >
               <Logo
@@ -360,8 +376,8 @@ const BrandPage = () => (
             </div>
             <div className="flex flex-col gap-1">
               <h3 className="text-sm font-semibold text-text">{colour.name}</h3>
-              <p className="font-mono text-xs text-text-muted">{colour.hex}</p>
-              <p className="text-xs text-text-muted">{colour.use}</p>
+              <p className="font-mono text-xs text-muted">{colour.hex}</p>
+              <p className="text-xs text-muted">{colour.use}</p>
             </div>
           </li>
         ))}

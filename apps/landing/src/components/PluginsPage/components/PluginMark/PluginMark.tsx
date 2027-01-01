@@ -9,7 +9,7 @@ import {
   IconBrandTidal,
   IconBrandYoutubeFilled,
 } from "@tabler/icons-react";
-import { cn } from "@ValenceUI/cn";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import type { PluginMarkProps } from "@ValenceLanding/components/PluginsPage/components/PluginMark/PluginMark.types";
 
 const BRANDS = [
@@ -25,8 +25,8 @@ const BRANDS = [
 ] as const;
 
 const TILE_SIZES = {
-  md: "size-11 rounded-xl text-base",
-  lg: "size-14 rounded-2xl text-xl",
+  md: "size-11 rounded-tile text-base",
+  lg: "size-12 rounded-tile text-lg sm:size-14 sm:text-xl",
 } as const;
 
 const GLYPH_SIZES = { md: 22, lg: 28 } as const;
@@ -47,7 +47,7 @@ const PluginMark = ({ plugin, size = "md" }: PluginMarkProps) => {
     hosts.some((host) => host === site || host.endsWith(`.${site}`)),
   );
   const tile = cn(
-    "flex shrink-0 items-center justify-center overflow-hidden bg-[var(--surface-hover)] text-text",
+    "flex shrink-0 items-center justify-center overflow-hidden bg-wash text-text",
     TILE_SIZES[size],
   );
 

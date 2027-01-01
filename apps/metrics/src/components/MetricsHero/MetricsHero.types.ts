@@ -1,9 +1,6 @@
-import type { ReactNode } from "react";
-
 type MetricsHeroProps = {
-  title: string;
-  description: ReactNode;
-  actions?: ReactNode;
+  place: string;
+  onLeave: (to: string) => void;
 };
 
 export type { MetricsHeroProps };

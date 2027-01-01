@@ -1,7 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
-import type { InSiteLinkProps } from "@ValenceUI/SiteFooter.types";
+import type { InSiteLinkProps } from "@ValenceLabs/screens/site/SiteFooter.types";
 
 /**
  * Links the shared bar and footer to one of the statistics site's own pages without reloading it.

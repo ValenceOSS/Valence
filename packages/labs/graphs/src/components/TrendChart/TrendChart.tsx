@@ -12,9 +12,9 @@ import { cn } from "@ValenceLabs/core/functions/cn";
 import { chartStyles } from "@ValenceLabs/graphs/components/Chart/chartStyles";
 import { chartAxisStyles } from "@ValenceLabs/graphs/components/Chart/chartAxisStyles";
 
-const EDGE = { top: 8, right: 60, bottom: 4, left: 0 };
+const EDGE = { top: 8, right: 60, bottom: 8, left: 0 };
 
-/** How several readings moved over the same stretch of time: one main line with the strongest fill and others laid over it each in its own colour, on dashed rows with their values down the end, and a tip telling every reading at the point under the pointer. */
+/** How several readings moved over the same stretch of time: one main line with the strongest fill and others laid over it each in its own colour, on dashed rows with their values down the end, and a tip telling every reading at the point under the pointer. It stands as tall as it is told, or fills what holds it. */
 const TrendChart = ({
   label,
   values,
@@ -24,7 +24,7 @@ const TrendChart = ({
   gridLines,
   tickOf = (v) => String(v),
   tipOf,
-  height = 360,
+  height: asked = 360,
   empty = "Nothing measured yet.",
   className,
 }: TrendChartProps) => {
@@ -38,9 +38,14 @@ const TrendChart = ({
     ...lines.map((line) => ({ ...line, main: false })),
   ];
   return (
-    <figure ref={box} className={cn(chartStyles(), className)} style={{ height, margin: 0 }}>
-      <ParentSize>
-        {({ width }) => {
+    <figure
+      ref={box}
+      className={cn(chartStyles(), asked === "fill" && "min-h-0 flex-1", className)}
+      style={asked === "fill" ? { margin: 0 } : { height: asked, margin: 0 }}
+    >
+      <ParentSize className={cn(asked === "fill" && "absolute inset-0")}>
+        {({ width, height: room }) => {
+          const height = asked === "fill" ? room : asked;
           const inner = Math.max(0, width - EDGE.left - EDGE.right);
           const tall = Math.max(0, height - EDGE.top - EDGE.bottom);
           const across = scaleLinear({

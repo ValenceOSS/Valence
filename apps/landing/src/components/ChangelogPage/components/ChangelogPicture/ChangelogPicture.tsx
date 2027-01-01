@@ -16,7 +16,7 @@ const ChangelogPicture = ({ picture, isEager = false }: ChangelogPictureProps) =
   }
 
   return (
-    <figure className="overflow-hidden rounded-xl bg-surface-raised">
+    <figure className="overflow-hidden rounded-panel bg-raised">
       <img
         src={picture.src}
         alt={picture.alt}

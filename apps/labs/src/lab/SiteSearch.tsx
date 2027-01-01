@@ -76,9 +76,10 @@ const SiteSearch = ({ groups, onTheme, onDir }: SiteSearchProps) => {
         icon={Search}
         shortcut={["mod", "K"]}
         className="site-search"
+        aria-label="Search"
         onClick={() => setOpen(true)}
       >
-        Search
+        <span className="site-search-word">Search</span>
       </Button>
       <CommandPalette
         label="Search the lab"

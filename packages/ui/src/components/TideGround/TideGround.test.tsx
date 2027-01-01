@@ -9,7 +9,7 @@ const look = vi.hoisted((): { theme: "light" | "dark"; isStill: boolean } => ({
   isStill: false,
 }));
 
-vi.mock("@ValenceUI/SiteNav/useSiteTheme", () => ({ useSiteTheme: () => look.theme }));
+vi.mock("@ValenceUI/TideGround/useSiteTheme", () => ({ useSiteTheme: () => look.theme }));
 
 vi.mock("motion/react", () => ({ useReducedMotionConfig: () => look.isStill }));
 

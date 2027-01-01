@@ -1,10 +1,10 @@
 import { createElement } from "react";
-import { cn } from "@ValenceUI/cn";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import type { DocHeadingProps } from "@ValenceDocs/components/DocHeading/DocHeading.types";
 
 const LEVEL_CLASSES = {
-  2: "mt-14 border-b border-border/50 pb-3 text-2xl font-semibold leading-tight tracking-[-0.02em]",
-  3: "mt-10 text-xl font-semibold leading-snug tracking-[-0.01em]",
+  2: "mt-11 sm:mt-14 border-b border-border/50 pb-3 text-2xl font-semibold leading-tight tracking-[-0.02em]",
+  3: "mt-8 sm:mt-10 text-xl font-semibold leading-snug tracking-[-0.01em]",
   4: "mt-8 text-base font-semibold",
 } as const;
 
@@ -18,7 +18,7 @@ const LEVEL_CLASSES = {
 const DocHeading = ({ level, id, children }: DocHeadingProps) => {
   return createElement(
     `h${level.toString()}`,
-    { id, className: cn("group scroll-mt-24 text-text", LEVEL_CLASSES[level]) },
+    { id, className: cn("group scroll-mt-32 text-text lg:scroll-mt-24", LEVEL_CLASSES[level]) },
     children,
     id === undefined ? null : (
       <a

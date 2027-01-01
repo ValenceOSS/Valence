@@ -6,7 +6,6 @@ const SITE_PLUGINS = new Set([
   "valence-changelog-content",
   "valence-github-stars-content",
   "valence-plugin-catalogue-content",
-  "valence-ui-catalogue-content",
 ]);
 
 const site = await loadConfigFromFile(

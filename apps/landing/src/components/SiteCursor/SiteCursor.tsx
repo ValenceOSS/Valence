@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useMotionValue, useReducedMotionConfig } from "motion/react";
 import { Cursor as CursorIcon, CursorClick as CursorClickIcon } from "@keyline-icons/react/fill";
-import { Icon } from "@ValenceUI/Icon";
-import { cn } from "@ValenceUI/cn";
-import { hasFinePointer } from "@ValenceUI/hasFinePointer";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { hasFinePointer } from "@ValenceLabs/core/functions/hasFinePointer";
 import { POINTER_LOOK } from "@ValenceLanding/components/SiteCursor/POINTER_LOOK";
 
 const HIDES_THE_SYSTEM_POINTER = "valence-cursor-none";

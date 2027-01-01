@@ -1,12 +1,12 @@
 import { motion, useReducedMotionConfig } from "motion/react";
-import { cn } from "@ValenceUI/cn";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { ON_LIGHT } from "@ValenceLanding/tokens/ON_LIGHT";
 import type { DownloadCardProps } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/components/DownloadCard/DownloadCard.types";
 
 const TONES = {
   back: "bg-[var(--home-back)]",
   grey: "bg-[var(--home-features)]",
-  light:
-    "bg-[var(--home-light)] text-[var(--home-ink)] [--color-border:color-mix(in_oklab,var(--home-ink)_16%,transparent)] [--color-text-muted:color-mix(in_oklab,var(--home-ink)_62%,transparent)] [--color-text:var(--home-ink)] [--surface-active:color-mix(in_oklab,var(--home-ink)_14%,transparent)] [--surface-hover:color-mix(in_oklab,var(--home-ink)_7%,transparent)] [--surface-line:color-mix(in_oklab,var(--home-ink)_16%,transparent)]",
+  light: cn(ON_LIGHT, "bg-[var(--home-light)]"),
 } as const;
 
 /**
@@ -41,10 +41,10 @@ const DownloadCard = ({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-2">
             <h2 className="flex items-center gap-3 text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-4xl">
-              <span className="flex shrink-0 text-text-muted">{mark}</span>
+              <span className="flex shrink-0 text-muted">{mark}</span>
               {title}
             </h2>
-            <p className="max-w-2xl text-pretty text-[0.9375rem] text-text-muted">{description}</p>
+            <p className="max-w-2xl text-pretty text-[0.9375rem] text-muted">{description}</p>
           </div>
           {aside}
         </div>

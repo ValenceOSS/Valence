@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search as SearchIcon } from "@keyline-icons/react/fill";
-import { Button } from "@ValenceUI/Button";
-import { CommandPalette } from "@ValenceUI/CommandPalette";
-import { Icon } from "@ValenceUI/Icon";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { CommandPalette } from "@ValenceLabs/core/components/CommandPalette/CommandPalette";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
 import { groupResults } from "@ValenceDocs/components/DocsSearch/groupResults";
 import { searchDocs } from "@ValenceDocs/content/searchDocs";
 import { toSearchText } from "@ValenceDocs/content/toSearchText";
@@ -21,7 +21,8 @@ type DocsSearchProps = {
  * Opens from the button, from Ctrl or Command with K, and from the slash key where nothing is being
  * typed into. With nothing typed it lists every page as the sidebar does; typing searches the text of
  * every page, which is read the first time the palette opens, because most visitors never search and
- * the text of every page is the largest thing on the site.
+ * the text of every page is the largest thing on the site. What was typed is cleared on opening rather
+ * than on closing, so the results hold still while the palette fades away.
  *
  * @param pages - Every page.
  * @param sources - How to read each page's source, keyed by its file path.
@@ -32,9 +33,13 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
   const [query, setQuery] = useState("");
   const [entries, setEntries] = useState<readonly SearchEntry[] | null>(null);
 
+  const open = useCallback(() => {
+    setQuery("");
+    setIsOpen(true);
+  }, []);
+
   const close = useCallback(() => {
     setIsOpen(false);
-    setQuery("");
   }, []);
 
   useEffect(() => {
@@ -46,10 +51,15 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
 
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setIsOpen((wasOpen) => !wasOpen);
+
+        if (isOpen) {
+          close();
+        } else {
+          open();
+        }
       } else if (event.key === "/" && !isTyping) {
         event.preventDefault();
-        setIsOpen(true);
+        open();
       }
     };
 
@@ -58,7 +68,7 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
     return () => {
       window.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [close, isOpen, open]);
 
   useEffect(() => {
     if (!isOpen || entries !== null) {
@@ -112,21 +122,18 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
     <>
       <Button
         variant="subtle"
-        size="lg"
-        label="Search the docs"
-        className="min-w-0 gap-2.5 text-[0.9375rem] font-medium"
-        onClick={() => {
-          setIsOpen(true);
-        }}
+        aria-label="Search the docs"
+        className="min-w-0 gap-2.5 text-[0.9375rem]"
+        onClick={open}
       >
         <span className="flex min-w-0 items-center gap-2">
           <Icon of={SearchIcon} size={16} />
-          <span className="hidden truncate sm:inline">Search the docs</span>
+          <span className="hidden truncate md:inline">Search the docs</span>
         </span>
 
         <span
           aria-hidden
-          className="hidden rounded-md bg-[var(--surface-hover)] px-1.5 py-0.5 font-mono text-[0.6875rem] text-text-muted sm:inline"
+          className="hidden rounded-md bg-wash px-1.5 py-0.5 font-mono text-[0.6875rem] text-muted md:inline lg:hidden xl:inline"
         >
           Ctrl K
         </span>
@@ -134,8 +141,13 @@ const DocsSearch = ({ pages, sources }: DocsSearchProps) => {
 
       <CommandPalette
         label="Search the documentation"
-        isOpen={isOpen}
-        onClose={close}
+        open={isOpen}
+        instant={false}
+        onOpenChange={(next) => {
+          if (!next) {
+            close();
+          }
+        }}
         query={query}
         onQueryChange={setQuery}
         groups={groups}

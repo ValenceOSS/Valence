@@ -1,5 +1,5 @@
-import { cn } from "@ValenceUI/cn";
-import { Logo } from "@ValenceUI/Logo";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { Logo } from "@ValenceLabs/core/components/Logo/Logo";
 import type { LockupProps } from "@ValenceLanding/components/BrandPage/components/Lockup/Lockup.types";
 
 /**

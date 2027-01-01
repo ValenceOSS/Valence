@@ -5,7 +5,6 @@ const LANDING_PATHS: readonly string[] = [
   "/plugins",
   "/brand",
   "/changelog",
-  "/ui",
   "/privacy",
   "/terms",
 ];

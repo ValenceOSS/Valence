@@ -1,6 +1,6 @@
-import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { DITHER_STOPS } from "@ValenceLabs/core/components/DitherGradient/DITHER_STOPS";
 import { SYSTEM_HUES } from "@ValenceLanding/components/HomePage/components/HomeDownloads/SYSTEM_HUES";
-import { NAV_HUES } from "@ValenceUI/SiteNav/NAV_HUES";
+import { NAV_HUES } from "@ValenceLabs/screens/site/NAV_HUES";
 import type { HomeFeature } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HomeFeature";
 
 const HOME_FEATURES: readonly HomeFeature[] = [

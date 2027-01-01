@@ -1,6 +1,10 @@
 @import "@valence/ui/src/styles/valence.css";
+@import "@valence/labs-core/src/styles/app.css";
 @import "@valence/ui/src/styles/showcase.css";
-@import "@valence/ui/src/styles/site.css";
+@import "@valence/labs-screens/src/site/site.css";
+
+@source "../../../../packages/labs/core/src";
+@source "../../../../packages/labs/screens/src/site";
 
 :root {
   --color-docs-text-accent: var(--color-accent);

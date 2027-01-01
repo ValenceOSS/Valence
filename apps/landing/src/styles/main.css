@@ -1,7 +1,10 @@
-@import "@valence/ui/src/styles/valence.css";
-@import "@valence/ui/src/styles/showcase.css";
-@import "@valence/ui/src/styles/site.css";
+@import "tailwindcss";
+@import "@valence/labs-core/src/styles/app.css";
+@import "@valence/labs-core/src/styles/roles.css";
+@import "@valence/labs-screens/src/site/site.css";
 @source "../../../../packages/screens/src";
+@source "../../../../packages/labs/core/src";
+@source "../../../../packages/labs/screens/src/site";
 
 @font-face {
   font-family: "Outfit";
@@ -11,10 +14,56 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 84%;
+  descent-override: 16%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("../fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 100%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("../fonts/ClashGrotesk-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Valence Caveat";
+  src: url("../fonts/Caveat.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-body: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-wordmark:
+    "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight-medium: 450;
+  --font-weight-semibold: 520;
+  --font-weight-bold: 620;
+  --font-weight-extrabold: 720;
+  --color-accent: light-dark(#315ef1, #396bff);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --color-phone-edge: #0b0b0d;
   --color-phone-glass: #16233f;
   --color-phone-floor: #0a0d16;
@@ -31,9 +80,46 @@
   border-color: transparent;
 }
 
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  p,
+  figcaption,
+  blockquote,
+  li > p {
+    letter-spacing: 0.005em;
+  }
+
+  :focus,
+  :focus-visible {
+    outline: none;
+  }
+}
+
+html {
+  background-color: var(--color-surface);
+}
+
 :root {
+  --radius-scale: 1.6;
   --site-nav: 6.5rem;
   --page-hero-top: 2.5rem;
+  --window-close-rim: #ffb4ac;
+  --window-close: #f6493d;
+  --window-close-glow: #ef6d63;
+  --window-minimise-rim: #fff07a;
+  --window-minimise: #fcb400;
+  --window-minimise-glow: #ffcd33;
+  --window-zoom-rim: #9df47e;
+  --window-zoom: #00bd00;
+  --window-zoom-glow: #52c83f;
+  --window-glass: #17171b;
+  --tv-bezel: #08080a;
+  --tv-rim: linear-gradient(180deg, #7d7f86, #34353a 30%, #26272b);
+  --tv-neck: linear-gradient(180deg, #101013, #2e2f34);
   --page-hero-top-wide: 3rem;
 }
 
@@ -85,6 +171,9 @@
 }
 
 body {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  -webkit-tap-highlight-color: transparent;
   user-select: text;
   -webkit-user-select: text;
 }
@@ -178,67 +267,6 @@ body {
 
 h3 {
   font-family: var(--font-display);
-}
-
-html,
-body {
-  overflow-x: clip;
-}
-
-:root[data-theme="dark"] {
-  --card-face: #1a1a1a;
-  --card-face-line: #272727;
-  --card-title: #ebebeb;
-  --frame-back: #1a1a1a;
-  --frame-panel: #1a1a1a;
-  --frame-card: #090909;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --card-face: #1a1a1a;
-    --card-face-line: #272727;
-    --card-title: #ebebeb;
-    --frame-back: #1a1a1a;
-    --frame-panel: #1a1a1a;
-    --frame-card: #090909;
-  }
-}
-
-h3 {
-  font-family: var(--font-display);
-}
-
-:root[data-theme="dark"] header {
-  --color-surface-raised: #121212;
-  --color-border: #272727;
-  --color-text-muted: #a3a3a3;
-  --surface-hover: color-mix(in oklab, white 8%, transparent);
-  --surface-active: color-mix(in oklab, white 14%, transparent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) header {
-    --color-surface-raised: #121212;
-    --color-border: #272727;
-    --color-text-muted: #a3a3a3;
-    --surface-hover: color-mix(in oklab, white 8%, transparent);
-    --surface-active: color-mix(in oklab, white 14%, transparent);
-  }
-}
-
-:root {
-  --home-back: var(--color-surface);
-  --home-card: var(--color-surface-raised);
-  --home-light: #d7d7d9;
-  --home-ink: #090909;
-  --home-features: #1e1e20;
-  --home-paper: #f2f2f4;
-}
-
-html,
-body {
-  overflow-x: clip;
 }
 
 @keyframes stack-drift {

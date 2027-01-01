@@ -1,4 +1,4 @@
-import { cn } from "@ValenceUI/cn";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import type { PhoneShotProps } from "@ValenceLanding/components/HomePage/components/PhoneShot/PhoneShot.types";
 
 const FRAME = "/devices/iphone-silver.png";
@@ -35,7 +35,7 @@ const PhoneShot = ({ isShown, screen, isFramed = true, className }: PhoneShotPro
           src={screen}
           alt=""
           draggable={false}
-          className="absolute start-[5.357%] top-[2.293%] h-[95.414%] w-[89.732%] rounded-[11%/5.2%] object-cover select-none"
+          className="absolute start-[4.911%] top-[2.074%] h-[95.852%] w-[90.625%] rounded-[11%/5.2%] object-cover select-none"
         />
         <img
           src={FRAME}
@@ -47,17 +47,14 @@ const PhoneShot = ({ isShown, screen, isFramed = true, className }: PhoneShotPro
         />
       </>
     ) : (
-      <div className={cn("absolute inset-0", SHADOW)}>
-        <img
-          src={screen}
-          alt=""
-          width={1034}
-          height={2181}
-          draggable={false}
-          className="pointer-events-none absolute inset-0 size-full select-none [clip-path:inset(0.6%_round_18%/8.6%)]"
-        />
-        <div className="pointer-events-none absolute inset-[0.6%] rounded-[18%/8.6%] border border-[color-mix(in_oklab,var(--color-on-scrim)_6%,transparent)]" />
-      </div>
+      <img
+        src={screen}
+        alt=""
+        width={1034}
+        height={2181}
+        draggable={false}
+        className={cn("pointer-events-none absolute inset-0 size-full select-none", SHADOW)}
+      />
     )}
   </div>
 );

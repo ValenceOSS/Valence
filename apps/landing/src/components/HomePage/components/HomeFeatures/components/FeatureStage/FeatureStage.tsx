@@ -1,5 +1,5 @@
-import { DitherGradient } from "@ValenceUI/DitherGradient";
-import { cn } from "@ValenceUI/cn";
+import { DitherGradient } from "@ValenceLabs/core/components/DitherGradient/DitherGradient";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import { DesktopShot } from "@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot";
 import { FeatureStill } from "@ValenceLanding/components/HomePage/components/HomeFeatures/components/FeatureStage/components/FeatureStill/FeatureStill";
 import { HOME_FEATURES } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HOME_FEATURES";
@@ -20,7 +20,7 @@ const FeatureStage = ({ shown, isAlone = false }: FeatureStageProps) => {
   const features = HOME_FEATURES.filter((feature) => !isAlone || feature.id === shown.id);
 
   return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-border">
+    <div className="relative aspect-[16/10] overflow-hidden rounded-panel border border-border">
       {features.map((feature) => (
         <DitherGradient
           key={feature.id}

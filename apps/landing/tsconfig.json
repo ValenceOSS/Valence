@@ -20,6 +20,12 @@
       "path": "../../packages/i18n"
     },
     {
+      "path": "../../packages/labs/core"
+    },
+    {
+      "path": "../../packages/labs/screens"
+    },
+    {
       "path": "../../packages/screens"
     },
     {

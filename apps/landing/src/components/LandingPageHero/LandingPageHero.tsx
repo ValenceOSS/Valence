@@ -1,8 +1,11 @@
 import { motion, useReducedMotionConfig } from "motion/react";
-import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/animations/reveal";
-import { cn } from "@ValenceUI/cn";
-import { DitherGradient } from "@ValenceUI/DitherGradient";
-import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { DitherGradient } from "@ValenceLabs/core/components/DitherGradient/DitherGradient";
+import { DITHER_STOPS } from "@ValenceLabs/core/components/DitherGradient/DITHER_STOPS";
+import { ON_DARK } from "@ValenceLabs/screens/site/ON_DARK";
 import type { LandingPageHeroProps } from "@ValenceLanding/components/LandingPageHero/LandingPageHero.types";
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
@@ -37,8 +40,14 @@ const LandingPageHero = ({
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-[var(--home-card)] [--color-text:var(--color-on-scrim)]">
-      <DitherGradient isShown isFromTop stops={HERO_STOPS} className="absolute inset-0 -z-10" />
+    <section className={cn(ON_DARK, "relative isolate overflow-hidden bg-[var(--home-card)]")}>
+      <DitherGradient
+        isShown
+        isFromTop
+        isFrozen={prefersReducedMotion === true}
+        stops={HERO_STOPS}
+        className="absolute inset-0 -z-10"
+      />
 
       <motion.div
         variants={staggerVariants}
@@ -81,7 +90,7 @@ const LandingPageHero = ({
           {description === undefined ? null : (
             <motion.div
               {...arrives}
-              className="max-w-[38rem] text-pretty text-lg leading-relaxed text-text/75"
+              className="max-w-[38rem] text-balance text-lg sm:text-pretty leading-relaxed text-text/75"
             >
               {description}
             </motion.div>
