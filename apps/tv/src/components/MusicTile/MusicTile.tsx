@@ -2,6 +2,7 @@ import { memo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { MusicTileProps } from "@ValenceTv/components/MusicTile/MusicTile.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -69,12 +70,14 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   detail: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
   },
   middle: { textAlign: "center" },
 });

@@ -59,7 +59,7 @@ import { useIsOnTop } from "@ValenceMobile/hooks/useIsOnTop";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ABlur } from "@ValenceMobile/components/ABlur/ABlur";
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
-import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { UNDER_THE_STATUS_BAR } from "@ValenceMobile/components/Screen/UNDER_THE_STATUS_BAR";
 import { useTheSideStrip } from "@ValenceMobile/hooks/useTheSideStrip";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import { theVeilFor } from "@ValenceMobile/components/TheLibrary/theVeilFor";
@@ -67,7 +67,8 @@ import { usePluginThemeInStep } from "@ValenceMobile/plugins/usePluginThemeInSte
 import { librariesChosen } from "@ValenceClient/library/librariesChosen";
 import { libraryOptionsFor } from "@ValenceClient/library/libraryOptionsFor";
 import { linkingQueries } from "@ValenceClient/query/linkingQueries";
-import type { ReactNode } from "react";
+import { BlurTargetView } from "expo-blur";
+import type { ComponentRef, ReactNode } from "react";
 import type { ALight } from "@ValenceMobile/components/AMoodBackground/AMoodBackground.types";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
 import type { Library, MediaSummary } from "@ValenceContracts/schemas/Library";
@@ -279,6 +280,7 @@ const TheLibrary = ({
     });
   }, [side, along]);
   const turnedAt = useRef(0);
+  const beneath = useRef<ComponentRef<typeof View>>(null);
   const isAway = isBarAway && !isAside;
   const aside = useRef(isAside);
 
@@ -336,11 +338,11 @@ const TheLibrary = ({
   const isBrandBesideTheClock = clockTakes !== null;
   const barTop = isBrandBesideTheClock
     ? Math.min(
-        room.top + SCREEN_EDGE_DRAWN,
+        room.top + UNDER_THE_STATUS_BAR,
         CLOCK_LINE + BESIDE_THE_CLOCK_HIGH / 2 + UNDER_THE_CLOCK_ROW,
       )
-    : room.top + SCREEN_EDGE_DRAWN;
-  const lifted = room.top + SCREEN_EDGE_DRAWN - barTop;
+    : room.top + UNDER_THE_STATUS_BAR;
+  const lifted = room.top + UNDER_THE_STATUS_BAR - barTop;
   const strip = useTheSideStrip();
   const [arriving] = useState(() => new Animated.Value(0));
   const isOnTop = useIsOnTop();
@@ -454,8 +456,10 @@ const TheLibrary = ({
    */
   const lit = (drawn: ReactNode) => (
     <View style={styles.lit}>
-      <AMoodBackground palette={palette} ground={colours.surface} veil={theVeilFor(colours)} />
-      <ARRIVING.Provider value={arriving}>{drawn}</ARRIVING.Provider>
+      <BlurTargetView ref={beneath} style={styles.lit}>
+        <AMoodBackground palette={palette} ground={colours.surface} veil={theVeilFor(colours)} />
+        <ARRIVING.Provider value={arriving}>{drawn}</ARRIVING.Provider>
+      </BlurTargetView>
       {bar}
     </View>
   );
@@ -490,6 +494,7 @@ const TheLibrary = ({
         ]}
       >
         <ABlur
+          over={beneath}
           isDark={colours.surface === theColours.dark.surface}
           isOn={isPast}
           changesOver={250}

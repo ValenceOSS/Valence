@@ -9,6 +9,7 @@ import { PluginNotice } from "@ValenceTv/components/PluginSurface/components/Plu
 import { PluginRow } from "@ValenceTv/components/PluginSurface/components/PluginRow/PluginRow";
 import * as Keyline from "@keyline-icons/react-native/fill";
 import { glyphFor } from "@ValenceSDK/surface/glyphFor";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PluginBlockProps } from "@ValenceTv/components/PluginSurface/components/PluginBlock/PluginBlock.types";
 import { t } from "@ValenceI18n/t";
@@ -20,6 +21,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "600",
   },
   line: { backgroundColor: tokens.colours.line, height: 2 },
@@ -33,8 +35,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
-  text: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body },
+  text: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+  },
 });
 
 const INKS = {

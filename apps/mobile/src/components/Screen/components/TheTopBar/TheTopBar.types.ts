@@ -1,6 +1,8 @@
-import type { Animated } from "react-native";
+import type { ComponentRef, RefObject } from "react";
+import type { Animated, View } from "react-native";
 
 type TheTopBarProps = {
+  over: RefObject<ComponentRef<typeof View> | null>;
   title?: string | undefined;
   scrolled: Animated.Value;
   from: number;

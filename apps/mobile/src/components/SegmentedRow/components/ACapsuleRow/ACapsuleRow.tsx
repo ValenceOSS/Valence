@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
-import { Animated, LayoutAnimation, StyleSheet, View } from "react-native";
+import { useContext, useEffect, useState } from "react";
+import { Animated, LayoutAnimation, Platform, StyleSheet, View } from "react-native";
+import Reanimated, { LinearTransition } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
+import { SITS_ON_RAISED } from "@ValenceMobile/components/AFloatingCard/SITS_ON_RAISED";
 import { AGlass } from "@ValenceMobile/components/AGlass/AGlass";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
@@ -15,6 +17,8 @@ import type { ACapsuleRowProps } from "@ValenceMobile/components/SegmentedRow/co
 
 const LIGHT_TRACK = 0.6;
 
+const ON_RAISED = 0.1;
+
 const INSET = 4;
 
 const SHOWS_OVER = 260;
@@ -25,6 +29,8 @@ const SLIDES = {
   duration: 380,
   update: { type: LayoutAnimation.Types.spring, springDamping: 0.78 },
 };
+
+const SLIDES_ON_ANDROID = LinearTransition.springify(300).dampingRatio(1);
 
 type Place = { x: number; width: number };
 
@@ -37,7 +43,8 @@ const styles = StyleSheet.create({
     padding: INSET,
   },
   filling: { flexGrow: 1 },
-  highlight: { borderRadius: 999, bottom: INSET, position: "absolute", top: INSET },
+  highlight: { bottom: INSET, position: "absolute", top: INSET },
+  lit: { borderRadius: 999, flex: 1 },
   pill: {
     alignItems: "center",
     justifyContent: "center",
@@ -59,10 +66,12 @@ const styles = StyleSheet.create({
  * laid over the one picked, and as somebody picks another the system is asked to spring whatever
  * that changes into place — the highlight sliding and resizing, and the row making room for the
  * icon — so the whole of it moves on the native side in one animation, with nothing redrawn from
- * JavaScript frame by frame. Where somebody has asked for less motion it simply moves.
+ * JavaScript frame by frame. Android takes no such animation from the system, so there each piece
+ * glides to its new place by itself, without a bounce. Where somebody has asked for less motion it simply moves.
  *
  * In the light its track is tinted with the page's border colour: clear glass over a white card is
- * a track nobody can see.
+ * a track nobody can see. In the dark, on a phone with no glass, its track on a raised card is a
+ * faint one of the words' colour, since the plain one is the colour of the card.
  *
  * @param label - What is being chosen, for anyone who cannot see the row.
  * @param items - What there is to choose from.
@@ -87,7 +96,10 @@ const ACapsuleRow = ({
   const track =
     colours.surface === theColours.dark.surface ? null : withAlpha(colours.border, LIGHT_TRACK);
   const isStill = usePrefersStillness();
+  const slides = Platform.OS === "android" && !isStill ? { layout: SLIDES_ON_ANDROID } : {};
   const isGlass = hasLiquidGlass();
+  const isOnRaised = useContext(SITS_ON_RAISED);
+  const plain = isOnRaised ? withAlpha(colours.text, ON_RAISED) : colours.surfaceRaised;
   const [places, setPlaces] = useState<ReadonlyMap<string, Place>>(new Map());
   const at = value === null ? undefined : places.get(value);
   const [seen] = useState(() => new Animated.Value(isShown ? 1 : 0));
@@ -112,31 +124,29 @@ const ACapsuleRow = ({
       ) : (
         <Animated.View
           pointerEvents="none"
-          style={[
-            StyleSheet.absoluteFill,
-            { backgroundColor: track ?? colours.surfaceRaised, opacity: seen },
-          ]}
+          style={[StyleSheet.absoluteFill, { backgroundColor: track ?? plain, opacity: seen }]}
         />
       )}
 
       {at === undefined ? null : (
-        <Animated.View
+        <Reanimated.View
           pointerEvents="none"
-          style={[
-            styles.highlight,
-            { backgroundColor: colours.accent, left: at.x, opacity: seen, width: at.width },
-          ]}
-        />
+          {...slides}
+          style={[styles.highlight, { left: at.x, width: at.width }]}
+        >
+          <Animated.View style={[styles.lit, { backgroundColor: colours.accent, opacity: seen }]} />
+        </Reanimated.View>
       )}
 
       {items.map((item) => {
         const isChosen = item.id === value;
 
         return (
-          <Animated.View
+          <Reanimated.View
             key={item.id}
             collapsable={false}
-            style={[fills ? styles.filling : null, { opacity: seen }]}
+            {...slides}
+            style={fills ? styles.filling : null}
             onLayout={({ nativeEvent }) => {
               const { x, width } = nativeEvent.layout;
 
@@ -149,34 +159,36 @@ const ACapsuleRow = ({
               });
             }}
           >
-            <Button
-              tone="bare"
-              isChosen={isChosen}
-              isDisabled={isDisabled}
-              label={item.label}
-              onPress={() => {
-                if (!isChosen) {
-                  void Haptics.selectionAsync();
-                }
+            <Animated.View style={{ opacity: seen }}>
+              <Button
+                tone="bare"
+                isChosen={isChosen}
+                isDisabled={isDisabled}
+                label={item.label}
+                onPress={() => {
+                  if (!isChosen) {
+                    void Haptics.selectionAsync();
+                  }
 
-                if (!isStill && !isChosen) {
-                  LayoutAnimation.configureNext(SLIDES);
-                }
+                  if (!isStill && !isChosen) {
+                    LayoutAnimation.configureNext(SLIDES);
+                  }
 
-                onSelect(item.id);
-              }}
-            >
-              <View style={[styles.pill, fills && styles.spread]}>
-                {isChosen && item.icon !== undefined ? (
-                  <Icon of={item.icon} size={ICON} colour={colours.accentContrast} />
-                ) : null}
+                  onSelect(item.id);
+                }}
+              >
+                <View style={[styles.pill, fills && styles.spread]}>
+                  {isChosen && item.icon !== undefined ? (
+                    <Icon of={item.icon} size={ICON} colour={colours.accentContrast} />
+                  ) : null}
 
-                <Words tone={isChosen ? "onAccent" : "plain"} isStrong>
-                  {item.label}
-                </Words>
-              </View>
-            </Button>
-          </Animated.View>
+                  <Words tone={isChosen ? "onAccent" : "plain"} isStrong>
+                    {item.label}
+                  </Words>
+                </View>
+              </Button>
+            </Animated.View>
+          </Reanimated.View>
         );
       })}
     </View>

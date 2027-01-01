@@ -9,6 +9,8 @@ import { EdgeFade } from "@ValenceTv/components/EdgeFade/EdgeFade";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { PreviewBackdrop } from "@ValenceTv/components/PreviewBackdrop/PreviewBackdrop";
 import { TitleLockup } from "@ValenceTv/components/TitleLockup/TitleLockup";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { TitleSpreadProps } from "@ValenceTv/components/TitleSpread/TitleSpread.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
@@ -78,8 +80,10 @@ const TitleSpread = ({
 
   return (
     <ScrollView
+      {...roomAtTheEdge("down")}
       ref={page}
       style={styles.page}
+      contentContainerStyle={below !== undefined && Platform.OS === "android" && styles.foot}
       showsVerticalScrollIndicator={false}
       {...(Platform.OS === "ios" ? { snapToAlignment: "item" as const } : {})}
     >
@@ -171,6 +175,7 @@ TitleSpread.displayName = "TitleSpread";
 
 const styles = StyleSheet.create({
   page: { flex: 1 },
+  foot: { paddingBottom: tokens.space.xl },
   picture: { position: "absolute", top: 0, right: 0 },
   withBelow: { paddingBottom: tokens.space.lg },
   alone: { justifyContent: "center", paddingBottom: tokens.space.xl },
@@ -185,11 +190,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   tagline: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
   },
   overview: {
@@ -204,6 +211,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
     fontStyle: "italic",
   },
   actions: { marginTop: tokens.space.md },

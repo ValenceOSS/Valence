@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Button } from "@ValenceTv/components/Button/Button";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PromptProps } from "@ValenceTv/components/Prompt/Prompt.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -84,6 +85,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "700",
   },
   message: {

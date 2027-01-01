@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { TimeBarProps } from "@ValenceTv/screens/LiveGuide/components/TimeBar/TimeBar.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -55,6 +56,7 @@ const styles = StyleSheet.create({
     paddingLeft: tokens.space.sm,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
 });

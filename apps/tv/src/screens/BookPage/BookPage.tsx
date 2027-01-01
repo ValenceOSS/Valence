@@ -21,6 +21,8 @@ import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { NumberedRow } from "@ValenceTv/components/NumberedRow/NumberedRow";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { BookPageProps } from "@ValenceTv/screens/BookPage/BookPage.types";
 import { t } from "@ValenceI18n/t";
@@ -141,6 +143,7 @@ const BookPage = ({ bookId, onListen }: BookPageProps) => {
       <View style={styles.page} onLayout={room.onLayout}>
         {room.height === null ? null : (
           <FlatList
+            {...roomAtTheEdge("down")}
             style={{ height: room.height }}
             data={chapters}
             keyExtractor={(chapter, at) => `${at.toString()}:${chapter.title}`}
@@ -180,6 +183,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   inside: { paddingTop: tokens.space.xl, paddingBottom: tokens.space.xl },
   header: {
@@ -207,6 +211,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "800",
   },
   about: { flex: 1, gap: tokens.space.xs },
@@ -214,6 +219,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 2,
@@ -222,18 +228,21 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
+    ...lineOnAndroid(tokens.type.hero),
     fontWeight: "800",
   },
   by: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
   facts: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   overview: {
     fontFamily: FONT_FAMILIES.sans,

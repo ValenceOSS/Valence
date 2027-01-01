@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Animated, Easing, StyleSheet, Text, View } from "react-native";
 import { Search } from "@keyline-icons/react-native";
 import { BookOpen, Broadcast, Film, Headphones, Home, Tv } from "@keyline-icons/react-native/fill";
 import { Face } from "@ValenceTv/components/Face/Face";
@@ -8,6 +8,9 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { TabBar } from "@ValenceTv/components/TabBar/TabBar";
 import { useReportSpot } from "@ValenceTv/layout/useReportSpot";
+import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { LOCKUP } from "@ValenceTv/theme/LOCKUP";
 import { LayersMark } from "@ValenceTv/components/LayersMark/LayersMark";
@@ -41,6 +44,8 @@ const FACE_SIZE = 52;
 
 const ROUND_SIZE = 60;
 
+const MOVES_MS = 260;
+
 /**
  * The bar that floats over the top of every part, as the television's own apps float theirs: a
  * capsule of Liquid Glass over whatever is behind it, holding the way to search, the parts there
@@ -58,6 +63,8 @@ const ROUND_SIZE = 60;
  * @param onTabFocus - Told when the remote comes onto a tab or the face and when it leaves one.
  * @param isArriving - Whether the face and the mark are still flying into place, and so not yet
  *   drawn here.
+ * @param isAway - Whether it is off the top of the screen, out of the way of a page that scrolls up
+ *   beneath it; it slides there and back.
  * @param onFaceAt - Told where the face sits, for it to fly to as somebody signs in.
  * @param onMarkAt - Told where Valence's mark sits, for it to fly to as somebody signs in.
  * @param hasFilms - Whether there are films to watch, which adds their part to the capsule.
@@ -78,6 +85,7 @@ const TopBar = ({
   itemRef,
   onTabFocus,
   isArriving,
+  isAway,
   onFaceAt,
   onMarkAt,
   hasFilms,
@@ -92,6 +100,24 @@ const TopBar = ({
     downFromTheBar === undefined || downFromTheBar === null
       ? {}
       : { nextFocusDown: downFromTheBar };
+  const isStill = useKeepsStill();
+  const [away] = useState(() => new Animated.Value(0));
+
+  useEffect(() => {
+    const sliding = Animated.timing(away, {
+      toValue: isAway ? -UNDER_THE_BAR : 0,
+      duration: isStill ? 0 : MOVES_MS,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    });
+
+    sliding.start();
+
+    return () => {
+      sliding.stop();
+    };
+  }, [away, isAway, isStill]);
+
   const [face, setFace] = useState<View | null>(null);
   const tabs = useMemo(
     () => [
@@ -121,7 +147,10 @@ const TopBar = ({
   );
 
   return (
-    <View style={styles.bar} pointerEvents="box-none">
+    <Animated.View
+      style={[styles.bar, { transform: [{ translateY: away }] }]}
+      pointerEvents="box-none"
+    >
       <View style={styles.brand}>
         <View
           ref={holdMark}
@@ -207,7 +236,7 @@ const TopBar = ({
           )}
         </FocusGuide>
       </Glass>
-    </View>
+    </Animated.View>
   );
 };
 
@@ -233,6 +262,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: NAME_SIZE,
+    ...lineOnAndroid(NAME_SIZE),
     fontWeight: "800",
     letterSpacing: NAME_SIZE * LOCKUP.tracking,
   },

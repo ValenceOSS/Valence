@@ -10,6 +10,8 @@ import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { BookSeriesPageProps } from "@ValenceTv/screens/BookSeriesPage/BookSeriesPage.types";
 import { t } from "@ValenceI18n/t";
@@ -56,6 +58,7 @@ const BookSeriesPage = ({ libraryIds, name, onOpen }: BookSeriesPageProps) => {
       <View style={styles.page} onLayout={room.onLayout}>
         {room.height === null ? null : (
           <ScrollView
+            {...roomAtTheEdge("down")}
             style={{ height: room.height }}
             contentContainerStyle={styles.inside}
             showsVerticalScrollIndicator={false}
@@ -100,6 +103,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   inside: { paddingTop: tokens.space.xl, paddingBottom: tokens.space.xl, gap: tokens.space.md },
   hero: { paddingHorizontal: tokens.space.edge, gap: tokens.space.xs },
@@ -107,6 +111,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
+    ...lineOnAndroid(tokens.type.hero),
     fontWeight: "800",
     maxWidth: 1300,
   },
@@ -114,6 +119,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   grid: {
     flexDirection: "row",

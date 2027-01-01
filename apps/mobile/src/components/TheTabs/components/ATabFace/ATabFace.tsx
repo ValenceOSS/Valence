@@ -15,7 +15,7 @@ const RING = 2;
 
 const styles = StyleSheet.create({
   face: { alignItems: "center", justifyContent: "center", overflow: "hidden" },
-  initial: { color: "#ffffff", fontFamily: FONTS.sans.bold },
+  initial: { includeFontPadding: false, color: "#ffffff", fontFamily: FONTS.sans.bold },
   ring: { position: "absolute" },
 });
 

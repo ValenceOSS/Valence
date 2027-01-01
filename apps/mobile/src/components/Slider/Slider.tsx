@@ -2,7 +2,7 @@ import { useCallback, useContext, useMemo, useState } from "react";
 import { SHEET_HOLD } from "@ValenceMobile/components/ASheet/SHEET_HOLD";
 import { PanResponder, StyleSheet, View } from "react-native";
 import { DRAWN_LARGER } from "@ValenceMobile/platform/DRAWN_LARGER";
-import type { LayoutChangeEvent } from "react-native";
+import type { GestureResponderEvent, LayoutChangeEvent } from "react-native";
 import * as Haptics from "expo-haptics";
 import { whereAlongTheLine } from "@ValenceMobile/components/Slider/whereAlongTheLine";
 import type { SliderProps } from "@ValenceMobile/components/Slider/Slider.types";
@@ -41,7 +41,11 @@ const styles = StyleSheet.create({
  *
  * Nothing drawn on it takes a touch, so every touch is reported against the whole line. A thumb
  * that could be touched would report a position relative to itself, which is fourteen pixels wide
- * and would read every drag as landing in the same place.
+ * and would read every drag as landing in the same place. Where the line begins on the screen is noted
+ * as it is pressed and the finger followed from there, since Android reports a finger that has gone
+ * past the line against whatever it is over instead.
+ *
+ * The line thickens where it is while it is held, without moving what is above and below it.
  *
  * @param label - What is being scrubbed through, for anybody who cannot see it.
  * @param value - Where the thing is now.
@@ -100,34 +104,37 @@ const Slider = ({
     notchesPassed.delete("now");
   }, [notchesPassed]);
 
+  const [lineBegins] = useState(() => new Map<"across", number>());
   const holdSheet = useContext(SHEET_HOLD);
-  const responder = useMemo(
-    () =>
-      PanResponder.create({
-        onStartShouldSetPanResponder: () => true,
-        onMoveShouldSetPanResponder: () => true,
-        onPanResponderTerminationRequest: () => holdSheet === null,
-        onPanResponderGrant: (event) => {
-          holdSheet?.(true);
-          hold(whereAlongTheLine(event.nativeEvent.locationX, width, furthest));
-        },
-        onPanResponderMove: (event) => {
-          hold(whereAlongTheLine(event.nativeEvent.locationX, width, furthest));
-        },
-        onPanResponderRelease: (event) => {
-          letGo();
-          holdSheet?.(false);
-          setScrubbingTo(null);
-          onScrubbed(whereAlongTheLine(event.nativeEvent.locationX, width, furthest));
-        },
-        onPanResponderTerminate: () => {
-          letGo();
-          holdSheet?.(false);
-          setScrubbingTo(null);
-        },
-      }),
-    [width, furthest, hold, letGo, onScrubbed, holdSheet],
-  );
+  const responder = useMemo(() => {
+    const under = ({ nativeEvent }: GestureResponderEvent) =>
+      whereAlongTheLine(nativeEvent.pageX - (lineBegins.get("across") ?? 0), width, furthest);
+
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+      onPanResponderTerminationRequest: () => holdSheet === null,
+      onPanResponderGrant: (event) => {
+        holdSheet?.(true);
+        lineBegins.set("across", event.nativeEvent.pageX - event.nativeEvent.locationX);
+        hold(under(event));
+      },
+      onPanResponderMove: (event) => {
+        hold(under(event));
+      },
+      onPanResponderRelease: (event) => {
+        letGo();
+        holdSheet?.(false);
+        setScrubbingTo(null);
+        onScrubbed(under(event));
+      },
+      onPanResponderTerminate: () => {
+        letGo();
+        holdSheet?.(false);
+        setScrubbingTo(null);
+      },
+    });
+  }, [width, furthest, hold, letGo, onScrubbed, holdSheet, lineBegins]);
 
   const showing = scrubbingTo ?? value;
   const howFar = furthest === 0 ? 0 : whereAlongTheLine(showing, furthest, 1);
@@ -159,7 +166,15 @@ const Slider = ({
       {...responder.panHandlers}
     >
       <View
-        style={[styles.track, { backgroundColor: restColour, height: isHeld ? HELD_TRACK : TRACK }]}
+        pointerEvents="none"
+        style={[
+          styles.track,
+          {
+            backgroundColor: restColour,
+            height: isHeld ? HELD_TRACK : TRACK,
+            marginVertical: isHeld ? (TRACK - HELD_TRACK) / 2 : 0,
+          },
+        ]}
       >
         <View
           style={[styles.filled, { backgroundColor: aheadColour, width: width * howMuchArrived }]}

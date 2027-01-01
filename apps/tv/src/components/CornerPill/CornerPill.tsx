@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { CornerPillProps } from "@ValenceTv/components/CornerPill/CornerPill.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -40,6 +41,7 @@ const styles = StyleSheet.create({
   word: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "700",
     fontVariant: ["tabular-nums"],
   },

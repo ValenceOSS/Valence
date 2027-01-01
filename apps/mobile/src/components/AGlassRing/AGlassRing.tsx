@@ -17,10 +17,9 @@ const styles = StyleSheet.create({
  *
  * @param side - How wide the disc is, the ring adding a little either side.
  * @param band - How wide the band of glass is.
- * @param discRef - Given the disc, to measure where the face is on the screen.
  * @param children - The face.
  */
-const AGlassRing = ({ side, band = RING_WIDTH, discRef, children }: AGlassRingProps) => {
+const AGlassRing = ({ side, band = RING_WIDTH, children }: AGlassRingProps) => {
   const colours = useTheColours();
   const glass = glassOf(colours.surface === theColours.dark.surface);
 
@@ -37,8 +36,6 @@ const AGlassRing = ({ side, band = RING_WIDTH, discRef, children }: AGlassRingPr
       ]}
     >
       <View
-        {...(discRef === undefined ? {} : { ref: discRef })}
-        collapsable={false}
         style={[
           styles.disc,
           {

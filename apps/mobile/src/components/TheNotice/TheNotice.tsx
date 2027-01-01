@@ -12,14 +12,26 @@ const BEHIND_IT = "rgba(20, 20, 20, 0.88)";
 
 const styles = StyleSheet.create({
   dismiss: {
+    includeFontPadding: false,
     color: OVER_THE_PICTURE,
     fontSize: 14,
     fontFamily: FONTS.sans.semibold,
     opacity: 0.75,
   },
-  act: { color: OVER_THE_PICTURE, fontSize: 14, fontFamily: FONTS.sans.semibold },
+  act: {
+    includeFontPadding: false,
+    color: OVER_THE_PICTURE,
+    fontSize: 14,
+    fontFamily: FONTS.sans.semibold,
+  },
   place: { alignItems: "center", left: 0, position: "absolute", right: 0 },
-  said: { color: OVER_THE_PICTURE, flexShrink: 1, fontFamily: FONTS.sans.semibold, fontSize: 15 },
+  said: {
+    includeFontPadding: false,
+    color: OVER_THE_PICTURE,
+    flexShrink: 1,
+    fontFamily: FONTS.sans.semibold,
+    fontSize: 15,
+  },
   sitting: {
     alignItems: "center",
     backgroundColor: BEHIND_IT,

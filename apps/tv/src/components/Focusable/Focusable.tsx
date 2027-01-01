@@ -1,7 +1,8 @@
 import { useContext, useEffect, useState } from "react";
-import { Animated, Pressable, StyleSheet } from "react-native";
+import { Animated, Platform, Pressable, StyleSheet } from "react-native";
 import { FadesFocus } from "@ValenceTv/components/Focusable/FadesFocus";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
+import { CardRing } from "@ValenceTv/components/CardRing/CardRing";
 import { LiftOnFocus } from "@ValenceTv/components/LiftOnFocus/LiftOnFocus";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { useFocusHints } from "@ValenceTv/components/Focusable/hooks/useFocusHints/useFocusHints";
@@ -36,6 +37,8 @@ const FADES_OVER_MS = 180;
  * @param shadow - The picture that casts a shadow while lifted, as a card's does: how tall it is
  *   from the top, how rounded, and how far its shadow spreads where shorter than the television's
  *   own.
+ * @param isRinged - Whether a card that casts a shadow is ringed on Android TV while focused; not for
+ *   one that draws the ring itself, or already turns white.
  * @param label - What it is called, for VoiceOver.
  * @param hasPreferredFocus - Whether the remote should start here when the screen appears.
  * @param isDisabled - Whether it can be landed on at all.
@@ -57,6 +60,7 @@ const Focusable = ({
   onFocus,
   onBlur,
   shadow = null,
+  isRinged = true,
   label,
   hasPreferredFocus = false,
   isDisabled = false,
@@ -70,7 +74,8 @@ const Focusable = ({
 }: FocusableProps) => {
   const [isFocused, setIsFocused] = useState(false);
   const [hasHadFocus, setHasHadFocus] = useState(false);
-  const isDrawnByFocus = typeof children === "function";
+  const hasRing = isRinged && shadow !== null && Platform.OS === "android";
+  const isDrawnByFocus = typeof children === "function" || hasRing;
   const fades = useContext(FadesFocus);
   const isStill = useKeepsStill();
   const [lit] = useState(() => new Animated.Value(0));
@@ -159,6 +164,10 @@ const Focusable = ({
         ) : (
           children(isFocused)
         )}
+
+        {hasRing ? (
+          <CardRing isShown={isFocused} height={shadow.height} cornerRadius={shadow.cornerRadius} />
+        ) : null}
       </Pressable>
     </LiftOnFocus>
   );

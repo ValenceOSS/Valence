@@ -6,7 +6,6 @@ import { profileQueries } from "@ValenceClient/query/profileQueries";
 import { useProfileChange } from "@ValenceClient/profiles/useProfileChange";
 import { AFace } from "@ValenceMobile/components/AFace/AFace";
 import { AFaceEditor } from "@ValenceMobile/components/AFaceEditor/AFaceEditor";
-import type { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/AFaceEditor.types";
 import { AColourGroup } from "@ValenceMobile/components/AColourGroup/AColourGroup";
 import { AGlassRing } from "@ValenceMobile/components/AGlassRing/AGlassRing";
 import { AGroup } from "@ValenceMobile/components/AGroup/AGroup";
@@ -15,7 +14,7 @@ import { Button } from "@ValenceMobile/components/Button/Button";
 import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
-import { sendAPhoto } from "@ValenceMobile/platform/sendAPhoto";
+import { useKeepFace } from "@ValenceMobile/hooks/useKeepFace";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { t } from "@ValenceI18n/t";
 import { isColouredByItsPicture } from "@ValenceContracts/functions/isColouredByItsPicture";
@@ -40,10 +39,9 @@ const TheProfile = () => {
   const asked = useQuery(profileQueries.watching());
   const profile = asked.data ?? null;
   const [name, setName] = useState<string | null>(null);
-  const [picked, setPicked] = useState<string | null>(null);
   const [isEditing, setIsEditing] = useState(false);
-  const [isSending, setIsSending] = useState(false);
   const [refusal, setRefusal] = useState<string | null>(null);
+  const { keepFace, picked, isSending } = useKeepFace(setRefusal);
   const naming = useRef<string | null>(null);
 
   if (profile === null) {
@@ -88,39 +86,6 @@ const TheProfile = () => {
 
       setName((was) => (was === typed ? null : was));
     });
-  };
-
-  /**
-   * Keeps a picture and colour chosen in the editor, sending its photo first where it is one.
-   *
-   * @param choice - What was chosen in the editor.
-   */
-  const keepFace = async (choice: AFaceChoice) => {
-    setRefusal(null);
-
-    if (choice.file !== null) {
-      setPicked(choice.file);
-      setIsSending(true);
-
-      const turnedDown = await sendAPhoto(`/api/profiles/${profile.id}/photo`, choice.file);
-
-      if (turnedDown !== null) {
-        setIsSending(false);
-        setPicked(null);
-        setRefusal(turnedDown);
-
-        return;
-      }
-    }
-
-    const isKept = await change({ avatar: choice.avatar, colour: choice.colour });
-
-    setIsSending(false);
-    setPicked(null);
-
-    if (!isKept) {
-      setRefusal(t("common.thoseChangesWereNotSaved"));
-    }
   };
 
   return (
@@ -181,7 +146,6 @@ const TheProfile = () => {
       {refusal === null ? null : <Words tone="danger">{refusal}</Words>}
 
       <AFaceEditor
-        key={isEditing ? "open" : "shut"}
         isOpen={isEditing}
         profile={profile}
         onClose={() => {
@@ -189,7 +153,7 @@ const TheProfile = () => {
         }}
         onUse={(choice) => {
           setIsEditing(false);
-          void keepFace(choice);
+          void keepFace(profile.id, choice);
         }}
       />
     </>

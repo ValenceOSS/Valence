@@ -1,4 +1,4 @@
-import { Text } from "react-native";
+import { Platform, Text } from "react-native";
 import { fireEvent, render, userEvent } from "@testing-library/react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 
@@ -80,5 +80,31 @@ describe("Focusable", () => {
     expect(onPress).not.toHaveBeenCalled();
     expect(drawn.getByRole("button", { name: "Play" })).toBeDisabled();
     expect(drawn.getByRole("button", { name: "Play" })).toHaveProp("focusable", false);
+  });
+
+  it("rings a card on Android TV, unless it draws its own ring", async () => {
+    const was = Platform.OS;
+    const shadow = { height: 200, cornerRadius: 20 };
+
+    Platform.OS = "android";
+
+    try {
+      const ringed = await render(
+        <Focusable label="Arrival" shadow={shadow}>
+          <Text>Arrival</Text>
+        </Focusable>,
+      );
+      const ring = JSON.stringify(ringed.toJSON());
+      const bare = await render(
+        <Focusable label="Dune" shadow={shadow} isRinged={false}>
+          <Text>Dune</Text>
+        </Focusable>,
+      );
+
+      expect(ring).toContain('"borderRadius":30');
+      expect(JSON.stringify(bare.toJSON())).not.toContain('"borderRadius":30');
+    } finally {
+      Platform.OS = was;
+    }
   });
 });

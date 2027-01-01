@@ -56,6 +56,7 @@ const ServerCard = ({
       label={address === null ? name : `${name}, ${address}`}
       scale={1.06}
       shadow={{ height: TILE.height, cornerRadius: tokens.radii.xxl }}
+      isRinged={false}
       isDisabled={isDisabled}
       hasPreferredFocus={hasPreferredFocus}
       onPress={onPress}

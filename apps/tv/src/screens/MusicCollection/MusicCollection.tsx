@@ -17,6 +17,8 @@ import { PreviewRow } from "@ValenceTv/components/PreviewRow/PreviewRow";
 import { rowsOf } from "@ValenceTv/screens/MusicCollection/rowsOf";
 import { firstOfTheMix } from "@ValenceClient/music/firstOfTheMix";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { useCollection } from "@ValenceTv/screens/MusicCollection/useCollection";
 import { useStopsPreviewsOnLeaving } from "@ValenceClient/music/useStopsPreviewsOnLeaving";
@@ -136,6 +138,7 @@ const MusicCollection = ({ view, onPlayed, onOpen, onLight }: MusicCollectionPro
       <View style={styles.page} onLayout={room.onLayout}>
         {room.height === null ? null : (
           <FlatList
+            {...roomAtTheEdge("down")}
             testID="collection-rows"
             style={{ height: room.height }}
             data={rowsOf(
@@ -247,6 +250,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 2,
@@ -255,18 +259,21 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
+    ...lineOnAndroid(tokens.type.hero),
     fontWeight: "800",
   },
   by: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
   facts: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   actions: { flexDirection: "row", gap: tokens.space.md, marginTop: tokens.space.md },
   track: { paddingHorizontal: tokens.space.edge - tokens.space.md },
@@ -276,6 +283,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     paddingHorizontal: tokens.space.md,
   },
   footer: { marginTop: tokens.space.lg },

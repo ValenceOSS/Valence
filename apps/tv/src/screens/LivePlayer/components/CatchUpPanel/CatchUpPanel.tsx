@@ -4,6 +4,7 @@ import { History, Play } from "@keyline-icons/react-native/fill";
 import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
 import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
@@ -85,6 +86,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.lg,
   },

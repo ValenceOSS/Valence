@@ -6,6 +6,7 @@ type FavouritesShelfProps = {
   watchable: readonly string[];
   progress: ReadonlyMap<string, WatchProgress>;
   onOpen: (media: MediaSummary) => void;
+  onFocus?: (media: MediaSummary) => void;
 };
 
 export type { FavouritesShelfProps };

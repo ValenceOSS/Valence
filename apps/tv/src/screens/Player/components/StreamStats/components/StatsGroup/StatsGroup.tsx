@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { StatsGroupProps } from "@ValenceTv/screens/Player/components/StreamStats/components/StatsGroup/StatsGroup.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -41,6 +42,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "700",
     marginBottom: 4,
   },

@@ -4,6 +4,7 @@ import { PluginSurface } from "@ValenceTv/components/PluginSurface/PluginSurface
 import { PluginNotice } from "@ValenceTv/components/PluginSurface/components/PluginNotice/PluginNotice";
 import { ScanToConnect } from "@ValenceTv/components/ScanToConnect/ScanToConnect";
 import { useScanToOpen } from "@ValenceTv/plugins/useScanToOpen";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PluginPanelProps } from "@ValenceTv/components/PluginPanels/components/PluginPanel/PluginPanel.types";
 import { t } from "@ValenceI18n/t";
@@ -14,6 +15,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   panel: {
     borderColor: tokens.colours.line,
@@ -27,6 +29,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
 });

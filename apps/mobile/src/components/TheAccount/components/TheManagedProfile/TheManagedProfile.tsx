@@ -307,7 +307,6 @@ const TheManagedProfile = ({ profileId, onGone, onOpen }: TheManagedProfileProps
       {problem === null ? null : <Words tone="danger">{problem}</Words>}
 
       <AFaceEditor
-        key={isEditing ? "open" : "shut"}
         isOpen={isEditing}
         profile={profile}
         onClose={() => {

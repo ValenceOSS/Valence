@@ -1,11 +1,13 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { act, fireEvent, render } from "@testing-library/react-native";
 import { CacheScope } from "@ValenceClient/testing/CacheScope";
-import { StyleSheet, useColorScheme } from "react-native";
+import { Keyboard, Platform, ScrollView, StyleSheet, useColorScheme } from "react-native";
+import type { KeyboardEvent, MeasureInWindowOnSuccessCallback } from "react-native";
 import { z } from "zod";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { CARD_SCROLL } from "@ValenceMobile/components/APageStack/CARD_SCROLL";
 import { IS_A_CARD } from "@ValenceMobile/components/APageStack/IS_A_CARD";
 import { BackArrow } from "@ValenceMobile/components/BackArrow/BackArrow";
+import { RoomForTheKeyboard } from "@ValenceMobile/components/Screen/components/RoomForTheKeyboard/RoomForTheKeyboard";
 import { TheTopBar } from "@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar";
 import { useWhereTheClockIs } from "@ValenceMobile/hooks/useWhereTheClockIs";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
@@ -32,11 +34,26 @@ jest.mock("@ValenceMobile/components/Screen/components/TheTopBar/TheTopBar", () 
   return { TheTopBar: jest.fn(drawn) };
 });
 
+jest.mock(
+  "@ValenceMobile/components/Screen/components/RoomForTheKeyboard/RoomForTheKeyboard",
+  () => ({ RoomForTheKeyboard: jest.fn(() => null) }),
+);
+
 const PaddedSchema = z.object({ paddingLeft: z.number() });
+
+const ToldWhereSchema = z.custom<MeasureInWindowOnSuccessCallback>(
+  (told) => typeof told === "function",
+);
 
 const ASIDE = { drawn: <Words>Beside</Words>, wide: 280, apart: 24 };
 
 const CLOCK_TAKES = 120;
+
+const KEYBOARD_UP: KeyboardEvent = {
+  duration: 0,
+  easing: "keyboard",
+  endCoordinates: { screenX: 0, screenY: 500, width: 400, height: 300 },
+};
 
 beforeEach(() => {
   jest.mocked(useColorScheme).mockReturnValue("dark");
@@ -211,6 +228,63 @@ describe("Screen", () => {
       expect(drawn.getByText("Long")).toBeTruthy();
       expect(jest.mocked(BackArrow).mock.lastCall?.[0]).toMatchObject({ isBesideTheClock: false });
       expect(jest.mocked(TheTopBar).mock.lastCall?.[0]).toMatchObject({ clockTakes: null });
+    });
+  });
+
+  describe("when the keyboard comes up", () => {
+    const was = Platform.OS;
+
+    beforeEach(() => {
+      jest.mocked(RoomForTheKeyboard).mockClear();
+    });
+
+    afterEach(() => {
+      Platform.OS = was;
+      jest.restoreAllMocks();
+    });
+
+    it("gives the page as much room on Android as the keyboard covers, until it goes", async () => {
+      Platform.OS = "android";
+
+      const listening = jest.spyOn(Keyboard, "addListener");
+      const heardOn = (event: string) =>
+        listening.mock.calls.find(([listenedFor]) => listenedFor === event)?.[1];
+
+      jest.spyOn(ScrollView.prototype, "measureInWindow").mockImplementation((told) => {
+        ToldWhereSchema.parse(told)(0, 0, 400, 800);
+      });
+
+      await render(
+        <Screen scrolls centres>
+          <Words>Password</Words>
+        </Screen>,
+        { wrapper: CacheScope },
+      );
+      await act(() => {
+        heardOn("keyboardDidShow")?.(KEYBOARD_UP);
+      });
+
+      expect(jest.mocked(RoomForTheKeyboard).mock.lastCall?.[0]).toMatchObject({
+        tall: 300,
+        isEasedIn: true,
+      });
+
+      await act(() => {
+        heardOn("keyboardDidHide")?.(KEYBOARD_UP);
+      });
+
+      expect(jest.mocked(RoomForTheKeyboard).mock.lastCall?.[0]).toMatchObject({ tall: 0 });
+    });
+
+    it("leaves an iPhone to make its own", async () => {
+      await render(
+        <Screen scrolls>
+          <Words>Password</Words>
+        </Screen>,
+        { wrapper: CacheScope },
+      );
+
+      expect(RoomForTheKeyboard).not.toHaveBeenCalled();
     });
   });
 });

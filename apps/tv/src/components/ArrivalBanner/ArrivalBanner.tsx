@@ -8,6 +8,7 @@ import { Play } from "@keyline-icons/react-native/fill";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { BANNER_CARD } from "@ValenceTv/theme/BANNER_CARD";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { HWEvent } from "react-native";
 import type { ArrivalBannerProps } from "@ValenceTv/components/ArrivalBanner/ArrivalBanner.types";
@@ -157,6 +158,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
   },
   hint: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs },
@@ -164,6 +166,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
 });
 

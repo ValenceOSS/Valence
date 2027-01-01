@@ -6,10 +6,13 @@ import { MediaCard } from "@ValenceTv/components/MediaCard/MediaCard";
 import { RoundCard } from "@ValenceTv/components/RoundCard/RoundCard";
 import { ROUND_CARD_SIZE } from "@ValenceTv/components/RoundCard/ROUND_CARD_SIZE";
 import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { ShelfProps } from "@ValenceTv/components/Shelf/Shelf.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { FocusedOnTop } from "@ValenceTv/components/FocusedOnTop/FocusedOnTop";
+import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
 
 const LARGER = 1.3;
@@ -105,6 +108,7 @@ const ShelfRow = ({
       <FocusGuide isRemembering={rowsRememberTheirPlace}>
         <FlatList
           horizontal
+          {...roomAtTheEdge("along")}
           initialNumToRender={inView}
           maxToRenderPerBatch={inView}
           windowSize={3}
@@ -124,6 +128,7 @@ const ShelfRow = ({
                   media={item}
                   isUrgent={isUrgent}
                   onPress={onOpen}
+                  {...(onFocus === undefined ? {} : { onFocus })}
                   {...(upTo === undefined ? {} : { upTo })}
                 />
               );
@@ -158,8 +163,10 @@ Shelf.displayName = "Shelf";
 const styles = StyleSheet.create({
   shelf: { gap: tokens.space.xs },
   title: {
+    fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },

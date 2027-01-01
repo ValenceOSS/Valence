@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ACarriedMark } from "@ValenceMobile/components/ACarriedMark/ACarriedMark";
-import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { UNDER_THE_STATUS_BAR } from "@ValenceMobile/components/Screen/UNDER_THE_STATUS_BAR";
 import { useKeyboardIsUp } from "@ValenceMobile/hooks/useKeyboardIsUp";
 import { MARK_AT_THE_TOP_HIGH } from "@ValenceMobile/components/AMarkAtTheTop/MARK_AT_THE_TOP_HIGH";
 
@@ -39,7 +39,7 @@ const AMarkAtTheTop = () => {
 
   return (
     <Animated.View
-      style={[styles.top, { top: room.top + SCREEN_EDGE_DRAWN }, makingRoom]}
+      style={[styles.top, { top: room.top + UNDER_THE_STATUS_BAR }, makingRoom]}
       pointerEvents="none"
     >
       <ACarriedMark high={MARK_AT_THE_TOP_HIGH} />

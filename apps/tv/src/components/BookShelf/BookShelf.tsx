@@ -2,6 +2,8 @@ import { memo } from "react";
 import { seriesAuthors } from "@ValenceClient/books/seriesAuthors";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { BookTile } from "@ValenceTv/components/BookTile/BookTile";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { BookShelfProps } from "@ValenceTv/components/BookShelf/BookShelf.types";
 import { t } from "@ValenceI18n/t";
@@ -29,6 +31,7 @@ const BookShelfRow = ({ title, books, onOpen, onOpenSeries, onFocus }: BookShelf
 
     <FocusGuide isRemembering={rowsRememberTheirPlace}>
       <FlatList
+        {...roomAtTheEdge("along")}
         horizontal
         initialNumToRender={IN_VIEW}
         maxToRenderPerBatch={IN_VIEW}
@@ -84,6 +87,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },

@@ -3,6 +3,7 @@ import { FlatList, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GRID_GAP } from "@ValenceMobile/components/APosterGrid/GRID_GAP";
 import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { UNDER_THE_STATUS_BAR } from "@ValenceMobile/components/Screen/UNDER_THE_STATUS_BAR";
 import { useGridCells } from "@ValenceMobile/hooks/useGridCells";
 import { AnArrival } from "@ValenceMobile/components/AnArrival/AnArrival";
 import { ACardArrival } from "@ValenceMobile/components/ACardArrival/ACardArrival";
@@ -102,7 +103,7 @@ const APosterGrid = <Item,>({
       gap: GRID_GAP * DRAWN_LARGER,
       paddingBottom: room.bottom + SCREEN_EDGE_DRAWN,
       paddingHorizontal: SCREEN_EDGE_DRAWN,
-      paddingTop: room.top + (onBack === undefined ? SCREEN_EDGE_DRAWN : CLEAR_OF_THE_ARROW),
+      paddingTop: room.top + (onBack === undefined ? UNDER_THE_STATUS_BAR : CLEAR_OF_THE_ARROW),
     }),
     [room.bottom, room.top, onBack],
   );

@@ -6,6 +6,7 @@ import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
 import { guideCellsOf } from "@ValenceClient/live/guideCellsOf";
 import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { MINUTE_MS } from "@ValenceCore/tokens/MINUTE_MS";
 import { GuideCell } from "@ValenceTv/screens/LiveGuide/components/GuideCell/GuideCell";
@@ -181,12 +182,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
     fontWeight: "600",
   },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   cells: { flex: 1 },

@@ -4,6 +4,7 @@ import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 type RoundCardProps = {
   media: MediaSummary;
   onPress: (media: MediaSummary) => void;
+  onFocus?: (media: MediaSummary) => void;
   isUrgent?: boolean;
   upTo?: View | null;
 };

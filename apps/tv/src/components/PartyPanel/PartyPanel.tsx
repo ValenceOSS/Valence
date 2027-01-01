@@ -5,6 +5,7 @@ import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
 import { QrCode } from "@ValenceTv/components/QrCode/QrCode";
 import { TextField } from "@ValenceTv/components/TextField/TextField";
 import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { describeDrift } from "@ValenceClient/party/describeDrift";
 import { invitationTo } from "@ValenceClient/party/invitationTo";
@@ -325,6 +326,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
     marginTop: tokens.space.md,
     paddingHorizontal: tokens.space.md,
@@ -333,12 +335,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     paddingHorizontal: tokens.space.md,
   },
   warning: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.accent,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     paddingHorizontal: tokens.space.md,
   },
   member: { gap: 2, paddingVertical: tokens.space.xs },
@@ -346,6 +350,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     paddingHorizontal: tokens.space.md,
   },

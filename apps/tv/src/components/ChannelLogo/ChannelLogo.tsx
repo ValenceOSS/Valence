@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { liveChannelLogoUrl } from "@ValenceClient/live/liveChannelLogoUrl";
 import { channelInitials } from "@ValenceClient/live/channelInitials";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { ChannelLogoProps } from "@ValenceTv/components/ChannelLogo/ChannelLogo.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -54,6 +55,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "700",
   },
 });

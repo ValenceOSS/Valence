@@ -1,5 +1,6 @@
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { partsOfDownload } from "@ValenceTv/requests/partsOfDownload";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { DownloadPanelProps } from "@ValenceTv/components/DownloadPanel/DownloadPanel.types";
 import { t } from "@ValenceI18n/t";
@@ -75,12 +76,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
   },
   percent: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
+    ...lineOnAndroid(tokens.type.title),
     fontWeight: "700",
   },
   track: {
@@ -107,11 +110,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 4,
+    ...lineOnAndroid(tokens.type.small - 4),
   },
   factValue: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
 });

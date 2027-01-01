@@ -4,6 +4,7 @@ import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { usePreview } from "@ValenceClient/music/usePreview";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PreviewRowProps } from "@ValenceTv/components/PreviewRow/PreviewRow.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -96,8 +97,17 @@ const styles = StyleSheet.create({
   focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.lg },
   place: { width: 48, alignItems: "center" },
   words: { flex: 2, gap: 2 },
-  title: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: "600" },
-  detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+    fontWeight: "600",
+  },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
+  },
   pill: {
     borderRadius: 999,
     borderWidth: 2,
@@ -107,12 +117,18 @@ const styles = StyleSheet.create({
   },
   filling: { bottom: 0, flexDirection: "row", left: 0, position: "absolute", right: 0, top: 0 },
   filled: { opacity: 0.25 },
-  mark: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small, fontWeight: "600" },
+  mark: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
+    fontWeight: "600",
+  },
   length: {
     fontFamily: FONT_FAMILIES.sans,
     width: 100,
     textAlign: "right",
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontVariant: ["tabular-nums"],
   },
 });

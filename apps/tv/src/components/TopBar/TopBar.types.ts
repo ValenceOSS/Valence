@@ -10,6 +10,7 @@ type TopBarProps = {
   itemRef: (item: Tab, element: View | null) => void;
   onTabFocus: (isIn: boolean) => void;
   isArriving: boolean;
+  isAway: boolean;
   onFaceAt: (at: Spot) => void;
   onMarkAt: (at: Spot) => void;
   hasFilms: boolean;

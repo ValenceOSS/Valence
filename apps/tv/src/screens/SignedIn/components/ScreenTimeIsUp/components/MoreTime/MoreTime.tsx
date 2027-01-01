@@ -8,6 +8,7 @@ import { Button } from "@ValenceTv/components/Button/Button";
 import { PinPad } from "@ValenceTv/components/PinPad/PinPad";
 import { PIN_DIGITS } from "@ValenceContracts/constants/PIN_DIGITS";
 import { useMenuToClose } from "@ValenceTv/navigation/useMenuToClose";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { MoreTimeProps } from "@ValenceTv/screens/SignedIn/components/ScreenTimeIsUp/components/MoreTime/MoreTime.types";
 import { t } from "@ValenceI18n/t";
@@ -125,6 +126,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "600",
     textAlign: "center",
   },
@@ -139,6 +141,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.danger,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     textAlign: "center",
   },
   ways: { gap: tokens.space.md },

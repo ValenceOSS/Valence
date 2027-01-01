@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { ActionRowProps } from "@ValenceTv/components/ActionRow/ActionRow.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -107,11 +108,31 @@ const styles = StyleSheet.create({
   },
   focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.sm },
   disabled: { opacity: 0.5 },
-  label: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.body, fontWeight: "500" },
+  label: {
+    fontFamily: FONT_FAMILIES.sans,
+    flex: 1,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+    fontWeight: "500",
+  },
   lines: { flex: 1, gap: 2 },
-  labelLine: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: "500" },
-  note: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
-  detail: { fontFamily: FONT_FAMILIES.sans, flexShrink: 1, fontSize: tokens.type.small },
+  labelLine: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+    fontWeight: "500",
+  },
+  note: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
+  },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    flexShrink: 1,
+    fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
+  },
   blank: { width: ICON_SIZE, height: ICON_SIZE },
 });
 

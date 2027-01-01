@@ -12,6 +12,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Glass } from "@ValenceTv/components/Glass/Glass";
 import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
 import { PlayingBars } from "@ValenceTv/components/PlayingBars/PlayingBars";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { NowPlayingChipProps } from "@ValenceTv/components/NowPlayingChip/NowPlayingChip.types";
 import { t } from "@ValenceI18n/t";
@@ -137,12 +138,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "700",
   },
   artists: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 4,
+    ...lineOnAndroid(tokens.type.small - 4),
   },
 });
 

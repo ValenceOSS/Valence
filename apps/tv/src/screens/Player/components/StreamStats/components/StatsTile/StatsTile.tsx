@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { StatsTileProps } from "@ValenceTv/screens/Player/components/StreamStats/components/StatsTile/StatsTile.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -38,12 +39,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
     fontWeight: "500",
   },
   value: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
     fontVariant: ["tabular-nums"],
   },

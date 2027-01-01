@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { StyleSheet, Text, TextInput, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { TextFieldProps } from "@ValenceTv/components/TextField/TextField.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -94,6 +95,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "500",
   },
   box: {
@@ -106,7 +108,12 @@ const styles = StyleSheet.create({
     backgroundColor: tokens.colours.hover,
   },
   focused: { borderColor: tokens.colours.text, backgroundColor: tokens.colours.active },
-  text: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.text, fontSize: tokens.type.body },
+  text: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.text,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+  },
   placeholder: { color: tokens.colours.muted },
   typing: { position: "absolute", width: 1, height: 1, opacity: 0 },
 });

@@ -12,6 +12,7 @@ import { Glass } from "@ValenceTv/components/Glass/Glass";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import type { KeylineIcon } from "@ValenceTv/components/Icon/Icon.types";
 import { Shade } from "@ValenceTv/components/Shade/Shade";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PlaybackProblemGroup } from "@ValenceContracts/schemas/PlaybackProblem";
 import type { PlaybackProblemProps } from "@ValenceTv/screens/Player/components/PlaybackProblem/PlaybackProblem.types";
@@ -45,6 +46,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: OVER_THE_PICTURE,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
     marginTop: tokens.space.lg,
     opacity: 0.6,
@@ -54,6 +56,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: OVER_THE_PICTURE,
     fontSize: tokens.type.title,
+    ...lineOnAndroid(tokens.type.title),
     fontWeight: "700",
     textAlign: "center",
   },
@@ -61,6 +64,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: OVER_THE_PICTURE,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     marginTop: tokens.space.sm,
     maxWidth: 1200,
     opacity: 0.72,

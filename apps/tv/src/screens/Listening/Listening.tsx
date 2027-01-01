@@ -29,6 +29,7 @@ import { FocusFence } from "@ValenceTv/components/FocusFence/FocusFence";
 import { Scrubber } from "@ValenceTv/components/Scrubber/Scrubber";
 import { useHandOff } from "@ValenceTv/navigation/useHandOff";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { AudiobookPlayerState } from "@ValenceClient/books/createAudiobookPlayer";
 import type { ListeningPanel } from "@ValenceClient/books/listeningChoices";
@@ -355,6 +356,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "800",
   },
   side: { gap: tokens.space.md },
@@ -363,17 +365,20 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: "#ffffff",
     fontSize: tokens.type.heading + 4,
+    ...lineOnAndroid(tokens.type.heading + 4),
     fontWeight: "800",
   },
   book: {
     fontFamily: FONT_FAMILIES.sans,
     color: "rgba(255,255,255,0.75)",
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   left: {
     fontFamily: FONT_FAMILIES.sans,
     color: "rgba(255,255,255,0.6)",
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   transport: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   extras: { flexDirection: "row", justifyContent: "center", gap: tokens.space.md },

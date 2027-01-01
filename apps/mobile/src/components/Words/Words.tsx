@@ -11,6 +11,7 @@ const ON_BRIGHT = "#000000";
 const SHRINKS_TO = 0.6;
 
 const styles = StyleSheet.create({
+  written: { includeFontPadding: false },
   body: { fontFamily: FONTS.sans.semibold, fontSize: 15 },
   centred: { textAlign: "center" },
   display: { fontFamily: FONTS.sans.black, fontSize: 40, letterSpacing: -1.2, lineHeight: 44 },
@@ -40,6 +41,8 @@ const styles = StyleSheet.create({
  * Set in the web's face, Satoshi, for titles, prose and the quieter words around them alike, with
  * the wordmark alone in Plus Jakarta Sans — titles bold, headings semibold, and the display size, a
  * person's name on their own page, at its heaviest. On a tablet every size is a step larger.
+ * Android leaves out the room it would add above a line for the tallest letters of the face, which
+ * would sit the words low in a button or a badge.
  *
  * @param children - What it says.
  * @param tone - How much it wants to be read.
@@ -90,6 +93,7 @@ const Words = ({
   return (
     <Text
       style={[
+        styles.written,
         size === "display"
           ? styles.display
           : size === "title"

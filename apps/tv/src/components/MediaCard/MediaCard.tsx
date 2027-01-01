@@ -3,8 +3,10 @@ import { StyleSheet, Text, View } from "react-native";
 import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import { whereItFalls } from "@ValenceClient/library/whereItFalls";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { CardRing } from "@ValenceTv/components/CardRing/CardRing";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { CornerPill } from "@ValenceTv/components/CornerPill/CornerPill";
 import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
@@ -163,6 +165,7 @@ const MediaCard = ({
     <Focusable
       label={origin === null ? name : `${name}, ${origin.label}`}
       shadow={{ height: size.height, cornerRadius: tokens.radii.xl }}
+      isRinged={false}
       hasPreferredFocus={hasPreferredFocus}
       {...(upTo === undefined || upTo === null ? {} : { nextFocusUp: upTo })}
       scale={1.1}
@@ -204,6 +207,8 @@ const MediaCard = ({
               </Text>
             ) : null}
           </View>
+
+          <CardRing isShown={isFocused} height={size.height} cornerRadius={tokens.radii.xl} />
         </GrowsWhenLeftAlone>
       )}
     </Focusable>
@@ -223,6 +228,7 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.xs,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   logo: {
@@ -247,12 +253,14 @@ const styles = StyleSheet.create({
   originWords: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
     fontWeight: "700",
   },
   detail: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
   },
 });
 

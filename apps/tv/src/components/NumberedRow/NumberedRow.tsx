@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { PlayingBars } from "@ValenceTv/components/PlayingBars/PlayingBars";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { NumberedRowProps } from "@ValenceTv/components/NumberedRow/NumberedRow.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -105,17 +106,33 @@ const styles = StyleSheet.create({
   number: {
     fontFamily: FONT_FAMILIES.sans,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontVariant: ["tabular-nums"],
   },
   words: { flex: 2, gap: 2 },
-  title: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: "600" },
-  detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small },
-  aside: { fontFamily: FONT_FAMILIES.sans, flex: 1, fontSize: tokens.type.small },
+  title: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+    fontWeight: "600",
+  },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
+  },
+  aside: {
+    fontFamily: FONT_FAMILIES.sans,
+    flex: 1,
+    fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
+  },
   length: {
     fontFamily: FONT_FAMILIES.sans,
     width: 100,
     textAlign: "right",
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontVariant: ["tabular-nums"],
   },
 });

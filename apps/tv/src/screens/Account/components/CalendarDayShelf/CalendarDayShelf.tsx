@@ -3,6 +3,7 @@ import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { CalendarCard } from "@ValenceTv/screens/Account/components/CalendarCard/CalendarCard";
 import { lineFor } from "@ValenceTv/theme/lineFor";
 import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { CalendarDayShelfProps } from "@ValenceTv/screens/Account/components/CalendarDayShelf/CalendarDayShelf.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -24,6 +25,7 @@ const CalendarDayShelf = ({ day, name, onFocus, onOpen }: CalendarDayShelfProps)
 
     <FocusGuide isRemembering>
       <FlatList
+        {...roomAtTheEdge("along")}
         horizontal
         data={day.entries}
         keyExtractor={(entry) => `${entry.id}:${entry.date}`}

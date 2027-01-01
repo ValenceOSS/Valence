@@ -57,7 +57,12 @@ const styles = StyleSheet.create({
   },
   playPill: { backgroundColor: OVER_THE_PICTURE },
   playSaid: { color: ON_THE_PLAY_PILL },
-  said: { color: OVER_THE_PICTURE, fontFamily: FONTS.sans.semibold, fontSize: 14 },
+  said: {
+    includeFontPadding: false,
+    color: OVER_THE_PICTURE,
+    fontFamily: FONTS.sans.semibold,
+    fontSize: 14,
+  },
   whole: { bottom: 0, gap: 6, position: "absolute", right: 0 },
 });
 

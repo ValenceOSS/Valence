@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { AgeRating } from "@ValenceTv/components/AgeRating/AgeRating";
@@ -44,6 +45,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small - 4,
+    ...lineOnAndroid(tokens.type.small - 4),
     fontWeight: "700",
   },
   solid: { backgroundColor: tokens.colours.text, borderColor: tokens.colours.text },

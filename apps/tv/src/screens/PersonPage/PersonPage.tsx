@@ -12,6 +12,8 @@ import { artworkUrl } from "@ValenceClient/library/artworkUrl";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { giveFocusTo } from "@ValenceTv/navigation/giveFocusTo";
 import { useProgress } from "@ValenceTv/library/useProgress";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { PersonPageProps } from "@ValenceTv/screens/PersonPage/PersonPage.types";
@@ -116,7 +118,11 @@ const PersonPage = ({ personId, onOpen, onLight }: PersonPageProps) => {
   return (
     <View style={styles.page}>
       <FocusFence isShut={isReading} style={styles.page}>
-        <ScrollView style={styles.page} contentContainerStyle={styles.inside}>
+        <ScrollView
+          {...roomAtTheEdge("down")}
+          style={styles.page}
+          contentContainerStyle={styles.inside}
+        >
           <View style={styles.head}>
             <View style={[styles.portrait, PORTRAIT]}>
               <Artwork
@@ -213,9 +219,15 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
+    ...lineOnAndroid(tokens.type.hero),
     fontWeight: "800",
   },
-  born: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  born: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+  },
   biography: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,

@@ -10,6 +10,8 @@ import { useHandOff } from "@ValenceTv/navigation/useHandOff";
 import { useRemote } from "@ValenceTv/remote/useRemote";
 import { GuideCatchUp } from "@ValenceTv/screens/LiveGuide/components/GuideCatchUp/GuideCatchUp";
 import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import {
   CELL_GAP,
@@ -303,6 +305,7 @@ const LiveGuidePage = ({ onWatch, upTo, cameBackTo, isCovered }: LiveGuideProps)
         )}
 
         <FlatList
+          {...roomAtTheEdge("down")}
           ref={list}
           data={channels}
           keyExtractor={(channel) => channel.id}
@@ -369,6 +372,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
+    ...lineOnAndroid(tokens.type.title),
     fontWeight: "700",
   },
   hint: {
@@ -376,6 +380,7 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   times: {
     paddingLeft: tokens.space.edge + CHANNEL_WIDTH + CELL_GAP,
@@ -397,6 +402,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
 });
 

@@ -6,6 +6,7 @@ import { Shade } from "@ValenceTv/components/Shade/Shade";
 import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
 import { groupRecordingsByDay } from "@ValenceClient/live/groupRecordingsByDay";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { NowAndNextProps } from "@ValenceTv/screens/LivePlayer/components/NowAndNext/NowAndNext.types";
 import { t } from "@ValenceI18n/t";
@@ -137,6 +138,7 @@ const styles = StyleSheet.create({
     right: tokens.space.edge,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   panel: {
     position: "absolute",
@@ -153,6 +155,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
   },
   channel: {
@@ -160,12 +163,14 @@ const styles = StyleSheet.create({
     flexShrink: 1,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
+    ...lineOnAndroid(tokens.type.title),
     fontWeight: "700",
   },
   timeLine: { flexDirection: "row", alignItems: "center", gap: tokens.space.sm },
@@ -173,6 +178,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontVariant: ["tabular-nums"],
   },
   track: {
@@ -184,11 +190,17 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(255,255,255,0.25)",
   },
   through: { backgroundColor: tokens.colours.text },
-  next: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  next: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+  },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "600",
   },
 });

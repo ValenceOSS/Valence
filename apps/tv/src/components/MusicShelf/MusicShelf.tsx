@@ -1,6 +1,8 @@
 import { memo } from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
 import { MusicTile } from "@ValenceTv/components/MusicTile/MusicTile";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { MusicShelfProps } from "@ValenceTv/components/MusicShelf/MusicShelf.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
@@ -24,6 +26,7 @@ const MusicShelfRow = ({ title, items, onOpen, onFocus }: MusicShelfProps) => (
 
     <FocusGuide isRemembering={rowsRememberTheirPlace}>
       <FlatList
+        {...roomAtTheEdge("along")}
         horizontal
         initialNumToRender={IN_VIEW}
         maxToRenderPerBatch={IN_VIEW}
@@ -52,6 +55,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },

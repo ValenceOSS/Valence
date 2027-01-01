@@ -28,7 +28,7 @@ describe("AColourPicker", () => {
       nativeEvent: { layout: { width: 392, height: 300 } },
     });
     await fireEvent(screen.getByLabelText("Hue"), "responderGrant", {
-      nativeEvent: { locationX: 120, locationY: 10 },
+      nativeEvent: { locationX: 120, locationY: 10, pageX: 120, pageY: 10 },
     });
 
     expect(onChange).toHaveBeenLastCalledWith("#00ff00");

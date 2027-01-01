@@ -1,6 +1,7 @@
 import { fireEvent, render, userEvent } from "@testing-library/react-native";
 import { Text } from "react-native";
 import { Plus } from "@keyline-icons/react-native";
+import { TAKES_FOCUS } from "@ValenceMobile/components/Button/TAKES_FOCUS";
 import { Button } from "@ValenceMobile/components/Button/Button";
 
 describe("Button", () => {
@@ -122,5 +123,16 @@ describe("a bare one", () => {
 
     expect(drawn.getByText("More")).toBeTruthy();
     expect(drawn.queryByRole("button")).toBeNull();
+  });
+
+  it("keeps out of the way of a keyboard or remote where what holds it is out of view", async () => {
+    const drawn = await render(
+      <TAKES_FOCUS.Provider value={false}>
+        <Button onPress={jest.fn()}>Connect</Button>
+      </TAKES_FOCUS.Provider>,
+    );
+
+    expect(drawn.queryByRole("button", { name: "Connect" })).toBeNull();
+    expect(drawn.getByText("Connect")).toBeTruthy();
   });
 });

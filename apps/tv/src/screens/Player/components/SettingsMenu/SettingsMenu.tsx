@@ -3,6 +3,7 @@ import { ChevronRight } from "@keyline-icons/react-native";
 import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { SettingsMenuProps } from "@ValenceTv/screens/Player/components/SettingsMenu/SettingsMenu.types";
 import { t } from "@ValenceI18n/t";
@@ -72,12 +73,18 @@ const styles = StyleSheet.create({
     borderRadius: tokens.radii.lg,
   },
   focused: { backgroundColor: "#ffffff", borderRadius: tokens.radii.lg },
-  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body, fontWeight: "600" },
+  label: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+    fontWeight: "600",
+  },
   value: {
     fontFamily: FONT_FAMILIES.sans,
     flex: 1,
     textAlign: "right",
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
 });
 

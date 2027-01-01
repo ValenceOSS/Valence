@@ -2,6 +2,8 @@ import { FlatList, StyleSheet, Text, View } from "react-native";
 import { canOpenPerson } from "@ValenceContracts/schemas/Person";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { CastPortrait } from "@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { CastRowProps } from "@ValenceTv/components/CastRow/CastRow.types";
 import { t } from "@ValenceI18n/t";
@@ -41,6 +43,7 @@ const CastRow = ({ cast, onOpen }: CastRowProps) => {
 
       <FocusGuide isRemembering={rowsRememberTheirPlace}>
         <FlatList
+          {...roomAtTheEdge("along")}
           horizontal
           initialNumToRender={AT_MOST}
           removeClippedSubviews={false}
@@ -91,6 +94,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
@@ -106,12 +110,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   role: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 4,
+    ...lineOnAndroid(tokens.type.small - 4),
   },
 });
 

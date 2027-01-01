@@ -2,6 +2,7 @@ import { useState } from "react";
 import { StyleSheet, Text } from "react-native";
 import { titleLogoUrl } from "@ValenceClient/library/titleLogoUrl";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { TitleLockupProps } from "@ValenceTv/components/TitleLockup/TitleLockup.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -59,6 +60,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
+    ...lineOnAndroid(tokens.type.hero),
     fontWeight: "800",
   },
 });

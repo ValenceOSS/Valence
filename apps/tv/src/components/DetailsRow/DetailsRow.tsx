@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import { TomatoMark } from "@ValenceTv/components/TomatoMark/TomatoMark";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { DetailsRowProps } from "@ValenceTv/components/DetailsRow/DetailsRow.types";
 import { t } from "@ValenceI18n/t";
@@ -47,6 +48,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },
@@ -62,12 +64,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   valued: { flexDirection: "row", alignItems: "center", gap: tokens.space.xs },
   value: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
 });

@@ -204,7 +204,7 @@ describe("TheAccount", () => {
     expect(drawn.queryByText("Playback")).toBeNull();
     expect(drawn.queryByText("Home page")).toBeNull();
     expect(drawn.queryByText("Hidden")).toBeNull();
-    expect(drawn.queryByLabelText("Pick your face")).toBeNull();
+    expect(drawn.queryByLabelText("Change picture")).toBeNull();
   });
 
   it("marks a kids’ profile once, over the ring around its face", async () => {
@@ -222,7 +222,7 @@ describe("TheAccount", () => {
     const drawn = await theAccount();
 
     expect(await drawn.findByText("Dan")).toBeTruthy();
-    expect(drawn.getByLabelText("Pick your face")).toBeTruthy();
+    expect(drawn.getByLabelText("Change picture")).toBeTruthy();
   });
 
   it("signs out, or moves to a different server", async () => {

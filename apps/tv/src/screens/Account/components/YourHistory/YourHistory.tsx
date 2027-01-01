@@ -6,6 +6,7 @@ import { groupHistory } from "@ValenceClient/history/groupHistory";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { ACCOUNT_LAYOUT } from "@ValenceTv/screens/Account/ACCOUNT_LAYOUT";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { YourHistoryProps } from "@ValenceTv/screens/Account/components/YourHistory/YourHistory.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
@@ -45,6 +46,7 @@ const YourHistory = ({ onOpen, onFocus, isReady }: YourHistoryProps) => {
     <View style={styles.section}>
       <FocusGuide isRemembering>
         <FlatList
+          {...roomAtTheEdge("along")}
           horizontal
           data={watched}
           keyExtractor={(title) => title.key}

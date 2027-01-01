@@ -1,18 +1,16 @@
 import { ChevronLeft, ChevronRight } from "@keyline-icons/react-native";
 import { useEffect, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { signInAsProfile } from "@ValenceClient/profiles/fetchEveryone";
 import { askForPasswordReset } from "@ValenceClient/session/askForPasswordReset";
 import { useCanResetPassword } from "@ValenceClient/about/useCanResetPassword";
-import { ACarriedMark } from "@ValenceMobile/components/ACarriedMark/ACarriedMark";
+import { AMarkAtTheTop } from "@ValenceMobile/components/AMarkAtTheTop/AMarkAtTheTop";
 import { AFace } from "@ValenceMobile/components/AFace/AFace";
 import { ARising } from "@ValenceMobile/components/ARising/ARising";
 import { AskForTheCode } from "@ValenceMobile/components/AskForTheCode/AskForTheCode";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
-import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
 import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { UseAPasskey } from "@ValenceMobile/components/UseAPasskey/UseAPasskey";
 import { Words } from "@ValenceMobile/components/Words/Words";
@@ -25,8 +23,6 @@ import { t } from "@ValenceI18n/t";
 
 const NAMED_AFTER = 100;
 
-const MARK_HIGH = 40;
-
 const FACE = 168;
 
 const RESET_PAGE = "/reset-password";
@@ -34,7 +30,6 @@ const RESET_PAGE = "/reset-password";
 const styles = StyleSheet.create({
   asking: { alignSelf: "stretch", gap: 14 },
   rest: { alignItems: "center", alignSelf: "stretch", gap: 28 },
-  markAtTheTop: { alignItems: "center", left: 0, position: "absolute", right: 0 },
   page: { flex: 1 },
   whole: { alignItems: "center", gap: 28 },
 });
@@ -55,7 +50,6 @@ const styles = StyleSheet.create({
  */
 const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) => {
   const canReset = useCanResetPassword();
-  const room = useSafeAreaInsets();
   const larger = useHowLargeToDraw();
   const [password, setPassword] = useState("");
   const [refusal, setRefusal] = useState<string | null>(null);
@@ -223,12 +217,7 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
         </View>
       </Screen>
 
-      <View
-        style={[styles.markAtTheTop, { top: room.top + SCREEN_EDGE_DRAWN }]}
-        pointerEvents="none"
-      >
-        <ACarriedMark high={MARK_HIGH} />
-      </View>
+      <AMarkAtTheTop />
     </View>
   );
 };

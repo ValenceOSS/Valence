@@ -264,12 +264,14 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
   const [heroPlay, setHeroPlay] = useState<View | null>(null);
   const [accountLanding, setAccountLanding] = useState<View | null>(null);
   const [isBarCovered, setIsBarCovered] = useState(false);
+  const [isHomeDown, setIsHomeDown] = useState(false);
   const downTo = tab === "home" ? heroPlay : tab === "account" ? accountLanding : null;
   const downFromBar = useHandOff("down", downTo);
 
   const tabFocus = useCallback(
     (isIn: boolean) => {
       if (isIn) {
+        setIsHomeDown(false);
         downFromBar.arrive();
       } else {
         downFromBar.leave();
@@ -893,6 +895,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
                     onFeature={feature}
                     upTo={homeTab}
                     playRef={setHeroPlay}
+                    onLeaveTheTop={setIsHomeDown}
                   />
                 </FadeIn>
               </FocusFence>
@@ -988,6 +991,7 @@ const SignedIn = ({ user, onChangeServer, isArriving, onFaceAt, onMarkAt }: Sign
             itemRef={itemRef}
             onTabFocus={tabFocus}
             isArriving={isArriving}
+            isAway={tab === "home" && isHomeDown}
             onFaceAt={onFaceAt}
             onMarkAt={onMarkAt}
             hasFilms={hasFilms}
