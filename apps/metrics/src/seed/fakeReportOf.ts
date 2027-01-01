@@ -108,12 +108,6 @@ const MEMORY: Weighted<TelemetryReport["memoryGb"]> = [
   ["128+", 1],
 ];
 
-const DATABASES: Weighted<TelemetryReport["database"]> = [
-  ["postgres", 14],
-  ["mysql", 3],
-  ["mariadb", 4],
-];
-
 const FEW: Weighted<TelemetryReport["library"]["films"]> = [
   ["0", 3],
   ["1-9", 2],
@@ -182,7 +176,7 @@ const fakeReportOf = (installId: string, random: () => number): TelemetryReport 
     version: pick(VERSIONS, random),
     ...machine,
     memoryGb: pick(MEMORY, random),
-    database: pick(DATABASES, random),
+    database: "postgres",
     library: {
       films: pick(FEW, random),
       episodes: pick(MANY, random),
