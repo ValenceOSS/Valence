@@ -849,6 +849,8 @@ const queuedJob = pgTable(
     retryLimit: integer("retryLimit").notNull(),
     lastError: text("lastError"),
     runAfter: timestamp("runAfter").notNull(),
+    claimedBy: text("claimedBy"),
+    heardFromAt: timestamp("heardFromAt"),
     finishedAt: timestamp("finishedAt"),
     createdAt: timestamp("createdAt").notNull().defaultNow(),
   },

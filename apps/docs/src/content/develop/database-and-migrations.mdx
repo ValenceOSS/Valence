@@ -183,7 +183,9 @@ Background work runs on a queue Valence keeps in its own database, so it runs on
 - **Jobs** are rows in `queued_job`. A worker takes the oldest one that is due with `SELECT … FOR UPDATE SKIP LOCKED`, so two claims never take the same job, and each kind runs as many at once as it is configured for (one, unless it says otherwise).
 - **Keys.** A job sent with a key waits under it in `waitingKey`, and a unique index on the kind and that column means a second job with the same key is refused while the first waits. The key is given up the moment the job starts, so the next one can queue behind it.
 - **Retries.** A job that throws is tried again up to its kind's limit (two, unless it says otherwise), waiting twice as long each time from ten seconds and never more than five minutes. A job that was asked to stop is not tried again.
-- **Restarts.** A job the last server left running is put back to wait when the next one starts, or marked failed once it has had every try it was allowed.
+- **Running jobs.** A running job carries the queue running it in `claimedBy` and when that queue was last heard from in `heardFromAt`, which it renews every ten seconds. A queue only writes the outcome of a job that is still its own, and keeps trying while the database refuses.
+- **Restarts.** A server told to stop gives its running jobs back to wait, without counting the try, and fails the kinds that are never tried again. One that crashes is not heard from, and after 45 seconds its jobs are put back by whichever server is running, or marked failed once they have had every try they were allowed.
+- **Stopping.** A job asked to stop is given a minute to end. After that the queue marks it stopped and moves on to the next of its kind.
 - **Schedules** are rows in `job_schedule`, each holding its cron, its time zone and the next moment it fires. They are rebuilt from the stored triggers at start-up, and whichever check moves a schedule's next moment on first is the one that sends its job.
 - **Retention.** Finished jobs are deleted a week after they end.
 

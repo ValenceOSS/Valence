@@ -2,7 +2,7 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import type { JobPauseStore } from "@ValenceServer/jobs/JobPauseStore";
 import { randomUUID } from "node:crypto";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
-import { and, asc, eq, gt, inArray, lt, lte, notInArray, sql } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, isNull, lt, lte, notInArray, or, sql } from "drizzle-orm";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { upsert } from "@ValenceDatabase/upsert";
@@ -14,6 +14,7 @@ import { toMessage } from "@ValenceI18n/toMessage";
 import { MessageError } from "@ValenceI18n/MessageError";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { readJobPayload } from "@ValenceServer/jobs/readJobPayload";
+import type { AnyDatabase } from "@ValenceDatabase/AnyDatabase";
 import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
 import type { JobProgress, JobQueue, JobState } from "@ValenceServer/jobs/JobQueue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
@@ -52,6 +53,9 @@ type CreateJobQueueOptions = {
   handlers: Record<string, JobHandler>;
   perKind?: Record<string, KindOptions>;
   pollEveryMs?: number;
+  beatEveryMs?: number;
+  leaseMs?: number;
+  givesUpAfterMs?: number;
   onProblem?: (message: string) => void;
   onStarted?: (entry: { kind: string; jobId: string; subject: string | null }) => Promise<void>;
   onProgress?: (entry: JobProgressEntry) => void;
@@ -61,6 +65,8 @@ type CreateJobQueueOptions = {
 
 type QueuedJobRow = typeof queuedJob.$inferSelect;
 
+type Outcome = { failure: Message | null; wasLeft: boolean };
+
 const POLL_EVERY_MS = 1000;
 
 const SCHEDULES_EVERY_MS = 15_000;
@@ -69,7 +75,17 @@ const FINISHED_KEPT_FOR_MS = 7 * 86_400_000;
 
 const LONGEST_BACKOFF_SECONDS = 300;
 
-const STOPPING_WAITS_MS = 30_000;
+const STOPPING_WAITS_MS = 2_000;
+
+const BEAT_EVERY_MS = 10_000;
+
+const LEASE_MS = 45_000;
+
+const GIVES_UP_AFTER_MS = 60_000;
+
+const FIRST_SAVE_RETRY_MS = 250;
+
+const LONGEST_SAVE_RETRY_MS = 15_000;
 
 const SETTLED_STATES = ["completed", "failed", "cancelled"];
 
@@ -117,6 +133,10 @@ const backoffSeconds = (attempts: number): number =>
  * can queue behind it while it runs. Schedules are rows too, each holding the next moment it fires;
  * whichever check moves that moment on first is the one that sends the job.
  *
+ * A running job carries the name of the queue running it and when that queue was last heard from. One
+ * not heard from for a while has stopped or crashed, and its jobs are put back to wait, while a queue
+ * that finds a job is no longer its own asks it to stop.
+ *
  * `onStarted` is awaited and the other two are not, which is not an oversight. Everything said about
  * a run afterwards — its progress, and that it finished — is said about a row that has to exist
  * first, and these callbacks write to the database through a pool: two queries nobody waited for run
@@ -131,16 +151,24 @@ const createJobQueue = ({
   handlers,
   perKind = {},
   pollEveryMs = POLL_EVERY_MS,
+  beatEveryMs = BEAT_EVERY_MS,
+  leaseMs = LEASE_MS,
+  givesUpAfterMs = GIVES_UP_AFTER_MS,
   onProblem,
   onStarted,
   onProgress,
   onFinished,
   pauses,
 }: CreateJobQueueOptions): JobQueue => {
+  const me = randomUUID();
   const kinds = Object.keys(handlers);
   const progressByJobId = new Map<string, JobProgress>();
   const running = new Map<string, { kind: string; subject: string | null }>();
   const cancelled = new Set<string>();
+  const leftBehind = new Set<string>();
+  const begun = new Set<string>();
+  const waysOut = new Map<string, () => void>();
+  const givingUp = new Map<string, NodeJS.Timeout>();
   const paused = new Set<string>();
   const waking = new Set<() => void>();
   const runningAs = new AsyncLocalStorage<string>();
@@ -170,6 +198,7 @@ const createJobQueue = ({
   let isStopping = false;
   let isPolling = false;
   let pollsAgain = false;
+  let looking: Promise<void> = Promise.resolve();
 
   /**
    * Says what went wrong in the queue itself, as opposed to in a job.
@@ -178,6 +207,48 @@ const createJobQueue = ({
    */
   const complain = (error: Error | string): void => {
     onProblem?.(error instanceof Error ? error.message : String(error));
+  };
+
+  /**
+   * Asks a running job to stop, and stops waiting for it if it has not ended a while later, so that
+   * one that hangs does not hold its kind's place for ever.
+   *
+   * @param jobId - The job.
+   */
+  const askToStop = (jobId: string): void => {
+    cancelled.add(jobId);
+    wakeTheHeld();
+
+    if (!givingUp.has(jobId)) {
+      givingUp.set(jobId, setTimeout(() => waysOut.get(jobId)?.(), givesUpAfterMs).unref());
+    }
+  };
+
+  /**
+   * Writes how a job ended, trying again for as long as the database refuses, since the job itself is
+   * over and must be neither run again nor left marked as running.
+   *
+   * @param save - The write.
+   * @returns Whether it was saved, which it is not where the server stops first.
+   */
+  const keepSaving = async (save: () => Promise<void>): Promise<boolean> => {
+    for (let wait = FIRST_SAVE_RETRY_MS; ; wait = Math.min(wait * 2, LONGEST_SAVE_RETRY_MS)) {
+      try {
+        await save();
+
+        return true;
+      } catch (error) {
+        complain(error instanceof Error ? error : String(error));
+
+        if (isStopping) {
+          return false;
+        }
+      }
+
+      await new Promise((resolve) => {
+        setTimeout(resolve, wait).unref();
+      });
+    }
   };
 
   /**
@@ -205,6 +276,7 @@ const createJobQueue = ({
             eq(queuedJob.state, "queued"),
             lte(queuedJob.runAfter, new Date()),
             busy.length === 0 ? undefined : notInArray(queuedJob.subject, busy),
+            running.size === 0 ? undefined : notInArray(queuedJob.id, [...running.keys()]),
           ),
         )
         .orderBy(asc(queuedJob.runAfter), asc(queuedJob.createdAt))
@@ -217,13 +289,28 @@ const createJobQueue = ({
 
       await tx
         .update(queuedJob)
-        .set({ state: "running", waitingKey: null, attempts: sql`${queuedJob.attempts} + 1` })
+        .set({
+          state: "running",
+          waitingKey: null,
+          attempts: sql`${queuedJob.attempts} + 1`,
+          claimedBy: me,
+          heardFromAt: new Date(),
+        })
         .where(eq(queuedJob.id, next.id));
 
       const [taken] = await tx.select().from(queuedJob).where(eq(queuedJob.id, next.id)).limit(1);
 
       return taken;
     });
+
+  /**
+   * Picks out a job this queue is running, and not one another queue has since taken over.
+   *
+   * @param jobId - The job.
+   * @returns The condition its row satisfies.
+   */
+  const stillMine = (jobId: string) =>
+    and(eq(queuedJob.id, jobId), eq(queuedJob.state, "running"), eq(queuedJob.claimedBy, me));
 
   /**
    * Records how a job ended.
@@ -240,7 +327,7 @@ const createJobQueue = ({
     await db
       .update(queuedJob)
       .set({ state, finishedAt: new Date(), ...(reason === null ? {} : { lastError: reason }) })
-      .where(eq(queuedJob.id, jobId));
+      .where(stillMine(jobId));
   };
 
   /**
@@ -263,65 +350,238 @@ const createJobQueue = ({
         state: "queued",
         lastError: reason,
         runAfter: new Date(Date.now() + backoffSeconds(job.attempts) * 1000),
+        claimedBy: null,
+        heardFromAt: null,
       })
-      .where(eq(queuedJob.id, job.id));
+      .where(stillMine(job.id));
   };
 
   /**
-   * Runs one claimed job to the end, telling whoever is listening that it started and how it ended.
+   * Stops a job that failed, wherever it has got to since: failed for good, waiting to be tried again,
+   * or taken up by another queue, which stops it once it finds the job is no longer its own.
+   *
+   * @param jobId - The job.
+   */
+  const stopAfterFailing = async (jobId: string): Promise<void> => {
+    await db
+      .update(queuedJob)
+      .set({ state: "cancelled", finishedAt: new Date() })
+      .where(
+        and(eq(queuedJob.id, jobId), inArray(queuedJob.state, ["queued", "running", "failed"])),
+      );
+  };
+
+  /**
+   * Gives back every job this queue is still running, for the next server to take up. The try is not
+   * counted, since nothing was wrong with the job. One that was asked to stop is stopped, and one
+   * that had begun and whose kind is never tried again is failed.
+   *
+   * @param jobId - The one job to give back, or every one where none is named.
+   */
+  const giveBack = async (jobId?: string): Promise<void> => {
+    const mine = and(
+      eq(queuedJob.claimedBy, me),
+      eq(queuedJob.state, "running"),
+      jobId === undefined ? undefined : eq(queuedJob.id, jobId),
+    );
+
+    if (cancelled.size > 0) {
+      await db
+        .update(queuedJob)
+        .set({ state: "cancelled", finishedAt: new Date() })
+        .where(and(mine, inArray(queuedJob.id, [...cancelled])));
+    }
+
+    if (begun.size > 0) {
+      await db
+        .update(queuedJob)
+        .set({
+          state: "failed",
+          finishedAt: new Date(),
+          // oxlint-disable-next-line valence/no-hard-coded-strings -- kept in the queue's own table for whoever reads it, never shown
+          lastError: "The server stopped.",
+        })
+        .where(and(mine, eq(queuedJob.retryLimit, 0), inArray(queuedJob.id, [...begun])));
+    }
+
+    await db
+      .update(queuedJob)
+      .set({
+        state: "queued",
+        attempts: sql`${queuedJob.attempts} - 1`,
+        claimedBy: null,
+        heardFromAt: null,
+      })
+      .where(mine);
+  };
+
+  /**
+   * Puts back to wait every job whose queue has not been heard from for a while, or marks it failed
+   * where it has had every try it was allowed.
+   */
+  const takeBackTheLost = async (): Promise<void> => {
+    const lost = and(
+      eq(queuedJob.state, "running"),
+      or(isNull(queuedJob.heardFromAt), lt(queuedJob.heardFromAt, new Date(Date.now() - leaseMs))),
+      running.size === 0 ? undefined : notInArray(queuedJob.id, [...running.keys()]),
+    );
+
+    await db
+      .update(queuedJob)
+      .set({
+        state: "failed",
+        finishedAt: new Date(),
+        // oxlint-disable-next-line valence/no-hard-coded-strings -- kept in the queue's own table for whoever reads it, never shown
+        lastError: "The server stopped.",
+      })
+      .where(and(lost, gt(queuedJob.attempts, queuedJob.retryLimit)));
+
+    await db
+      .update(queuedJob)
+      .set({ state: "queued", claimedBy: null, heardFromAt: null })
+      .where(lost);
+  };
+
+  /**
+   * Says this queue is still working on the jobs it is running, and asks any that are no longer its
+   * own to stop.
+   */
+  const beat = async (): Promise<void> => {
+    const ids = [...running.keys()];
+
+    if (ids.length === 0 || isStopping) {
+      return;
+    }
+
+    const mine = and(
+      inArray(queuedJob.id, ids),
+      eq(queuedJob.state, "running"),
+      eq(queuedJob.claimedBy, me),
+    );
+
+    await db.update(queuedJob).set({ heardFromAt: new Date() }).where(mine);
+
+    const kept = new Set(
+      (await db.select({ id: queuedJob.id }).from(queuedJob).where(mine)).map(({ id }) => id),
+    );
+
+    for (const id of ids) {
+      if (!kept.has(id) && running.has(id)) {
+        askToStop(id);
+      }
+    }
+  };
+
+  /**
+   * Runs a job's handler and says how it went, or that it was left running after it ignored being
+   * asked to stop.
+   *
+   * @param kind - Its kind.
+   * @param job - The job, as it was claimed.
+   * @returns How it went.
+   */
+  const outcomeOf = (kind: string, job: QueuedJobRow): Promise<Outcome> => {
+    const handler = handlers[kind];
+    const payload = readJobPayload(JsonValueSchema.catch(null).parse(job.payload));
+
+    const handled = async (): Promise<Outcome> => {
+      try {
+        await onStarted?.({ kind, jobId: job.id, subject: job.subject });
+
+        if (handler !== undefined) {
+          await runningAs.run(job.id, () => handler(job.id, payload, { attempt: job.attempts }));
+        }
+
+        return { failure: null, wasLeft: false };
+      } catch (error) {
+        return {
+          failure:
+            error instanceof MessageError
+              ? error.translatable
+              : error instanceof Error
+                ? verbatimMessage(describeFailure(error))
+                : toMessage("server.jobs.jobQueue.theJobFailed"),
+          wasLeft: false,
+        };
+      } finally {
+        if (leftBehind.delete(job.id)) {
+          cancelled.delete(job.id);
+        }
+      }
+    };
+
+    return Promise.race([
+      handled(),
+      new Promise<Outcome>((resolve) => {
+        waysOut.set(job.id, () => {
+          leftBehind.add(job.id);
+          resolve({ failure: null, wasLeft: true });
+        });
+      }),
+    ]);
+  };
+
+  /**
+   * Runs one claimed job to the end, telling whoever is listening that it started and how it ended. A
+   * job that fails while the server is stopping was cut short, so it is left to be given back.
    *
    * @param kind - Its kind.
    * @param job - The job, as it was claimed.
    */
   const run = async (kind: string, job: QueuedJobRow): Promise<void> => {
-    const handler = handlers[kind];
-    const payload = readJobPayload(JsonValueSchema.catch(null).parse(job.payload));
-    const subject = job.subject;
-
-    running.set(job.id, { kind, subject });
-
     if (pausedOnRecord.delete(job.id)) {
       paused.add(job.id);
     }
 
     try {
-      await onStarted?.({ kind, jobId: job.id, subject });
+      const { failure, wasLeft } = await outcomeOf(kind, job);
 
-      if (handler !== undefined) {
-        await runningAs.run(job.id, () => handler(job.id, payload, { attempt: job.attempts }));
+      waysOut.delete(job.id);
+
+      const wasStopped = cancelled.has(job.id);
+
+      if (wasLeft) {
+        // oxlint-disable-next-line valence/no-hard-coded-strings -- written to the server's log, which stays English
+        complain(`${kind} did not stop when it was asked to, so the queue went on without it`);
+      }
+
+      if (failure !== null && isStopping && !wasStopped) {
+        return;
       }
 
       onFinished?.({
         kind,
         jobId: job.id,
-        subject,
-        reason: null,
-        wasStopped: cancelled.has(job.id),
-      });
-
-      await settle(job.id, "completed", null);
-    } catch (error) {
-      const wasStopped = cancelled.has(job.id);
-      const reason =
-        error instanceof MessageError
-          ? error.translatable
-          : error instanceof Error
-            ? verbatimMessage(describeFailure(error))
-            : toMessage("server.jobs.jobQueue.theJobFailed");
-
-      onFinished?.({
-        kind,
-        jobId: job.id,
-        subject,
-        reason: wasStopped ? null : reason,
+        subject: job.subject,
+        reason: wasStopped ? null : failure,
         wasStopped,
       });
 
-      await (wasStopped ? settle(job.id, "cancelled", null) : retryOrFail(job, reason.message));
+      const isSaved = await keepSaving(() =>
+        cancelled.has(job.id) && (failure !== null || wasLeft)
+          ? settle(job.id, "cancelled", null)
+          : failure === null
+            ? settle(job.id, "completed", null)
+            : retryOrFail(job, failure.message),
+      );
+
+      if (failure !== null && cancelled.has(job.id)) {
+        await keepSaving(() => stopAfterFailing(job.id));
+      }
+
+      if (isSaved) {
+        begun.delete(job.id);
+      }
     } finally {
       running.delete(job.id);
       progressByJobId.delete(job.id);
-      cancelled.delete(job.id);
+      waysOut.delete(job.id);
+      clearTimeout(givingUp.get(job.id));
+      givingUp.delete(job.id);
+
+      if (!leftBehind.has(job.id)) {
+        cancelled.delete(job.id);
+      }
 
       if (paused.delete(job.id)) {
         keepThePauses();
@@ -340,6 +600,7 @@ const createJobQueue = ({
   const begin = (kind: string, job: QueuedJobRow): void => {
     busy.set(kind, (busy.get(kind) ?? 0) + 1);
     running.set(job.id, { kind, subject: job.subject });
+    begun.add(job.id);
 
     const settled = troubleWatch
       .outside(() => run(kind, job))
@@ -354,17 +615,50 @@ const createJobQueue = ({
   };
 
   /**
+   * Finds which kinds have both work that is due and a place to run it, in one read.
+   *
+   * @returns The kinds.
+   */
+  const kindsToClaim = async (): Promise<string[]> => {
+    const withRoom = kinds.filter((kind) => (busy.get(kind) ?? 0) < (perKind[kind]?.atOnce ?? 1));
+
+    if (withRoom.length === 0) {
+      return [];
+    }
+
+    const due = await db
+      .selectDistinct({ kind: queuedJob.kind })
+      .from(queuedJob)
+      .where(
+        and(
+          inArray(queuedJob.kind, withRoom),
+          eq(queuedJob.state, "queued"),
+          lte(queuedJob.runAfter, new Date()),
+        ),
+      );
+    const waiting = new Set(due.map(({ kind }) => kind));
+
+    return withRoom.filter((kind) => waiting.has(kind));
+  };
+
+  /**
    * Claims and starts as much due work as every kind has room for.
    */
   const claimWhatFits = async (): Promise<void> => {
-    for (const kind of kinds) {
+    for (const kind of await kindsToClaim()) {
       const room = perKind[kind]?.atOnce ?? 1;
 
-      while (!isStopping && (busy.get(kind) ?? 0) < room) {
+      while ((busy.get(kind) ?? 0) < room) {
         const job = await claim(kind);
 
         if (job === undefined) {
           break;
+        }
+
+        if (isStopping) {
+          await giveBack(job.id);
+
+          return;
         }
 
         begin(kind, job);
@@ -390,7 +684,8 @@ const createJobQueue = ({
     isPolling = true;
 
     try {
-      await claimWhatFits();
+      looking = claimWhatFits();
+      await looking;
     } catch (error) {
       complain(error instanceof Error ? error : String(error));
     } finally {
@@ -413,20 +708,22 @@ const createJobQueue = ({
 
     for (const schedule of due) {
       try {
-        const moved = await db
-          .update(jobSchedule)
-          .set({ nextRunAt: nextFiringOf(schedule.cron, schedule.timezone, now) })
-          .where(
-            and(
-              eq(jobSchedule.queueName, schedule.queueName),
-              eq(jobSchedule.key, schedule.key),
-              eq(jobSchedule.nextRunAt, schedule.nextRunAt),
-            ),
-          );
+        await db.transaction(async (tx) => {
+          const moved = await tx
+            .update(jobSchedule)
+            .set({ nextRunAt: nextFiringOf(schedule.cron, schedule.timezone, now) })
+            .where(
+              and(
+                eq(jobSchedule.queueName, schedule.queueName),
+                eq(jobSchedule.key, schedule.key),
+                eq(jobSchedule.nextRunAt, schedule.nextRunAt),
+              ),
+            );
 
-        if (countAffected(moved) > 0) {
-          await send(schedule.queueName, {}, schedule.queueName, undefined);
-        }
+          if (countAffected(moved) > 0) {
+            await write(tx, schedule.queueName, {}, schedule.queueName, undefined);
+          }
+        });
       } catch (error) {
         complain(error instanceof Error ? error : String(error));
       }
@@ -440,19 +737,25 @@ const createJobQueue = ({
           lt(queuedJob.finishedAt, new Date(now.getTime() - FINISHED_KEPT_FOR_MS)),
         ),
       );
+
+    if (due.length > 0) {
+      void poll();
+    }
   };
 
   /**
-   * Puts a job on its queue, optionally under a key that keeps a second of its kind from waiting
+   * Writes a job onto its queue, optionally under a key that keeps a second of its kind from waiting
    * behind it and optionally held back for a while.
    *
+   * @param into - The database, or the transaction to write it in.
    * @param kind - The queue to put it on.
    * @param payload - What the job needs to know.
    * @param singletonKey - What it collapses against, where it should collapse at all.
    * @param startAfter - How many seconds to leave it before it may be picked up.
    * @returns The id of the job, or null where something already held the key.
    */
-  const send = async (
+  const write = async (
+    into: AnyDatabase,
     kind: string,
     payload: { [key: string]: JsonValue },
     singletonKey: string | undefined,
@@ -471,14 +774,14 @@ const createJobQueue = ({
     };
 
     if (singletonKey === undefined) {
-      await db.insert(queuedJob).values(values);
+      await into.insert(queuedJob).values(values);
     } else {
-      await insertUnlessPresent(db, queuedJob, {
+      await insertUnlessPresent(into, queuedJob, {
         values: [values],
         target: [queuedJob.kind, queuedJob.waitingKey],
       });
 
-      const [kept] = await db
+      const [kept] = await into
         .select({ id: queuedJob.id })
         .from(queuedJob)
         .where(eq(queuedJob.id, id))
@@ -489,7 +792,27 @@ const createJobQueue = ({
       }
     }
 
-    if (startAfter === undefined) {
+    return id;
+  };
+
+  /**
+   * Puts a job on its queue as `write` does, and looks for work at once where it may start now.
+   *
+   * @param kind - The queue to put it on.
+   * @param payload - What the job needs to know.
+   * @param singletonKey - What it collapses against, where it should collapse at all.
+   * @param startAfter - How many seconds to leave it before it may be picked up.
+   * @returns The id of the job, or null where something already held the key.
+   */
+  const send = async (
+    kind: string,
+    payload: { [key: string]: JsonValue },
+    singletonKey: string | undefined,
+    startAfter: number | undefined,
+  ): Promise<string | null> => {
+    const id = await write(db, kind, payload, singletonKey, startAfter);
+
+    if (id !== null && startAfter === undefined) {
       void poll();
     }
 
@@ -522,17 +845,7 @@ const createJobQueue = ({
         pausedOnRecord.add(jobId);
       }
 
-      await db
-        .update(queuedJob)
-        .set({
-          state: "failed",
-          finishedAt: new Date(),
-          // oxlint-disable-next-line valence/no-hard-coded-strings -- kept in the queue's own table for whoever reads it, never shown
-          lastError: "The server stopped.",
-        })
-        .where(and(eq(queuedJob.state, "running"), gt(queuedJob.attempts, queuedJob.retryLimit)));
-
-      await db.update(queuedJob).set({ state: "queued" }).where(eq(queuedJob.state, "running"));
+      await takeBackTheLost();
 
       isWorking = true;
 
@@ -543,6 +856,9 @@ const createJobQueue = ({
         setInterval(() => {
           fireSchedules().catch(complain);
         }, SCHEDULES_EVERY_MS),
+        setInterval(() => {
+          beat().then(takeBackTheLost).catch(complain);
+        }, beatEveryMs),
       );
 
       for (const timer of timers) {
@@ -600,8 +916,7 @@ const createJobQueue = ({
 
     cancel: async (jobId) => {
       if (running.has(jobId)) {
-        cancelled.add(jobId);
-        wakeTheHeld();
+        askToStop(jobId);
 
         return true;
       }
@@ -609,19 +924,9 @@ const createJobQueue = ({
       const dropped = await db
         .update(queuedJob)
         .set({ state: "cancelled", finishedAt: new Date() })
-        .where(and(eq(queuedJob.id, jobId), eq(queuedJob.state, "queued")));
+        .where(and(eq(queuedJob.id, jobId), inArray(queuedJob.state, ["queued", "running"])));
 
-      if (countAffected(dropped) > 0) {
-        return true;
-      }
-
-      if ((await stateOf(jobId)) === "running") {
-        cancelled.add(jobId);
-
-        return true;
-      }
-
-      return false;
+      return countAffected(dropped) > 0;
     },
 
     countWaiting: async (kind, subject) => {
@@ -644,12 +949,10 @@ const createJobQueue = ({
 
       for (const [jobId, about] of running) {
         if (about.subject === subject) {
-          cancelled.add(jobId);
+          askToStop(jobId);
           stopped += 1;
         }
       }
-
-      wakeTheHeld();
 
       const dropped = await db
         .update(queuedJob)
@@ -713,6 +1016,10 @@ const createJobQueue = ({
     currentJob: () => runningAs.getStore() ?? null,
 
     reportProgress: (jobId, phase, processed, total, item = null) => {
+      if (leftBehind.has(jobId)) {
+        return;
+      }
+
       progressByJobId.set(jobId, { phase, processed, total, item });
       onProgress?.({ jobId, phase, processed, total, item });
     },
@@ -752,11 +1059,13 @@ const createJobQueue = ({
       }
 
       await Promise.race([
-        Promise.allSettled(inFlight),
+        Promise.allSettled([...inFlight, looking]),
         new Promise((resolve) => {
           setTimeout(resolve, STOPPING_WAITS_MS).unref();
         }),
       ]);
+
+      await giveBack().catch(complain);
     },
   };
 };
