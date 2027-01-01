@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: 20,
   },
-  said: { fontFamily: FONTS.sans.bold, fontSize: 17 },
+  said: { includeFontPadding: false, fontFamily: FONTS.sans.bold, fontSize: 17 },
 });
 
 /**

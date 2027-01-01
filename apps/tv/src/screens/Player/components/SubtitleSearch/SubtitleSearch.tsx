@@ -4,6 +4,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
 import { SidePanel } from "@ValenceTv/components/SidePanel/SidePanel";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { describeFoundSubtitle } from "@ValenceClient/library/describeFoundSubtitle";
 import { useSubtitleSearch } from "@ValenceClient/library/useSubtitleSearch";
@@ -126,6 +127,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     paddingHorizontal: tokens.space.md,
     paddingVertical: tokens.space.sm,
   },
@@ -133,6 +135,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     paddingHorizontal: tokens.space.md,
     paddingTop: tokens.space.sm,
   },
@@ -147,6 +150,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
 });
 

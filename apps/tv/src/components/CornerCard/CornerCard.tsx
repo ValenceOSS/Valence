@@ -3,6 +3,7 @@ import { Animated, StyleSheet, Text, View } from "react-native";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { BANNER_CARD } from "@ValenceTv/theme/BANNER_CARD";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
 import type { CornerCardProps } from "@ValenceTv/components/CornerCard/CornerCard.types";
@@ -111,6 +112,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     flexShrink: 1,
   },

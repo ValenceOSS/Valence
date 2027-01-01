@@ -6,6 +6,7 @@ import { usePreRoll } from "@ValenceClient/playback/usePreRoll";
 import { PreRollClip } from "@ValenceTv/components/PreRollClip/PreRollClip";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { Player } from "@ValenceTv/screens/Player/Player";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PlayingTogetherProps } from "@ValenceTv/screens/SignedIn/components/PlayingTogether/PlayingTogether.types";
 import { t } from "@ValenceI18n/t";
@@ -152,6 +153,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
 });
 

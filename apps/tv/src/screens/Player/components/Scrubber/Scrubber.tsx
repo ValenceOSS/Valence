@@ -5,6 +5,7 @@ import { nameOfChapter } from "@ValenceClient/playback/nameOfChapter";
 import { timelineMarks } from "@ValenceClient/playback/timelineMarks";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { TrickplayThumb } from "@ValenceTv/screens/Player/components/TrickplayThumb/TrickplayThumb";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { ScrubberProps } from "@ValenceTv/screens/Player/components/Scrubber/Scrubber.types";
 import { t } from "@ValenceI18n/t";
@@ -160,6 +161,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontVariant: ["tabular-nums"],
     minWidth: 120,
   },
@@ -171,6 +173,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "700",
     fontVariant: ["tabular-nums"],
   },
@@ -193,6 +196,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
     maxWidth: PREVIEW_WIDTH,
   },

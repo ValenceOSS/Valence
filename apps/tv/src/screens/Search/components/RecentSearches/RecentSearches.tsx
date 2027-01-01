@@ -1,6 +1,7 @@
 import { History, X } from "@keyline-icons/react-native";
 import { StyleSheet, Text, View } from "react-native";
 import { Button } from "@ValenceTv/components/Button/Button";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { RecentSearchesProps } from "@ValenceTv/screens/Search/components/RecentSearches/RecentSearches.types";
 import { t } from "@ValenceI18n/t";
@@ -55,6 +56,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "600",
   },
   row: { flexDirection: "row", alignItems: "center", gap: tokens.space.md },

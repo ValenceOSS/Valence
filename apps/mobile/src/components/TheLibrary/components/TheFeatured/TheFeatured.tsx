@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Animated, StyleSheet, View, useWindowDimensions } from "react-native";
+import { Animated, Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { THE_SPLASH_LANDS } from "@ValenceMobile/components/ASplash/THE_SPLASH_LANDS";
 import { useHeroShape } from "@ValenceMobile/hooks/useHeroShape";
 import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
@@ -11,6 +11,7 @@ import { viewingQueries } from "@ValenceClient/query/viewingQueries";
 import { byMediaId } from "@ValenceClient/playback/watchProgress";
 import { resumeFor } from "@ValenceClient/playback/resumeFor";
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
+import { TAKES_FOCUS } from "@ValenceMobile/components/Button/TAKES_FOCUS";
 import { AFeature } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/AFeature/AFeature";
 import { TheDots } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/components/TheDots/TheDots";
 import { useTheSideStrip } from "@ValenceMobile/hooks/useTheSideStrip";
@@ -110,6 +111,9 @@ const fillOn = (filled: Animated.Value, from: number, overMs: number): void => {
  * However many cards there are, clones at either end included, there is one player for their clips,
  * handed to the card showing and to those either side of it, so a clip giving way can fade out; the
  * rest draw their backdrops alone.
+ *
+ * On Android only the card showing can be reached by a keyboard or a screen reader. It scrolls a row
+ * to reach whatever takes the focus, which would leave the row resting between two cards.
  *
  * @param items - What to feature.
  * @param onWatch - Told to play something, and from where.
@@ -422,34 +426,38 @@ const TheFeaturedTitles = ({
         {cards.map((media, index) => {
           const showId = showIdOf(media);
           const isShowing = isInView && index === lead + turn;
+          const takesFocus = Platform.OS !== "android" || index === lead + turn;
           const isBeside = Math.abs(index - (lead + turn)) <= 1;
 
           return (
             <Animated.View
               key={`${media.id}:${index.toString()}`}
+              importantForAccessibility={takesFocus ? "auto" : "no-hide-descendants"}
               style={{ transform: leaning[index]?.transform }}
             >
-              <AFeature
-                media={media}
-                width={across}
-                height={Math.round(across * tallness)}
-                isShowing={isShowing}
-                clipPlayer={isBeside ? clipPlayer : null}
-                {...(leaning[index] === undefined ? {} : { nearness: leaning[index].nearness })}
-                resumeAt={resumeFor(progress, media.id)}
-                onEnded={showNext}
-                {...(isShowing ? { onClip: heardClip } : {})}
-                onPlay={() => {
-                  onWatch(media.id, resumeFor(progress, media.id) ?? 0);
-                }}
-                onMoreInfo={() => {
-                  if (showId === null) {
-                    onLookAt(media.id);
-                  } else {
-                    onLookAtShow(media.libraryId, showId);
-                  }
-                }}
-              />
+              <TAKES_FOCUS.Provider value={takesFocus}>
+                <AFeature
+                  media={media}
+                  width={across}
+                  height={Math.round(across * tallness)}
+                  isShowing={isShowing}
+                  clipPlayer={isBeside ? clipPlayer : null}
+                  {...(leaning[index] === undefined ? {} : { nearness: leaning[index].nearness })}
+                  resumeAt={resumeFor(progress, media.id)}
+                  onEnded={showNext}
+                  {...(isShowing ? { onClip: heardClip } : {})}
+                  onPlay={() => {
+                    onWatch(media.id, resumeFor(progress, media.id) ?? 0);
+                  }}
+                  onMoreInfo={() => {
+                    if (showId === null) {
+                      onLookAt(media.id);
+                    } else {
+                      onLookAtShow(media.libraryId, showId);
+                    }
+                  }}
+                />
+              </TAKES_FOCUS.Provider>
             </Animated.View>
           );
         })}

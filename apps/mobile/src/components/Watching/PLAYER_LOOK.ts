@@ -31,7 +31,12 @@ const PLAYER_LOOK = {
     label: { color: QUIET, fontFamily: FONTS.sans.semibold, fontSize: 17 },
     labelChosen: { color: TEXT, fontFamily: FONTS.sans.bold, fontSize: 17 },
     small: { color: QUIET, fontFamily: FONTS.sans.semibold, fontSize: 13 },
-    action: { color: TEXT, fontFamily: FONTS.sans.semibold, fontSize: 15 },
+    action: {
+      includeFontPadding: false,
+      color: TEXT,
+      fontFamily: FONTS.sans.semibold,
+      fontSize: 15,
+    },
   }),
 } as const;
 

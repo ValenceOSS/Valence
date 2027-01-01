@@ -25,6 +25,8 @@ import { FilterPanel } from "@ValenceTv/screens/Catalogue/components/FilterPanel
 import { useProgress } from "@ValenceTv/library/useProgress";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { CatalogueProps } from "@ValenceTv/screens/Catalogue/Catalogue.types";
@@ -178,6 +180,7 @@ const CataloguePage = ({ kind, watchable, onOpen, onFeature, upTo }: CataloguePr
     <View style={styles.page} onLayout={room.onLayout}>
       {room.height === null ? null : (
         <FlatList
+          {...roomAtTheEdge("down")}
           data={items}
           numColumns={ACROSS}
           keyExtractor={(media) => media.id}
@@ -299,6 +302,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
+    ...lineOnAndroid(tokens.type.title),
     fontWeight: "700",
     marginBottom: tokens.space.sm,
   },
@@ -307,6 +311,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
 });
 

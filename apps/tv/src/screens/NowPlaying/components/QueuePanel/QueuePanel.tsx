@@ -1,6 +1,7 @@
 import { FlatList, StyleSheet, Text } from "react-native";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { TrackRow } from "@ValenceTv/components/TrackRow/TrackRow";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { QueuePanelProps } from "@ValenceTv/screens/NowPlaying/components/QueuePanel/QueuePanel.types";
 import { t } from "@ValenceI18n/t";
@@ -66,6 +67,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "700",
     marginBottom: tokens.space.md,
     paddingHorizontal: tokens.space.md,
@@ -74,6 +76,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     paddingHorizontal: tokens.space.md,
   },
   list: { gap: tokens.space.xs, paddingBottom: tokens.space.xl },

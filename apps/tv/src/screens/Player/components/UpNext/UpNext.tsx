@@ -8,6 +8,7 @@ import { nameTheNextEpisode } from "@ValenceClient/playback/nameTheNextEpisode";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Button } from "@ValenceTv/components/Button/Button";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { UpNextProps } from "@ValenceTv/screens/Player/components/UpNext/UpNext.types";
 import { t } from "@ValenceI18n/t";
@@ -259,11 +260,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   name: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
   action: { flex: 1 },

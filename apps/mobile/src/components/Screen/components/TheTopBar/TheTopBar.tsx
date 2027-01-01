@@ -42,13 +42,14 @@ const styles = StyleSheet.create({
  * On a folding phone whose clock sits at the right of the top row, the way back goes up into that
  * row, so the bar is only that row and names the page between the two.
  *
+ * @param over - The page beneath it.
  * @param title - What the page is about, where it says.
  * @param scrolled - How far the page has scrolled.
  * @param from - How far it has to scroll before the bar comes in.
  * @param isPast - Whether it has scrolled that far.
  * @param clockTakes - How far in from the right the clock reaches, with the way back beside it.
  */
-const TheTopBar = ({ title, scrolled, from, isPast, clockTakes = null }: TheTopBarProps) => {
+const TheTopBar = ({ over, title, scrolled, from, isPast, clockTakes = null }: TheTopBarProps) => {
   const room = useSafeAreaInsets();
   const colours = useTheColours();
   const isACard = useContext(IS_A_CARD);
@@ -64,7 +65,12 @@ const TheTopBar = ({ title, scrolled, from, isPast, clockTakes = null }: TheTopB
 
   return (
     <View style={[styles.bar, { height: tall }]} pointerEvents="none">
-      <ABlur isDark={colours.surface === theColours.dark.surface} isOn={isPast} changesOver={250} />
+      <ABlur
+        over={over}
+        isDark={colours.surface === theColours.dark.surface}
+        isOn={isPast}
+        changesOver={250}
+      />
 
       <Animated.View style={[styles.edge, { backgroundColor: colours.border, opacity: shown }]} />
 

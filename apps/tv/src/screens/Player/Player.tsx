@@ -81,6 +81,7 @@ import { presenceHealthOfExpo } from "@ValenceNative/playback/presenceHealthOfEx
 import { useFollowTheRoom } from "@ValenceClient/party/useFollowTheRoom";
 import { usePartyPlayback } from "@ValenceClient/party/usePartyPlayback";
 import { t } from "@ValenceI18n/t";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { useAskableAlong } from "@ValenceClient/party/useAskableAlong";
 import type { HWEvent } from "react-native";
@@ -1784,6 +1785,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     marginBottom: tokens.space.sm,
     textAlign: "right",
@@ -1801,6 +1803,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
 });

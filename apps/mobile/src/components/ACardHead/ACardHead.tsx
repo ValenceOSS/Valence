@@ -59,7 +59,6 @@ const styles = StyleSheet.create({
  *   moving with the ring as it tucks.
  * @param side - How large the disc is, smaller by default on a short screen, where the name is
  *   drawn smaller too.
- * @param discRef - Given the disc, to find where it is on the screen.
  * @param onRing - Told the disc was pressed, where it can be.
  * @param ringLabel - What pressing the disc does, said to a screen reader.
  * @param lit - Changed to bring the light behind up from dim again.
@@ -78,7 +77,6 @@ const ACardHead = ({
   inRing,
   ringMark,
   side: sideAsked,
-  discRef,
   onRing,
   ringLabel,
   lit = 0,
@@ -132,11 +130,7 @@ const ACardHead = ({
     transform: [{ translateY: interpolate(away.get(), [0, 1], [12, 0], Extrapolation.CLAMP) }],
   }));
 
-  const ring = (
-    <AGlassRing side={side} {...(discRef === undefined ? {} : { discRef })}>
-      {inRing}
-    </AGlassRing>
-  );
+  const ring = <AGlassRing side={side}>{inRing}</AGlassRing>;
 
   return (
     <View

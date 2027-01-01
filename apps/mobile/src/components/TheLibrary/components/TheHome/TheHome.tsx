@@ -29,6 +29,7 @@ import { byMediaId } from "@ValenceClient/playback/watchProgress";
 import { AnArrival } from "@ValenceMobile/components/AnArrival/AnArrival";
 import { ANothingHere } from "@ValenceMobile/components/ANothingHere/ANothingHere";
 import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { UNDER_THE_STATUS_BAR } from "@ValenceMobile/components/Screen/UNDER_THE_STATUS_BAR";
 import { THE_FIRST_SCREEN_IS_READY } from "@ValenceMobile/components/ASplash/THE_FIRST_SCREEN_IS_READY";
 import { TheFeatured } from "@ValenceMobile/components/TheLibrary/components/TheFeatured/TheFeatured";
 import { AHomeShelf } from "@ValenceMobile/components/TheLibrary/components/TheHome/components/AHomeShelf/AHomeShelf";
@@ -308,7 +309,7 @@ const TheHomePage = ({
       gap: 26,
       paddingBottom: room.bottom + SCREEN_EDGE_DRAWN,
       paddingHorizontal: SCREEN_EDGE_DRAWN,
-      paddingTop: room.top + SCREEN_EDGE_DRAWN,
+      paddingTop: room.top + UNDER_THE_STATUS_BAR,
     }),
     [room.bottom, room.top],
   );

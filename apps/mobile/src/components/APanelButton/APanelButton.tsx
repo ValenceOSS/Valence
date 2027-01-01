@@ -16,7 +16,12 @@ const styles = StyleSheet.create({
   },
   strong: { backgroundColor: SIDE_PANEL.colours.text },
   strongWord: { color: "#000000" },
-  word: { color: SIDE_PANEL.colours.text, fontFamily: FONTS.sans.semibold, fontSize: 14 },
+  word: {
+    includeFontPadding: false,
+    color: SIDE_PANEL.colours.text,
+    fontFamily: FONTS.sans.semibold,
+    fontSize: 14,
+  },
 });
 
 /**

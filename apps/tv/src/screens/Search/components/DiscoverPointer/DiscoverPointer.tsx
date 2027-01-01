@@ -1,6 +1,7 @@
 import { Search } from "@keyline-icons/react-native";
 import { StyleSheet, Text, View } from "react-native";
 import { Button } from "@ValenceTv/components/Button/Button";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { DiscoverPointerProps } from "@ValenceTv/screens/Search/components/DiscoverPointer/DiscoverPointer.types";
 import { t } from "@ValenceI18n/t";
@@ -63,12 +64,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "600",
   },
   detail: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
 });
 

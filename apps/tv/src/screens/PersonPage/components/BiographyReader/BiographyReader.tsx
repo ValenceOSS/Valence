@@ -4,6 +4,7 @@ import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { readableParts } from "@ValenceTv/library/readableParts";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { BiographyReaderProps } from "@ValenceTv/screens/PersonPage/components/BiographyReader/BiographyReader.types";
 import { t } from "@ValenceI18n/t";
@@ -68,6 +69,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.title,
+    ...lineOnAndroid(tokens.type.title),
     fontWeight: "700",
   },
   reading: { flex: 1 },

@@ -1,6 +1,5 @@
 import type { SharedValue } from "react-native-reanimated";
-import type { ComponentRef, ReactNode, Ref } from "react";
-import type { View } from "react-native";
+import type { ReactNode } from "react";
 
 type ACardHeadProps = {
   title: string;
@@ -8,7 +7,6 @@ type ACardHeadProps = {
   inRing?: ReactNode;
   ringMark?: ReactNode;
   side?: number;
-  discRef?: Ref<ComponentRef<typeof View>>;
   onRing?: () => void;
   ringLabel?: string;
   lit?: number;

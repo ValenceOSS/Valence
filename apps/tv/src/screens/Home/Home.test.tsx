@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { createElement as mockCreateElement, createRef } from "react";
 import { StyleSheet, Text as mockText, View } from "react-native";
-import { act, fireEvent, render, userEvent } from "@testing-library/react-native";
+import { act, fireEvent, render, userEvent, waitFor } from "@testing-library/react-native";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { libraryQueries } from "@ValenceClient/query/libraryQueries";
 import { viewingQueries } from "@ValenceClient/query/viewingQueries";
@@ -53,8 +53,12 @@ jest.mock("@ValenceNative/library/useAskToDismiss", () => ({
 }));
 
 jest.mock("@ValenceTv/components/Hero/Hero", () => ({
-  Hero: ({ items }: { items: readonly MediaSummary[] }) =>
-    mockCreateElement(mockText, null, `Featuring ${items.map((one) => one.title).join(", ")}`),
+  Hero: ({ items, onReached }: { items: readonly MediaSummary[]; onReached: () => void }) =>
+    mockCreateElement(
+      mockText,
+      { onPress: onReached },
+      `Featuring ${items.map((one) => one.title).join(", ")}`,
+    ),
 }));
 
 const LIBRARY = "00000000-0000-4000-8000-0000000000aa";
@@ -137,6 +141,7 @@ const drawHome = async (
     favourites?: readonly string[];
     cache?: QueryClient;
     upTo?: View | null;
+    onLeaveTheTop?: (hasLeft: boolean) => void;
   } = {},
 ) => {
   const drawn = await render(
@@ -150,6 +155,7 @@ const drawHome = async (
         onFeature={jest.fn()}
         upTo={told.upTo ?? null}
         playRef={jest.fn()}
+        onLeaveTheTop={told.onLeaveTheTop ?? jest.fn()}
         isHeldBack={told.isHeldBack ?? false}
       />
     </QueryClientProvider>,
@@ -542,5 +548,35 @@ describe("Home", () => {
 
       expect(drawn.getByText("Animation")).toBeTruthy();
     });
+  });
+
+  it("says when the remote goes down from the top of the page, and when it settles back there", async () => {
+    const onLeaveTheTop = jest.fn();
+    const drawn = await drawHome({ onLeaveTheTop });
+
+    await fireEvent(drawn.getByRole("button", { name: "Arrival" }), "focus");
+
+    expect(onLeaveTheTop).toHaveBeenLastCalledWith(true);
+
+    await userEvent.press(drawn.getByText("Featuring Dune"));
+
+    await waitFor(() => {
+      expect(onLeaveTheTop).toHaveBeenLastCalledWith(false);
+    });
+  });
+
+  it("stays where it is where the remote only passes over the top on its way back to a card", async () => {
+    const onLeaveTheTop = jest.fn();
+    const drawn = await drawHome({ onLeaveTheTop });
+
+    await fireEvent.press(drawn.getByText("Featuring Dune"));
+    await fireEvent(drawn.getByRole("button", { name: "Arrival" }), "focus");
+    await act(async () => {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 150);
+      });
+    });
+
+    expect(onLeaveTheTop.mock.calls).toEqual([[true]]);
   });
 });

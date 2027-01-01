@@ -40,6 +40,8 @@ import { stationItem } from "@ValenceTv/music/stationItem";
 import { topArtistsOf } from "@ValenceTv/music/topArtistsOf";
 import { useHandOff } from "@ValenceTv/navigation/useHandOff";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
 import { rowsRememberTheirPlace } from "@ValenceTv/focus/rowsRememberTheirPlace";
@@ -677,6 +679,7 @@ const MusicPage = ({
 
       {room.height === null ? null : section === "songs" ? (
         <FlatList
+          {...roomAtTheEdge("down")}
           style={{ height: room.height - HERO }}
           data={tracks}
           keyExtractor={(track, at) => `${track.id}:${at.toString()}`}
@@ -710,6 +713,7 @@ const MusicPage = ({
         />
       ) : (
         <FlatList
+          {...roomAtTheEdge("down")}
           style={{ height: room.height - HERO }}
           data={rowsOf(part.grid)}
           keyExtractor={(row) => row.map((item) => `${item.kind}:${item.id}`).join("|")}
@@ -759,6 +763,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   hero: {
     height: HERO,
@@ -771,6 +776,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.hero,
+    ...lineOnAndroid(tokens.type.hero),
     fontWeight: "800",
     maxWidth: 1300,
   },
@@ -778,6 +784,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   top: { gap: tokens.space.lg, paddingTop: tokens.space.sm, paddingBottom: tokens.space.md },
   inside: { paddingBottom: tokens.space.xl },

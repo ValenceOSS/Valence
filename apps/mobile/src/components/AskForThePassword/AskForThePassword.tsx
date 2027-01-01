@@ -12,7 +12,7 @@ import { ARising } from "@ValenceMobile/components/ARising/ARising";
 import { AskForTheCode } from "@ValenceMobile/components/AskForTheCode/AskForTheCode";
 import { Button } from "@ValenceMobile/components/Button/Button";
 import { Screen } from "@ValenceMobile/components/Screen/Screen";
-import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { UNDER_THE_STATUS_BAR } from "@ValenceMobile/components/Screen/UNDER_THE_STATUS_BAR";
 import { TextField } from "@ValenceMobile/components/TextField/TextField";
 import { UseAPasskey } from "@ValenceMobile/components/UseAPasskey/UseAPasskey";
 import { Words } from "@ValenceMobile/components/Words/Words";
@@ -224,7 +224,7 @@ const AskForThePassword = ({ profile, onIn, onBack }: AskForThePasswordProps) =>
       </Screen>
 
       <View
-        style={[styles.markAtTheTop, { top: room.top + SCREEN_EDGE_DRAWN }]}
+        style={[styles.markAtTheTop, { top: room.top + UNDER_THE_STATUS_BAR }]}
         pointerEvents="none"
       >
         <ACarriedMark high={MARK_HIGH} />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 import type { AccessibilityActionEvent } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
@@ -6,6 +6,7 @@ import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { EASINGS } from "@ValenceMobile/theme/EASINGS";
+import { TAKES_FOCUS } from "@ValenceMobile/components/Button/TAKES_FOCUS";
 import { spareBesideOf } from "@ValenceMobile/components/Button/spareBesideOf";
 import type { ButtonProps } from "@ValenceMobile/components/Button/Button.types";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
@@ -26,7 +27,7 @@ const ICON_SIZE = 18;
 const styles = StyleSheet.create({
   bare: {},
   bright: { alignItems: "center", borderRadius: 12, paddingHorizontal: 18, paddingVertical: 12 },
-  brightWord: { fontSize: 16, fontFamily: FONTS.sans.semibold },
+  brightWord: { includeFontPadding: false, fontSize: 16, fontFamily: FONTS.sans.semibold },
   fills: { bottom: 0, left: 0, position: "absolute", right: 0, top: 0 },
   ghost: {
     alignItems: "center",
@@ -36,12 +37,12 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   ghostWide: { borderRadius: 12, paddingVertical: 12 },
-  ghostWord: { fontSize: 15, fontFamily: FONTS.sans.semibold },
+  ghostWord: { includeFontPadding: false, fontSize: 15, fontFamily: FONTS.sans.semibold },
   hidden: { opacity: 0 },
   pressed: { opacity: 0.75 },
   pressedBare: { opacity: 0.9 },
   quiet: { alignItems: "center", paddingVertical: 12 },
-  quietWord: { fontSize: 15, fontFamily: FONTS.sans.semibold },
+  quietWord: { includeFontPadding: false, fontSize: 15, fontFamily: FONTS.sans.semibold },
   said: { alignItems: "center", flexDirection: "row", gap: 8 },
   spinning: {
     alignItems: "center",
@@ -68,6 +69,9 @@ const styles = StyleSheet.create({
  * It gives way under the finger the moment it is touched, shrinking a touch on a spring and
  * springing back when let go, as a control on the phone does; one that fills what holds it stays
  * put, since the picture it stands over should not move.
+ *
+ * A keyboard or a screen reader can move to it unless `TAKES_FOCUS` says otherwise, as it does for
+ * what waits off screen in a row that Android would scroll to reach it.
  *
  * @param children - What it says.
  * @param onPress - What it does, told where it was pressed for a press area that cares.
@@ -123,6 +127,7 @@ const Button = ({
 }: ButtonProps) => {
   const colours = useTheColours();
   const larger = useHowLargeToDraw();
+  const takesFocus = useContext(TAKES_FOCUS);
   const [scale] = useState(() => new Animated.Value(1));
   const [lit] = useState(() => new Animated.Value(1));
   const [isPressed, setIsPressed] = useState(false);
@@ -228,6 +233,7 @@ const Button = ({
         busy: isBusy,
         ...(isChosen === undefined ? {} : { selected: isChosen }),
       }}
+      {...(takesFocus ? {} : { accessible: false, focusable: false })}
       disabled={isDisabled || isBusy}
       onPress={({ nativeEvent }) => {
         onPress?.({ x: nativeEvent.locationX, y: nativeEvent.locationY });

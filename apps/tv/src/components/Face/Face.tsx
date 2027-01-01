@@ -15,6 +15,7 @@ import { paintStyleOf } from "@ValenceNative/pictures/paintStyleOf";
 import { onTheServer } from "@ValenceTv/platform/theServersOrigin";
 import { signedHeaders } from "@ValenceTv/platform/theSessionToken";
 import { pictureSource } from "@ValenceTv/platform/pictureSource";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FaceDrawing } from "@ValenceTv/components/Face/components/FaceDrawing/FaceDrawing";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
@@ -112,6 +113,7 @@ const Face = ({ profile, size, isFocused = false, showsPin = false }: FaceProps)
               {
                 fontFamily: FONT_FAMILIES.sans,
                 fontSize: disc * 0.42,
+                ...lineOnAndroid(disc * 0.42),
                 color: LETTER_INKS[facePaint(profile.colour, colourTo).ink],
               },
             ]}

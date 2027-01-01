@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { StreamTrendProps } from "@ValenceTv/screens/Player/components/StreamStats/components/StreamTrend/StreamTrend.types";
 import { t } from "@ValenceI18n/t";
@@ -84,12 +85,14 @@ const styles = StyleSheet.create({
     flex: 1,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "700",
   },
   newest: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.accent,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
     fontVariant: ["tabular-nums"],
   },
@@ -99,6 +102,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-end",
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
     fontVariant: ["tabular-nums"],
   },
   chart: {
@@ -133,6 +137,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
 });
 

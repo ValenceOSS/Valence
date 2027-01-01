@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { ageRatingOf } from "@ValenceCore/functions/ageRatingOf";
 import { RATING_PICTURES } from "@ValenceNative/library/RATING_PICTURES";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { AgeRatingProps } from "@ValenceTv/components/AgeRating/AgeRating.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -64,6 +65,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.canvas,
     fontSize: tokens.type.small - 4,
+    ...lineOnAndroid(tokens.type.small - 4),
     fontWeight: "800",
   },
 });

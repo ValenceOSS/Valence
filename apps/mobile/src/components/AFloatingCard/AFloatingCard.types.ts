@@ -4,9 +4,7 @@ type AFloatingCardProps = {
   isOpen: boolean;
   title: string;
   onClose: () => void;
-  onGone?: () => void;
   footer?: ReactNode;
-  over?: ReactNode;
   children: ReactNode;
 };
 

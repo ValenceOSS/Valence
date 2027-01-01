@@ -2,6 +2,7 @@ import { memo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { MusicShortcutProps } from "@ValenceTv/components/MusicShortcut/MusicShortcut.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -71,6 +72,7 @@ const styles = StyleSheet.create({
     paddingRight: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.body - 2,
+    ...lineOnAndroid(tokens.type.body - 2),
     fontWeight: "700",
   },
 });

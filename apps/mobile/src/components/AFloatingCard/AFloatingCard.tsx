@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Modal, StyleSheet, View, useWindowDimensions } from "react-native";
+import { useEffect, useState } from "react";
+import { Modal, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 import Animated, {
   Easing,
   interpolate,
@@ -11,6 +11,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { BlurView } from "expo-blur";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { X } from "@keyline-icons/react-native";
+import { SITS_ON_RAISED } from "@ValenceMobile/components/AFloatingCard/SITS_ON_RAISED";
 import { AGlassCircle } from "@ValenceMobile/components/AGlassCircle/AGlassCircle";
 import { Words } from "@ValenceMobile/components/Words/Words";
 import { theColours } from "@ValenceMobile/theme/theColours";
@@ -45,42 +46,28 @@ const styles = StyleSheet.create({
 });
 
 /**
- * A card that floats up over whatever is behind it rather than sliding in as a sheet: what is
- * behind blurs and dims away as the card rises into the lower half of the screen, its corners as
- * round as the phone's own, with its name large across its top beside a way to put it away and
- * anything that should stay along its foot. Putting it away runs the same the other way, and it
- * says once it has gone; something can be drawn over everything while it is out, such as a face
- * flying between the card and the page.
+ * A card that floats over the lower half of the screen, its corners as round as the phone's own, with
+ * its name large across its top beside a way to put it away and anything that should stay along its
+ * foot. It slides up whole from below the screen while what is behind dims, and putting it away slides
+ * it back down; it is never see-through on the way, so nothing behind it shows through its words.
+ * Pressing anywhere outside it puts it away too.
  *
  * @param isOpen - Whether it is out; it rises when this turns on and leaves when it turns off.
  * @param title - What it is for.
  * @param onClose - Told somebody wants it put away.
- * @param onGone - Told once it has finished leaving.
  * @param footer - What stays along its foot.
- * @param over - What is drawn over everything, card and all, while it is out.
  * @param children - What it holds.
  */
-const AFloatingCard = ({
-  isOpen,
-  title,
-  onClose,
-  onGone,
-  footer,
-  over,
-  children,
-}: AFloatingCardProps) => {
+const AFloatingCard = ({ isOpen, title, onClose, footer, children }: AFloatingCardProps) => {
   const colours = useTheColours();
   const isDark = colours.surface === theColours.dark.surface;
   const isStill = usePrefersStillness();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
   const [isMounted, setIsMounted] = useState(isOpen);
   const shown = useSharedValue(0);
-  const latestOnGone = useRef(onGone);
-
-  useEffect(() => {
-    latestOnGone.current = onGone;
-  });
+  const tall = useSharedValue(height);
+  const foot = Math.max(insets.bottom, CARD_MARGIN);
 
   if (isOpen && !isMounted) {
     setIsMounted(true);
@@ -91,11 +78,6 @@ const AFloatingCard = ({
       return;
     }
 
-    const finish = () => {
-      setIsMounted(false);
-      latestOnGone.current?.();
-    };
-
     shown.set(
       withTiming(
         isOpen ? 1 : 0,
@@ -104,7 +86,7 @@ const AFloatingCard = ({
           "worklet";
 
           if (isDone === true && !isOpen) {
-            scheduleOnRN(finish);
+            scheduleOnRN(setIsMounted, false);
           }
         },
       ),
@@ -114,11 +96,7 @@ const AFloatingCard = ({
   const behind = useAnimatedStyle(() => ({ opacity: shown.get() }));
 
   const rising = useAnimatedStyle(() => ({
-    opacity: shown.get(),
-    transform: [
-      { translateY: interpolate(shown.get(), [0, 1], [48, 0]) },
-      { scale: interpolate(shown.get(), [0, 1], [0.94, 1]) },
-    ],
+    transform: [{ translateY: interpolate(shown.get(), [0, 1], [tall.get() + foot, 0]) }],
   }));
 
   if (!isMounted) {
@@ -136,6 +114,12 @@ const AFloatingCard = ({
       <Animated.View style={[StyleSheet.absoluteFill, behind]}>
         <BlurView tint={isDark ? "dark" : "light"} intensity={60} style={StyleSheet.absoluteFill} />
         <View style={[StyleSheet.absoluteFill, styles.dim]} />
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          accessibilityRole="button"
+          accessibilityLabel={t("common.close")}
+          onPress={onClose}
+        />
       </Animated.View>
 
       <Animated.View
@@ -144,11 +128,14 @@ const AFloatingCard = ({
           rising,
           {
             backgroundColor: isDark ? "#19191b" : "#ffffff",
-            bottom: Math.max(insets.bottom, CARD_MARGIN),
+            bottom: foot,
             left: CARD_MARGIN,
             width: width - CARD_MARGIN * 2,
           },
         ]}
+        onLayout={({ nativeEvent }) => {
+          tall.set(nativeEvent.layout.height);
+        }}
       >
         <View style={styles.head}>
           <View style={styles.title}>
@@ -159,12 +146,12 @@ const AFloatingCard = ({
           <AGlassCircle of={X} label={t("common.close")} onPress={onClose} />
         </View>
 
-        {children}
+        <SITS_ON_RAISED.Provider value>
+          {children}
 
-        {footer}
+          {footer}
+        </SITS_ON_RAISED.Provider>
       </Animated.View>
-
-      {over}
     </Modal>
   );
 };

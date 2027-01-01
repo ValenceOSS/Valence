@@ -2,6 +2,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { lineFor } from "@ValenceTv/theme/lineFor";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type {
   ButtonProps,
@@ -247,7 +248,12 @@ const styles = StyleSheet.create({
   heldOff: { opacity: 0.5 },
   words: { alignItems: "center" },
   underlined: { textDecorationLine: "underline" },
-  detail: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.small, opacity: 0.7 },
+  detail: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
+    opacity: 0.7,
+  },
 });
 
 export { Button };

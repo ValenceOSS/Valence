@@ -10,6 +10,7 @@ import { AUDIO_QUALITIES } from "@ValenceContracts/schemas/Music";
 import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { t } from "@ValenceI18n/t";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -107,6 +108,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "700",
     marginBottom: tokens.space.md,
     paddingHorizontal: tokens.space.md,
@@ -115,6 +117,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 2,
@@ -125,6 +128,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     paddingHorizontal: tokens.space.md,
     paddingTop: tokens.space.xs,
   },

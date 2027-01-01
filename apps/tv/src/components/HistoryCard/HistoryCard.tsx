@@ -6,6 +6,7 @@ import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { OVER_THE_LIGHTS } from "@ValenceTv/theme/OVER_THE_LIGHTS";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { HistoryCardProps } from "@ValenceTv/components/HistoryCard/HistoryCard.types";
 import { t } from "@ValenceI18n/t";
@@ -24,12 +25,14 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.sm,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   when: {
     fontFamily: FONT_FAMILIES.sans,
     ...OVER_THE_LIGHTS,
     fontSize: tokens.type.small - 4,
+    ...lineOnAndroid(tokens.type.small - 4),
   },
 });
 

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Platform, StyleSheet, Text, View } from "react-native";
 import { Icon } from "@ValenceMobile/components/Icon/Icon";
 import { FONTS } from "@ValenceNative/theme/FONTS";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
@@ -10,6 +10,8 @@ import { ASpinner } from "@ValenceMobile/components/ASpinner/ASpinner";
 import { t } from "@ValenceI18n/t";
 import { theColours } from "@ValenceMobile/theme/theColours";
 import type { ABadgeProps } from "@ValenceMobile/components/ABadge/ABadge.types";
+
+const SITS_LOWER_BY = Platform.OS === "android" ? 0 : 1;
 
 const SUCCESS = "#3f9a4f";
 
@@ -32,8 +34,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   large: { borderRadius: 8, height: 32, paddingHorizontal: 12 },
-  largeWords: { fontFamily: FONTS.sans.bold, fontSize: 15, paddingTop: 2 },
-  words: { fontFamily: FONTS.sans.medium, fontSize: 12, paddingTop: 1 },
+  largeWords: {
+    fontFamily: FONTS.sans.bold,
+    fontSize: 15,
+    includeFontPadding: false,
+    paddingTop: SITS_LOWER_BY * 2,
+  },
+  words: {
+    fontFamily: FONTS.sans.medium,
+    fontSize: 12,
+    includeFontPadding: false,
+    paddingTop: SITS_LOWER_BY,
+  },
 });
 
 /**

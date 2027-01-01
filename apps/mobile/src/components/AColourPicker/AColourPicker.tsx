@@ -69,6 +69,7 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
   const thumbDrawn = THUMB * DRAWN_LARGER;
   const roundedDrawn = ROUNDED * DRAWN_LARGER;
   const holdSheet = useContext(SHEET_HOLD);
+  const [begins] = useState(() => new Map<"x" | "y", number>());
   const [hsv, setHsv] = useState(() => hsvOf(value));
   const shown = HEX.test(value) ? value : hexOfHsv(hsv.hue, hsv.saturation, hsv.brightness);
   const [typed, setTyped] = useState(shown);
@@ -95,14 +96,25 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
     onChange(hex);
   };
 
-  const dragged = (onto: (event: GestureResponderEvent) => void) => ({
+  const reach = ({ nativeEvent }: GestureResponderEvent) => ({
+    x: nativeEvent.pageX - (begins.get("x") ?? 0),
+    y: nativeEvent.pageY - (begins.get("y") ?? 0),
+  });
+
+  const dragged = (onto: (at: { x: number; y: number }) => void) => ({
     onStartShouldSetResponder: () => true,
     onResponderTerminationRequest: () => false,
     onResponderGrant: (event: GestureResponderEvent) => {
+      const { locationX, locationY, pageX, pageY } = event.nativeEvent;
+
       holdSheet?.(true);
-      onto(event);
+      begins.set("x", pageX - locationX);
+      begins.set("y", pageY - locationY);
+      onto(reach(event));
     },
-    onResponderMove: onto,
+    onResponderMove: (event: GestureResponderEvent) => {
+      onto(reach(event));
+    },
     onResponderRelease: () => {
       holdSheet?.(false);
     },
@@ -125,11 +137,11 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
         accessibilityRole="adjustable"
         accessibilityLabel={t("common.shade")}
         style={styles.field}
-        {...dragged(({ nativeEvent }) => {
+        {...dragged(({ x, y }) => {
           move({
             ...hsv,
-            saturation: along(nativeEvent.locationX, width),
-            brightness: 1 - along(nativeEvent.locationY, fieldDrawn),
+            saturation: along(x, width),
+            brightness: 1 - along(y, fieldDrawn),
           });
         })}
       >
@@ -178,8 +190,8 @@ const AColourPicker = ({ value, onChange }: AColourPickerProps) => {
         accessibilityRole="adjustable"
         accessibilityLabel={t("common.hue")}
         style={styles.strip}
-        {...dragged(({ nativeEvent }) => {
-          move({ ...hsv, hue: along(nativeEvent.locationX, width) * 359.9 });
+        {...dragged(({ x }) => {
+          move({ ...hsv, hue: along(x, width) * 359.9 });
         })}
       >
         {width === 0 ? null : (

@@ -37,6 +37,7 @@ const aBar = (overrides: Partial<TopBarProps> = {}): TopBarProps => ({
   itemRef: jest.fn(),
   onTabFocus: jest.fn(),
   isArriving: false,
+  isAway: false,
   onFaceAt: jest.fn(),
   onMarkAt: jest.fn(),
   hasFilms: true,

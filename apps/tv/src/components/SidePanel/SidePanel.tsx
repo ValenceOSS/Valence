@@ -1,5 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { SidePanelProps } from "@ValenceTv/components/SidePanel/SidePanel.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
@@ -67,6 +68,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "700",
     marginBottom: tokens.space.md,
     paddingHorizontal: tokens.space.md,

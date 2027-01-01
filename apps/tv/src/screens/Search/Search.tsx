@@ -22,6 +22,8 @@ import { useRecentSearches } from "@ValenceClient/recentSearches/useRecentSearch
 import { useMayRequest } from "@ValenceTv/requests/useMayRequest";
 import { DiscoverPointer } from "@ValenceTv/screens/Search/components/DiscoverPointer/DiscoverPointer";
 import { DiscoverResults } from "@ValenceTv/screens/Search/components/DiscoverResults/DiscoverResults";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { CatalogueTitle } from "@ValenceContracts/schemas/CatalogueTitle";
 import type { MusicItem } from "@ValenceTv/music/MusicItem";
@@ -249,6 +251,7 @@ const Search = ({
             </View>
           ) : (
             <ScrollView
+              {...roomAtTheEdge("down")}
               style={{ height: room.height }}
               contentContainerStyle={styles.inside}
               showsVerticalScrollIndicator={false}
@@ -346,6 +349,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   inside: { paddingVertical: tokens.space.lg, gap: tokens.space.lg },
   grid: { paddingHorizontal: tokens.space.edge, gap: tokens.space.lg },

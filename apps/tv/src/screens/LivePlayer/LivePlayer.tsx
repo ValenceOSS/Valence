@@ -19,6 +19,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { channelTagsOf } from "@ValenceClient/live/channelTagsOf";
 import type { LiveChannel, LiveLeaving, LiveRecording } from "@ValenceContracts/schemas/LiveTv";
 import { videoFill } from "@ValenceTv/theme/videoFill";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { NowAndNext } from "@ValenceTv/screens/LivePlayer/components/NowAndNext/NowAndNext";
 import { CatchUpPanel } from "@ValenceTv/screens/LivePlayer/components/CatchUpPanel/CatchUpPanel";
@@ -577,6 +578,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
 });

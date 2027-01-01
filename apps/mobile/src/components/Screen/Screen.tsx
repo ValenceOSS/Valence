@@ -20,11 +20,13 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import { BlurTargetView } from "expo-blur";
 import type { FlatList, GestureResponderEvent, ScrollViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheColours } from "@ValenceMobile/theme/useTheColours";
 import { SCREEN_EDGE } from "@ValenceMobile/components/Screen/SCREEN_EDGE";
 import { SCREEN_EDGE_DRAWN } from "@ValenceMobile/components/Screen/SCREEN_EDGE_DRAWN";
+import { UNDER_THE_STATUS_BAR } from "@ValenceMobile/components/Screen/UNDER_THE_STATUS_BAR";
 import { FIELD_FOCUSED } from "@ValenceMobile/components/Screen/FIELD_FOCUSED";
 import { SCROLLED_BY } from "@ValenceMobile/components/Screen/SCROLLED_BY";
 import { BRINGS_INTO_VIEW } from "@ValenceMobile/components/Screen/BRINGS_INTO_VIEW";
@@ -194,15 +196,16 @@ const Screen = ({
     paddingTop: isArrowBesideTheClock
       ? risesBesideTheArrow
         ? CLOCK_LINE - CLOCK_ROW_HIGH / 2
-        : Math.max(room.top + SCREEN_EDGE_DRAWN, CLOCK_LINE + UNDER_THE_CLOCK_ARROW)
+        : Math.max(room.top + UNDER_THE_STATUS_BAR, CLOCK_LINE + UNDER_THE_CLOCK_ARROW)
       : room.top +
         (onBack === undefined
-          ? SCREEN_EDGE_DRAWN
+          ? UNDER_THE_STATUS_BAR
           : isACard
             ? CLEAR_OF_THE_CROSS
             : CLEAR_OF_THE_ARROW),
   };
 
+  const beneath = useRef<ComponentRef<typeof View>>(null);
   const scroller = useRef<ScrollViewInstance>(null);
   const goingTo = useRef<number | null>(null);
   const showingName = showing?.name;
@@ -607,8 +610,13 @@ const Screen = ({
 
   return (
     <View style={[styles.whole, isSeeThrough ? null : { backgroundColor: colours.surface }]}>
-      {behind}
-      {page}
+      <BlurTargetView
+        ref={beneath}
+        style={[styles.whole, isSeeThrough ? null : { backgroundColor: colours.surface }]}
+      >
+        {behind}
+        {page}
+      </BlurTargetView>
       {aside === undefined ? null : (
         <View
           pointerEvents="box-none"
@@ -627,6 +635,7 @@ const Screen = ({
       )}
       {hasBar ? (
         <TheTopBar
+          over={beneath}
           title={title}
           scrolled={scrolled}
           from={barFrom}

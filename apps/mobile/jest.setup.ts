@@ -161,6 +161,7 @@ jest.mock("@shopify/react-native-skia", () => ({
 
 jest.mock("expo-blur", () => ({
   BlurView: (props: ViewProps) => mockCreateElement(mockView, props),
+  BlurTargetView: (props: ViewProps) => mockCreateElement(mockView, props),
 }));
 
 jest.mock("expo-glass-tabs", () => ({

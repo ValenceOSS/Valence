@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { MusicNote } from "@keyline-icons/react-native";
 import { CastPortrait } from "@ValenceTv/components/CastRow/components/CastPortrait/CastPortrait";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 import type { OnScreenStripProps } from "@ValenceTv/screens/Player/components/OnScreenStrip/OnScreenStrip.types";
@@ -67,12 +68,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   role: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
 });
 

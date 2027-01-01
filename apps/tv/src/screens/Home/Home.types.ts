@@ -10,6 +10,7 @@ type HomeProps = {
   onFeature: (media: MediaSummary) => void;
   upTo: View | null;
   playRef: (element: View | null) => void;
+  onLeaveTheTop: (hasLeft: boolean) => void;
   isHeldBack: boolean;
 };
 

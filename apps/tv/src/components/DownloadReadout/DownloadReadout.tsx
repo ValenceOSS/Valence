@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { describeDownload } from "@ValenceTv/requests/describeDownload";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { DownloadReadoutProps } from "@ValenceTv/components/DownloadReadout/DownloadReadout.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -30,6 +31,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   onWhite: { color: tokens.colours.onWhite },
 });

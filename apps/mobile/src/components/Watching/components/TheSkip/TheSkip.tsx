@@ -11,7 +11,12 @@ const BEHIND_IT = "rgba(20, 20, 20, 0.82)";
 const EDGE = 24;
 
 const styles = StyleSheet.create({
-  said: { color: OVER_THE_PICTURE, fontSize: 14, fontFamily: FONTS.sans.semibold },
+  said: {
+    includeFontPadding: false,
+    color: OVER_THE_PICTURE,
+    fontSize: 14,
+    fontFamily: FONTS.sans.semibold,
+  },
   sitting: {
     backgroundColor: BEHIND_IT,
     borderColor: "rgba(255, 255, 255, 0.25)",

@@ -2,6 +2,8 @@ import { FlatList, StyleSheet, Text, View } from "react-native";
 import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
 import { CatalogueCard } from "@ValenceTv/components/CatalogueCard/CatalogueCard";
 import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { CatalogueShelfProps } from "@ValenceTv/components/CatalogueShelf/CatalogueShelf.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
@@ -29,6 +31,7 @@ const CatalogueShelf = ({ title, titles, onOpen }: CatalogueShelfProps) => {
 
       <FocusGuide isRemembering={rowsRememberTheirPlace}>
         <FlatList
+          {...roomAtTheEdge("along")}
           horizontal
           initialNumToRender={inView}
           maxToRenderPerBatch={inView}
@@ -54,6 +57,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },

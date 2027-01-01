@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import type { PluginNoticeProps } from "@ValenceTv/components/PluginSurface/components/PluginNotice/PluginNotice.types";
@@ -11,11 +12,17 @@ const styles = StyleSheet.create({
     gap: tokens.space.xs,
     padding: tokens.space.md,
   },
-  text: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontSize: tokens.type.body },
+  text: {
+    fontFamily: FONT_FAMILIES.sans,
+    color: tokens.colours.muted,
+    fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
+  },
   title: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
 });

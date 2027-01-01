@@ -12,6 +12,7 @@ import { Badges } from "@ValenceTv/components/Badges/Badges";
 import { Button } from "@ValenceTv/components/Button/Button";
 import { OnScreenStrip } from "@ValenceTv/screens/Player/components/OnScreenStrip/OnScreenStrip";
 import { Scrubber } from "@ValenceTv/screens/Player/components/Scrubber/Scrubber";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PlayerControlsProps } from "@ValenceTv/screens/Player/components/PlayerControls/PlayerControls.types";
 import { t } from "@ValenceI18n/t";
@@ -214,6 +215,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "700",
     flexShrink: 1,
   },
@@ -221,12 +223,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "500",
   },
   subtitle: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   bottom: {
     position: "absolute",

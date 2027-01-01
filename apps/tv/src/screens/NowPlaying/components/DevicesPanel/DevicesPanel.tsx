@@ -7,6 +7,7 @@ import { platformInUse } from "@ValenceClient/platform/installPlatform";
 import { musicQueries } from "@ValenceClient/query/musicQueries";
 import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { whichTv } from "@ValenceTv/native/whichTv";
 import type { TvKind } from "@ValenceTv/platform/TvKind";
@@ -172,6 +173,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "700",
     marginBottom: tokens.space.md,
     paddingHorizontal: tokens.space.md,
@@ -180,6 +182,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
     textTransform: "uppercase",
     letterSpacing: 2,
@@ -191,6 +194,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   list: { gap: tokens.space.xs, paddingBottom: tokens.space.xl },
 });

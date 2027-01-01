@@ -12,7 +12,7 @@ import { Words } from "@ValenceMobile/components/Words/Words";
 import { facePaint } from "@ValenceClient/profiles/facePaint";
 import { paintStyleOf } from "@ValenceNative/pictures/paintStyleOf";
 import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
-import { LETTER_FACES } from "@ValenceMobile/theme/LETTER_FACES";
+import { letterStyle } from "@ValenceMobile/theme/letterStyle";
 import type { ViewStyle } from "react-native";
 import type { PhotoFrame } from "@ValenceContracts/schemas/ViewerProfile";
 import { placedPicture } from "@ValenceCore/pictures/placedPicture";
@@ -245,16 +245,12 @@ const AFace = ({
       {isShowing ? null : (
         <Text
           style={[
-            {
-              fontSize: Math.round(disc * LETTER_SHARE),
-              color: LETTER_INKS[ink],
-              fontFamily:
-                LETTER_FACES[
-                  profile.avatar.kind === "initial"
-                    ? profile.avatar.font
-                    : PLUS_JAKARTA_SANS_AS_STORED
-                ],
-            },
+            letterStyle(
+              profile.avatar.kind === "initial" ? profile.avatar.font : PLUS_JAKARTA_SANS_AS_STORED,
+              Math.round(disc * LETTER_SHARE),
+              profileInitial(profile.name),
+            ),
+            { color: LETTER_INKS[ink] },
           ]}
         >
           {profileInitial(profile.name)}

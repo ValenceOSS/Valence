@@ -8,6 +8,7 @@ type FocusableProps = {
   onFocus?: () => void;
   onBlur?: () => void;
   shadow?: { height: number; cornerRadius: number; reach?: number } | null;
+  isRinged?: boolean;
   ref?: Ref<View> | undefined;
   label: string;
   hasPreferredFocus?: boolean;

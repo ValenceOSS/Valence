@@ -4,6 +4,7 @@ import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { useKeepsStill } from "@ValenceTv/platform/useKeepsStill";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { StretchPill } from "@ValenceTv/components/StretchPill/StretchPill";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { TabBarProps } from "@ValenceTv/components/TabBar/TabBar.types";
 import { FocusGuide } from "@ValenceTv/components/FocusGuide/FocusGuide";
@@ -188,7 +189,12 @@ const styles = StyleSheet.create({
     borderRadius: tokens.radii.round,
   },
   mark: { position: "absolute", left: 0, right: 0 },
-  label: { fontFamily: FONT_FAMILIES.sans, fontSize: tokens.type.body - 2, fontWeight: "500" },
+  label: {
+    fontFamily: FONT_FAMILIES.sans,
+    fontSize: tokens.type.body - 2,
+    ...lineOnAndroid(tokens.type.body - 2),
+    fontWeight: "500",
+  },
   labelCurrent: { fontFamily: FONT_FAMILIES.sans, fontWeight: "600" },
 });
 

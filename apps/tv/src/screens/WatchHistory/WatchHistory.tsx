@@ -17,6 +17,7 @@ import { useProgress } from "@ValenceTv/library/useProgress";
 import { useTheScreen } from "@ValenceTv/platform/useTheScreen";
 import { HistoryChoices } from "@ValenceTv/screens/WatchHistory/components/HistoryChoices/HistoryChoices";
 import { lineFor } from "@ValenceTv/theme/lineFor";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { WatchedTitle } from "@ValenceClient/history/groupHistory";
 import type { WatchHistoryProps } from "@ValenceTv/screens/WatchHistory/WatchHistory.types";
@@ -137,6 +138,7 @@ const WatchHistoryPage = ({ onOpen, onPlay, onMood }: WatchHistoryProps) => {
     <View style={styles.page} onLayout={room.onLayout}>
       {room.height === null ? null : (
         <FlatList
+          {...roomAtTheEdge("down")}
           data={watched}
           numColumns={ACROSS}
           keyExtractor={(title) => title.key}

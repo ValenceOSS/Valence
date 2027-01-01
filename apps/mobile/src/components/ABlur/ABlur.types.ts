@@ -1,4 +1,8 @@
+import type { ComponentRef, RefObject } from "react";
+import type { View } from "react-native";
+
 type ABlurProps = {
+  over?: RefObject<ComponentRef<typeof View> | null>;
   isDark: boolean;
   isOn?: boolean;
   changesOver?: number;

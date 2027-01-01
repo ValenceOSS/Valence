@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { describeStreamStats } from "@ValenceClient/playback/describeStreamStats";
 import { roundUpToNice } from "@ValenceCore/functions/roundUpToNice";
 import { Glass } from "@ValenceTv/components/Glass/Glass";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { StatsTile } from "@ValenceTv/screens/Player/components/StreamStats/components/StatsTile/StatsTile";
 import { StatsGroup } from "@ValenceTv/screens/Player/components/StreamStats/components/StatsGroup/StatsGroup";
@@ -144,6 +145,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
   },
   playing: {
@@ -151,6 +153,7 @@ const styles = StyleSheet.create({
     flex: 1,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   across: { flexDirection: "row", alignItems: "flex-start", gap: tokens.space.sm },
   column: { flex: 1, minWidth: 0, gap: tokens.space.sm },

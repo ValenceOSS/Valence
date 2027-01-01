@@ -37,6 +37,8 @@ import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { ratingOf } from "@ValenceTv/library/ratingOf";
 import { useProgress } from "@ValenceTv/library/useProgress";
 import { useMarkWatched } from "@ValenceTv/library/useMarkWatched";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { useOriginOf } from "@ValenceClient/linking/useOriginOf";
 import { whereFrom } from "@ValenceClient/linking/whereFrom";
@@ -211,6 +213,7 @@ const ShowPage = ({
           )}
 
           <FlatList
+            {...roomAtTheEdge("along")}
             key={current}
             horizontal
             data={episodes}
@@ -386,6 +389,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   below: { gap: tokens.space.sm, paddingBottom: tokens.space.xl },
   seasons: { paddingHorizontal: tokens.space.edge },
@@ -393,6 +397,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
     paddingHorizontal: tokens.space.edge,
   },

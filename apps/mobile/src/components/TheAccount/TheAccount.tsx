@@ -1,8 +1,7 @@
 import { switchProfile } from "@ValenceClient/profiles/switchProfile";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useHowLargeToDraw } from "@ValenceMobile/hooks/useHowLargeToDraw";
-import type { ComponentRef } from "react";
 import { StyleSheet, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 import Animated, {
@@ -57,7 +56,8 @@ import { slidesOut } from "@ValenceMobile/components/TheAccount/slidesOut";
 import { arrivesInPlace } from "@ValenceMobile/components/TheAccount/arrivesInPlace";
 import { useSwipeBack } from "@ValenceMobile/hooks/useSwipeBack";
 import { useScrollMemory } from "@ValenceMobile/components/TheAccount/useScrollMemory";
-import { AFaceChooser } from "@ValenceMobile/components/TheAccount/components/AFaceChooser/AFaceChooser";
+import { AFaceEditor } from "@ValenceMobile/components/AFaceEditor/AFaceEditor";
+import { useKeepFace } from "@ValenceMobile/hooks/useKeepFace";
 import { ACardGlow } from "@ValenceMobile/components/ACardGlow/ACardGlow";
 import { ACardHead } from "@ValenceMobile/components/ACardHead/ACardHead";
 import { useIsShortScreen } from "@ValenceMobile/hooks/useIsShortScreen";
@@ -70,7 +70,6 @@ import { ANotificationsList } from "@ValenceMobile/components/TheNotifications/c
 import { AnAccountPanel } from "@ValenceMobile/components/TheAccount/components/AnAccountPanel/AnAccountPanel";
 import { useAccountPanelHead } from "@ValenceMobile/components/TheAccount/useAccountPanelHead";
 import { usePrefersStillness } from "@ValenceNative/motion/usePrefersStillness";
-import type { ARectOnScreen } from "@ValenceMobile/carrying/makeTheCarried.types";
 import type { TheAccountProps } from "@ValenceMobile/components/TheAccount/TheAccount.types";
 import { t } from "@ValenceI18n/t";
 import { useWhatIMayDo } from "@ValenceClient/session/useWhatIMayDo";
@@ -91,7 +90,6 @@ const SETTLES_AFTER = 80;
 
 const styles = StyleSheet.create({
   about: { alignItems: "center", gap: 4, paddingHorizontal: 12, paddingTop: 4 },
-  away: { opacity: 0 },
   content: { gap: 24 },
   overTheGlow: { zIndex: 1 },
   whole: { flex: 1 },
@@ -100,7 +98,7 @@ const styles = StyleSheet.create({
 
 /**
  * The account, opened as a card from its tab: who is watching at the top, lit from behind in their
- * own colour, their picture in a ring of glass that opens the quick face chooser, their name large
+ * own colour, their picture in a ring of glass that opens the picture editor, their name large
  * and how long they have been watching; then the account in see-through grouped lists, one line a
  * row — their own things first, saying how each stands, then their preferences, then the rest, and
  * the server in use with the ways out. Each part rises into place a moment after the one above it,
@@ -114,7 +112,7 @@ const styles = StyleSheet.create({
  * finger together.
  *
  * A profile the owner keeps from its settings is shown none of the parts that change them — its
- * face, name and PIN, its preferences and what it hides — nor the face chooser.
+ * face, name and PIN, its preferences and what it hides — nor the picture editor.
  *
  * @param onOut - Told to sign out.
  * @param onElsewhere - Told that somebody wants to point this phone at a different server.
@@ -170,10 +168,9 @@ const TheAccount = ({
     (household.data?.profiles.length ?? 0) > 1;
   const unread = inbox.data?.unread ?? 0;
   const asked = (requests.data ?? []).filter(isAskedFor).length;
-  const disc = useRef<ComponentRef<typeof View>>(null);
-  const [from, setFrom] = useState<ARectOnScreen | null>(null);
-  const [isChoosing, setIsChoosing] = useState(false);
-  const [isFaceAway, setIsFaceAway] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [refusal, setRefusal] = useState<string | null>(null);
+  const { keepFace, picked } = useKeepFace(setRefusal);
   const [lit, setLit] = useState(0);
   const [panel, setPanel] = useState<string | null>(null);
   const [isForward, setIsForward] = useState(true);
@@ -247,7 +244,7 @@ const TheAccount = ({
     openHere(panel === null ? null : parentPanelOf(panel), false);
   };
 
-  const { swipe, pulled } = useSwipeBack(panel !== null && !isSwapping && !isChoosing, wide, () => {
+  const { swipe, pulled } = useSwipeBack(panel !== null && !isSwapping && !isEditing, wide, () => {
     openHere(panel === null ? null : parentPanelOf(panel), false, true);
   });
 
@@ -508,20 +505,6 @@ const TheAccount = ({
           year: "numeric",
         });
 
-  const choose = () => {
-    const at = disc.current;
-
-    if (at === null) {
-      return;
-    }
-
-    at.measureInWindow((x, y, wide, high) => {
-      setFrom({ x, y, width: wide, height: high });
-      setIsFaceAway(true);
-      setIsChoosing(true);
-    });
-  };
-
   const tiles = [
     ...(isKids
       ? []
@@ -591,25 +574,23 @@ const TheAccount = ({
                       ? {}
                       : { detail: t("common.watchingSince", { when: since }) })}
                     inRing={
-                      <View style={isFaceAway ? styles.away : null}>
-                        <AFace profile={profile} side={face} isUnmarked isBare />
-                      </View>
+                      <AFace profile={profile} picked={picked} side={face} isUnmarked isBare />
                     }
                     ringMark={
-                      profile.isKids && !isFaceAway ? (
-                        <AFaceMarks profile={profile} side={face} />
-                      ) : undefined
+                      profile.isKids ? <AFaceMarks profile={profile} side={face} /> : undefined
                     }
                     side={face}
-                    discRef={disc}
                     {...(panel === null && !mayChangeSettings
                       ? {}
                       : {
-                          onRing: panel === null ? choose : goBack,
+                          onRing:
+                            panel === null
+                              ? () => {
+                                  setIsEditing(true);
+                                }
+                              : goBack,
                         })}
-                    ringLabel={
-                      panel === null ? t("phone.faceChooser.pickYourFace") : t("common.back")
-                    }
+                    ringLabel={panel === null ? t("common.changePicture") : t("common.back")}
                     lit={lit}
                     hasGlow={false}
                     tucked={tucked}
@@ -617,6 +598,11 @@ const TheAccount = ({
                     tuckedTitle={head.title}
                     {...(head.detail === null ? {} : { tuckedDetail: head.detail })}
                   />
+                )}
+                {refusal === null || panel !== null ? null : (
+                  <Words tone="danger" isCentred>
+                    {refusal}
+                  </Words>
                 )}
               </View>
 
@@ -664,23 +650,23 @@ const TheAccount = ({
                 )}
                 {pageOf(panel, isSwiped)}
               </Animated.View>
-              {isChoosing && profile !== null ? (
-                <AFaceChooser
+              {profile === null ? null : (
+                <AFaceEditor
+                  isOpen={isEditing}
                   profile={profile}
-                  from={from}
-                  onLand={() => {
-                    setIsFaceAway(false);
-                    setLit((was) => was + 1);
-                  }}
                   onClose={() => {
-                    setIsChoosing(false);
-                    setIsFaceAway(false);
+                    setIsEditing(false);
                   }}
-                  onMore={() => {
-                    onOpen("profile");
+                  onUse={(choice) => {
+                    setIsEditing(false);
+                    void keepFace(profile.id, choice).then((isKept) => {
+                      if (isKept) {
+                        setLit((was) => was + 1);
+                      }
+                    });
                   }}
                 />
-              ) : null}
+              )}
             </Screen>
           </View>
         </GestureDetector>

@@ -20,6 +20,7 @@ const styles = StyleSheet.create({
   action: { paddingHorizontal: 16, paddingVertical: 14 },
   divider: { alignSelf: "stretch", marginVertical: 12, width: StyleSheet.hairlineWidth },
   field: {
+    includeFontPadding: false,
     borderRadius: 10,
     borderWidth: 1,
     fontFamily: FONTS.sans.medium,

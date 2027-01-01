@@ -8,6 +8,7 @@ import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Icon } from "@ValenceTv/components/Icon/Icon";
 import { cardSizes } from "@ValenceTv/components/MediaCard/cardSizes";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { CatalogueCardProps } from "@ValenceTv/components/CatalogueCard/CatalogueCard.types";
 import { t } from "@ValenceI18n/t";
@@ -93,6 +94,7 @@ const styles = StyleSheet.create({
     marginTop: tokens.space.md,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   hidden: { opacity: 0 },
@@ -111,6 +113,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
   },
 });
 

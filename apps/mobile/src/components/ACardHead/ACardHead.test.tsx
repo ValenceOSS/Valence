@@ -45,7 +45,7 @@ describe("ACardHead", () => {
         inRing={<Text>D</Text>}
         ringMark={<Text>Mark</Text>}
         onRing={jest.fn()}
-        ringLabel="Pick your face"
+        ringLabel="Change picture"
       />,
       { wrapper: CacheScope },
     );

@@ -5,6 +5,7 @@ import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { Shade } from "@ValenceTv/components/Shade/Shade";
 import { ROUND_CARD_SIZE } from "@ValenceTv/components/RoundCard/ROUND_CARD_SIZE";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
 import type { RoundCardProps } from "@ValenceTv/components/RoundCard/RoundCard.types";
@@ -16,10 +17,11 @@ import type { RoundCardProps } from "@ValenceTv/components/RoundCard/RoundCard.t
  *
  * @param media - An episode standing for its programme.
  * @param onPress - Told it was chosen.
+ * @param onFocus - Told when the remote lands on it.
  * @param isUrgent - Whether its pictures are fetched ahead of the others'.
  * @param upTo - Where pressing up from it goes.
  */
-const RoundCard = ({ media, onPress, isUrgent = false, upTo }: RoundCardProps) => {
+const RoundCard = ({ media, onPress, onFocus, isUrgent = false, upTo }: RoundCardProps) => {
   const name = media.seriesTitle ?? media.title;
   const [hasNoLogo, setHasNoLogo] = useState(false);
   const isLettered = media.hasLogo && !hasNoLogo;
@@ -35,6 +37,9 @@ const RoundCard = ({ media, onPress, isUrgent = false, upTo }: RoundCardProps) =
       shadow={{ height: ROUND_CARD_SIZE, cornerRadius: ROUND_CARD_SIZE / 2 }}
       {...(upTo === undefined || upTo === null ? {} : { nextFocusUp: upTo })}
       scale={1.1}
+      onFocus={() => {
+        onFocus?.(media);
+      }}
       onPress={() => {
         onPress(media);
       }}
@@ -96,6 +101,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "700",
     textAlign: "center",
   },

@@ -27,6 +27,7 @@ import { ActionRow } from "@ValenceTv/components/ActionRow/ActionRow";
 import { DownloadPanel } from "@ValenceTv/components/DownloadPanel/DownloadPanel";
 import { TitleSpread } from "@ValenceTv/components/TitleSpread/TitleSpread";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { askLinkedServer } from "@ValenceClient/linking/askLinkedServer";
 import { linkingQueries } from "@ValenceClient/query/linkingQueries";
@@ -671,12 +672,14 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
     fontWeight: "600",
   },
   problem: {
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
 });
 

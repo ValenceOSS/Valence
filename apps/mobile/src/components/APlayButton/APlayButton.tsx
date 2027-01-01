@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   },
   joined: { borderBottomRightRadius: JOIN, borderTopRightRadius: JOIN },
   main: { flex: 1 },
-  said: { fontFamily: FONTS.sans.bold, fontSize: 17 },
+  said: { includeFontPadding: false, fontFamily: FONTS.sans.bold, fontSize: 17 },
   split: { flexDirection: "row", gap: 3 },
   fromTheLeft: { alignSelf: "flex-start" },
   widest: { alignSelf: "center", maxWidth: WIDEST_BUTTON / DRAWN_LARGER, width: "100%" },

@@ -21,6 +21,7 @@ import { PreviewBackdrop } from "@ValenceTv/components/PreviewBackdrop/PreviewBa
 import { TitleLockup } from "@ValenceTv/components/TitleLockup/TitleLockup";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
 import { useHandOff } from "@ValenceTv/navigation/useHandOff";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { withAlpha } from "@ValenceCore/functions/withAlpha";
 import type { HeroProps } from "@ValenceTv/components/Hero/Hero.types";
@@ -257,6 +258,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "500",
   },
   overview: {

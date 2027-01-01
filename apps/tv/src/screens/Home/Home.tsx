@@ -21,6 +21,8 @@ import { useProgress } from "@ValenceTv/library/useProgress";
 import { useRoomToFill } from "@ValenceTv/layout/useRoomToFill";
 import { putOnTheTopShelf } from "@ValenceTv/platform/putOnTheTopShelf";
 import { putOnWatchNext } from "@ValenceTv/platform/putOnWatchNext";
+import { roomAtTheEdge } from "@ValenceTv/theme/roomAtTheEdge";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { UNDER_THE_BAR } from "@ValenceTv/theme/UNDER_THE_BAR";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
@@ -35,6 +37,8 @@ const HERO_TURNS = 5;
 const ASKS_WITHIN_SCREENS = 1.5;
 
 const HEARS_SCROLL_EVERY_MS = 250;
+
+const SETTLES_ON_THE_TOP_MS = 80;
 
 const WATCH_NEXT_MOVES_EVERY_SECONDS = 300;
 
@@ -54,7 +58,8 @@ const WATCH_NEXT_MOVES_EVERY_SECONDS = 300;
  * the first shelves, so the shelves are not drawn first and then pushed down the screen by the hero
  * arriving above them. Only the first time: the libraries changing later keeps the titles at the
  * top until the new ones arrive. Coming back up onto the hero's buttons scrolls the page back to the
- * top, so the hero is seen whole rather than half off the screen above.
+ * top, so the hero is seen whole rather than half off the screen above. It waits until the remote has
+ * settled there: closing the player can land it on Play for an instant on its way back to its card.
  *
  * It is drawn again only when what it is handed changes, not whenever the screen around it is: it
  * stays mounted beneath the other parts, and every move along the bar would otherwise draw every
@@ -82,6 +87,8 @@ const WATCH_NEXT_MOVES_EVERY_SECONDS = 300;
  * @param upTo - The bar along the top, which pressing up from the top of the page goes to.
  * @param playRef - Handed the hero's Play button, which pressing down from the bar goes to, as does
  *   pressing up from anywhere along the first shelf.
+ * @param onLeaveTheTop - Told whether the remote has gone down from the top of the page, so the bar
+ *   can get out of the way of what scrolls up beneath it, and come back with the top.
  * @param isHeldBack - Whether to wait before drawing anything, while somebody's face is still
  *   flying into the bar as they sign in; what it needs is asked for all the same.
  */
@@ -94,6 +101,7 @@ const HomePage = ({
   onFeature,
   upTo,
   playRef,
+  onLeaveTheTop,
   isHeldBack,
 }: HomeProps) => {
   const { progress, isKnown } = useProgress();
@@ -131,9 +139,31 @@ const HomePage = ({
   const isAsking = useRef(false);
   const isStill = useKeepsStill();
 
+  const goingUp = useRef<ReturnType<typeof setTimeout>>(undefined);
+
   const showTheTop = useCallback(() => {
-    list.current?.scrollTo({ y: 0, animated: !isStill });
-  }, [isStill]);
+    clearTimeout(goingUp.current);
+    goingUp.current = setTimeout(() => {
+      onLeaveTheTop(false);
+      list.current?.scrollTo({ y: 0, animated: !isStill });
+    }, SETTLES_ON_THE_TOP_MS);
+  }, [isStill, onLeaveTheTop]);
+
+  useEffect(
+    () => () => {
+      clearTimeout(goingUp.current);
+    },
+    [],
+  );
+
+  const reachedTheTop = useCallback(() => {
+    onLeaveTheTop(false);
+  }, [onLeaveTheTop]);
+
+  const wentDown = useCallback(() => {
+    clearTimeout(goingUp.current);
+    onLeaveTheTop(true);
+  }, [onLeaveTheTop]);
 
   const resume = useCallback(
     (media: MediaSummary) => {
@@ -238,6 +268,7 @@ const HomePage = ({
       {room.height === null ? null : (
         <ScrollView
           ref={list}
+          {...roomAtTheEdge("down")}
           style={{ height: room.height }}
           contentContainerStyle={[styles.inside, featured.length === 0 && styles.underTheBar]}
           showsVerticalScrollIndicator={false}
@@ -267,6 +298,7 @@ const HomePage = ({
               watchable={watchable}
               progress={progress}
               onOpen={onOpen}
+              onFocus={featured.length === 0 ? reachedTheTop : wentDown}
             />
           ) : null}
 
@@ -287,6 +319,7 @@ const HomePage = ({
                   {...(isPosters ? { shape: "poster" as const } : {})}
                   isRound={isRound}
                   isUrgent={at === 0}
+                  onFocus={at === 0 && featured.length === 0 ? reachedTheTop : wentDown}
                   onOpen={playsEpisodes && !isRound ? resume : onOpen}
                   {...(askToDismiss === null || rail.id !== RESUMING
                     ? {}
@@ -300,6 +333,7 @@ const HomePage = ({
                     watchable={watchable}
                     progress={progress}
                     onOpen={onOpen}
+                    onFocus={wentDown}
                   />
                 ) : null}
               </Fragment>
@@ -327,6 +361,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   more: { marginVertical: tokens.space.lg },
   underTheBar: { paddingTop: UNDER_THE_BAR },

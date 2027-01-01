@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { usePluginFields } from "@ValenceClient/plugins/usePluginFields";
 import { PluginBlock } from "@ValenceTv/components/PluginSurface/components/PluginBlock/PluginBlock";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { PluginSurfaceProps } from "@ValenceTv/components/PluginSurface/PluginSurface.types";
 import { FONT_FAMILIES } from "@ValenceNative/theme/FONT_FAMILIES";
@@ -11,6 +12,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.heading,
+    ...lineOnAndroid(tokens.type.heading),
     fontWeight: "600",
   },
 });

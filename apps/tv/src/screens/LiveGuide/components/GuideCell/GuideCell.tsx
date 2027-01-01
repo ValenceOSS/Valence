@@ -2,6 +2,7 @@ import { memo, useCallback } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { liveClockTime } from "@ValenceClient/live/liveClockTime";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { View as ViewElement } from "react-native";
 import type { GuideCellProps } from "@ValenceTv/screens/LiveGuide/components/GuideCell/GuideCell.types";
@@ -121,6 +122,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.text,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   unknown: { fontFamily: FONT_FAMILIES.sans, color: tokens.colours.muted, fontWeight: "400" },
@@ -128,6 +130,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 4,
+    ...lineOnAndroid(tokens.type.small - 4),
   },
   ink: { color: tokens.colours.onWhite },
 });

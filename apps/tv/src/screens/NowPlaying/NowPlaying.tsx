@@ -40,6 +40,7 @@ import { FocusFence } from "@ValenceTv/components/FocusFence/FocusFence";
 import { MusicCover } from "@ValenceTv/components/MusicCover/MusicCover";
 import { useHandOff } from "@ValenceTv/navigation/useHandOff";
 import { useMenuButton } from "@ValenceTv/navigation/useMenuButton";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import { FadeIn } from "@ValenceTv/components/FadeIn/FadeIn";
 import { DevicesPanel } from "@ValenceTv/screens/NowPlaying/components/DevicesPanel/DevicesPanel";
@@ -607,11 +608,13 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: "rgba(255,255,255,0.75)",
     fontSize: tokens.type.body,
+    ...lineOnAndroid(tokens.type.body),
   },
   remote: {
     fontFamily: FONT_FAMILIES.sans,
     color: "rgba(255,255,255,0.6)",
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
   },
   controls: { gap: tokens.space.md },
   transport: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },

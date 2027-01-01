@@ -7,14 +7,15 @@ import { paintStyleOf } from "@ValenceNative/pictures/paintStyleOf";
 import { LETTER_FONT_NAMES } from "@ValenceClient/profiles/LETTER_FONT_NAMES";
 import { AColourSwatches } from "@ValenceMobile/components/AColourSwatches/AColourSwatches";
 import { AFaceChoice } from "@ValenceMobile/components/AFaceEditor/components/AFaceChoice/AFaceChoice";
-import { LETTER_FACES } from "@ValenceMobile/theme/LETTER_FACES";
+import { letterStyle } from "@ValenceMobile/theme/letterStyle";
 import { LETTER_INKS } from "@ValenceNative/library/LETTER_INKS";
 import type { ALetterStudioProps } from "@ValenceMobile/components/AFaceEditor/components/ALetterStudio/ALetterStudio.types";
 import { t } from "@ValenceI18n/t";
 
+const LETTER = 28;
+
 const styles = StyleSheet.create({
   fill: { alignItems: "center", height: "100%", justifyContent: "center", width: "100%" },
-  letter: { fontSize: 28 },
   row: { paddingVertical: 2 },
   section: { gap: 14 },
 });
@@ -64,10 +65,9 @@ const ALetterStudio = ({
             <View style={[styles.fill, paintStyleOf(colour, colourTo)]}>
               <Text
                 style={[
-                  styles.letter,
+                  letterStyle(one, LETTER, profileInitial(name)),
                   {
                     color: LETTER_INKS[facePaint(colour, colourTo).ink],
-                    fontFamily: LETTER_FACES[one],
                   },
                 ]}
               >

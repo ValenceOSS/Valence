@@ -21,8 +21,15 @@ const AT_MOST = 40;
  * @param watchable - The libraries this television plays from.
  * @param progress - How far through each title this viewer is.
  * @param onOpen - Told to open a film's or a programme's page.
+ * @param onFocus - Told which title the remote is on.
  */
-const FavouritesShelfDrawn = ({ viewerId, watchable, progress, onOpen }: FavouritesShelfProps) => {
+const FavouritesShelfDrawn = ({
+  viewerId,
+  watchable,
+  progress,
+  onOpen,
+  onFocus,
+}: FavouritesShelfProps) => {
   const kept = useQuery(viewingQueries.favourites(viewerId));
   const ids = useMemo(() => (kept.data ?? []).slice(0, AT_MOST), [kept.data]);
 
@@ -46,7 +53,15 @@ const FavouritesShelfDrawn = ({ viewerId, watchable, progress, onOpen }: Favouri
     return null;
   }
 
-  return <Shelf title={t("common.favourites")} items={items} progress={progress} onOpen={onOpen} />;
+  return (
+    <Shelf
+      title={t("common.favourites")}
+      items={items}
+      progress={progress}
+      onOpen={onOpen}
+      {...(onFocus === undefined ? {} : { onFocus })}
+    />
+  );
 };
 
 const FavouritesShelf = memo(FavouritesShelfDrawn);

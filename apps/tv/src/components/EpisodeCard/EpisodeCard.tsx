@@ -5,6 +5,7 @@ import { Artwork } from "@ValenceTv/components/Artwork/Artwork";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { ProgressLine } from "@ValenceTv/components/ProgressLine/ProgressLine";
 import { joinFacts } from "@ValenceTv/library/joinFacts";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { EpisodeCardProps } from "@ValenceTv/components/EpisodeCard/EpisodeCard.types";
 import { describeEpisodeNumbers } from "@ValenceCore/functions/describeEpisodeNumbers";
@@ -102,6 +103,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontWeight: "600",
   },
   nameFocused: { color: tokens.colours.text },
@@ -109,6 +111,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: tokens.colours.muted,
     fontSize: tokens.type.small - 2,
+    ...lineOnAndroid(tokens.type.small - 2),
   },
   overview: {
     fontFamily: FONT_FAMILIES.sans,

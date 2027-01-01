@@ -4,6 +4,7 @@ import { useRemote } from "@ValenceTv/remote/useRemote";
 import { formatDuration } from "@ValenceCore/functions/formatDuration";
 import { Focusable } from "@ValenceTv/components/Focusable/Focusable";
 import { useRemoteRing } from "@ValenceTv/remote/useRemoteRing";
+import { lineOnAndroid } from "@ValenceTv/theme/lineOnAndroid";
 import { tokens } from "@ValenceTv/theme/tokens";
 import type { HWEvent } from "react-native";
 import type { ScrubberProps } from "@ValenceTv/components/Scrubber/Scrubber.types";
@@ -115,6 +116,7 @@ const styles = StyleSheet.create({
     fontFamily: FONT_FAMILIES.sans,
     color: "rgba(255,255,255,0.7)",
     fontSize: tokens.type.small,
+    ...lineOnAndroid(tokens.type.small),
     fontVariant: ["tabular-nums"],
   },
 });

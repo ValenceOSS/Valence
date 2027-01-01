@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
   },
   faces: { height: FACE + 4 },
   filled: { bottom: 0, left: 0, position: "absolute", top: 0 },
-  initial: { color: "#ffffff", fontSize: 10, fontWeight: "700" },
+  initial: { includeFontPadding: false, color: "#ffffff", fontSize: 10, fontWeight: "700" },
   times: { flexDirection: "row", justifyContent: "space-between", paddingTop: 6 },
   timeline: { gap: 4, paddingVertical: 8 },
 });

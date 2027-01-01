@@ -124,7 +124,6 @@ const ASetUpTheHousehold = ({ household, onDone }: ASetUpTheHouseholdProps) => {
       )}
 
       <AFaceEditor
-        key={isEditing ? "open" : "shut"}
         isOpen={isEditing}
         profile={face}
         pickedAlready={picked}
