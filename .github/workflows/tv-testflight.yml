@@ -25,9 +25,11 @@ name: "Deploy: Apple TV app to TestFlight"
 # is always open, and carries its commit in the app's build line. A release for the App Store is run
 # with its version and -release, from the command line:
 #
-#   gh workflow run tv-testflight.yml -f ref=main -f version=1.12.0-release
+#   gh workflow run tv-testflight.yml -f version=1.12.0-release
 #
 # and is built as exactly 1.12.0, or refused before the build where Apple could no longer take it.
+# It builds main. Leave ref out for that: on a Mac of our own, every build given ref=main has failed
+# as EAS copies the repository, before it builds anything.
 #
 # Secrets it needs, under Settings → Secrets and variables → Actions:
 #   EXPO_TOKEN         an Expo robot access token for the valence-oss organisation
