@@ -21,7 +21,13 @@ fi
 valence-transcoder serve &
 TRANSCODER_PID=$!
 
+# The server goes first, and is waited for: it gives back the jobs it is running,
+# and those jobs would fail if the transcoder went away under them.
 terminate() {
+  if [ -n "${SERVER_PID:-}" ]; then
+    kill "$SERVER_PID" 2>/dev/null || true
+    wait "$SERVER_PID" 2>/dev/null || true
+  fi
   kill "$TRANSCODER_PID" 2>/dev/null || true
   exit 0
 }

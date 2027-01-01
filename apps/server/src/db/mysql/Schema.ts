@@ -824,6 +824,8 @@ const queuedJob = mysqlTable(
     retryLimit: int("retryLimit").notNull(),
     lastError: mediumtext("lastError"),
     runAfter: moment("runAfter").notNull(),
+    claimedBy: varchar("claimedBy", { length: 36 }),
+    heardFromAt: moment("heardFromAt"),
     finishedAt: moment("finishedAt"),
     createdAt: momentNow("createdAt").notNull(),
   },

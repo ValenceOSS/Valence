@@ -192,7 +192,7 @@ import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { createApp } from "@ValenceServer/App";
 import { announceOnTheNetwork } from "@ValenceServer/discovery/announceOnTheNetwork";
-import { stopAnnouncingOnExit } from "@ValenceServer/discovery/stopAnnouncingOnExit";
+import { finishBeforeExit } from "@ValenceServer/finishBeforeExit";
 import { createRealtimeRegistry } from "@ValenceServer/realtime/createRealtimeRegistry";
 import { createSignedInSockets } from "@ValenceServer/realtime/createSignedInSockets";
 import { createRealtimeHandler } from "@ValenceServer/realtime/createRealtimeHandler";
@@ -9284,14 +9284,20 @@ const server = serve(serving, (info) => {
         );
         log.info("server", "Announced on the local network, for clients there to find");
       });
-    stopAnnouncingOnExit((done) => {
-      if (onTheNetwork.stop === null) {
-        done();
-      } else {
-        onTheNetwork.stop(done);
-      }
-    });
   }
+});
+
+finishBeforeExit(async () => {
+  await Promise.all([
+    jobs.stop(),
+    new Promise<void>((resolve) => {
+      if (onTheNetwork.stop === null) {
+        resolve();
+      } else {
+        onTheNetwork.stop(resolve);
+      }
+    }),
+  ]);
 });
 
 nodeWebSocket.injectWebSocket(server);

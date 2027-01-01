@@ -749,4 +749,221 @@ describe("createJobQueue", () => {
     expect(await rowOf("old")).toBeUndefined();
     expect(await rowOf("recent")).toBeDefined();
   });
+
+  it("puts back a job whose server has not been heard from, and leaves one that is still running", async () => {
+    const gate = aGate();
+    const handler = vi.fn(() => gate.passed);
+    const first = aQueue({ handlers: { [SCAN]: handler }, beatEveryMs: 20, leaseMs: 200 });
+
+    await first.startWorking();
+
+    const id = await first.enqueue(SCAN, { libraryId: "films" });
+
+    await vi.waitFor(() => {
+      expect(handler).toHaveBeenCalledTimes(1);
+    });
+
+    const second = aQueue({ handlers: { [SCAN]: handler }, beatEveryMs: 20, leaseMs: 200 });
+
+    await second.startWorking();
+    await new Promise((resolve) => {
+      setTimeout(resolve, 400);
+    });
+
+    expect(handler).toHaveBeenCalledTimes(1);
+
+    await db.insert(queuedJob).values({
+      id: "left-by-a-crash",
+      kind: SCAN,
+      payload: {},
+      state: "running",
+      attempts: 1,
+      retryLimit: 2,
+      runAfter: new Date(0),
+      claimedBy: "a server that crashed",
+      heardFromAt: new Date(Date.now() - 1000),
+    });
+
+    await vi.waitFor(() => {
+      expect(handler).toHaveBeenCalledWith("left-by-a-crash", {}, { attempt: 2 });
+    });
+    expect(await rowOf(id)).toMatchObject({ state: "running", attempts: 1 });
+
+    gate.open();
+  });
+
+  it("stops a job another server has taken over, without writing over how it stands", async () => {
+    const gate = aGate();
+    const queue = aQueue({ handlers: { [SCAN]: () => gate.passed }, beatEveryMs: 20 });
+
+    await queue.startWorking();
+
+    const id = (await queue.enqueue(SCAN, { libraryId: "films" })) ?? "";
+
+    await vi.waitFor(() => {
+      expect(queue.listRunning()).toHaveLength(1);
+    });
+    await db
+      .update(queuedJob)
+      .set({ claimedBy: "another server", heardFromAt: new Date() })
+      .where(eq(queuedJob.id, id));
+    await vi.waitFor(() => {
+      expect(queue.isCancelled(id)).toBe(true);
+    });
+
+    gate.open();
+
+    await vi.waitFor(() => {
+      expect(queue.listRunning()).toHaveLength(0);
+    });
+    expect(await rowOf(id)).toMatchObject({ state: "running", claimedBy: "another server" });
+  });
+
+  it("saves how a job ended once the database answers again, without running it twice", async () => {
+    let refusals = 0;
+    const handler = vi.fn(() => {
+      refusals = 2;
+
+      return Promise.resolve();
+    });
+    const onFinished = vi.fn();
+    const onProblem = vi.fn();
+    const reallyUpdate = db.update.bind(db);
+    const update = vi.spyOn(db, "update");
+    const queue = aQueue({ handlers: { [CHECK_DISK]: handler }, onFinished, onProblem });
+
+    await queue.startWorking();
+    update.mockImplementation((table) => {
+      if (refusals > 0) {
+        refusals -= 1;
+
+        throw new Error("the connection was lost");
+      }
+
+      return reallyUpdate(table);
+    });
+
+    const id = await queue.enqueue(CHECK_DISK, {});
+
+    await vi.waitFor(
+      async () => {
+        expect(await rowOf(id)).toMatchObject({ state: "completed" });
+      },
+      { timeout: 5000 },
+    );
+    update.mockRestore();
+
+    expect(handler).toHaveBeenCalledTimes(1);
+    expect(onFinished).toHaveBeenCalledTimes(1);
+    expect(onFinished).toHaveBeenCalledWith(expect.objectContaining({ reason: null }));
+    expect(onProblem).toHaveBeenCalledWith("the connection was lost");
+  });
+
+  it("goes on without a stopped job that never ends, and hears nothing more from it", async () => {
+    const gate = aGate();
+    const finished: string[] = [];
+    const onProgress = vi.fn();
+    const queue = aQueue({
+      handlers: {
+        [SCAN]: (_, payload) =>
+          payload["libraryId"] === "films" ? gate.passed : Promise.resolve(),
+      },
+      givesUpAfterMs: 50,
+      onFinished: ({ jobId }) => {
+        finished.push(jobId);
+      },
+      onProgress,
+    });
+
+    await queue.startWorking();
+
+    const hung = (await queue.enqueue(SCAN, { libraryId: "films" })) ?? "";
+
+    await vi.waitFor(() => {
+      expect(queue.listRunning()).toHaveLength(1);
+    });
+
+    const next = await queue.enqueue(SCAN, { libraryId: "shows" });
+
+    await queue.cancel(hung);
+
+    await vi.waitFor(async () => {
+      expect(await rowOf(next)).toMatchObject({ state: "completed" });
+    });
+    expect(await rowOf(hung)).toMatchObject({ state: "cancelled" });
+    expect(queue.isCancelled(hung)).toBe(true);
+
+    queue.reportProgress(hung, verbatimMessage("still going"), 1, 2);
+
+    expect(onProgress).not.toHaveBeenCalled();
+
+    gate.open();
+
+    await vi.waitFor(() => {
+      expect(queue.isCancelled(hung)).toBe(false);
+    });
+    expect(finished.filter((jobId) => jobId === hung)).toHaveLength(1);
+  });
+
+  it("gives back what it is running when the server stops, without using up a try", async () => {
+    const queue = aQueue({
+      handlers: {
+        [SCAN]: () => new Promise(() => undefined),
+        [TRICKPLAY]: () => new Promise(() => undefined),
+      },
+      perKind: { [TRICKPLAY]: { retries: 0 } },
+    });
+
+    await queue.startWorking();
+
+    const scan = await queue.enqueue(SCAN, { libraryId: "films" });
+    const once = await queue.enqueue(TRICKPLAY, { libraryId: "films" });
+
+    await vi.waitFor(() => {
+      expect(queue.listRunning()).toHaveLength(2);
+    });
+    await queue.stop();
+
+    expect(await rowOf(scan)).toMatchObject({ state: "queued", attempts: 0, claimedBy: null });
+    expect(await rowOf(once)).toMatchObject({ state: "failed", lastError: "The server stopped." });
+  });
+
+  it("gives back a job that fails because the server is stopping", async () => {
+    const gate = aGate();
+    const onFinished = vi.fn();
+    const queue = aQueue({ handlers: { [SCAN]: () => gate.passed }, onFinished });
+
+    await queue.startWorking();
+
+    const id = await queue.enqueue(SCAN, { libraryId: "films" });
+
+    await vi.waitFor(() => {
+      expect(queue.listRunning()).toHaveLength(1);
+    });
+
+    const stopped = queue.stop();
+
+    gate.fail(new Error("the media service went away"));
+    await stopped;
+
+    expect(await rowOf(id)).toMatchObject({ state: "queued", attempts: 0 });
+    expect(onFinished).not.toHaveBeenCalled();
+  });
+
+  it("looks for work with one read while there is none, however many kinds there are", async () => {
+    const claims = vi.spyOn(db, "transaction");
+    const queue = aQueue({
+      handlers: Object.fromEntries(
+        Array.from({ length: 50 }, (_, at) => [`kind.${at.toString()}`, () => Promise.resolve()]),
+      ),
+    });
+
+    await queue.startWorking();
+    await new Promise((resolve) => {
+      setTimeout(resolve, 100);
+    });
+
+    expect(claims).not.toHaveBeenCalled();
+    claims.mockRestore();
+  });
 });

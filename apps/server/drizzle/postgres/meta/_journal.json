@@ -1457,6 +1457,13 @@
       "when": 1798727239729,
       "tag": "0207_futuristic_callisto",
       "breakpoints": true
+    },
+    {
+      "idx": 208,
+      "version": "7",
+      "when": 1798821162678,
+      "tag": "0208_job_claims",
+      "breakpoints": true
     }
   ]
 }
