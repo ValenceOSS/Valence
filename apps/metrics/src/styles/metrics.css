@@ -1,6 +1,8 @@
 @import "@valence/ui/src/styles/valence.css";
+@import "@valence/labs-core/src/styles/app.css";
 @import "@valence/ui/src/styles/site.css";
 @source "../";
+@source "../../../../packages/labs/core/src";
 
 body {
   user-select: text;

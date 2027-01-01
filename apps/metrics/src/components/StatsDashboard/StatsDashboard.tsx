@@ -133,10 +133,9 @@ const StatsDashboard = ({ stats, downloads }: StatsDashboardProps) => {
             description="Which version, how it was installed, and where it is watched."
             ground="features"
           >
-            <div className={GRID}>
+            <div className="grid gap-3 md:grid-cols-3">
               <ShareCard title="Version" rows={stats.versions} />
               <ShareCard title="How it is installed" rows={stats.installMethods} />
-              <ShareCard title="Database" rows={stats.databases} />
               <ShareCard
                 title="Apps people watch on"
                 rows={stats.clients}

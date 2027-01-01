@@ -18,6 +18,7 @@
     "@valence/contracts": "workspace:*",
     "@valence/core": "workspace:*",
     "@valence/i18n": "workspace:*",
+    "@valence/labs-core": "workspace:*",
     "@valence/ui": "workspace:*",
     "drizzle-orm": "0.45.2",
     "motion": "14.14.0",

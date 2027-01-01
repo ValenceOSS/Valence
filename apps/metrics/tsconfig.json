@@ -21,6 +21,7 @@
     { "path": "../../packages/contracts" },
     { "path": "../../packages/core" },
     { "path": "../../packages/i18n" },
+    { "path": "../../packages/labs/core" },
     { "path": "../../packages/ui" }
   ]
 }

@@ -658,6 +658,9 @@ importers:
       '@valence/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
+      '@valence/labs-core':
+        specifier: workspace:*
+        version: link:../../packages/labs/core
       '@valence/ui':
         specifier: workspace:*
         version: link:../../packages/ui
