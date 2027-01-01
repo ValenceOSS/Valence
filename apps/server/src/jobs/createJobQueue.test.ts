@@ -1050,4 +1050,73 @@ describe("createJobQueue", () => {
       expect(handler).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    { fate: "is waiting to be tried again", retries: 2, isTakenUp: false },
+    { fate: "has failed for good", retries: 0, isTakenUp: false },
+    { fate: "has been taken up by another server", retries: 2, isTakenUp: true },
+  ])(
+    "stops a failed job asked to stop as its failure is written, though by then it $fate",
+    async ({ retries, isTakenUp }) => {
+      const written = aGate();
+      const answered = aGate();
+      const queue = aQueue({
+        handlers: { [CHECK_DISK]: () => Promise.reject(new Error("the disk is gone")) },
+        perKind: { [CHECK_DISK]: { retries } },
+        onFinished: () => {
+          const reallyUpdate = db.update.bind(db);
+          const update = vi.spyOn(db, "update").mockImplementationOnce((table) => {
+            const builder = reallyUpdate(table);
+            const reallySet = builder.set.bind(builder);
+
+            vi.spyOn(builder, "set").mockImplementation((values) => {
+              const setting = reallySet(values);
+              const reallyWhere = setting.where.bind(setting);
+
+              vi.spyOn(setting, "where").mockImplementation((condition) => {
+                const writing = reallyWhere(condition);
+                const reallyThen = writing.then.bind(writing);
+
+                vi.spyOn(writing, "then").mockImplementation((resolve, reject) =>
+                  reallyThen(async (result) => {
+                    written.open();
+                    await answered.passed;
+
+                    return result;
+                  }).then(resolve, reject),
+                );
+
+                return writing;
+              });
+
+              return setting;
+            });
+            update.mockRestore();
+
+            return builder;
+          });
+        },
+      });
+
+      await queue.startWorking();
+
+      const id = (await queue.enqueue(CHECK_DISK, {})) ?? "";
+
+      await written.passed;
+      await expect(queue.cancel(id)).resolves.toBe(true);
+
+      if (isTakenUp) {
+        await db
+          .update(queuedJob)
+          .set({ state: "running", claimedBy: "another server", heardFromAt: new Date() })
+          .where(eq(queuedJob.id, id));
+      }
+
+      answered.open();
+
+      await vi.waitFor(async () => {
+        expect(await rowOf(id)).toMatchObject({ state: "cancelled" });
+      });
+    },
+  );
 });

@@ -276,6 +276,7 @@ const createJobQueue = ({
             eq(queuedJob.state, "queued"),
             lte(queuedJob.runAfter, new Date()),
             busy.length === 0 ? undefined : notInArray(queuedJob.subject, busy),
+            running.size === 0 ? undefined : notInArray(queuedJob.id, [...running.keys()]),
           ),
         )
         .orderBy(asc(queuedJob.runAfter), asc(queuedJob.createdAt))
@@ -356,15 +357,18 @@ const createJobQueue = ({
   };
 
   /**
-   * Stops a job that is waiting to be tried.
+   * Stops a job that failed, wherever it has got to since: failed for good, waiting to be tried again,
+   * or taken up by another queue, which stops it once it finds the job is no longer its own.
    *
    * @param jobId - The job.
    */
-  const dropWaiting = async (jobId: string): Promise<void> => {
+  const stopAfterFailing = async (jobId: string): Promise<void> => {
     await db
       .update(queuedJob)
       .set({ state: "cancelled", finishedAt: new Date() })
-      .where(and(eq(queuedJob.id, jobId), eq(queuedJob.state, "queued")));
+      .where(
+        and(eq(queuedJob.id, jobId), inArray(queuedJob.state, ["queued", "running", "failed"])),
+      );
   };
 
   /**
@@ -562,7 +566,7 @@ const createJobQueue = ({
       );
 
       if (failure !== null && cancelled.has(job.id)) {
-        await keepSaving(() => dropWaiting(job.id));
+        await keepSaving(() => stopAfterFailing(job.id));
       }
 
       if (isSaved) {
