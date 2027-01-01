@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { book, library, mediaItem } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { book, library, mediaItem } from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { twoLinkingServers } from "@ValenceServer/testing/twoLinkingServers";
 import { createDatabaseLinkStore } from "@ValenceServer/linking/createDatabaseLinkStore";

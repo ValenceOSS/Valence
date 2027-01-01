@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library } from "@ValenceServer/db/Schema";
 import { createDatabaseMediaOriginStore } from "@ValenceServer/origins/createDatabaseMediaOriginStore";
 
 const STARTING_THE_DATABASE_MS = 60_000;

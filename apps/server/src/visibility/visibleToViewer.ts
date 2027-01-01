@@ -1,9 +1,9 @@
 import { and, not, notInArray } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
+import { mediaItem } from "@ValenceServer/db/Schema";
 import type { SQL } from "drizzle-orm";
 import { hiddenByViewer } from "@ValenceServer/visibility/hiddenByViewer";
 import { reachableByViewer } from "@ValenceServer/visibility/reachableByViewer";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { fromLinkedServersOnly } from "@ValenceServer/visibility/fromLinkedServersOnly";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { notStreamed } from "@ValenceServer/visibility/notStreamed";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { favourite, mediaItem } from "#dialect/Schema";
+import { favourite, mediaItem } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { isLikedBy } from "@ValenceServer/music/isLikedBy";

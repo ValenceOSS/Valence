@@ -1,7 +1,7 @@
 import { and, eq, exists, or, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { hidden, mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { hidden, mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**

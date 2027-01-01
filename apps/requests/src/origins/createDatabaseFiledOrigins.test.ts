@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { arrApp } from "#dialect/Schema";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { arrApp } from "@ValenceRequests/db/Schema";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseDownloadClientStore } from "@ValenceRequests/downloads/createDatabaseDownloadClientStore";
 import { createDatabaseSentDownloadStore } from "@ValenceRequests/downloads/createDatabaseSentDownloadStore";
 import { createDatabaseMediaRequestStore } from "@ValenceRequests/mediaRequests/createDatabaseMediaRequestStore";

@@ -1,6 +1,6 @@
 import { asc } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { library, mediaItem } from "#dialect/Schema";
+import { library, mediaItem } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { shuffledBy } from "@ValenceServer/smart/shuffledBy";

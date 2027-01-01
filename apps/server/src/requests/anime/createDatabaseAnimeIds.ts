@@ -1,6 +1,6 @@
 import { and, asc, eq, inArray, isNotNull, isNull, lt, or } from "drizzle-orm";
-import { library, series, titleEdit } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { library, series, titleEdit } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 type AnimeIds = { anilistId: number | null; malId: number | null };
 

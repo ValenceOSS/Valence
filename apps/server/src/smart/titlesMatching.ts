@@ -18,7 +18,7 @@ import {
 import type { SQL } from "drizzle-orm";
 import { nullsLast } from "@ValenceDatabase/nullsLast";
 import { qualified } from "@ValenceDatabase/qualified";
-import { library, mediaItem, rating, series, watchProgress } from "#dialect/Schema";
+import { library, mediaItem, rating, series, watchProgress } from "@ValenceServer/db/Schema";
 import { MOST_SMART_ENTRIES } from "@ValenceContracts/schemas/SmartRules";
 import { yourStars } from "@ValenceServer/library/yourStars";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";
@@ -27,7 +27,7 @@ import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
 import { daysBefore } from "@ValenceServer/smart/daysBefore";
 import { hasAnyGenre } from "@ValenceServer/smart/hasAnyGenre";
 import { shuffledBy } from "@ValenceServer/smart/shuffledBy";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   TitleOrder,
   TitleRule,

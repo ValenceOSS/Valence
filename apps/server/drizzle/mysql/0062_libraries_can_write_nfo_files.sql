@@ -1,1 +1,0 @@
-ALTER TABLE `library` ADD `writesNfo` boolean DEFAULT false NOT NULL;

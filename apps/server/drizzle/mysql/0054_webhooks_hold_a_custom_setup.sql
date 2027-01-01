@@ -1,1 +1,0 @@
-ALTER TABLE `webhook_subscription` ADD `custom` json;

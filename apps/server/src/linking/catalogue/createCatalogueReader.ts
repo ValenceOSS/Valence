@@ -10,9 +10,9 @@ import {
   musicTrack,
   musicTrackArtist,
   series,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { SHARED_ELSEWHERE } from "@ValenceServer/linking/catalogue/SHARED_ELSEWHERE";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { CataloguePageSchema } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 import type { CataloguePage } from "@ValenceServer/linking/catalogue/CataloguePageSchema";
 import { peerMayReach } from "@ValenceServer/linking/peerMayReach";

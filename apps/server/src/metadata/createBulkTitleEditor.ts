@@ -1,13 +1,13 @@
 import { replaceInTitleValue } from "@ValenceCore/functions/replaceInTitleValue";
 import { randomUUID } from "node:crypto";
 import { and, inArray, isNull } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
+import { mediaItem } from "@ValenceServer/db/Schema";
 import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
 import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { LIST_FIELDS } from "@ValenceContracts/schemas/BulkTitleEdit";
 import { TitleFieldSchema } from "@ValenceContracts/schemas/TitleEdit";
 import { z } from "zod";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   BulkFieldState,
   BulkTarget,

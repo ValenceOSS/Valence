@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { user } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { user } from "@ValenceServer/db/Schema";
 import { AuditQuerySchema } from "@ValenceContracts/schemas/Audit";
 import { createDatabaseAuditService } from "@ValenceServer/audit/createDatabaseAuditService";
 

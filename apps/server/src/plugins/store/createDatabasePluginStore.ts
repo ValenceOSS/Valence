@@ -16,12 +16,12 @@ import {
   pluginSecret,
   pluginStorage,
   rolePermission,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 import { upsert } from "@ValenceDatabase/upsert";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   ConnectionRecord,
   CredentialRecord,

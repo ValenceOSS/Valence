@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it, vi } from "vitest";
-import { user } from "#dialect/Schema";
+import { user } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aSourceToImport, aSourceUser } from "@ValenceServer/imports/aSourceToImport";
 import { bringPersonAcross } from "@ValenceServer/imports/bringPersonAcross";

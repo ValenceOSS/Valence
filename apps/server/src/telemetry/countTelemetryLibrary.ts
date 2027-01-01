@@ -1,7 +1,7 @@
 import { and, count, eq, isNotNull, isNull, or } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { book, library, mediaItem, musicTrack } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { book, library, mediaItem, musicTrack } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 type LibraryCounts = {
   films: number;

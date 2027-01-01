@@ -5,8 +5,8 @@ import { chooseVideoChapters } from "@ValenceServer/chapters/chooseVideoChapters
 import { KeptEditsSchema } from "@ValenceServer/chapters/KeptEditsSchema";
 import { KeptFoundSchema } from "@ValenceServer/chapters/KeptFoundSchema";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
-import { mediaItem, mediaSegment } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, mediaSegment } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { effectiveSegmentsOf } from "@ValenceServer/segments/effectiveSegmentsOf";
 import { HeldSegmentSchema } from "@ValenceServer/segments/HeldSegment";
 import type { HeldSegment } from "@ValenceServer/segments/HeldSegment";

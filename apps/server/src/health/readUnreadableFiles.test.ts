@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { book, bookChapter, jobRun, jobRunIssue, library, mediaItem } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import {
+  book,
+  bookChapter,
+  jobRun,
+  jobRunIssue,
+  library,
+  mediaItem,
+} from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { readUnreadableFiles } from "@ValenceServer/health/readUnreadableFiles";
 

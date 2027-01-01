@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { anArrApp } from "@ValenceRequests/arrApps/testing/anArrApp";
 import { createDatabaseArrAppStore } from "@ValenceRequests/arrApps/createDatabaseArrAppStore";
 

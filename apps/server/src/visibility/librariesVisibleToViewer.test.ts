@@ -1,10 +1,9 @@
 import { and, asc } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { createDatabase } from "#dialect/createDatabase";
-import { NOWHERE } from "#dialect/NOWHERE";
-import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
-import { library, profileLibraryBlock, viewerProfile } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
+import { NOWHERE } from "@ValenceServer/db/NOWHERE";
+import { library, profileLibraryBlock, viewerProfile } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 import { aVisibilityPlayground } from "@ValenceServer/visibility/aVisibilityPlayground";
@@ -21,14 +20,12 @@ const WATCHER: Viewer = {
 const asked = (viewer: Viewer): string => {
   const { db } = createDatabase(NOWHERE);
 
-  return sqlAsPostgresQuotes(
-    db
-      .select({ id: library.id })
-      .from(library)
-      .where(and(librariesVisibleToViewer(db, viewer)))
-      .orderBy(asc(library.name))
-      .toSQL().sql,
-  );
+  return db
+    .select({ id: library.id })
+    .from(library)
+    .where(and(librariesVisibleToViewer(db, viewer)))
+    .orderBy(asc(library.name))
+    .toSQL().sql;
 };
 
 /**

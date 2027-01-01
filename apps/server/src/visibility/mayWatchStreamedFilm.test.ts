@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { profileAgeCeiling, profileLibraryBlock, viewerProfile } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { profileAgeCeiling, profileLibraryBlock, viewerProfile } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { aVisibilityPlayground } from "@ValenceServer/visibility/aVisibilityPlayground";
 import { mayWatchStreamedFilm } from "@ValenceServer/visibility/mayWatchStreamedFilm";
 

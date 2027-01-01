@@ -63,13 +63,12 @@ const PrivacyPage = () => (
         Once a day, a Valence server sends us one short report about itself, if whoever runs it has
         turned that on. It holds the release it runs and how it was installed; the system, kernel
         release and architecture; the processor's model and number of cores; roughly how much memory
-        the machine has; its graphics cards and the hardware encoders that work on them; whether its
-        database is Postgres, MySQL or MariaDB; roughly how many films, episodes, songs and books
-        its own libraries hold; and roughly how many browsers, desktop, television and phone apps
-        played something since the last report. Every count is a band, such as 100 to 999, never the
-        number itself. The report also carries a random install ID the server makes for itself,
-        which comes from nothing about the machine or the people using it, so that one install
-        counts once.
+        the machine has; its graphics cards and the hardware encoders that work on them; which
+        database it runs on; roughly how many films, episodes, songs and books its own libraries
+        hold; and roughly how many browsers, desktop, television and phone apps played something
+        since the last report. Every count is a band, such as 100 to 999, never the number itself.
+        The report also carries a random install ID the server makes for itself, which comes from
+        nothing about the machine or the people using it, so that one install counts once.
       </p>
       <p>
         It never holds names, email addresses, usernames, titles, file names or paths, the addresses

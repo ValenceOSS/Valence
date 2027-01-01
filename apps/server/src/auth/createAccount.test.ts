@@ -1,9 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { eq } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { AUTH_PROVIDER } from "#dialect/AUTH_PROVIDER";
-import { authSchema, session, user } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { authSchema, session, user } from "@ValenceServer/db/Schema";
 import { createAuth } from "@ValenceServer/auth/Auth";
 import { readEnv } from "@ValenceServer/env/Env";
 import { createMemorySettingsStore } from "@ValenceServer/settings/createMemorySettingsStore";
@@ -25,7 +24,7 @@ const anAuth = async () => {
   const created = vi.fn<(userId: string) => Promise<void>>().mockResolvedValue(undefined);
   const auth = createAuth({
     env: readEnv({ AUTH_RATE_LIMIT_ENABLED: "false" }),
-    database: drizzleAdapter(db, { provider: AUTH_PROVIDER, schema: authSchema }),
+    database: drizzleAdapter(db, { provider: "pg", schema: authSchema }),
     settings: createMemorySettingsStore(
       ServerSettingsSchema.parse({
         trustedOrigins: [],

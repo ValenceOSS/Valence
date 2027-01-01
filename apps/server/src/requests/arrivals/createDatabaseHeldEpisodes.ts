@@ -1,7 +1,7 @@
 import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { and, eq, isNotNull } from "drizzle-orm";
-import { mediaItem, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, series } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { HeldEpisode } from "@ValenceContracts/schemas/MediaRequest";
 
 /**

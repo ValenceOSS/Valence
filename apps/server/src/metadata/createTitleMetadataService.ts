@@ -1,6 +1,6 @@
 import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
 import { and, eq, inArray, isNull, isNotNull, or } from "drizzle-orm";
-import { mediaItem, series } from "#dialect/Schema";
+import { mediaItem, series } from "@ValenceServer/db/Schema";
 import { certificationAgeOf } from "@ValenceServer/library/certificationAgeOf";
 import { readStoredCertifications } from "@ValenceServer/library/readStoredCertifications";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
@@ -16,7 +16,7 @@ import { subjectKeysOf } from "@ValenceServer/metadata/subjectKeysOf";
 import { valuesOfCandidate } from "@ValenceServer/metadata/valuesOfCandidate";
 import { retryingDeadlocks } from "@ValenceServer/metadata/retryingDeadlocks";
 import { z } from "zod";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { CatalogueDescription, SeriesShape } from "@ValenceServer/library/MetadataProvider";
 import type {
   MatchPreview,

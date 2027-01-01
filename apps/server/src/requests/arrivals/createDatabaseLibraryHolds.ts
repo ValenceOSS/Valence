@@ -2,8 +2,8 @@ import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasS
 import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { hasSomethingStillThere } from "@ValenceServer/visibility/hasSomethingStillThere";
 import { and, inArray } from "drizzle-orm";
-import { mediaItem, musicAlbum, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, musicAlbum, series } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { HeldKind } from "@ValenceServer/requests/arrivals/HeldKind";
 
 /**

@@ -4,8 +4,15 @@ import { artistHasSomethingStillThere } from "@ValenceServer/visibility/artistHa
 import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
 import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { and, eq, isNotNull, isNull } from "drizzle-orm";
-import { book, library, mediaItem, musicAlbum, musicArtist, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import {
+  book,
+  library,
+  mediaItem,
+  musicAlbum,
+  musicArtist,
+  series,
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { HeldTitle } from "@ValenceServer/requests/titles/HeldTitle";
 
 /**

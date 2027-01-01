@@ -1,6 +1,6 @@
 import { isNull } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
+import { mediaItem } from "@ValenceServer/db/Schema";
 
 /**
  * Whether an administrator has left an item in play, rather than excluded it from everything but

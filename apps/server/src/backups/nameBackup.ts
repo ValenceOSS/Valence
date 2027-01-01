@@ -1,4 +1,4 @@
-import { SNAPSHOT_SUFFIX } from "#dialect/SNAPSHOT_SUFFIX";
+import { SNAPSHOT_SUFFIX } from "@ValenceServer/db/SNAPSHOT_SUFFIX";
 
 /**
  * Names a backup taken outside an upgrade, in the same shape as the snapshots taken before one, so

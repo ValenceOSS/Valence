@@ -16,7 +16,6 @@ const READING: TelemetryReading = {
     TranscodeDeviceSchema.parse({ id: "gpu0", name: "GeForce RTX 5080", vendor: "nvidia" }),
   ],
   accels: ["nvenc", "vaapi"],
-  database: "postgres",
   library: { films: 412, episodes: 5120, tracks: 0, books: 3 },
   clients: { browser: 2, desktop: 0, tv: 1, phone: 0 },
 };

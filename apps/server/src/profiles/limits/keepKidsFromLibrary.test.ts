@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library, libraryBlock, user, viewerProfile } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library, libraryBlock, user, viewerProfile } from "@ValenceServer/db/Schema";
 import { createDatabaseProfileLimits } from "@ValenceServer/profiles/limits/createDatabaseProfileLimits";
 import { keepKidsFromLibrary } from "@ValenceServer/profiles/limits/keepKidsFromLibrary";
 

@@ -1,8 +1,8 @@
 import { upsert } from "@ValenceDatabase/upsert";
 import { randomUUID } from "node:crypto";
 import { and, desc, eq } from "drizzle-orm";
-import { continueWatchingDismissal, watchProgress } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { continueWatchingDismissal, watchProgress } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { WatchProgressService } from "@ValenceServer/progress/WatchProgressService";
 
 /**

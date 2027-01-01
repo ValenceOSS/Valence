@@ -1,7 +1,7 @@
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { eq } from "drizzle-orm";
-import { indexer } from "#dialect/Schema";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import { indexer } from "@ValenceRequests/db/Schema";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type { IndexerRecord, IndexerStore } from "@ValenceRequests/indexers/IndexerRecord";
 
 type IndexerRow = typeof indexer.$inferSelect;

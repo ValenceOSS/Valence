@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { upsert } from "@ValenceDatabase/upsert";
-import { serverSetting } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { serverSetting } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { JobPauses, JobPauseStore } from "@ValenceServer/jobs/JobPauseStore";
 
 const PAUSES_KEY = "jobPauses";

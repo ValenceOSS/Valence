@@ -24,11 +24,8 @@ reference, not a substitute for reading it.
    `@ValenceCore/*`, `@ValenceSDK/*`, `@ValenceDatabase/*`, `@ValenceI18n/*`,
    `@ValenceNative/*`, `@ValenceLabs/core/*`, `@ValenceLabs/graphs/*`,
    `@ValenceLabs/screens/*`, `@ValenceLabsSite/*` and the rest of `tsconfig.paths.json`, for a
-   file in the same folder too. The exceptions are `#dialect/*` inside `apps/server`,
-   `apps/requests` and `packages/database`, a package subpath import resolved by
-   build condition to the package's postgres folder, or its mysql folder under
-   the `mysql` condition; `#sandbox/*` for the plugin sandbox, which Node runs as written; and
-   `@import`, `@source` and `url()` inside a `.css` file.
+   file in the same folder too. The exceptions are `#sandbox/*` for the plugin sandbox, which Node
+   runs as written, and `@import`, `@source` and `url()` inside a `.css` file.
 4. **No `index.ts` / `index.tsx`.** No barrel files, ever.
 5. **`export { ComponentName }`** — named exports only, no default exports and
    no module objects. One member per file, filename matches the member. Set
@@ -84,20 +81,20 @@ standalone functions. snake_case for Rust modules.
 
 ## Stack
 
-| Layer         | Choice                                              |
-| ------------- | --------------------------------------------------- |
-| API contract  | Hono + `@hono/zod-openapi`                          |
-| API reference | Scalar, on the documentation site (`apps/docs`)     |
-| Auth          | better-auth                                         |
-| Data          | Postgres, MySQL or MariaDB + Drizzle; jobs in-house |
-| Plugins       | Process-per-plugin, brokered                        |
-| Media         | Rust + FFmpeg child process                         |
-| UI            | Radix + Tailwind + CVA + Motion                     |
-| Desktop       | Electron, a window onto the server                  |
-| Phone         | Expo + React Native, no admin                       |
-| Lint          | oxlint (type-aware) + oxfmt + husky                 |
-| Realtime      | One WebSocket, viewer + admin feeds                 |
-| Web state     | TanStack Query + TanStack Router                    |
+| Layer         | Choice                                          |
+| ------------- | ----------------------------------------------- |
+| API contract  | Hono + `@hono/zod-openapi`                      |
+| API reference | Scalar, on the documentation site (`apps/docs`) |
+| Auth          | better-auth                                     |
+| Data          | Postgres + Drizzle; jobs in-house               |
+| Plugins       | Process-per-plugin, brokered                    |
+| Media         | Rust + FFmpeg child process                     |
+| UI            | Radix + Tailwind + CVA + Motion                 |
+| Desktop       | Electron, a window onto the server              |
+| Phone         | Expo + React Native, no admin                   |
+| Lint          | oxlint (type-aware) + oxfmt + husky             |
+| Realtime      | One WebSocket, viewer + admin feeds             |
+| Web state     | TanStack Query + TanStack Router                |
 
 **Not used:** the shadcn registry (its conventions are adopted, its generated code
 is not), Redis, SQLite, MongoDB, pg-boss, tRPC as a primary API, barrel files.

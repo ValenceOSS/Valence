@@ -1,7 +1,13 @@
 import { and, eq, exists, or, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { mediaItem, musicAlbum, musicArtist, musicTrack, musicTrackArtist } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import {
+  mediaItem,
+  musicAlbum,
+  musicArtist,
+  musicTrack,
+  musicTrackArtist,
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 
 /**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   book,
   bookChapter,
@@ -14,7 +14,7 @@ import {
   series,
   user,
   viewerProfile,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { createDatabaseMediaRefs } from "@ValenceServer/plugins/host/createDatabaseMediaRefs";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";

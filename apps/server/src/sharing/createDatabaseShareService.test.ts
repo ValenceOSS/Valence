@@ -1,9 +1,8 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { createDatabase } from "#dialect/createDatabase";
-import { NOWHERE } from "#dialect/NOWHERE";
-import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
+import { NOWHERE } from "@ValenceServer/db/NOWHERE";
 import {
   book,
   library,
@@ -13,7 +12,7 @@ import {
   shareVisit,
   user,
   viewerProfile,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import {
   columnsFor,
@@ -67,27 +66,23 @@ const aSharedFilm = async () => {
 const asked = () => {
   const { db } = createDatabase(NOWHERE);
 
-  const mine = sqlAsPostgresQuotes(
-    db
-      .select(columnsFor(db))
-      .from(share)
-      .leftJoin(mediaItem, eq(mediaItem.id, share.mediaItemId))
-      .leftJoin(series, eq(series.id, share.seriesId))
-      .leftJoin(book, eq(book.id, share.bookId))
-      .where(eq(share.createdBy, "ada"))
-      .toSQL().sql,
-  );
+  const mine = db
+    .select(columnsFor(db))
+    .from(share)
+    .leftJoin(mediaItem, eq(mediaItem.id, share.mediaItemId))
+    .leftJoin(series, eq(series.id, share.seriesId))
+    .leftJoin(book, eq(book.id, share.bookId))
+    .where(eq(share.createdBy, "ada"))
+    .toSQL().sql;
 
-  const everybody = sqlAsPostgresQuotes(
-    db
-      .select({ ...columnsFor(db), createdByName: user.name })
-      .from(share)
-      .innerJoin(user, eq(user.id, share.createdBy))
-      .leftJoin(mediaItem, eq(mediaItem.id, share.mediaItemId))
-      .leftJoin(series, eq(series.id, share.seriesId))
-      .leftJoin(book, eq(book.id, share.bookId))
-      .toSQL().sql,
-  );
+  const everybody = db
+    .select({ ...columnsFor(db), createdByName: user.name })
+    .from(share)
+    .innerJoin(user, eq(user.id, share.createdBy))
+    .leftJoin(mediaItem, eq(mediaItem.id, share.mediaItemId))
+    .leftJoin(series, eq(series.id, share.seriesId))
+    .leftJoin(book, eq(book.id, share.bookId))
+    .toSQL().sql;
 
   return { mine, everybody };
 };

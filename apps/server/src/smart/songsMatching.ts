@@ -10,7 +10,7 @@ import {
   musicAlbum,
   musicPlay,
   musicTrack,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { MOST_SMART_ENTRIES } from "@ValenceContracts/schemas/SmartRules";
 import { isByAFollowedArtist } from "@ValenceServer/music/isByAFollowedArtist";
 import { isLikedBy } from "@ValenceServer/music/isLikedBy";
@@ -18,7 +18,7 @@ import { trackVisibleTo } from "@ValenceServer/music/trackVisibleTo";
 import { daysBefore } from "@ValenceServer/smart/daysBefore";
 import { hasAnyGenre } from "@ValenceServer/smart/hasAnyGenre";
 import { shuffledBy } from "@ValenceServer/smart/shuffledBy";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { SongOrder, SongRule, SongRules } from "@ValenceContracts/schemas/SmartRules";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 

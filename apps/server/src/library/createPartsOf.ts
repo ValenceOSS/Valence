@@ -1,4 +1,4 @@
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MediaPart } from "@ValenceServer/transcoder/TranscoderClient";
 import { createPartsOfMany } from "@ValenceServer/library/createPartsOfMany";
 

@@ -1,1 +1,0 @@
-ALTER TABLE `requests_indexer` ADD `rests_until` datetime(3);

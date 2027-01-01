@@ -3,7 +3,7 @@ import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import { artworkRevisionOf } from "@ValenceServer/library/artworkRevisionOf";
 import { readGenres } from "@ValenceServer/library/readGenres";
 import type { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
-import type { mediaItem } from "#dialect/Schema";
+import type { mediaItem } from "@ValenceServer/db/Schema";
 import type { ArtworkAddressOf } from "@ValenceServer/images/ArtworkAddressOf";
 
 type SummaryRow = Pick<

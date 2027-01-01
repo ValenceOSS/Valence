@@ -1,1 +1,0 @@
-ALTER TABLE `linked_server` ADD `invitesTheirPeople` boolean DEFAULT true NOT NULL;

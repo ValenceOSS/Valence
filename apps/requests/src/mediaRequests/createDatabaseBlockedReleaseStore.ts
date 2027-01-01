@@ -1,8 +1,8 @@
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { eq } from "drizzle-orm";
-import { blocklistedRelease } from "#dialect/Schema";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import { blocklistedRelease } from "@ValenceRequests/db/Schema";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type {
   BlockedReleaseRecord,
   BlockedReleaseStore,

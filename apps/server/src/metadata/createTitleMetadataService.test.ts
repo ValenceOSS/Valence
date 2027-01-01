@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { eq, inArray } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library, mediaItem, series, user } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library, mediaItem, series, user } from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createTitleEditStore } from "@ValenceServer/metadata/createTitleEditStore";
 import { createTitleMetadataService } from "@ValenceServer/metadata/createTitleMetadataService";

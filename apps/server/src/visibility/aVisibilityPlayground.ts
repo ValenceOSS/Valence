@@ -1,6 +1,6 @@
 /* oxlint-disable valence/no-hard-coded-strings -- stands in for a household's libraries and profiles in tests */
 import { asc } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   ageCeiling,
   ageException,
@@ -14,9 +14,9 @@ import {
   series,
   user,
   viewerProfile,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import type { SQL } from "drizzle-orm";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 

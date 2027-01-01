@@ -1,8 +1,8 @@
 import { verbatimMessage } from "@ValenceI18n/verbatimMessage";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { jobSchedule, queuedJob } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { jobSchedule, queuedJob } from "@ValenceServer/db/Schema";
 import { createJobQueue } from "@ValenceServer/jobs/createJobQueue";
 import { troubleWatch } from "@ValenceServer/sources/troubleWatch";
 import type { JobQueue } from "@ValenceServer/jobs/JobQueue";

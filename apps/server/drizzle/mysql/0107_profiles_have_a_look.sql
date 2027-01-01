@@ -1,1 +1,0 @@
-ALTER TABLE `viewer_profile` ADD `profileLook` json;

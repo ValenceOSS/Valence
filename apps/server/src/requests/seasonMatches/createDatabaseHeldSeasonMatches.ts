@@ -1,8 +1,8 @@
 import { and, eq, isNull } from "drizzle-orm";
-import { library, mediaItem, seasonSource, series } from "#dialect/Schema";
+import { library, mediaItem, seasonSource, series } from "@ValenceServer/db/Schema";
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
 import { isFileThere } from "@ValenceServer/visibility/isFileThere";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { HeldSeasonMatch } from "@ValenceServer/requests/seasonMatches/HeldSeasonMatch";
 
 /**

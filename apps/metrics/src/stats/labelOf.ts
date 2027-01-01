@@ -17,8 +17,6 @@ const LABELS = {
   },
   database: {
     postgres: "PostgreSQL",
-    mysql: "MySQL",
-    mariadb: "MariaDB",
   },
   cpuVendor: {
     amd: "AMD",

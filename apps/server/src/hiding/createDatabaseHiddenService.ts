@@ -4,8 +4,8 @@ import { and, desc, eq, isNotNull, sql } from "drizzle-orm";
 import { coverEpisodesOf } from "@ValenceServer/library/coverEpisodesOf";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
-import { hidden, library, mediaItem, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { hidden, library, mediaItem, series } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Hidden, HiddenKind } from "@ValenceContracts/schemas/Hidden";
 import type { HiddenService, HiddenSubject } from "@ValenceServer/hiding/HiddenService";
 

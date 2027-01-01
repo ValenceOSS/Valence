@@ -4,7 +4,7 @@ import { loadRootEnvironment } from "@ValenceDatabase/drizzle/loadRootEnvironmen
 loadRootEnvironment();
 
 export default defineConfig({
-  schema: "./src/db/postgres/Schema.ts",
+  schema: "./src/db/Schema.ts",
   out: "./drizzle/postgres",
   dialect: "postgresql",
   schemaFilter: ["valence_requests"],

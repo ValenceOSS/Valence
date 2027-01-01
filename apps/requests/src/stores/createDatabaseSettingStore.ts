@@ -1,8 +1,8 @@
 import { upsert } from "@ValenceDatabase/upsert";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { setting } from "#dialect/Schema";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import { setting } from "@ValenceRequests/db/Schema";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 
 type SettingStore = {
   read: (key: string) => Promise<string | null>;

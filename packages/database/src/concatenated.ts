@@ -1,1 +1,17 @@
-export { concatenated } from "#dialect/concatenated";
+import { sql } from "drizzle-orm";
+import type { SQL, SQLWrapper } from "drizzle-orm";
+
+/**
+ * Joins pieces of text into one. A missing piece is treated as empty text, where `||` would make the
+ * whole thing missing.
+ *
+ * @param parts - The pieces, in order.
+ * @returns The joined text.
+ */
+const concatenated = (...parts: (SQLWrapper | string)[]): SQL<string> =>
+  sql<string>`concat(${sql.join(
+    parts.map((part) => (typeof part === "string" ? sql`${part}::text` : sql`${part}`)),
+    sql`, `,
+  )})`;
+
+export { concatenated };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { playlist } from "#dialect/Schema";
+import { playlist } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { createDatabasePlaylistImportStore } from "@ValenceServer/playlists/import/createDatabasePlaylistImportStore";
 

@@ -1,7 +1,7 @@
 import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { and, eq } from "drizzle-orm";
 import { reportingTrouble } from "@ValenceServer/sources/reportingTrouble";
-import { library, mediaItem, series } from "#dialect/Schema";
+import { library, mediaItem, series } from "@ValenceServer/db/Schema";
 import { diskRefusalOf } from "@ValenceServer/files/diskRefusalOf";
 import { isUnderAny } from "@ValenceServer/library/isUnderAny";
 import { readLanguage } from "@ValenceCore/functions/describeTrack";
@@ -17,7 +17,7 @@ import { searchSubdl } from "@ValenceServer/subtitles/finding/searchSubdl";
 import { z } from "zod";
 import { SUBTITLE_SOURCES } from "@ValenceContracts/constants/SUBTITLE_SOURCES";
 import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { SettingsStore } from "@ValenceServer/settings/ServerSettings";
 import {
   SUBTITLE_DEFAULTS,

@@ -1,1 +1,0 @@
-ALTER TABLE `media_item` ADD `missingSince` datetime(3);

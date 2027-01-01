@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GIVE_UP_DEFAULTS } from "@ValenceContracts/schemas/GiveUpRules";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseGiveUpRuleStore } from "@ValenceRequests/downloads/createDatabaseGiveUpRuleStore";
 
 describe("createDatabaseGiveUpRuleStore", () => {

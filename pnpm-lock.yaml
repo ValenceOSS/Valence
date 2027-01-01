@@ -933,9 +933,6 @@ importers:
       music-metadata:
         specifier: 13.2.2
         version: 13.2.2(supports-color@8.1.1)
-      mysql2:
-        specifier: 3.24.5
-        version: 3.24.5(@types/node@24.13.4)
       pg:
         specifier: 8.23.0
         version: 8.23.0
@@ -1045,9 +1042,6 @@ importers:
       music-metadata:
         specifier: 13.2.2
         version: 13.2.2(supports-color@8.1.1)
-      mysql2:
-        specifier: 3.24.5
-        version: 3.24.5(@types/node@24.13.4)
       node-unrar-js:
         specifier: 2.0.2
         version: 2.0.2
@@ -1478,9 +1472,6 @@ importers:
       drizzle-orm:
         specifier: 0.45.2
         version: 0.45.2(@electric-sql/pglite@0.5.8)(@opentelemetry/api@1.9.0)(@prisma/client@5.22.0)(@types/pg@8.23.1)(better-sqlite3@13.0.3)(kysely@0.29.4)(mysql2@3.24.5(@types/node@24.13.4))(pg@8.23.0)(postgres@3.4.9)
-      mysql2:
-        specifier: 3.24.5
-        version: 3.24.5(@types/node@24.13.4)
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -21783,7 +21774,8 @@ snapshots:
       stubborn-fs: 2.0.0
       when-exit: 2.1.5
 
-  aws-ssl-profiles@1.1.2: {}
+  aws-ssl-profiles@1.1.2:
+    optional: true
 
   aws4@1.13.2: {}
 
@@ -24232,6 +24224,7 @@ snapshots:
   generate-function@2.3.1:
     dependencies:
       is-property: 1.0.2
+    optional: true
 
   gensync@1.0.0-beta.2: {}
 
@@ -24889,7 +24882,8 @@ snapshots:
 
   is-promise@4.0.0: {}
 
-  is-property@1.0.2: {}
+  is-property@1.0.2:
+    optional: true
 
   is-retry-allowed@1.2.0: {}
 
@@ -25916,7 +25910,8 @@ snapshots:
     dependencies:
       yallist: 4.0.0
 
-  lru.min@1.1.5: {}
+  lru.min@1.1.5:
+    optional: true
 
   luxon@3.7.2: {}
 
@@ -27296,6 +27291,7 @@ snapshots:
       lru.min: 1.1.5
       named-placeholders: 1.1.6
       sql-escaper: 1.5.2
+    optional: true
 
   mz@2.7.0:
     dependencies:
@@ -27306,6 +27302,7 @@ snapshots:
   named-placeholders@1.1.6:
     dependencies:
       lru.min: 1.1.5
+    optional: true
 
   nan@2.30.0:
     optional: true
@@ -29219,7 +29216,8 @@ snapshots:
   sprintf-js@1.1.3:
     optional: true
 
-  sql-escaper@1.5.2: {}
+  sql-escaper@1.5.2:
+    optional: true
 
   stack-generator@2.0.10:
     dependencies:

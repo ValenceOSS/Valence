@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lte, or } from "drizzle-orm";
-import { mediaItem, rating, watchHistory } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, rating, watchHistory } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import type { BecauseYouWatchedRow } from "@ValenceContracts/schemas/Likeness";
 import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";

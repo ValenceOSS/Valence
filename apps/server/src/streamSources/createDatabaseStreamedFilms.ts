@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { and, eq, inArray } from "drizzle-orm";
-import { library, mediaItem, streamedChoice } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { library, mediaItem, streamedChoice } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { isUniqueViolation } from "@ValenceDatabase/isUniqueViolation";
 import { t } from "@ValenceI18n/t";
 import { STREAMED_PREFIX } from "@ValenceServer/streamSources/STREAMED_PREFIX";

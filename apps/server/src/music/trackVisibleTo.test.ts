@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { hidden, library, mediaItem } from "#dialect/Schema";
+import { hidden, library, mediaItem } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { trackVisibleTo } from "@ValenceServer/music/trackVisibleTo";

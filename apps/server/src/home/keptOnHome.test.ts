@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { and, asc, eq } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library, mediaItem } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library, mediaItem } from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { narrowedForTest } from "@ValenceServer/visibility/narrowedForTest";
 import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";

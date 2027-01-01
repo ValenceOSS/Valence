@@ -4,7 +4,7 @@ import { countAffected } from "@ValenceDatabase/countAffected";
 import { upsert } from "@ValenceDatabase/upsert";
 import { toIso } from "@ValenceCore/functions/toIso";
 import { QualityStepIdSchema } from "@ValenceContracts/schemas/QualityStep";
-import { federationAudit, linkGrant, linkedServer, remotePerson } from "#dialect/Schema";
+import { federationAudit, linkGrant, linkedServer, remotePerson } from "@ValenceServer/db/Schema";
 import {
   FederationActionSchema,
   FederationOutcomeSchema,
@@ -16,7 +16,7 @@ import type {
   LinkSharing,
   RemotePerson,
 } from "@ValenceContracts/schemas/LinkSharing";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { LinkSharingStore } from "@ValenceServer/linking/LinkSharingStore";
 
 /**

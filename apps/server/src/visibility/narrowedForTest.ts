@@ -1,10 +1,9 @@
 import { and, isNull } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { createDatabase } from "#dialect/createDatabase";
-import { NOWHERE } from "#dialect/NOWHERE";
-import { mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
-import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
+import { NOWHERE } from "@ValenceServer/db/NOWHERE";
+import { mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 /**
  * Builds a list of media narrowed by a visibility condition and reads back the SQL, without running
@@ -22,13 +21,11 @@ import { sqlAsPostgresQuotes } from "@ValenceServer/testing/sqlAsPostgresQuotes"
 const narrowedForTest = (build: (db: AnyValenceDatabase) => SQL | undefined): string => {
   const { db } = createDatabase(NOWHERE);
 
-  return sqlAsPostgresQuotes(
-    db
-      .select({ id: mediaItem.id })
-      .from(mediaItem)
-      .where(and(isNull(mediaItem.extraKind), build(db)))
-      .toSQL().sql,
-  );
+  return db
+    .select({ id: mediaItem.id })
+    .from(mediaItem)
+    .where(and(isNull(mediaItem.extraKind), build(db)))
+    .toSQL().sql;
 };
 
 export { narrowedForTest };

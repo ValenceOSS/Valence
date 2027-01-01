@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   ageCeiling,
   library,
@@ -8,7 +8,7 @@ import {
   user,
   viewerProfile,
   watchProgress,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { asTheServer } from "@ValenceServer/visibility/asTheServer";
 import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";

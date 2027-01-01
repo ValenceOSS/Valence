@@ -5,8 +5,8 @@ import {
   profileAgeCeiling,
   profileTitleException,
   viewerProfile,
-} from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { withinTheCeiling } from "@ValenceServer/visibility/withinTheCeiling";
 import { aVisibilityPlayground } from "@ValenceServer/visibility/aVisibilityPlayground";
 

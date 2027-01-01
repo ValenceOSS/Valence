@@ -139,7 +139,6 @@ import { LINK_SETTINGS_DEFAULTS } from "@ValenceServer/linking/LinkSettings";
 import { CHAPTER_SETTINGS_DEFAULTS } from "@ValenceContracts/schemas/ChapterSettings";
 import { PRE_ROLL_DEFAULTS } from "@ValenceContracts/schemas/PreRollSettings";
 import { databaseConnectionOf } from "@ValenceDatabase/databaseConnectionOf";
-import { checkDialect } from "@ValenceDatabase/checkDialect";
 import { followUpReading } from "@ValenceServer/library/followUpReading";
 import type { Message } from "@ValenceI18n/MessageSchema";
 import { toMessage } from "@ValenceI18n/toMessage";
@@ -271,15 +270,12 @@ import { requestableKindsOf } from "@ValenceContracts/functions/requestableKinds
 import { createDatabaseHiddenService } from "@ValenceServer/hiding/createDatabaseHiddenService";
 import { createDatabaseHomePreferences } from "@ValenceServer/home/createDatabaseHomePreferences";
 import { createDatabaseUploadSessions } from "@ValenceServer/uploads/createDatabaseUploadSessions";
-import { AUTH_PROVIDER } from "#dialect/AUTH_PROVIDER";
-import { createDatabase } from "#dialect/createDatabase";
-import { DIALECT } from "#dialect/DIALECT";
-import { readDatabaseKind } from "#dialect/readDatabaseKind";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
 import { createTelemetryService } from "@ValenceServer/telemetry/createTelemetryService";
 import { isTelemetryHeldOff } from "@ValenceServer/telemetry/isTelemetryHeldOff";
 import { detectInstallMethod } from "@ValenceServer/telemetry/detectInstallMethod";
 import { countTelemetryLibrary } from "@ValenceServer/telemetry/countTelemetryLibrary";
-import { openLockSession } from "#dialect/openLockSession";
+import { openLockSession } from "@ValenceServer/db/openLockSession";
 import { migrateDatabase } from "@ValenceServer/db/migrateDatabase";
 import { settleTheOwner } from "@ValenceServer/auth/settleTheOwner";
 import { movePhotographsOnce } from "@ValenceServer/profiles/movePhotographsOnce";
@@ -311,7 +307,7 @@ import {
   musicTrack,
   apikey,
   series,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { readEnv } from "@ValenceServer/env/Env";
 import { readServerVersion } from "@ValenceServer/env/readServerVersion";
 import { readImportedAccounts } from "@ValenceServer/arrImport/readImportedAccounts";
@@ -739,9 +735,9 @@ import { createBackupService } from "@ValenceServer/backups/createBackupService"
 import { RESTORE_COMMAND } from "@ValenceServer/backups/RESTORE_COMMAND";
 import { createLibraryHealthReader } from "@ValenceServer/health/createLibraryHealthReader";
 import { createUpdateChecker } from "@ValenceServer/updates/createUpdateChecker";
-import { takeSnapshot } from "#dialect/takeSnapshot";
-import { SNAPSHOT_TOOL } from "#dialect/SNAPSHOT_TOOL";
-import { probeSnapshotTool } from "#dialect/probeSnapshotTool";
+import { takeSnapshot } from "@ValenceServer/db/takeSnapshot";
+import { SNAPSHOT_TOOL } from "@ValenceServer/db/SNAPSHOT_TOOL";
+import { probeSnapshotTool } from "@ValenceServer/db/probeSnapshotTool";
 import { createDatabaseHistoryService } from "@ValenceServer/history/createDatabaseHistoryService";
 import { createDatabaseDeviceNotes } from "@ValenceServer/devices/createDatabaseDeviceNotes";
 import { createAskingDevices } from "@ValenceServer/devices/createAskingDevices";
@@ -834,8 +830,6 @@ const SERVER_VERSION = readServerVersion({
     ),
 });
 
-checkDialect(env.DATABASE_URL, DIALECT);
-
 const connection = databaseConnectionOf(env);
 const { db, pool, schema } = createDatabase(env.DATABASE_URL, connection);
 
@@ -845,7 +839,7 @@ await migrateDatabase({
   db,
   databaseUrl: env.DATABASE_URL,
   tls: connection.tls,
-  migrations: join(import.meta.dirname, "..", "drizzle", DIALECT),
+  migrations: join(import.meta.dirname, "..", "drizzle", "postgres"),
   backups: {
     folder: env.BACKUP_DIR,
     keep: env.BACKUPS_KEPT,
@@ -1026,7 +1020,7 @@ const nameEveryAccount = () =>
 
 const auth = createAuth({
   env,
-  database: drizzleAdapter(db, { provider: AUTH_PROVIDER, schema }),
+  database: drizzleAdapter(db, { provider: "pg", schema }),
   settings,
   cookieSecure: persisted.cookieSecure,
   onUserCreated: async (userId) => {
@@ -1896,10 +1890,6 @@ const transcoder = withStreamedInputs(
 
 const TELEMETRY_AFTER_START_SECONDS = 300;
 
-const databaseKind = readDatabaseKind(env.DATABASE_URL, connection.tls).catch(
-  (): "postgres" | "mysql" => DIALECT,
-);
-
 const telemetry = createTelemetryService({
   settings,
   isHeldOffByEnvironment: isTelemetryHeldOff(env),
@@ -1918,7 +1908,6 @@ const telemetry = createTelemetryService({
   },
   listDevices: async () => (await transcoder.listDevices?.()) ?? [],
   provedAccels: async () => (await transcoder.capabilities()).hardwareAccels,
-  database: () => databaseKind,
   library: () => countTelemetryLibrary(db),
   log: (line) => {
     log.info("server", line);

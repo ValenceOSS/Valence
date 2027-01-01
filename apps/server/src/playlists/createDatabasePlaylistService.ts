@@ -32,7 +32,7 @@ import {
   playlistImport,
   songLink,
   viewerProfile,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { catalogueUrlOf } from "@ValenceServer/playlists/import/catalogueUrlOf";
 import { songLinkKeyOf } from "@ValenceServer/playlists/import/songLinkKeyOf";
 import { upsert } from "@ValenceDatabase/upsert";
@@ -55,7 +55,7 @@ import {
   extensionFor,
   whatIsWrongWithThePicture,
 } from "@ValenceServer/profiles/whatIsWrongWithThePicture";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MediaKind } from "@ValenceContracts/schemas/MediaKind";
 import type { PlaylistEntry, PlaylistSummary } from "@ValenceContracts/schemas/Playlist";
 import type { SongRules } from "@ValenceContracts/schemas/SmartRules";

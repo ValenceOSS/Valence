@@ -1,6 +1,6 @@
 import { and, notInArray } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
+import { mediaItem } from "@ValenceServer/db/Schema";
 import { hasAnyGenre } from "@ValenceServer/smart/hasAnyGenre";
 import type { HomePreferences } from "@ValenceContracts/schemas/HomePreferences";
 

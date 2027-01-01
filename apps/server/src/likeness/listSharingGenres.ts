@@ -1,7 +1,7 @@
 import { and, desc, isNotNull, isNull, ne, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { jsonContains } from "@ValenceDatabase/jsonContains";
 import { nullsLast } from "@ValenceDatabase/nullsLast";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";

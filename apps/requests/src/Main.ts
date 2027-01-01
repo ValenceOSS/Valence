@@ -5,15 +5,13 @@ import { createAnnasRoutes } from "@ValenceRequests/annas/createAnnasRoutes";
 import { createConsoleWindow } from "@ValenceRequests/createConsoleWindow";
 import { checkServerVersion } from "@ValenceDatabase/checkServerVersion";
 import { databaseConnectionOf } from "@ValenceDatabase/databaseConnectionOf";
-import { checkDialect } from "@ValenceDatabase/checkDialect";
 import { join } from "node:path";
 import { serve } from "@hono/node-server";
 import { Camoucat } from "camoucat";
 import { sql } from "drizzle-orm";
 import { createApp } from "@ValenceRequests/App";
-import { applyMigrations } from "#dialect/applyMigrations";
-import { createDatabase } from "#dialect/createDatabase";
-import { DIALECT } from "#dialect/DIALECT";
+import { applyMigrations } from "@ValenceRequests/db/applyMigrations";
+import { createDatabase } from "@ValenceRequests/db/createDatabase";
 import { readEnv } from "@ValenceRequests/env/Env";
 import { becomeTheUser } from "@ValenceRequests/env/becomeTheUser";
 import { createVpnWatch } from "@ValenceRequests/vpn/createVpnWatch";
@@ -81,15 +79,13 @@ import { z } from "zod";
 import { createFailureLog } from "@ValenceRequests/network/createFailureLog";
 import { createLoggedFetch } from "@ValenceRequests/network/createLoggedFetch";
 
-const MIGRATIONS_FOLDER = join(import.meta.dirname, "..", "drizzle", DIALECT);
+const MIGRATIONS_FOLDER = join(import.meta.dirname, "..", "drizzle", "postgres");
 
 const SEEDED_PROFILES = "seededProfileNames";
 
 const SeededProfilesSchema = z.array(z.string());
 
 const env = readEnv(process.env);
-
-checkDialect(env.DATABASE_URL, DIALECT);
 
 const becoming = becomeTheUser({ uid: env.PUID, gid: env.PGID });
 const { db, pool } = createDatabase(env.DATABASE_URL, databaseConnectionOf(env));

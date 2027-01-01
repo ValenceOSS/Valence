@@ -3,8 +3,8 @@ import { AUDIOBOOK_FOLLOW_KINDS } from "@ValenceContracts/constants/AUDIOBOOK_FO
 import { AUDIOBOOK_HIDDEN_KINDS } from "@ValenceContracts/constants/AUDIOBOOK_HIDDEN_KINDS";
 import { incoming } from "@ValenceDatabase/incoming";
 import { upsert } from "@ValenceDatabase/upsert";
-import { audiobookFollow, audiobookHidden, audiobookSeriesSeen } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { audiobookFollow, audiobookHidden, audiobookSeriesSeen } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { AudiobookPreferenceStore } from "@ValenceServer/books/discover/AudiobookPreferenceStore";
 
 /**

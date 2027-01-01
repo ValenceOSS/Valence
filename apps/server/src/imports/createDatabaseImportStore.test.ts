@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { importSource } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { importSource } from "@ValenceServer/db/Schema";
 import { createDatabaseImportStore } from "@ValenceServer/imports/createDatabaseImportStore";
 
 const DETAILS = {

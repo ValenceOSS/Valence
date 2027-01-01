@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { eq } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { account, accountSetupLink, user } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { account, accountSetupLink, user } from "@ValenceServer/db/Schema";
 import { createDatabaseSetupLinkService } from "@ValenceServer/accounts/setupLinks/createDatabaseSetupLinkService";
 import { hashSetupToken } from "@ValenceServer/accounts/setupLinks/hashSetupToken";
 

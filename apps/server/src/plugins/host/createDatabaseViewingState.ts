@@ -1,7 +1,13 @@
 import { and, count, eq, inArray, max, or } from "drizzle-orm";
-import { favourite, favouriteArtist, musicPlay, rating, watchHistory } from "#dialect/Schema";
+import {
+  favourite,
+  favouriteArtist,
+  musicPlay,
+  rating,
+  watchHistory,
+} from "@ValenceServer/db/Schema";
 import type { ViewingState } from "@ValenceSDK/host/ValenceHost";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { PluginHost } from "@ValenceServer/plugins/broker/PluginHost";
 
 /**

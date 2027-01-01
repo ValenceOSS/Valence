@@ -1,7 +1,7 @@
 import { eq, inArray } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { library, mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { library, mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 /**
  * Whether a title is a film played straight from a source, kept in the hidden library streamed

@@ -1,7 +1,7 @@
 import { and, desc, eq, lt } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
-import { musicPlayedFrom } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { musicPlayedFrom } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MusicPlayedFromStore } from "@ValenceServer/music/recent/MusicPlayedFromStore";
 
 const MOST_KEPT = 200;

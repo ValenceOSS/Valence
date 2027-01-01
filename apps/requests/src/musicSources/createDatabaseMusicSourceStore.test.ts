@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MUSIC_SOURCES_DEFAULTS } from "@ValenceContracts/schemas/MusicSources";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseMusicSourceStore } from "@ValenceRequests/musicSources/createDatabaseMusicSourceStore";
 
 describe("createDatabaseMusicSourceStore", () => {

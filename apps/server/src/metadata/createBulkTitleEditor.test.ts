@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library, mediaItem, series } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library, mediaItem, series } from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createBulkTitleEditor } from "@ValenceServer/metadata/createBulkTitleEditor";
 import type { TitleEditRequest, TitleMetadata } from "@ValenceContracts/schemas/TitleEdit";

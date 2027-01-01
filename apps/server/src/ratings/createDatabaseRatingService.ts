@@ -1,8 +1,8 @@
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { randomUUID } from "node:crypto";
 import { and, avg, count, desc, eq, inArray } from "drizzle-orm";
-import { rating } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { rating } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { HouseholdRating } from "@ValenceContracts/schemas/Rating";
 import type { RatingService, RatingSubject } from "@ValenceServer/ratings/RatingService";
 

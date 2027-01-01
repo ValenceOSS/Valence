@@ -3,8 +3,8 @@ import { bookHasSomethingStillThere } from "@ValenceServer/visibility/bookHasSom
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
 import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { and, eq, isNull, or } from "drizzle-orm";
-import { book, library, mediaItem, musicAlbum, musicTrack, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { book, library, mediaItem, musicAlbum, musicTrack, series } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { TitleFile, TitleFiles } from "@ValenceContracts/schemas/AdminCatalogue";
 import type { MediaRequestKind } from "@ValenceContracts/schemas/MediaRequest";
 

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { book, bookChapter, library } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { book, bookChapter, library } from "@ValenceServer/db/Schema";
 import { aLinkedAskerAnswering } from "@ValenceServer/testing/aLinkedAskerAnswering";
 import { createLinkedBooks } from "@ValenceServer/linking/content/createLinkedBooks";
 import type { ReadsBooks } from "@ValenceServer/linking/content/createLinkedBooks";

@@ -13,7 +13,7 @@ const TELEMETRY_ARCHITECTURES = ["x64", "arm64", "arm", "other"] as const;
 
 const TELEMETRY_GPU_VENDORS = ["nvidia", "amd", "intel", "apple", "qualcomm", "other"] as const;
 
-const TELEMETRY_DATABASES = ["postgres", "mysql", "mariadb"] as const;
+const TELEMETRY_DATABASES = ["postgres"] as const;
 
 const TelemetryCountBucketSchema = z.enum(TELEMETRY_COUNT_BUCKETS);
 

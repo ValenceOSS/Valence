@@ -2,12 +2,12 @@ import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { randomUUID } from "node:crypto";
 import { and, desc, eq, gte, inArray, isNull, lt, sql } from "drizzle-orm";
 import { countAffected } from "@ValenceDatabase/countAffected";
-import { watchHistory, watchTally, mediaItem, viewerProfile } from "#dialect/Schema";
+import { watchHistory, watchTally, mediaItem, viewerProfile } from "@ValenceServer/db/Schema";
 import { upsert } from "@ValenceDatabase/upsert";
 import { incoming } from "@ValenceDatabase/incoming";
 import { decideViewing } from "@ValenceServer/history/decideViewing";
 import { createSittingTally } from "@ValenceServer/history/createSittingTally";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { HistoryService, Viewing } from "@ValenceServer/history/HistoryService";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
 import { summariseViewings } from "@ValenceServer/history/summariseViewings";
@@ -59,8 +59,7 @@ const shown = (row: Row): Viewing => ({
  */
 const createDatabaseHistoryService = (db: AnyValenceDatabase): HistoryService => {
   /**
-   * Reads one viewing back after it was written, since not every database hands the row back from
-   * the write itself.
+   * Reads one viewing back after it was written.
    *
    * @param id - The viewing.
    * @returns The viewing as the contract carries it, or null where it has gone.

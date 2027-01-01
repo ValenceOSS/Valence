@@ -1,7 +1,7 @@
 import { and, eq, ne, notExists, notInArray, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { library, linkedServer, mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { library, linkedServer, mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 /**
  * Leaves out what comes from a server this one is no longer linked with — unlinked by either side,

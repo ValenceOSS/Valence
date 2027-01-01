@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { and, desc, eq, isNotNull, sql } from "drizzle-orm";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
-import { favourite } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { favourite } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { FavouriteService } from "@ValenceServer/favourites/FavouriteService";
 
 const LIMIT = 10_000;

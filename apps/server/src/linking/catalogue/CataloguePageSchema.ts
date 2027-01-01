@@ -9,7 +9,7 @@ import {
   musicTrack,
   musicTrackArtist,
   series,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 
 const MOST_ROWS = 2000;
 

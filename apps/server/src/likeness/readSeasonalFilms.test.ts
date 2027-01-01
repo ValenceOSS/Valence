@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { mediaItem, viewerProfile } from "#dialect/Schema";
+import { mediaItem, viewerProfile } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { indexLikeness } from "@ValenceServer/likeness/indexLikeness";

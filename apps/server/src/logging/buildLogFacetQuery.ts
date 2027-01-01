@@ -1,7 +1,7 @@
 import { and, desc, isNotNull, sql } from "drizzle-orm";
-import { logRecord } from "#dialect/Schema";
+import { logRecord } from "@ValenceServer/db/Schema";
 import { logFilterFor } from "@ValenceServer/logging/logFilterFor";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { LogFilters } from "@ValenceServer/logging/logFilterFor";
 
 const TOP = 10;

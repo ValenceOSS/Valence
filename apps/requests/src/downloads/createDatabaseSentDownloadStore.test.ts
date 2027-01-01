@@ -1,6 +1,6 @@
 import { DEFAULT_DOWNLOAD_CATEGORIES } from "@ValenceContracts/schemas/DownloadClient";
 import { describe, expect, it } from "vitest";
-import { aScratchDatabase } from "#dialect/aScratchDatabase";
+import { aScratchDatabase } from "@ValenceRequests/db/aScratchDatabase";
 import { createDatabaseDownloadClientStore } from "@ValenceRequests/downloads/createDatabaseDownloadClientStore";
 import { createDatabaseSentDownloadStore } from "@ValenceRequests/downloads/createDatabaseSentDownloadStore";
 import type { SentDownloadRecord } from "@ValenceRequests/downloads/SentDownloadRecord";

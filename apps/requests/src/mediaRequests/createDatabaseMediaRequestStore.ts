@@ -1,7 +1,7 @@
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { eq, inArray } from "drizzle-orm";
-import { mediaRequest, requestItem } from "#dialect/Schema";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import { mediaRequest, requestItem } from "@ValenceRequests/db/Schema";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type {
   MediaRequestRecord,
   MediaRequestStore,

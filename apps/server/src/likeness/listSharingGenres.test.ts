@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hidden, library, mediaItem, series } from "#dialect/Schema";
+import { hidden, library, mediaItem, series } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { listSharingGenres } from "@ValenceServer/likeness/listSharingGenres";

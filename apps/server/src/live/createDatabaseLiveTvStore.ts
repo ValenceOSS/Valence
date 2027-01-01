@@ -10,10 +10,10 @@ import {
   liveGuideOffset,
   liveProgramme,
   liveSource,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { LiveGuideOffsetScopeSchema } from "@ValenceContracts/schemas/LiveGuideOffset";
 import { LiveHealthSchema, LiveSourceKindSchema } from "@ValenceContracts/schemas/LiveTv";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   LiveTvStore,
   StoredLiveChannel,

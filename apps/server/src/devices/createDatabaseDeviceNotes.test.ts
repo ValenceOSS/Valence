@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { session, user } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { session, user } from "@ValenceServer/db/Schema";
 import { identifyDevice } from "@ValenceCore/functions/identifyDevice";
 import { createDatabaseDeviceNotes } from "@ValenceServer/devices/createDatabaseDeviceNotes";
 

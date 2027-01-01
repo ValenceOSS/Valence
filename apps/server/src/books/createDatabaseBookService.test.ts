@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   book,
   bookChapter,
@@ -15,7 +15,7 @@ import {
   share,
   user,
   viewerProfile,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { createDatabaseBookService } from "@ValenceServer/books/createDatabaseBookService";
 import { openBookFile } from "@ValenceServer/books/openBookFile";
 import type { AudiobookFound } from "@ValenceServer/books/matching/AudiobookFound";

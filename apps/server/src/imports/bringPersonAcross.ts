@@ -3,7 +3,7 @@ import { NO_EMAIL_DOMAIN } from "@ValenceContracts/constants/NO_EMAIL_DOMAIN";
 import type { MediaImportReportPerson } from "@ValenceContracts/schemas/MediaImport";
 import { t } from "@ValenceI18n/t";
 import { toMessage } from "@ValenceI18n/toMessage";
-import { user as userTable } from "#dialect/Schema";
+import { user as userTable } from "@ValenceServer/db/Schema";
 import { deriveUsername } from "@ValenceServer/auth/deriveUsername";
 import type { ImportServices } from "@ValenceServer/imports/ImportServices";
 import type { SourceReader, SourceUser } from "@ValenceServer/imports/SourceReader";

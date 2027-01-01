@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { library, mediaItem, musicTrack } from "#dialect/Schema";
+import { library, mediaItem, musicTrack } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
 import { createDatabaseLoudnessStore } from "@ValenceServer/music/createDatabaseLoudnessStore";

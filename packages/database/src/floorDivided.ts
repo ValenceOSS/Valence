@@ -2,8 +2,7 @@ import { sql } from "drizzle-orm";
 import type { Column, SQL } from "drizzle-orm";
 
 /**
- * Divides one number by another and rounds down to a whole number, which is what dividing two
- * whole numbers means in Postgres and not in MySQL, where it keeps the fraction.
+ * Divides one number by another and rounds down to a whole number.
  *
  * @param dividend - What is divided.
  * @param divisor - What it is divided by.

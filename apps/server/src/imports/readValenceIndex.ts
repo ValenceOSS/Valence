@@ -1,6 +1,6 @@
 import { eq, isNull } from "drizzle-orm";
-import { mediaItem, musicAlbum, musicArtist, musicTrack, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, musicAlbum, musicArtist, musicTrack, series } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { nameKey } from "@ValenceServer/music/nameKey";
 import { titleKey } from "@ValenceServer/imports/titleKey";
 

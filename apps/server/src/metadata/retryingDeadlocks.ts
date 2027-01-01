@@ -3,7 +3,7 @@ import { isDeadlock } from "@ValenceDatabase/isDeadlock";
 const ATTEMPTS = 3;
 
 /**
- * Runs a write again where MySQL chose it as the loser of a deadlock, as an edit can be while a
+ * Runs a write again where the database chose it as the loser of a deadlock, as an edit can be while a
  * scan writes the same files, giving up after a few tries; any other failure is thrown at once.
  *
  * @param write - The write.

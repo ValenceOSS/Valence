@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import sharp from "sharp";
 import { describe, expect, it, vi } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import {
   ageCeiling,
   collection,
@@ -16,7 +16,7 @@ import {
   user,
   viewerProfile,
   watchProgress,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createDatabaseCollectionService } from "@ValenceServer/collections/createDatabaseCollectionService";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";

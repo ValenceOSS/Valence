@@ -1,5 +1,5 @@
-import { library, mediaItem, user, viewerProfile } from "#dialect/Schema";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { library, mediaItem, user, viewerProfile } from "@ValenceServer/db/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 

@@ -1,7 +1,7 @@
 import { and, eq, notExists, or, sql } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { libraryBlock, mediaItem, profileLibraryBlock } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { libraryBlock, mediaItem, profileLibraryBlock } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { isStreamedItem } from "@ValenceServer/visibility/isStreamedItem";
 import { withinTheCeiling } from "@ValenceServer/visibility/withinTheCeiling";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";

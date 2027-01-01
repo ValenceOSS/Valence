@@ -1,10 +1,10 @@
 import { boundedAnswer } from "@ValenceServer/linking/boundedAnswer";
 import { cleanBookDocument } from "@ValenceServer/books/cleanBookDocument";
 import { eq } from "drizzle-orm";
-import { book, bookChapter } from "#dialect/Schema";
+import { book, bookChapter } from "@ValenceServer/db/Schema";
 import { BookContentsSchema } from "@ValenceContracts/schemas/Book";
 import { readLinkedAddress } from "@ValenceServer/linking/catalogue/readLinkedAddress";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { BookPageBytes } from "@ValenceServer/books/BookFile";
 import type { BookContents } from "@ValenceContracts/schemas/Book";
 import type { LinkedAsker } from "@ValenceServer/linking/content/createLinkedAsker";

@@ -1,9 +1,9 @@
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { eq } from "drizzle-orm";
-import { qualityProfile } from "#dialect/Schema";
+import { qualityProfile } from "@ValenceRequests/db/Schema";
 import type { QualityProfile } from "@ValenceContracts/schemas/QualityProfile";
 import { legacyQualitiesOf } from "@ValenceRequests/profiles/legacyQualitiesOf";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type { RecordStore } from "@ValenceRequests/stores/RecordStore";
 
 type ProfileRow = typeof qualityProfile.$inferSelect;

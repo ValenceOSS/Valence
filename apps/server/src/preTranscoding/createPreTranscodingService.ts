@@ -22,7 +22,7 @@ import {
   mediaRendition,
   preTranscodeRefusal,
   reencodeRequest,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import {
   REENCODES_STILL_TO_BE_WRITTEN,
   REENCODES_UNDER_WAY,
@@ -31,7 +31,7 @@ import { PRE_TRANSCODE_QUALITIES } from "@ValenceContracts/schemas/PreTranscodin
 import { localHourOf } from "@ValenceServer/preTranscoding/localHourOf";
 import { preTranscodeTargetOf } from "@ValenceServer/preTranscoding/preTranscodeTargetOf";
 import type { SQL } from "drizzle-orm";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   PreTranscodeTarget,
   PreTranscodeTargetProgress,

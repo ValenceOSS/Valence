@@ -1,6 +1,6 @@
 import { and } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { mediaItem, musicArtist } from "#dialect/Schema";
+import { mediaItem, musicArtist } from "@ValenceServer/db/Schema";
 import { containsInsensitively } from "@ValenceDatabase/containsInsensitively";
 import { likeLiterally } from "@ValenceDatabase/likeLiterally";
 

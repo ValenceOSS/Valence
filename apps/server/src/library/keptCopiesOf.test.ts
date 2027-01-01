@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { library, mediaItem, mediaRendition } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { library, mediaItem, mediaRendition } from "@ValenceServer/db/Schema";
 import { createMediaStore } from "@ValenceServer/library/createMediaStore";
 import { keptCopiesOf } from "@ValenceServer/library/keptCopiesOf";
 

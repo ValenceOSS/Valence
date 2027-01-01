@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { ADMINISTRATOR_ROLE_NAME } from "@ValenceCore/functions/defaultRoles";
-import { user } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { user } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { PermissionService } from "@ValenceServer/auth/PermissionService";
 
 /**

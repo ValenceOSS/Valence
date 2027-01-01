@@ -8,7 +8,7 @@ import {
   musicArtistAlias,
   musicTrack,
   musicTrackArtist,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aTrackRow } from "@ValenceServer/testing/aTrackRow";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";

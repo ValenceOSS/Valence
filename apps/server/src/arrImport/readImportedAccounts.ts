@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
-import { importLink, importSource } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { importLink, importSource } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { ImportedAccount } from "@ValenceServer/arrImport/ImportedAccount";
 
 /**

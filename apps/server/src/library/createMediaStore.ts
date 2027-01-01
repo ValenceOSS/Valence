@@ -25,12 +25,12 @@ import {
   ageException,
   share,
   collectionEntry,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { AudioStreamSchema } from "@ValenceContracts/schemas/MediaItem";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";
 import { describeQuality } from "@ValenceServer/library/describeQuality";
 import { groupSameFilms } from "@ValenceServer/library/placement/groupSameFilms";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { PreviewMoment } from "@ValenceContracts/schemas/Library";
 import type { LeftOut } from "@ValenceContracts/schemas/LeftOut";
 import type { AudioStream } from "@ValenceContracts/schemas/MediaItem";

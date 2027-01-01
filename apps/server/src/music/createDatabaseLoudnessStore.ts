@@ -1,8 +1,8 @@
 import { isNotExcluded } from "@ValenceServer/visibility/isNotExcluded";
 import { and, eq, inArray, isNull, notLike } from "drizzle-orm";
-import { library, mediaItem, musicTrack } from "#dialect/Schema";
+import { library, mediaItem, musicTrack } from "@ValenceServer/db/Schema";
 import { LINKED_SCHEME } from "@ValenceServer/linking/catalogue/LINKED_SCHEME";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { AlbumToLevel, LoudnessStore } from "@ValenceServer/music/measureWaitingLoudness";
 
 /**

@@ -35,8 +35,8 @@ The application itself, meaning everything a viewer sees, is not in `apps/web`. 
                   |                  |               |
                   | SQL              | unix socket   | HTTP + shared secret
                   v                  v               v
-     Postgres, MySQL or MariaDB  apps/transcoder   apps/requests (optional)
-        (Postgres by default)       (Rust)       (its own tables)
+              Postgres           apps/transcoder   apps/requests (optional)
+                                    (Rust)       (its own tables)
                                      |
                                      | child process
                                      v
@@ -55,7 +55,7 @@ That split is what makes the server testable. Tests call `createApp` with in-mem
 | Route contracts | `@hono/zod-openapi`, schemas from `@valence/contracts`                                                    | `apps/server/src/routes`     |
 | API reference   | Document at `/api/openapi.json`, drawn by Scalar on the documentation site                                | `App.ts`                     |
 | Authentication  | better-auth with two factor, passkey, device authorisation, JWT, API key, admin and generic OAuth plugins | `apps/server/src/auth`       |
-| Database        | Postgres through Drizzle ORM and the `pg` pool, or MySQL and MariaDB through Drizzle and `mysql2`         | `apps/server/src/db`         |
+| Database        | Postgres, through Drizzle ORM and the `pg` pool                                                           | `apps/server/src/db`         |
 | Background work | Valence's own queue, in the `queued_job` and `job_schedule` tables                                        | `apps/server/src/jobs`       |
 | Realtime        | `@hono/node-ws`, one route at `/api/realtime`                                                             | `apps/server/src/realtime`   |
 | Configuration   | Zod-validated environment                                                                                 | `apps/server/src/env/Env.ts` |
@@ -76,8 +76,8 @@ Anything that is not `/api` and looks like an application address falls through 
 
 `Main.ts` reads the environment with `readEnv`, which fails at start-up naming the offending variable rather than misbehaving later. Then, in this order:
 
-1. It opens the database pool: `pg` on Postgres, `mysql2` on MySQL and MariaDB.
-2. It checks that the database server is new enough and, on MySQL and MariaDB, compares text in the right collation. Then it runs `migrateToLatest`, which takes a snapshot, applies pending migrations and refuses to continue if the schema is wrong. The job queue starts only after this, deliberately. See [Database and migrations](/develop/database-and-migrations).
+1. It opens the `pg` connection pool.
+2. It checks that the Postgres server is new enough. Then it runs `migrateToLatest`, which takes a snapshot, applies pending migrations and refuses to continue if the schema is wrong. The job queue starts only after this, deliberately. See [Database and migrations](/develop/database-and-migrations).
 3. It builds the services, the realtime registry, the job queue and the transcoder client.
 4. It registers `/api/realtime`, the static web client and starts serving.
 
@@ -112,7 +112,7 @@ The Rust crate has strict lints: `unwrap` and `expect` are denied, and pedantic 
 
 ## The requests service
 
-`apps/requests` is optional. It is a second Hono service that finds and downloads what a viewer asks for: it holds indexer definitions, talks to download clients, tracks each request and reports progress. It keeps its data in the same database as the server, but in its own `valence_requests` schema on Postgres, or in tables prefixed `requests_` on MySQL and MariaDB, with its own Drizzle migrations that it applies itself at start-up.
+`apps/requests` is optional. It is a second Hono service that finds and downloads what a viewer asks for: it holds indexer definitions, talks to download clients, tracks each request and reports progress. It keeps its data in the same database as the server, but in a schema of its own, `valence_requests`, with its own Drizzle migrations that it applies itself at start-up.
 
 Valence shows nothing about requesting until both `REQUESTS_URL` and `REQUESTS_SECRET` are set on the server, with the same secret (at least 32 characters) on the requests service. The server talks to it through `createRequestsClient` and relays download progress to administrators over the realtime `downloads` topic. See [Requesting](/install/requesting) for the operator's view.
 
@@ -147,7 +147,7 @@ The design is process per plugin, brokered: a plugin runs in its own process and
 
 ## Build and release shape
 
-`docker/server.Dockerfile` has four stages. It builds the Rust binary, builds the web client and bundles the server with esbuild, then assembles a Debian runtime with Valence's own FFmpeg build, the Postgres client tools, the MariaDB client and MySQL 8.4's `mysqldump` and `mysql` (for snapshots) and the built artefacts. The server is built twice, once for Postgres and once for MySQL, and `Main.js`, `Migrate.js` and `Rollback.js` are small launchers that read `DATABASE_URL` and start the matching build. The server is bundled rather than compiled because `tsc` would emit the path aliases Node cannot resolve. The requests service has its own `Dockerfile` in `apps/requests`. See [Releasing](/develop/releasing) for how images are tagged and published.
+`docker/server.Dockerfile` has four stages. It builds the Rust binary, builds the web client and bundles the server with esbuild, then assembles a Debian runtime with Valence's own FFmpeg build, the Postgres client tools (for snapshots) and the built artefacts. The server is bundled rather than compiled because `tsc` would emit the path aliases Node cannot resolve. The requests service has its own `Dockerfile` in `apps/requests`. See [Releasing](/develop/releasing) for how images are tagged and published.
 
 ## Where to go next
 

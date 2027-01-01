@@ -1,9 +1,9 @@
 import { insertForNewId } from "@ValenceDatabase/insertForNewId";
 import { asc, eq, inArray } from "drizzle-orm";
 import { ServiceEventSchema } from "@ValenceContracts/schemas/DownloadQueue";
-import { serviceEvent } from "#dialect/Schema";
+import { serviceEvent } from "@ValenceRequests/db/Schema";
 import type { ServiceEvent } from "@ValenceContracts/schemas/DownloadQueue";
-import type { RequestsDatabase } from "#dialect/RequestsDatabase";
+import type { RequestsDatabase } from "@ValenceRequests/db/RequestsDatabase";
 import type { EventStore } from "@ValenceRequests/events/EventStore";
 
 type ServiceEventRow = typeof serviceEvent.$inferSelect;

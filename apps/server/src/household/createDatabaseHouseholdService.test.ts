@@ -3,8 +3,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
-import { user, userProfile } from "#dialect/Schema";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
+import { user, userProfile } from "@ValenceServer/db/Schema";
 import { createDatabaseHouseholdService } from "@ValenceServer/household/createDatabaseHouseholdService";
 import { HOUSEHOLD_LIMITS } from "@ValenceServer/household/HouseholdPicture";
 

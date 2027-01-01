@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { library, mediaItem, series } from "#dialect/Schema";
+import { library, mediaItem, series } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { createDatabaseHiddenService } from "@ValenceServer/hiding/createDatabaseHiddenService";

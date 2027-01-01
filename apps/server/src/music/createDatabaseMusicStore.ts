@@ -12,7 +12,7 @@ import {
   musicArtistAlias,
   musicTrack,
   musicTrackArtist,
-} from "#dialect/Schema";
+} from "@ValenceServer/db/Schema";
 import { countAffected } from "@ValenceDatabase/countAffected";
 import { insertUnlessPresent } from "@ValenceDatabase/insertUnlessPresent";
 import { upsert } from "@ValenceDatabase/upsert";
@@ -22,7 +22,7 @@ import { nameKey } from "@ValenceServer/music/nameKey";
 import { partsOfCredit } from "@ValenceCore/functions/partsOfCredit";
 import { sortNameFor } from "@ValenceServer/music/sortNameFor";
 import { isStillThere } from "@ValenceServer/music/isStillThere";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MusicStore } from "@ValenceServer/music/scanMusicLibrary";
 import type { EnrichingStore } from "@ValenceServer/music/web/EnrichingStore";
 import type { AlbumCorrectingStore } from "@ValenceServer/music/web/AlbumCorrectingStore";

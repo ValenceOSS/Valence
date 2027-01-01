@@ -1,10 +1,10 @@
 import { and, eq, inArray, lt } from "drizzle-orm";
 import { UPLOAD_PIECE_BYTES } from "@ValenceContracts/schemas/UploadPieces";
-import { uploadSession } from "#dialect/Schema";
+import { uploadSession } from "@ValenceServer/db/Schema";
 import { beginUploadSession } from "@ValenceServer/uploads/beginUploadSession";
 import { uploadPiecesWith } from "@ValenceDatabase/uploadPiecesWith";
 import { uploadPiecesWithout } from "@ValenceDatabase/uploadPiecesWithout";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { UploadSession, UploadSessions } from "@ValenceServer/uploads/UploadSession";
 
 const LEFT_FOR = 6 * 60 * 60 * 1000;

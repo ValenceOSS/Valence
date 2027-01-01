@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
-import { favourite, mediaItem } from "#dialect/Schema";
+import { favourite, mediaItem } from "@ValenceServer/db/Schema";
 import { createDatabaseMusicService } from "@ValenceServer/music/createDatabaseMusicService";
 import { createDatabaseMusicStore } from "@ValenceServer/music/createDatabaseMusicStore";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";

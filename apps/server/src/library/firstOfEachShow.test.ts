@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { asc, desc, eq } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
+import { mediaItem } from "@ValenceServer/db/Schema";
 import { aHousehold } from "@ValenceServer/testing/aHousehold";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 import { firstOfEachShow } from "@ValenceServer/library/firstOfEachShow";

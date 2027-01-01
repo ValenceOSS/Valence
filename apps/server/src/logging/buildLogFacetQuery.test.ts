@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createDatabase } from "#dialect/createDatabase";
-import { logRecord } from "#dialect/Schema";
+import { createDatabase } from "@ValenceServer/db/createDatabase";
+import { logRecord } from "@ValenceServer/db/Schema";
 import { buildLogFacetQuery } from "@ValenceServer/logging/buildLogFacetQuery";
 import type { LogFilters } from "@ValenceServer/logging/logFilterFor";
 

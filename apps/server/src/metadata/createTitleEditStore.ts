@@ -1,11 +1,11 @@
 import { isSameTitleValue } from "@ValenceCore/functions/isSameTitleValue";
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
-import { titleChange, titleEdit } from "#dialect/Schema";
+import { titleChange, titleEdit } from "@ValenceServer/db/Schema";
 import { upsert } from "@ValenceDatabase/upsert";
 import { retryingDeadlocks } from "@ValenceServer/metadata/retryingDeadlocks";
 import { TitleFieldSchema, TitleValueSchema } from "@ValenceContracts/schemas/TitleEdit";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type {
   TitleChange,
   TitleField,

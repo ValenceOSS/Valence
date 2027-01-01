@@ -1,4 +1,4 @@
-import { SNAPSHOT_SUFFIX } from "#dialect/SNAPSHOT_SUFFIX";
+import { SNAPSHOT_SUFFIX } from "@ValenceServer/db/SNAPSHOT_SUFFIX";
 
 const SNAPSHOT_NAME = new RegExp(
   `^valence-\\d{4}-\\d{2}-\\d{2}T\\d{2}-\\d{2}-\\d{2}-\\d{3}Z-(?:before-.+|by-hand|on-schedule)${SNAPSHOT_SUFFIX.replaceAll(".", "\\.")}$`,

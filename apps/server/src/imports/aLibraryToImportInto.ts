@@ -1,6 +1,13 @@
 /* oxlint-disable valence/no-hard-coded-strings -- test fixtures: the titles and names stand in for what a real server holds, and are never shown */
-import { library, mediaItem, musicAlbum, musicArtist, musicTrack, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import {
+  library,
+  mediaItem,
+  musicAlbum,
+  musicArtist,
+  musicTrack,
+  series,
+} from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { aMediaItemRow } from "@ValenceServer/testing/aMediaItemRow";
 
 const ARTIST_MUSICBRAINZ = "10adbe5e-a2c0-4bf3-8249-2b4cbf6e6ca8";

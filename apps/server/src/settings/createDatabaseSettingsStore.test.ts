@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { aMigratedDatabase } from "#dialect/aMigratedDatabase";
+import { aMigratedDatabase } from "@ValenceServer/db/aMigratedDatabase";
 import { JsonValueSchema } from "@ValenceContracts/schemas/JsonValue";
 import type { JsonValue } from "@ValenceContracts/schemas/JsonValue";
-import { serverSetting } from "#dialect/Schema";
+import { serverSetting } from "@ValenceServer/db/Schema";
 import { ServerSettingsSchema, SETTINGS_KEY } from "@ValenceServer/settings/ServerSettings";
 import { createDatabaseSettingsStore } from "@ValenceServer/settings/createDatabaseSettingsStore";
 

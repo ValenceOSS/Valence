@@ -1,6 +1,6 @@
 import { and, asc, inArray, isNull } from "drizzle-orm";
-import { mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MediaSummary } from "@ValenceContracts/schemas/Library";
 import { SUMMARY_COLUMNS } from "@ValenceServer/library/SUMMARY_COLUMNS";
 import { summaryOfRow } from "@ValenceServer/library/summaryOfRow";

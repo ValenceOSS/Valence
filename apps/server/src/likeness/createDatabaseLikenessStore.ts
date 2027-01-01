@@ -1,8 +1,8 @@
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { and, eq, gte, inArray, isNotNull, isNull, notExists, sql } from "drizzle-orm";
 import { upsert } from "@ValenceDatabase/upsert";
-import { mediaItem, titleLikeness } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, titleLikeness } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import { isNotATrack } from "@ValenceServer/music/isNotATrack";
 import type { Likeness, TitleKind } from "@ValenceServer/likeness/Likeness";
 import { titleKey } from "@ValenceServer/likeness/titleKey";

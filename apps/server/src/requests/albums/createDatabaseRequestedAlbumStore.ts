@@ -1,8 +1,8 @@
 import { isFileThere } from "@ValenceServer/visibility/isFileThere";
 import { albumHasSomethingStillThere } from "@ValenceServer/visibility/albumHasSomethingStillThere";
 import { and, eq, sql } from "drizzle-orm";
-import { mediaItem, musicAlbum, musicTrack } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaItem, musicAlbum, musicTrack } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { RequestedAlbumStore } from "@ValenceServer/requests/albums/RequestedAlbumStore";
 
 /**

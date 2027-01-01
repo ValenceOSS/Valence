@@ -1,9 +1,9 @@
 import { and, eq } from "drizzle-orm";
 import type { SQL } from "drizzle-orm";
-import { library } from "#dialect/Schema";
+import { library } from "@ValenceServer/db/Schema";
 import { librariesVisibleToViewer } from "@ValenceServer/visibility/librariesVisibleToViewer";
 import { visibleToViewer } from "@ValenceServer/visibility/visibleToViewer";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { Viewer } from "@ValenceServer/visibility/Viewer";
 
 /**

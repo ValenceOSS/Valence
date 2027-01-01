@@ -2,10 +2,10 @@ import { NO_TLS } from "@ValenceDatabase/NO_TLS";
 import type { DatabaseTls } from "@ValenceDatabase/DatabaseTls";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { applyMigrations } from "#dialect/applyMigrations";
-import { createMissedMigrationApplier } from "#dialect/createMissedMigrationApplier";
-import { readAppliedStamps } from "#dialect/readAppliedStamps";
-import type { ValenceDatabase } from "#dialect/ValenceDatabase";
+import { applyMigrations } from "@ValenceServer/db/applyMigrations";
+import { createMissedMigrationApplier } from "@ValenceServer/db/createMissedMigrationApplier";
+import { readAppliedStamps } from "@ValenceServer/db/readAppliedStamps";
+import type { ValenceDatabase } from "@ValenceServer/db/ValenceDatabase";
 import { createSnapshotBeforeMigrating } from "@ValenceServer/db/createSnapshotBeforeMigrating";
 import { findNewerMigrations } from "@ValenceServer/db/findNewerMigrations";
 import { findPendingMigrations } from "@ValenceServer/db/findPendingMigrations";
@@ -29,7 +29,7 @@ type MigrateDatabaseOptions = {
  * @param db - The database to bring up to date.
  * @param databaseUrl - Where it is, for the copy taken beforehand.
  * @param tls - How the copy connects to it, as the server's pool does.
- * @param migrations - The directory holding this dialect's migrations and their journal.
+ * @param migrations - The directory holding the migrations and their journal.
  * @param backups - Where copies are kept, how many, and whether to take one at all.
  * @param isAllowed - Whether the migrations may be applied.
  * @param say - Where to report what happened.

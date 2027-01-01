@@ -2,8 +2,8 @@ import { sharpestStepOf } from "@ValenceCore/functions/sharpestStepOf";
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { heldOnThisServer } from "@ValenceServer/visibility/heldOnThisServer";
 import { and, eq, isNotNull, isNull, or } from "drizzle-orm";
-import { library, mediaItem, series } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { library, mediaItem, series } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 /**
  * Makes each title a linked library shares that this server already has — the same film by its

@@ -1,5 +1,5 @@
 import { asc, sql } from "drizzle-orm";
-import { mediaItem, musicTrack } from "#dialect/Schema";
+import { mediaItem, musicTrack } from "@ValenceServer/db/Schema";
 
 const IN_ALBUM_ORDER = [
   asc(sql`coalesce(${musicTrack.discNumber}, 1)`),

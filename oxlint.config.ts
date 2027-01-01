@@ -24,40 +24,6 @@ const LANDING_IMPORT_BANS = [
   RETIRED_ICON_SET_BAN,
 ];
 
-const DIALECT_IMPORT_BANS = [
-  {
-    group: [
-      "drizzle-orm/pg-core",
-      "drizzle-orm/node-postgres",
-      "drizzle-orm/node-postgres/*",
-      "drizzle-orm/pglite",
-      "drizzle-orm/pglite/*",
-      "pg",
-      "@electric-sql/pglite",
-      "@electric-sql/pglite/*",
-      "drizzle-orm/mysql-core",
-      "drizzle-orm/mysql2",
-      "drizzle-orm/mysql2/*",
-      "mysql2",
-      "mysql2/*",
-    ],
-    message:
-      'Only a dialect folder speaks to one database. Reach it through #dialect/* — see "One query, several databases" in the coding standard.',
-  },
-  {
-    group: [
-      "@ValenceServer/db/postgres/*",
-      "@ValenceRequests/db/postgres/*",
-      "@ValenceDatabase/postgres/*",
-      "@ValenceServer/db/mysql/*",
-      "@ValenceRequests/db/mysql/*",
-      "@ValenceDatabase/mysql/*",
-    ],
-    message:
-      "Import a dialect file through #dialect/*, which the build resolves to the database it is for.",
-  },
-];
-
 const SYNTAX_BANS = [
   {
     selector: "JSXOpeningElement[name.name=/^(button|input|select|textarea|dialog|iframe)$/]",
@@ -170,22 +136,7 @@ const TYPE_AWARE_RULES = [
   "typescript/switch-exhaustiveness-check",
 ] as const;
 
-const DIALECT_FOLDERS = [
-  "apps/server/src/db/postgres/**",
-  "apps/requests/src/db/postgres/**",
-  "packages/database/src/postgres/**",
-  "apps/server/src/db/mysql/**",
-  "apps/requests/src/db/mysql/**",
-  "packages/database/src/mysql/**",
-];
-
 const TESTS = ["**/*.test.ts", "**/*.test.tsx"];
-
-const DATABASE_TESTS = [
-  "apps/server/src/**/*.test.ts",
-  "apps/requests/src/**/*.test.ts",
-  "packages/database/src/**/*.test.ts",
-];
 
 export default defineConfig({
   plugins: ["react", "typescript", "unicorn", "import"],
@@ -397,30 +348,6 @@ export default defineConfig({
             ],
           },
         ],
-      },
-    },
-    {
-      files: [
-        "apps/server/src/**/*.ts",
-        "apps/requests/src/**/*.ts",
-        "packages/database/src/**/*.ts",
-      ],
-      rules: {
-        "no-restricted-imports": [
-          "error",
-          { patterns: [...SHARED_IMPORT_BANS, ...DIALECT_IMPORT_BANS] },
-        ],
-      },
-    },
-    {
-      files: ["apps/server/src/**/*.ts", "apps/requests/src/**/*.ts"],
-      rules: { "valence/neutral-queries": "error" },
-    },
-    {
-      files: [...DIALECT_FOLDERS, ...DATABASE_TESTS],
-      rules: {
-        "no-restricted-imports": ["error", { patterns: [...SHARED_IMPORT_BANS] }],
-        "valence/neutral-queries": "off",
       },
     },
     {

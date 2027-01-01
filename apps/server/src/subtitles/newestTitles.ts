@@ -1,7 +1,7 @@
 import { isStillThere } from "@ValenceServer/visibility/isStillThere";
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
-import { library, mediaItem } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { library, mediaItem } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 
 /**
  * The newest films and episodes, newest first, leaving out extras, music and books: the titles

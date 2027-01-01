@@ -1,7 +1,7 @@
 import { addToGroup } from "@ValenceCore/functions/addToGroup";
 import { and, asc, eq, inArray } from "drizzle-orm";
-import { mediaPart } from "#dialect/Schema";
-import type { AnyValenceDatabase } from "#dialect/AnyValenceDatabase";
+import { mediaPart } from "@ValenceServer/db/Schema";
+import type { AnyValenceDatabase } from "@ValenceServer/db/AnyValenceDatabase";
 import type { MediaPart } from "@ValenceServer/transcoder/TranscoderClient";
 
 /**
