@@ -179,7 +179,7 @@ After a release is published, `release.yml` calls `apps.yml`, which sends every 
 | ---------------------------------------- | --------------- | ----------------------------------------------------------------------------- |
 | Phone app (`apps/mobile`), iOS           | App Store       | TestFlight, through `phone-testflight.yml`                                    |
 | Apple TV app (`apps/tv`)                 | App Store       | TestFlight, through `tv-testflight.yml`                                       |
-| Phone app, Android                       | Google Play     | Internal testing, as a draft, only when `apps.yml` is run by hand             |
+| Phone app, Android                       | Google Play     | Closed testing, rolled out to its testers, only when `apps.yml` is run by hand |
 | Android TV app (`apps/tv`, `EXPO_TV=1`)  | Google Play     | Internal testing, as a draft, only when `apps.yml` is run by hand             |
 | Fire TV (the Android TV build as an APK) | Amazon Appstore | Attached to the GitHub release, for uploading in the Amazon Developer Console |
 
@@ -210,7 +210,7 @@ Nothing is sent until a family is switched on with a repository variable, under 
 | EAS           | Android upload keystore                            | Signing for both Android apps, with Play App Signing on       | Made by EAS on the first build and kept there. Never delete it: Google would refuse later uploads.                                                                                                                                                                               |
 | EAS           | Google Play service account key                    | Lets `eas submit` upload to Play                              | Google Cloud → a service account with a JSON key → Play Console → **Users and permissions** → invite it with release access. Upload with `eas credentials` → Android → **Google Service Account**. To rotate, add a new key, upload it, then delete the old key in Google Cloud. |
 
-Google Play takes only draft releases until an app's first release has been published by hand in the Play Console. That is why `eas.json` submits to the internal track as a draft. Once the first one is live, set `releaseStatus` to `completed` to roll builds out to internal testers automatically.
+Google Play takes only draft releases until an app's first release has been published by hand in the Play Console. The phone app is past that, so its `eas.json` sends builds to the closed testing track, which Google calls `alpha`, and rolls them out. The Android TV app is not yet, so its `eas.json` submits to the internal track as a draft. Once its first release is live, set its `releaseStatus` to `completed` to roll builds out to internal testers automatically.
 
 The LG webOS and Samsung Tizen apps do not exist on main yet. When the TV web app lands, its `.ipk` and `.wgt` belong in `apps.yml` beside the Fire TV APK, attached to the release for manual upload, since neither store offers an upload API.
 
