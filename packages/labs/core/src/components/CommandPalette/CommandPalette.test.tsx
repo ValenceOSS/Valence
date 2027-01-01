@@ -63,4 +63,20 @@ describe("CommandPalette", () => {
     await userEvent.type(screen.getByRole("combobox"), "a");
     expect(onQueryChange).toHaveBeenCalled();
   });
+
+  it("closes from its button, for a screen with no keyboard", async () => {
+    const onOpenChange = vi.fn();
+    render(
+      <CommandPalette
+        label="Commands"
+        open
+        onOpenChange={onOpenChange}
+        groups={groups}
+        onSelect={() => undefined}
+        closeLabel="Shut"
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Shut" }));
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
 });

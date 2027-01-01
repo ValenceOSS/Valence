@@ -96,15 +96,17 @@ const BASE_TEXT_PX = 16;
  *
  * @param of - Whose mark it is.
  * @param size - How large to draw it, in pixels at the default text size.
+ * @param centreOn - Whether its weight sits in the middle, as suits a mark beside words, or its
+ *   shape does, as suits a mark inside a button or a tile, whose edges show an uneven gap.
  * @param label - What to read out in its place, where it stands for something rather than sits
  *   beside words that already say it.
  * @param className - Extra classes for the caller's own layout.
  */
-const BrandGlyph = ({ of, size = 16, label, className }: BrandGlyphProps) => {
+const BrandGlyph = ({ of, size = 16, centreOn = "weight", label, className }: BrandGlyphProps) => {
   const mark = `url("${MARKS[of]}")`;
   const side = `${(size / BASE_TEXT_PX).toString()}rem`;
   const optics = BRAND_OPTICS[of];
-  const lift = (0.5 - (optics?.middle ?? 0.5)) * 100;
+  const lift = centreOn === "shape" ? 0 : (0.5 - (optics?.middle ?? 0.5)) * 100;
 
   return (
     <span

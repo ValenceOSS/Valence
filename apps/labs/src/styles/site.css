@@ -512,6 +512,9 @@
   }
 }
 @media (max-width: 760px) {
+  .site-nav-direction {
+    display: none;
+  }
   .shell,
   .shell[data-screen] {
     grid-template-columns: minmax(0, 1fr);
@@ -567,4 +570,13 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+@media (max-width: 380px) {
+  .site-nav {
+    gap: 12px;
+    padding-inline: 14px;
+  }
+  .site-search-word {
+    display: none;
+  }
 }

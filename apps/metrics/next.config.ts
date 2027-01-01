@@ -13,6 +13,8 @@ const config: NextConfig = {
     "@valence/core",
     "@valence/i18n",
     "@valence/labs-core",
+    "@valence/labs-graphs",
+    "@valence/labs-screens",
   ],
   poweredByHeader: false,
   agentRules: false,

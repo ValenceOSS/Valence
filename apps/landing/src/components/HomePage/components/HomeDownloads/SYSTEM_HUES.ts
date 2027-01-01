@@ -1,4 +1,4 @@
-import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { DITHER_STOPS } from "@ValenceLabs/core/components/DitherGradient/DITHER_STOPS";
 
 const SYSTEM_HUES = {
   mac: DITHER_STOPS,

@@ -18,6 +18,8 @@
     "@tabler/icons-react": "3.46.0",
     "@tanstack/react-router": "1.170.36",
     "@valence/core": "workspace:*",
+    "@valence/labs-core": "workspace:*",
+    "@valence/labs-screens": "workspace:*",
     "@valence/ui": "workspace:*",
     "highlight.js": "11.12.0",
     "motion": "14.14.0",

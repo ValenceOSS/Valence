@@ -1,11 +1,12 @@
 import { ON_GREY } from "@ValenceLanding/tokens/ON_GREY";
-import { cn } from "@ValenceUI/cn";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import { useRef } from "react";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { ListTodo, ShieldLock, Signature } from "@keyline-icons/react";
-import { Button } from "@ValenceUI/Button";
-import { groupVariants, revealItemVariants } from "@ValenceUI/animations/reveal";
-import { useReached } from "@ValenceUI/useReached";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { groupVariants } from "@ValenceLabs/core/animations/groupVariants";
+import { revealItemVariants } from "@ValenceLabs/core/animations/revealItemVariants";
+import { useReached } from "@ValenceLabs/core/functions/useReached";
 import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
 import { PageBody } from "@ValenceLanding/components/PageBody/PageBody";
 import { PluginCard } from "@ValenceLanding/components/PluginsPage/components/PluginCard/PluginCard";
@@ -61,8 +62,7 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
         actions={
           <>
             <Button
-              variant="confirm"
-              size="lg"
+              variant="primary"
               onClick={() => {
                 window.location.assign(`${DOCS_URL}/plugins/getting-started`);
               }}
@@ -70,8 +70,7 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
               Write your own
             </Button>
             <Button
-              variant="overlay"
-              size="lg"
+              variant="glass"
               onClick={() => {
                 window.location.assign(`${DOCS_URL}/use/plugins`);
               }}
@@ -84,13 +83,13 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
 
       <section
         aria-labelledby="plugin-promises"
-        className={cn("flex flex-col gap-8 bg-[var(--home-features)] p-6 sm:p-8", ON_GREY)}
+        className={cn("flex flex-col gap-6 bg-[var(--home-features)] sm:gap-8 p-6 sm:p-8", ON_GREY)}
       >
         <div className="flex flex-col gap-2">
           <h2 id="plugin-promises" className={SECTION_TITLE}>
             What keeps a plugin safe
           </h2>
-          <p className="text-[0.9375rem] text-text-muted">
+          <p className="text-[0.9375rem] text-muted">
             Three promises every plugin is held to before it reaches your library.
           </p>
         </div>
@@ -100,7 +99,7 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
           initial="hidden"
           animate={arePromisesReached ? "shown" : "hidden"}
           variants={groupVariants}
-          className="grid gap-8 sm:grid-cols-3 sm:gap-6"
+          className="grid gap-5 sm:grid-cols-3 sm:gap-6"
         >
           {PROMISES.map((promise, index) => (
             <motion.li
@@ -116,25 +115,28 @@ const PluginsPage = ({ plugins = OFFICIAL }: PluginsPageProps) => {
       </section>
 
       <PageBody>
-        <section aria-labelledby="official-plugins" className="flex flex-col gap-8">
+        <section aria-labelledby="official-plugins" className="flex flex-col gap-6 sm:gap-8">
           <div className="flex flex-col gap-2">
             <h2 id="official-plugins" className={SECTION_TITLE}>
               Official plugins
             </h2>
-            <p className="text-[0.9375rem] text-text-muted">
+            <p className="text-[0.9375rem] text-muted">
               {plugins.length === 0
                 ? "Signed and checked by the Valence team."
-                : `${plugins.length.toString()} signed and checked by the Valence team. Install any of them from Admin › Plugins.`}
+                : `${plugins.length.toString()} signed and checked by the Valence team. Install any of them from Admin\u00a0›\u00a0Plugins.`}
             </p>
           </div>
 
           {plugins.length === 0 ? (
-            <p className="max-w-2xl text-[0.9375rem] text-text-muted">
+            <p className="max-w-2xl text-[0.9375rem] text-muted">
               The official catalogue could not be read just now. The documentation shows how to
               write a plugin of your own in the meantime.
             </p>
           ) : (
-            <ul aria-label="Official plugins" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul
+              aria-label="Official plugins"
+              className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
+            >
               {plugins.map((plugin, index) => (
                 <PluginCard key={plugin.id} plugin={plugin} index={index} />
               ))}

@@ -330,6 +330,7 @@ const App = () => {
           </ToggleGroup>
           <ToggleGroup
             label="Direction"
+            className="site-nav-direction"
             size="sm"
             value={dir}
             onValueChange={(v) => {

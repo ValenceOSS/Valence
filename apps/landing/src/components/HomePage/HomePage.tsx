@@ -1,17 +1,18 @@
+import { useReducedMotionConfig } from "motion/react";
 import { DesktopShot } from "@ValenceLanding/components/HomePage/components/DesktopShot/DesktopShot";
 import { PhoneShot } from "@ValenceLanding/components/HomePage/components/PhoneShot/PhoneShot";
 import { HomeCompare } from "@ValenceLanding/components/HomePage/components/HomeCompare/HomeCompare";
 import { HomeDownloads } from "@ValenceLanding/components/HomePage/components/HomeDownloads/HomeDownloads";
 import { HomeFeatures } from "@ValenceLanding/components/HomePage/components/HomeFeatures/HomeFeatures";
 import { HomeStack } from "@ValenceLanding/components/HomePage/components/HomeStack/HomeStack";
-import { SiteStart } from "@ValenceUI/SiteStart";
-import { SiteFooter } from "@ValenceUI/SiteFooter";
+import { SiteStart } from "@ValenceLabs/screens/site/SiteStart";
+import { SiteFooter } from "@ValenceLabs/screens/site/SiteFooter";
 import { LandingLink } from "@ValenceLanding/components/LandingLink/LandingLink";
 import { HomeNav } from "@ValenceLanding/components/HomePage/components/HomeNav/HomeNav";
 import { HomeIntro } from "@ValenceLanding/components/HomePage/components/HomeIntro/HomeIntro";
-import { DitherGradient } from "@ValenceUI/DitherGradient";
-import { useMatchesMedia } from "@ValenceUI/useMatchesMedia";
-import { DITHER_STOPS } from "@ValenceUI/DitherGradient/DITHER_STOPS";
+import { DitherGradient } from "@ValenceLabs/core/components/DitherGradient/DitherGradient";
+import { useMatchesMedia } from "@ValenceLabs/core/functions/useMatchesMedia";
+import { DITHER_STOPS } from "@ValenceLabs/core/components/DitherGradient/DITHER_STOPS";
 
 const HERO_STOPS = DITHER_STOPS.toReversed();
 
@@ -25,16 +26,17 @@ const HERO_STOPS = DITHER_STOPS.toReversed();
  */
 const HomePage = () => {
   const isCoarse = !useMatchesMedia("(pointer: fine)");
+  const isStill = useReducedMotionConfig() === true;
 
   return (
     <>
-      <HomeNav isShown />
+      <HomeNav pathname="/" isShown />
       <div className="flex flex-col bg-[var(--home-back)]">
         <div className="relative flex flex-col items-center overflow-hidden bg-[var(--home-card)] pt-[clamp(9.5rem,11vw,11rem)]">
           <DitherGradient
             isShown
             isFromTop
-            isFrozen={isCoarse}
+            isFrozen={isCoarse || isStill}
             stops={HERO_STOPS}
             className="absolute inset-0"
           />
@@ -52,7 +54,7 @@ const HomePage = () => {
             />
             <PhoneShot
               isShown
-              screen="/phones/android-preview-600.webp"
+              screen="/phones/android-preview-1034.webp"
               isFramed={false}
               className="absolute end-[-4%] top-[18%] hidden w-[clamp(7rem,13vw,12.5rem)] rotate-3 md:block"
             />

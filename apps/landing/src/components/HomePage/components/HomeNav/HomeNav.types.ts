@@ -1,4 +1,5 @@
 type HomeNavProps = {
+  pathname: string;
   isShown: boolean;
 };
 

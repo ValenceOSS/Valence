@@ -1,4 +1,4 @@
-import { Button } from "@ValenceUI/Button";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
 import { LandingPageHero } from "@ValenceLanding/components/LandingPageHero/LandingPageHero";
 
 /**
@@ -13,8 +13,7 @@ const PageProblem = () => (
       description="Something on this page went wrong. Try it again."
       actions={
         <Button
-          variant="confirm"
-          size="lg"
+          variant="primary"
           onClick={() => {
             window.location.reload();
           }}

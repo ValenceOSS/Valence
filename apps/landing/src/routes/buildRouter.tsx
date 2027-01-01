@@ -39,10 +39,6 @@ const buildRouter = (history?: RouterHistory) => {
 
   const terms = createRoute({ getParentRoute: () => root, path: "/terms", loader });
 
-  const ui = createRoute({ getParentRoute: () => root, path: "/ui", loader });
-
-  const uiComponent = createRoute({ getParentRoute: () => root, path: "/ui/$component", loader });
-
   return createRouter({
     routeTree: root.addChildren([
       home,
@@ -54,8 +50,6 @@ const buildRouter = (history?: RouterHistory) => {
       plugins,
       privacy,
       terms,
-      ui,
-      uiComponent,
     ]),
     defaultErrorComponent: PageProblem,
     defaultPreload: "intent",

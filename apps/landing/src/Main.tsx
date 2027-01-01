@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
-import { hasHardwareGraphics } from "@ValenceUI/hasHardwareGraphics";
+import { hasHardwareGraphics } from "@ValenceLabs/core/functions/hasHardwareGraphics";
 import { reloadWhenCodeIsGone } from "@ValenceLabs/core/functions/reloadWhenCodeIsGone";
 import { preloadPage } from "@ValenceLanding/components/LandingShell/preloadPage";
 import { buildRouter } from "@ValenceLanding/routes/buildRouter";

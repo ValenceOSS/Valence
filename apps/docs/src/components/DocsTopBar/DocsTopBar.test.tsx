@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderInDocsRouter } from "@ValenceDocs/testing/renderInDocsRouter";
@@ -40,33 +40,5 @@ describe("DocsTopBar", () => {
       "_blank",
       "noopener,noreferrer",
     );
-  });
-
-  it("opens the list of pages on a narrow screen, and closes it again", async () => {
-    const user = userEvent.setup();
-
-    await renderInDocsRouter(DocsTopBar);
-
-    await user.click(await screen.findByRole("button", { name: "Open the list of pages" }));
-
-    expect(await screen.findByRole("dialog", { name: "Documentation pages" })).toBeInTheDocument();
-
-    await user.keyboard("{Escape}");
-
-    expect(screen.queryByRole("dialog", { name: "Documentation pages" })).not.toBeInTheDocument();
-  });
-
-  it("closes the list of pages once a page is chosen from it", async () => {
-    const user = userEvent.setup();
-
-    await renderInDocsRouter(DocsTopBar);
-
-    await user.click(await screen.findByRole("button", { name: "Open the list of pages" }));
-
-    const list = await screen.findByRole("dialog", { name: "Documentation pages" });
-
-    await user.click(within(list).getByRole("link", { name: "Audiobooks" }));
-
-    expect(screen.queryByRole("dialog", { name: "Documentation pages" })).not.toBeInTheDocument();
   });
 });

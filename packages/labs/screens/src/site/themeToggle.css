@@ -1,0 +1,7 @@
+@keyframes v-theme-turn {
+  from {
+    rotate: -90deg;
+    scale: 0.4;
+    opacity: 0;
+  }
+}

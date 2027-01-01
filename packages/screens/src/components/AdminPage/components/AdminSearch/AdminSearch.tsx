@@ -129,6 +129,7 @@ const AdminSearch = ({ sections, isCompact, onGo }: AdminSearchProps) => {
         onQueryChange={setQuery}
         groups={groups}
         placeholder={t("screens.adminPage.adminSearch.findAPage")}
+        closeLabel={t("common.close")}
         onSelect={(id) => {
           close();
 

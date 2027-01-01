@@ -14,6 +14,9 @@
       "path": "../../packages/labs/core"
     },
     {
+      "path": "../../packages/labs/screens"
+    },
+    {
       "path": "../../packages/ui"
     }
   ]

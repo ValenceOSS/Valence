@@ -1,6 +1,6 @@
 import { FoldGradient } from "@ValenceUI/FoldGradient";
 import { useReducedMotionConfig } from "motion/react";
-import { useSiteTheme } from "@ValenceUI/SiteNav/useSiteTheme";
+import { useSiteTheme } from "@ValenceUI/TideGround/useSiteTheme";
 import { TIDE } from "@ValenceUI/tokens/TIDE";
 
 /**

@@ -32,7 +32,7 @@ const InfoHint = ({ children }: InfoHintProps) => {
         icon={InfoIcon}
         label={children}
         tooltip={false}
-        className="-my-1.5 shrink-0 text-text-muted"
+        className="relative z-10 -my-1.5 shrink-0 text-text-muted max-md:after:absolute max-md:after:-inset-2"
         onMouseEnter={open}
         onMouseLeave={close}
         onFocus={open}

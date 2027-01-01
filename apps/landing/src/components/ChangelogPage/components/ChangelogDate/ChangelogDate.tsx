@@ -8,11 +8,11 @@ import type { ChangelogDateProps } from "@ValenceLanding/components/ChangelogPag
  * @param version - Its version, such as v1.1.0.
  */
 const ChangelogDate = ({ date, version }: ChangelogDateProps) => (
-  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem] text-text-muted md:flex-col">
+  <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.9375rem] text-muted md:flex-col">
     <time dateTime={date} className="whitespace-nowrap">
       {describeReleaseDate(date)}
     </time>
-    <span className="font-mono text-xs text-text-muted/80">{version}</span>
+    <span className="font-mono text-xs text-muted/80">{version}</span>
   </span>
 );
 

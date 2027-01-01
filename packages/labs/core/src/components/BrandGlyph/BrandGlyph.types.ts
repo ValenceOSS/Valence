@@ -41,6 +41,7 @@ type BrandMarkName =
 type BrandGlyphProps = {
   of: BrandMarkName;
   size?: number;
+  centreOn?: "weight" | "shape" | undefined;
   label?: string;
   className?: string;
 };

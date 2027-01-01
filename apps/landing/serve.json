@@ -30,6 +30,8 @@
       "destination": "/showcase-api/music/albums/:id/artwork.webp",
       "type": 302
     },
+    { "source": "/ui", "destination": "https://labs.getvalence.app", "type": 301 },
+    { "source": "/ui/**", "destination": "https://labs.getvalence.app", "type": 301 },
     { "source": "/tour", "destination": "/features", "type": 301 },
     { "source": "/compare", "destination": "/features", "type": 301 },
     { "source": "/about", "destination": "/", "type": 301 },

@@ -6,7 +6,7 @@ import { renderInDocsRouter } from "@ValenceDocs/testing/renderInDocsRouter";
 describe("DocsPageFrame", () => {
   it("sets the page beside the list of every page", async () => {
     await renderInDocsRouter(() => (
-      <DocsPageFrame>
+      <DocsPageFrame place={{ sectionTitle: "Install", title: "Docker Compose" }}>
         <p>The page</p>
       </DocsPageFrame>
     ));
@@ -17,7 +17,7 @@ describe("DocsPageFrame", () => {
 
   it("gives a wide page the whole card, with no list beside it", async () => {
     await renderInDocsRouter(() => (
-      <DocsPageFrame isWide>
+      <DocsPageFrame isWide place={{ sectionTitle: "Reference", title: "API reference" }}>
         <p>The API</p>
       </DocsPageFrame>
     ));

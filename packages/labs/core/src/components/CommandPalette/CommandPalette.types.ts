@@ -24,6 +24,8 @@ type CommandPaletteProps = {
   placeholder?: string | undefined;
   emptyLabel?: string | undefined;
   closeKey?: string | undefined;
+  closeLabel?: string | undefined;
+  instant?: boolean;
   moveLabel?: string | undefined;
   chooseLabel?: string | undefined;
 };

@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { cn } from "@ValenceUI/cn";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import type { HTMLAttributes, ReactElement } from "react";
 
 /**

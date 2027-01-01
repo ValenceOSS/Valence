@@ -14,6 +14,7 @@
     "@valence/i18n": "workspace:*",
     "@valence/labs-core": "workspace:*",
     "@valence/labs-graphs": "workspace:*",
+    "motion": "14.14.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

@@ -13,4 +13,11 @@ describe("PosterTile", () => {
     await userEvent.click(screen.getByRole("link", { name: /Interstellar/u }));
     expect(onOpen).toHaveBeenCalledWith(film);
   });
+
+  it("leaves its caption out where the page says the title itself", () => {
+    render(<PosterTile film={film} caption={false} />);
+
+    expect(screen.getByRole("link", { name: /Interstellar/u })).toBeInTheDocument();
+    expect(screen.queryByText("Interstellar")).not.toBeInTheDocument();
+  });
 });

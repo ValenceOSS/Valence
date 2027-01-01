@@ -16,7 +16,7 @@ const ProsePage = ({ eyebrow, title, children }: ProsePageProps) => (
     <LandingPageHero eyebrow={eyebrow} lead={title} />
 
     <PageBody>
-      <div className="mx-auto flex max-w-3xl flex-col divide-y divide-border/50 text-[0.9375rem] leading-relaxed text-text-muted [&>section]:py-8 [&>section:first-child]:pt-0 [&>section:last-child]:pb-0">
+      <div className="mx-auto flex max-w-3xl flex-col divide-y divide-border/50 text-[0.9375rem] leading-relaxed text-muted [&>section]:py-8 [&>section:first-child]:pt-0 [&>section:last-child]:pb-0">
         {children}
       </div>
     </PageBody>

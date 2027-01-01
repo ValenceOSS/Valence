@@ -25,7 +25,7 @@ describe("KodiCard", () => {
 
     expect(screen.getByText("https://getvalence.app/kodi/")).toBeInTheDocument();
     expect(screen.getByText(/repository\.valence-1\.11\.0\.zip/u)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "How to install it" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /How to install it/u })).toHaveAttribute(
       "href",
       expect.stringMatching(/\/use\/kodi$/u),
     );

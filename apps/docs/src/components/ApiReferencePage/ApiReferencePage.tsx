@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
-import { Spinner } from "@ValenceUI/Spinner";
+import { Spinner } from "@ValenceLabs/core/components/Spinner/Spinner";
 import { DocsPageFrame } from "@ValenceDocs/components/DocsPageFrame/DocsPageFrame";
 
 const ApiReference = lazy(() =>
@@ -18,7 +18,7 @@ const ApiReferencePage = () => {
   }, []);
 
   return (
-    <DocsPageFrame isWide>
+    <DocsPageFrame isWide place={{ sectionTitle: "Reference", title: "API reference" }}>
       <Suspense
         fallback={
           <div className="flex justify-center py-24">

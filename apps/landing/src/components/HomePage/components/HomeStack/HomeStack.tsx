@@ -1,4 +1,4 @@
-import { BrandGlyph } from "@ValenceUI/BrandGlyph";
+import { BrandGlyph } from "@ValenceLabs/core/components/BrandGlyph/BrandGlyph";
 import { STACK } from "@ValenceLanding/components/HomePage/components/HomeStack/STACK";
 
 /**

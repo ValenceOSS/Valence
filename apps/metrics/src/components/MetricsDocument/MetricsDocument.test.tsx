@@ -2,7 +2,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MetricsDocument } from "@ValenceMetrics/components/MetricsDocument/MetricsDocument";
 
-vi.mock("next/navigation", () => ({ usePathname: vi.fn(() => "/") }));
+vi.mock("next/navigation", () => ({
+  usePathname: vi.fn(() => "/"),
+  useRouter: () => ({ push: vi.fn() }),
+}));
 
 describe("MetricsDocument", () => {
   afterEach(() => {

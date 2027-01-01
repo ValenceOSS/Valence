@@ -77,8 +77,9 @@ never silently pass.
 
 Changed a screen the website shows? Its home page is made of screenshots of the
 app, so take them again before a release: seven views, each light and dark, in
-`apps/landing/public/features` at 480, 960 and 1600 pixels wide, and the picture
-at the top in `apps/landing/public/desktop`.
+`apps/landing/public/features` as AVIF at 480, 960, 1600 and 2560 pixels wide,
+with a WebP at 960 for older browsers, and the picture at the top in
+`apps/landing/public/desktop`.
 
 `pnpm install` reports an unmet peer and it is expected:
 

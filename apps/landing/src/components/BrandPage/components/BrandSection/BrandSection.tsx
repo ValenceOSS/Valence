@@ -1,15 +1,18 @@
 import { ON_GREY } from "@ValenceLanding/tokens/ON_GREY";
-import { cn } from "@ValenceUI/cn";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { ON_LIGHT } from "@ValenceLanding/tokens/ON_LIGHT";
 import type { BrandSectionProps } from "@ValenceLanding/components/BrandPage/components/BrandSection/BrandSection.types";
 
 const TONES = {
   back: "bg-[var(--home-back)] [--brand-tile:var(--home-card)]",
   grey: cn(
     ON_GREY,
-    "bg-[var(--home-features)] [--brand-tile:color-mix(in_oklab,var(--color-on-scrim)_8%,transparent)]",
+    "bg-[var(--home-features)] [--brand-tile:color-mix(in_oklab,var(--color-white)_8%,transparent)]",
   ),
-  light:
-    "bg-[var(--home-light)] text-[var(--home-ink)] [--brand-tile:color-mix(in_oklab,var(--home-ink)_6%,transparent)] [--color-border:color-mix(in_oklab,var(--home-ink)_16%,transparent)] [--color-text-muted:color-mix(in_oklab,var(--home-ink)_60%,transparent)] [--color-text:var(--home-ink)] [--surface-active:color-mix(in_oklab,var(--home-ink)_14%,transparent)] [--surface-hover:color-mix(in_oklab,var(--home-ink)_8%,transparent)] [--surface-line:color-mix(in_oklab,var(--home-ink)_12%,transparent)]",
+  light: cn(
+    ON_LIGHT,
+    "bg-[var(--home-light)] [--brand-tile:color-mix(in_oklab,var(--home-ink)_6%,transparent)]",
+  ),
 } as const;
 
 /**
@@ -23,14 +26,14 @@ const BrandSection = ({ id, title, text, tone = "back", actions, children }: Bra
   <section
     id={id}
     aria-label={title}
-    className={cn("flex scroll-mt-28 flex-col gap-8 p-6 sm:p-8", TONES[tone])}
+    className={cn("flex scroll-mt-28 flex-col gap-6 p-6 sm:gap-8 sm:p-8", TONES[tone])}
   >
     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <div className="flex max-w-3xl flex-col gap-2">
         <h2 className="text-balance text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-text sm:text-4xl">
           {title}
         </h2>
-        <p className="text-pretty text-[0.9375rem] leading-relaxed text-text-muted">{text}</p>
+        <p className="text-pretty text-[0.9375rem] leading-relaxed text-muted">{text}</p>
       </div>
       {actions === undefined ? null : <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>

@@ -10,7 +10,7 @@ type TrendChartProps = {
   gridLines?: readonly number[] | undefined;
   tickOf?: ((value: number) => string) | undefined;
   tipOf?: ((index: number) => ReactNode) | undefined;
-  height?: number | undefined;
+  height?: number | "fill" | undefined;
   empty?: ReactNode | undefined;
   className?: string | undefined;
 };

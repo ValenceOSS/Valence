@@ -1,26 +1,27 @@
 import { useNavigate } from "@tanstack/react-router";
 import { motion, useReducedMotionConfig } from "motion/react";
 import { Smartphone as SmartphoneIcon } from "@keyline-icons/react";
-import { revealTransition, revealVariants, staggerVariants } from "@ValenceUI/animations/reveal";
-import { BrandGlyph } from "@ValenceUI/BrandGlyph";
-import { Doodle } from "@ValenceUI/Doodle";
+import { revealTransition } from "@ValenceLabs/core/animations/revealTransition";
+import { revealVariants } from "@ValenceLabs/core/animations/revealVariants";
+import { staggerVariants } from "@ValenceLabs/core/animations/staggerVariants";
+import { brandIcon } from "@ValenceLabs/core/components/BrandGlyph/brandIcon";
+import { Doodle } from "@ValenceLabs/core/components/Doodle/Doodle";
 import { BubbleWord } from "@ValenceLabs/core/components/BubbleWord/BubbleWord";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { TooltipScope } from "@ValenceUI/TooltipScope";
-import { cn } from "@ValenceUI/cn";
-import { ON_BLUE } from "@ValenceLanding/tokens/ON_BLUE";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { TooltipScope } from "@ValenceLabs/core/components/TooltipScope/TooltipScope";
+import { cn } from "@ValenceLabs/core/functions/cn";
+import { ON_DARK } from "@ValenceLabs/screens/site/ON_DARK";
 import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
-import { DocsGlyph } from "@ValenceUI/DocsGlyph";
-import { DownloadGlyph } from "@ValenceUI/DownloadGlyph";
+import { DocsGlyph } from "@ValenceLabs/core/components/DocsGlyph/DocsGlyph";
+import { DownloadGlyph } from "@ValenceLabs/core/components/DownloadGlyph/DownloadGlyph";
 import type { HomeIntroProps } from "@ValenceLanding/components/HomePage/components/HomeIntro/HomeIntro.types";
 
 const PLATFORMS = [
-  { id: "mac", name: "macOS", mark: "apple" },
-  { id: "windows", name: "Windows", mark: "windows" },
-  { id: "linux", name: "Linux", mark: "linux" },
+  { id: "mac", name: "macOS", icon: brandIcon("apple", 20) },
+  { id: "windows", name: "Windows", icon: brandIcon("windows", 20) },
+  { id: "linux", name: "Linux", icon: brandIcon("linux", 20) },
   { id: "iphone", name: "iPhone & iPad", icon: SmartphoneIcon },
-  { id: "android", name: "Android", mark: "android" },
+  { id: "android", name: "Android", icon: brandIcon("android", 20) },
 ] as const;
 
 /**
@@ -45,7 +46,7 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
       variants={staggerVariants}
       initial={isStill ? false : "hidden"}
       animate={isShown ? "shown" : "hidden"}
-      className={cn(ON_BLUE, "flex flex-col items-center px-6 text-center")}
+      className={cn(ON_DARK, "flex flex-col items-center px-6 text-center")}
     >
       <motion.div variants={rise} transition={settle} className="relative">
         <h1
@@ -76,7 +77,7 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
       <motion.p
         variants={rise}
         transition={settle}
-        className="mt-5 max-w-[34rem] text-balance text-base leading-tight text-text/80 sm:text-lg"
+        className="mt-5 max-w-[34rem] text-balance text-base leading-[1.25] text-text/80 sm:text-lg"
       >
         Films, shows, music, audiobooks and live TV from your own server, on every screen in the
         house. Free and open source.
@@ -88,8 +89,7 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
         className="mt-8 flex flex-wrap justify-center gap-3"
       >
         <Button
-          variant="confirm"
-          size="lg"
+          variant="primary"
           className="group"
           onClick={() => {
             void navigate({ to: "/downloads" });
@@ -100,7 +100,6 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
         </Button>
         <Button
           variant="secondary"
-          size="lg"
           className="group"
           onClick={() => {
             window.location.assign(DOCS_URL);
@@ -115,26 +114,19 @@ const HomeIntro = ({ isShown }: HomeIntroProps) => {
         variants={rise}
         transition={settle}
         aria-label="Runs on"
-        className="mt-5 flex items-center justify-center gap-1 [--color-text-muted:color-mix(in_oklab,var(--color-on-scrim)_70%,transparent)]"
+        className="mt-5 flex items-center justify-center gap-1 [--color-muted:color-mix(in_oklab,var(--color-white)_70%,transparent)]"
       >
         <TooltipScope>
           {PLATFORMS.map((platform) => (
             <li key={platform.name}>
               <Button
                 variant="subtle"
-                size="lg"
-                isIconOnly
+                icon={platform.icon}
                 label={platform.name}
                 onClick={() => {
                   void navigate({ href: `/downloads?for=${platform.id}` });
                 }}
-              >
-                {"mark" in platform ? (
-                  <BrandGlyph of={platform.mark} size={20} />
-                ) : (
-                  <Icon of={platform.icon} size={20} />
-                )}
-              </Button>
+              />
             </li>
           ))}
         </TooltipScope>

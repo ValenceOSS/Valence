@@ -1,4 +1,4 @@
-import { cn } from "@ValenceUI/cn";
+import { cn } from "@ValenceLabs/core/functions/cn";
 import type { MetricsSectionProps } from "@ValenceMetrics/components/MetricsSection/MetricsSection.types";
 
 /**
@@ -22,7 +22,7 @@ const MetricsSection = ({
   <section
     aria-labelledby={id}
     className={cn(
-      "flex flex-col gap-8 p-6 sm:p-8",
+      "flex flex-col gap-6 px-6 py-8 sm:gap-8 sm:p-8",
       ground === "features" ? "bg-[var(--home-features)]" : "bg-[var(--home-back)]",
     )}
   >
@@ -35,7 +35,7 @@ const MetricsSection = ({
       </h2>
 
       {description === undefined ? null : (
-        <p className="text-[0.9375rem] text-text-muted">{description}</p>
+        <p className="text-pretty text-[0.9375rem] text-text-muted">{description}</p>
       )}
     </div>
 

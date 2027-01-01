@@ -36,10 +36,6 @@ const TermsPage = lazyNamed(
   () => import("@ValenceLanding/components/TermsPage/TermsPage"),
   "TermsPage",
 );
-const UiLibraryPage = lazyNamed(
-  () => import("@ValenceLanding/components/UiLibraryPage/UiLibraryPage"),
-  "UiLibraryPage",
-);
 
 const PAGES: Record<string, ComponentType | Preloadable> = {
   "/": HomePage,
@@ -50,22 +46,16 @@ const PAGES: Record<string, ComponentType | Preloadable> = {
   "/brand": BrandPage,
   "/privacy": PrivacyPage,
   "/terms": TermsPage,
-  "/ui": UiLibraryPage,
 };
 
 /**
- * The page drawn at an address: one of the site's own, a changelog entry, a UI catalogue page, or
+ * The page drawn at an address: one of the site's own, a changelog entry, or
  * the page for an address that isn't one.
  *
  * @param pathname - The address.
  * @returns The page, which a lazily fetched one can `preload`.
  */
 const pageFor = (pathname: string): ComponentType | Preloadable =>
-  PAGES[pathname] ??
-  (pathname.startsWith("/changelog/")
-    ? ChangelogEntryPage
-    : pathname.startsWith("/ui/")
-      ? UiLibraryPage
-      : PageProblem);
+  PAGES[pathname] ?? (pathname.startsWith("/changelog/") ? ChangelogEntryPage : PageProblem);
 
 export { pageFor };

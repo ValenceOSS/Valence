@@ -3,9 +3,9 @@ import { keepCanonical } from "@ValenceLanding/components/LandingShell/keepCanon
 import { useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { HomeNav } from "@ValenceLanding/components/HomePage/components/HomeNav/HomeNav";
-import { SiteFooter } from "@ValenceUI/SiteFooter";
+import { SiteFooter } from "@ValenceLabs/screens/site/SiteFooter";
 import { LandingLink } from "@ValenceLanding/components/LandingLink/LandingLink";
-import { SiteStart } from "@ValenceUI/SiteStart";
+import { SiteStart } from "@ValenceLabs/screens/site/SiteStart";
 import { SiteCursor } from "@ValenceLanding/components/SiteCursor/SiteCursor";
 import { pageFor } from "@ValenceLanding/components/LandingShell/pageFor";
 import { PagePathnameContext } from "@ValenceLanding/components/LandingShell/PagePathnameContext";
@@ -34,16 +34,15 @@ const LandingShell = () => {
   useEffect(() => {
     keepCanonical(pathname);
   }, [pathname]);
-  const isUiLibrary = pathname.startsWith("/ui/");
   const isHome = pathname === "/";
   const Page = pageFor(pathname);
 
   return (
     <div className="relative z-0 flex min-h-dvh flex-col bg-[var(--home-back)] text-text">
-      {isHome ? null : <HomeNav isShown />}
+      {isHome ? null : <HomeNav pathname={pathname} isShown />}
 
       <AnimatePresence mode="wait">
-        <Suspense key={isUiLibrary ? "/ui" : pathname} fallback={<div className="min-h-dvh" />}>
+        <Suspense key={pathname} fallback={<div className="min-h-dvh" />}>
           <motion.main
             variants={pageVariants(prefersReducedMotion === true)}
             initial="hidden"

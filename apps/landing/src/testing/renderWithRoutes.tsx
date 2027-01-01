@@ -33,9 +33,6 @@ const renderWithRoutes = async (
   const plugins = createRoute({ getParentRoute: () => root, path: "/plugins" });
   const privacy = createRoute({ getParentRoute: () => root, path: "/privacy" });
   const terms = createRoute({ getParentRoute: () => root, path: "/terms" });
-  const ui = createRoute({ getParentRoute: () => root, path: "/ui" });
-  const uiComponent = createRoute({ getParentRoute: () => root, path: "/ui/$component" });
-
   const router = createRouter({
     routeTree: root.addChildren([
       home,
@@ -46,8 +43,6 @@ const renderWithRoutes = async (
       plugins,
       privacy,
       terms,
-      ui,
-      uiComponent,
     ]),
     history: createMemoryHistory({ initialEntries: [path] }),
   });

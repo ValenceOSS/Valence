@@ -1,8 +1,8 @@
-import { ArrowRight as ArrowRightIcon, Monitor as MonitorIcon } from "@keyline-icons/react";
+import { Monitor as MonitorIcon } from "@keyline-icons/react";
 import { formatBytes } from "@ValenceCore/functions/formatBytes";
-import { Button } from "@ValenceUI/Button";
-import { Icon } from "@ValenceUI/Icon";
-import { Link as TextLink } from "@ValenceUI/Link";
+import { Button } from "@ValenceLabs/core/components/Button/Button";
+import { Icon } from "@ValenceLabs/core/components/Icon/Icon";
+import { Link as TextLink } from "@ValenceLabs/core/components/Link/Link";
 import { DOCS_URL } from "@ValenceLanding/content/DOCS_URL";
 import { KODI_SOURCE } from "@ValenceLanding/content/downloads/KODI_SOURCE";
 import { DOC_LINK } from "@ValenceLanding/components/DownloadsPage/components/DownloadSection/DOC_LINK";
@@ -26,29 +26,27 @@ const KodiCard = ({ repository, tone = "back" }: KodiCardProps) => (
   >
     <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
       <div className="flex flex-col gap-3">
-        <p className="text-[0.9375rem] text-text-muted">
+        <p className="text-[0.9375rem] text-muted">
           In Kodi, add this as a source, then install from zip:
         </p>
-        <p className="w-fit select-all rounded-xl bg-[var(--surface-track)] px-4 py-3 font-mono text-lg text-text">
+        <p className="w-fit select-all rounded-panel bg-wash px-4 py-3 font-mono text-lg text-text">
           {KODI_SOURCE}
         </p>
         <TextLink href={`${DOCS_URL}/use/kodi`} className={DOC_LINK}>
           How to install it
-          <Icon of={ArrowRightIcon} size={14} />
         </TextLink>
       </div>
 
       <div className="flex flex-col items-start gap-3">
         <Button
           variant="secondary"
-          size="lg"
           onClick={() => {
             window.location.assign(repository.url);
           }}
         >
           Download the zip
         </Button>
-        <p className="font-mono text-xs text-text-muted">
+        <p className="font-mono text-xs text-muted">
           {`For a Kodi with no internet · ${formatBytes(repository.sizeBytes)} · ${repository.name}`}
         </p>
       </div>
