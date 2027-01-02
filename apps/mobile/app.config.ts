@@ -115,7 +115,10 @@ const config: ExpoConfig = {
     ],
     [
       "expo-build-properties",
-      { ios: { deploymentTarget: "18.0" }, android: { usesCleartextTraffic: true } },
+      {
+        ios: { deploymentTarget: "18.0" },
+        android: { usesCleartextTraffic: true, buildArchs: ["arm64-v8a", "armeabi-v7a"] },
+      },
     ],
     [
       "expo-font",

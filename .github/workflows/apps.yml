@@ -1,9 +1,9 @@
 name: "Deploy: App stores"
 
 # Builds every client app that exists on main and sends each to its store's testing track: the phone
-# and Apple TV apps to TestFlight, the phone and Android TV apps to Google Play's internal testing,
-# the Android TV build as an APK for the Amazon Appstore, and the phone app as an APK for installing
-# by hand, both attached to the release.
+# and Apple TV apps to TestFlight, the phone app to Google Play's closed testing and the Android TV app
+# to its internal testing as a draft, the Android TV build as an APK for the Amazon Appstore, and the
+# phone app as an APK for installing by hand, both attached to the release.
 #
 # Called by release.yml once the release is published, so a store that turns a build down never
 # stops a release, and runnable by hand for any one family. A release only attaches the Android
@@ -48,7 +48,7 @@ on:
           - android
         default: all
       version:
-        description: Empty for TestFlight builds of the code as it is, or a release for the App Store, such as 1.12.0-release
+        description: The version to build, such as 1.12.0-release; empty for a TestFlight build of the code as it is, and the last release's version on Android
         required: false
         default: ""
 
@@ -116,6 +116,21 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Without a version asked for, the build carries the last release's, from release-please's manifest.
+      - name: Use the version asked for
+        if: inputs.version != ''
+        run: |
+          version="${ASKED_VERSION%-release}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::\"$ASKED_VERSION\" is not a release. Ask for one such as 1.12.0-release, or leave it empty."
+            exit 1
+          fi
+          printf '{".":"%s"}\n' "$version" > .release-please-manifest.json
+          echo "VALENCE_COMMIT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          echo "Building $version from $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          ASKED_VERSION: ${{ inputs.version }}
+
       # EAS keeps these settings too, but hands a file variable only to its own builders, never to a
       # build run here, so the phone app's configuration is pointed at a copy written from the secret.
       - name: Put the phone app's Firebase settings where its configuration looks for them
@@ -143,7 +158,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Send to Google Play's internal testing
+      - name: Send to Google Play
         working-directory: apps/${{ matrix.app }}
         run: >
           pnpm exec eas submit --platform android --profile production --non-interactive
@@ -190,6 +205,21 @@ jobs:
           java-version: "17"
 
       - run: pnpm install --frozen-lockfile
+
+      # Without a version asked for, the build carries the last release's, from release-please's manifest.
+      - name: Use the version asked for
+        if: inputs.version != ''
+        run: |
+          version="${ASKED_VERSION%-release}"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::\"$ASKED_VERSION\" is not a release. Ask for one such as 1.12.0-release, or leave it empty."
+            exit 1
+          fi
+          printf '{".":"%s"}\n' "$version" > .release-please-manifest.json
+          echo "VALENCE_COMMIT=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+          echo "Building $version from $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          ASKED_VERSION: ${{ inputs.version }}
 
       - name: Build
         working-directory: apps/tv
