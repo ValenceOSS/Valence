@@ -456,6 +456,20 @@ describe("TheLibrary", () => {
     expect(await drawn.findByText("Books")).toBeTruthy();
   });
 
+  it("offers the audio section when a server only holds audiobooks", async () => {
+    const { book } = anAudiobook();
+
+    jest.mocked(fetchBooks).mockResolvedValue([book]);
+    jest
+      .mocked(fetchLibraries)
+      .mockResolvedValue([{ ...aLibrary("one", "Audiobooks"), kind: "audiobooks" }]);
+
+    const drawn = await theLibrary();
+
+    expect(await drawn.findByText("Audio")).toBeTruthy();
+    expect(drawn.queryByText("Books")).toBeNull();
+  });
+
   it("says there are no libraries on a server that has none, rather than a blank home", async () => {
     jest.mocked(fetchLibraries).mockResolvedValue([]);
 
