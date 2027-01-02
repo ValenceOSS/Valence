@@ -1,5 +1,102 @@
 # Changelog
 
+## [1.12.0](https://github.com/ValenceOSS/Valence/compare/v1.11.0...v1.12.0) (2027-01-02)
+
+
+### Added
+
+* a new way in on phone and tv, profiles on the phone, four-digit pins and ipad layouts ([#1133](https://github.com/ValenceOSS/Valence/issues/1133)) ([0845a33](https://github.com/ValenceOSS/Valence/commit/0845a33582cd434da1b500c3c358a90d6cb20a33))
+* child profiles, parental controls, screen time and profiles by face in the account menu ([#1093](https://github.com/ValenceOSS/Valence/issues/1093)) ([16e1391](https://github.com/ValenceOSS/Valence/commit/16e1391316c778f15a49e4e6e1d832e2de968423))
+* exclude items so they stay in the library, unplayable and hidden from viewers ([#1231](https://github.com/ValenceOSS/Valence/issues/1231)) ([d6989d0](https://github.com/ValenceOSS/Valence/commit/d6989d080d9cb87eabaa73cb6c2be7e12651128f))
+* find better chapter titles for audiobooks, films and episodes ([#1145](https://github.com/ValenceOSS/Valence/issues/1145)) ([4e53678](https://github.com/ValenceOSS/Valence/commit/4e536786bc7fdf4cea38516af0b953d978126b3c))
+* **i18n:** move translations onto i18next ([#1209](https://github.com/ValenceOSS/Valence/issues/1209)) ([6b7941b](https://github.com/ValenceOSS/Valence/commit/6b7941be418298674366d489a6ed60dafc2b01d6))
+* **labs:** add photo grid, viewer and album card components ([#1107](https://github.com/ValenceOSS/Valence/issues/1107)) ([4d01de9](https://github.com/ValenceOSS/Valence/commit/4d01de938c45e616821c947df522c48eea2f968d))
+* **labs:** add the ui labs site at apps/labs ([#1094](https://github.com/ValenceOSS/Valence/issues/1094)) ([c8273a7](https://github.com/ValenceOSS/Valence/commit/c8273a74f61bfc346ac61d72e898c61eac23261b))
+* **labs:** create the labs screens package ([#1110](https://github.com/ValenceOSS/Valence/issues/1110)) ([e603086](https://github.com/ValenceOSS/Valence/commit/e603086b8417471232e31272091d4190392e7660))
+* **labs:** move the lab's home, title and admin screens into labs screens ([#1111](https://github.com/ValenceOSS/Valence/issues/1111)) ([9b2d9a2](https://github.com/ValenceOSS/Valence/commit/9b2d9a2e77486ed361d157d9b7736413232d5f2b))
+* let a library's type be changed after it is added ([#1232](https://github.com/ValenceOSS/Valence/issues/1232)) ([5cdf978](https://github.com/ValenceOSS/Valence/commit/5cdf9788150e7a3b9d2977ba0e7618d9656b4b9c))
+* let a plugin say it is suitable for child profiles ([#1144](https://github.com/ValenceOSS/Valence/issues/1144)) ([890b3af](https://github.com/ValenceOSS/Valence/commit/890b3afc1362be410ed036ee6e432cf3be1e57aa))
+* **metrics:** lead each card with its most popular answer and explain the bars ([#1239](https://github.com/ValenceOSS/Valence/issues/1239)) ([2109720](https://github.com/ValenceOSS/Valence/commit/2109720e8a4dbe61733950bbdda030729c9d2eec))
+* polish the phone and tv apps on android ([#1241](https://github.com/ValenceOSS/Valence/issues/1241)) ([3d6000a](https://github.com/ValenceOSS/Valence/commit/3d6000aad9a1f62baab4dc937ba93b028e9a95e4))
+* **pre-roll:** give each clip its own rules for when it plays, on what and for whom ([#1234](https://github.com/ValenceOSS/Valence/issues/1234)) ([6b0ad1f](https://github.com/ValenceOSS/Valence/commit/6b0ad1f59bbc87bcbdc99dd23fec5f96d39c8a0a))
+* remember recent searches on every platform ([#1233](https://github.com/ValenceOSS/Valence/issues/1233)) ([8834c84](https://github.com/ValenceOSS/Valence/commit/8834c8404058ab04d9989d4274bfb8a30fad6d65))
+* say who is on screen and what is playing ([#1140](https://github.com/ValenceOSS/Valence/issues/1140)) ([69eb7f8](https://github.com/ValenceOSS/Valence/commit/69eb7f8d042289a0d7136ff9e6ba13e92e2da8a4))
+* **screens:** move the admin content group onto labs ([#1204](https://github.com/ValenceOSS/Valence/issues/1204)) ([bd22414](https://github.com/ValenceOSS/Valence/commit/bd22414a7dd2c7ab535924d4dfe438feac9ee478))
+* **screens:** move the admin requests group onto labs ([#1214](https://github.com/ValenceOSS/Valence/issues/1214)) ([f1bcbfe](https://github.com/ValenceOSS/Valence/commit/f1bcbfe4677adef6e3da6203a9ba38dd459842b4))
+* **screens:** move the calendar setting to the libraries tab ([#1229](https://github.com/ValenceOSS/Valence/issues/1229)) ([addb2f5](https://github.com/ValenceOSS/Valence/commit/addb2f566d969186ef0ef93ce0c39560735203a2))
+* show the first-run setup code with one command ([#1195](https://github.com/ValenceOSS/Valence/issues/1195)) ([4a466c3](https://github.com/ValenceOSS/Valence/commit/4a466c3f8defda09a0126e20522fb87766b6d1a0))
+* **ui:** replace every font with the Valence typeface ([#1158](https://github.com/ValenceOSS/Valence/issues/1158)) ([396c0a8](https://github.com/ValenceOSS/Valence/commit/396c0a8fbbd8d3758014b19c0c8162cb3b138906))
+* **web:** finish signing in on labs and redesign the change-server screen ([#1155](https://github.com/ValenceOSS/Valence/issues/1155)) ([13c7b5b](https://github.com/ValenceOSS/Valence/commit/13c7b5bd23c2c576b499f761c88bb620beb17015))
+* **web:** lay the calendar out as a full-page release timeline ([#1150](https://github.com/ValenceOSS/Valence/issues/1150)) ([916d344](https://github.com/ValenceOSS/Valence/commit/916d344dc90f83595c4399d7082851c2a26b2806))
+* **web:** move account onto labs components with a profile editor ([#1172](https://github.com/ValenceOSS/Valence/issues/1172)) ([78dca99](https://github.com/ValenceOSS/Valence/commit/78dca994b9823468e20e2f33a142d212f557319d))
+* **web:** move books, audiobooks and the readers onto labs components ([#1170](https://github.com/ValenceOSS/Valence/issues/1170)) ([e47d3c9](https://github.com/ValenceOSS/Valence/commit/e47d3c97806e5878cfd300d9c932e76b1ba619c7))
+* **web:** move browse and search onto labs components ([#1164](https://github.com/ValenceOSS/Valence/issues/1164)) ([8c34bd4](https://github.com/ValenceOSS/Valence/commit/8c34bd4876ac3f8b22009ba142684e2d9ae4c096))
+* **web:** move collections onto the labs components ([#1136](https://github.com/ValenceOSS/Valence/issues/1136)) ([95964ab](https://github.com/ValenceOSS/Valence/commit/95964ab7491394b6f860fecb2cbdb09a013661d9))
+* **web:** move explore and the requests list onto labs ([#1151](https://github.com/ValenceOSS/Valence/issues/1151)) ([841bdac](https://github.com/ValenceOSS/Valence/commit/841bdac3193301934aedc773d1e8ed1ff4ee2b37))
+* **web:** move party and sharing onto the labs components ([#1137](https://github.com/ValenceOSS/Valence/issues/1137)) ([1151227](https://github.com/ValenceOSS/Valence/commit/115122766bf0297987bf272e7d1be4be0ae92d79))
+* **web:** move profiles, faces and screen time onto labs components ([#1168](https://github.com/ValenceOSS/Valence/issues/1168)) ([f197a1e](https://github.com/ValenceOSS/Valence/commit/f197a1ea444956587bcea3514cb99517dc7bbe0e))
+* **web:** move the admin overview and activity pages onto labs components ([#1175](https://github.com/ValenceOSS/Valence/issues/1175)) ([5b550b5](https://github.com/ValenceOSS/Valence/commit/5b550b5e5294e1c9dda1fdbfa61fcb3af9004b48))
+* **web:** move the app shell onto labs components ([#1159](https://github.com/ValenceOSS/Valence/issues/1159)) ([e9e1384](https://github.com/ValenceOSS/Valence/commit/e9e13846f6b24c74ee9ebc0926c931957fcb2b3a))
+* **web:** move the downloads and offline screens onto labs ([#1147](https://github.com/ValenceOSS/Valence/issues/1147)) ([a003a5d](https://github.com/ValenceOSS/Valence/commit/a003a5d7efe52998d4c23deaa48255db92b85e4c))
+* **web:** move the music pages onto labs components ([#1174](https://github.com/ValenceOSS/Valence/issues/1174)) ([df006f5](https://github.com/ValenceOSS/Valence/commit/df006f54c86a37486971e41df0eef8cc1ab313c8))
+* **web:** move the plugin pages and admin plugins panel onto labs ([#1146](https://github.com/ValenceOSS/Valence/issues/1146)) ([20ddd8b](https://github.com/ValenceOSS/Valence/commit/20ddd8b3a80e2c3e8d1d5dc5770e0710a1500e5b))
+* **web:** move the title pages onto labs ([#1153](https://github.com/ValenceOSS/Valence/issues/1153)) ([2cce776](https://github.com/ValenceOSS/Valence/commit/2cce776d57df25a0c7af570e459b8e3ce7df6271))
+* **web:** redesign live tv on the labs guide and media player ([#1138](https://github.com/ValenceOSS/Valence/issues/1138)) ([ddd6ae1](https://github.com/ValenceOSS/Valence/commit/ddd6ae1b9059308ffe89a913c8006de89a5580dd))
+* **web:** redesign the first-run setup and the way in on labs components ([#1226](https://github.com/ValenceOSS/Valence/issues/1226)) ([f6792db](https://github.com/ValenceOSS/Valence/commit/f6792dbeb031cb14377e310bec271112c506d68c))
+* **web:** redesign the sign-in and profile picker on labs components ([#1154](https://github.com/ValenceOSS/Valence/issues/1154)) ([dc81ac2](https://github.com/ValenceOSS/Valence/commit/dc81ac2c693a5a5abac6c72a97a3e7d66a15a490))
+* **web:** redesign the video player on the labs media player ([#1167](https://github.com/ValenceOSS/Valence/issues/1167)) ([94d02af](https://github.com/ValenceOSS/Valence/commit/94d02afba1c767879b44c8a5f3b2ff43d13ead91))
+* **web:** say crashes and missing pages on the splash screen with labs errorstate ([#1149](https://github.com/ValenceOSS/Valence/issues/1149)) ([6d1fd80](https://github.com/ValenceOSS/Valence/commit/6d1fd803cc0a80a69743c3e0e86cb1bce78cc03e))
+
+
+### Fixed
+
+* android phones asking for the desktop site no longer show as linux computers ([#1211](https://github.com/ValenceOSS/Valence/issues/1211)) ([eb815bc](https://github.com/ValenceOSS/Valence/commit/eb815bc3e39bbe964341a6337bf2abb247ce8ee3))
+* **build:** give the icon packages their importer's react types ([#1178](https://github.com/ValenceOSS/Valence/issues/1178)) ([0290570](https://github.com/ValenceOSS/Valence/commit/0290570f077686e3c093b124da176d834a46d4d3))
+* **desktop:** remove the strip above the admin area, and load smoothly ([#1192](https://github.com/ValenceOSS/Valence/issues/1192)) ([8536980](https://github.com/ValenceOSS/Valence/commit/853698020223d71b6e29857a630e309ee8b8db29))
+* **desktop:** updates no longer take up to half a minute to restart ([#1190](https://github.com/ValenceOSS/Valence/issues/1190)) ([e6e41ea](https://github.com/ValenceOSS/Valence/commit/e6e41ea362f62ff43929c07e3ac018a63e74a92c))
+* find titles whatever their punctuation and accents ([#1188](https://github.com/ValenceOSS/Valence/issues/1188)) ([a78679e](https://github.com/ValenceOSS/Valence/commit/a78679e21b9d349a60a9163ba83297ff853d1a72))
+* get indexers past cloudflare's check again, and keep one bad site from holding up the rest ([#1173](https://github.com/ValenceOSS/Valence/issues/1173)) ([eaed0ad](https://github.com/ValenceOSS/Valence/commit/eaed0ad9653dfa538ec2f8dc555bce30778622c8))
+* ipad and duo layouts for the audiobook page, the players and the video remote ([#1139](https://github.com/ValenceOSS/Valence/issues/1139)) ([7aa7312](https://github.com/ValenceOSS/Valence/commit/7aa73123ab2164ecb44e92921b4e37d19100cf54))
+* **labs:** give the pill tab nav its old height back ([#1227](https://github.com/ValenceOSS/Valence/issues/1227)) ([c7834de](https://github.com/ValenceOSS/Valence/commit/c7834def301152ecbb5abc60ac5c7bb66f54c335))
+* **labs:** serve the lab site's index at the root address ([#1102](https://github.com/ValenceOSS/Valence/issues/1102)) ([1d10f76](https://github.com/ValenceOSS/Valence/commit/1d10f76cc110c1d272b111d12c5afec7a5015289))
+* **landing:** bring back the theme switch and make light mode readable ([#1163](https://github.com/ValenceOSS/Valence/issues/1163)) ([ed75b50](https://github.com/ValenceOSS/Valence/commit/ed75b50b13e63ab5d3fad93b2d609052b8e4860c))
+* **landing:** show screenshots of the app rather than the app itself ([#1143](https://github.com/ValenceOSS/Valence/issues/1143)) ([39b6bfa](https://github.com/ValenceOSS/Valence/commit/39b6bfadfdf59ccf61a3eaa49740ca642e36a4cd))
+* **mobile:** keep the header in place when the app is reopened ([#1194](https://github.com/ValenceOSS/Valence/issues/1194)) ([ef3f459](https://github.com/ValenceOSS/Valence/commit/ef3f45952f790823caf42b4885283c77ab49585d))
+* offer find subtitles on the phone and tv to everybody who may ([#1142](https://github.com/ValenceOSS/Valence/issues/1142)) ([5d56115](https://github.com/ValenceOSS/Valence/commit/5d5611593bd1ccc4b180282fed1fd64b1481c89a))
+* **repo:** unpack and pack the windows transcoder without unzip or 7z ([#1081](https://github.com/ValenceOSS/Valence/issues/1081)) ([ae64252](https://github.com/ValenceOSS/Valence/commit/ae6425225223aaea653a4d3e6ab2882fbafada8e))
+* **requests:** removing a long series from the catalogue no longer fails ([#1202](https://github.com/ValenceOSS/Valence/issues/1202)) ([1a2f5ea](https://github.com/ValenceOSS/Valence/commit/1a2f5eacf39560b61a784db6bf16787ba6402632))
+* say dev builds are made by hand, not after every merge ([#1191](https://github.com/ValenceOSS/Valence/issues/1191)) ([e2e63c9](https://github.com/ValenceOSS/Valence/commit/e2e63c92ffa4f5e21b4d21e709c82bcfbb35e438))
+* **screens:** play next moves on only one episode during the outro ([#1228](https://github.com/ValenceOSS/Valence/issues/1228)) ([c95b27f](https://github.com/ValenceOSS/Valence/commit/c95b27ff10e5d89b4e6c0cbb9e8e16c83eafd7f9))
+* **server,requests:** the server and requests images no longer crash at start-up ([#1217](https://github.com/ValenceOSS/Valence/issues/1217)) ([3a9ec6d](https://github.com/ValenceOSS/Valence/commit/3a9ec6d20d4cdb0b69ace30d57643e8a9735d01c))
+* **server:** a stream's buffer no longer drops to 0 on the sessions page while it plays ([#1201](https://github.com/ValenceOSS/Valence/issues/1201)) ([31ac71a](https://github.com/ValenceOSS/Valence/commit/31ac71a158221714b572b754eb2e7329bfb1b420))
+* **server:** recover background jobs after restarts, crashes and database errors ([#1237](https://github.com/ValenceOSS/Valence/issues/1237)) ([87630e4](https://github.com/ValenceOSS/Valence/commit/87630e4523002fb78ec243fb9f96351249fe5cfa))
+* show the same seasons and statuses in content and catalogue ([#1183](https://github.com/ValenceOSS/Valence/issues/1183)) ([686f6bf](https://github.com/ValenceOSS/Valence/commit/686f6bfec1cd072d2d11e5999cf816c71d4a9f1f))
+* surround sound keeps more quality when converted, and phones convert it less often ([#1199](https://github.com/ValenceOSS/Valence/issues/1199)) ([b038afc](https://github.com/ValenceOSS/Valence/commit/b038afc2f90fa06922e05780e47a6e057eede92d))
+* swipe back through the parts of the phone's account card ([#1135](https://github.com/ValenceOSS/Valence/issues/1135)) ([c3e9d9d](https://github.com/ValenceOSS/Valence/commit/c3e9d9d5f562bd2ea1ed7e8dd3e09f97d4ac8072))
+* the accounts page no longer offers to ban or delete your own account ([#1213](https://github.com/ValenceOSS/Valence/issues/1213)) ([6de0fe8](https://github.com/ValenceOSS/Valence/commit/6de0fe800701724f1f04b2e04a56ddb029577527))
+* **web,desktop,docs:** volume boost keeps surround dialogue, limits loud scenes, plays linked films ([9e15556](https://github.com/ValenceOSS/Valence/commit/9e15556daa64573c86a71b4529b17a43a55240fb))
+* **web:** count afresh after saying you are still watching ([#1244](https://github.com/ValenceOSS/Valence/issues/1244)) ([0734e58](https://github.com/ValenceOSS/Valence/commit/0734e58bdd5c855ef95051e504f81ac97057c533))
+
+
+### Changed
+
+* ban relative imports and name every module by its alias ([#1235](https://github.com/ValenceOSS/Valence/issues/1235)) ([f4ed43a](https://github.com/ValenceOSS/Valence/commit/f4ed43afed92e1b9ea96585c2f14c91a86f7926f))
+* compare plugin and apple versions with semver ([#1230](https://github.com/ValenceOSS/Valence/issues/1230)) ([dca6f69](https://github.com/ValenceOSS/Valence/commit/dca6f69e2b1146c66580443fa10647707a945633))
+* **labs:** move labs components to tailwind ([#1103](https://github.com/ValenceOSS/Valence/issues/1103)) ([02e1712](https://github.com/ValenceOSS/Valence/commit/02e17128ea99e69e4779c46d8dd7a09dd2731781))
+* **landing:** move the landing, docs and stats sites onto labs components ([#1240](https://github.com/ValenceOSS/Valence/issues/1240)) ([aa3c473](https://github.com/ValenceOSS/Valence/commit/aa3c4738256c35552c4c371fe5e70f0bab72e483))
+* run on postgres only ([#1238](https://github.com/ValenceOSS/Valence/issues/1238)) ([9163a4c](https://github.com/ValenceOSS/Valence/commit/9163a4cd927f6b4916112ef2309bc961301db79a))
+* **subtitles:** read and write subtitle formats with libraries ([#1236](https://github.com/ValenceOSS/Valence/issues/1236)) ([3a8bddd](https://github.com/ValenceOSS/Valence/commit/3a8bddd80e45518c2e0431b48cb306e6b610ddfa))
+
+
+### Build
+
+* **labs:** give the lab site its own dockerfile for railway ([#1101](https://github.com/ValenceOSS/Valence/issues/1101)) ([40cb3ec](https://github.com/ValenceOSS/Valence/commit/40cb3ec7f03b47d7b4fa0499cb0da0367983b103))
+
+
+### Reverted
+
+* **ui:** bring back the fonts used before the valence typeface ([#1161](https://github.com/ValenceOSS/Valence/issues/1161)) ([0114f7b](https://github.com/ValenceOSS/Valence/commit/0114f7bd5bb2cdc0791d1f303bf68427bc5c4829))
+
 ## [1.11.0](https://github.com/ValenceOSS/Valence/compare/v1.10.0...v1.11.0) (2026-12-15)
 
 
