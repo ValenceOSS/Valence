@@ -384,7 +384,7 @@ const TheLibrary = ({
     setHeroic(media !== null && media.hasBackdrop ? media.id : null);
   }, []);
   const howFar = useMemo(() => byMediaId(watched.data ?? []), [watched.data]);
-  const { films, programmes, hasMusic, bookLibraries, watchable } = useMemo(() => {
+  const { films, programmes, hasAudio, bookLibraries, watchable } = useMemo(() => {
     const every = libraries.data ?? NO_LIBRARIES;
     const filmLibraries = every.filter(
       (library) => library.kind === "movies" || library.kind === "anime",
@@ -394,7 +394,7 @@ const TheLibrary = ({
     return {
       films: filmLibraries,
       programmes: programmeLibraries,
-      hasMusic: every.some((library) => library.kind === "music"),
+      hasAudio: every.some((library) => library.kind === "music" || library.kind === "audiobooks"),
       bookLibraries: every
         .filter((library) => isBookKind(library.kind))
         .map((library) => library.id),
@@ -402,6 +402,7 @@ const TheLibrary = ({
     };
   }, [libraries.data]);
   const stock = useStockedKinds();
+  const hasStockedAudio = stock === null ? hasAudio : stock.music || stock.audiobooks;
   const hasLiveTv = useHasLiveChannels();
   const drawsItsOwn = part === "home" || part === "music" || part === "books" || part === "live";
   const ofThisKind = useMemo(
@@ -421,7 +422,7 @@ const TheLibrary = ({
       ? [{ id: "shows", label: t("common.shows"), icon: TvFilled }]
       : []),
     ...(hasLiveTv ? [{ id: "live", label: t("common.liveTv"), icon: BroadcastFilled }] : []),
-    ...(hasMusic && stock?.music !== false
+    ...(hasStockedAudio
       ? [{ id: "music", label: t("common.audio"), icon: HeadphonesFilled }]
       : []),
     ...(bookLibraries.length > 0 && stock?.books !== false

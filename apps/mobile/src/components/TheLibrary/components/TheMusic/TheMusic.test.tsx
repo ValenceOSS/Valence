@@ -5,6 +5,11 @@ import { CacheScope } from "@ValenceClient/testing/CacheScope";
 import { fetchAlbums, fetchArtists, fetchLiked } from "@ValenceClient/music/fetchMusic";
 import { fetchPlaylists } from "@ValenceClient/music/fetchPlaylists";
 import { fetchMixes } from "@ValenceClient/music/fetchMixes";
+import { fetchListening } from "@ValenceClient/books/fetchListening";
+import { fetchAudiobookDiscovery } from "@ValenceClient/books/fetchAudiobookDiscovery";
+import { useEveryBook } from "@ValenceClient/books/useEveryBook";
+import { useStockedKinds } from "@ValenceClient/library/useStockedKinds";
+import { anAudiobook } from "@ValenceClient/testing/anAudiobook";
 import { anAlbum } from "@ValenceMobile/testing/anAlbum";
 import { aPlaylist } from "@ValenceMobile/testing/aPlaylist";
 import { useIsWatchingKids } from "@ValenceClient/profiles/useIsWatchingKids";
@@ -18,6 +23,10 @@ jest.mock("@ValenceClient/music/fetchMusic", () => ({
 }));
 jest.mock("@ValenceClient/music/fetchPlaylists");
 jest.mock("@ValenceClient/music/fetchMixes");
+jest.mock("@ValenceClient/books/fetchListening");
+jest.mock("@ValenceClient/books/fetchAudiobookDiscovery");
+jest.mock("@ValenceClient/books/useEveryBook", () => ({ useEveryBook: jest.fn() }));
+jest.mock("@ValenceClient/library/useStockedKinds", () => ({ useStockedKinds: jest.fn() }));
 jest.mock("@ValenceClient/profiles/useIsWatchingKids", () => ({
   useIsWatchingKids: jest.fn(() => false),
 }));
@@ -39,6 +48,10 @@ beforeEach(() => {
   jest.mocked(fetchLiked).mockResolvedValue([]);
   jest.mocked(fetchPlaylists).mockResolvedValue([aPlaylist()]);
   jest.mocked(fetchMixes).mockResolvedValue([]);
+  jest.mocked(fetchListening).mockResolvedValue([]);
+  jest.mocked(fetchAudiobookDiscovery).mockResolvedValue({ shelves: [] });
+  jest.mocked(useEveryBook).mockReturnValue({ books: [], isPending: false });
+  jest.mocked(useStockedKinds).mockReturnValue(null);
 });
 
 const theFirst = <T,>(found: T[]): T => {
@@ -207,5 +220,25 @@ describe("TheMusic", () => {
     await userEvent.press(drawn.getByText("2020s Mix"));
 
     expect(onMix).toHaveBeenCalledWith("decade-2020");
+  });
+
+  it("opens the audiobooks section by default when a server has only audiobooks", async () => {
+    const { book } = anAudiobook();
+
+    jest.mocked(fetchAlbums).mockResolvedValue([]);
+    jest.mocked(fetchPlaylists).mockResolvedValue([]);
+    jest.mocked(useEveryBook).mockReturnValue({ books: [book], isPending: false });
+    jest.mocked(useStockedKinds).mockReturnValue({
+      films: false,
+      shows: false,
+      books: false,
+      audiobooks: true,
+      music: false,
+    });
+
+    const drawn = await theTab();
+
+    expect(await drawn.findByText("Red Rising")).toBeTruthy();
+    expect(drawn.queryByText("No music yet")).toBeNull();
   });
 });
