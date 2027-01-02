@@ -353,7 +353,7 @@ describe("WatchPage", () => {
     expect(drawn.player?.media.id).not.toBe(second.id);
   });
 
-  it("has the player ask whether anybody is still watching in place of the next, once enough have followed on", async () => {
+  it("has the player ask whether anybody is still watching in place of the next, once enough have followed on, and counts afresh from a yes", async () => {
     const episode = (id: string, episodeNumber: number) => ({
       ...ARRIVAL,
       id,
@@ -367,6 +367,8 @@ describe("WatchPage", () => {
     const first = episode("a1a1a1a1-0000-4000-8000-000000000001", 1);
     const second = episode("a1a1a1a1-0000-4000-8000-000000000002", 2);
     const third = episode("a1a1a1a1-0000-4000-8000-000000000003", 3);
+    const fourth = episode("a1a1a1a1-0000-4000-8000-000000000004", 4);
+    const fifth = episode("a1a1a1a1-0000-4000-8000-000000000005", 5);
     const watcher: ViewerProfile = {
       id: "00000000-0000-4000-8000-000000000002",
       name: "Viewer",
@@ -390,7 +392,7 @@ describe("WatchPage", () => {
     window.history.replaceState(null, "", `/watch/${first.id}`);
 
     renderInAShell(<WatchPage />, {
-      known: new Map([first, second, third].map((one) => [one.id, one])),
+      known: new Map([first, second, third, fourth, fifth].map((one) => [one.id, one])),
       watcher,
     });
 
@@ -422,6 +424,24 @@ describe("WatchPage", () => {
     });
 
     expect(drawn.player?.stillWatching).toBeUndefined();
+
+    act(() => {
+      drawn.player?.onEnded?.();
+    });
+
+    await vi.waitFor(() => {
+      expect(drawn.player?.media.id).toBe(fourth.id);
+    });
+
+    expect(drawn.player?.stillWatching).toBeUndefined();
+
+    act(() => {
+      drawn.player?.onEnded?.();
+    });
+
+    await vi.waitFor(() => {
+      expect(drawn.player?.stillWatching?.upNext.id).toBe(fifth.id);
+    });
   });
 
   it("leaves the player for the episode it was on when nobody says they are still watching", async () => {

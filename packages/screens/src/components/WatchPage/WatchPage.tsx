@@ -129,12 +129,12 @@ const WatchPage = () => {
   const moveThePartyTo = (mediaId: string) => {
     watchParty.send({ kind: "changeWhatIsPlaying", mediaId });
   };
-  const carryOnTo = (episode: MediaSummary) => {
+  const carryOnTo = (episode: MediaSummary, carriedOnNow: number) => {
     if (filmParty !== null && !mayMove) {
       return;
     }
 
-    setCarriedOn(carriedOn + 1);
+    setCarriedOn(carriedOnNow);
     carriedOnToRef.current = episode.id;
 
     if (filmParty === null) {
@@ -230,7 +230,7 @@ const WatchPage = () => {
         return;
       }
 
-      carryOnTo(decided.episode);
+      carryOnTo(decided.episode, carriedOn + 1);
     };
   });
 
@@ -380,7 +380,7 @@ const WatchPage = () => {
                 upNext: askingAbout,
                 onCarryOn: () => {
                   setAskingAbout(null);
-                  carryOnTo(askingAbout);
+                  carryOnTo(askingAbout, 0);
                 },
                 onStop: () => {
                   setAskingAbout(null);
