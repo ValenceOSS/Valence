@@ -95,8 +95,11 @@ const TheMusic = ({
       (one !== "radio" || (!isKids && (stock === null || stock.music))) &&
       (one !== "audiobooks" || stock?.audiobooks === true),
   );
-  const [chosenSection, setSection] = useState<Section>("home");
-  const section = sections.includes(chosenSection) ? chosenSection : "home";
+  const [chosenSection, setSection] = useState<Section | null>(null);
+  const defaultSection: Section =
+    stock !== null && !stock.music && stock.audiobooks ? "audiobooks" : "home";
+  const section =
+    chosenSection !== null && sections.includes(chosenSection) ? chosenSection : defaultSection;
   const albums = useQuery({ ...musicQueries.albums("title"), enabled: section === "albums" });
   const artists = useQuery({ ...musicQueries.artists(), enabled: section === "artists" });
   const podcasts = usePodcastsPart(onPodcast, section === "podcasts");

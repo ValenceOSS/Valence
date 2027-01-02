@@ -470,6 +470,32 @@ describe("TheLibrary", () => {
     expect(drawn.queryByText("Books")).toBeNull();
   });
 
+  it("offers the audio section for a books library that holds audiobooks", async () => {
+    const { book } = anAudiobook();
+
+    jest.mocked(fetchBooks).mockResolvedValue([book]);
+    jest.mocked(fetchLibraries).mockResolvedValue([{ ...aLibrary("one", "Books"), kind: "books" }]);
+
+    const drawn = await theLibrary();
+
+    expect(await drawn.findByText("Audio")).toBeTruthy();
+    expect(drawn.queryByText("Books")).toBeNull();
+  });
+
+  it("hides the audio section for an empty audiobooks library once stock loads", async () => {
+    jest.mocked(fetchBooks).mockResolvedValue([]);
+    jest
+      .mocked(fetchLibraries)
+      .mockResolvedValue([{ ...aLibrary("one", "Audiobooks"), kind: "audiobooks", itemCount: 0 }]);
+
+    const drawn = await theLibrary();
+
+    await waitFor(() => {
+      expect(drawn.queryByText("Audio")).toBeNull();
+    });
+    expect(drawn.queryByText("Books")).toBeNull();
+  });
+
   it("says there are no libraries on a server that has none, rather than a blank home", async () => {
     jest.mocked(fetchLibraries).mockResolvedValue([]);
 
